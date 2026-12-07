@@ -1,0 +1,23 @@
+--- a/lib/pkp/classes/highlight/Repository.php
++++ b/lib/pkp/classes/highlight/Repository.php
+@@ -137,6 +137,20 @@
+             $user ? $user->getId() : null
+         );
+ 
++        // A new image must be an image the highlight can store; check it here,
++        // before Repository::edit() writes anything or deletes the old image
++        $validator->after(function ($validator) use ($props, $user) {
++            $temporaryFileId = $props['image']['temporaryFileId'] ?? null;
++            if (!$temporaryFileId || $validator->errors()->get('image')) {
++                return;
++            }
++            $temporaryFileManager = new TemporaryFileManager();
++            $temporaryFile = $temporaryFileManager->getFile((int) $temporaryFileId, $user?->getId());
++            if (!$temporaryFile || !$temporaryFileManager->isValidImage($temporaryFile)) {
++                $validator->errors()->add('image', __('api.400.errorUploadingImage'));
++            }
++        });
++
+         $errors = [];
+ 
+         if ($validator->fails()) {

@@ -535,7 +535,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A4](#a4) | "Edit Highlight" closed without "Save" leaves the unsaved title on the row, and the next "Save" stores it | 🐞 | medium | issues (claude), 2026-11-09 — re-verified |
 | [A5](#a5) | The site administrator cannot add site highlights: "Save" leaves the panel open and "Save Order" shows an error | 🐞 | medium · crash: server | issues (claude), 2026-10-04 — re-verified |
 | [A10](#a10) | Through the programming interface, a highlight cannot be read back from the address listed with it: a journal's points at the site, where every read fails | 🐞 | low · crash: server | issues (claude), 2026-11-09 — re-verified |
-| [A11](#a11) | Replacing a highlight's picture with one the app refuses deletes the old picture and leaves the home page's slide empty | 🐞 | user-visible | — |
+| [A11](#a11) | A manager's refused replacement picture deletes a highlight's old picture and leaves its home page slide empty | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
 | [A12](#a12) | Highlights list shows only its first 100 rows after adding a highlight or saving the order | 🐞 | low | issues (claude), 2026-11-09 — re-verified |
 | [A2](#a2) | "URL" accepts any text although its hint asks for a full web address, so a slide's button can point nowhere | ❓ | user-visible | — |
 | [A6](#a6) | The carousel's dots do nothing when pressed and have no name for a screen reader | ❓ | minor | — |
@@ -666,27 +666,28 @@ Administrator too.
 Since: 2023-10-12 · Basis: probe, 2026-10-15; 2026-11-06; 2026-11-09. <sup>f-a10</sup>
 
 <a id="a11"></a>
-**A11 — A refused replacement picture deletes the highlight's old picture and leaves the slide empty** · 🐞 · user-visible.
-A manager replaces a highlight's picture in "Edit Highlight" with one
-the app refuses at "Save": a picture whose file name's extension does
-not match the kind of picture it holds, such as a PNG named
-"photo.jpg". They expect the highlight to keep its old picture. The
-panel does stay open, with "There was an error uploading this image."
-under the picture, printed one letter to a line; but the old picture is
-already deleted. Closed and reopened without a reload, the panel still
-previews the old picture with its alternate text, though its file is
-gone; after a reload the "Image" box shows no picture, an empty
-"Alternate text" box, "Remove", "Restore Original" and "Upload File". On
-the home page that highlight's slide is an empty grey band: no picture,
-and its headline, text and button no longer show. Nothing tells the
-manager that the old picture is gone; uploading a picture the app
-accepts puts the slide right.
-Until 2026-10-16 such a picture was stored and shown. The change meant
+**A11 — A manager's refused replacement picture deletes a highlight's old picture and leaves its home page slide empty** · 🐞 · medium.
+A manager replaces a highlight's picture in "Edit Highlight" with a
+picture the app refuses at "Save": one whose file name's extension does
+not match the kind of picture it holds (a PNG named `photo.jpg`), or a
+picture of a type the app does not store, such as a BMP. The panel
+stays open with "There was an error uploading this image.", printed
+one letter to a line, but the old picture is already deleted.
+Reopened without a reload, the panel still shows the old picture. After
+a reload the "Image" box is empty, and on the home page that
+highlight's slide is an empty grey band in place of its picture,
+headline, text and button. Nothing tells the manager that the old
+picture is gone; uploading a picture the app accepts puts the slide
+right.
+A file that is not a picture, such as a PDF, does not reach it: the
+"Image" box refuses it before "Save", and the old picture stays.
+Before this change the app stored such pictures in place of the old
+one.
+The change of 2026-10-16 meant
 to refuse files that are not pictures before they are stored, not to
 delete a stored one: regression, not choice. That is `main`, and 3.5
 since 2026-10-14.
-Since: 2026-10-16 (pkp/pkp-lib#13512; on 3.5 2026-10-14) · Basis: probe, 2026-10-19; 2026-11-06. <sup>f-a11</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1166 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+Since: 2026-10-16 (pkp/pkp-lib#13512; on 3.5 2026-10-14) · Basis: probe, 2026-12-07. <sup>f-a11</sup>
 
 <a id="a12"></a>
 **A12 — Highlights list shows only its first 100 rows after adding a highlight or saving the order** · 🐞 · low.
