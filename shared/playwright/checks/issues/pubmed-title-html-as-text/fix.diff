@@ -1,0 +1,101 @@
+--- a/plugins/importexport/pubmed/filter/ArticlePubMedXmlFilter.php
++++ b/plugins/importexport/pubmed/filter/ArticlePubMedXmlFilter.php
+@@ -88,9 +88,9 @@
+ 
+             $publicationLocale = $publication->getData('locale');
+             if ($publicationLocale == LocaleInterface::DEFAULT_LOCALE) {
+-                $articleNode->appendChild($doc->createElement('ArticleTitle'))->appendChild($doc->createTextNode($publication->getLocalizedTitle($publicationLocale, 'html')));
++                $this->appendTitleMarkup($doc, $articleNode->appendChild($doc->createElement('ArticleTitle')), $publication->getLocalizedTitle($publicationLocale, 'html'));
+             } else {
+-                $articleNode->appendChild($doc->createElement('VernacularTitle'))->appendChild($doc->createTextNode($publication->getLocalizedTitle($publicationLocale, 'html')));
++                $this->appendTitleMarkup($doc, $articleNode->appendChild($doc->createElement('VernacularTitle')), $publication->getLocalizedTitle($publicationLocale, 'html'));
+             }
+ 
+             $startPage = $publication->getStartingPage();
+@@ -199,6 +199,48 @@
+     }
+ 
+     /**
++     * Append stored HTML (a publication title) to a node, keeping the formatting PubMed accepts in titles
++     * (b, i, u, sup, sub): other tags are dropped and their text kept.
++     */
++    public function appendTitleMarkup(DOMDocument $doc, DOMElement $parent, string $html): void
++    {
++        if ($html === '') {
++            return;
++        }
++        $source = new DOMDocument();
++        $previous = libxml_use_internal_errors(true);
++        $source->loadHTML('<?xml encoding="UTF-8"><body>' . PKPString::stripUnsafeHtml($html) . '</body>', LIBXML_NONET);
++        libxml_clear_errors();
++        libxml_use_internal_errors($previous);
++        $body = $source->getElementsByTagName('body')->item(0);
++        if ($body) {
++            $this->copyTitleMarkup($doc, $parent, $body);
++        }
++    }
++
++    /**
++     * Copy the children of an HTML node into a PubMed node, mapping HTML's formatting to PubMed's.
++     */
++    private function copyTitleMarkup(DOMDocument $doc, DOMElement $parent, \DOMNode $from): void
++    {
++        $faces = ['b' => 'b', 'strong' => 'b', 'i' => 'i', 'em' => 'i', 'u' => 'u', 'sup' => 'sup', 'sub' => 'sub'];
++        foreach ($from->childNodes as $child) {
++            if ($child instanceof \DOMText) {
++                $parent->appendChild($doc->createTextNode($child->nodeValue));
++            } elseif ($child instanceof DOMElement) {
++                $name = strtolower($child->nodeName);
++                if ($name === 'br') {
++                    $parent->appendChild($doc->createTextNode(' '));
++                } elseif (isset($faces[$name])) {
++                    $this->copyTitleMarkup($doc, $parent->appendChild($doc->createElement($faces[$name])), $child);
++                } else {
++                    $this->copyTitleMarkup($doc, $parent, $child);
++                }
++            }
++        }
++    }
++
++    /**
+      * Construct and return a Journal element.
+      *
+      * @param DOMDocument $doc
+--- a/plugins/importexport/pubmed/tests/ArticlePubMedXmlFilterTest.php
++++ b/plugins/importexport/pubmed/tests/ArticlePubMedXmlFilterTest.php
+@@ -89,6 +89,35 @@
+     }
+ 
+     /**
++     * Provide a title as stored (HTML from the "Title" box, or plain text from older data) and the
++     * ArticleTitle element expected in the export.
++     */
++    public static function titleMarkupProvider(): array
++    {
++        return [
++            'ampersand and italics from the Title box' => ['Signalling Theory &amp; <i>Dividends</i>', '<ArticleTitle>Signalling Theory &amp; <i>Dividends</i></ArticleTitle>'],
++            'bare ampersand from older data' => ['Hansen & Pinto: Reason Reclaimed', '<ArticleTitle>Hansen &amp; Pinto: Reason Reclaimed</ArticleTitle>'],
++            'escaped angle brackets' => ['a &lt; b', '<ArticleTitle>a &lt; b</ArticleTitle>'],
++            'strong, em, sup and sub' => ['<strong>H</strong><sub>2</sub>O <em>in vivo</em> 10<sup>3</sup>', '<ArticleTitle><b>H</b><sub>2</sub>O <i>in vivo</i> 10<sup>3</sup></ArticleTitle>'],
++            'other tags dropped, text kept' => ['<span style="color: red">Red</span> text', '<ArticleTitle>Red text</ArticleTitle>'],
++            'non-ASCII text' => ['Café &amp; <i>Straße</i>', '<ArticleTitle>Café &amp; <i>Straße</i></ArticleTitle>'],
++        ];
++    }
++
++    /**
++     * Test that a title's HTML reaches the export as PubMed markup: entities escaped once, the
++     * formatting PubMed accepts kept as elements, other tags dropped with their text kept.
++     */
++    #[DataProvider('titleMarkupProvider')]
++    public function testTitleMarkup(string $html, string $expected): void
++    {
++        $doc = new DOMDocument();
++        $node = $doc->appendChild($doc->createElement('ArticleTitle'));
++        $this->createFilter()->appendTitleMarkup($doc, $node, $html);
++        self::assertSame($expected, $doc->saveXML($node));
++    }
++
++    /**
+      * Register a request for the given journal. Localized data reads the request's journal and
+      * site to decide which locales to fall back to.
+      */
