@@ -304,6 +304,10 @@ except the two password boxes, which come back empty and must be retyped.
   its reviewing interests set, and the notification preference of Rule 6.
   No welcome email is sent; the only mail is the validation message of
   Rule 12, and only when validation is required. <sup>e</sup> <sup>i</sup>
+- **In the server's error log, on registration** (validation off): each
+  registration that lands on the "Registration complete" page writes a PHP
+  deprecation notice there ⚠ [A9](#a9); one that continues to an
+  interrupted destination (Rule 9) writes none. <sup>h</sup>
 - **On registration with validation required**: the "Validate Your
   Account" email of Rule 12, and, behind the scenes, one pending validation
   record per account, replaced if a newer one is issued (no screen in this
@@ -790,6 +794,7 @@ Left out of the scenarios above, by reason:
 - **Register carries it**:
   - A7 (Reader granted though closed to self-registration; Rule 7)
   - A8 (the "Submissions" page still offering "Register" on a journal that closed registration; Rule 2)
+  - A9 (the PHP deprecation notice each registration landing on "Registration complete" writes to the error log; *Side effects*, "In the server's error log, on registration")
 - **No seed**:
   - every journal closed: the site-level page closes and the site Login drops the link (Rule 2)
   - the site's own statement present: the site consent asked (Rule 5)
@@ -826,6 +831,7 @@ Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A3](#a3) | Registering on the site-wide Register page ignores an unticked "notify me" box: announcement emails stay on | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A4](#a4) | Journals closed to registration, or offering no role, listed with nothing to tick | 🐞 | medium | issues (claude), 2026-10-13 — re-verified |
 | [A6](#a6) | With validation required and no technical support contact on the journal, "Register" ends on an empty page and leaves a disabled account nobody can activate | 🐞 | medium · crash: server | issues (claude), 2026-10-04 — re-verified |
+| [A9](#a9) | Each registration that lands on "Registration complete" writes a PHP deprecation notice to the server's error log | 🐞 | low | — |
 | [OMP1](#omp1) | On a press site's site-wide Register page, the two privacy consent refusals show raw codes | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [OMP2](#omp2) | On a press site's site-wide Register page, each press's privacy consent box shows before any role is ticked | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [OPS1](#ops1) | A preprint server's site-wide Register page asks for reviewing interests, though servers have no reviewers | 🐞 | low | issues (claude), 2026-10-13 — re-verified |
@@ -979,6 +985,23 @@ Question: should the sentence drop "or Register" while registration is
 closed, as the header and the Login page drop their links? Lean: yes; the
 link has nowhere to lead but the refusal.
 Basis: probe, 2026-10-12. <sup>[f-a8](#fn-a8)</sup>
+
+<a id="a9"></a>
+**A9 — Each registration that lands on "Registration complete" writes a PHP deprecation notice to the server's error log** · 🐞 · low.
+On a server whose PHP logs deprecation notices, with email validation
+off, every "Register" that ends on the "Registration complete" page adds
+one to the error log: "str_replace(): Passing null to parameter #3
+($subject) of type array|string is deprecated". It comes from the
+journal's Register page and the site's alike. The account is created and
+signed in, and no screen shows the notice. A registration that continues
+to an interrupted destination (Rule 9) adds none, and neither does a
+refused press. The cause: after signing the account in, registration
+looks for an address to return to, which only the "Register" link below
+a Login form holding an interrupted destination passes on, and uses the
+missing value unchecked. Sign-out writes the same notice for the same
+reason ([Login & sessions A18](U01-login-and-sessions.md#a18)). Expected
+a clean log; observed one notice per registration.
+Basis: probe, 2026-12-07. <sup>[f-a9](#fn-a9)</sup>
 
 ### OMP
 
@@ -1480,7 +1503,11 @@ after one context is reopened.
 `user.login.registrationComplete`, before any registration-closed check.
 Post-registration: `Validation::login()` then, when `source` matches
 `#^/\w#`, `redirectUrl($source)`, else `redirect(null, 'user', 'register')`
-→ the same completion page. Completion links: "View Submissions"
+→ the same completion page. The `source` test runs on
+`str_replace('@', '', $request->getUserVar('source'))`, unchecked, and
+`userRegister.tpl` adds the hidden `source` field only `{if $source}`, so
+a form posted with no `source` hands `str_replace()` a null and PHP logs
+an `E_DEPRECATED` (finding A9, note f-a9). Completion links: "View Submissions"
 (`user.login.registrationComplete.manageSubmissions`, `{url page="submissions"}`
 → `DashboardHandler::index()` → `redirectHome()`) when `$userRoles`
 (assigned by `PKPHandler::setupTemplate()` from `UserRolesRequiredPolicy`,
@@ -2044,6 +2071,39 @@ opened with "Login or Register to make a submission.", its "Register"
 pointing at `{context}/user/register`, which answered title "Register",
 "This journal is currently not accepting user registrations." ("This
 press…" / "This server…") and a "Login" link, no form.
+
+<a id="fn-a9"></a>
+**f-a9** — `RegistrationHandler::register()`, after `Validation::login()`,
+runs `str_replace('@', '', $request->getUserVar('source'))` before testing
+`source` against `#^/\w#` (note h). The Register form carries `source`
+only when the page was opened with one, which only the Login form's
+"Register" link gives on a Login page holding a destination; the
+header's "Register", a typed address and the site-level page post none,
+so `getUserVar()` returns null and PHP 8.1 and later raise
+`E_DEPRECATED`, logged as "PHP Deprecated: str_replace(): Passing null
+to parameter #3 ($subject) of type array|string is deprecated in
+…/lib/pkp/pages/user/RegistrationHandler.php". The line dates from
+`d12ad2b0499` (2024-09-26) and is the same on `main` and
+`stable-3_5_0`. With validation required, `register()` returns the
+"awaiting verification" message before the line (read from the code,
+not driven). The test installs' PHP drops deprecations
+(`error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT`, the CLI
+`php.ini`; only code inside a Smarty render, which sets its own level in
+`PKPTemplateManager`, logs one), so their server logs never show it: the
+browser's own presses on the probe servers logged only their request
+lines. Live-probed 2026-12-07 (OJS, OMP, OPS on `main` and on
+`stable-3_5_0`, two runs each; kept script
+`shared/playwright/checks/U02/I07D/i07d.js`, `PART=cli`, with U01's
+`cli-request.php`): the form filled on screen, its own POST (fields,
+`csrfToken` and the browser's session cookie) replayed through the
+app's `index.php` in the PHP CLI with `E_ALL`, logged that one line and
+nothing else for the journal-level page reached from the header's
+"Register" and for the site-level page, and the account existed,
+enabled, signed in, with its roles; the press from the Login form's
+"Register" link (a `source` posted) logged nothing, nor did the Register
+page's GET or a refused press (passwords differing), which created no
+account. Every press's screen read as Rules 9 and 10 state, and no
+message reached the new address.
 
 <a id="fn-omp1"></a>
 **f-omp1** — `user.register.form.missingSiteConsent` and
