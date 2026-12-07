@@ -2221,6 +2221,8 @@ on OJS, OMP and OPS: `…/search/search?query=uckaharbour&searchPage=abc`
 answered status 500 with an empty body (a blank page, no text);
 `searchPage=9` on a one-hit search answered "No Results" with the box
 holding the word.
+Upstream: `pkp/pkp-lib#13982` (open), fix in PRs `pkp/pkp-lib#13984`
+(main) and `pkp/pkp-lib#13983` (3.5), not yet merged (2026-12-07).
 Issue report: [docs/issues/U15-A13-search-text-page-number-blank-page.md](../issues/U15-A13-search-text-page-number-blank-page.md), filed as [pkp-e2e#721](https://github.com/pkp/e2e/issues/721).
 
 <a id="fn-f-a14"></a>

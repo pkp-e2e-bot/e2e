@@ -10,10 +10,14 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code; on PHP 8)
 - **Introduced** not traced; present since at least [99344aa68b](https://github.com/pkp/pkp-lib/commit/99344aa68bdc107ccb463f0397f70b0b04687d36) (2008-10-16)
-- **Upstream** none found (2026-10-03)
+- **Upstream** `pkp/pkp-lib#13982` (fix in PR `pkp/pkp-lib#13984`, not yet in main; PR `pkp/pkp-lib#13983` for 3.5)
 - **Tracked in** spec U15 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a13)
-- **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
+- **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
+
+Update 2026-12-07: `pkp/pkp-lib#13982` and its two pull requests were
+found, and the pull request's change was tried and is now the Proposed
+fix.
 
 ## Summary
 
@@ -35,6 +39,9 @@ only a typed, mangled or shared one reaches it.
   request writes a fatal PHP error to the site's server log.
 - **Who**: any visitor, signed in or not, who opens such an address on a
   journal's, press's or server's Search page, or on OJS's site-wide one.
+  Crawlers send such addresses too: `pkp/pkp-lib#13982` reports
+  `searchPage=javascript:test` arriving often enough to fill the error
+  logs of the journals its reporter hosts.
 - **Way round**: the browser's back button, or the journal's address
   typed again, then "Search" in the header.
 
@@ -45,7 +52,8 @@ page that produced such an address would raise it to medium.
 
 Preconditions:
 
-- PKP's default test dataset for `main` (OJS, OMP or OPS), context
+- PKP's default test dataset for `main` or `stable-3_5_0` (OJS, OMP or
+  OPS), context
   `publicknowledge`, with its own `config.inc.php` (`display_errors =
   Off`, as shipped). With `display_errors = On` the page prints the
   error text instead of staying blank. Not signed in.
@@ -67,14 +75,17 @@ Steps:
 still in the box, as `searchPage=0` or `searchPage=-1` gives.
 
 **Observed**: a blank page with no text at all. The response is
-`500` with an empty body, and the server log has:
+`500` with an empty body, and the server log has (OJS `main`, lib/pkp
+33a47e07db, PHP 8.3):
 
 ```
 PHP Fatal error:  Uncaught TypeError: Unsupported operand types: string - int in …/lib/pkp/lib/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:3146
-#0 …/Illuminate/Database/Query/Builder.php(3554): Illuminate\Database\Query\Builder->forPage('abc', 25)
-#1 …/lib/pkp/classes/search/engines/DatabaseEngine.php(238): Illuminate\Database\Query\Builder->paginate(25, Array, 'submissions', 'abc')
-#2 …/laravel/scout/src/Builder.php(475): PKP\search\engines\DatabaseEngine->paginate(Object(Laravel\Scout\Builder), 25, 'abc')
-#3 …/lib/pkp/pages/search/SearchHandler.php(46): Laravel\Scout\Builder->paginate(25, 'submissions', 'abc')
+Stack trace:
+#0 …/lib/pkp/lib/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3554): Illuminate\Database\Query\Builder->forPage()
+#1 …/lib/pkp/classes/search/engines/DatabaseEngine.php(238): Illuminate\Database\Query\Builder->paginate()
+#2 …/lib/pkp/lib/vendor/laravel/scout/src/Builder.php(475): PKP\search\engines\DatabaseEngine->paginate()
+#3 …/lib/pkp/pages/search/SearchHandler.php(48): Laravel\Scout\Builder->paginate()
+#4 …/lib/pkp/pages/search/SearchHandler.php(33): PKP\pages\search\SearchHandler->search()
 ```
 
 The same address with `&searchPage=9` shows "No Results" (OMP: "No titles
@@ -108,10 +119,13 @@ total is not zero
 `LengthAwarePaginator` itself falls back to page 1 for a value that is
 not a whole number. So a search that finds nothing renders "No Results"
 normally. On 3.5 and 3.4 the value reaches
-`SubmissionSearch::retrieveResults()`, which computes
-`$itemsPerPage * ($page - 1)` before it looks at the results, so every
-search fails (3.5's trace ends in
-`lib/pkp/classes/search/SubmissionSearch.php:303`).
+`SubmissionSearch::retrieveResults()`, which counts the results
+(`$totalResults = count($results);`, line 300 on 3.5) and then computes
+`$itemsPerPage * ($page - 1)` whatever the count: it has no
+short-circuit for zero results like Laravel's, so every search fails
+(3.5's trace ends in `lib/pkp/classes/search/SubmissionSearch.php:303`).
+A search plugin on the `SubmissionSearch::retrieveResults` hook receives
+the same raw `$page`.
 
 Reach of the same unchecked value:
 
@@ -133,42 +147,61 @@ Reach of the same unchecked value:
   always send a number).
 - The OpenSearch engine's `paginate()` computes `($page - 1) * $perPage`
   from the same value (code).
+- OJS's "Recommend Articles by Author" plugin (off in the default
+  dataset) on an article page:
+  `RecommendByAuthorPlugin` calls `getRangeInfo($request,
+  'articlesBySameAuthor')` and computes `$itemsPerPage * ($page - 1)`.
+  Its `isValid()` check does not stop `"abc"`, since `"abc" >= 0` is
+  true on PHP 8 (code).
+- OJS's "Recommend Similar Articles" plugin (off in the default dataset):
+  `RecommendBySimilarityPlugin` calls `getRangeInfo($request,
+  'articlesBySimilarity')` and computes `($rangeInfo->getPage() - 1) *
+  $rangeInfo->getCount()` (code).
+- The grid of submission file components: `GenreGridHandler::loadData()`
+  passes `getRangeInfo($request, $this->getId())` to `GenreDAO`'s
+  `retrieveRange()` (code).
 
 ## Proposed fix
 
-Make `getRangeInfo()` read the page number as a whole number and treat
-anything below 1 as "no page given"
-([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-text-page-number-blank-page/fix.diff)):
+The change in `pkp/pkp-lib#13984` (main) and `pkp/pkp-lib#13983`
+(stable-3_5_0) keeps the page number only when it is a number above
+zero, and treats anything else as "no page given"
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-text-page-number-blank-page/fix.diff),
+the pull request's pkp-lib change, with its paths under `lib/pkp/`):
 
 ```diff
--        $pageNum = $request->getUserVar(self::getPageParamName($rangeName));
--        if (empty($pageNum)) {
-+        // A page number is a positive whole number; anything else is treated as no page given
-+        $pageNum = (int) $request->getUserVar(self::getPageParamName($rangeName));
-+        if ($pageNum < 1) {
+         $pageNum = $request->getUserVar(self::getPageParamName($rangeName));
++        $pageNum = is_numeric($pageNum) && (int) $pageNum > 0 ? (int) $pageNum : null;
+         if (empty($pageNum)) {
 ```
 
 `getRangeInfo()` is the one place that turns a request into a page range,
-so the cast covers the Search page, the category pages, OJS's home-page
-list and the grids together. It follows how the code base already reads
-a page number: `IssueHandler::archive()` (OJS), `CatalogHandler::page()`
-(OMP) and `PreprintsHandler::index()` (OPS, line 55) cast it with
-`(int)`. Those handlers read a path argument (`$args[0]`), not a query
-parameter, so the precedent is the cast, not the place. `getRangeInfo()`
-itself already accepts a page remembered in the session only when
-`is_numeric()`. A word, 0 or a negative number is now treated as no page
-given, as an empty value always was: the page the session remembers for
-that list when the caller passes `$contextData`, and page 1 otherwise.
+so the change covers every caller together: the Search page, the
+category pages, OJS's home-page list, the two OJS recommendation
+plugins, `GenreGridHandler` and the grids' paging. It follows how the method already treats a
+page remembered in the session, which it accepts only when
+`is_numeric()`, and how the apps read a page number from a path
+argument: `IssueHandler::archive()` (OJS), `CatalogHandler::page()`
+(OMP) and `PreprintsHandler::index()` (OPS) cast it with `(int)`. A
+word, 0 or a negative number is now treated as no page given, as an
+empty value always was: the page the session remembers for that list
+when the caller passes `$contextData`, and page 1 otherwise. A number
+that is not whole (`1.5`, `1e2`) passes `is_numeric()` and is truncated
+by the cast (to 1 and 100), not refused, which is harmless.
 
 Tried on `main` on OJS, OMP and OPS: the Steps' address shows the Search
-page with the result listed and the word in the box. Page numbers 1, 0,
--1 and 9 and the page links of a two-page and a seventeen-page result
-list showed the same pages with the fix as without it.
+page with the result listed and the word in the box. `searchPage=1`, 0,
+-1 and 9 on the word's results, and paging an empty search at one item
+per page (OJS, OPS), gave the same pages with and without the change.
 
 **Alternatives**:
 
+- Cast with `(int)` and test `< 1` in place of `empty()`: the same
+  result for every input tried, one line longer.
 - Cast in each caller (`SearchHandler`, `PKPCatalogHandler`,
-  `IndexHandler`): three places to keep in step, and the grids stay open.
+  `IndexHandler`, the two recommendation plugins, `GenreGridHandler`,
+  the grids' paging): seven places to keep in step, and every new
+  caller to remember it.
 - Validate in `DBResultRange`'s constructor: the range is built in many
   places that already pass numbers, and the request is where the bad
   value comes from.
@@ -180,14 +213,16 @@ list showed the same pages with the fix as without it.
 
 - A grid or list that is given a word as its page number now opens on
   its first or remembered page instead of failing.
-- Backport: the two lines are the same on `stable-3_5_0` and
-  `stable-3_4_0`, and on `stable-3_3_0` in its tab-indented
-  `PKPHandler.inc.php`, so the same two-line change applies on all
-  three (on 3.3 with tabs).
-- Guard: a unit test in pkp-lib for `PKPHandler::getRangeInfo()` with
-  page numbers `abc`, `0`, `-1` and `3`.
+- Backport: the lines around it are the same on `stable-3_4_0`, and on
+  `stable-3_3_0` in its tab-indented `PKPHandler.inc.php`, so the line
+  applies there as written (on 3.3 with tabs).
+- Guard: the pull requests change only `PKPHandler.php` and add no
+  test. Add a unit test in pkp-lib for `PKPHandler::getRangeInfo()` with
+  page numbers `abc`, `0`, `-1` and `3`. The method is static, so the
+  test passes a request stub whose `getUserVar()`, `getContext()` and
+  `getSession()` answer.
 
-Small: two lines in one shared method and a unit test.
+Small: one line in one shared method and a unit test.
 
 ## Evidence
 
@@ -206,22 +241,32 @@ Small: two lines in one shared method and a unit test.
   published item (OJS has two, so its page "2" is already the last).
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, on PostgreSQL,
   each install freshly loaded from pkp/datasets e8dafbc (2026-10-02),
-  with the dataset's `config.inc.php` (`display_errors = Off`). The fix
-  was tried on `main` with the diff applied to OJS, OMP and OPS; the
-  check above ran with it and again without it. A search with no
+  with the dataset's `config.inc.php` (`display_errors = Off`), and
+  walked again on 2026-12-07 on installs loaded from pkp/datasets
+  8e6a3ee1 (2026-12-07): the same 500 on both branches, the control
+  unchanged; the trace in Observed is from that walk. The fix trial
+  used the diff of `pkp/pkp-lib#13984` (identical to that of
+  `pkp/pkp-lib#13983`) on `main`; the `NB=1` check ran with it and
+  again without it (OJS's ">>" link is absent both times, its page "2"
+  being the last). A search with no
   results (`query=zzqqxx&searchPage=abc`) and OJS's site-wide Search page
   were opened by address on the same installs, not by the kept script:
   no results gave "No Results" on `main` and a blank 500 on 3.5 (OJS,
-  OMP, OPS); the site-wide page gave a blank 500 on both. The failure is
+  OMP, OPS); the site-wide page gave a blank 500 on both. On 2026-12-07
+  the issue's own address shape (`searchPage=javascript:test`) was
+  opened on the same installs: on `main` a 500 for `query=signalling`
+  (OJS, OPS) and `query=bomb` (OMP), "No Results" for a word that finds
+  nothing; on 3.5 a 500 for every word tried. The failure is
   PHP arithmetic, not SQL, so MySQL is expected to behave the same (not
   checked).
-- Tips: `main` OJS ff004d0973 (lib/pkp 987776cd04), OMP 3b0ecf794c and
-  OPS c8af945bb7 (lib/pkp 3dc90c81a6); `stable-3_5_0` OJS c1cee76b95
-  (lib/pkp 771474347e), OMP 9c5e24246c, OPS 38b61882d3 (lib/pkp
-  cf3f984335); `stable-3_4_0` OJS d68934d0d1, OMP 0aec65441f, OPS
-  acd8ae704b, lib/pkp 767353f4fe; `stable-3_3_0` OJS ac77c9fb35, OMP
-  8e72fc8836, OPS c5532e2161, lib/pkp ac3fa73402. `PKPHandler.php` is
-  identical in the three `main` checkouts.
+- Tips walked 2026-12-07: `main` OJS baf7bfcec1, OMP 8ce492d9b, OPS
+  8302ec2302 (lib/pkp 33a47e07db in all three); `stable-3_5_0` OJS
+  2a8ff45160, OMP a8787f4f6, OPS 92278a87ad (lib/pkp c9944f479a).
+  Read 2026-12-07: `stable-3_4_0` OJS 792fe5d38b, OMP a8de4e90f, OPS
+  145015da42, lib/pkp c0bff44f51; `stable-3_3_0` OJS 51f4b53f37, OMP
+  3dac4736c, OPS d9d32f946c, lib/pkp 1b0700cb7f: the same
+  `getRangeInfo()` lines and each app's `SearchHandler` passing
+  `getRangeInfo($request, 'search')` to `retrieveResults()`.
 - Code reads beyond those the Cause names: on `main`, Laravel's
   `Query\Builder::paginate()` and `forPage()`, `DBResultRange`, and the
   page readers of the three apps named in the Proposed fix. On 3.5, the
@@ -236,10 +281,15 @@ Small: two lines in one shared method and a unit test.
   e3f570bc37 (2021), then a 2012 file move; the `if (empty($pageNum))`
   line is in 99344aa68b (2008-10-16, "#3818# template abstraction"), the
   oldest commit read.
-- Upstream: pkp/pkp-lib, pkp/ojs, pkp/omp and pkp/ops searched for
-  `searchPage`, `getRangeInfo`, `DBResultRange`, `forPage`,
-  `categoryPage`, "Unsupported operand types" and "search page number
-  blank"; no issue or PR about this fault.
-- Not walked: the category page and OJS's recent-articles home page
-  (code only, as the Cause marks them). The e2e guard is a **Planned**
+- Upstream: searched 2026-12-07 (pkp/pkp-lib, pkp/ojs, pkp/omp, pkp/ops, pkp/ui-library:
+  `searchPage`, `getRangeInfo`, `DBResultRange page`, "Unsupported
+  operand types" search, "search page number 500"): `pkp/pkp-lib#13982`
+  and its PRs `pkp/pkp-lib#13984` and `pkp/pkp-lib#13983`;
+  `pkp/pkp-lib#13731` (PHP 8 errors in `getRangeInfo()` and elsewhere)
+  covers an items-per-page of 0, not a page number that is not a
+  number.
+- Not walked: the category page, OJS's recent-articles home page, the
+  two OJS recommendation plugins and the components grid (code only, as
+  the Cause marks them; the plugins are read in OJS `main`'s
+  `plugins/generic/recommendByAuthor` and `recommendBySimilarity`). The e2e guard is a **Planned**
   item for U15 Rule 8 (a word as the page number opens the first page).

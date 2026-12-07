@@ -1,0 +1,30 @@
+--- a/lib/pkp/classes/orcid/actions/AuthorizeUserData.php
++++ b/lib/pkp/classes/orcid/actions/AuthorizeUserData.php
+@@ -23,6 +23,7 @@
+ use PKP\orcid\exceptions\OrcidAuthException;
+ use PKP\orcid\OrcidManager;
+ use PKP\orcid\traits\HasOrcidNonce;
++use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+ 
+ class AuthorizeUserData
+ {
+@@ -47,6 +48,10 @@
+             return;
+         }
+ 
++        if (!in_array($this->request->getUserVar('targetOp'), ['register', 'profile', 'invitation'], true)) {
++            throw new NotFoundHttpException();
++        }
++
+         $httpClient = Application::get()->getHttpClient();
+ 
+         $errorMessages = [];
+@@ -219,8 +224,6 @@
+                     </script></body></html>
+                 ';
+                 break;
+-            default:
+-                throw new \Exception('Invalid targetOp');
+         }
+     }
+ 
