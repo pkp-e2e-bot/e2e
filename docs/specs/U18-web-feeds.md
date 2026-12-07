@@ -726,7 +726,7 @@ an entry notes otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|-----------------------------|------|--------|--------|
-| [A1](#a1) | The RSS 2.0 feed of a journal with nothing to list shows a blank page, the app failing, instead of an empty feed | 🐞 | user-visible · crash: server | — |
+| [A1](#a1) | A journal, press or preprint server with nothing published yet cannot be followed through its RSS 2.0 feed: the link shows a blank page | 🐞 | medium · crash: server | issues (claude), 2026-12-07 — re-verified |
 | [A2](#a2) | A web feed address with a mistyped or missing feed name shows a blank page instead of "404 Not Found" | 🐞 | low · crash: server | issues (claude), 2026-10-02 — re-verified |
 | [A3](#a3) | The web feed setting "Include identifiers (ISBN, …)" names an ISBN, and no feed ever carries one | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A8](#a8) | A press's or preprint server's web feeds list items by when they were submitted, and leave out one published late {OMP OPS} | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
@@ -738,15 +738,20 @@ an entry notes otherwise; the team settles them on spec review.
 ### All apps
 
 <a id="a1"></a>
-**A1 — The RSS 2.0 feed of an empty journal does not open** · 🐞 · user-visible · crash: server.
-A reader who presses "RSS2 logo" on a journal with nothing published yet
-(or, on a journal listing its current issue, with no published issue)
-expects a feed with no items, as the Atom and RSS 1.0 links give. The
-address shows a blank page with no tab title instead: the app fails with
-a server error. A feed reader that subscribes early gets an error rather
-than a feed it can check later.
-Since: 2026-06-27 · Basis: probe, 2026-09-25. <sup>f-a1</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1160 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**A1 — A journal, press or preprint server with nothing published yet cannot be followed through its RSS 2.0 feed: the link shows a blank page** · 🐞 · medium · crash: server.
+The RSS 2.0 feed of a journal, press or preprint server with nothing
+published yet fails on the server. A visitor who opens it, from the RSS
+2.0 icon of the "Latest publications" box or from a feed reader, gets a
+blank page with no tab title. The Atom and RSS 1.0 feeds of the same
+context work and list no items.
+The Web Feed plugin is on in every new context, and its home page
+announces the three feeds to browsers and feed readers even without the
+box, so every new journal, press or server shows this failure until its
+first item is published.
+A journal manager can set the feeds to list the current issue only. A
+journal in that mode fails the same way until its first issue is
+published.
+Since: 2026-06-27 · Basis: probe, 2026-12-07. <sup>f-a1</sup>
 
 <a id="a2"></a>
 **A2 — A web feed address with a mistyped or missing feed name shows a blank page instead of "404 Not Found"** · 🐞 · low · crash: server.
