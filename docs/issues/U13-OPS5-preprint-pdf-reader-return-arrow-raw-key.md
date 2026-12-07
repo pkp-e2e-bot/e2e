@@ -11,8 +11,15 @@
 - **Introduced** no PR · [7d407550d4](https://github.com/pkp/ops/commit/7d407550d4ede539c8be2386ccb7722f30f71465) · 2020-02-06 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
 - **Tracked in** spec U13 [OPS5](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops5)
-- **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
+- **Checked** 2026-12-07 on `main` and 3.5, 2026-10-01 on 3.4 and 3.3, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
+
+Update 2026-12-07: step 2 now says where else to find the preprint
+(the dataset build of 2026-12-02 left it off the home page). Re-walked
+on `main` and 3.5: the arrow still reads "##article.return##" in
+English and in French. Cause, fix and Affects are unchanged, apart
+from a count in the fix's reasoning (nine OPS locale files now have
+`article.pageTitle`).
 
 ## Summary
 
@@ -57,7 +64,12 @@ Steps:
 
 1. Open the server's home page, `/index.php/publicknowledge`.
 2. In the list of preprints, open "The Facets Of Job Satisfaction: A
-   Nine-Nation Comparative Study Of Construct Equivalence".
+   Nine-Nation Comparative Study Of Construct Equivalence". (The list
+   shows only the ten latest preprints. If it is not there, press
+   "Archives" in the main menu, a label the French pages keep, and
+   open it from that list, or open it at
+   `/index.php/publicknowledge/en/preprint/view/2`, with `fr_CA` in
+   place of `en` on the French run.)
 3. Press "PDF".
 4. Read the name of the arrow at the top left of the reader. It has no
    visible text: listen with a screen reader, or inspect the link (its
@@ -150,12 +162,13 @@ How this was settled:
   supplies the text. OPS is the one that does not.
 - **How the code base does it.** On `main` and 3.5 OPS already
   supplies the template's other application key, `article.pageTitle`,
-  under the `article.` name, in seven of its locale files (en, bg, cs,
-  de, mk, pt_BR, uk). 3.4 has only `preprint.pageTitle`, so the
+  under the `article.` name, in nine of its locale files (en, bg, cs,
+  de, ky, mk, pt_BR, tr, uk; `ky` and `tr` came with the Weblate merge
+  65997d86cf, 2026-12-03). 3.4 has only `preprint.pageTitle`, so the
   precedent does not hold there.
 - **Every instance.** The plugin's template and PHP read three
-  application keys: `article.pageTitle` (in seven OPS locale files on
-  `main`),
+  application keys: `article.pageTitle` (in nine OPS locale files on
+  `main` and 3.5),
   `article.return` (this report) and `issue.return` (never reached on
   OPS).
 - **What the introducing changes were for.** Removing unused keys, then
@@ -214,15 +227,26 @@ Small: two locale entries, tried, with no data to repair.
   code on each reader page, which is the neighbour check. Run it on an
   install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> ONLY=ojs,ops node bin/probe.js all shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js`
-  (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It uses the
-  helper file of
-  [`pdf-reader-return-arrow-names-issue/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/lib.js).
-- Walked on `main` and `stable-3_5_0`, on PostgreSQL, from
-  pkp/datasets 38ab955 (2026-09-30). No request failed and no script
-  error showed. A database plays no part (locale files).
-- Tips: OPS `main` c8af945bb7, its `lib/pkp` 3dc90c81a6, pdfJsViewer
-  e69bf97; OJS `main` bade233f73 (the control). OPS `stable-3_5_0`
-  cf4fce69bd, `lib/pkp` a9c76aed62, pdfJsViewer 6d80e45. OPS
+  (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). Its helpers are
+  in the
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/lib.js)
+  beside it.
+- Walked on `main` and `stable-3_5_0`, on PostgreSQL, on 2026-12-07,
+  from the pkp/datasets build 30f2f19 of 2026-12-06. The first walk, on
+  2026-10-01, used build 38ab955. Both of today's walks found preprint 2
+  on the home page. On `main`, the "Archives" page (`/preprints`, the
+  menu item "Archives" in English and in French) lists it on its first
+  page in both languages. No request failed and no script error
+  showed. A database plays no part (locale files).
+- Tips (2026-12-07): OPS `main` 9de7e67e13, its `lib/pkp` 0b62383932,
+  pdfJsViewer 77cb63b; OJS `main` 9e3ce0d0ef (the control). OPS
+  `stable-3_5_0` 1ca63f642b, `lib/pkp` b02a51381d, pdfJsViewer 5f50a70;
+  OJS `stable-3_5_0` ee8eb496d5. On both, the arrow's lines of
+  `display.tpl` are as at e69bf97, no OPS locale file has
+  `msgid "article.return"`, and fix.diff's anchors are present.
+  First walk (2026-10-01): OPS `main` c8af945bb7, its `lib/pkp`
+  3dc90c81a6, pdfJsViewer e69bf97; OJS `main` bade233f73. OPS
+  `stable-3_5_0` cf4fce69bd, `lib/pkp` a9c76aed62, pdfJsViewer 6d80e45. OPS
   `stable-3_4_0` acd8ae704b, `lib/pkp` df13621c2d, pdfJsViewer
   7c80542. OPS `stable-3_3_0` c5532e2161, `lib/pkp` d446601ebe,
   pdfJsViewer 32334cb.

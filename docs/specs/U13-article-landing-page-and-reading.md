@@ -1523,7 +1523,7 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 | [OPS1](#ops1) | Previewing a new version adds "This is an outdated version published on {the preview day or its saved date}." | 🐞 | low | issues (claude), 2026-10-06 — re-verified |
 | [OPS2](#ops2) | A preprint with a URL Path loses the galley or version part of its ID address; its HTML and other non-PDF downloads answer "404 Not Found" | 🐞 | high | issues (claude), 2026-10-01 — re-verified |
 | [OPS3](#ops3) | A galley's ID address answers "404 Not Found" once the galley has a URL Path | 🐞 | high | issues (claude), 2026-10-01 — re-verified |
-| [OPS5](#ops5) | On a preprint server's PDF reader, the return arrow is announced as the code "##article.return##" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
+| [OPS5](#ops5) | On a preprint server's PDF reader, the return arrow is announced as the code "##article.return##" | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [OPS6](#ops6) | Preprint lists never show a preprint's DOI, though the preprint's own page does | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OPS7](#ops7) | On a French preprint page the keywords label reads "##preprint.subject## :" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OPS8](#ops8) | On a French page the PDF reader's browser tab reads "##article.pageTitle##" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
@@ -2096,8 +2096,7 @@ never see the code.
 The code is announced on every preprint's PDF, in every language the
 server offers, English included.
 Read from the code, OPS's language files lack the `article.return` text that the PDF viewer template, shared with OJS, reads; the fix is in OPS.
-Basis: probe, 2026-10-01. <sup>[f-ops5](#fn-f-ops5)</sup>
-Report: refresh owed — drift sweep 2026-12-02: Step 2 no longer finds preprint 2 in the home page's list (the dataset's home page lists ten newer preprints); it opens the preprint from "Archives" in the main menu, or at its address, as the OPS7-OPS8 report's step 2 does; the Observed still shows (2026-12-02)
+Basis: probe, 2026-12-07. <sup>[f-ops5](#fn-f-ops5)</sup>
 
 <a id="ops6"></a>
 **OPS6 — Preprint lists never show a preprint's DOI, though the preprint's own page does** · 🐞 · low.

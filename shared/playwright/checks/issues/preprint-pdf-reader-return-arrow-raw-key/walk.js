@@ -3,9 +3,10 @@
 // code, "##article.return##".
 // Steps, on PKP's default test dataset, signed out:
 //   1. Open the server's home page.
-//   2. Open "The Facets Of Job Satisfaction: …" (preprint 2) in the list; since the
-//      dataset of 2026-12-02 the home page's ten latest preprints no longer hold it,
-//      so the walk then presses the main menu's "Archives" (all preprints) and opens it there.
+//   2. Open "The Facets Of Job Satisfaction: …" (preprint 2) in the list; the home page
+//      shows the ten latest preprints, which hold it in some dataset builds and not in
+//      others (2026-12-02), so when it is missing the walk presses the main menu's
+//      "Archives" (all preprints) and opens it there.
 //   3. Press "PDF".
 //   4. Read the return arrow's name (its hidden text).
 //   5. Press the arrow.
@@ -15,7 +16,7 @@
 // Run on a freshly reset dataset fleet:
 //   PROBE_FEATURE=<feature> PROBE_AGENT=<agent> ONLY=ojs,ops node bin/probe.js all shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js
 const {forEachApp, launch, screen, record, idle, rawKeys} = require('../../../probe');
-const {readArrowAndPress, rel, flat} = require('../pdf-reader-return-arrow-names-issue/lib');
+const {readArrowAndPress, rel, flat} = require('./lib');
 
 const TARGET = {
     ops: /The Facets Of Job Satisfaction/,
