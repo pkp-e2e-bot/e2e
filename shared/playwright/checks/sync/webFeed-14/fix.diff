@@ -1,0 +1,11 @@
+--- a/plugins/generic/webFeed/WebFeedGatewayPlugin.php
++++ b/plugins/generic/webFeed/WebFeedGatewayPlugin.php
+@@ -122,7 +122,7 @@
+                     'publisher' => match ($applicationIdentifier) {
+                         'ojs' => $context->getData('publisherInstitution'),
+                         'omp' => $context->getData('publisher'),
+-                        'ops' => $context->getData('name'),
++                        'ops' => $context->getLocalizedName(),
+                     },
+                     'openAccess' => match ($applicationIdentifier) {
+                         'ojs' => Submission::ARTICLE_ACCESS_OPEN,

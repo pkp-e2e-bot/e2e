@@ -730,7 +730,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A2](#a2) | A web feed address with a mistyped or missing feed name shows a blank page instead of "404 Not Found" | 🐞 | low · crash: server | issues (claude), 2026-10-02 — re-verified |
 | [A3](#a3) | The web feed setting "Include identifiers (ISBN, …)" names an ISBN, and no feed ever carries one | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A8](#a8) | A press's or preprint server's web feeds list items by when they were submitted, and leave out one published late {OMP OPS} | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
-| [OPS1](#ops1) | A preprint server's RSS 1.0 feed names its publisher "Array" | 🐞 | minor | — |
+| [OPS1](#ops1) | A preprint server's RSS 1.0 feed names its publisher "Array" | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A4](#a4) | "Display web feed links on…" moves only the hidden discovery links; the visible box shows on every page | ❓ | minor | — |
 | [A5](#a5) | A new journal's feeds list the most recent articles, while the plugin's own default is the current issue {OJS} | ❓ | latent | — |
 | [A6](#a6) | The feeds' copyright line shows the "License Terms" with their paragraph tags written out | ❓ | minor | — |
@@ -848,12 +848,19 @@ Basis: probe, 2026-10-02. <sup>f-a8</sup>
 ### OPS
 
 <a id="ops1"></a>
-**OPS1 — The RSS 1.0 feed names the server's publisher "Array"** · 🐞 · minor.
-A reader of a preprint server's RSS 1.0 feed expects the server's name
-as the feed's publisher, the way a journal's feed names its "Publisher"
-and a press's its "Press Publisher Name". It reads "Array".
-Since: 2025-09-09 · Basis: probe, 2026-09-25. <sup>f-ops1</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1159 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**OPS1 — A preprint server's RSS 1.0 feed names its publisher "Array"** · 🐞 · low.
+A reader of a preprint server's RSS 1.0 feed, which the Web Feed plugin
+serves, expects the server's name as the feed's publisher, the way a
+journal's feed carries its "Publisher" setting and a press's its "Press
+Publisher Name" setting. Instead the feed's publisher field reads
+"Array", on every preprint server and in every language.
+The Web Feed plugin is on by default for every new server, and the
+server's home page links its feeds. The Atom and RSS 2.0 feeds carry no
+publisher and are not affected, and the server's own pages are right.
+Before the change that brought this in, a server's feed left the
+publisher out; now it prints a wrong one. The fix outputs the server's
+name in the feed's language.
+Since: 2025-09-09 · Basis: probe, 2026-12-07. <sup>f-ops1</sup>
 
 ### Retired
 
