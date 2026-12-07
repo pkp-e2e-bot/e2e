@@ -235,6 +235,13 @@ A version's cell reads `open` (the tip of the branch has the fault),
 version never had it) or `?`. A version is **resolved** when it reads
 fixed, gone or never.
 
+A version is judged by what a person meets there, not by which line
+of code fails. When the issue's steps end in the same failure on a
+version, it reads `open`, even when other code causes the failure
+there than on `main`. The Conclusion then names that code and says
+"another cause", because the fix for `main` will not carry over.
+`never` says the steps never ended in that failure on the version.
+
 | The bug is | It gets | Outcome |
 |---|---|---|
 | resolved on `main`, 3.5, 3.4 and 3.3 | no report; a close candidate | `close-candidate` |
@@ -251,7 +258,8 @@ fixed, gone or never.
   fixed the fault or removed the code. Nothing is walked for it. For
   the second row of the table the severity is the reads' own, by
   REPORT.md "Severity", from the code and the issue's account.
-- **The same fault** means the same cause, not the same screen. Before
+- **The same fault**, when asking whether a report already covers a
+  bug, means the same cause, not the same screen. Before
   a bug is called new, `docs/issues/` and the specs' registers are
   grepped for the class and method the reads name and for the
   symptom's words. When a report already covers it, that report's

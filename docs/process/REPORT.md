@@ -189,7 +189,11 @@ and does not show it, or has no such surface; "none" says no app does.
 checked" a version not looked at, with the reason in Evidence. A short
 bracket gives the one word a sub-item needs ("none (no Institutions
 page)", "OJS (on a subscription's IP ranges)"); anything longer goes in
-Evidence. Walked means the Steps were taken on that app and version, on
+Evidence. A version where the same Steps end in the same failure
+through other code shows the fault too: its sub-item names the apps
+with "(another cause)", and Evidence names the code that fails there,
+so the team sees that users of that version are hit and that the fix
+will not carry over. Walked means the Steps were taken on that app and version, on
 an install of the branch's tip freshly reset to its default dataset.
 
 `main` and 3.5 are walked: the kept script takes the same Steps on the
