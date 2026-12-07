@@ -694,6 +694,9 @@ one-line description under its heading (Rule 6). <sup>m</sup>
   Log. <sup>y</sup> <sup>td18</sup>
 - **Auto-added items** (Rule 26) email nobody and raise no Tasks row.
   <sup>af</sup>
+- **An upgraded site's tasks table.** A site upgraded from 3.5 tracks
+  its tasks by their start and close dates, as a fresh install does, but
+  keeps the old `status` column a fresh install lacks ⚠ [A37](#a37).
 
 ## Settings that modify behavior
 
@@ -1543,6 +1546,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A33](#a33) | A task's or discussion's History lists the lines one save writes within a second oldest first | 🐞 | low | issues (claude), 2026-10-09 — re-verified |
 | [A34](#a34) | An overdue task's "Edit" refuses every "Save" until its due date is moved to today or later | 🐞 | medium | issues (claude), 2026-10-09 — re-verified |
 | [A36](#a36) | A manager's reply after being taken off a discussion gets "An unexpected error has occurred" instead of the reason | 🐞 | low | issues (claude), 2026-10-09 — re-verified |
+| [A37](#a37) | A journal, press or server upgraded from 3.5 keeps the tasks table's old "status" column, which a fresh install does not have | 🐞 | low | — |
 | [OMP1](#omp1) | A press's discussion window lists an External Review reviewer as "Internal Reviewer" | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [OPS1](#ops1) | A preprint server's "Assign Editor" template has no text, and choosing it leaves the message box showing text "Save" ignores | 🐞 | low · crash: server | issues (claude), 2026-10-02 — re-verified |
 | [A12](#a12) | An hour after writing it, an Author or assistant can change nothing in their own discussion | ❓ | user-visible | — |
@@ -1975,6 +1979,21 @@ discussion.". On 3.5 the same reply is saved, because a reply there
 makes its writer a participant again.
 Basis: probe, 2026-10-09. <sup>[f-a36](#fn-a36)</sup>
 
+<a id="a37"></a>
+**A37 — An upgraded site keeps the tasks table's old "status" column** · 🐞 · low.
+A journal, press or preprint server upgraded from 3.5 keeps a `status`
+column (a `smallint`, not null, default 1) in the table that holds its
+tasks and discussions, which a fresh install does not have: the upgrade
+means to drop it, since a task is tracked by its start and close dates
+instead, but leaves it. Nothing on screen differs today, so no reader of
+these screens meets it; the upgraded and the fresh database simply have
+different shapes, and the next change that relies on the column's
+absence fails or behaves differently on upgraded sites only. An
+administrator can drop the column by hand. `ore` carries the same
+upgrade.
+Since: 2025-09-01 (pkp/pkp-lib#11699) · Basis: probe, 2026-11-09. <sup>[f-a37](#fn-a37)</sup>
+Report: refresh owed — filed 2026-12-04 as pkp-e2e#1172 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+
 ### OMP
 
 <a id="omp1"></a>
@@ -2369,6 +2388,22 @@ Issue report: [pkp-e2e#947](https://github.com/pkp/e2e/issues/947) ([docs/issues
 <a id="fn-a36"></a>
 **f-a36** — Note td23. `AddNote::rules()` (lib/pkp `api/v1/submissions/tasks/formRequests/AddNote.php`) checks `userId`, the signed-in user, with `Rule::exists('edit_task_participants', 'user_id')` for the task, so a manager-level user, whom the access policy admits without being a participant, is refused with 422 `{"userId":["The selected user id is invalid."]}`, a field the reply box has no place for, and the page shows its generic error.
 Issue report: [pkp-e2e#946](https://github.com/pkp/e2e/issues/946) ([docs/issues/U37-A36-taken-off-manager-reply-unexpected-error.md](../issues/U37-A36-taken-off-manager-reply-unexpected-error.md)).
+
+<a id="fn-a37"></a>
+**f-a37** — pkp/pkp-lib#11699, PR pkp/pkp-lib#11720 (lib/pkp
+`aff80d393e`): the 3.6 upgrade creates `edit_tasks` with `status`
+(`I10406_EditorialTasks`), then `I11702_ExtendTasks::up()` calls
+`$table->removeColumn('status')`, which only takes a column off the
+Blueprint's own list and issues no `ALTER TABLE … DROP COLUMN`; its
+`down()` has the same mistake for `date_started`, `date_closed` and
+`title`. The install migration (`SubmissionsMigration`) creates
+`edit_tasks` without `status`. Seen 2026-11-09 on the default datasets
+of 3.5 OJS, OMP and OPS upgraded to `main` on PostgreSQL
+(`checks/sync/pkp-lib-11699/check.sh <app> <n>`): the column present
+after the upgrade, absent on a fresh install of the same checkouts. Not
+in the suites: they run on fresh installs. From the housekeeping Lead of
+2026-11-09; open regression row in ci-triage.
+Issue report: [pkp-e2e#1172](https://github.com/pkp/e2e/issues/1172) ([docs/issues/2026-11-09-pkp-lib-11699.md](../issues/2026-11-09-pkp-lib-11699.md)).
 
 <a id="fn-omp1"></a>
 **f-omp1** — Note n: the reviewer group is the first of the press's two reviewer groups the database returns. Live-probed 2026-09-23 on OMP, two fresh presses: "External Reviewer" in one run's manager window, "Internal Reviewer" in others, the manager's, the Author's and the reviewer's windows differing; OJS prints "Reviewer".

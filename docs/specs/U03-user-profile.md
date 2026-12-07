@@ -275,7 +275,9 @@ types and what the boxes do belong to
      site-level request (Rule 3) is rejected the same way: its "reject"
      link shows the "Decline Invitation" page, and "Confirm Decline
      Invitation" discards the request and lands on the site-level
-     profile's Contact tab.
+     profile's Contact tab. A "reject" link mailed before the site's
+     upgrade, for a one-language journal on a two-language site, ends on
+     a blank page instead, the request still pending ⚠ [A28](#a28).
    - 6e. **Cancel.** The tab's "Cancel" discards the pending request without
      email: the notice disappears, "Email address" becomes editable again,
      showing the old address, and the emailed links stop working. The only feedback
@@ -1227,6 +1229,7 @@ unless its Basis line says otherwise.
 | [A20](#a20) | After a newcomer registers with an existing reviewing interest, accounts that save their Roles tab list it twice | 🐞 | low | issues (claude), 2026-10-15 — re-verified |
 | [A25](#a25) | After a password change, a page left open in another browser drops its next save or tab press instead of going to the Login page | 🐞 | medium · crash: script | issues (claude), 2026-10-15 — re-verified |
 | [A27](#a27) | An API request with a malformed key is refused with "{$error}" where the reason should be | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
+| [A28](#a28) | An email change's "reject" link mailed before the upgrade ends on a blank page, and the request stays pending | 🐞 | medium · crash: server | — |
 | [OPS2](#ops2) | A preprint server sends the email-change message but its emails list has no "Change Email Address Invitation" row to edit | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [OPS3](#ops3) | On a preprint server, saving the Profile's Roles tab erases the account's reviewing interests | 🐞 | low | issues (claude), 2026-10-15 — re-verified |
 | [A5](#a5) | The "role scheduled to begin" banner shows in any journal where the user has no role, even when the waiting role is elsewhere, and gives the earliest waiting date on the site | ❓ | minor | claim check (claude), 2026-10-14 — widened |
@@ -1603,6 +1606,23 @@ because of the following error: {$error}". "{$error}" stays as it is,
 where the reason should be, so the developer is not told what is wrong
 with the key.
 Since: 2023-10-13 (3 years) · Basis: probe, 2026-10-21. <sup>[f-a27](#fn-a27)</sup>
+
+<a id="a28"></a>
+**A28 — An email change's "reject" link mailed before the upgrade ends on a blank page** · 🐞 · medium · crash: server.
+A user with a role in a one-language journal on a site with two
+languages requested an email change on the journal's Contact tab before
+the site moved to the code of 2026-09-16 (3.5 sites: the release that
+carries its backport). After the upgrade they open the message's
+"reject" link: the "Decline Invitation" page opens, but "Confirm Decline
+Invitation" gives a blank page with no title and no text, and Profile ›
+Contact still shows the request pending. The user expected the request
+to be discarded and to land on their Contact tab (Rule 6d). They cannot
+reject the change from that message; it stays pending until it expires.
+A "reject" link mailed after the upgrade declines normally, so the fault
+ends when the old messages' links expire. The same change moved the
+landing of [A18](#a18).
+Since: 2026-09-16 (pkp/pkp-lib#13181) · Basis: probe, 2026-09-18 (OJS, OMP, OPS); 2026-09-25 (OJS). <sup>[f-a28](#fn-a28)</sup>
+Report: refresh owed — filed 2026-12-04 as pkp-e2e#1155 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
 
 ### OMP
 
@@ -3014,16 +3034,39 @@ Preprint Systems", the new address editable, with the toast "Your changes
 have been saved.". Passing the request's context id to `initialize()`, or falling back to
 the request's journal when the invitation has none, would restore the
 landing. The same change's other fault (a "reject" link mailed before
-the upgrade) has no state on a fresh install and is not in this spec; its
-issue report is
-[pkp-e2e#1155](https://github.com/pkp/e2e/issues/1155) ([docs/issues/2026-09-17-pkp-lib-13181.md](../issues/2026-09-17-pkp-lib-13181.md)).
-With the kept script's key `s4` it reproduced on 2026-09-17 on OJS
+the upgrade) is [A28](#a28) (note f-a28). With the kept script's key `s4`
+it reproduced on 2026-09-17 on OJS
 and on 2026-09-18 on OJS, OMP and OPS alike: the pending request's link
 opened in the old shape `{context}/invitation/decline?…` showed "Decline
 Invitation", and "Confirm Decline Invitation" POSTed
 `index/invitation/confirmDecline` 302 → GET
 `index/en/invitation/confirmDecline` 500, a blank page, the request still
 pending.
+
+<a id="fn-a28"></a>
+**f-a28** — pkp/pkp-lib#13181, PR pkp/pkp-lib#13341 (lib/pkp
+`4d9ec3cbd0`, 2026-09-16; on 3.5 pkp/pkp-lib#13264, `ac6b031624`):
+`InvitationActionRedirectController::declineHandle()` builds the decline
+form's address from `Invitation::getContextPath()`, and the email-change
+invitation is created without a journal (`BaseProfileForm::execute()`:
+`$invite->initialize($user->getId())`, note f-a18), so a link in the old
+shape `{journal}/invitation/decline?…` serves a form that posts to
+`index/invitation/confirmDecline?…`. The site has two languages, so the
+dispatcher answers that POST with a redirect inserting `/en/`; the
+browser follows with a GET, and `InvitationHandler::confirmDecline()`
+accepts only POST (`MethodNotAllowedHttpException`,
+`InvitationHandler.php:70`). Live-probed 2026-09-17 on OJS and 2026-09-18
+on OJS, OMP, OPS and 3.5 OJS (the kept script
+`shared/playwright/checks/sync/pkp-lib-13181/emailchange-links.js`, key
+`s4`; the old-shape link made by replacing `index` with the journal's
+path in a link the new code mailed): POST 302
+`index/invitation/confirmDecline` → GET 500
+`index/en/invitation/confirmDecline`, a blank page, the request still
+pending; the link as mailed declined and landed on the journal's Contact
+tab. Re-driven on OJS 2026-09-25. Not in the suites: no seed holds a
+request mailed before the upgrade, and the walk forges the old link's
+shape. Open regression row in ci-triage.
+Issue report: [pkp-e2e#1155](https://github.com/pkp/e2e/issues/1155) ([docs/issues/2026-09-17-pkp-lib-13181.md](../issues/2026-09-17-pkp-lib-13181.md)).
 
 <a id="fn-a19"></a>
 **f-a19** — `FormHandler.tinyMCEInitHandler_` (lib/pkp

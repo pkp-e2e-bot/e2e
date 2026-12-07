@@ -199,7 +199,9 @@ The Site Administrator's "Add User" (step 1) and "Edit User" windows
    room below, and moves sideways rather than past the window's edge, so
    every action stays in view on the last rows of the list. The button
    takes a click a few pixels around its "…" icon, and it stays
-   highlighted while its menu is open. <sup>q</sup>
+   highlighted while its menu is open. Escape closes the open menu and
+   puts the focus back on its button; Tab leaves it open with the focus
+   on its first action ⚠ [A22](#a22). <sup>q</sup>
 
 8. **"Edit".** It opens the user's roles page for this journal: the
    breadcrumb "Users & Roles / Invite user to take a role", an empty page
@@ -970,6 +972,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A17](#a17) | The Settings wizard's "Users" grid still lists a role the Site Administrator just removed | 🐞 | low | issues (claude), 2026-11-17 — re-verified |
 | [A19](#a19) | "Remove User" keeps a role that starts on a later date, and removing the user again fails | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [A21](#a21) | Site Administrator's "Merge user" on another Site Administrator hangs on "Confirm" with no message | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
+| [A22](#a22) | Tab in an open "…" menu does nothing: the menu stays open and the focus stays on its first action | 🐞 | low | — |
 | [OPS1](#ops1) | On a French preprint server the "Roles" column prints raw codes for two roles | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [A3](#a3) | A user removed from the journal stays in the list with no role | ❓ | minor | — |
 | [A8](#a8) | "Remove User" tells the user nothing, where "Remove Role" emails them | ❓ | minor | — |
@@ -1231,6 +1234,21 @@ ordinary accounts is not affected and still works. It needs a second
 Site Administrator. Released 3.5 sites meet it from 3.5.0-2 on (3.5.0-2
 to 3.5.0-5); 3.5.0-1 offered neither action on that row.
 Basis: probe, 2026-10-21. <sup>f-a21</sup>
+
+<a id="a22"></a>
+**A22 — Tab in an open "…" menu does nothing: the menu stays open** · 🐞 · low.
+A keyboard user on Settings › Users & Roles moves to a row's "…" button
+and presses Enter: the menu opens with the focus on "Edit". Pressing Tab
+to move on does nothing: the menu stays open and the focus stays on
+"Edit". Shift+Tab does the same. Before the menus moved to a new
+component library on 2026-10-27, Tab closed the menu and moved the focus
+to the next element. Escape still closes it and returns the focus to the
+"…" button, so the user is not trapped. Every "More Actions" menu of the
+back office behaves the same (participants, reviewers, files, galleys,
+the dashboard's bulk actions), in all three apps; this list is where it
+was walked.
+Since: 2026-10-27 (pkp/ui-library#1006, for pkp/pkp-lib#12647) · Basis: probe, 2026-10-27. <sup>f-a22</sup>
+Report: refresh owed — filed 2026-12-04 as pkp-e2e#1171 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
 
 ### OPS
 
@@ -2257,6 +2275,23 @@ acting Site Administrator `ADMINISTRATION_FULL` over the old account
 (note i), and the page shows nothing for that answer. Seen on `main`
 only.
 Issue report: [pkp-e2e#1052](https://github.com/pkp/e2e/issues/1052) ([docs/issues/U53-A21-merge-second-site-admin-hangs.md](../issues/U53-A21-merge-second-site-admin-hangs.md)).
+
+<a id="fn-f-a22"></a>
+**f-a22** — pkp/ui-library#1006 (`b44825b06f`, merged 2026-10-27, for
+pkp/pkp-lib#12647, `main` only) moved `DropdownActions.vue` from
+headlessui's `Menu` to reka-ui's `DropdownMenu` (note q). reka-ui 2.8.0's
+`Menu/MenuContentImpl.js` calls `event.preventDefault()` on a Tab keydown
+inside the menu's content; headlessui's `MenuItems` closed the menu on Tab
+and moved the focus past (or, with Shift, before) the button, and
+`DropdownActions.vue` adds no Tab handling of its own. Driven 2026-10-27 at
+the PR's heads `08dcec3c4b` and `f7a5fa9174` against the ui-library base
+`1f9fb95e`, OJS, OMP and OPS (`checks/sync/ui-library-1006/menu.js`, its
+`tab` leg): at the base Tab closed the menu and moved the focus on, at the
+heads the menu stayed open with the focus on "Edit"; Escape closed it on
+both. Found by the PR review and merged with it; the team's follow-up is
+pkp/pkp-lib#13634 (open): upgrade reka-ui to 2.10.1 or later. Open
+regression row in ci-triage.
+Issue report: [pkp-e2e#1171](https://github.com/pkp/e2e/issues/1171) ([docs/issues/2026-10-27-pkp-lib-12647.md](../issues/2026-10-27-pkp-lib-12647.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Seen 2026-09-04 (user-profile claim check K2), OPS French
