@@ -9,7 +9,7 @@
   - 3.4: none (code; the redirect is never empty there)
   - 3.3: none (code; the redirect is never empty there)
 - **Introduced** `pkp/pkp-lib#10023` for `pkp/pkp-lib#8333` · [11c9f223bf](https://github.com/pkp/pkp-lib/commit/11c9f223bfe318535d23cfb741829f4958925434) · 2024-07-11 · Jonas Raoni Soares da Silva (jonasraoni)
-- **Upstream** none found (2026-10-04)
+- **Upstream** `pkp/pkp-lib#13792` (open), the same fault for the Site Settings save; fix in PRs `pkp/pkp-lib#13923` (main) and `pkp/pkp-lib#13922` (stable-3_5_0), open, not yet merged
 - **Tracked in** spec U60 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

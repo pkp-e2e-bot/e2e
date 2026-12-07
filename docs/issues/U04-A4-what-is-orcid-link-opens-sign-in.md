@@ -9,7 +9,7 @@
   - 3.4: none (code; the ORCID Profile plugin's link opens the "What is ORCID?" page)
   - 3.3: none (code; the ORCID Profile plugin's link opens the "What is ORCID?" page)
 - **Introduced** `pkp/pkp-lib#10829` for `pkp/pkp-lib#10792` · [3f903cbaab](https://github.com/pkp/pkp-lib/commit/3f903cbaab83a9d6af9ce32d6a68ab7b370b9de3) · 2025-01-24 · Taslan Graham (taslangraham)
-- **Upstream** none found (2026-10-03)
+- **Upstream** `pkp/pkp-lib#13754` (open), the same fault
 - **Tracked in** spec U04 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
