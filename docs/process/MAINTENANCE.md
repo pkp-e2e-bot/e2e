@@ -895,6 +895,17 @@ torn down. The branches were cut from `main` on 2026-10-13 (ojs
 cherry-picks of fixes `main` gets. The ORE journals do not use
 DataCite, so a DataCite fix needs no port to `ore` (the maintainer,
 2026-12-07).
+No site upgrades from 3.5 to `ore` (the maintainer, 2026-12-07): a
+3.5 → `ore` upgrade is no path to walk or report, and a fault that
+shows only there is not relevant (pkp-e2e#1173). The upgrade that
+matters is `ore` → 3.6, ORE's move to the release. Both branches
+report version 3.6.0.0, and the 3.6 block of `upgrade.xml` runs only
+up to 3.5.9.9, so the upgrade tool runs none of it on ORE's database:
+a schema change `main` makes after the branch point reaches ORE only
+by a by-hand migration (as pkp/pkp-lib#13593 told ORE to run) or a
+later version's block. A port whose migration ORE must run by hand is
+read for that path: the migration safe to run on ORE's database as
+it stands, and its result the schema 3.6 expects.
 
 `ore` is a version with a folder, `lines/ore/` (`VERSIONS.md`): the OJS
 specs, tests, page objects, test library and seeding code as they
