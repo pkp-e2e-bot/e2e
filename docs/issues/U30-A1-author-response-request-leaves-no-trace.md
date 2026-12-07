@@ -1,48 +1,61 @@
-# Editors' "Author Response" table still reads "Ready to invite author" after the request was sent
+# Editors' "Author Response" table still reads "Ready To Invite Author" after the request was sent
 
-- **Severity** medium
-- **Effort** medium
+- **Severity** low
+- **Effort** small
 - **Kind** defect
 - **Affects**
   - main: OJS
-  - 3.5: none (no "Author Response" table)
-  - 3.4: none (code; no author response feature)
-  - 3.3: none (code; the same)
+  - 3.5: none (no author response to reviews)
+  - 3.4: none (read in the code: no author response to reviews)
+  - 3.3: none (read in the code: the same)
 - **Introduced** `pkp/ui-library#767` for `pkp/pkp-lib#12048` · [8d29739f](https://github.com/pkp/ui-library/commit/8d29739f60c4f2fd21417a8c68f74e42efed8cbf) · 2026-01-23 · Taslan A. Graham (taslangraham)
-- **Upstream** none found (2026-10-04)
+- **Upstream** `pkp/pkp-lib#13525` (open; fix in PR `pkp/ui-library#1023` with its strings in `pkp/pkp-lib#13588`, both open, not yet in main). That issue is wider: it also asks for status lines for the author and on the editorial dashboard (2026-12-07)
 - **Tracked in** spec U30 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a1)
-- **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
+- **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
+
+Update 2026-12-07: since `pkp/pkp-lib#13905` (merged 2026-12-04) the
+server refuses a second request, so the author is no longer emailed
+twice; the editors' table is unchanged.
 
 ## Summary
 
 After an editor sends the author a request for a response to the
 reviews ("Request Response", then "Submit Request"), the round's
-"Author Response" table still reads "Ready to invite author" / "Editor
+"Author Response" table still reads "Ready To Invite Author" / "Editor
 can now request the author's response.", and "Request Response" stays
-enabled. Nothing on the round shows that the author was asked.
+enabled.
 
 So another editor of the submission, or the same one later, reads the
-round as never asked and sends the request again. Each send emails the
-author once more.
+round as never asked and sends the request again. That second send ends
+in a dialog "Error" / "Unable to complete the intended action on
+resource.", which does not say the author was already asked. Nothing
+changes for the author, and the second editor's request page stays open
+behind the dialog.
 
 It holds on every review round from the first request until the author
 responds, on any journal whose editors use "Request Response"; no
 setting turns the feature on or off.
 
+The open pull request named under Upstream fixes the table and the
+button in full: its status cell and button match the fix below, which
+was tried on today's `main`. Merging it is the fix. What it leaves is the
+"Error" dialog, which an editor still meets when their request page was
+opened before another editor's request went out.
+
 ## Impact
 
-- **Lost** Nothing is stored wrong. The author receives the same request
-  once per send.
-- **Who** Editors and section editors who use "Request Response", and
-  the authors they ask.
-- **Way round** The submission's "Activity Log" lists each sent request
+- **Lost** Nothing. The author gets one request, one notification and
+  one email. The second editor's request page stays open behind the
+  dialog and clears nothing they typed; it just cannot be sent.
+- **Who** Editors and section editors who open "Request Response" on a
+  round whose author was already asked.
+- **Way round** The submission's "Activity Log" lists the sent request
   as "An email has been sent: Request For Author Response To Reviewer
   Feedback".
 
-Medium: the table tells every editor of the round that no request went
-out, so authors get duplicates, while another screen records it. It
-would be high if no screen recorded the request at all.
+Low: only the editors' status is wrong; the author is asked once and
+the refusal loses nothing.
 
 ## Steps to reproduce
 
@@ -52,7 +65,8 @@ Preconditions:
   Availability Models to Focus on Specific Water Management Systems", is
   in Review, round 1, with both reviews in (Aisla McCrae and Adela
   Gallego). Its author is `jnovak` (John Novak); `dbarnes` (Journal
-  editor) and `dbuskins` (Section editor) are assigned to it.
+  editor), `dbuskins` and `sberardo` (Section editors) are assigned to
+  it.
 - The install's mail goes to a local mail catcher (or the mail log), not
   out: the dataset's addresses are real `mailinator.com` ones.
 
@@ -61,8 +75,9 @@ Steps:
 1. Sign in as `dbarnes` and open submission 10. The workflow opens on
    Review, round 1.
 2. Read the "Author Response" table: the row "John Novak" reads "Ready
-   to invite author" / "Editor can now request the author's response.",
-   and "Request Response" is enabled.
+   To Invite Author" / "Editor can now request the author's response.",
+   and "Request Response" is enabled. (The page's text is "Ready to
+   invite author"; the cell's style capitalises each word.)
 3. Press "Request Response". On the page "Request Author Response", once
    "Message" has loaded, press "Submit Request".
 4. The dialog "Request for review response sent" opens. Press "View
@@ -70,146 +85,179 @@ Steps:
 5. Back on Review, round 1, read the "Author Response" table.
 6. Sign out, sign in as `dbuskins` and open submission 10. Read the
    "Author Response" table.
-7. Press "Request Response", then "Submit Request", then "View
-   Submission Summary". Read the table.
+7. Press "Request Response", then, once "Message" has loaded, "Submit
+   Request".
 8. Sign in as `jnovak` and open submission 10 from "My Submissions".
-   Read the "Notifications" list and the "Author Response" card.
+   On the submission's workflow page, read its "Notifications" list (the
+   emails sent to the author about this submission, not the bell in the
+   page header) and the "Author Response" card.
 9. In the mail catcher, open the mail to `jnovak@mailinator.com`.
 
 **Expected** At step 5 the row says that the author was asked to
-respond, and `dbuskins` sees the same at step 6 before deciding whether
-to send the request again.
+respond, and `dbuskins` sees the same at step 6, with "Request
+Response" greyed, since the server refuses a second request.
 
-**Observed** At steps 5, 6 and 7 the row reads, as before the request:
+**Observed** At steps 5 and 6 the row reads, as before the request:
 
 ```
-John Novak    Ready to invite author
+John Novak    Ready To Invite Author
               Editor can now request the author's response.
 ```
 
-and "Request Response" is enabled. `dbuskins`'s "Submit Request" at
-step 7 is accepted like the first and shows the same dialog. At step 8
-the "Notifications" list holds two rows "Request For Author Response To
-Reviewer Feedback", and the card reads "Author Response" / "Respond to
-Reviews" with "Submit Response". At step 9 the mailbox holds two emails
-"Request For Author Response To Reviewer Feedback".
+and "Request Response" is enabled. At step 7 the page "Request Author
+Response" opens with "John Novak" in "To" and the subject "Request For
+Author Response To Reviewer Feedback"; "Submit Request" is answered
+`409 {"error":"Unable to complete the intended action on resource."}`
+and opens the dialog:
+
+```
+Error
+Unable to complete the intended action on resource.
+[OK]
+```
+
+The request page stays open behind it, at the same address.
+
+At step 8 the "Notifications" list holds one row "Request For Author
+Response To Reviewer Feedback", and the card reads "Author Response" /
+"Respond to Reviews" with "Submit Response". At step 9 the mailbox
+holds one email "Request For Author Response To Reviewer Feedback".
 
 ## Cause
 
 The round does record the request. `PKPReviewController::requestAuthorResponse()`
 (lib/pkp `api/v1/reviews/PKPReviewController.php`) sends the email and
-then sets the review round setting `isAuthorResponseRequested` to true,
-and `PKP\submission\maps\Schema::getPropertyReviewRounds()` returns it
-with each round of the submission. The author's view reads it:
+then sets the review round settings `isAuthorResponseRequested` and,
+since `pkp/pkp-lib#13905`, `dateAuthorResponseRequested`;
+`PKP\submission\maps\Schema::getPropertyReviewRounds()` returns both
+with each round of the submission. The author's view reads the flag:
 `workflowConfigAuthorOJS.js` shows the "Author Response" card once
 `selectedReviewRound?.isAuthorResponseRequested` is set or the round is
 accepted or has revisions requested.
 
+The server now acts on the flag too. `RequestAuthorResponse::passedValidation()`
+(lib/pkp `api/v1/reviews/formRequests/RequestAuthorResponse.php`)
+answers 409 with `api.409.resourceActionConflict` whenever the flag is
+set or a response exists, before it checks that the reviews are in. The
+flag stays set after the author responds; only `deleteAuthorResponse()`
+clears it (and the date), so that a new request can go out.
+
 The editors' table never reads it. In lib/ui-library,
 `AuthorResponseRequestManagerCellStatus.vue` picks the "Response Status"
 cell from two store values only: `canRequestReviewRoundAuthorResponse`
-("Ready to invite author") and `reviewHasResponse` ("A response was
+("Ready To Invite Author") and `reviewHasResponse` ("A response was
 submitted by …"), with "Awaiting reviews" otherwise.
 `canRequestReviewRoundAuthorResponse` in
 `AuthorResponseRequestManagerStore.js` looks at the reviews (all in, or
 the minimum confirmed) and at whether a response exists, so it stays
-true after a request, and the cell has no state for "asked, no answer
-yet". `AuthorResponseRequestManagerActionButton.vue` enables "Request
-Response" on the same value.
+true after a request. `AuthorResponseRequestManagerActionButton.vue`
+enables "Request Response" on the same value, so the table offers a
+request the server will refuse.
 
-The server accepts a repeat: it refuses when the reviews are not ready
-(422) or a response exists (409), and otherwise a second "Submit
-Request" sends a second email. A repeat can be a fair reminder; the fault is that the
-editors cannot see that one already went out.
+The request page sends the 409 to `useFetch`, which keeps only 400 and
+422 as field errors and hands anything else to
+`openDialogNetworkError()`: the generic dialog "Error" with the
+server's text, which names no reason.
 
 Reach:
 
 - Every author row of the round reads the same cell, since the cell
-  reads the store, not the row (screen, one author on the dataset's
-  submission; code for several).
+  reads the store, not the row. The walk saw one author; the code gives
+  several the same status.
 - No other editorial screen shows the request: the flag is read only by
-  the author's card and the author's add-response check
-  (`AddResponse::passedValidation()`, which lets the author submit on a
-  round not yet accepted or in revisions requested) (code: lib/ui-library
-  `src`, and lib/pkp `classes` and `api`).
-- A press runs the same code but shows no "Author Response" table on its
-  review stages, and a preprint server has no review (code).
+  the author's card, the author's add-response check
+  (`AddResponse::passedValidation()`) and the refusal above.
+- The "Request Author Response" page itself
+  (`ReviewResponseHandler::requestAuthorResponse()`) renders whatever
+  the round's state, so a page opened before another editor's request
+  went out, or reached by its address, still ends in the same dialog.
 
 ## Proposed fix
 
-Give the cell the state the server already stores: the store exposes
-the flag, and the cell shows "Response requested" / "The author was
-asked to respond and has not responded yet." once a request went out
-and no response exists. An excerpt of
-[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/fix.diff),
-which also adds `isAuthorResponseRequested` to the store's `return`:
+Merge the open pull request named under Upstream, with its strings. Its
+store and status cell make exactly this change, and it is the whole fix
+for the table and the button: the store exposes the flag,
+`canRequestReviewRoundAuthorResponse` turns false once a request has
+been sent, and the cell shows "Response Requested" / "Request sent on
+{date}. Waiting for the author to respond."
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/fix.diff)
+is those lines alone, with the same string keys and texts, against
+today's `main`, for a team that wants this before the rest of that
+pull request. An excerpt:
 
 ```diff
- 		const reviewHasResponse = computed(
- 			() => !!reviewRound.value.authorResponse,
-+		);
-+
-+		const isAuthorResponseRequested = computed(
++		const isResponseRequested = computed(
 +			() => !!reviewRound.value.isAuthorResponseRequested,
- 		);
++		);
+ …
+ 			return (
+ 				!reviewHasResponse.value &&
++				!isResponseRequested.value &&
+ 				(passesMinimumReviewsCheck || areAllReviewAssignmentsCompleted)
+ 			);
+ …
+ 			reviewHasResponse,
++			isResponseRequested,
+ 			canRequestReviewRoundAuthorResponse,
 ```
 
 ```diff
--		<div v-if="store.canRequestReviewRoundAuthorResponse">
-+		<span v-if="store.reviewHasResponse" class="text-base-bold">
-+			…"A response was submitted by …", moved up unchanged…
-+		</span>
-+		<div v-else-if="store.isAuthorResponseRequested">
-+			<p class="text-base-bold capitalize">
-+				{{ t('editor.submission.reviewRound.authorResponse.requested') }}
+ 		</span>
++		<div v-else-if="store.isResponseRequested">
++			<p class="text-base-bold">
++				{{ t('editor.submission.reviewRound.authorResponse.responseRequested') }}
 +			</p>
 +			<p>
-+				{{ t('editor.submission.reviewRound.authorResponse.awaitingAuthor') }}
++				<span v-if="reviewRound.dateAuthorResponseRequested">
++					{{ t('editor.submission.reviewRound.authorResponse.requestSentOn', {
++						date: formatShortDate(reviewRound.dateAuthorResponseRequested),
++					}) }}
++				</span>
++				{{ t('editor.submission.reviewRound.authorResponse.awaitingResponse') }}
 +			</p>
 +		</div>
-+		<div v-else-if="store.canRequestReviewRoundAuthorResponse">
+ 		<span v-else>{{ t('submission.dashboard.view.awaitingReviews') }}</span>
 ```
 
-The response branch moves first because the flag stays true after a
-response, so "Response requested" must come after it. The two strings go
-into lib/pkp `locale/en/submission.po` beside
-`…authorResponse.readyToInvite`. "Request Response" stays enabled, so an
-editor who sees "Response requested" can still send the request again as
-a reminder, knowingly.
+The new branch sits after the response branch, because the flag stays
+set once the author responds.
 
-Tried on `main`: with the fix, the row reads "Response requested" / "The
-author was asked to respond and has not responded yet." at steps 5, 6
-and 7, for `dbarnes` and `dbuskins` alike. With and without the fix,
-submission 13 (reviews in, never asked) reads "Ready to invite author"
+Tried on `main`: with the fix, the row reads "Response Requested" /
+"Request sent on 2026-12-07. Waiting for the author to respond." with
+"Request Response" greyed at steps 5 and 6, for `dbarnes` and
+`dbuskins` alike, so step 7 cannot be taken. With and without the fix,
+submission 13 (reviews in, never asked) reads "Ready To Invite Author"
 with the button enabled, submission 7 (reviews outstanding) "Awaiting
 reviews" with it greyed, and submission 10, once asked and answered by
-`jnovak` through the card's "Submit Response", "A response was submitted
-by John Novak" with it greyed.
+`jnovak`, "A response was submitted by John Novak" with it greyed, and
+after `dbarnes` deletes that response "Ready To Invite Author" with it
+enabled again.
+
+What is left after that pull request: the refusal's text. Give
+`RequestAuthorResponse::passedValidation()` its own message for a
+request already sent (for example "A response has already been
+requested from the author."), so that an editor whose page was opened
+before another editor's request learns why. Not tried: the wording is
+the team's to choose.
 
 **Alternatives**
 
-- Disable "Request Response" once a request went out, and have
-  `requestAuthorResponse()` refuse a repeat with 409 as it does for an
-  existing response. That stops duplicates but leaves editors no way to
-  remind the author, so it is a product decision.
-- Relabel the button "Resend Request" once a request went out. It needs
-  one more string; it can go with the fix if the team wants a repeat to
-  read as deliberate.
+- Keep the button enabled as a reminder: the server now refuses a
+  second request, so this would need `pkp/pkp-lib#13905` undone, a
+  product decision.
 
 **What goes with it**
 
-- No API, stored data or plugin hook changes. Rounds already asked
-  before the fix carry the flag, so they show the new state at once.
-- The flag is never cleared, so after an editor deletes a response the
-  cell reads "Response requested" again. That matches the author's card,
-  which offers "Submit Response" again then.
-- The two new strings show as raw codes in French until translated, as
-  the feature's other strings do today.
+- No API, stored data or plugin hook changes. Rounds whose author was
+  sent a request before the fix carry the flag, so they show the new
+  state at once; those sent one before `pkp/pkp-lib#13905` have no
+  request date and show only "Waiting for the author to respond."
 - Test: a pkp-e2e check that after "Submit Request" the row reads
-  "Response requested".
+  "Response Requested" and "Request Response" is greyed.
 
-Medium: a few lines, but in two repos that land together (ui-library's
-store and status cell, pkp-lib's English strings), with an e2e check.
+Small: the table and button fix is already written in the open pull
+request; what is left is one message in lib/pkp's `RequestAuthorResponse`
+and `locale/en/api.po`, and the e2e check.
 
 ## Evidence
 
@@ -217,37 +265,24 @@ store and status cell, pkp-lib's English strings), with an e2e check.
   [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/walk.js)
   (helpers in
   [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/lib.js)):
-  `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs
-  shared/playwright/checks/issues/author-response-request-leaves-no-trace/walk.js`.
-  Its default mode takes the Steps and then reads the "Activity Log" as
-  `dbarnes`; `WALK_MODE=neighbour` reads the other states of the table:
-  submissions 13 and 7, and submission 10 after a request and the
-  author's response.
-  The Activity Log read (two rows "An email has been sent: Request For
-  Author Response To Reviewer Feedback", one by Daniel Barnes, one by
-  David Buskins) was taken on the run with the fix applied; the fix does
-  not touch the log.
-- Fix trial: `node bin/try-fix.js apply
-  shared/playwright/checks/issues/author-response-request-leaves-no-trace/fix.diff
-  ojs` (rebuilds the JavaScript), the dataset reloaded, the walk in both
-  modes, then `revert`; the other states read again without the fix.
-  It opens the workflow by its address
-  (`…/dashboard/editorial?workflowSubmissionId=10`, the author's
-  `…/dashboard/mySubmissions?workflowSubmissionId=10`) and counts the
-  mailbox by recipient, subject and the install's own address in the
-  email's link.
-- Tips walked: `main` OJS ff004d0973 (lib/pkp 987776cd04, lib/ui-library
-  64d67363); `stable-3_5_0` OJS c1cee76b95 (lib/pkp 771474347e,
-  lib/ui-library d4e01883). Dataset: pkp/datasets 566bb1f (2026-10-03),
-  PostgreSQL.
-- 3.5, walked: the Review, round 1 of submission 10 goes from
-  "Reviewers" straight to "Review Discussions", with no "Author Response"
-  table and no "Request Response"; lib/ui-library `stable-3_5_0` has no
-  `ReviewRoundResponseManager` and lib/pkp no `requestAuthorResponse()`.
-- Code read on 3.4 and 3.3 (lib/pkp `stable-3_4_0` 767353f4fe,
-  `stable-3_3_0` ac3fa73402; lib/ui-library ee684b34 and 96959f9e; OJS
-  d68934d0d1 and ac77c9fb35): no `api/v1/reviews` controller, no
-  `isAuthorResponseRequested`, no author response component.
+  `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/author-response-request-leaves-no-trace/walk.js`.
+  The default mode takes the Steps and reads the "Activity Log" (one
+  row "An email has been sent: Request For Author Response To Reviewer
+  Feedback", by Daniel Barnes); `WALK_MODE=neighbour` reads the other
+  table states the fix trial compares.
+- Fix trial: `fix.diff` beside the script, applied to OJS `main` with
+  the JavaScript rebuilt, the walk in both modes, then reverted and the
+  neighbour mode walked again.
+- Tips walked: `main` OJS 9e3ce0d0ef (lib/pkp 0b62383932, lib/ui-library
+  e5c1010d); `stable-3_5_0` OJS ee8eb496d5 (lib/pkp b02a51381d,
+  lib/ui-library 4c772110). Dataset: pkp/datasets 30f2f199
+  (2026-12-06), PostgreSQL.
+- 3.5 code: lib/ui-library has no `ReviewRoundResponseManager` and
+  lib/pkp no `isAuthorResponseRequested`. 3.4 and 3.3 code (lib/pkp
+  `stable-3_4_0` c0bff44f51, `stable-3_3_0` 1b0700cb7f; lib/ui-library
+  ab1cff85 and b5df2e8c; OJS 792fe5d38b and 51f4b53f37): no
+  `api/v1/reviews` controller, no `isAuthorResponseRequested`, no
+  author response component.
 - OMP and OPS, `main` (code): `workflowConfigEditorialOMP.js` and
   `workflowConfigEditorialOPS.js` never add
   `AuthorResponseRequestManager`; not walked.
@@ -255,16 +290,22 @@ store and status cell, pkp-lib's English strings), with an e2e check.
   on the status cell leads to 8d29739f, the commit that added both
   (`pkp/ui-library#767`); the server half is lib/pkp 3dff6a7b
   (`pkp/pkp-lib#12207`), which already stored the flag. Later changes to
-  the condition (`pkp/ui-library#778`, `#807` for `pkp/pkp-lib#12252`
-  and `#12307`) changed when a round is ready, not the request state.
-- Upstream search (pkp/pkp-lib, pkp/ui-library, pkp/ojs): author
-  response request, "Request Response" author, "Ready to invite author",
-  author response resend, "author response" requested status,
-  `isAuthorResponseRequested`, `canRequestReviewRoundAuthorResponse`.
-  `pkp/pkp-lib#12048` and `#12307` (both closed) designed and refined
-  when the button is enabled and do not mention the state after a
-  request; `pkp/ui-library#981` (open) only moves the author's card.
-- The status strings are quoted as the page holds them; the cell's CSS
-  shows the first line capitalised ("Ready To Invite Author").
+  the condition (`pkp/ui-library#778`, `#807`) changed when a round is
+  ready, not the request state; `pkp/pkp-lib#13905` (04cdcf19ae)
+  changed the server only.
+- The open pull request, read at head 096437ac: its store adds
+  `isResponseRequested` and `!isResponseRequested.value` in
+  `canRequestReviewRoundAuthorResponse`, its status cell adds the
+  "Response Requested" branch with the request date, and
+  `pkp/pkp-lib#13588` adds the same three keys and English texts as
+  `fix.diff`. It does not touch `RequestReviewRoundAuthorResponse.vue`
+  or the 409's message.
+- The page after the 409: the walk saw the "Request Author Response"
+  page under the "Error" dialog, at the same address. In
+  `RequestReviewRoundAuthorResponse.vue`, `submit()` leaves the
+  composer's data as it was when the request fails. Unverified on
+  screen: a message the editor typed themselves, since the walk sent
+  the template's text.
 - Not driven: a round with more than one assigned author; a request
-  under "Minimum Confirmed Reviews Required".
+  under "Minimum Confirmed Reviews Required"; two editors with the
+  request page open at once.

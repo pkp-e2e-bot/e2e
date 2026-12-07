@@ -850,7 +850,7 @@ an entry notes otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|------------------------------|------|--------|--------|
-| [A1](#a1) | Editors' "Author Response" table still reads "Ready to invite author" after the request was sent | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
+| [A1](#a1) | Editors' "Author Response" table still reads "Ready To Invite Author" after the request was sent | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A3](#a3) | A Funding coordinator is offered "Request Response" and "Delete" on "Author Response", then refused | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A7](#a7) | Author who uploads revisions first can no longer respond to the reviewers, as the decision email asks | 🐞 | medium | issues (claude), 2026-11-12 — re-verified |
 | [A13](#a13) | A "Delete" that removes no author response still cancels the round's open request | 🐞 | low | — |
@@ -862,23 +862,30 @@ an entry notes otherwise; the team settles them on spec review.
 ### All apps
 
 <a id="a1"></a>
-**A1 — Editors' "Author Response" table still reads "Ready to invite author" after the request was sent** · 🐞 · medium.
+**A1 — Editors' "Author Response" table still reads "Ready To Invite Author" after the request was sent** · 🐞 · low.
 After an editor sends the author a request for a response to the
 reviews ("Request Response", then "Submit Request"), the round's
-"Author Response" table still reads "Ready to invite author" / "Editor
+"Author Response" table still reads "Ready To Invite Author" / "Editor
 can now request the author's response.", and "Request Response" stays
-enabled. Nothing on the round shows that the author was asked.
+enabled.
 
 So another editor of the submission, or the same one later, reads the
 round as never asked and sends the request again. That second send ends
 in a dialog "Error" / "Unable to complete the intended action on
-resource.", which does not say the author was already asked.
+resource.", which does not say the author was already asked. Nothing
+changes for the author, and the second editor's request page stays open
+behind the dialog.
 
 It holds on every review round from the first request until the author
 responds, on any journal whose editors use "Request Response"; no
 setting turns the feature on or off.
-Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-a1</sup>
-Report: refresh owed — pkp/ojs#6130 with pkp/pkp-lib#13905 (`04cdcf19ae`, merged 2026-12-04; issue pkp/pkp-lib#13876) changed `PKPReviewController::requestAuthorResponse()` (a request while one stands is now refused, 409, with no second email; a response's delete clears `isAuthorResponseRequested`) and `PKP\submission\maps\Schema::getPropertyReviewRounds()` (the round's request data); the Steps' second send and the Cause need walking again (2026-12-04)
+
+The open pull request named under Upstream fixes the table and the
+button in full: its status cell and button match the fix below, which
+was tried on today's `main`. Merging it is the fix. What it leaves is the
+"Error" dialog, which an editor still meets when their request page was
+opened before another editor's request went out.
+Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-12-07. <sup>f-a1</sup>
 
 <a id="a2"></a>
 **A2 — Nobody is told when the response arrives** · ❓ · user-visible. The

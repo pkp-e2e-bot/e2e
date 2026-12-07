@@ -57,6 +57,12 @@ async function sendRequest(page, app, id, name) {
     const R = P();
     const table = new R.AuthorResponseTable(page);
     const req = new R.RequestAuthorResponsePage(page, app.contextPath);
+    if (await table.requestResponseButton().isDisabled()) {
+        // the state a fix brings: the button greyed, nothing to press
+        const out = {button: 'disabled', pressed: false};
+        if (name) record(name, {...out, screen: await screen(page)});
+        return out;
+    }
     await table.requestResponseButton().click();
     await req.heading().waitFor({timeout: T});
     for (let i = 0; i < 60; i++) {
@@ -76,12 +82,19 @@ async function sendRequest(page, app, id, name) {
     await req.submitRequestButton().click();
     const resp = await posted;
     out.post = resp ? resp.status() : null;
-    const dialog = req.sentDialog();
+    out.postBody = resp ? flat(await resp.text().catch(() => null), 300) : null;
+    // a refused request opens the generic "Error" dialog instead of the sent one (spec Rule 4a)
+    const dialog = out.post === 200 ? req.sentDialog() : req.errorDialog();
     await dialog.waitFor({timeout: T}).catch(() => {});
     out.dialog = flat(await dialog.innerText().catch(() => null), 400);
     if (name) record(name, {...out, screen: await screen(page)});
     const link = req.viewSubmissionSummaryLink();
-    if (await link.count()) {
+    if (out.post !== 200) {
+        // close the "Error" dialog and leave the page by its "Cancel", as a person would
+        await dialog.getByRole('button', {name: /OK|Close/}).first().click().catch(() => {});
+        await sleep(500);
+        await openEditorial(page, app, id);
+    } else if (await link.count()) {
         await link.click();
         await table.table().waitFor({timeout: T});
         for (let i = 0; i < 40; i++) {
@@ -132,10 +145,28 @@ async function submitResponse(page, authorName, text) {
     return {post: resp ? resp.status() : null};
 }
 
-/** The open workflow's "Activity Log": its rows that name the request email (the U27 walk's helper). */
+/** The open workflow's "Activity Log": its rows that name the request email. */
 async function requestLogRows(page, label) {
-    const rows = await require('../reviewer-response-erases-reminder-history/lib.js').activityLog(page, label);
+    const log = await require('../../../../../apps/omp/playwright/pages/ReviewerAssignmentPages.js').openActivityLog(page);
+    await idle(page);
+    const rows = (await log.getByRole('row').allInnerTexts()).map((r) => flat(r, 300)).filter(Boolean);
+    if (label) record(label, await screen(page));
+    await log.getByRole('button', {name: 'Close', exact: true}).first().click().catch(() => {});
+    await sleep(800);
     return rows.filter((r) => /Request For Author Response/i.test(r));
 }
 
-module.exports = {T, sleep, flat, openEditorial, readTable, sendRequest, authorView, submitResponse, requestLogRows};
+/** The editor's "…" › "Delete" › "OK" on the author's row; waits for the table to leave the response state. */
+async function deleteResponse(page, authorName, name) {
+    const table = new (P().AuthorResponseTable)(page);
+    await table.deleteResponse(authorName);
+    for (let i = 0; i < 60; i++) {
+        const t = flat(await table.statusCell(authorName).innerText().catch(() => ''));
+        if (t && !/response was submitted/i.test(t)) break;
+        await sleep(500);
+    }
+    await idle(page);
+    return readTable(page, name);
+}
+
+module.exports = {T, sleep, flat, openEditorial, readTable, sendRequest, authorView, submitResponse, requestLogRows, deleteResponse};

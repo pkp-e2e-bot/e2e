@@ -3,13 +3,16 @@
 // ready Review round and reads the "Author Response" table again; dbuskins, another editor of the
 // submission, reads the same table and sends a second request; the author jnovak reads the "Notifications"
 // list and the "Author Response" card; the author's mailbox is counted; dbarnes reads the "Activity Log". Run:
-//   PROBE_FEATURE=<dataset fleet feature> PROBE_AGENT=u30a node bin/probe.js ojs \
+//   PROBE_FEATURE=<dataset fleet feature> PROBE_AGENT=<id> node bin/probe.js ojs \
 //     shared/playwright/checks/issues/author-response-request-leaves-no-trace/walk.js
 // (`all` works too: a press shows no "Author Response" table and a preprint server has no review; both are skipped.)
 // WALK_MODE=neighbour runs only the neighbour check for a fix trial: submission 13 (ready, never asked) still
 // reads "Ready to invite author" with the button enabled; submission 7 (reviews outstanding) still reads
 // "Awaiting reviews" with the button greyed; on submission 10, after one request and the author's response,
-// the table reads "A response was submitted by John Novak" with the button greyed.
+// the table reads "A response was submitted by John Novak" with the button greyed, and once dbarnes deletes that
+// response ("…" › "Delete" › "OK") it reads "Ready to invite author" with the button enabled again.
+// Since pkp/pkp-lib#13905 the second "Submit Request" is refused (409) and opens the dialog "Error"; the step records
+// it. With a fix that greys "Request Response" once asked, the step records the greyed button instead of pressing.
 const {forEachApp, launch, signIn, signOut, record, note} = require('../../../probe');
 const K = require('./lib.js');
 
@@ -58,6 +61,8 @@ forEachApp(async (app) => {
             await K.openEditorial(page, app, c.ready);
             return K.readTable(page, 'nb-n5-table');
         });
+        // the editor deletes the response: the round's request is cleared with it (pkp/pkp-lib#13905)
+        await step('n6-after-delete', () => K.deleteResponse(page, c.author.name, 'nb-n6-table'));
         record('a1-neighbour', facts);
         return;
     }
