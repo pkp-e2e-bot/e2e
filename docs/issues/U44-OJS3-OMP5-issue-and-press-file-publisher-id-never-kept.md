@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OMP (code)
 - **Introduced** issues: `pkp/ojs#3162` for `pkp/pkp-lib#7129` · [88aaa6b49f](https://github.com/pkp/ojs/commit/88aaa6b49f818e53145bc0cfa5068542a7b2e1e7) · 2021-07-14 (merged 2021-08-31) · Erik Hanson (ewhanson); files: `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 (merged 2020-11-13) · Nate Wright (NateWr)
-- **Upstream** none found (2026-10-02)
+- **Upstream** `pkp/pkp-lib#13816` (open), the press file's half of this fault, which also asks to stop using the Publisher ID in OMP's file URLs
 - **Tracked in** spec U44 [OJS3](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#ojs3), [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
