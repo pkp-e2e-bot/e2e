@@ -1,0 +1,37 @@
+--- a/lib/pkp/pages/reviewer/PKPReviewerHandler.php
++++ b/lib/pkp/pages/reviewer/PKPReviewerHandler.php
+@@ -56,7 +56,7 @@
+         $this->setupTemplate($request);
+ 
+         $templateMgr = TemplateManager::getManager($request);
+-        $reviewStep = max($reviewAssignment->getStep(), 1);
++        $reviewStep = $this->getReviewStep($reviewAssignment);
+         $userStep = (int) $request->getUserVar('step');
+         $step = (int) (!empty($userStep) ? $userStep : $reviewStep);
+         if ($step > $reviewStep) {
+@@ -152,7 +152,7 @@
+ 
+         $this->setupTemplate($request);
+ 
+-        $reviewStep = max($reviewAssignment->getStep(), 1); // Get the current saved step from the DB
++        $reviewStep = $this->getReviewStep($reviewAssignment);
+         $userStep = (int) $request->getUserVar('step');
+         $step = (int) (!empty($userStep) ? $userStep : $reviewStep);
+         if ($step > $reviewStep) {
+@@ -179,6 +179,16 @@
+     }
+ 
+     /**
++     * The furthest step the reviewer may open: the step saved with the assignment, or every step
++     * once the review is completed, however it was completed (an editor completing it for the
++     * reviewer may have left the saved step below 4).
++     */
++    protected function getReviewStep(ReviewAssignment $reviewAssignment): int
++    {
++        return $reviewAssignment->getDateCompleted() ? 4 : max((int) $reviewAssignment->getStep(), 1);
++    }
++
++    /**
+      * Save a review step.
+      */
+     public function saveStep(array $args, PKPRequest $request): JSONMessage
