@@ -1,0 +1,11 @@
+--- a/lib/pkp/plugins/importexport/native/filter/PKPAuthorNativeXmlFilter.php
++++ b/lib/pkp/plugins/importexport/native/filter/PKPAuthorNativeXmlFilter.php
+@@ -121,7 +121,7 @@
+                 $allowedLocales = $submission->getPublicationLanguages($context->getSupportedSubmissionMetadataLocales());
+                 $this->createLocalizedNodes($doc, $rorAffiliationNode, 'name', $affiliation->getAffiliationName(null, $allowedLocales));
+                 $authorNode->appendChild($rorAffiliationNode);
+-            } elseif (!empty($affiliation->getName())) {
++            } elseif (count(array_filter($affiliation->getName() ?? [], fn ($name) => trim((string) $name) !== '')) > 0) {
+                 $affiliationNode = $doc->createElementNS($deployment->getNamespace(), 'affiliation');
+                 $this->createLocalizedNodes($doc, $affiliationNode, 'name', $affiliation->getName());
+                 $authorNode->appendChild($affiliationNode);
