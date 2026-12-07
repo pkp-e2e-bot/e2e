@@ -1,0 +1,73 @@
+--- a/lib/pkp/classes/user/Collector.php
++++ b/lib/pkp/classes/user/Collector.php
+@@ -82,6 +82,8 @@
+     public ?int $count = null;
+     public ?int $offset = null;
+     public UserUserGroupStatus $userUserGroupStatus = UserUserGroupStatus::STATUS_ACTIVE;
++    /** Whether the role status was set through filterByUserUserGroupStatus() */
++    protected bool $userUserGroupStatusIsSet = false;
+     public UserMastheadStatus $userMastheadStatus = UserMastheadStatus::STATUS_ALL;
+ 
+     /**
+@@ -295,6 +297,7 @@
+     public function filterByUserUserGroupStatus(UserUserGroupStatus $userUserGroupStatus): self
+     {
+         $this->userUserGroupStatus = $userUserGroupStatus;
++        $this->userUserGroupStatusIsSet = true;
+         return $this;
+     }
+ 
+@@ -509,9 +512,11 @@
+         }
+ 
+         $currentDateTime = Core::getCurrentDate();
+-        if ($this->status === self::STATUS_ALL) {
+-            $this->userUserGroupStatus = UserUserGroupStatus::STATUS_ALL;
+-        }
++        // STATUS_ALL is the account status (enabled and disabled accounts). Without a role status of its
++        // own, the query also keeps every assignment, ended ones included; a role status set is kept.
++        $userUserGroupStatus = $this->status === self::STATUS_ALL && !$this->userUserGroupStatusIsSet
++            ? UserUserGroupStatus::STATUS_ALL
++            : $this->userUserGroupStatus;
+ 
+         $subQuery = DB::table('user_user_groups as uug')
+             ->join('user_groups AS ug', 'uug.user_group_id', '=', 'ug.user_group_id')
+@@ -526,7 +531,7 @@
+             ->when($this->roleIds !== null, fn ($subQuery) => $subQuery->whereIn('ug.role_id', $this->roleIds))
+             ->when($this->contextIds !== null, fn ($subQuery) => $subQuery->whereIn(DB::raw('COALESCE(ug.context_id, 0)'), array_map(intval(...), $this->contextIds)))
+             ->when(
+-                $this->userUserGroupStatus === UserUserGroupStatus::STATUS_ACTIVE,
++                $userUserGroupStatus === UserUserGroupStatus::STATUS_ACTIVE,
+                 fn (Builder $subQuery) =>
+                 $subQuery->where(
+                     fn (Builder $subQuery) =>
+@@ -540,7 +545,7 @@
+                     )
+             )
+             ->when(
+-                $this->userUserGroupStatus === UserUserGroupStatus::STATUS_ENDED,
++                $userUserGroupStatus === UserUserGroupStatus::STATUS_ENDED,
+                 fn (Builder $subQuery) =>
+                 $subQuery->whereNotNull('uug.date_end')
+                     ->where('uug.date_end', '<=', $currentDateTime)
+--- a/lib/pkp/controllers/grid/settings/user/UserGridHandler.php
++++ b/lib/pkp/controllers/grid/settings/user/UserGridHandler.php
+@@ -44,6 +44,7 @@
+ use PKP\security\RoleDAO;
+ use PKP\security\Validation;
+ use PKP\user\User;
++use PKP\userGroup\relationships\enums\UserUserGroupStatus;
+ use PKP\userGroup\UserGroup;
+ use Psr\Log\LogLevel;
+ 
+@@ -228,7 +229,9 @@
+         $collector = Repo::user()->getCollector();
+         $collector->filterByStatus($collector::STATUS_ALL);
+         if ($filter['userGroup'] ?? false) {
+-            $collector->filterByUserGroupIds((array) $filter['userGroup']);
++            // A role chosen in the filter lists that role's current holders
++            $collector->filterByUserGroupIds((array) $filter['userGroup'])
++                ->filterByUserUserGroupStatus(UserUserGroupStatus::STATUS_ACTIVE);
+         }
+         if (!($filter['includeNoRole'] ?? false)) {
+             $collector->filterByContextIds([$context->getId()]);
