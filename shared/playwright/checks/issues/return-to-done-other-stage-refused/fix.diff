@@ -1,0 +1,25 @@
+--- a/lib/pkp/api/v1/submissions/PKPSubmissionController.php
++++ b/lib/pkp/api/v1/submissions/PKPSubmissionController.php
+@@ -71,6 +71,8 @@
+ use PKP\publication\PKPPublication;
+ use PKP\security\authorization\ContextAccessPolicy;
+ use PKP\security\authorization\DecisionWritePolicy;
++use PKP\security\authorization\internal\DecisionAllowedPolicy;
++use PKP\security\authorization\internal\DecisionTypeRequiredPolicy;
+ use PKP\security\authorization\internal\SubmissionCompletePolicy;
+ use PKP\security\authorization\PublicationAccessPolicy;
+ use PKP\security\authorization\PublicationWritePolicy;
+@@ -426,8 +428,12 @@
+         }
+ 
+         if ($actionName === 'returnToDone') {
++            // Not DecisionWritePolicy: its DecisionStageValidPolicy accepts the decision only at
++            // ReturnToDone::getStageId() (Production), while a submission returns from Done to the
++            // stage it was published from. returnToDone() checks the submission's eligibility.
+             $this->addPolicy(new SubmissionCompletePolicy($request, $args));
+-            $this->addPolicy(new DecisionWritePolicy($request, $args, Decision::RETURN_TO_DONE, $request->getUser()));
++            $this->addPolicy(new DecisionTypeRequiredPolicy($request, $args, Decision::RETURN_TO_DONE));
++            $this->addPolicy(new DecisionAllowedPolicy($request->getUser()));
+         }
+ 
+         if (in_array(
