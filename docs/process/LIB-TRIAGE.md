@@ -177,13 +177,21 @@ the issue's wording alone:
 
 - *bug*: the intended behaviour and where it is stated (the screen's
   text, the documentation, the change that built it, the earlier
-  release that did it), and the file and method where the code departs
-  from it;
+  release that did it, a team member's ruling in the feature's spec),
+  and the file and method where the code departs from it;
 - *not a bug*: what the code does on purpose, with the file and method,
   and what the issue asks for beyond that.
 
 A team member's own words in the issue's comments ("this is intended",
 "confirmed") weigh heavily as evidence and are quoted in the row.
+
+The readers also look the feature up in the campaign's specs
+(`docs/specs/`, found through `docs/tracking/FEATURE-MAP.md`): the code
+shows what the app does, and the spec says what the feature is for. A
+spec's rule is what the app does today, so it shows that a reported
+behaviour is real, not that it is intended; a register entry about the
+same behaviour, and above all a team member's "Reviewed" ruling under
+it, speak to intent.
 
 ## The two reads
 
