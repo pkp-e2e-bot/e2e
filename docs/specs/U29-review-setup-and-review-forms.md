@@ -1125,7 +1125,7 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A16](#a16) | A review form's choice question saves with no answer options: reviewers get nothing to pick, and a required one blocks the review | 🐞 | medium | issues (claude), 2026-12-01 — re-verified |
 | [A17](#a17) | A review form question's answer options are lost after a "Save" refused for an empty question | 🐞 | medium | issues (claude), 2026-12-01 — re-verified |
 | [A19](#a19) | A form "Title" change already dropped at "Form Items" is asked about again by the window's "Close" | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
-| [A21](#a21) | Saving a review form after another manager added one breaks the "Review Forms" list until a reload | 🐞 | low · crash: script | issues (claude), 2026-12-02 — re-verified |
+| [A21](#a21) | Saving, copying or (de)activating a review form after another manager added one breaks the "Review Forms" list | 🐞 | low · crash: script | issues (claude), 2026-12-07 — re-verified |
 | [A2](#a2) | A form in use can still be deactivated, although the activation confirmation promises it cannot | ❓ | minor | — |
 | [A3](#a3) | A deadline saved as 0 or left empty makes Add Reviewer preset three weeks for the response but four for the review | ❓ | minor | — |
 | [A4](#a4) | A reload on a "Review" side tab lands on "Submission" › "Disable Submissions", although the address names the side tab and a pressed "Submission" side tab survives a reload | ❓ | minor | — |
@@ -1391,27 +1391,23 @@ change, while "Cancel" closing without asking is what its name says.
 Basis: test run, 2026-11-30 (a press); code (a journal). <sup>f-a20</sup>
 
 <a id="a21"></a>
-**A21 — Saving a review form after another manager added one breaks the "Review Forms" list until a reload** · 🐞 · low · crash: script.
-A journal or press manager has Settings › Workflow › "Review" › "Review
-Forms" open while another manager, or the same one in another browser
-tab, creates a review form. Back on the first page, the manager opens a
-form's "Edit", changes its "Title" and presses "Save". The window closes
-with "Your changes have been saved." and the row shows the new title.
-Then the page's own script fails, with no error shown: the arrow before
-each form already listed no longer shows its "Edit", "Copy", "Preview"
-and "Delete", and the other manager's form is not listed.
-A form's "Active" tick on such a page, ticked or unticked, fails the
-same way, the change stored and shown. A "Copy" there lists the copy at
-the top with its own controls, while the arrow before every form listed
-earlier opens nothing and the copied form's "Edit", "Copy", "Preview"
-and "Delete" stay shown above the rows; after a reload the copy is at
-the bottom. "Create Review Form" and "Delete" do not fail, and neither
-does any save on a page opened after the last form was created. A
-"Create Review Form" also lists the other manager's form and makes every
-arrow open its controls again, while a "Delete" leaves that form
-unlisted until a reload.
-Basis: probe, 2026-12-02 (issue report walk); probe, 2026-12-04. <sup>f-a21</sup>
-Report: refresh owed — the fold of 2026-12-04 saw two listed forms both lose their controls, the "Active" tick fail both ways, and "Copy" list the copy at the top with its controls while the copied form's controls stay open above the rows (the copy at the bottom after a reload), all walked where the report's "Not walked" reads them in the code; and a "Create Review Form" on the broken page bring every form and its controls back, a second way round for Impact; the paths are `copyReviewForm()`, `activateReviewForm()`, `deactivateReviewForm()` and the whole-list redraw of `getDataChangedEvent()` the report's Reach names (2026-12-04)
+**A21 — Saving, copying or (de)activating a review form after another manager added one breaks the "Review Forms" list** · 🐞 · low · crash: script.
+A journal or press manager has Settings › Workflow › "Review" ›
+"Review Forms" open while another manager, or the same one in another
+browser tab, creates or copies a review form. Back on the first page, the
+manager saves a form's "Edit" window, ticks or unticks a form's
+"Active", or copies a form.
+The change is saved and "Your changes have been saved." shows, but
+then the page's own script fails, with no error shown. For every form
+that was listed before, pressing the arrow before it (its "Settings")
+no longer opens its "Edit", "Copy", "Preview" and "Delete" links, and
+the other manager's form is not listed. After a "Copy", the copy is
+listed first, and the links the manager opened to make the copy stay
+on screen on their own, above the first row.
+Nothing is lost. Reloading the page, or creating a form there with
+"Create Review Form", lists every form with its links again; going to
+another side tab and back does not.
+Basis: probe, 2026-12-07. <sup>f-a21</sup>
 
 ### OMP
 
