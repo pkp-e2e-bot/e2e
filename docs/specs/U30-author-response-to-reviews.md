@@ -853,7 +853,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A1](#a1) | Editors' "Author Response" table still reads "Ready To Invite Author" after the request was sent | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A3](#a3) | A Funding coordinator is offered "Request Response" and "Delete" on "Author Response", then refused | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A7](#a7) | Author who uploads revisions first can no longer respond to the reviewers, as the decision email asks | 🐞 | medium | issues (claude), 2026-11-12 — re-verified |
-| [A13](#a13) | A "Delete" that removes no author response still cancels the round's open request | 🐞 | low | — |
+| [A13](#a13) | A "Delete" that removes no author response still cancels the round's open request | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [OMP1](#omp1) | Press author's "Submit Author Response" email button opens a review round with nothing to respond in | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A2](#a2) | Nobody is told when the author's response arrives | ❓ | user-visible | — |
 | [A6](#a6) | Under a minimum, the request email says every review is in while one is still due | ❓ | minor | — |
@@ -962,24 +962,25 @@ request wherever it drops a declined one. Basis: code. <sup>f-a8</sup>
 
 <a id="a13"></a>
 **A13 — A "Delete" that removes no author response still cancels the round's open request** · 🐞 · low.
-A Journal Manager and the submission's Section Editor have the same
-round open, its "Author Response" table showing the author's response.
-The Journal Manager presses "…" › "Delete" › "OK", then sends a new
-request ("Request Response" › "Submit Request"), and the author's
-"Author Response" card comes back with "Submit Response". The Section
-Editor, whose table still shows the old response, presses "…" ›
-"Delete" › "OK" on it. That response is already gone, so nothing is
-deleted and nothing should change; instead the new request is
-cancelled, with no message.
+Since `pkp/pkp-lib#13905`, deleting an author's response to reviews
+also cancels the editor's request for one, so the editor can ask
+again. The delete cancels the request even when it removes nothing,
+such as a response another editor has already deleted.
 
-The author's card is gone although their "Notifications" list holds
-both request emails, so they cannot answer the request just sent. Both
-editors' tables then read "Ready to invite author", as they do while a
-request stands [A1](#a1), so neither editor can tell the request was
-cancelled. Only a further request brings the card back, and it sends
-the author a third request email.
-Since: 2026-12-03 · Basis: probe, 2026-12-04. <sup>f-a13</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1153 from a regression report the sync wrote before regressions went through "Issue reports": re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; its assignee has not been asked for a ruling yet, so its link is posted with the tags once it is re-verified (sync loop step 5) (2026-12-04)
+Two editors work on the same round. Editor A deletes the author's
+response and sends a new request, and the author's submission page
+shows the "Author Response" card again. Editor B's page was loaded
+before A's delete and still shows the old response. B presses
+"Delete" on it. Nothing is deleted and no message appears, but A's
+new request is cancelled.
+
+The author has the new request e-mail. Their submission page no longer
+shows the "Author Response" card, and the e-mail's "Submit Author
+Response" button opens the review stage without the response form, so
+they cannot answer.
+Each editor's "Author Response" table then reads "Ready To Invite Author",
+as it does while a request stands ([A1](#a1)).
+Since: 2026-12-03 · Basis: probe, 2026-12-07. <sup>f-a13</sup>
 
 ### OMP
 
