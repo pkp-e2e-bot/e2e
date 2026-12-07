@@ -94,8 +94,8 @@ The checkouts are **self-contained clones inside this repo** (gitignored),
 provisioned by `npm run fetch-apps` (`bin/fetch-apps.js`) from the pkp
 remotes' `main`. The pkp remote is named `upstream` with its push URL
 disabled, submodule push URLs included; the `jardakotesovec` fork is
-`origin` and the push default, so a branch, rarely needed, can only go to
-the fork (RUNBOOK step 10). `fetch-apps --update` moves
+`origin`, which the VM's token cannot push to, so an app-side draft leaves
+as a `git format-patch` file (RUNBOOK step 10). `fetch-apps --update` moves
 an existing checkout to the current upstream `main` and rebuilds the UI
 bundle (`js/build.js`) when `lib/ui-library` moved; a bundle older than the
 submodule makes retired UI defects reappear.
@@ -1053,7 +1053,7 @@ to spot: seeding succeeds and the browser step dies.
   | `PLAYWRIGHT_CPU_THROTTLE=<n>` | Runs every page's main thread n times slower (Chromium only). A short probe at 6 reproduces a loaded CI runner's jank; a long scenario at 2–4 only runs into its own timeouts. |
   | `PLAYWRIGHT_RAF_HOLD_MS=<ms>` | Defers every `requestAnimationFrame` callback, for a race in the frame or two after a click, which the throttle and `--trace on` both hide. |
   | `PLAYWRIGHT_HOLD_URL=<regex>` with `PLAYWRIGHT_HOLD_MS=<ms>` | Holds every request whose address matches before it goes out. |
-  | `PLAYWRIGHT_IFRAME_HOLD=<regex>` with `PLAYWRIGHT_IFRAME_HOLD_MS=<ms>` | Hands every "load" listener of an iframe whose id matches its event that much later, so one TinyMCE editor finishes its set-up after the others (`-fr_CA-` for a legacy form's second language). |
+  | `PLAYWRIGHT_IFRAME_HOLD=<regex>` with `PLAYWRIGHT_IFRAME_HOLD_MS=<ms>` | Hands every "load" listener of an iframe whose id matches its event that much later, so one TinyMCE editor finishes its set-up after the others (`-fr_CA-` for a legacy form's second language). A window closed inside the hold logs the hold's own page error, "Cannot set properties of null (setting 'disabled')" (stack frame `<anonymous>`), not the app's. |
   | `PLAYWRIGHT_LEVER=<module>` | Calls that module's export (`async (context) => {}`) with every context, in every worker: a lever placed relative to the test's own actions, without editing a test. |
 
 - `TEST_API_KEY`: enables and gates `/api/v1/_test/*`. The namespace answers

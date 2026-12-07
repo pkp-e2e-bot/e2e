@@ -15,7 +15,7 @@
  *   node bin/plugin-sandbox.js up|logs|down|status <review>
  *   node bin/plugin-sandbox.js snapshot <review> <label>
  *   node bin/plugin-sandbox.js diff <review> <from> <to>
- *   node bin/plugin-sandbox.js show <review> <file>   (dns.log, requests.log, php-error.log, db.log, upgrade.log, snapshots/<label>/<file>)
+ *   node bin/plugin-sandbox.js show <review> <file>   (dns.log, requests.log, php-error.log, db.log, upgrade.log, snapshots/<label>/<file>; a log as the last `logs` copied it, so run `logs` before each read)
  *   node bin/plugin-sandbox.js egress <review>
  *   node bin/plugin-sandbox.js php <review> <args>…
  *   node bin/plugin-sandbox.js sql <review> "<one SQL statement>"   (as the app's own role: rows as TSV, or the error)

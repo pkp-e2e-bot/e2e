@@ -612,7 +612,9 @@ no cleanup fixture.
   (`publication_12_issue`; a bare `publication_issue` falls back to
   "Title & Abstract" without an error), and a decision or participant
   step on OPS passes the stage key (`workflow_5`). `WorkflowPage` takes
-  the key. A preprint server heads the publication pages "Preprint: …"
+  the key. The side menu repeats each version's pages under the same
+  labels, so a press by label (`.last()`) opens the newest version's: an
+  earlier version's page is opened by its key. A preprint server heads the publication pages "Preprint: …"
   where a journal or press reads "Publication: …". On stable-3_5_0 a
   publication key is rewritten to the stage view, so a 3.5 walk presses
   the menu entry instead.
