@@ -9,6 +9,7 @@
  *
  * Usage (PKP_CONFIG_FILE in the environment, as the fleet's server has it):
  *   php cli-request.php '<json>'   json: {root, method, path, query?, post?, cookies?, host?}
+ *   (post: an object, or a urlencoded body string)
  * Called by i07a.js (cliRequest()); never run against a checkout another session is changing.
  */
 $spec = json_decode($argv[1] ?? '{}', true);
@@ -29,7 +30,11 @@ $_SERVER['QUERY_STRING'] = $query;
 $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
 $_SERVER['HTTP_USER_AGENT'] = 'i07a-cli';
 parse_str($query, $_GET);
+// post: an object, or the urlencoded body the form sends (parsed as PHP parses one: `a[n]=…`)
 $_POST = $spec['post'] ?? [];
+if (is_string($_POST)) {
+    parse_str($_POST, $_POST);
+}
 $_COOKIE = $spec['cookies'] ?? [];
 $_REQUEST = array_merge($_GET, $_POST);
 if ($_COOKIE) {

@@ -71,6 +71,25 @@ function build(app) {
     execFileSync('npm', ['run', 'build'], {cwd: app.root, stdio: ['ignore', 'ignore', 'inherit'], env});
 }
 
+// pkp-lib's EventServiceProvider caches the discovered listener map for a day
+// under this key in the app's file store (cache/opcache, a dataset fleet's
+// cache/opcache-ds<n>), where Laravel names the entry by the key's sha1.
+const EVENT_CACHE_KEY = 'PKP\\core\\EventServiceProvider::getCacheKey1 day';
+
+/**
+ * Remove the cached listener map from every file store of the checkout, so a
+ * listener method a fix adds or takes out is heard on the next request, and
+ * no fleet keeps a map naming a method the revert removed.
+ */
+function clearEventCache(root) {
+    const hash = crypto.createHash('sha1').update(EVENT_CACHE_KEY).digest('hex');
+    const cacheDir = path.join(root, 'cache');
+    if (!fs.existsSync(cacheDir)) return;
+    for (const store of fs.readdirSync(cacheDir).filter((d) => d.startsWith('opcache'))) {
+        fs.rmSync(path.join(cacheDir, store, hash.slice(0, 2), hash.slice(2, 4), hash), {force: true});
+    }
+}
+
 /**
  * PHP's opcache rechecks a file two seconds after it last looked, so a
  * request sent right after a patch can still run the old code. Wait that
@@ -104,6 +123,7 @@ function apply(diffPath, apps) {
         execFileSync('patch', ['-p1', '--forward', '-s', '--no-backup-if-mismatch', '-d', app.root, '-i', diffAbs], {stdio: 'inherit'});
         const after = Object.fromEntries(files.map((f) => [f, sha(path.join(app.root, f))]));
         fs.writeFileSync(marker, JSON.stringify({diff: diffAbs, files, before, after, line: app.line || 'main', appliedAt: new Date().toISOString()}, null, 2));
+        clearEventCache(app.root);
         if (needsBuild(files)) {
             build(app);
         }
@@ -157,6 +177,7 @@ function revert(apps, diffPath = null) {
             }
         }
         fs.unlinkSync(marker);
+        clearEventCache(app.root);
         if (needsBuild(rec.files)) {
             build(app);
         }

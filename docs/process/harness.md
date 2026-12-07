@@ -428,7 +428,9 @@ node bin/try-fix.js status [ojs] [omp] [ops]    # exits 1 while a named app (def
   code while it is applied: one fix at a time, under the slot's lock on
   the app checkouts (`bin/app-lock.sh`, MAINTENANCE "Issue reports" step
   3). No server restart is needed: `try-fix` waits out opcache's 2 s
-  revalidation before it returns.
+  revalidation before it returns, and it drops the listener map pkp-lib
+  caches for a day in every `cache/opcache*`, so a listener method a fix
+  adds or removes is heard on the next request.
 - A fix to install-time data (a `registry/` file: email or task
   templates) does not show on a loaded dataset: replay its install step
   under the fleet's `PKP_CONFIG_FILE`
@@ -460,7 +462,7 @@ roles, submissions), generated from the dumps. Opt-in: the suites, CI,
 npm run fetch-datasets [-- --update]                     # checkouts/datasets/: main + stable-3_5_0, pgsql only
 npm run fetch-datasets -- --line stable-3_4_0 [--line stable-3_3_0]   # add an old line's dumps (kept on later --update)
 npm run fleet-prep -- --feature issues --dataset --reset            # main: load, then the server; .reports/issues/fleet.json
-#   a number another feature prepared last (under 4 h ago) is refused: take another, or --take once its agent is done
+#   a number another feature prepared last (under 4 h ago) is refused, naming the free ones; or --take once its agent is done
 PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-3_5 --dataset --reset
 PROBE_FEATURE=issues PROBE_AGENT=ir1 node bin/probe.js all my-walk.js   # fleet.json says dataset: the script drives it
 npm run reset:ojs -- --dataset [n]                      # reload one app's dataset fleet (no server start)
@@ -876,8 +878,14 @@ Mailpit and API key. Only Postgres, the cores and `origin` are shared.
   PHP warnings); the probe servers' is `server-<port>-probe.log` beside it,
   a dataset fleet's `server-<port>-ds<n>.log`.
   Look there when debugging server-side errors (a 500 a probe's traffic
-  shows); it carries only the request line of a 500 (`[500]: POST …`),
-  whose exception sits in the app's own log under the fleet's files dir,
+  shows). The servers keep the CLI php.ini's error_reporting, on the VM
+  `E_ALL & ~E_DEPRECATED`, so a deprecation outside a Smarty render
+  never reaches the log (the plugin sandbox reports it): replay the
+  request in the CLI with E_ALL through
+  `shared/playwright/checks/U01/I07A/cli-request.php` (a JSON spec,
+  usage in its header). The log carries only the request line of a 500
+  (`[500]: POST …`), whose exception sits in the app's own log under
+  the fleet's files dir,
   `logs/app-<date>.log` (`checkouts/files/<app>-test/` on `main`), where
   the ORCID log (`OrcidManager`) and the queued jobs write too; a
   dataset fleet's config logs to `errorlog`, so its exceptions are in its

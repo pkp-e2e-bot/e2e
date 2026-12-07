@@ -132,19 +132,22 @@ const lineName = process.env.PKP_E2E_LINE && process.env.PKP_E2E_LINE !== 'main'
 // --take says its agent is done.
 if (dataset && reset && !take) {
     const reports = path.join(REPO_ROOT, '.reports');
-    let last = null;
+    // The feature that prepared each number last on this line.
+    const lastBy = {};
     for (const other of fs.readdirSync(reports)) {
         const file = path.join(reports, other, 'fleet.json');
         let held;
         try { held = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { continue; }
-        if (held.dataset !== dataset || (held.line || 'main') !== lineName) continue;
+        if (!held.dataset || (held.line || 'main') !== lineName) continue;
         const mtime = fs.statSync(file).mtimeMs;
-        if (!last || mtime > last.mtime) last = {other, mtime};
+        if (!lastBy[held.dataset] || mtime > lastBy[held.dataset].mtime) lastBy[held.dataset] = {other, mtime};
     }
-    const age = last ? (Date.now() - last.mtime) / 60000 : Infinity;
-    if (last && last.other !== feature && age < 240) {
-        console.error(`fleet-prep: dataset fleet ${dataset} (${lineName}) was last prepared for ${last.other} ${Math.round(age)} min ago; ` +
-            'take another number (1-9), or --take once its agent is done');
+    const heldByOther = (n) => lastBy[n] && lastBy[n].other !== feature && (Date.now() - lastBy[n].mtime) / 60000 < 240;
+    if (heldByOther(dataset)) {
+        const last = lastBy[dataset];
+        const free = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => !heldByOther(n));
+        console.error(`fleet-prep: dataset fleet ${dataset} (${lineName}) was last prepared for ${last.other} ${Math.round((Date.now() - last.mtime) / 60000)} min ago; ` +
+            `take a free number (${free.length ? free.join(', ') : 'none: every one was prepared for another feature under 4 h ago'}), or --take once its agent is done`);
         process.exit(1);
     }
 }

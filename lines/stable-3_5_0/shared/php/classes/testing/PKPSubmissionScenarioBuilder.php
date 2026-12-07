@@ -1138,8 +1138,9 @@ abstract class PKPSubmissionScenarioBuilder
                 Repo::publication()->publish($publication, false);
 
                 $submission = Repo::submission()->get($submission->getId());
+                // 3.5's updateStatus() re-derives the current publication too
+                // (main split it out into updateCurrentPublication()).
                 Repo::submission()->updateStatus($submission);
-                Repo::submission()->updateCurrentPublication($submission);
                 $this->afterPublish($context, $submissionId, $publishOverlayPlan);
             }
 

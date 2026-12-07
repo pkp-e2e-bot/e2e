@@ -79,7 +79,8 @@ if (fs.existsSync(cacheDir)) {
     console.log(`reset: clearing the app's data caches under ${cacheDir}`);
     for (const dir of [storeDir, path.join(cacheDir, '_db')]) {
         if (fs.existsSync(dir)) {
-            for (const entry of fs.readdirSync(dir)) {
+            // cache/_db/.gitignore is tracked in the app's repo: a checkout stays clean.
+            for (const entry of fs.readdirSync(dir).filter((e) => e !== '.gitignore')) {
                 fs.rmSync(path.join(dir, entry), {recursive: true, force: true});
             }
         }

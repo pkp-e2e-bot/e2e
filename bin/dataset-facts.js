@@ -130,9 +130,13 @@ function readFacts(name, line) {
         const people = (roles, withRole = false) => `(SELECT string_agg(DISTINCT u.username${mark(withRole)}, ', ') FROM stage_assignments sa
             JOIN users u ON u.user_id = sa.user_id JOIN user_groups ug ON ug.user_group_id = sa.user_group_id
             WHERE sa.submission_id = s.submission_id AND ug.role_id IN (${roles}))`;
+        // The title as the public pages show it: prefix, title and subtitle of the current publication.
+        const part = (key) => `(SELECT x.setting_value FROM publication_settings x WHERE x.publication_id = ps.publication_id
+            AND x.locale = ps.locale AND x.setting_name = '${key}')`;
         const submissions = q(`
             SELECT s.submission_id, s.stage_id, s.status, s.submission_progress,
-                (SELECT setting_value FROM publication_settings ps WHERE ps.publication_id = s.current_publication_id
+                (SELECT trim(coalesce(${part('prefix')}, '') || ' ' || ps.setting_value) || coalesce(': ' || nullif(${part('subtitle')}, ''), '')
+                    FROM publication_settings ps WHERE ps.publication_id = s.current_publication_id
                     AND ps.setting_name = 'title' AND ps.setting_value <> '' ORDER BY (ps.locale = s.locale) DESC, ps.locale LIMIT 1),
                 (SELECT count(*) FROM publications p WHERE p.submission_id = s.submission_id),
                 coalesce(${people('16, 17')}, ''), coalesce(${people('65536')}, ''), coalesce(${people('4097', true)}, ''),
