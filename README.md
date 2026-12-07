@@ -1,5 +1,15 @@
 # pkp-e2e
 
+> **The issues here are reports written by AI agents.** The e2e campaign
+> files what its tests and walks of OJS, OMP and OPS find, and the PKP team
+> works through them here. This is not the place to report a bug yourself.
+>
+> **Found a bug? Please report it in
+> [pkp/pkp-lib](https://github.com/pkp/pkp-lib/issues), as usual.** Do so even
+> when an issue here already describes it: a report from a person tells us
+> the problem matters to someone, and brings our attention to it. A link to
+> the issue here is welcome.
+
 Playwright e2e suites, seeding harness, product specs and process docs for
 **OJS, OMP and OPS** — everything the e2e campaign produces, in one repo, so
 nothing test-related lives on (or ships from) the application repositories.
