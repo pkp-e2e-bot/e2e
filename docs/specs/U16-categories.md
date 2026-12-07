@@ -1086,7 +1086,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A22](#a22) | The picture address of a category with no picture never finishes loading | 🐞 | low · crash: server | issues (claude), 2026-11-10 — re-verified |
 | [A23](#a23) | A category page number typed past the last page opens an empty page instead of "404 Not Found" | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A24](#a24) | A damaged PNG as a category's "Cover Image" fails "Save" halfway, with "An unexpected error has occurred"; a new category is saved without the picture | 🐞 | medium · crash: server | — |
-| [A25](#a25) | A category's picture is stored as a file with no ending ("8-category", not "8-category.png"), and the full-size picture is offered under that name | 🐞 | minor | — |
+| [A25](#a25) | A manager's category picture is stored as a file with no extension | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A26](#a26) | On MySQL and MariaDB, a category with no name in the reader's language heads every category list {OJS OMP OPS} | 🐞 | low | issues (claude), 2026-11-16 — re-verified |
 | [A27](#a27) | A category's page keeps listing an article whose current version left the category | 🐞 | user-visible | — |
 | [OMP2](#omp2) | A press's "Browse" block lists sub-categories in one alphabetical run, not under their parents | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1382,21 +1382,20 @@ the same cause ([Sections](U17-sections.md#omp10), its OMP10).
 Basis: probe, 2026-10-13. <sup>f-a24</sup>
 
 <a id="a25"></a>
-**A25 — A category's picture is stored as a file with no ending** · 🐞 · minor.
-A manager gives a category a "Cover Image", a PNG for one, and saves:
-"Category saved". The picture is kept as a file whose name has no
-ending, "8-category" for one, where until 2026-10-16 it was kept as
-"8-category.png". Nothing on
-screen is lost: "Edit Category" previews the picture, and a journal's
-and a preprint server's category page shows its small copy, which keeps
-its ending. But the full-size picture's address offers it under the
-name with no ending, so a visitor who saves it gets a file that their
-computer may not open as a picture. The change meant to check uploaded
-pictures, not to rename them: regression, not choice. That is `main`
-only; 3.5 saves categories through another window, which keeps the
-ending.
-Since: 2026-10-16 (pkp/pkp-lib#13512) · Basis: probe, 2026-10-19. <sup>f-a25</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1167 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**A25 — A manager's category picture is stored as a file with no extension** · 🐞 · low.
+A manager gives a category a "Cover Image" and saves it. The picture
+is stored as a file whose name has no extension: `5-category` instead
+of `5-category.png`, as it was stored until 2026-10-16. This happens
+to every picture given or replaced since then, JPEG, PNG or GIF.
+The full-size picture's address sends the file under that name, so a
+visitor who saves it gets a file without `.png`, which their computer
+may not open as a picture. No page links to that address, and nothing
+on screen breaks: "Edit Category" previews the picture, and the
+category page shows its small copy, which keeps its extension.
+The change meant to check uploaded pictures, not to rename them:
+regression, not choice. That is `main` only; 3.5 saves categories
+through another window, which keeps the ending.
+Since: 2026-10-16 (pkp/pkp-lib#13512) · Basis: probe, 2026-12-07. <sup>f-a25</sup>
 
 <a id="a26"></a>
 **A26 — On MySQL and MariaDB, a category with no name in the reader's language heads every category list** {OJS OMP OPS} · 🐞 · low.

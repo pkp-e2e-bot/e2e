@@ -1,0 +1,20 @@
+--- a/lib/pkp/api/v1/categories/CategoryCategoryController.php
++++ b/lib/pkp/api/v1/categories/CategoryCategoryController.php
+@@ -196,8 +196,15 @@
+             $thumbnail = $this->generateThumbnail($temporaryFile, $context, $categoryId);
+             $filenameBase = $categoryId . '-category';
+             $originalFileName = $temporaryFile->getOriginalFileName();
+-            // Moves the temporary file to the public directory
+-            $fileName = app()->get('context')->moveTemporaryFile($context, $temporaryFile, $filenameBase, $user);
++            // Moves the temporary file to the public directory, named with the picture's extension
++            // (Repository::validate() has checked that it is a JPEG, PNG or GIF picture)
++            $fileName = app()->get('context')->moveTemporaryFile(
++                $context,
++                $temporaryFile,
++                $filenameBase,
++                $user,
++                extension: $temporaryFileManager->getImageExtension($temporaryFile->getFileType())
++            );
+             $imageData = [
+                 'name' => $originalFileName,
+                 'thumbnailName' => $thumbnail['thumbnailName'],
