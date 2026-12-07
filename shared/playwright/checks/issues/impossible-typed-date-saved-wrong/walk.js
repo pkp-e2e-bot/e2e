@@ -17,15 +17,13 @@
 //     a valid "2021-03-04" saves and comes back; an emptied box saves empty;
 //     after "2026-99-99", a day picked in the calendar saves that day.
 //
-// Reset first:  npm run fleet-prep -- --feature issues-ir17 --dataset 7 --reset
-// Run (main):   ONLY=ojs,omp PROBE_FEATURE=issues-ir17 PROBE_AGENT=ir17 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js [neighbour]
-// Run (3.5):    PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-ir17-3_5 --dataset 7 --reset
-//               PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 PROBE_FEATURE=issues-ir17-3_5 PROBE_AGENT=ir17 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js
-// Facts: .reports/<feature>/ir17/facts[-<run>]-<app>.json
+// Reset first:  npm run fleet-prep -- --feature issues-ir1207e --dataset 7 --reset
+// Run (main):   ONLY=ojs,omp PROBE_FEATURE=issues-ir1207e PROBE_AGENT=ir1207e node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js [neighbour]
+// Run (3.5):    PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-ir1207e-3_5 --dataset 7 --reset
+//               PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 PROBE_FEATURE=issues-ir1207e-3_5 PROBE_AGENT=ir1207e node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js
+// Facts: .reports/<feature>/ir1207e/facts[-<run>]-<app>.json
 const {forEachApp, launch, signIn, signOut, record, sql} = require('../../../probe');
-const {enablePlugin} = require('../recommend-by-author-list-never-shown/lib');
-const {openPflSettings} = require('../publication-facts-settings-funding-warning/lib');
-const {sleep, flat, readDate, typeDate, pressOk, openEditReview, mailWithDates} = require('./lib');
+const {sleep, flat, enablePlugin, openPflSettings, readDate, typeDate, pressOk, openEditReview, mailWithDates} = require('./lib');
 
 const NEIGHBOUR = process.argv.includes('neighbour');
 const REVIEW = {ojs: 12, omp: 17};

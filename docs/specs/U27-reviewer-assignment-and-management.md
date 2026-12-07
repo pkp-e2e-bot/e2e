@@ -1792,7 +1792,7 @@ Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A12](#a12) | A reviewer who unsubscribes through the "Your review assignment has been changed" email keeps getting it | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
 | [A13](#a13) | Email Reviewer with an empty Body sends the reviewer a blank email and leaves the window stuck | 🐞 | medium · crash: server | issues (claude), 2026-10-03 — re-verified |
 | [A15](#a15) | A reviewer's response erases "Reviewer Reminded" from the assignment's History and the Review Report | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
-| [A16](#a16) | A due date typed in another format, or one that does not exist, looks accepted on screen, but another date is saved | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
+| [A16](#a16) | A due date typed in another format, or one that does not exist, looks accepted on screen, but another date is saved | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
 | [A18](#a18) | An editor who empties the review request letter gets no answer, while a blank invitation goes to the reviewer | 🐞 | medium · crash: server | issues (claude), 2026-10-03 — re-verified |
 | [A19](#a19) | "Add Reviewer" shows a message chooser with one option, "Review Request", on every add | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [A21](#a21) | A rating star pressed just after the Review Details window opens is saved, yet the open window can fall back to "No rating" | 🐞 | user-visible | @beaug 2026-08-29 · risk accepted |
@@ -1965,7 +1965,7 @@ editor's correction does not happen. In the Edit window, an impossible
 its text read one key earlier, whatever the box held, and the reviewer
 is emailed "Submit Review By: 2030-02-03". The editor expects the
 window to refuse the date.
-Basis: probe, 2026-10-01 and 2026-10-03.
+Basis: probe, 2026-12-07.
 Re-checked: claim check (claude), 2026-08-02 — rescoped (a correctly
 formatted typed date is accepted end-to-end; only wrong-format input is
 discarded). <sup>[f-a16](#fn-a16)</sup>

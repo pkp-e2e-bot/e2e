@@ -1514,7 +1514,7 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 | [OJS5](#ojs5) | With the Publication Facts Label plugin on, no article page shows the "Publication Facts" panel | 🐞 | medium · crash: server | issues (claude), 2026-10-01 — re-verified |
 | [OJS6](#ojs6) | On a journal article's PDF reader, the return arrow is announced "Return to Issue Details" but opens the article | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OJS7](#ojs7) | A refused "OK" in the Publication Facts Label settings shows the saved values again, dropping every change just made | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
-| [OJS8](#ojs8) | A typed impossible date, or one in another format, is silently saved as another date or none | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
+| [OJS8](#ojs8) | A typed impossible date, or one in another format, is silently saved as another date or none | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
 | [OJS9](#ojs9) | Readers opening an XML galley in the Lens reader see its TeX formulas as blanks | 🐞 | medium · crash: script | issues (claude), 2026-10-01 — re-verified |
 | [OJS10](#ojs10) | With "Recommend Similar Articles" on, article pages never show "Similar Articles" | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [OJS12](#ojs12) | A review marked "Publicly Show Reviewer Comments" never shows on the published article's page | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
@@ -1914,8 +1914,7 @@ correctly. It was seen in a review's "Edit" window, in the "Add
 Reviewer" window and in the Publication Facts Label settings. By the
 code it is the same in every window whose date box opens a calendar:
 resending a review request, an issue's data and access, a subscription,
-a book chapter. Basis: probe, 2026-10-03. <sup>[f-ojs8](#fn-f-ojs8)</sup>
-Report: refresh owed — drift sweep 2026-12-02: today's copy of the dataset dates the review due dates 2026-12-30, so the literal "2026-10-30" and "2026-10-31" of Steps 12, 16, 19, 20 and 23 and the Observed no longer match; they become "the dataset's due date" and "the prefilled date"; the Observed itself still shows on OJS and OMP (2026-12-02)
+a book chapter. Basis: probe, 2026-12-07. <sup>[f-ojs8](#fn-f-ojs8)</sup>
 
 <a id="ojs9"></a>
 **OJS9 — Readers opening an XML galley in the Lens reader see its TeX formulas as blanks** · 🐞 · medium · crash: script.

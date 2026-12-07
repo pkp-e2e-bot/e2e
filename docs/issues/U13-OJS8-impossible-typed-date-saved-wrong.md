@@ -9,10 +9,17 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#2030` for `pkp/pkp-lib#1868` · [bc4f102bc7](https://github.com/pkp/pkp-lib/commit/bc4f102bc779d829c316b77ba566b02416d3344c) · 2016-10-20 · Dimitris Efstathiou (defstat)
-- **Upstream** none found (2026-10-01, again 2026-10-03)
+- **Upstream** none found (2026-10-01, again 2026-10-03 and 2026-12-07)
 - **Tracked in** spec U13 [OJS8](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs8), spec U27 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a16)
-- **Checked** 2026-10-01 and 2026-10-03, each branch's tip (the commits in Evidence)
+- **Checked** 2026-10-01, 2026-10-03 and 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
+
+Update 2026-12-07: PKP's test dataset now dates its review assignments
+from the day it is built, so steps 12, 16 and 20 and the Observed of
+steps 19, 23 and 24 name "the dataset's due date" and "the prefilled
+date" where they gave fixed dates. The severity sentence now says why
+the report stays medium: the date box's format does not follow the
+interface language.
 
 ## Summary
 
@@ -34,6 +41,9 @@ It was seen in a review's "Edit" window, in the "Add Reviewer" window
 and in the Publication Facts Label settings. By the code it is the same
 in every window whose date box opens a calendar: resending a review
 request, an issue's data and access, a subscription, a book chapter.
+All of these use one shared date box of pkp-lib's older forms
+(`textInput.tpl`, set up by `FormHandler.js`), so one change to
+`FormHandler.js` fixes every window.
 
 ## Impact
 
@@ -48,14 +58,15 @@ request, an issue's data and access, a subscription, a book chapter.
     is kept. A real date in another format ("11/12/2030") is such a
     text, since the box reads only year-month-day.
 - **Who.** Editors and journal managers who type a date instead of
-  picking it:
+  picking it (the subscription and issue consequences are read in the
+  code, not walked):
   - A review's due date: the reviewer's email "Your review assignment
     has been changed" says "Submit Review By: 2030-02-03", and the
     review's reminders and its overdue status follow the stored date.
-  - A subscription's "End Date" (by the code, not walked): "2027-02-30"
+  - A subscription's "End Date": "2027-02-30"
     ends the subscription on 2027-02-03, and a renewal typed in another
     format keeps the old end date, so the subscriber loses access early.
-  - An issue's open access date (by the code, not walked): readers get
+  - An issue's open access date: readers get
     the issue free on another day ("2027-02-30" opens it on
     2027-02-03); with no date stored, the issue stays behind the
     subscription.
@@ -70,9 +81,15 @@ request, an issue's data and access, a subscription, a book chapter.
 Medium: a date other than the one typed is stored while the screen
 reports a normal save, and it reaches a reviewer's email, a subscriber's
 access or the day an issue opens, but only on a narrow input and with a
-way round. It would be high if subscription journals' managers commonly
-type dates in another format, since subscribers would then lose access
-silently.
+way round.
+
+It is not high because a date in another format is a slip, not how the
+users of some language ordinarily type. The box's format does not change
+with the interface language: it is the journal's "Date (Short)" for that
+language, year-month-day unless a manager picks another. A journal whose
+people write day-month-year can pick "d-m-Y" or "d.m.Y", and the box
+then reads dates typed that way. The box shows its format whenever it
+holds a date, and the calendar opens as soon as it is clicked.
 
 ## Steps to reproduce
 
@@ -113,8 +130,9 @@ in International Development"):
 
 11. Sign in as `dbarnes` and open the submission's workflow.
 12. On Julie Janssen's row under "Reviewers", press "More Actions", then
-    "Edit". "Response Due Date" and "Review Due Date" both hold
-    "2026-10-30".
+    "Edit". "Response Due Date" and "Review Due Date" both hold the
+    dataset's due date, four weeks after the day the dataset was built
+    ("2027-01-03" in the dataset of 2026-12-06).
 13. Select the date in "Review Due Date", type "2030-02-30" in its
     place, press Tab, then "OK".
 14. Press "More Actions", then "Edit" again and read "Review Due Date".
@@ -126,15 +144,15 @@ rows that steps 12 to 15 leave alone, so they can follow step 15, or
 step 11 on a freshly loaded dataset:
 
 16. On Paul Hudson's row under "Reviewers", press "More Actions", then
-    "Edit". "Review Due Date" holds "2026-10-30".
+    "Edit". "Review Due Date" holds the dataset's due date.
 17. Select the date in "Review Due Date", type "11/12/2030" in its
     place and press Tab.
 18. Press "OK".
 19. Press "More Actions", then "Edit" again and read "Review Due Date".
 20. Close the window. Under "Reviewers", press "Add Reviewer", type
     "McCrae" in the search box and press "Select Reviewer" on Aisla
-    McCrae. "Review Due Date" holds the prefilled date ("2026-10-31"
-    on the day of the walk).
+    McCrae. "Review Due Date" holds the prefilled date, four weeks
+    after the day of the walk ("2027-01-04" on 2026-12-07).
 21. Select the date in "Review Due Date", type "11/12/2030" in its
     place and press Tab.
 22. Press "Add Reviewer".
@@ -162,14 +180,14 @@ Your changes have been saved.
 - Step 15: "Your review assignment has been changed for Journal of
   Public Knowledge", with "Submit Review By: 2030-02-03".
 - Step 17: the box shows "11122030" and no message.
-- Step 19: "Review Due Date" still holds "2026-10-30", on OJS and on
-  OMP. Paul Hudson is sent no email.
+- Step 19: "Review Due Date" still holds the dataset's due date, on OJS
+  and on OMP. Paul Hudson is sent no email.
 - Step 22: the window closes with "Aisla McCrae was assigned to review
   this submission and sent an email notification."
-- Step 23: "Review Due Date" holds the prefilled "2026-10-31", on OJS
-  and on OMP.
+- Step 23: "Review Due Date" holds the prefilled date, on OJS and on
+  OMP.
 - Step 24: "Invitation to review" (OMP: "Manuscript Review Request")
-  says "your review is due by 2026-10-31".
+  says "your review is due by" the prefilled date ("2027-01-04").
 
 A real date typed the same way ("2021-03-04" in "Start Date") is saved
 and shown again, and an emptied "Start Date" is saved empty. Typed as
@@ -350,8 +368,10 @@ Two choices in it:
 
 - The rule and `submitHandler_` parse through one helper,
   `parseDatepickerValue_`, which gives `$.datepicker.parseDate` the
-  field's own format, year cutoff and day and month names: the same
-  values `_doKeyUp` gets from `_getFormatConfig(inst)`, read through
+  field's own format, year cutoff and day and month names: values
+  equivalent to those `_doKeyUp` gets from `_getFormatConfig(inst)`
+  (which turns the cutoff "+10" into a number, as `parseDate` itself
+  does), read through
   the public `option` getter instead of that private method. The rule
   and the datepicker therefore agree on what a date is.
 - A box whose text is unchanged is not checked, and posts the date it
@@ -375,7 +395,7 @@ as soon as Tab is pressed; "OK" and "Add Reviewer" send nothing, the
 window stays open, the stored date is unchanged and Aisla McCrae is
 neither added nor emailed. "2030-11-12" typed in Paul Hudson's "Review
 Due Date" saves, comes back in "Edit" and reaches his email ("Submit
-Review By: 2030-11-12"), with the fix in and out.
+Review By: 2030-11-12").
 
 **Alternatives**
 
@@ -405,7 +425,9 @@ Review By: 2030-11-12"), with the fix in and out.
   `datepicker('option', …)` gives nothing to parse with. None was found
   in the templates (the search under "Reach" in the Cause).
 - Backport: `FormHandler.js` has the same blocks on `stable-3_5_0`,
-  `stable-3_4_0` and `stable-3_3_0`; the diff was not tried there.
+  `stable-3_4_0` and `stable-3_3_0`. The diff applies as it stands to
+  the OJS and OMP `stable-3_5_0` checkouts (`git apply --check`), but
+  was not run there.
 - No stored data to repair: what was saved is a valid date or none,
   and nothing marks it as unintended.
 - Test: an e2e scenario that types "2030-02-30", then "11/12/2030",
@@ -418,11 +440,12 @@ JavaScript file, following the validation the form already runs, tried.
 ## Evidence
 
 - Kept script, which takes the Steps through the screens on installs
-  freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
-  the `main` and `stable-3_5_0` PostgreSQL dumps):
+  freshly loaded from PKP's default test dataset (pkp/datasets 38ab955
+  on 2026-10-01; 30f2f199 of 2026-12-06 on 2026-12-07, the `main` and
+  `stable-3_5_0` PostgreSQL dumps):
   [`shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js),
   with its helpers in `lib.js` beside it, run with
-  `ONLY=ojs,omp PROBE_FEATURE=issues-ir17 PROBE_AGENT=ir17 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js`.
+  `ONLY=ojs,omp PROBE_FEATURE=issues-ir1207e PROBE_AGENT=ir1207e node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js`.
   It runs steps 1 to 14 on OJS and steps 11 to 14 on OMP, types each
   date key by key into the visible box, and records the box, the hidden
   field, any message, whether "OK" sent a save, and the stored value
@@ -450,12 +473,26 @@ JavaScript file, following the validation the form already runs, tried.
   it was not seen; with the handler, the message clears at once. Not
   tried either: a journal with a short date format the datepicker
   cannot parse (the unchanged-text branch was read, not driven).
-- Tips: OJS `main` bade233f73 with pkp-lib 2e377d27fc and pflPlugin
+- 2026-12-07, after the dataset's dates moved: both scripts ran on one
+  freshly loaded install per app and line, `walk.js` then
+  `walk-a16.js` (steps 16 to 24 leave Julie Janssen's row alone), on
+  OJS `main` 9e3ce0d0ef with pkp-lib 0b62383932 and pflPlugin
+  3773d3c527, OMP `main` 885125980 with pkp-lib 0b62383932, and
+  `stable-3_5_0` OJS ee8eb496d5 and OMP e0274aa19 with pkp-lib
+  b02a51381d. Every step showed what Observed gives, on both lines and
+  both apps. Every save answered 200 and no browser dialog opened. Since
+  2026-10-03, pkp-lib's `FormHandler.js` and `textInput.tpl` are
+  unchanged on `main` and `stable-3_5_0` (the one change to the
+  reviewer form templates, `pkp/pkp-lib#13370`, touches only the
+  reviewer creation forms' masthead fields), `fix.diff` still applies
+  to OJS and OMP `main`, and the 3.4 and 3.3 branches (pkp-lib
+  `stable-3_4_0` c0bff44f51, `stable-3_3_0` 1b0700cb7f; OJS 792fe5d38b
+  and 51f4b53f37; OMP a8de4e90f and 3dac4736c) hold the same `altField`
+  setup and emptied-box block. So the fix was not tried again.
+- Tips on 2026-10-01: OJS `main` bade233f73 with pkp-lib 2e377d27fc and pflPlugin
   622c85dcb1; OMP `main` 3b0ecf794 with pkp-lib 3dc90c81a6; OPS `main`
   c8af945bb7; `stable-3_5_0` OJS 92b9a16b48 and OMP 3081c9b00 with
-  pkp-lib a9c76aed62; `stable-3_4_0` OJS 9571d8fde7, OMP 0aec65441,
-  pkp-lib df13621c2d; `stable-3_3_0` OJS 9fdb9bcf9a, OMP 8e72fc883,
-  pkp-lib d446601ebe.
+  pkp-lib a9c76aed62.
 - 3.5 (walked, and read): the same script on the `stable-3_5_0`
   installs, steps 1 to 14 on OJS and 11 to 14 on OMP, with the same
   results at every step. The read: `FormHandler.js` lines 54–76 and the
@@ -490,8 +527,10 @@ JavaScript file, following the validation the form already runs, tried.
   and the same search on the 3.5 checkouts and the 3.4 and 3.3
   branches.
 - Upstream search (2026-10-01 and 2026-10-03; pkp/pkp-lib, pkp/ojs,
-  pkp/omp, pkp/pflPlugin, pkp/ui-library). Read and found to be other
-  faults: `pkp/pkp-lib#4216` (closed and fixed: an emptied expiry
+  pkp/omp, pkp/pflPlugin, pkp/ui-library; again 2026-12-07 in pkp/pkp-lib,
+  pkp/ojs and pkp/omp). Read and found to be other faults:
+  `pkp/pkp-lib#13162` (found on 2026-12-07; closed and fixed: the
+  email of a review's "Edit" named the dates from before the edit), `pkp/pkp-lib#4216` (closed and fixed: an emptied expiry
   date kept the old date, the same mechanism for the empty box only),
   `pkp/pkp-lib#3420` (closed: due dates wrong under a non-default
   `date_format_short`) and `pkp/pkp-lib#5823` (open: the picker is slow
@@ -501,9 +540,9 @@ JavaScript file, following the validation the form already runs, tried.
 - Steps 16 to 24 (spec U27 A16): a second kept script,
   [`walk-a16.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js)
   beside the first, with its helpers in the same `lib.js`, run with
-  `ONLY=ojs,omp PROBE_FEATURE=issues-k3 PROBE_AGENT=k3 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js`
+  `ONLY=ojs,omp PROBE_FEATURE=issues-ir1207e PROBE_AGENT=ir1207e node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js`
   on installs freshly loaded from PKP's default test dataset
-  (pkp/datasets e8dafbc). It types each date key by key and records the
+  (pkp/datasets e8dafbc on 2026-10-03, 30f2f199 on 2026-12-07). It types each date key by key and records the
   box, the hidden field, any message, whether the save was sent, the
   stored `date_due` and the email each reviewer was sent. It opens the
   workflow again for step 20 instead of closing the Edit window. On
@@ -511,8 +550,7 @@ JavaScript file, following the validation the form already runs, tried.
   and OMP `main` 3b0ecf794 with pkp-lib 3dc90c81a6, and with
   `PKP_E2E_LINE=stable-3_5_0` on OJS c1cee76b95 with pkp-lib 771474347e
   and OMP 9c5e24246 with pkp-lib cf3f984335, with the same results on
-  both lines and both apps. On 2026-10-03 the 3.4 and 3.3 tips were
-  pkp-lib `stable-3_4_0` 767353f4fe and `stable-3_3_0` ac3fa73402.
+  both lines and both apps.
 - Not driven: the fields the Cause's Reach lists as read in the
   templates; a paste from the mouse menu
   (the Steps' sentence on it rests on the jQuery UI read and on

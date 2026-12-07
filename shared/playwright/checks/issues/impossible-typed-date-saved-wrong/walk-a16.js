@@ -10,11 +10,11 @@
 // `neighbour` as the argument runs only the neighbour check instead: Paul Hudson's row, "Edit",
 // "Review Due Date" typed "2030-11-12" (the display format), "OK", "Edit" again: it must save.
 //
-// Reset first:  npm run fleet-prep -- --feature issues-k3 --dataset 3 --reset
-// Run (main):   ONLY=ojs,omp PROBE_FEATURE=issues-k3 PROBE_AGENT=k3 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js [neighbour]
-// Run (3.5):    PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-k3-3_5 --dataset 3 --reset
-//               PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 ONLY=ojs,omp PROBE_FEATURE=issues-k3-3_5 PROBE_AGENT=k3 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js
-// Facts: .reports/<feature>/k3/a16[nb][-<run>]-<app>.json
+// Reset first:  npm run fleet-prep -- --feature issues-ir1207e --dataset 7 --reset
+// Run (main):   ONLY=ojs,omp PROBE_FEATURE=issues-ir1207e PROBE_AGENT=ir1207e node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js [neighbour]
+// Run (3.5):    PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-ir1207e-3_5 --dataset 7 --reset
+//               PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 ONLY=ojs,omp PROBE_FEATURE=issues-ir1207e-3_5 PROBE_AGENT=ir1207e node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js
+// Facts: .reports/<feature>/ir1207e/a16[nb][-<run>]-<app>.json
 const {forEachApp, launch, signIn, signOut, record, sql, idle} = require('../../../probe');
 const {T, flat, readDate, typeDate, pressOk, openEditReview, openAddReviewer, pressAdd, mailWithDates} = require('./lib');
 

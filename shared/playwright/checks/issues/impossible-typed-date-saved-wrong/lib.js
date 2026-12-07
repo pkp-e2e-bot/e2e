@@ -1,7 +1,50 @@
 // Helpers for walk.js (U13 OJS8) and walk-a16.js (U27 A16). Requiring this file runs nothing.
 const path = require('path');
 const {idle, shot, screen, loc} = require('../../../probe');
-const {T, sleep, flat} = require('../publication-facts-settings-funding-warning/lib');
+
+const T = 30_000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const flat = (s, n = 400) => (s == null ? s : String(s).replace(/\s+/g, ' ').trim().slice(0, n));
+
+// Copied from ../recommend-by-author-list-never-shown/lib.js, so this folder stands alone.
+/**
+ * Settings › Website › "Plugins": tick a plugin's "Enabled" box (the
+ * signed-in user must manage the journal). Reuses the Citation Style
+ * Language page object with another plugin's row id.
+ */
+async function enablePlugin(page, app, pluginId) {
+    const {CitationStyleSettings} = require('../../../pages/ArticleLandingPages');
+    const settings = new CitationStyleSettings(page, app.contextPath);
+    settings.pluginId = pluginId;
+    await settings.openPlugins();
+    const was = await settings.enabledBox().isChecked();
+    if (!was) await settings.setEnabled(true);
+    const out = {pluginId, wasEnabled: was, enabled: await settings.enabledBox().isChecked(), row: flat(await settings.row().innerText())};
+    await shot(page, `plugin-${pluginId}`).catch(() => {});
+    return out;
+}
+
+// Copied from ../publication-facts-settings-funding-warning/lib.js (trimmed to what the walk reads).
+/** The Publication Facts Label plugin's row › "Settings": its settings window, open and settled. */
+async function openPflSettings(page, app, shotName = 'pfl-settings') {
+    const {CitationStyleSettings} = require('../../../pages/ArticleLandingPages');
+    const s = new CitationStyleSettings(page, app.contextPath);
+    s.pluginId = 'pflplugin';
+    await s.openPlugins();
+    const form = page.locator('#pflPluginSettingsForm');
+    for (let i = 0; i < 5 && !(await form.isVisible()); i++) {
+        if (!(await s.settingsLink().isVisible())) await s.row().locator('a.show_extras').click({timeout: 5_000}).catch(() => {});
+        await s.settingsLink().waitFor({state: 'visible', timeout: 5_000}).catch(() => {});
+        await s.settingsLink().click({timeout: 5_000}).catch(() => {});
+        await form.waitFor({state: 'visible', timeout: 8_000}).catch(() => {});
+    }
+    await form.getByText('Journal Information').first().waitFor({state: 'visible', timeout: T});
+    await idle(page);
+    const dialog = page.getByRole('dialog').filter({has: form}).last();
+    await shot(page, shotName).catch(() => {});
+    await loc(page, 'PFL settings window', dialog);
+    return {dialogText: flat(await dialog.innerText().catch(() => ''), 600)};
+}
 
 /**
  * A legacy form's date box as it stands: the visible box
@@ -161,4 +204,4 @@ async function mailWithDates(app, to, since, subject) {
     }
 }
 
-module.exports = {T, sleep, flat, readDate, typeDate, pressOk, openEditReview, openAddReviewer, pressAdd, mailWithDates};
+module.exports = {T, sleep, flat, enablePlugin, openPflSettings, readDate, typeDate, pressOk, openEditReview, openAddReviewer, pressAdd, mailWithDates};
