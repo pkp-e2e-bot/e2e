@@ -10,7 +10,7 @@
   - 3.3: none (code; an Internal Review decline was recorded as the same "Decline" as a Review one)
 - **Introduced** `pkp/pkp-lib#7631` and `pkp/omp#1071` for `pkp/pkp-lib#7265` · [f75706b](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa), [fdfeefd](https://github.com/pkp/omp/commit/fdfeefdb1dd1e486091158e8fbbf8383a9411372) · 2022-01-18, 2022-02-22 (author dates) · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** U65 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp1)
+- **Tracked in** U65 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ through one new protected method in
 ```
 
 The whole diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/fix.diff).
 Tried on `main`: with it applied, the Steps read "Submissions Declined"
 1, "(After Review)" 1 and both rates 6% after the Internal Review
 decline, and 2, 2 and 11% after the control, and a desk decline on OMP
@@ -230,9 +230,9 @@ test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL): `PROBE_FEATURE=<feature>
   PROBE_AGENT=<id> node bin/probe.js omp
@@ -248,12 +248,12 @@ test.
   submitted the day the dataset was built, so the figure reads 0 either
   way on a fresh load. An earlier walk on a press with older submissions
   read it at 15 after an Internal Review decline
-  ([U65 footnote td6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#fn-td6)).
+  ([U65 footnote td6](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#fn-td6)).
 - The monthly email was not sent in this walk; its reach is read in the
   code (`StatisticsReportMail::handle()` reads `getOverview()`). An
   earlier walk's August email read "Declined submissions this month: 1"
   for one Internal Review and one desk decline
-  ([U65 footnote f-omp1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#fn-f-omp1)).
+  ([U65 footnote f-omp1](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#fn-f-omp1)).
 - Tips: OMP `main` 3b0ecf794 (lib/pkp 3dc90c81a6, 2026-09-29);
   `stable-3_5_0` 9c5e24246 (lib/pkp cf3f984335, 2026-10-01);
   `stable-3_4_0` 0aec65441 (lib/pkp 9e41f10273); `stable-3_3_0`

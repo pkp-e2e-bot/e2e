@@ -10,7 +10,7 @@
   - 3.3: none (code; no "DOIs" settings tab)
 - **Introduced** `pkp/ops#252` for `pkp/pkp-lib#4056` · [a607c43790](https://github.com/pkp/ops/commit/a607c43790a70d13928e31df2aed7955c6f9fb58) · 2022-05-06 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ops1)
+- **Tracked in** spec U45 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ops1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -86,7 +86,7 @@ Reach:
 ## Proposed fix
 
 Add the missing word in OPS's `locale/en/manager.po`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-dois-box-label-wording/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-dois-box-label-wording/fix.diff)):
 
 ```diff
  msgid "manager.setup.enableDois.description"
@@ -122,7 +122,7 @@ Small: one word in one locale file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-dois-box-label-wording/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-dois-box-label-wording/walk.js).
   It takes the steps as `dbarnes` on the default dataset on OJS, OMP and
   OPS and reads the box's label and the "Items with DOIs" help. Run on
   `main`:

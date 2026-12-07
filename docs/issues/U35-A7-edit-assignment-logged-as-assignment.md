@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#4753` for `pkp/pkp-lib#3758` · [8484a16aff](https://github.com/pkp/pkp-lib/commit/8484a16affc13b7d0d0830c73522d53f31c542d4) · 2018-10-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a7)
+- **Tracked in** spec U35 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -86,7 +86,7 @@ Date        User               Event
 Pressing "Edit" and "OK" again without touching the box adds the same
 line once more. The "User" column naming the participant is a fault of
 its own:
-[U35-A14-activity-log-names-participant-not-editor.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-A14-activity-log-names-participant-not-editor.md).
+[U35-A14-activity-log-names-participant-not-editor.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-A14-activity-log-names-participant-not-editor.md).
 
 For comparison: "Assign" on the same panel writes this line for a
 person who was in fact assigned.
@@ -116,7 +116,7 @@ Reach:
 - A refused save writes nothing: the handler returns at line 340, before
   the log, when `Validation::canEditParticipant()` says no (code read;
   that refusal is
-  [U35-A1-section-editor-edit-assignment-saves-nothing.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-A1-section-editor-edit-assignment-saves-nothing.md)).
+  [U35-A1-section-editor-edit-assignment-saves-nothing.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-A1-section-editor-edit-assignment-saves-nothing.md)).
 - The form's template is the method's only caller, and nothing but this
   handler and the 3.4 migration `I8933_EventLogLocalized` names the
   event type, so a new type needs no other change (code read).
@@ -130,7 +130,7 @@ box changed. `AddParticipantForm::execute()` hands back a fourth value,
 whether the assignment is new or a box now differs; the handler logs
 "assigned" for a new assignment, "changed" for a changed one and nothing
 otherwise.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-assignment-logged-as-assignment/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-assignment-logged-as-assignment/fix.diff)
 also adds the constant
 `PKPSubmissionEventLogEntry::SUBMISSION_LOG_EDIT_PARTICIPANT` and the
 English string.
@@ -207,7 +207,7 @@ The string's wording is the team's to choose.
   drawn when it is read, so stored lines read right once the string
   exists.
 - The fix for the "User" column
-  ([U35-A14-activity-log-names-participant-not-editor.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-A14-activity-log-names-participant-not-editor.md))
+  ([U35-A14-activity-log-names-participant-not-editor.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-A14-activity-log-names-participant-not-editor.md))
   renames the entry's `userFullName` to `participantName` in this same
   array. The new string here is written for the array as it stands; if
   that fix lands first or with it, the string takes
@@ -231,7 +231,7 @@ constant and a locale string, with no data repair.
 - Kept script (pkp-e2e's probe kit, on an install loaded from the
   default dataset; `<feature>` names that install's fleet file, `<id>`
   the output folder):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-assignment-logged-as-assignment/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-assignment-logged-as-assignment/walk.js)
   takes the steps, reads the new line in French, presses "Edit" and "OK"
   with no box touched, then assigns and removes Minoti Inoue (Section
   editor; Series editor; Moderator) and reads the log again. Run:

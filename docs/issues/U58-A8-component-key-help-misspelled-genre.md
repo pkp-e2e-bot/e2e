@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3031` for `pkp/pkp-lib#3015` · [d554ab5c27](https://github.com/pkp/pkp-lib/commit/d554ab5c2705eb8d505ce56f08b81aae6bd7f92a) · 2017-11-08 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U58 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a8)
+- **Tracked in** spec U58 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a8)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -114,7 +114,7 @@ Reach:
 
 Correct the English string in pkp-lib so it is spelled right and uses
 the screen's word, as the window's heading and the list do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/component-key-help-misspelled-genre/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/component-key-help-misspelled-genre/fix.diff)):
 
 ```diff
 --- a/lib/pkp/locale/en/manager.po
@@ -158,8 +158,8 @@ Small: one string, no code to change.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/component-key-help-misspelled-genre/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/component-key-help-misspelled-genre/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/component-key-help-misspelled-genre/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/component-key-help-misspelled-genre/lib.js),
   on an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/component-key-help-misspelled-genre/walk.js`;
   with `WALK_MODE=nb` in front it runs the neighbour check (every label

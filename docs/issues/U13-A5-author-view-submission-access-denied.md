@@ -10,7 +10,7 @@
   - 3.3: OJS (code; OMP and OPS have no preview)
 - **Introduced** `pkp/ojs#2892` for `pkp/pkp-lib#5565` · [af7cb999ab](https://github.com/pkp/ojs/commit/af7cb999ab229cc6a1cbe82469897a6f0ca22e6e) · 2020-10-29 · Vitaliy Bezsheiko (Vitaliy-1); copied to OMP and OPS by `pkp/pkp-lib#5299` (ajnyga, 2022)
 - **Upstream** `pkp/pkp-lib#13047` (open, no PR): the same fault, reported on OJS; this report adds OMP and OPS, steps on the default dataset, the cause and a tried fix
-- **Tracked in** spec U13 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a5); spec U69 Rule 5a ([U69](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md), the book's Author)
+- **Tracked in** spec U13 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a5); spec U69 Rule 5a ([U69](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md), the book's Author)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,9 +168,9 @@ checking how their work will look is the use it serves.
 The fix: each app's page handler passes the role-based workflow URL to
 the template, and the notice uses it. That is one handler and one
 template per app, in three repositories
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/fix-ops.diff)).
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/fix-ops.diff)).
 In OJS, `ArticleHandler::view()` adds to its template variables:
 
 ```php
@@ -233,7 +233,7 @@ a template in each of three app repositories, with no data repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-view-submission-access-denied/walk.js)
   takes the Steps as each app's author, then the same as `dbarnes` (the
   check that the fix reaches no further), on an install freshly loaded
   from the default dataset:

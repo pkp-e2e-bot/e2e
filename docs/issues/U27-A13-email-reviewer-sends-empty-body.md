@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP (code; no blank email: the send fails and the editor sees the general "There was a problem sending an email message" notice)
 - **Introduced** commit for `pkp/pkp-lib#1320`, no pull request · [bc13ea9b4e](https://github.com/pkp/pkp-lib/commit/bc13ea9b4e8bd8515dc6e9884ca23cfb47f9b9b4) · 2016-03-30 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a13)
+- **Tracked in** spec U27 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ Reach:
 ## Proposed fix
 
 Validate in `sendEmail()` and refuse with the form's own message, as the
-handler's other sends do ([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/email-reviewer-sends-empty-body/fix.diff)):
+handler's other sends do ([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/email-reviewer-sends-empty-body/fix.diff)):
 
 ```diff
          $emailReviewerForm->readInputData();
@@ -188,9 +188,9 @@ test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/email-reviewer-sends-empty-body/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/email-reviewer-sends-empty-body/walk.js)
+  [`shared/playwright/checks/issues/email-reviewer-sends-empty-body/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/email-reviewer-sends-empty-body/walk.js)
   (helpers in
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/email-reviewer-sends-empty-body/lib.js))
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/email-reviewer-sends-empty-body/lib.js))
   takes the Steps on a journal and a press loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp shared/playwright/checks/issues/email-reviewer-sends-empty-body/walk.js`.

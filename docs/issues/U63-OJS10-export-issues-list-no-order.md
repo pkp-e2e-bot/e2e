@@ -10,7 +10,7 @@
   - 3.3: none (code read; sorted by current issue, then date published)
 - **Introduced** `pkp/ojs#3162` for `pkp/pkp-lib#7129` · [88aaa6b49f](https://github.com/pkp/ojs/commit/88aaa6b49f818e53145bc0cfa5068542a7b2e1e7) · authored 2021-07-14, merged 2021-08-31 · Erik Hanson (ewhanson)
 - **Upstream** `pkp/pkp-lib#7732` (open): the same list, reported on 3.3, where it was sorted and only issues sharing a publication date came in the order they were entered; it asks for volume and number order, which the fix here does not give
-- **Tracked in** spec U63 [OJS10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs10)
+- **Tracked in** spec U63 [OJS10](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,7 +160,7 @@ List the published issues as "Back Issues" does, then the unpublished
 ones as "Future Issues" does, reusing the two orderings those grids
 already use, and page the joined list with
 `VirtualArrayIterator::factory()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/fix.diff)):
 
 ```php
 $published = Repo::issue()->getCollector()
@@ -227,9 +227,9 @@ Small: one method in one OJS file, and an e2e check.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/export-issues-list-no-order/walk.js`
   after `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`
@@ -240,7 +240,7 @@ Small: one method in one OJS file, and an e2e check.
 - The fix, tried 2026-10-01 on the `main` tip below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/export-issues-list-no-order/fix.diff ojs`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-issues-list-no-order/neighbour.js)
   (each after a reset), then `node bin/try-fix.js revert …` the same
   way. neighbour.js creates nine more issues (11 in all), sets "Items per
   page" to 10 and exports the one issue on page 2; with the fix in and
@@ -295,7 +295,7 @@ Small: one method in one OJS file, and an e2e check.
   is this list; `pkp/pkp-lib#12826` ("Remove grid code") would replace
   the grid but says nothing of its order.
 - The reader's "Archives" order is spec U50
-  [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a13).
+  [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a13).
 - Not driven: the Statistics filter, the API and the DOIs page named in
   the Cause; `ORDERBY_SHELF` (the Alternatives' reading of it is from
   the code); an order saved with "Order" on "Back Issues" (the fix reuses that

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** [fa58d3dc19](https://github.com/pkp/pkp-lib/commit/fa58d3dc190cbfa85efe073d66d0c739a259e401) for pkp's old tracker's bug 6725, no pull request · 2011-12-06 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a18); spec U39 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a11)
+- **Tracked in** spec U08 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a18); spec U39 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a11)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -229,7 +229,7 @@ Reach (read in the code, not walked, unless a bullet says so):
 ## Proposed fix
 
 Track the form again when its save is refused. This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/item-window-refused-save-closes-unasked/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/item-window-refused-save-closes-unasked/fix.diff),
 one line in pkp-lib that covers the three apps.
 
 ```diff
@@ -294,9 +294,9 @@ Small: one line in one pkp-lib script, tried on all three apps.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/item-window-refused-save-closes-unasked/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/item-window-refused-save-closes-unasked/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/item-window-asks-with-nothing-typed/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/item-window-asks-with-nothing-typed/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/item-window-refused-save-closes-unasked/walk.js`.
   It records each save's answer (`{"status":false,"content":""}` for the
@@ -306,7 +306,7 @@ Small: one line in one pkp-lib script, tried on all three apps.
   refusal; the result was the same with and without it. `nb` as the
   argument runs only the accepted-save check of the fix's trial.
 - The libraries' Steps 9–13 are walked by
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-add-file-refused-closes-unasked/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-add-file-refused-closes-unasked/walk.js)
   (helpers in its `lib.js`), run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/library-add-file-refused-closes-unasked/walk.js`;
   `nb` as the argument runs only the fix trial's neighbour (an "OK" with

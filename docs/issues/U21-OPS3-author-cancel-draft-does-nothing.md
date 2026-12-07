@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** issue `pkp/pkp-lib#10874`, OPS PR `pkp/ops#858` · [012e900283](https://github.com/pkp/ops/commit/012e9002836356a50769792eb1368b36e98aacaf) · 2025-02-11 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** `pkp/pkp-lib#13410` (open, no fix PR found)
-- **Tracked in** spec U21 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#ops3), spec U22 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U22-my-submissions.md#ops2)
+- **Tracked in** spec U21 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops3), spec U22 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U22-my-submissions.md#ops2)
 - **Checked** 2026-10-04 (steps 5–7), 2026-10-01 (the rest), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -201,7 +201,7 @@ stage, as `pkp/pkp-lib#10874` did in `getWorkflowUrl()` and
 +                    ])
 ```
 
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/fix.diff),
 one diff for all three apps.) On OJS and OMP the first stage is the
 Submission stage, so nothing changes there. The `submissionProgress`
 condition still limits authors to their drafts.
@@ -246,14 +246,14 @@ callers.
 ## Evidence
 
 - Script that takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/lib.js),
   run on installs loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/author-cancel-draft-does-nothing/walk.js`.
   Steps 5–7 and the submitted-submission check are
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/neighbour.js),
   run with the fix applied and without it. The manager's way round is
-  [wayround.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/wayround.js)
+  [wayround.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/wayround.js)
   (OPS `main`). walk.js also has `rvaca` cancel the surviving draft from
   its wizard, which works.
 - Tips walked: `main`: OJS 4408b94def (pkp-lib f5bd392a69, ui-library
@@ -263,7 +263,7 @@ callers.
   27f1204 (2026-10-01). PostgreSQL; the fault does not depend on the
   database.
 - Steps 5–7 again on 2026-10-04 (spec U22 OPS2), on OPS only:
-  [my-submissions-delete.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/my-submissions-delete.js),
+  [my-submissions-delete.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-cancel-draft-does-nothing/my-submissions-delete.js),
   `node bin/probe.js ops shared/playwright/checks/issues/author-cancel-draft-does-nothing/my-submissions-delete.js`,
   with the draft titled "u22a delete". It records every dialog the page
   renders after "Confirm": on both lines the error dialog appears about

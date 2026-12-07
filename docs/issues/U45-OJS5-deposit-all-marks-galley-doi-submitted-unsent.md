@@ -11,7 +11,7 @@
   - 3.3: none (code; no DOIs page and no "Deposit All")
 - **Introduced** `pkp/pkp-lib#7014` · [81664e1421](https://github.com/pkp/ojs/commit/81664e142122e18afc5333eb9602d3e1ea48b2a3) · 2022-02-15 · Erik Hanson (ewhanson) wrote the DataCite plugin's list of what a deposit sends, which takes the article without asking for its DOI
 - **Upstream** none found for this fault (2026-11-30). The older "Deposit All" fault of 3.5 and 3.4 is `pkp/pkp-lib#13253` (closed, fixed on `main` only, no backport)
-- **Tracked in** spec U45 [OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ojs5)
+- **Tracked in** spec U45 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs5)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -93,7 +93,7 @@ it below high.
 The older "Deposit All" fault of 3.5 and 3.4 has another cause and
 another fix and is not weighed here. It has no report of its own: this
 issue,
-[pkp-e2e#931](https://github.com/jardakotesovec/pkp-e2e/issues/931),
+[pkp-e2e#931](https://github.com/pkp/e2e/issues/931),
 was filed for it as high on 2026-10-06, before `main` lost it, and
 `pkp/pkp-lib#13253` tracks it upstream (What goes with it). A backport
 to the release lines would be scheduled from `pkp/pkp-lib#13253`.
@@ -376,7 +376,7 @@ same change in `depositSubmissions()` and `exportSubmissions()`:
 ```
 
 The diff, against OJS's root:
-[fix-datacite-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/fix-datacite-ojs.diff).
+[fix-datacite-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/fix-datacite-ojs.diff).
 DataCite's XML for a galley already copes with an article that has no
 DOI (`DataciteXmlFilter::createRelatedIdentifiersNode()` skips the empty
 one). The exception in `depositXML()` stays as the last guard.
@@ -501,9 +501,9 @@ repair. A unit test adds the small seam named above.
 ## Evidence
 
 - Kept script, shared with
-  [U45-A15-deposit-without-doi-reports-success.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-A15-deposit-without-doi-reports-success.md):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/lib.js),
+  [U45-A15-deposit-without-doi-reports-success.md](https://github.com/pkp/e2e/blob/main/docs/issues/U45-A15-deposit-without-doi-reports-success.md):
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/lib.js),
   run on an install loaded from the default dataset with
   `WALK=galleyall PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/deposit-without-doi-reports-success/walk.js`
   for "Deposit All", `WALK=galley` for "Deposit DOIs",

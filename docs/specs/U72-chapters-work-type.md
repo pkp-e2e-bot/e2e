@@ -2004,13 +2004,13 @@ Live-probed 2026-09-28: notes td4 and td5; the refused "Publication
 Dates" save carries the same server message as the work-type refusal,
 which the form replaces with its generic notice. The Layout Editor's
 "Save" on "Audience" answered 401 with the same notice (two runs).
-Issue report: [pkp-e2e#705](https://github.com/jardakotesovec/pkp-e2e/issues/705) ([docs/issues/U74-A2-assistant-marketing-and-work-type-refused.md](../issues/U74-A2-assistant-marketing-and-work-type-refused.md)).
+Issue report: [pkp-e2e#705](https://github.com/pkp/e2e/issues/705) ([docs/issues/U74-A2-assistant-marketing-and-work-type-refused.md](../issues/U74-A2-assistant-marketing-and-work-type-refused.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Note q. Live-probed 2026-09-28: note td15; in the stored data
 `article.pdf` keeps the old chapter's id, and the new proof file points
 at the new chapter.
-Issue report: [pkp-e2e#857](https://github.com/jardakotesovec/pkp-e2e/issues/857) ([docs/issues/U72-A3-new-version-chapter-files-left-behind.md](../issues/U72-A3-new-version-chapter-files-left-behind.md)).
+Issue report: [pkp-e2e#857](https://github.com/pkp/e2e/issues/857) ([docs/issues/U72-A3-new-version-chapter-files-left-behind.md](../issues/U72-A3-new-version-chapter-files-left-behind.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note g (the `datepicker` field). Live-probed 2026-09-28, in
@@ -2018,13 +2018,13 @@ two processes: "Harbours", undated, on both versions of a book with
 dates per chapter showed "2026-09-28" in "Date Published" while its
 stored date was empty; "Save" with the box untouched posted an empty
 date, and the next opening showed the date again.
-Issue report: [pkp-e2e#416](https://github.com/jardakotesovec/pkp-e2e/issues/416) ([docs/issues/U50-A4-refused-save-date-published-today.md](../issues/U50-A4-refused-save-date-published-today.md)).
+Issue report: [pkp-e2e#416](https://github.com/pkp/e2e/issues/416) ([docs/issues/U50-A4-refused-save-date-published-today.md](../issues/U50-A4-refused-save-date-published-today.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Note h: the panel's "Edit" calls `openStep('')`.
 Live-probed 2026-09-28: note td18, two runs and a second press after a
 pause.
-Issue report: [pkp-e2e#675](https://github.com/jardakotesovec/pkp-e2e/issues/675) ([docs/issues/U75-A11-review-panel-edit-stays-on-review.md](../issues/U75-A11-review-panel-edit-stays-on-review.md)).
+Issue report: [pkp-e2e#675](https://github.com/pkp/e2e/issues/675) ([docs/issues/U75-A11-review-panel-edit-stays-on-review.md](../issues/U75-A11-review-panel-edit-stays-on-review.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Before the fix: lib/pkp
@@ -2047,7 +2047,7 @@ on OMP `main` (omp `084a19cc6`, lib/pkp `63cf1497b4`): note td11; every
 chapter row carried the class `category` again, before and after
 "Order", on the Chapters page and, in the wizard's walk of that day, on
 the Details step's list.
-Issue: [pkp-e2e#415](https://github.com/jardakotesovec/pkp-e2e/issues/415), closed as completed 2026-10-07.
+Issue: [pkp-e2e#415](https://github.com/pkp/e2e/issues/415), closed as completed 2026-10-07.
 
 <a id="fn-f-a7"></a>
 **f-a7** — Note l (`setDataElementInCategorySequence()`). Live-probed
@@ -2057,7 +2057,7 @@ td20 (the skipped author stored at the same place as the other, the
 list showing the dragged order in two runs and the old one in the
 third; one sighting of two authors changing places after a "Done" that
 moved only a chapter).
-Issue report: [pkp-e2e#854](https://github.com/jardakotesovec/pkp-e2e/issues/854) ([docs/issues/U72-A7-chapter-author-order-change-lost.md](../issues/U72-A7-chapter-author-order-change-lost.md)).
+Issue report: [pkp-e2e#854](https://github.com/pkp/e2e/issues/854) ([docs/issues/U72-A7-chapter-author-order-change-lost.md](../issues/U72-A7-chapter-author-order-change-lost.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note o: the sentence is built for every chapter of an Edited
@@ -2065,7 +2065,7 @@ Volume, whatever its own address or the version's status. Live-probed
 2026-09-28: note td13, two runs each before and after publishing; a
 Monograph published with a version license and then switched to Edited
 Volume showed the sentence above its empty box.
-Issue report: [pkp-e2e#855](https://github.com/jardakotesovec/pkp-e2e/issues/855) ([docs/issues/U72-A8-chapter-license-sentence-own-address-published.md](../issues/U72-A8-chapter-license-sentence-own-address-published.md)).
+Issue report: [pkp-e2e#855](https://github.com/pkp/e2e/issues/855) ([docs/issues/U72-A8-chapter-license-sentence-own-address-published.md](../issues/U72-A8-chapter-license-sentence-own-address-published.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Note o: the fill runs only on the publish hook, so a chapter
@@ -2084,7 +2084,7 @@ language; `ChapterForm` requires the book's language
 came with pkp/pkp-lib#8554 (7f4ef28995, 2023-01-20). The refusal in
 "Edit Chapter" and in the submission wizard's chapter list was read in
 the code, not walked.
-Issue report: [pkp-e2e#806](https://github.com/jardakotesovec/pkp-e2e/issues/806) ([docs/issues/U73-A15-format-name-required-primary-language.md](../issues/U73-A15-format-name-required-primary-language.md)).
+Issue report: [pkp-e2e#806](https://github.com/pkp/e2e/issues/806) ([docs/issues/U73-A15-format-name-required-primary-language.md](../issues/U73-A15-format-name-required-primary-language.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Live-probed 2026-10-08 on OMP `main`, two runs, with and
@@ -2096,7 +2096,7 @@ being ordered. "Add Chapter" and the chapter titles carry the same two
 attributes and stay on the step when pressed; what makes the wizard
 follow the "Order" press alone was not read. On the Chapters page the
 press did nothing (two runs). Not driven on 3.5.
-Issue report: [pkp-e2e#1021](https://github.com/jardakotesovec/pkp-e2e/issues/1021) ([docs/issues/U72-A11-wizard-order-pressed-again-opens-upload-files.md](../issues/U72-A11-wizard-order-pressed-again-opens-upload-files.md)).
+Issue report: [pkp-e2e#1021](https://github.com/pkp/e2e/issues/1021) ([docs/issues/U72-A11-wizard-order-pressed-again-opens-upload-files.md](../issues/U72-A11-wizard-order-pressed-again-opens-upload-files.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — lib/pkp `templates/controllers/grid/gridBodyPartWithCategory.tpl`
@@ -2107,7 +2107,7 @@ the ordering script (note l) makes only the first sortable, so the
 placeholder stays behind until the list is drawn again. Live-probed
 2026-10-08 on OMP `main`, three runs, on the Chapters page and in the
 wizard: note td20.
-Issue report: [pkp-e2e#1017](https://github.com/jardakotesovec/pkp-e2e/issues/1017) ([docs/issues/U72-A12-dragged-chapter-leaves-no-items-line.md](../issues/U72-A12-dragged-chapter-leaves-no-items-line.md)).
+Issue report: [pkp-e2e#1017](https://github.com/pkp/e2e/issues/1017) ([docs/issues/U72-A12-dragged-chapter-leaves-no-items-line.md](../issues/U72-A12-dragged-chapter-leaves-no-items-line.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Note h: the panel changes only on the three chapter events,
@@ -2116,7 +2116,7 @@ loaded with, to which an added chapter is pushed last. Live-probed
 2026-09-28 (a chapter's authors): notes td11 and td18. Live-probed
 2026-10-08 (the chapters, the authors, a chapter added after a move),
 three runs: note td20.
-Issue report: [pkp-e2e#1019](https://github.com/jardakotesovec/pkp-e2e/issues/1019) ([docs/issues/U72-A13-wizard-review-chapters-old-order.md](../issues/U72-A13-wizard-review-chapters-old-order.md)).
+Issue report: [pkp-e2e#1019](https://github.com/pkp/e2e/issues/1019) ([docs/issues/U72-A13-wizard-review-chapters-old-order.md](../issues/U72-A13-wizard-review-chapters-old-order.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note f-a12's grid. Code read 2026-10-21 on lib/pkp
@@ -2133,7 +2133,7 @@ none;"`; which of these calls hides it, and why not after the empty
 chapter's own drag, was not traced line by line. A code path other than
 A12's (no repositioning on a drop). Live-probed 2026-10-21 on OMP
 `main` and 3.5, two runs each, on both lists: note td21.
-Issue report: [pkp-e2e#1059](https://github.com/jardakotesovec/pkp-e2e/issues/1059) ([docs/issues/U72-A14-cancel-ordering-hides-no-items-line.md](../issues/U72-A14-cancel-ordering-hides-no-items-line.md)).
+Issue report: [pkp-e2e#1059](https://github.com/pkp/e2e/issues/1059) ([docs/issues/U72-A14-cancel-ordering-hides-no-items-line.md](../issues/U72-A14-cancel-ordering-hides-no-items-line.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Notes k and m: `ChapterForm::execute()` calls

@@ -1039,7 +1039,7 @@ other plugin types. A failing plugin of a type the application loads
 after its import/export plugins (themes, report and payment plugins on
 a journal or a preprint server) is reported as failed instead; that
 notice has faults of its own
-([U62-A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)).
+([U62-A13](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)).
 
 Each installation also runs the install migration of every plugin
 already installed, and hides their failures the same way. With the
@@ -1073,7 +1073,7 @@ tables.
 Today only a failing theme on a journal or a preprint server is
 reported; every other failed installation, OMP's themes included, is
 reported as a success
-([U62-A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
+([U62-A12](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
 OMP has the same code, so once that report is fixed every failed
 installation on all three apps meets this notice and this dead end.
 The fix proposed here clears the notice's markup and connection
@@ -1791,18 +1791,18 @@ DOMDocument::loadXML(): Argument #1 ($source) must not be empty`, from
 Seen before on the same installs during other features' drives,
 2026-09-04, 2026-09-06, 2026-09-24, 2026-09-25 and 2026-09-27 (system
 administration). Mechanism fn-o.
-Issue report: [pkp-e2e#510](https://github.com/jardakotesovec/pkp-e2e/issues/510) ([docs/issues/U62-A1-plugin-gallery-offline-stays-loading.md](../issues/U62-A1-plugin-gallery-offline-stays-loading.md)).
+Issue report: [pkp-e2e#510](https://github.com/pkp/e2e/issues/510) ([docs/issues/U62-A1-plugin-gallery-offline-stays-loading.md](../issues/U62-A1-plugin-gallery-offline-stays-loading.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — fn-k: the template tests `'install'`, the action is
 `'upload'`. Live-probed 2026-09-27: td10.
-Issue report: [pkp-e2e#505](https://github.com/jardakotesovec/pkp-e2e/issues/505) ([docs/issues/U62-A2-upload-plugin-window-no-file-line.md](../issues/U62-A2-upload-plugin-window-no-file-line.md)).
+Issue report: [pkp-e2e#505](https://github.com/pkp/e2e/issues/505) ([docs/issues/U62-A2-upload-plugin-window-no-file-line.md](../issues/U62-A2-upload-plugin-window-no-file-line.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — fn-m: `upgradePlugin()` reuses
 `manager.plugins.installedVersionNewer`, written for the gallery.
 Live-probed 2026-09-27: td15.
-Issue report: [pkp-e2e#508](https://github.com/jardakotesovec/pkp-e2e/issues/508) ([docs/issues/U62-A3-upgrade-refusal-blames-gallery.md](../issues/U62-A3-upgrade-refusal-blames-gallery.md)).
+Issue report: [pkp-e2e#508](https://github.com/pkp/e2e/issues/508) ([docs/issues/U62-A3-upgrade-refusal-blames-gallery.md](../issues/U62-A3-upgrade-refusal-blames-gallery.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — fn-n: `deletePlugin()` and `PluginGridRow` check the role
@@ -1834,7 +1834,7 @@ folder `plugins/generic/<plugin>` gone while the versions table kept
 1.0.1.0 current. 1.0.0.0 through "Upload A New Plugin" then gave the
 downgrade notice; 1.0.1.0 gave "Successfully installed version
 1.0.1.0", ticked again where it had been ticked.
-Issue report: [pkp-e2e#509](https://github.com/jardakotesovec/pkp-e2e/issues/509) ([docs/issues/U62-A5-failed-upgrade-removes-plugin.md](../issues/U62-A5-failed-upgrade-removes-plugin.md)).
+Issue report: [pkp-e2e#509](https://github.com/pkp/e2e/issues/509) ([docs/issues/U62-A5-failed-upgrade-removes-plugin.md](../issues/U62-A5-failed-upgrade-removes-plugin.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — fn-a: in `ACCESS_MODE_MANAGE` the site admin branch of
@@ -1847,7 +1847,7 @@ an administrator. Live-probed 2026-09-27: td19.
 <a id="fn-f-a7"></a>
 **f-a7** — `lib/pkp/locale/en/manager.po`
 `manager.plugins.deleteSuccess`. Live-probed 2026-09-27: td16.
-Issue report: [pkp-e2e#507](https://github.com/jardakotesovec/pkp-e2e/issues/507) ([docs/issues/U62-A7-plugin-delete-notice-misspelt.md](../issues/U62-A7-plugin-delete-notice-misspelt.md)).
+Issue report: [pkp-e2e#507](https://github.com/pkp/e2e/issues/507) ([docs/issues/U62-A7-plugin-delete-notice-misspelt.md](../issues/U62-A7-plugin-delete-notice-misspelt.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — fn-i. Live-probed 2026-09-27: td7.
@@ -1902,13 +1902,13 @@ default test dataset with `admin`'s manager role exchanged for
 the alert showed at the tick and again at the untick, with those texts;
 the 2026-09-27 probe's tooling had closed the alert without recording
 it.
-Issue report: [pkp-e2e#512](https://github.com/jardakotesovec/pkp-e2e/issues/512) ([docs/issues/U62-A9-plugin-switch-refusal-raw-key.md](../issues/U62-A9-plugin-switch-refusal-raw-key.md)).
-Issue report: [pkp-e2e#511](https://github.com/jardakotesovec/pkp-e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
+Issue report: [pkp-e2e#512](https://github.com/pkp/e2e/issues/512) ([docs/issues/U62-A9-plugin-switch-refusal-raw-key.md](../issues/U62-A9-plugin-switch-refusal-raw-key.md)).
+Issue report: [pkp-e2e#511](https://github.com/pkp/e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — fn-l: `PharData`'s own exception message reaches the
 notice. Live-probed 2026-09-27: td14.
-Issue report: [pkp-e2e#506](https://github.com/jardakotesovec/pkp-e2e/issues/506) ([docs/issues/U62-A10-upload-plugin-not-archive-server-message.md](../issues/U62-A10-upload-plugin-not-archive-server-message.md)).
+Issue report: [pkp-e2e#506](https://github.com/pkp/e2e/issues/506) ([docs/issues/U62-A10-upload-plugin-not-archive-server-message.md](../issues/U62-A10-upload-plugin-not-archive-server-message.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — fn-m: `upgradePlugin()` runs the new `upgrade.xml` through
@@ -1944,7 +1944,7 @@ other gallery plugins were not read. Live-probed 2026-11-23 through the
 screens as `admin` on OJS, OMP and OPS `main`, two runs each
 (`shared/playwright/checks/U62/I62/i62.js`, part `web`): the same three
 steps ran and the two plugin ranges did not, each step seeing `3.6.0.0`.
-Issue report: [pkp-e2e#1075](https://github.com/jardakotesovec/pkp-e2e/issues/1075) ([docs/issues/U62-A11-plugin-upgrade-skips-own-version-steps.md](../issues/U62-A11-plugin-upgrade-skips-own-version-steps.md)).
+Issue report: [pkp-e2e#1075](https://github.com/pkp/e2e/issues/1075) ([docs/issues/U62-A11-plugin-upgrade-skips-own-version-steps.md](../issues/U62-A11-plugin-upgrade-skips-own-version-steps.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — fn-w; packages and reads: fn-x. `Plugin::installFilters()` overwrites the `$result`
@@ -1979,7 +1979,7 @@ first); keeping the false result alone would turn every plugin
 installation on OJS and OMP into a failure, since Static Pages' step
 fails on each one. No fix was tried. A different path and fault from
 A5 and A11 (an install, a result overwritten), so its own entry.
-Issue report: [pkp-e2e#1084](https://github.com/jardakotesovec/pkp-e2e/issues/1084) ([docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md](../issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
+Issue report: [pkp-e2e#1084](https://github.com/pkp/e2e/issues/1084) ([docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md](../issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — fn-w; the theme package (`kind: 'theme'`, `fail: true`, no `filter`) and the reads: fn-x. `installer.installMigrationError` holds HTML
@@ -1997,7 +1997,7 @@ failed. DB: … SQLSTATE[42P07]: Duplicate table: 7 ERROR: relation
 "u62i05btfailr1_t" already exists …". OMP shares the message keys
 (read from the code; a theme's failure does not reach the notice there,
 f-a12).
-Issue report: [pkp-e2e#1085](https://github.com/jardakotesovec/pkp-e2e/issues/1085) ([docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md](../issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)).
+Issue report: [pkp-e2e#1085](https://github.com/pkp/e2e/issues/1085) ([docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md](../issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — fn-m, fn-w. `Plugin::register()` calls
@@ -2036,7 +2036,7 @@ pkp/pkp-lib issue found by search (2026-11-23). Live-probed 2026-11-30
 upgrade, notice, two `up()` calls at 1.0.0.0, missing table and
 next-upload repair, and the same control (fn-y); the control's tool
 stops on a plugin whose `version.xml` names no class (A17).
-Issue report: [pkp-e2e#1108](https://github.com/jardakotesovec/pkp-e2e/issues/1108) ([docs/issues/U62-A14-plugin-upgrade-runs-replaced-install-step.md](../issues/U62-A14-plugin-upgrade-runs-replaced-install-step.md)).
+Issue report: [pkp-e2e#1108](https://github.com/pkp/e2e/issues/1108) ([docs/issues/U62-A14-plugin-upgrade-runs-replaced-install-step.md](../issues/U62-A14-plugin-upgrade-runs-replaced-install-step.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Live-probed 2026-11-23 (Rule 18; Side effects bullet 2;
@@ -2094,7 +2094,7 @@ templates?" accepted, no notice), 1.0.1.0; after "Upgrade" to 1.0.2.0,
 changed, 1.0.2.0. Kept script
 `shared/playwright/checks/U62/I30B/i30b.js` (part `theme`, with
 `theme.js`, the package builder).
-Issue report: [pkp-e2e#1120](https://github.com/jardakotesovec/pkp-e2e/issues/1120) ([docs/issues/U62-A16-upgraded-theme-keeps-old-styles.md](../issues/U62-A16-upgraded-theme-keeps-old-styles.md)).
+Issue report: [pkp-e2e#1120](https://github.com/pkp/e2e/issues/1120) ([docs/issues/U62-A16-upgraded-theme-keeps-old-styles.md](../issues/U62-A16-upgraded-theme-keeps-old-styles.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — fn-y. `InstallPluginVersionTool::execute()` calls
@@ -2116,7 +2116,7 @@ stable-3_5_0 OJS's Crossref names `CrossrefPlugin` (crossref-ojs
 `04eeef7`) and OPS's names none (read). The same lines of the tool on
 both lines. Kept script `shared/playwright/checks/U62/I30B/i30b.js`
 (part `cli`).
-Issue report: [pkp-e2e#1121](https://github.com/jardakotesovec/pkp-e2e/issues/1121) ([docs/issues/U62-A17-command-line-plugin-installer-fatal-error.md](../issues/U62-A17-command-line-plugin-installer-fatal-error.md)).
+Issue report: [pkp-e2e#1121](https://github.com/pkp/e2e/issues/1121) ([docs/issues/U62-A17-command-line-plugin-installer-fatal-error.md](../issues/U62-A17-command-line-plugin-installer-fatal-error.md)).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn-i. Live-probed 2026-09-27 (OJS, two runs): with

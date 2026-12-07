@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a7)
+- **Tracked in** spec U10 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -185,7 +185,7 @@ the file is removed, "Upload File" comes back, and the answer's
 `errorMessage` still shows an empty message, as today; that is a
 separate fault this fix does not touch. The whole
 change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-upload-locks-box/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-upload-locks-box/fix.diff)
 (against an app root, so its paths start with `lib/ui-library/`).
 
 Tried on `main` on all three apps. With the fix, step 3 left an empty
@@ -214,7 +214,7 @@ out.
 **What goes with it**:
 
 - The U16 A17 report
-  ([U16-A17-not-a-picture-broken-preview](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U16-A17-not-a-picture-broken-preview.md))
+  ([U16-A17-not-a-picture-broken-preview](https://github.com/pkp/e2e/blob/main/docs/issues/U16-A17-not-a-picture-broken-preview.md))
   proposes another guard at the top of the same `onThumbnail()`. The two
   combine as they stand.
 - Backport: both files are the same on 3.5, so the diff applies there.
@@ -232,7 +232,7 @@ box already handles, with no change to what the server receives.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-upload-locks-box/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-upload-locks-box/walk.js)
   takes these Steps, then the style sheet:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/refused-upload-locks-box/walk.js`.
   `WALK=remove` is the pointer over the frame and the "Remove file"

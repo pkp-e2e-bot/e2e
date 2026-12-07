@@ -2383,14 +2383,14 @@ renders both links for any `_canManage` user; `selectFiles` includes the
 assistant role but the list inside (`ManageProofFilesGridHandler`) does
 not. Every refusal answered with `status: false`, no server error.
 Live-probed 2026-09-28: notes td3, td5, td6.
-Issue report: [pkp-e2e#797](https://github.com/jardakotesovec/pkp-e2e/issues/797) ([docs/issues/U73-A1-A2-format-controls-offered-then-refused.md](../issues/U73-A1-A2-format-controls-offered-then-refused.md)).
+Issue report: [pkp-e2e#797](https://github.com/pkp/e2e/issues/797) ([docs/issues/U73-A1-A2-format-controls-offered-then-refused.md](../issues/U73-A1-A2-format-controls-offered-then-refused.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Notes c and f: the four sub-grids assign every op to
 `MANAGER` and `SITE_ADMIN` only; `editFormatMetadata` and
 `updateFormatMetadata` include `SUB_EDITOR` and `ASSISTANT`.
 Live-probed 2026-09-28: note td6.
-Issue report: [pkp-e2e#797](https://github.com/jardakotesovec/pkp-e2e/issues/797) ([docs/issues/U73-A1-A2-format-controls-offered-then-refused.md](../issues/U73-A1-A2-format-controls-offered-then-refused.md)).
+Issue report: [pkp-e2e#797](https://github.com/pkp/e2e/issues/797) ([docs/issues/U73-A1-A2-format-controls-offered-then-refused.md](../issues/U73-A1-A2-format-controls-offered-then-refused.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Note h. lib/pkp `AddFileLinkAction::_getTextLabels()` maps
@@ -2401,7 +2401,7 @@ galley has its own "Change File" in the row's "More Actions" menu
 ("Edit", "Change File", "More Information", "Delete"), which replaces
 the galley's one file (Submission files), live-probed 2026-09-28 on OJS
 and OPS. Live-probed 2026-09-28 (OMP): note td18.
-Issue report: [pkp-e2e#800](https://github.com/jardakotesovec/pkp-e2e/issues/800) ([docs/issues/U73-A3-format-change-file-only-adds.md](../issues/U73-A3-format-change-file-only-adds.md)).
+Issue report: [pkp-e2e#800](https://github.com/pkp/e2e/issues/800) ([docs/issues/U73-A3-format-change-file-only-adds.md](../issues/U73-A3-format-change-file-only-adds.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note e. `RepresentationFormHandler::toggleRemote_()` empties
@@ -2411,7 +2411,7 @@ nothing is emptied; `PublicationFormatForm::execute()` stores
 is still posted. A journal's galley window empties it (Galleys, its
 Fields).
 Live-probed 2026-09-28: note td11.
-Issue report: [pkp-e2e#801](https://github.com/jardakotesovec/pkp-e2e/issues/801) ([docs/issues/U73-A4-remote-format-cannot-be-made-local.md](../issues/U73-A4-remote-format-cannot-be-made-local.md)).
+Issue report: [pkp-e2e#801](https://github.com/pkp/e2e/issues/801) ([docs/issues/U73-A4-remote-format-cannot-be-made-local.md](../issues/U73-A4-remote-format-cannot-be-made-local.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Note e: only the character check. `PublicationFormatDAO::getByBestId()`
@@ -2430,7 +2430,7 @@ flag. The ONIX export reads `fileSize` and `technicalProtectionCode` for
 digital formats (`MonographONIX30XmlFilter`).
 The date is the omp checkout's git history. Live-probed 2026-09-28:
 note td13.
-Issue report: [pkp-e2e#796](https://github.com/jardakotesovec/pkp-e2e/issues/796) ([docs/issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md](../issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md)).
+Issue report: [pkp-e2e#796](https://github.com/pkp/e2e/issues/796) ([docs/issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md](../issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Note g. `PublicationDateForm::fetch()` assigns
@@ -2443,7 +2443,7 @@ Live-probed 2026-09-28: note td14. The dedicated "ONIX 3.0 Monograph
 Export Plugin" export failed for every book, validation ticked or not
 (a finding for [ONIX metadata & export](U74-onix-metadata-export.md)), so the ONIX read was the one
 inside the Native XML export.
-Issue report: [pkp-e2e#700](https://github.com/jardakotesovec/pkp-e2e/issues/700) ([docs/issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md](../issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md)).
+Issue report: [pkp-e2e#700](https://github.com/pkp/e2e/issues/700) ([docs/issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md](../issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note j: the server's pattern and `changeHandler_()`'s
@@ -2458,7 +2458,7 @@ message (`notification.type.configurePaymentMethod`) and style in OMP's
 code creates such a notification in any app. The terms form's own
 `inPlaceNotification` requests none.
 Live-probed 2026-09-28: notes td28, td31.
-Issue report: [pkp-e2e#799](https://github.com/jardakotesovec/pkp-e2e/issues/799) ([docs/issues/U73-A9-priced-file-no-payment-method-turns-readers-away.md](../issues/U73-A9-priced-file-no-payment-method-turns-readers-away.md)).
+Issue report: [pkp-e2e#799](https://github.com/pkp/e2e/issues/799) ([docs/issues/U73-A9-priced-file-no-payment-method-turns-readers-away.md](../issues/U73-A9-priced-file-no-payment-method-turns-readers-away.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note p. pkp/pkp-lib#3467 (omp `ec7133010`, 2018-03-09, "not
@@ -2476,11 +2476,11 @@ pkp/pkp-lib#825 (omp `461a0e1d5`, 2015-10-21). Seen 2026-09-24 in
 passing (Submission activity log & notes claim check, the
 "formats-unavailable-dialog" read); live-probed 2026-09-28 again: note
 td21.
-Issue report: [pkp-e2e#802](https://github.com/jardakotesovec/pkp-e2e/issues/802) ([docs/issues/U73-A11-format-unavailable-window-missing-word.md](../issues/U73-A11-format-unavailable-window-missing-word.md)).
+Issue report: [pkp-e2e#802](https://github.com/pkp/e2e/issues/802) ([docs/issues/U73-A11-format-unavailable-window-missing-word.md](../issues/U73-A11-format-unavailable-window-missing-word.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note o. Live-probed 2026-09-28: note td20.
-Issue report: [pkp-e2e#803](https://github.com/jardakotesovec/pkp-e2e/issues/803) ([docs/issues/U73-A12-proof-approval-revoke-logged-as-sign-off.md](../issues/U73-A12-proof-approval-revoke-logged-as-sign-off.md)).
+Issue report: [pkp-e2e#803](https://github.com/pkp/e2e/issues/803) ([docs/issues/U73-A12-proof-approval-revoke-logged-as-sign-off.md](../issues/U73-A12-proof-approval-revoke-logged-as-sign-off.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Note c. `useWorkflowNavigationConfigOMP.js` adds
@@ -2488,7 +2488,7 @@ Issue report: [pkp-e2e#803](https://github.com/jardakotesovec/pkp-e2e/issues/803
 (Workflow screen & stage access, its note q), while the grid's stage
 policy refuses a role without Production access. Live-probed
 2026-09-28: note c's probe line, two runs.
-Issue report: [pkp-e2e#804](https://github.com/jardakotesovec/pkp-e2e/issues/804) ([docs/issues/U73-A13-copyeditor-formats-page-no-list.md](../issues/U73-A13-copyeditor-formats-page-no-list.md)).
+Issue report: [pkp-e2e#804](https://github.com/pkp/e2e/issues/804) ([docs/issues/U73-A13-copyeditor-formats-page-no-list.md](../issues/U73-A13-copyeditor-formats-page-no-list.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note d: every format is created with `seq` 0 and the list
@@ -2534,13 +2534,13 @@ and the rows' physical order in `publication_formats` matched them;
 every `seq` read 0, and a step that moved a format had rewritten its
 row. One book of thirty listed "Charlie, Delta, Alpha, Bravo" before
 any action.
-Issue report: [pkp-e2e#617](https://github.com/jardakotesovec/pkp-e2e/issues/617) ([docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md](../issues/U46-A7-galley-format-moves-in-list-when-saved.md)).
+Issue report: [pkp-e2e#617](https://github.com/pkp/e2e/issues/617) ([docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md](../issues/U46-A7-galley-format-moves-in-list-when-saved.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Note e: the form requires the name in the book's language
 only; the refusal came from the in-browser check, with no request sent.
 Live-probed 2026-09-28: note td10.
-Issue report: [pkp-e2e#806](https://github.com/jardakotesovec/pkp-e2e/issues/806) ([docs/issues/U73-A15-format-name-required-primary-language.md](../issues/U73-A15-format-name-required-primary-language.md)).
+Issue report: [pkp-e2e#806](https://github.com/pkp/e2e/issues/806) ([docs/issues/U73-A15-format-name-required-primary-language.md](../issues/U73-A15-format-name-required-primary-language.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — Note f (`trackFormChanges`). Live-probed 2026-09-28: note
@@ -2567,7 +2567,7 @@ and "heavy" saved on "Print", then Tools › "Native XML Plugin" ›
 "Export Submissions" for the book failed, naming each value as "not a
 valid value of the atomic type …dt.StrictPositiveDecimal"; with "12",
 "3", "240" and "500" the export completed.
-Issue report: [pkp-e2e#701](https://github.com/jardakotesovec/pkp-e2e/issues/701) ([docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md](../issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md)).
+Issue report: [pkp-e2e#701](https://github.com/pkp/e2e/issues/701) ([docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md](../issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — Note f: every unit list is ONIX list 50. Live-probed
@@ -2577,7 +2577,7 @@ entries.
 <a id="fn-f-a19"></a>
 **f-a19** — Note i (`editor.submission.proof.manageProofFilesDescription`).
 Live-probed 2026-09-28: note td19.
-Issue report: [pkp-e2e#805](https://github.com/jardakotesovec/pkp-e2e/issues/805) ([docs/issues/U73-A19-select-files-text-names-missing-controls.md](../issues/U73-A19-select-files-text-names-missing-controls.md)).
+Issue report: [pkp-e2e#805](https://github.com/pkp/e2e/issues/805) ([docs/issues/U73-A19-select-files-text-names-missing-controls.md](../issues/U73-A19-select-files-text-names-missing-controls.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — Note j: "Direct Sales" at 0 stores `salesType`
@@ -2585,7 +2585,7 @@ Issue report: [pkp-e2e#805](https://github.com/jardakotesovec/pkp-e2e/issues/805
 the window's opening logic reads a price of 0 as "Open Access", and the
 book's page offers a file whose price is 0 as free. Live-probed
 2026-09-28: notes td15, td28.
-Issue report: [pkp-e2e#809](https://github.com/jardakotesovec/pkp-e2e/issues/809) ([docs/issues/U73-A20-direct-sales-price-zero-gives-file-free.md](../issues/U73-A20-direct-sales-price-zero-gives-file-free.md)).
+Issue report: [pkp-e2e#809](https://github.com/pkp/e2e/issues/809) ([docs/issues/U73-A20-direct-sales-price-zero-gives-file-free.md](../issues/U73-A20-direct-sales-price-zero-gives-file-free.md)).
 
 <a id="fn-f-a21"></a>
 **f-a21** — Note g: `IdentificationCodeForm` drops `06` while
@@ -2605,7 +2605,7 @@ Live-probed 2026-09-28: note td14. The code window: note td32
 the form drawn again, and `codeForm.tpl` gives "Code Value" no place for
 a message and puts the required-fields line after `</form>`, so the
 redraw adds one).
-Issue report: [pkp-e2e#367](https://github.com/jardakotesovec/pkp-e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../issues/U09-A11-static-page-refusal-repeated-after-save.md)).
+Issue report: [pkp-e2e#367](https://github.com/pkp/e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../issues/U09-A11-static-page-refusal-repeated-after-save.md)).
 
 <a id="fn-f-a24"></a>
 **f-a24** — Test run 2026-09-28 (OMP suite, scenario 8, as the Press
@@ -2618,7 +2618,7 @@ underscores and periods.", each with "Close". Each refused "OK" answered
 `general` notifications titled "Errors occurred processing this form",
 class `notifyFormError`, with that message. The refused date of A23
 arrives the same way. Evidence: `.reports/U73/tomp/`.
-Issue report: [pkp-e2e#367](https://github.com/jardakotesovec/pkp-e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../issues/U09-A11-static-page-refusal-repeated-after-save.md)).
+Issue report: [pkp-e2e#367](https://github.com/pkp/e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../issues/U09-A11-static-page-refusal-repeated-after-save.md)).
 
 <a id="fn-f-a25"></a>
 **f-a25** — Notes d, e. OMP's `locale/fr_CA/locale.po` holds "Approbation
@@ -2639,7 +2639,7 @@ lines, the "Format Approval" window) are texts the language lacks, and
 no finding; they were live-probed 2026-09-30, two runs, on a scratch
 press with English and French (Canada) as interface languages, every
 French read paired with the same read in English.
-Issue report: [pkp-e2e#291](https://github.com/jardakotesovec/pkp-e2e/issues/291) ([docs/issues/U69-A15-omp-french-purchase-link-and-availability-title-wrong.md](../issues/U69-A15-omp-french-purchase-link-and-availability-title-wrong.md)).
+Issue report: [pkp-e2e#291](https://github.com/pkp/e2e/issues/291) ([docs/issues/U69-A15-omp-french-purchase-link-and-availability-title-wrong.md](../issues/U69-A15-omp-french-purchase-link-and-availability-title-wrong.md)).
 
 ## Reference — entry points & surfaces
 

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ojs#2067` for `pkp/pkp-lib#3594` · [43b3907299](https://github.com/pkp/ojs/commit/43b3907299b8cfd08c0903f672027fc32320beeb) · 2018-10-23 · Nate Wright (NateWr); OMP: `pkp/omp#799` for `pkp/pkp-lib#5784` · [71eec151ed](https://github.com/pkp/omp/commit/71eec151eddf23bd920d4158e6e2125b3a7cffd8) · 2020-05-28 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U10 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20)
+- **Tracked in** spec U10 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -23,7 +23,7 @@ journal's public files and still opens at its old address, for anyone,
 signed in or not. A "Logo" removed in the same save is deleted.
 
 Nothing on screen shows that the thumbnail is still there, and no
-screen can delete it; as with a removed style sheet ([A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a5)), it
+screen can delete it; as with a removed style sheet ([A5](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a5)), it
 matters when the picture was meant to be withdrawn.
 
 When the journal also has a thumbnail in another language, removing
@@ -179,7 +179,7 @@ Reach:
 
 - The journal's, press's or server's style sheet is left behind too,
   by a separate fault with its own report
-  ([A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a5)).
+  ([A5](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a5)).
 - No other upload has either mistake. The other callers of
   `PKPContextService::_saveFileParam()` (its `add()` and `edit()`)
   pass the stored context and write into `$params`; the site's and the
@@ -200,10 +200,10 @@ In each app's `ContextService::afterEditContext()`, pass the stored
 context to `_saveFileParam()` and write the whole localized value back
 at once, as `PKPContextService::edit()` does for the other pictures.
 The patches are
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/fix-omp.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/fix-omp.diff)
 and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/fix-ops.diff)
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/fix-ops.diff)
 as they stand; apply each at its app's root with `patch -p1`. OJS's:
 
 ```diff
@@ -282,7 +282,7 @@ changes in each of three app repos, with their tests; no data repair.
 
 - The script that takes the Steps through the browser on a freshly
   loaded default dataset, in pkp-e2e's own harness:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-thumbnail-stays-public/walk.js),
   run as `node bin/probe.js all <script>` for the first group of Steps,
   with `WALK=lang` in front for the second group and the three cases
   under Proposed fix, and with `WALK=around` for the Impact's way round

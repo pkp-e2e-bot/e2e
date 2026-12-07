@@ -10,7 +10,7 @@
   - 3.3: OJS (code; the issue's page only)
 - **Introduced** `pkp/ojs#940` for `pkp/pkp-lib#1390` · [39838858c8](https://github.com/pkp/ojs/commit/39838858c8c42b5ad32e43100319261780c82c6c) · 2016-07-22 · Nate Wright (NateWr)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U50 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a24)
+- **Tracked in** spec U50 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a24)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -74,7 +74,7 @@ Steps:
    "Namespace", type `https://nbn-resolving.de/` in "Resolver URL" and
    press "Save". (Choosing the pattern raises a script error in the
    browser's console, a separate known fault,
-   [U44 A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a11);
+   [U44 A11](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a11);
    "Save" still stores the settings.)
 5. Open Issues › "Future Issues", press the arrow of "Vol. 2 No. 1
    (2015)" and "Publish Issue". The window offers "Assign the URN
@@ -154,7 +154,7 @@ Reach:
   the browser.
 - The home page's "Current Issue": the "DOI:" line, seen in the
   browser. Its "URN:" line is missing altogether, a separate fault
-  ([U50 A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a25)).
+  ([U50 A25](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a25)).
 - The "Just published" issue email renders the same template. Its
   table of contents showed neither line when tried (the "URN:" line for
   the reason of U50 A25; why the "DOI:" line is missing was not
@@ -168,7 +168,7 @@ Reach:
   `components/issue-toc.blade` and has no issue "DOI:" block (code).
 - Not this fault, though of the same kind: an announcement's breadcrumb
   escapes its title twice in pkp-lib's `breadcrumbs_announcement.tpl`
-  ([U12 A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a24)),
+  ([U12 A24](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a24)),
   another file with another fix.
 
 ## Proposed fix
@@ -176,7 +176,7 @@ Reach:
 Drop the second `|escape` from both `href` attributes, so each prints
 the value the `{assign … |escape}` already escaped. This is how
 `article_details.tpl` prints the same kind of value
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/fix.diff)):
 
 ```diff
 --- a/templates/frontend/objects/issue_toc.tpl
@@ -226,7 +226,7 @@ Small: one escape removed from two lines of one template.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/walk.js)
+  [`shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded
   from PKP's default test dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/walk.js`

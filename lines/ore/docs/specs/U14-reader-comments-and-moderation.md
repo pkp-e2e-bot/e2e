@@ -2047,7 +2047,7 @@ pressable: a comment's opened the Comments page at "?commentId={n}" under
 "Error" / "The requested resource was not found.", a report's opened the
 page at "?reportId={r}&commentId=" with no panel; the rows stayed, marked
 read.
-Issue report: [pkp-e2e#904](https://github.com/jardakotesovec/pkp-e2e/issues/904) ([docs/issues/U14-A10-deleted-comment-tasks-stay-blank.md](../../../../docs/issues/U14-A10-deleted-comment-tasks-stay-blank.md)).
+Issue report: [pkp-e2e#904](https://github.com/pkp/e2e/issues/904) ([docs/issues/U14-A10-deleted-comment-tasks-stay-blank.md](../../../../docs/issues/U14-A10-deleted-comment-tasks-stay-blank.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13 — A13.** `ManagementHandler::userComments()` assigns no
@@ -2073,7 +2073,7 @@ Emails", each followed by " | {context name}"; the dashboard "Submissions
 Settings › Website answered the Plugin Gallery's server error,
 *[Plugins management](U62-plugins-management.md#a1)*'s A1, which is not
 this entry's.
-Issue report: [pkp-e2e#903](https://github.com/jardakotesovec/pkp-e2e/issues/903) ([docs/issues/U14-A13-comments-page-tab-no-page-name.md](../../../../docs/issues/U14-A13-comments-page-tab-no-page-name.md)).
+Issue report: [pkp-e2e#903](https://github.com/pkp/e2e/issues/903) ([docs/issues/U14-A13-comments-page-tab-no-page-name.md](../../../../docs/issues/U14-A13-comments-page-tab-no-page-name.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14 — A14.** `performCommentReport()` in ui-library
@@ -2141,7 +2141,7 @@ Live-probed 2026-10-04 on OJS `main` with the kept walk
 (its steps 14 to 17): the merged reader's pending comment was on none of
 the Comments page's four tabs. The press and the server were not driven:
 they have no comment box. The A10 issue report
-([pkp-e2e#904](https://github.com/jardakotesovec/pkp-e2e/issues/904))
+([pkp-e2e#904](https://github.com/pkp/e2e/issues/904))
 names this question and leaves it out; its fix for the blank tasks is
 needed either way.
 

@@ -19,7 +19,7 @@
 - **Upstream** `pkp/ojs#4349` (open PR, not in main), covering only
   field 773 of the `marcxml` record; the proposed fix includes that
   change, written for today's template, and replaces the PR
-- **Tracked in** spec U19 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a12)
+- **Tracked in** spec U19 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -206,13 +206,13 @@ Reach:
   them, so the `marcxml` field is two characters longer than its 40.
   The schema does not check this. The date inside is the fault of
   another report (spec U19 A15,
-  [U19-A15-oai-marc-008-date-percent-signs.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)).
+  [U19-A15-oai-marc-008-date-percent-signs.md](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)).
 
 ## Proposed fix
 
 Write each of those lines with its own format's names. A proposal,
 tried on `main`; the team decides.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/fix.diff)
 (against the OJS root), in short:
 
 ```diff
@@ -283,7 +283,7 @@ changed names first.
   freshly loaded from PKP's default test dataset (pkp/datasets 2c84c3c,
   2026-10-01, the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade
   needed):
-  [`shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/walk.js),
+  [`shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/walk.js),
   run with `PROBE_FEATURE=issues-a12 PROBE_AGENT=a12 node bin/probe.js ojs shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It takes the
   identifier from `ListIdentifiers`, opens each address in the browser,

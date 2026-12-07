@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ojs#2457` and `pkp/omp#700` for `pkp/pkp-lib#2072` · [88aba9a0cb](https://github.com/pkp/ojs/commit/88aba9a0cb9a46881fdb0c2b46c3f311d98be7d5) (OJS, 2019-06-26) and [ce205d583](https://github.com/pkp/omp/commit/ce205d58362e3bdcfaf1dc59e43c6c068e12415c) (OMP, 2019-08-21) · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a5)
+- **Tracked in** spec U44 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -49,7 +49,7 @@ default.
   refused with the Publisher ID.
 - **Way round**: none that keeps the ID. Changing it to another value
   saves. Emptying the box does not remove it either, a separate fault
-  ([A2 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A2-publisher-id-on-tab-never-removed.md)).
+  ([A2 report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A2-publisher-id-on-tab-never-removed.md)).
 
 Medium: the save fails with a message that blames a duplicate that is
 the item's own earlier copy, and the only way through gives up the ID.
@@ -160,7 +160,7 @@ Reach:
   suffix is refused for the same reason (code).
 - Not affected: the publication's own Publisher ID, because nothing
   checks it for uniqueness. Its URN check is a separate fault
-  ([A4 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A4-article-own-urn-refused-as-in-use.md)).
+  ([A4 report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A4-article-own-urn-refused-as-in-use.md)).
   Issues and issue galleys are not versioned. Press files are copied
   too, but their Publisher ID is never stored (spec U44 OMP5).
 
@@ -170,10 +170,10 @@ Make the three DAOs' `pubIdExists()` follow the publication DAO's rule:
 galleys (chapters, formats) in the submission's other versions do not
 count. Within one version, and across submissions, the check stays as
 it is. The pkp-lib change for OJS and OPS is
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/fix-ojs.diff)
 (identical to
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/fix-ops.diff)).
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/fix-omp.diff)
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/fix-ops.diff)).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/fix-omp.diff)
 makes the same change in OMP's `ChapterDAO` and `PublicationFormatDAO`.
 In pkp-lib's galley DAO:
 
@@ -246,7 +246,7 @@ DAOs), the team's decision above, and the tests.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-galley-publisher-id-refused/walk.js)
   (helpers in `lib.js` beside it and in the walks it names), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/new-version-galley-publisher-id-refused/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

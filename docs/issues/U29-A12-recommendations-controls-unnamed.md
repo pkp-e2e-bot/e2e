@@ -10,7 +10,7 @@
   - 3.3: none (code; no reviewer recommendations settings)
 - **Introduced** `pkp/ui-library#444`, `pkp/pkp-lib#10583` and `pkp/ojs#4505` for `pkp/pkp-lib#1660` · the tick box: [292333c44b](https://github.com/pkp/ui-library/commit/292333c44bd1457ae81269c9772b6f200e0f4b77); the dropdown: [d4f7d18e50](https://github.com/pkp/pkp-lib/commit/d4f7d18e50126adfccf6fb1a89cecc3585543597), moved into OJS by [b14943ce19](https://github.com/pkp/ojs/commit/b14943ce19af5ff72bf1b65a85109fb76c63bd83) · merged 2025-04-29 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U29 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a12)
+- **Tracked in** spec U29 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a12)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,13 +136,13 @@ Reach:
   holds an `<input>` and no text (`DateRange.vue` and `Search.vue` put a
   hidden span in theirs). The DOIs page's tick boxes, built another way,
   have a report of their own
-  ([the DOIs page's controls](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-A8-doi-page-controls-unnamed.md)).
+  ([the DOIs page's controls](https://github.com/pkp/e2e/blob/main/docs/issues/U45-A8-doi-page-controls-unnamed.md)).
 
 ## Proposed fix
 
 Recommended: name the tick box after the row's title with
 `aria-labelledby`, and give the dropdown a label
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommendations-controls-unnamed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommendations-controls-unnamed/fix.diff)):
 
 ```diff
 --- a/classes/components/forms/context/ReviewerRecommendationForm.php
@@ -241,7 +241,7 @@ This is a proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommendations-controls-unnamed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommendations-controls-unnamed/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps as `rvaca` on PKP's
   default dataset (pkp/datasets 7912e09, 2026-10-14) and reads each name
   from Chromium's accessibility tree (CDP

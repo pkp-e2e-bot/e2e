@@ -10,7 +10,7 @@
   - 3.3: none (code; 3.3 has the older discussion window, without this line)
 - **Introduced** text added by PR `pkp/ui-library#652` for issue `pkp/pkp-lib#11291` · [ae2da88eee](https://github.com/pkp/ui-library/commit/ae2da88eee3f56ee4087b23451e5d550aefec41b) · 2025-06-26 · Blesilda Ramirez (blesildaramirez); on screen since PR `pkp/ui-library#699` for issue `pkp/pkp-lib#11291` · [c3bd2bc256](https://github.com/pkp/ui-library/commit/c3bd2bc2561fdc7b9a1e9b9a55d356243a54fd48) · 2025-09-15 and PR `pkp/pkp-lib#11804` for issue `pkp/pkp-lib#11825` · [2ceea5cd28](https://github.com/pkp/pkp-lib/commit/2ceea5cd28a613f168e80b3fdfb76537ccafc915) · 2025-09-16 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a2)
+- **Tracked in** spec U37 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -129,7 +129,7 @@ Reach:
 ## Proposed fix
 
 Drop the description from the window
-([fix-a2.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/fix-a2.diff)),
+([fix-a2.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/fix-a2.diff)),
 so that it reads like the discussion's own window and the template
 window: the title, then the badge. This also removes the raw key from
 every other language.
@@ -175,11 +175,11 @@ description above them was unchanged.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on each app and records
   each window's header lines; it also walks the error list of the same
   windows (`U37-A21-error-list-calls-message-box-undefined.md`).
-  [french.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/french.js)
+  [french.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/french.js)
   opens the "Add" window at the `fr_CA` address. On an install freshly
   loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/walk.js`.

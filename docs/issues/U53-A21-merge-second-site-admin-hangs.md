@@ -10,7 +10,7 @@
   - 3.3: none (code; the older users grid hides both actions)
 - **Introduced** `pkp/pkp-lib#12086` (main) and `pkp/pkp-lib#11794` (3.5) for `pkp/pkp-lib#11791` · [e19cbb0a79](https://github.com/pkp/pkp-lib/commit/e19cbb0a7905c082315168d89dc122afc01c46ee) · 2025-11-29 · Hafsa Naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U53 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a21)
+- **Tracked in** spec U53 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a21)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -195,7 +195,7 @@ Let the batched map answer for a Site Administrator viewer the way it
 answers for a manager: `true` for every user but another Site
 Administrator, from one query for the page of users; and let the two
 getters read the map instead of returning `true` first. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-second-site-admin-hangs/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-second-site-admin-hangs/fix.diff)
 against the app root (pkp-lib only):
 
 - `PKP\user\Repository::permissionMapForSiteAdmin(array $userIds)`, beside
@@ -275,9 +275,9 @@ unit test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-second-site-admin-hangs/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-second-site-admin-hangs/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-second-site-admin-hangs/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-second-site-admin-hangs/lib.js))
   takes the Steps and the control on each app; `walk.js nb` checks what
   the fix must leave alone (Proposed fix).
 - The precondition's SQL writes what `PKPInstall::createData()` writes

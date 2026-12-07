@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#766` for `pkp/pkp-lib#12177` · [eeebc65bb6](https://github.com/pkp/ui-library/commit/eeebc65bb643a58b385d4507a73e9874527bd948) · 2026-01-22 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a16)
+- **Tracked in** spec U08 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a16)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -118,7 +118,7 @@ In `NavigationMenuEditor.vue`, pass neither text when both lists are
 empty, so each panel falls back to its own default,
 `common.noItemsFound` "No items found." (`MenuTreePanel.vue`:
 `emptyMessage || t('common.noItemsFound')`). This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-window-without-items-says-all-assigned/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-window-without-items-says-all-assigned/fix.diff),
 one file in ui-library that covers the three apps.
 
 ```diff
@@ -187,9 +187,9 @@ apps, with no new string and no stored data involved.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-window-without-items-says-all-assigned/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-window-without-items-says-all-assigned/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-window-without-items-says-all-assigned/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-window-without-items-says-all-assigned/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/menu-window-without-items-says-all-assigned/walk.js`.
   It removes every item through the "Remove" control, opens "Add Menu"

@@ -2809,7 +2809,7 @@ the date printed "2026-09-24" in French as in English. Live-probed
 server and a press's book page. How new texts
 reach translators, and what the proposed fix would show, are read from
 the code: no screen on this build shows them.
-Issue report: [pkp-e2e#228](https://github.com/jardakotesovec/pkp-e2e/issues/228) ([docs/issues/U13-A1-french-version-name-raw-key.md](../../../../docs/issues/U13-A1-french-version-name-raw-key.md)).
+Issue report: [pkp-e2e#228](https://github.com/pkp/e2e/issues/228) ([docs/issues/U13-A1-french-version-name-raw-key.md](../../../../docs/issues/U13-A1-french-version-name-raw-key.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Until pkp/pdfJsViewer#83: `PdfJsViewerPlugin::submissionCallback()` builds `pdfUrl` from
@@ -2827,7 +2827,7 @@ File" on the new version's galley changes the published version's
 file). The HTML and Lens readers build versioned addresses. Live-probed
 2026-09-25, note q9 (two runs on the journal, one on the server).
 Retired 2026-11-04: fixed by `pkp/pdfJsViewer#83` (`b7e5188047`, merged on `main` 2026-11-04; OJS `ore` points at the same commit) and `#84` (`99a7b13aaa`, 3.5), whose `submissionCallback()` adds `version/{publicationId}` after `getBestId()` when the galley's publication is not the current one; the current version's address is unchanged. Re-walked 2026-11-04 at the merged tips (OJS `9552aa521a`, OPS `0acd73102d` `main`; OJS `e725cc873a`, OPS `82faa21834` 3.5; OJS `137493ebb1` `ore`; a freshly loaded dataset per run, pkp/datasets `2fd5c320`): as a reader, signed out, the older version's "PDF" on the journal (`…/article/download/mwandenga/version/1/1/12`) and the preprint server (`…/preprint/download/3/version/3/3/3`) showed "1 of 1" and its "Download" saved the file; dbarnes's preview of the unpublished 1.1 showed its PDF (`…/version/2/pdf/…`); the current version's reader and "Download" unchanged; no page script error. On `ore` the same walk at its previous pointer `1d992590f0` (OJS `00f3da7536`) still read "0 of 0" and saved nothing.
-Issue report: [pkp-e2e#219](https://github.com/jardakotesovec/pkp-e2e/issues/219), closed 2026-11-04 with the fix; the report and its walk deleted, its `lib.js` kept for the walks that import it. The team's copy `pkp/pkp-lib#13694` (2026-11-04).
+Issue report: [pkp-e2e#219](https://github.com/pkp/e2e/issues/219), closed 2026-11-04 with the fix; the report and its walk deleted, its `lib.js` kept for the walks that import it. The team's copy `pkp/pkp-lib#13694` (2026-11-04).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Note l: `usage-stats-chart.js` removes the sentence as soon
@@ -2842,7 +2842,7 @@ home page while it shows the current issue); elsewhere every galley of
 the current publication is linked, one with no file too, whose
 `download` finds no `submissionFileId` and answers
 `NotFoundHttpException`. Live-probed 2026-09-25, note q7.
-Issue report: [pkp-e2e#235](https://github.com/jardakotesovec/pkp-e2e/issues/235) ([docs/issues/U13-A4-listing-offers-galley-without-file.md](../../../../docs/issues/U13-A4-listing-offers-galley-without-file.md)).
+Issue report: [pkp-e2e#235](https://github.com/pkp/e2e/issues/235) ([docs/issues/U13-A4-listing-offers-galley-without-file.md](../../../../docs/issues/U13-A4-listing-offers-galley-without-file.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Note f: the notice's link is always
@@ -2850,21 +2850,21 @@ Issue report: [pkp-e2e#235](https://github.com/jardakotesovec/pkp-e2e/issues/235
 may not open; the Author landed on
 `user/authorizationDenied?message=user.authorization.roleBasedAccessDenied`.
 Live-probed 2026-09-25, note q3, both apps.
-Issue report: [pkp-e2e#222](https://github.com/jardakotesovec/pkp-e2e/issues/222) ([docs/issues/U13-A5-author-view-submission-access-denied.md](../../../../docs/issues/U13-A5-author-view-submission-access-denied.md)).
+Issue report: [pkp-e2e#222](https://github.com/pkp/e2e/issues/222) ([docs/issues/U13-A5-author-view-submission-access-denied.md](../../../../docs/issues/U13-A5-author-view-submission-access-denied.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — `article.tpl` / `preprint.tpl` pass
 `getCurrentPublication()->getLocalizedFullTitle()` to the header as the
 page title, whichever publication the page shows. Live-probed
 2026-09-25, note q4, both apps.
-Issue report: [pkp-e2e#226](https://github.com/jardakotesovec/pkp-e2e/issues/226) ([docs/issues/U13-A6-older-version-tab-current-title.md](../../../../docs/issues/U13-A6-older-version-tab-current-title.md)).
+Issue report: [pkp-e2e#226](https://github.com/pkp/e2e/issues/226) ([docs/issues/U13-A6-older-version-tab-current-title.md](../../../../docs/issues/U13-A6-older-version-tab-current-title.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — The "ABNT" answer for a preprint reads
 `<b>{title}</b><b>{server name}</b>, 24 Sept.2026`; the journal's ABNT
 citation has the same "Sept.2026". Both come from the vendored CSL style
 and its locale. Live-probed 2026-09-25, note q11.
-Issue report: [pkp-e2e#241](https://github.com/jardakotesovec/pkp-e2e/issues/241) ([docs/issues/U13-A7-abnt-citation-runs-text-together.md](../../../../docs/issues/U13-A7-abnt-citation-runs-text-together.md)).
+Issue report: [pkp-e2e#241](https://github.com/pkp/e2e/issues/241) ([docs/issues/U13-A7-abnt-citation-runs-text-together.md](../../../../docs/issues/U13-A7-abnt-citation-runs-text-together.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note h: `ris.blade`'s `PY` and `Y2` lines (the version's
@@ -2878,19 +2878,19 @@ and RSS 1.0 dates ([Announcements, A15](U12-announcements.md#a15)), both
 seen on screen; and the COUNTER report's `Created` attribute
 (`reportxml.tpl`, `sushixml.tpl`; code, not driven). Read 2026-10-01
 for the issue report.
-Issue report: [pkp-e2e#244](https://github.com/jardakotesovec/pkp-e2e/issues/244) ([docs/issues/U13-A8-ris-download-dates-percent-signs.md](../../../../docs/issues/U13-A8-ris-download-dates-percent-signs.md)).
+Issue report: [pkp-e2e#244](https://github.com/pkp/e2e/issues/244) ([docs/issues/U13-A8-ris-download-dates-percent-signs.md](../../../../docs/issues/U13-A8-ris-download-dates-percent-signs.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — With no format ticked, the list holds only the downloads and
 the button's toggle does not open it (`aria-expanded` stays "false").
 Live-probed 2026-09-25, note q12, both apps.
-Issue report: [pkp-e2e#246](https://github.com/jardakotesovec/pkp-e2e/issues/246) ([docs/issues/U13-A9-more-citation-formats-opens-nothing.md](../../../../docs/issues/U13-A9-more-citation-formats-opens-nothing.md)).
+Issue report: [pkp-e2e#246](https://github.com/pkp/e2e/issues/246) ([docs/issues/U13-A9-more-citation-formats-opens-nothing.md](../../../../docs/issues/U13-A9-more-citation-formats-opens-nothing.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note m: the link pattern stops at spaces and square or
 angle brackets, not at a parenthesis. Live-probed 2026-09-25, note m,
 both apps.
-Issue report: [pkp-e2e#243](https://github.com/jardakotesovec/pkp-e2e/issues/243) ([docs/issues/U13-A10-reference-link-takes-closing-parenthesis.md](../../../../docs/issues/U13-A10-reference-link-takes-closing-parenthesis.md)).
+Issue report: [pkp-e2e#243](https://github.com/pkp/e2e/issues/243) ([docs/issues/U13-A10-reference-link-takes-closing-parenthesis.md](../../../../docs/issues/U13-A10-reference-link-takes-closing-parenthesis.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Note c: `PKP\publication\DAO::fromRow()` reads the keyword
@@ -2909,7 +2909,7 @@ publish on four runs, in the typed order on later ones. Probed
 2026-09-26, OJS and OPS: moving one keyword's row on disk turned
 scenario 1's line to "current, tide" on four runs of four; four plain
 "Save"s on Publication › Metadata kept "alpha, beta, gamma".
-Issue report: [pkp-e2e#247](https://github.com/jardakotesovec/pkp-e2e/issues/247) ([docs/issues/U13-A11-keywords-order-not-kept.md](../../../../docs/issues/U13-A11-keywords-order-not-kept.md)).
+Issue report: [pkp-e2e#247](https://github.com/pkp/e2e/issues/247) ([docs/issues/U13-A11-keywords-order-not-kept.md](../../../../docs/issues/U13-A11-keywords-order-not-kept.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note g: `firstPublication` is the earliest `datePublished`
@@ -2931,14 +2931,14 @@ with "Create New Version", read "This is an outdated version published
 on . Read the most recent version."; OJS's, for the unpublished version
 1.1 that the test data ships with a date of its own, read that date.
 Left out of the fix in OPS1's issue report:
-[pkp-e2e#209](https://github.com/jardakotesovec/pkp-e2e/issues/209) ([docs/issues/U13-OPS1-new-version-preview-called-outdated.md](../../../../docs/issues/U13-OPS1-new-version-preview-called-outdated.md)).
+[pkp-e2e#209](https://github.com/pkp/e2e/issues/209) ([docs/issues/U13-OPS1-new-version-preview-called-outdated.md](../../../../docs/issues/U13-OPS1-new-version-preview-called-outdated.md)).
 Re-walked 2026-10-04, `main` and 3.5, OJS and OPS, with a new version
 made on screen: the PDF reader read the blank date on both, and OJS's
 HTML reader, on an HTML galley added to the new version, read the
 notice dated the day of the walk; OMP's preview file link answered "404
 Not Found" (`CatalogBookHandler::download()` refuses an unpublished
 version), so its viewers are not reached.
-Issue report: [pkp-e2e#920](https://github.com/jardakotesovec/pkp-e2e/issues/920) ([docs/issues/U13-A13-new-version-preview-reader-called-outdated.md](../../../../docs/issues/U13-A13-new-version-preview-reader-called-outdated.md)).
+Issue report: [pkp-e2e#920](https://github.com/pkp/e2e/issues/920) ([docs/issues/U13-A13-new-version-preview-reader-called-outdated.md](../../../../docs/issues/U13-A13-new-version-preview-reader-called-outdated.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note h: `citation-styles/associacao-brasileira-de-normas-tecnicas.csl`
@@ -2956,7 +2956,7 @@ V. Antimicrobial, heavy metal resistance … Journal of Public
 Knowledge, v. 1, n. 2, 30 Sept.2026.". The earlier file's output rests
 on the plugin's history and was not walked. Raised for the team in A7's
 issue report:
-[pkp-e2e#241](https://github.com/jardakotesovec/pkp-e2e/issues/241) ([docs/issues/U13-A7-abnt-citation-runs-text-together.md](../../../../docs/issues/U13-A7-abnt-citation-runs-text-together.md)).
+[pkp-e2e#241](https://github.com/pkp/e2e/issues/241) ([docs/issues/U13-A7-abnt-citation-runs-text-together.md](../../../../docs/issues/U13-A7-abnt-citation-runs-text-together.md)).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — `CitationStyleLanguagePlugin::getTemplateData()` passes
@@ -2992,7 +2992,7 @@ instead of the server error; the Reader's 404 and the manager's 200 are
 unchanged. OJS's `ArticleHandler` gates the page on the publication's
 status alone, and unpublishing an issue puts its articles back to
 Scheduled, so the citation now follows the page.
-Issue report: [pkp-e2e#205](https://github.com/jardakotesovec/pkp-e2e/issues/205), closed 2026-10-21 at the merge of pkp/citationStyleLanguage#169 (`f849f00`, its tree the reviewed head `c46ac76`; in OJS, OMP and OPS `main` through pkp/ojs#5968, pkp/omp#2519 and pkp/ops#1458, and in `ore` through pkp/ojs#5967); the report and its kept walk deleted then, in git history.
+Issue report: [pkp-e2e#205](https://github.com/pkp/e2e/issues/205), closed 2026-10-21 at the merge of pkp/citationStyleLanguage#169 (`f849f00`, its tree the reviewed head `c46ac76`; in OJS, OMP and OPS `main` through pkp/ojs#5968, pkp/omp#2519 and pkp/ops#1458, and in `ore` through pkp/ojs#5967); the report and its kept walk deleted then, in git history.
 
 <a id="fn-f-ojs2"></a>
 **f-ojs2** — `PflSettingsForm::fetch()` assigns `fundingPluginPresent`
@@ -3003,7 +3003,7 @@ plugin ships (funders are core metadata, [Funding](U43-funding.md)), so
 while `displayArticlePfl()` reads the context's `funders` setting.
 Live-probed 2026-09-25 (note k): the warning on every opening; the
 Plugin Gallery could not be searched on the test installs.
-Issue report: [pkp-e2e#225](https://github.com/jardakotesovec/pkp-e2e/issues/225) ([docs/issues/U13-OJS2-publication-facts-settings-funding-warning.md](../../../../docs/issues/U13-OJS2-publication-facts-settings-funding-warning.md)).
+Issue report: [pkp-e2e#225](https://github.com/pkp/e2e/issues/225) ([docs/issues/U13-OJS2-publication-facts-settings-funding-warning.md](../../../../docs/issues/U13-OJS2-publication-facts-settings-funding-warning.md)).
 
 <a id="fn-f-ojs3"></a>
 **f-ojs3** — `templates/pfl.tpl` fetches `pfl/locale/` + `Locale::getLocale()`
@@ -3017,7 +3017,7 @@ The folder holds 18 label files, and 60 of the 78 languages OJS ships
 have none of their own: `fr_CA` and `es_MX`, whose labels sit under the
 base language (`fr`, `es`), which the fetch never tries, and 58 more
 with no labels at all (code).
-Issue report: [pkp-e2e#236](https://github.com/jardakotesovec/pkp-e2e/issues/236) ([docs/issues/U13-OJS3-publication-facts-panel-missing-without-label-file.md](../../../../docs/issues/U13-OJS3-publication-facts-panel-missing-without-label-file.md)).
+Issue report: [pkp-e2e#236](https://github.com/pkp/e2e/issues/236) ([docs/issues/U13-OJS3-publication-facts-panel-missing-without-label-file.md](../../../../docs/issues/U13-OJS3-publication-facts-panel-missing-without-label-file.md)).
 
 <a id="fn-f-ojs4"></a>
 **f-ojs4** — Note n. The search results' shape changed with pkp-lib's
@@ -3028,7 +3028,7 @@ still reads; `$submission->getCurrentPublication()` on a null fails in
 "Plugin …RecommendByAuthorPlugin failed to handle the hook
 Templates::Article::Footer::PageFooter" and serves the page without the
 list. Live-probed 2026-09-25, note q14.
-Issue report: [pkp-e2e#208](https://github.com/jardakotesovec/pkp-e2e/issues/208) ([docs/issues/U13-OJS4-recommend-by-author-list-never-shown.md](../../../../docs/issues/U13-OJS4-recommend-by-author-list-never-shown.md)).
+Issue report: [pkp-e2e#208](https://github.com/pkp/e2e/issues/208) ([docs/issues/U13-OJS4-recommend-by-author-list-never-shown.md](../../../../docs/issues/U13-OJS4-recommend-by-author-list-never-shown.md)).
 
 <a id="fn-f-ojs5"></a>
 **f-ojs5** — Note k: `Undefined constant
@@ -3038,25 +3038,25 @@ constant "…\STYLE_SEQUENCE_LAST"` (in the `TemplateManager::display`
 hook), each caught and logged as "Plugin …PflPlugin failed to handle the
 hook …" on every article page, which still answers normally.
 Live-probed 2026-09-25, notes q6 and q13.
-Issue report: [pkp-e2e#211](https://github.com/jardakotesovec/pkp-e2e/issues/211) ([docs/issues/U13-OJS5-publication-facts-panel-never-shown.md](../../../../docs/issues/U13-OJS5-publication-facts-panel-never-shown.md)).
+Issue report: [pkp-e2e#211](https://github.com/pkp/e2e/issues/211) ([docs/issues/U13-OJS5-publication-facts-panel-never-shown.md](../../../../docs/issues/U13-OJS5-publication-facts-panel-never-shown.md)).
 
 <a id="fn-f-ojs6"></a>
 **f-ojs6** — Note d: `display.tpl` picks `issue.return` whenever the page
 has an issue, though its link is the article's `parentUrl`. Live-probed
 2026-09-25 (note d), two runs.
-Issue report: [pkp-e2e#239](https://github.com/jardakotesovec/pkp-e2e/issues/239) ([docs/issues/U13-OJS6-pdf-reader-return-arrow-names-issue.md](../../../../docs/issues/U13-OJS6-pdf-reader-return-arrow-names-issue.md)).
+Issue report: [pkp-e2e#239](https://github.com/pkp/e2e/issues/239) ([docs/issues/U13-OJS6-pdf-reader-return-arrow-names-issue.md](../../../../docs/issues/U13-OJS6-pdf-reader-return-arrow-names-issue.md)).
 
 <a id="fn-f-ojs7"></a>
 **f-ojs7** — Live-probed 2026-09-25, note q15: after a refused "OK" the
 window reloaded its fields from the saved settings.
-Issue report: [pkp-e2e#227](https://github.com/jardakotesovec/pkp-e2e/issues/227) ([docs/issues/U13-OJS7-publication-facts-settings-refused-save-resets.md](../../../../docs/issues/U13-OJS7-publication-facts-settings-refused-save-resets.md)).
+Issue report: [pkp-e2e#227](https://github.com/pkp/e2e/issues/227) ([docs/issues/U13-OJS7-publication-facts-settings-refused-save-resets.md](../../../../docs/issues/U13-OJS7-publication-facts-settings-refused-save-resets.md)).
 
 <a id="fn-f-ojs8"></a>
 **f-ojs8** — The date picker writes a hidden field that the form
 stores, filled only as keys are typed; with "2026-99-99" the save
 stored an empty start date and no refusal from the `strtotime()` check
 (note k) appeared. Live-probed 2026-09-25, note q15.
-Issue report: [pkp-e2e#230](https://github.com/jardakotesovec/pkp-e2e/issues/230) ([docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md](../../../../docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md)).
+Issue report: [pkp-e2e#230](https://github.com/pkp/e2e/issues/230) ([docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md](../../../../docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md)).
 
 <a id="fn-f-ojs9"></a>
 **f-ojs9** — Note e: `lensGalley`'s `display.tpl` loads MathJax 3.2.2,
@@ -3065,14 +3065,14 @@ while `lib/lens/lens.js` calls the MathJax 2 interface
 (reading 'Queue')" on every XML galley. The test fixture has no formula,
 so the typesetting loss follows from the code. Live-probed 2026-09-25,
 note q8, two runs.
-Issue report: [pkp-e2e#221](https://github.com/jardakotesovec/pkp-e2e/issues/221) ([docs/issues/U13-OJS9-lens-formulas-not-typeset.md](../../../../docs/issues/U13-OJS9-lens-formulas-not-typeset.md)).
+Issue report: [pkp-e2e#221](https://github.com/pkp/e2e/issues/221) ([docs/issues/U13-OJS9-lens-formulas-not-typeset.md](../../../../docs/issues/U13-OJS9-lens-formulas-not-typeset.md)).
 
 <a id="fn-f-ojs10"></a>
 **f-ojs10** — Note n: the search phrase is built from the keyword
 entries without their names ("Array Array"), and the query filters to
 articles outside a published issue; nothing is logged.
 Live-probed 2026-09-25, note q14.
-Issue report: [pkp-e2e#215](https://github.com/jardakotesovec/pkp-e2e/issues/215) ([docs/issues/U13-OJS10-similar-articles-list-never-shown.md](../../../../docs/issues/U13-OJS10-similar-articles-list-never-shown.md)).
+Issue report: [pkp-e2e#215](https://github.com/pkp/e2e/issues/215) ([docs/issues/U13-OJS10-similar-articles-list-never-shown.md](../../../../docs/issues/U13-OJS10-similar-articles-list-never-shown.md)).
 
 <a id="fn-f-ojs11"></a>
 **f-ojs11** — Note h: CSL numbers each IEEE entry in a
@@ -3094,7 +3094,7 @@ none before the preprint server's.
 **f-ojs12** — Note p: the open-review display is prepared but never
 mounted on the article page. Live-probed 2026-09-28, note p, OJS, two
 runs, with an unticked review as the control.
-Issue report: [pkp-e2e#218](https://github.com/jardakotesovec/pkp-e2e/issues/218) ([docs/issues/U13-OJS12-public-review-never-shown.md](../../../../docs/issues/U13-OJS12-public-review-never-shown.md)).
+Issue report: [pkp-e2e#218](https://github.com/pkp/e2e/issues/218) ([docs/issues/U13-OJS12-public-review-never-shown.md](../../../../docs/issues/U13-OJS12-public-review-never-shown.md)).
 
 <a id="fn-f-ojs13"></a>
 **f-ojs13** — Note n: pkp-lib 4155f5be39 (`pkp/pkp-lib#13106` for
@@ -3108,7 +3108,7 @@ matched (code). Walked 2026-10-01 on PKP's default test data, OJS
 Development", "Social Transformation"), article 5 with both keywords was
 listed and article 15 with only "Social Transformation" was not. Left
 out of the fix in OJS10's issue report:
-[pkp-e2e#215](https://github.com/jardakotesovec/pkp-e2e/issues/215) ([docs/issues/U13-OJS10-similar-articles-list-never-shown.md](../../../../docs/issues/U13-OJS10-similar-articles-list-never-shown.md)).
+[pkp-e2e#215](https://github.com/pkp/e2e/issues/215) ([docs/issues/U13-OJS10-similar-articles-list-never-shown.md](../../../../docs/issues/U13-OJS10-similar-articles-list-never-shown.md)).
 
 <a id="fn-f-ojs14"></a>
 **f-ojs14** — Note f: `ArticleHandler::initialize()` redirects a
@@ -3129,7 +3129,7 @@ page. Controls: `…/version/{v1}/pdf` and `…/version/{v1}/{Print
 number}` opened the older version's reader under "This is an outdated
 version published on 2026-10-05. Read the most recent version."; the
 server answered "404 Not Found" to every such address (note q10).
-Issue report: [pkp-e2e#939](https://github.com/jardakotesovec/pkp-e2e/issues/939) ([docs/issues/U13-OJS14-older-version-galley-id-link-opens-current.md](../../../../docs/issues/U13-OJS14-older-version-galley-id-link-opens-current.md)).
+Issue report: [pkp-e2e#939](https://github.com/pkp/e2e/issues/939) ([docs/issues/U13-OJS14-older-version-galley-id-link-opens-current.md](../../../../docs/issues/U13-OJS14-older-version-galley-id-link-opens-current.md)).
 
 <a id="fn-f-ojs15"></a>
 **f-ojs15** — Note o: `LensGalleyPlugin::issueCallback()`, hooked on
@@ -3151,7 +3151,7 @@ to handle the hook IssueHandler::view::galley" / "TypeError:
 PKP\template\PKPTemplateManager::smartyPathToViewName(): Argument #1
 ($template) must be of type string, null given". The page shows no
 error, so the run record listed no crash.
-Issue report: [pkp-e2e#940](https://github.com/jardakotesovec/pkp-e2e/issues/940) ([docs/issues/U13-OJS15-issue-xml-galley-downloads-not-lens.md](../../../../docs/issues/U13-OJS15-issue-xml-galley-downloads-not-lens.md)).
+Issue report: [pkp-e2e#940](https://github.com/pkp/e2e/issues/940) ([docs/issues/U13-OJS15-issue-xml-galley-downloads-not-lens.md](../../../../docs/issues/U13-OJS15-issue-xml-galley-downloads-not-lens.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Note f: `preprint_details.tpl` shows the outdated notice
@@ -3159,7 +3159,7 @@ whenever the shown publication is not the current one, previews
 included; the date it names is the day of the preview, the unpublished
 version having no publication date of its own. Live-probed 2026-09-25,
 note q3.
-Issue report: [pkp-e2e#209](https://github.com/jardakotesovec/pkp-e2e/issues/209) ([docs/issues/U13-OPS1-new-version-preview-called-outdated.md](../../../../docs/issues/U13-OPS1-new-version-preview-called-outdated.md)).
+Issue report: [pkp-e2e#209](https://github.com/pkp/e2e/issues/209) ([docs/issues/U13-OPS1-new-version-preview-called-outdated.md](../../../../docs/issues/U13-OPS1-new-version-preview-called-outdated.md)).
 
 <a id="fn-f-ops2"></a>
 **f-ops2** — Note f: `PreprintHandler::initialize()` overwrites the first
@@ -3171,12 +3171,12 @@ galley. Live-probed 2026-09-25 (note q2): on the URL-Path preprint the
 HTML link went from `…/view/probe-path/{galley}` to
 `…/download/{number}/{galley}` to `…/download/probe-path`, "404 Not
 Found", while the PDF opened its reader.
-Issue report: [pkp-e2e#203](https://github.com/jardakotesovec/pkp-e2e/issues/203) ([docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md](../../../../docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md)).
+Issue report: [pkp-e2e#203](https://github.com/pkp/e2e/issues/203) ([docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md](../../../../docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md)).
 
 <a id="fn-f-ops3"></a>
 **f-ops3** — Note f: OJS's `elseif (ctype_digit($galleyId) && $galley->getId() == $galleyId)`
 redirect has no OPS counterpart. Live-probed 2026-09-25, note q10.
-Issue report: [pkp-e2e#203](https://github.com/jardakotesovec/pkp-e2e/issues/203) ([docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md](../../../../docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md)).
+Issue report: [pkp-e2e#203](https://github.com/pkp/e2e/issues/203) ([docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md](../../../../docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md)).
 
 <a id="fn-f-ops4"></a>
 **f-ops4** — Note o: OPS ships neither plugin; its HTML galleys take the
@@ -3187,23 +3187,23 @@ download path of note e. Live-probed 2026-09-25, notes q8 and q16.
 `article.return` nor `issue.return`, so the screen-reader text renders as
 the key in `##` marks. Live-probed 2026-09-25 (note d), also on the
 French page.
-Issue report: [pkp-e2e#240](https://github.com/jardakotesovec/pkp-e2e/issues/240) ([docs/issues/U13-OPS5-preprint-pdf-reader-return-arrow-raw-key.md](../../../../docs/issues/U13-OPS5-preprint-pdf-reader-return-arrow-raw-key.md)).
+Issue report: [pkp-e2e#240](https://github.com/pkp/e2e/issues/240) ([docs/issues/U13-OPS5-preprint-pdf-reader-return-arrow-raw-key.md](../../../../docs/issues/U13-OPS5-preprint-pdf-reader-return-arrow-raw-key.md)).
 
 <a id="fn-f-ops6"></a>
 **f-ops6** — Note j. The landing page's own "DOI:" line reads the
 publication's DOI object instead and is unaffected. Live-probed
 2026-09-25, note j.
-Issue report: [pkp-e2e#212](https://github.com/jardakotesovec/pkp-e2e/issues/212) ([docs/issues/U13-OPS6-preprint-summary-doi-never-shown.md](../../../../docs/issues/U13-OPS6-preprint-summary-doi-never-shown.md)).
+Issue report: [pkp-e2e#212](https://github.com/pkp/e2e/issues/212) ([docs/issues/U13-OPS6-preprint-summary-doi-never-shown.md](../../../../docs/issues/U13-OPS6-preprint-summary-doi-never-shown.md)).
 
 <a id="fn-f-ops7"></a>
 **f-ops7** — Note c: `preprint.subject` has an empty translation in
 OPS's `locale/fr_CA/locale.po`. Live-probed 2026-09-25, note q5.
-Issue report: [pkp-e2e#207](https://github.com/jardakotesovec/pkp-e2e/issues/207) ([docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md](../../../../docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md)).
+Issue report: [pkp-e2e#207](https://github.com/pkp/e2e/issues/207) ([docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md](../../../../docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md)).
 
 <a id="fn-f-ops8"></a>
 **f-ops8** — Note d: `article.pageTitle` is absent from OPS's French
 locale. Live-probed 2026-09-25, note d.
-Issue report: [pkp-e2e#207](https://github.com/jardakotesovec/pkp-e2e/issues/207) ([docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md](../../../../docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md)).
+Issue report: [pkp-e2e#207](https://github.com/pkp/e2e/issues/207) ([docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md](../../../../docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md)).
 
 <a id="fn-f-ops9"></a>
 **f-ops9** — Note j: the element at the cover's centre is the keyword
@@ -3219,7 +3219,7 @@ opened the preprint, the rest of the band (beside the author line, the
 keywords and the details line) opened nothing; on the journal's current
 issue page the author line's row, 25 px, opened nothing and the cover's
 middle opened the article. A press's catalog has no such band.
-Issue report: [pkp-e2e#216](https://github.com/jardakotesovec/pkp-e2e/issues/216) ([docs/issues/U13-OPS9-preprint-summary-cover-middle-dead.md](../../../../docs/issues/U13-OPS9-preprint-summary-cover-middle-dead.md)).
+Issue report: [pkp-e2e#216](https://github.com/pkp/e2e/issues/216) ([docs/issues/U13-OPS9-preprint-summary-cover-middle-dead.md](../../../../docs/issues/U13-OPS9-preprint-summary-cover-middle-dead.md)).
 
 ## Reference — entry points & surfaces
 

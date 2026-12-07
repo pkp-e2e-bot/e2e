@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#4312` · [c8cdbd9806](https://github.com/pkp/ui-library/commit/c8cdbd98062a3624be9aa3c7457c01637891544e) · 2023-11-16 · Alec Smecher (asmecher); backported to 3.4 and 3.3 as f328a5e0 and 654bf807
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A36](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a36)
+- **Tracked in** spec U27 [A36](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a36)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -112,7 +112,7 @@ Reach:
 
 Count calendar days in the journal's time zone, and give 0 its own
 label, "Today"
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-assigned-today-reads-yesterday/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-assigned-today-reads-yesterday/fix.diff)):
 
 - ui-library `src/utils/dateUtils.js`: a
   `calculateCalendarDaysBetweenDates(start, end)` beside
@@ -167,9 +167,9 @@ and the panel's label and a new locale key in pkp-lib.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-assigned-today-reads-yesterday/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-assigned-today-reads-yesterday/walk.js),
   with the helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/lib.js),
   run on an install loaded from the default dataset (pkp/datasets
   e8dafbc, 2026-10-02; PostgreSQL):
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<id> ONLY=ojs,omp node bin/probe.js all shared/playwright/checks/issues/reviewer-assigned-today-reads-yesterday/walk.js`

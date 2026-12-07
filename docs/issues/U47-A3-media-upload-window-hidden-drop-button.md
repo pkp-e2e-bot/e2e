@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Media" page)
 - **Introduced** `pkp/ui-library#794` for `pkp/pkp-lib#12262` · [3f97137ce](https://github.com/pkp/ui-library/commit/3f97137cef11b99042ee8bcc96ff0dfe5dcf84e4) · 2026-05-06 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** U47 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U47-media-files.md#a3)
+- **Tracked in** U47 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U47-media-files.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ Reach:
 Turn off `dropzone-vue3`'s styling on the hidden Dropzone in
 `FileMediaUploader.vue`, so the element never gets the `dropzone` class
 and Dropzone adds no default message
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/media-upload-window-hidden-drop-button/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/media-upload-window-hidden-drop-button/fix.diff)):
 
 ```diff
  			<VueDropzone
@@ -185,7 +185,7 @@ effect.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/media-upload-window-hidden-drop-button/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/media-upload-window-hidden-drop-button/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/media-upload-window-hidden-drop-button/walk.js`
   on an install loaded from the default dataset; `WALK=neighbour` runs
   the neighbour check (both ways of adding a file, the drop as a `drop`

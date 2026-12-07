@@ -10,7 +10,7 @@
   - 3.3: none (code; no book preview)
 - **Introduced** commit [2004cab1d5](https://github.com/pkp/omp/commit/2004cab1d5b55cb524c9236359ef7e1646a4b3c5) for `pkp/pkp-lib#5299`, pushed to pkp/omp without a PR (`pkp/omp#970`, the same change, was closed unmerged) · 2022-11-24 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U69 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a24)
+- **Tracked in** spec U69 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a24)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ Reach:
   the dataset's `admin` is also the press's Press manager.
 - Not this fault: the preview page of a new version also says "This is
   an outdated version published on {today}", which is
-  [pkp-e2e#209](https://github.com/jardakotesovec/pkp-e2e/issues/209).
+  [pkp-e2e#209](https://github.com/pkp/e2e/issues/209).
 
 ## Proposed fix
 
@@ -182,7 +182,7 @@ unpublished publication's file is refused only when the user cannot
 preview the submission. The viewers' notice then needs the same
 condition (below).
 
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preview-file-links-not-found/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preview-file-links-not-found/fix.diff),
 in pkp/omp alone. In `CatalogBookHandler::download()`:
 
 ```diff
@@ -204,7 +204,7 @@ in all, change from `{if !$isLatestPublication}` to
 `isLatestPublication` is false for a new version that is not yet
 published. Without this change, the viewer would show "This is an
 outdated version published on …" above the new version's file. This is
-the rule [pkp-e2e#920](https://github.com/jardakotesovec/pkp-e2e/issues/920)
+the rule [pkp-e2e#920](https://github.com/pkp/e2e/issues/920)
 proposes for the OJS and OPS readers.
 
 Tried on `main`. Every link of the Steps opened its PDF view page, with
@@ -244,7 +244,7 @@ all in pkp/omp, following the check `book()` already makes.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preview-file-links-not-found/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preview-file-links-not-found/walk.js)
   (helpers in `lib.js` beside it) takes groups A and B of the Steps on
   OMP:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/preview-file-links-not-found/walk.js`
@@ -273,7 +273,7 @@ all in pkp/omp, following the check `book()` already makes.
   found", "unpublished publication format file view".
 - Seen on the way, not this fault: every PDF view page, published or
   (with the fix) previewed, logs "PDFJS is not defined", which is
-  [U69 A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a23).
+  [U69 A23](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a23).
 - Not driven: an HTML, EPUB or download-only file on a preview (code
   read); 3.4 and 3.3 (code only). The template change was tried only
   together with the handler change. That the viewer would show the

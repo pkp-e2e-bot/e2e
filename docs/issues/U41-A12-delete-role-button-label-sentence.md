@@ -10,7 +10,7 @@
   - 3.3: none (code; no contributor roles)
 - **Introduced** PR `pkp/ui-library#696` for issue `pkp/pkp-lib#11378` · [b628fd2b78](https://github.com/pkp/ui-library/commit/b628fd2b78276df37f218530419a5704e684f78d) · 2025-11-11 · jyhein (jyhein)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U41 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a12)
+- **Tracked in** spec U41 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -110,7 +110,7 @@ Reach:
 ## Proposed fix
 
 Recommended (a proposal): use the key pkp-lib added for this button
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delete-role-button-label-sentence/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delete-role-button-label-sentence/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -149,7 +149,7 @@ label.
 
 - The dialog's three new keys reach the translators together.
 - The box in the same dialog has no label, reported on its own
-  ([U16-A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U16-A18-delete-category-box-unnamed.md));
+  ([U16-A18](https://github.com/pkp/e2e/blob/main/docs/issues/U16-A18-delete-category-box-unnamed.md));
   both fixes touch this file and apply together.
 - Guard: an end-to-end check that opens "Delete Role" and finds the
   button by the name "I understand the consequences, delete this role".
@@ -159,7 +159,7 @@ Small: one line in one ui-library file, tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delete-role-button-label-sentence/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delete-role-button-label-sentence/walk.js).
   It takes the Steps as `rvaca` on PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03) and reads each dialog button's accessible name and
   disabled state before and after typing. `MODE=neighbour` types

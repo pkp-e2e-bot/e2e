@@ -10,7 +10,7 @@
   - 3.3: none (code; there the link expires after `validation_timeout` days)
 - **Introduced** `pkp/pkp-lib#10013` for `pkp/pkp-lib#9887` · [011ebb8c2e](https://github.com/pkp/pkp-lib/commit/011ebb8c2ea29a01729e1420723cb39fd70180b2) · 2024-06-04 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#10351` (closed without a fix), about how `validation_timeout` is described. A comment there notes that `main` no longer reads `validation_timeout`.
-- **Tracked in** spec U02 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a1)
+- **Tracked in** spec U02 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ Reach:
 Give `RegistrationAccessInvite` its own `getExpiryDays()` that reads
 `[email] validation_timeout`, falling back to the invitations' lifetime
 when the key is unset or 0. This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activation-link-expires-before-validation-timeout/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activation-link-expires-before-validation-timeout/fix.diff),
 one file in pkp-lib that covers the three apps.
 
 ```diff
@@ -238,14 +238,14 @@ repair.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activation-link-expires-before-validation-timeout/walk.js)
-  (helper in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activation-link-expires-before-validation-timeout/lib.js)),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activation-link-expires-before-validation-timeout/walk.js)
+  (helper in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activation-link-expires-before-validation-timeout/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/activation-link-expires-before-validation-timeout/walk.js`.
   It serves the install from a copy of its configuration file with
   `require_validation = On` and `expiration_days = 0` on a port of its
   own (the helper `validationServer()` of
-  [register-no-support-contact-empty-page/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/lib.js)).
+  [register-no-support-contact-empty-page/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/lib.js)).
   It reads the email's link from the mailbox and records each page and
   the invitation's row (`invitations.expiry_date`). With `neighbour` as
   its argument it runs the neighbour check alone: `rvaca` invites

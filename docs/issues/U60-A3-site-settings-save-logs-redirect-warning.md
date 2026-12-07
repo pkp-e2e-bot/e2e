@@ -10,7 +10,7 @@
   - 3.3: none (code; the redirect is never empty there)
 - **Introduced** `pkp/pkp-lib#10023` for `pkp/pkp-lib#8333` · [11c9f223bf](https://github.com/pkp/pkp-lib/commit/11c9f223bfe318535d23cfb741829f4958925434) · 2024-07-11 · Jonas Raoni Soares da Silva (jonasraoni)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U60 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a3)
+- **Tracked in** spec U60 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -209,7 +209,7 @@ while no redirect is set):
 ## Proposed fix
 
 A proposal, tried on `main` as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-settings-save-logs-redirect-warning/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-settings-save-logs-redirect-warning/fix.diff):
 with it, every save of the Steps shows "Saved" and the log gains
 nothing, on all three apps. With the fix applied and without it, a
 redirect that is set stays set through a "Security" save, and a
@@ -271,7 +271,7 @@ Small: a check in one method, and a unit test.
   from PKP's default test dataset and keeps, for each save, its answer,
   the "Saved" line, the page's notices and the lines PHP wrote to the
   server log:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-settings-save-logs-redirect-warning/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-settings-save-logs-redirect-warning/walk.js).
   Its `neighbour` argument runs the redirect check of the Proposed fix;
   its `security` argument runs steps 1 to 3 alone, which is how the
   `display_errors = On` save was walked (the setting changed by hand in

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** "Change Password" regressed in `pkp/pkp-lib#5866` for `pkp/pkp-lib#5865` · [4ababcd4c2](https://github.com/pkp/pkp-lib/commit/4ababcd4c2b2abedbbee5752c66e0316c04bda49) · 2020-05-13 · Nate Wright (NateWr); "Reset Password" never had it, since the form came in `pkp/pkp-lib#8512` for `pkp/pkp-lib#2135` · [6d5b53f23c](https://github.com/pkp/pkp-lib/commit/6d5b53f23c36c5b162737fa1173cc4e632f82f39) · 2023-01-20 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U01 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a11)
+- **Tracked in** spec U01 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a11)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -144,7 +144,7 @@ Reach:
 
 Assign the page's title in the two POST ops too, before they branch, as
 `InstallHandler::installUpgrade()` does for its form
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/fix.diff)):
 
 ```diff
 @@ public function updateResetPassword($args, $request)
@@ -213,11 +213,11 @@ Small: one pkp-lib file and a check.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/lib.js)
   (the reset request and the email's link come from
-  [password-boxes-keep-32-characters/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/lib.js)),
+  [password-boxes-keep-32-characters/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/lib.js)),
   on an install reset to PKP's default test dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL):
   `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`, then

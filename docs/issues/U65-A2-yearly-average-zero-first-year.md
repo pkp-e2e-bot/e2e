@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5609` for `pkp/pkp-lib#5275` · [3609679](https://github.com/pkp/pkp-lib/commit/36096799c16bfaa1daf30c47ea2afeaebe2a79d3) · 2020-03-10 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** U65 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a2)
+- **Tracked in** U65 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ in `lib/pkp/classes/services/PKPStatsEditorialService.php`:
 ```
 
 The whole diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/yearly-average-zero-first-year/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/yearly-average-zero-first-year/fix.diff).
 Tried on `main`, three apps: with it applied, the Steps read each count
 alone ("20", "8", "1", "2" on OJS). On a copy of the dataset with ten
 submission dates moved one and two years back, "Submissions Received"
@@ -179,9 +179,9 @@ Small: one word in three lines of one method, and one e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/yearly-average-zero-first-year/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/yearly-average-zero-first-year/walk.js)
   (it reads the page with the `readTrends()` of
-  [the OMP1 report's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/lib.js)),
+  [the OMP1 report's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-review-decline-not-counted-declined/lib.js)),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all
@@ -192,7 +192,7 @@ Small: one word in three lines of one method, and one e2e check.
 - Not walked: the new-context route of the precondition. An earlier
   campaign walk on a new journal with one submission received that day
   read "Submissions Received" "1 (0/year)"
-  ([U65 footnote td2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#fn-td2)).
+  ([U65 footnote td2](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#fn-td2)).
   The section filter and imported-submission reach are read in the code
   (`PKPStatsEditorialQueryBuilder::_getObject()`).
 - Control for the fix (not a step, since no screen can back-date a

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** no PR (pkp bug 8463) · [34a7dc94a1](https://github.com/pkp/pkp-lib/commit/34a7dc94a11146fc46473cb26fda369aea151a1d) · 2013-12-18 · Jason Nugent (jnugent)
 - **Upstream** `pkp/pkp-lib#5387`, reported on OJS 3.1.2-4 and closed without a fix on 2026-04-15 as not reproducible on OJS 3.5. A walk today on a 3.5 install loaded from the default dataset shows it.
-- **Tracked in** U63 [A27](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a27)
+- **Tracked in** U63 [A27](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a27)
 - **Checked** 2026-11-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -127,7 +127,7 @@ Reach:
 ## Proposed fix
 
 Close the dialog in the redirect handler, as the sibling handlers do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-all-users-confirm-stays-open/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-all-users-confirm-stays-open/fix.diff)):
 
 ```diff
  			modalConfirm = function(dialogElement, event) {

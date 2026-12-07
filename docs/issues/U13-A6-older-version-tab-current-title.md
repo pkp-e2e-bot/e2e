@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ojs#2473` and `pkp/omp#705` for `pkp/pkp-lib#4870` · [0639bdf58d](https://github.com/pkp/ojs/commit/0639bdf58d78fac60cb281f233d00e278ecc1c61), [9cc962b167](https://github.com/pkp/omp/commit/9cc962b1674c2a9602a39d9891f064f1e1368e16) · 2019-09-25 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#13775` (open), covering OPS, the team's copy of this issue (2026-11-10). Before it: none found (2026-10-01)
-- **Tracked in** spec U13 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a6) · spec U69 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a5)
+- **Tracked in** spec U13 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a6) · spec U69 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -211,9 +211,9 @@ line per template, and two in the HTML galley's:
 ```
 
 The full diffs:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/fix-ops.diff).
 This follows what the code already does: the pages' own headings read
 `$publication`, and the PDF and Lens readers read `$galleyPublication`.
 The current version's page is unchanged, because there `$publication` is
@@ -255,16 +255,16 @@ in that app's repository, with nothing that has to merge together.
 ## Evidence
 
 - The kept script,
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/walk.js),
   takes the steps on the three apps and reads the current page again as
   a control.
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/neighbour.js)
   reads the pages the fix must leave alone (the current version's page,
   the OMP chapter page), on the state walk.js leaves.
-  [reach-html.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/reach-html.js)
+  [reach-html.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/reach-html.js)
   (OJS) adds an "HTML" galley to version 1.1, publishes it, publishes a
   retitled version 1.2 and opens 1.1's HTML reader page.
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-tab-current-title/lib.js)
   holds their helpers; the OJS publish step and the galley upload come
   from the `older-version-pdf-reader-empty` and `lens-formulas-not-typeset`
   folders beside it. reach-html.js takes the HTML galley steps. Run each on an install freshly loaded from the

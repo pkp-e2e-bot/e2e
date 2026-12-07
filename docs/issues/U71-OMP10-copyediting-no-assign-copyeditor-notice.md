@@ -10,7 +10,7 @@
   - 3.3: none (code; skipped review and Internal Review recorded the same "Accept" decision)
 - **Introduced** `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U71 [OMP10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp10) · spec U32 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U32-copyediting-stage.md#a6)
+- **Tracked in** spec U71 [OMP10](https://github.com/pkp/e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp10) · spec U32 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U32-copyediting-stage.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,7 +163,7 @@ Reach:
 
 Name every decision that brings a submission to Copyediting in the
 list, beside `Decision::ACCEPT`. Proposed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/copyediting-no-assign-copyeditor-notice/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/copyediting-no-assign-copyeditor-notice/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/decision/Repository.php
@@ -241,7 +241,7 @@ pattern, and one test step.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/copyediting-no-assign-copyeditor-notice/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/copyediting-no-assign-copyeditor-notice/walk.js).
   It takes the Steps and reads the control on OJS and OMP; with
   `MODE=nb` in front it runs only the fix trial's checks of what must
   stay as it is. Run on a

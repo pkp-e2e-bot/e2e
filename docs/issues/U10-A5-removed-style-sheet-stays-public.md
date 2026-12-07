@@ -10,13 +10,13 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U10 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a5), spec U60 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a6)
+- **Tracked in** spec U10 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a5), spec U60 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a6)
 - **Checked** 2026-10-06, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 **Update 2026-10-06.** The Summary no longer says that only style
 sheets are left behind: a removed thumbnail of a journal, press or
-server stays online too, a separate fault tracked as [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20).
+server stays online too, a separate fault tracked as [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20).
 
 ## Summary
 
@@ -34,7 +34,7 @@ delete it. It matters when the file held something the journal or the
 site meant to withdraw.
 
 The thumbnail of a journal, press or server is left behind too, by a
-separate fault tracked as [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20)
+separate fault tracked as [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20)
 and outside this report. A removed "Logo", "Homepage Image" or
 "Favicon", and the site's "Logo", are deleted as they should be.
 
@@ -199,7 +199,7 @@ Reach:
   and the site's "Logo" on screen.
 - The journal's, press's and server's thumbnail is left behind too, by
   a separate fault this fix does not reach
-  ([A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20)). `PKPContextService::edit()` calls the
+  ([A20](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a20)). `PKPContextService::edit()` calls the
   `Context::edit` hook before `updateObject()`, so each app's
   `ContextService::afterEditContext()` gets the new context: not yet
   saved, but merged with the submitted values, so its thumbnail is
@@ -218,7 +218,7 @@ Reach:
 
 Read the whole setting when no locale is given, and take `uploadName`
 for every kind of upload, in both services. The patch below is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-style-sheet-stays-public/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-style-sheet-stays-public/fix.diff)
 as it stands. Its paths start at the app root (`a/lib/pkp/…`): apply it
 there with `patch -p1`, or inside pkp-lib with `git apply -p3`.
 
@@ -305,9 +305,9 @@ repair.
 
 - The scripts that take the Steps through the browser on a freshly
   loaded default dataset, in pkp-e2e's own harness:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-style-sheet-stays-public/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-style-sheet-stays-public/walk.js)
   runs the journal's Steps, and
-  [site-walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-style-sheet-stays-public/site-walk.js)
+  [site-walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-style-sheet-stays-public/site-walk.js)
   the site's (`node bin/probe.js all <script>`). Run with `WALK=nb`
   in front, each runs instead the check that the fix deletes nothing it
   should keep (the two cases under Proposed fix); `WALK=thumb` in front
@@ -327,7 +327,7 @@ repair.
   `main`: a form post holding `styleSheet=`. Each site save also logged
   `PHP Warning: Undefined array key "redirectContextId"`, a separate
   fault reported as pkp-e2e#885
-  (https://github.com/jardakotesovec/pkp-e2e/issues/885), which does
+  (https://github.com/pkp/e2e/issues/885), which does
   not affect the style sheet.
 - Not driven: 3.4 and 3.3.
 - Tips:

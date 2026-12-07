@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** [395ded913](https://github.com/pkp/omp/commit/395ded913c1b1133b8c942f17193e1bf5355ef4f) (OMP) · 2012-06-22 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U74 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a22)
+- **Tracked in** spec U74 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a22)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -25,7 +25,7 @@ another website, or one with no files, as 0.3 MB.
 
 Nothing on screen shows the figure, and the press cannot correct it:
 the format's "Metadata" tab never shows its "File Size in Mbytes" box
-([a separate fault](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a6)).
+([a separate fault](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a6)).
 A book moved to another press or install with the Native XML plugin
 keeps the wrong figure as its own stored file size. The expected figure
 is the files' size in megabytes to three decimals (3.8 MB as "3.800"),
@@ -182,7 +182,7 @@ Reach:
 Return the size to three decimals, at least 0.001, or nothing when the
 format has no approved file, and write the file-size `Extent` only
 when there is a size
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/onix-digital-format-file-size-wrong/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/onix-digital-format-file-size-wrong/fix.diff),
 against `main`):
 
 ```diff
@@ -271,9 +271,9 @@ filter, but the stored sizes need an upgrade migration.
 
 - Kept script, run on installs loaded from PKP's default test dataset
   (pkp/datasets `5f247d04`, 2026-10-20; PostgreSQL), in Chromium:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/onix-digital-format-file-size-wrong/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/onix-digital-format-file-size-wrong/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/onix-digital-format-file-size-wrong/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/onix-digital-format-file-size-wrong/lib.js).
   With no argument it takes steps 1 to 6, with `import` steps 7 to 10
   (then the imported "Sample h21k"'s "Metadata" › "Save" and one more
   export), and with `neighbour` the formats the fix must leave right (a

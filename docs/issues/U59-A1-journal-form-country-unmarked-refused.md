@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Country" field)
 - **Introduced** `pkp/pkp-lib#6832` for `pkp/pkp-lib#6099` · [6b462e0147](https://github.com/pkp/pkp-lib/commit/6b462e0147482d8f8a7045ddf83a175209c7b548) · committed 2021-03-06, merged 2021-05-06 · Jonas Raoni Soares da Silva (jonasraoni)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a1), spec U07 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a11)
+- **Tracked in** spec U59 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a1), spec U07 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,7 +169,7 @@ Reach:
 Make `country` nullable in the shared context schema, as `author.json`
 already does for its own optional `country` (`["nullable", "country",
 "regex:…"]`):
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-form-country-unmarked-refused/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-form-country-unmarked-refused/fix.diff).
 
 ```diff
 --- a/lib/pkp/schemas/context.json
@@ -229,9 +229,9 @@ Small: one line in the shared schema, and a unit test.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-form-country-unmarked-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-form-country-unmarked-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-form-country-unmarked-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-form-country-unmarked-refused/lib.js))
   takes steps 1–6 and the "Iceland" save by default. With `edit` it
   sends the Editing precondition's request from the admin's page and
   takes steps 7–9. With `neighbour` it runs the "Masthead" check. Each

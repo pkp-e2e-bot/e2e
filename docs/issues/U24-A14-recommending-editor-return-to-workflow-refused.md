@@ -10,7 +10,7 @@
   - 3.3: none (code; no Done stage)
 - **Introduced** `pkp/ojs#5585` and `pkp/omp#2382` for `pkp/pkp-lib#12799` · [a9282937f8](https://github.com/pkp/ojs/commit/a9282937f833de7a6af172ae213cfaef9eb07ff9), [6b8db17ac5](https://github.com/pkp/omp/commit/6b8db17ac5a684a917f11b8c60e33cdc12ad97e6) · 2026-06-09 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-11-13)
-- **Tracked in** spec U24 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a14)
+- **Tracked in** spec U24 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a14)
 - **Checked** 2026-11-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
 - A preprint server: OPS's map carries the same block, but for a
   limited Moderator on a posted preprint it lets the method go on to a
   line that fails, so the workflow does not load at all
-  ([U34 OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U34-OPS3-limited-moderator-posted-preprint-error.md),
+  ([U34 OPS3](https://github.com/pkp/e2e/blob/main/docs/issues/U34-OPS3-limited-moderator-posted-preprint-error.md),
   read in the code).
 - "Return to Done" is not affected: it is offered on an active stage,
   where the block does not run and `checkDecisionPermissions()` keeps
@@ -159,8 +159,8 @@ Make the block's lookup skip assignments limited to recommendations,
 with the `withRecommendOnly()` scope `StageAssignment` already has (used
 the same way in OJS's `decision/Repository.php`), in OJS's and OMP's
 map
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/fix-omp.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/fix-omp.diff);
 OJS shown, OMP the same at line 173):
 
 ```diff
@@ -212,9 +212,9 @@ and `dbarnes` on book 14 are offered "Return to Workflow", and
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommending-editor-return-to-workflow-refused/lib.js))
   takes the preconditions, steps 1–5 and the control on OJS and OMP. It
   records the header, the dialog, the request and its answer, the
   "Error" window, and the header after "OK" and after a reload. With

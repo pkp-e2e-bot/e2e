@@ -16,7 +16,7 @@
   ends when it lands, while the server's check still names the
   undefined text; whether the rebuilt screen can reach that check
   could not be told from the PR. 3.5 keeps the box
-- **Tracked in** spec U28 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#omp3)
+- **Tracked in** spec U28 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#omp3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,9 +153,9 @@ Move the message from OJS's `locale.po` to pkp-lib's `reviewer.po`,
 where the box's second line already is, so that pkp-lib defines the
 text its own template and form class refer to.
 
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-review-form-refusal-raw-key/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-review-form-refusal-raw-key/fix-omp.diff)
 (the pkp-lib hunk) and
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-review-form-refusal-raw-key/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-review-form-refusal-raw-key/fix-ojs.diff)
 (the same hunk, and the entry taken out of OJS):
 
 ```diff
@@ -217,9 +217,9 @@ Medium: two repositories.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-review-form-refusal-raw-key/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-review-form-refusal-raw-key/walk.js),
   with the helpers of the U28 A14 walk
-  ([lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js)).
+  ([lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js)).
   It takes the Steps on OMP, and on OJS as the control, on an install
   loaded from the default dataset (pkp/datasets e8dafbc, 2026-10-02;
   PostgreSQL), and records the box's two lines, the marks and whether

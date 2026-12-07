@@ -10,7 +10,7 @@
   - 3.3: none (code; the start form is not a Vue form)
 - **Introduced** `pkp/ui-library#680` for `pkp/pkp-lib#11291` · [86d3eb89b](https://github.com/pkp/ui-library/commit/86d3eb89beec93fb2cd1c5b21fab399277051cc3) · 2025-08-14 · Blesilda Biazon (blesildaramirez)
 - **Upstream** `pkp/pkp-lib#7497` (open), covering the side menu's width on tablets and phones, not the form losing its width on `main`
-- **Tracked in** spec U21 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a22)
+- **Tracked in** spec U21 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a22)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,13 +137,13 @@ Reach:
   `FieldBase` and others) keep the browser's minimum.
 - The wizard's row of steps at the same width has a different fault,
   reported apart:
-  [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A10-phone-wizard-step-rail-not-collapsed.md).
+  [A10](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A10-phone-wizard-step-rail-not-collapsed.md).
 
 ## Proposed fix
 
 Give editable form groups the minimum the `<fieldset>` had, in
 `FormGroup.vue`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/phone-start-title-box-no-width/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/phone-start-title-box-no-width/fix.diff)):
 
 ```diff
  	<div
@@ -195,7 +195,7 @@ Small: two lines in one component, and a check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/phone-start-title-box-no-width/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/phone-start-title-box-no-width/walk.js)
   takes the Steps at 375 x 812 (typing "hkk14 phone title") and the
   600-pixel control, and records the widths of the side menu, the main
   area and the Title box with the CSS width chain from the editor up to

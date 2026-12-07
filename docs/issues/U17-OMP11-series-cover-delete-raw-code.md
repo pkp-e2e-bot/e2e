@@ -10,7 +10,7 @@
   - 3.3: none (code; no cover "Delete")
 - **Introduced** `pkp/omp#2157` for `pkp/pkp-lib#6002` · [7901cde3d3](https://github.com/pkp/omp/commit/7901cde3d3eed336b446fd6132853607497ceee0) · 2025-10-31 · Kaitlin Newson (kaitlinnewson)
 - **Upstream** `pkp/pkp-lib#13635` (open), the same fault on `main` in English; it does not cover 3.5
-- **Tracked in** spec U17 [OMP11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp11)
+- **Tracked in** spec U17 [OMP11](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp11)
 - **Checked** 2026-11-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -33,7 +33,7 @@ The same happens in two more cases:
   "##manager.categories.form.removeCoverImageOnDifferentContextNowAllowed##";
 - a series whose stored cover names files that an earlier failed save
   deleted, which the window shows as a broken picture
-  ([pkp-e2e#952](https://github.com/jardakotesovec/pkp-e2e/issues/952)):
+  ([pkp-e2e#952](https://github.com/pkp/e2e/issues/952)):
   the message reads "##manager.categories.form.removeCoverImageFileNotFound##",
   as if the delete had failed, yet after a reload the cover is gone.
 
@@ -71,7 +71,7 @@ Preconditions:
   series "Library & Information Studies", path `lis`, has no cover).
 - Two pictures on the computer: `cover.png`, any sound PNG, and
   `damaged.png`, the same 2×3 PNG as in
-  [pkp-e2e#952](https://github.com/jardakotesovec/pkp-e2e/issues/952)
+  [pkp-e2e#952](https://github.com/pkp/e2e/issues/952)
   (the last byte of its picture data's checksum changed):
   `echo iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGP4z8AARAwoFABE0AX7pM/efwAAAABJRU5ErkJggg== | base64 -d > damaged.png`
 
@@ -98,7 +98,7 @@ The series deleted in another tab:
 11. "Cancel" both windows and reload the table.
 
 A cover whose files are already gone (the broken picture of
-[pkp-e2e#952](https://github.com/jardakotesovec/pkp-e2e/issues/952);
+[pkp-e2e#952](https://github.com/pkp/e2e/issues/952);
 deleting the series' two cover files from the press's `series/` folder
 on the server gives the same state):
 
@@ -106,7 +106,7 @@ on the server gives the same state):
     "Save".
 13. "Edit" again, "Upload File" `damaged.png`, "Save". The window hangs
     with "Save" greyed out
-    ([pkp-e2e#952](https://github.com/jardakotesovec/pkp-e2e/issues/952));
+    ([pkp-e2e#952](https://github.com/pkp/e2e/issues/952));
     press "Cancel".
 14. Reload and "Edit" again: "Current Image" is a broken picture.
 15. Press "Delete" under it, then "OK"; "Cancel" the "Confirm" window
@@ -207,7 +207,7 @@ Reach:
 
 Give the series handler OMP keys of its own, worded for series, as
 `pkp/pkp-lib#13635` proposes, and use them in `deleteImage()`:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-cover-delete-raw-code/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-cover-delete-raw-code/fix.diff).
 
 ```diff
 --- a/controllers/grid/settings/series/SeriesGridHandler.php
@@ -275,7 +275,7 @@ locale file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-cover-delete-raw-code/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-cover-delete-raw-code/walk.js)
   with its helpers in `lib.js`, on an install loaded from PKP's default
   test dataset (PostgreSQL), OMP only:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/series-cover-delete-raw-code/walk.js`

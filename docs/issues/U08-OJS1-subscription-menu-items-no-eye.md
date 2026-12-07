@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12178` for `pkp/pkp-lib#12177` · [e0a5aa2b02](https://github.com/pkp/pkp-lib/commit/e0a5aa2b022516952b6a39c926cfb2d914a86bf2) · 2026-01-22 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#ojs1)
+- **Tracked in** spec U08 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#ojs1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ A proposal: bind the pkp-lib class name to the application's
 as the same method already does for `PKPSchemaService` and `schema`.
 Every `app(PKPNavigationMenuService::class)` call, and any class that
 asks for the service by type, then gets the application's own service.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-menu-items-no-eye/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-menu-items-no-eye/fix.diff)
 (against the application root, the same for OJS, OMP and OPS):
 
 ```diff
@@ -183,7 +183,7 @@ it, on OJS, OMP and OPS.
   (OJS `locale/en/manager.po`), which names only the sign-in, not the
   payments and "Publishing Mode" conditions that pkp-lib's text for the
   same key names. Its wording is left to the report on the notices'
-  wording ([pkp-e2e#637](https://github.com/jardakotesovec/pkp-e2e/issues/637)).
+  wording ([pkp-e2e#637](https://github.com/pkp/e2e/issues/637)).
 - The guard: an e2e check that adds a "Subscriptions" item on a journal
   and finds the eye and its notice in the "Edit" window (a Planned item
   in the U08 spec).
@@ -194,9 +194,9 @@ Small: a single line in one pkp-lib file, tried, plus the e2e check.
 
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-menu-items-no-eye/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-menu-items-no-eye/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-menu-items-no-eye/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-menu-items-no-eye/lib.js)
   (which reuses the menu window helpers of
   `menu-notices-wrong-settings-places/lib.js`). It takes the Steps as
   `rvaca` on an install freshly loaded from the default dataset
@@ -250,5 +250,5 @@ Small: a single line in one pkp-lib file, tried, plus the e2e check.
   while their conditions are unmet and show once they are met is
   `NavigationMenuService::getDisplayStatusCallback()` (OJS, code), and
   was seen on screen on 2026-09-23 (the U08 spec's
-  [note m](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#fn-m)).
+  [note m](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#fn-m)).
   Unverified: the notices' texts in languages other than English.

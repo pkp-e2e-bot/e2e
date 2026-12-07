@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#614` for `pkp/pkp-lib#3594` · [88d8a48125](https://github.com/pkp/omp/commit/88d8a481256c2b8904647bba4694ad665614f087) · 2018-12-21 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#12753` (open), which reports this fault and a second one: the press's own style sheet linked twice
-- **Tracked in** spec U60 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#omp1)
+- **Tracked in** spec U60 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#omp1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ Add the block OJS and OPS carry to OMP's `TemplateManager::initialize()`,
 in the same place: after the site's public files directory is assigned,
 before the context branch, so it covers the site's pages and every
 press's. The patch below is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-ignores-site-style-sheet/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-ignores-site-style-sheet/fix.diff)
 as it stands; apply it at OMP's root with `patch -p1`.
 
 ```diff
@@ -221,7 +221,7 @@ with no data repair.
 
 - The script that takes the Steps through the browser on a freshly
   loaded default dataset, in pkp-e2e's own harness:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-ignores-site-style-sheet/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-ignores-site-style-sheet/walk.js)
   (`node bin/probe.js all <script>`). With `WALK=nb` in front it runs
   the side check under Proposed fix instead.
 - Walked: on `main`, the Steps on OJS, OMP and OPS without the fix and

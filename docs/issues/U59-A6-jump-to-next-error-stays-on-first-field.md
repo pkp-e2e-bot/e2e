@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · committed 2018-10-23, merged 2019-01-09 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a6)
+- **Tracked in** spec U59 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -126,7 +126,7 @@ Reach:
 
 Remember the field shown last and go to the one after it, starting
 over after the last:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jump-to-next-error-stays-on-first-field/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jump-to-next-error-stays-on-first-field/fix.diff).
 
 ```diff
 --- a/lib/ui-library/src/components/Form/FormErrors.vue
@@ -224,9 +224,9 @@ Small: a few lines in one component, and one unit test.
 
 - The kept script takes the Steps. With the word `neighbour` as a last
   argument it checks the two cases the fix must not change instead:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jump-to-next-error-stays-on-first-field/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jump-to-next-error-stays-on-first-field/walk.js),
   helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jump-to-next-error-stays-on-first-field/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jump-to-next-error-stays-on-first-field/lib.js).
   Run it from a pkp-e2e checkout on an install freshly loaded from the
   default dataset (`<feature>` names the set of test installs, `<id>`
   the output folder):

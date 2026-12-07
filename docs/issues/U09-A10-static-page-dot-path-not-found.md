@@ -14,7 +14,7 @@
   [ecb3765224](https://github.com/pkp/pkp-lib/commit/ecb3765224696d73ef695699d995b416bcd2bec2)
   · 2018-01-18 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U09 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a10)
+- **Tracked in** spec U09 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,9 +161,9 @@ after it.
 
 Give the router one accessor for the requested path as typed, and let
 both lookups use it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-dot-path-not-found/fix.diff)
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-dot-path-not-found/fix.diff)
 for OJS and OMP;
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-dot-path-not-found/fix-ops.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-dot-path-not-found/fix-ops.diff),
 the pkp-lib part alone, for OPS):
 
 ```diff
@@ -257,7 +257,7 @@ repositories, with a unit test.
 - The kept script walks the Steps and the neighbour checks (`ab.out`,
   the "/en/" form, `about/editorialMasthead`, `no.such/page`), which ran
   with the fix in and out:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-dot-path-not-found/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-dot-path-not-found/walk.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/static-page-dot-path-not-found/walk.js`,

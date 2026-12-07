@@ -1303,7 +1303,7 @@ landed on `{journal}/index`; an Author alone on
 Manager alone signing in on the journal's login page landed on the same
 access-denied page in all five runs. No server error, page error or
 dialog in any run.
-Issue report: [pkp-e2e#994](https://github.com/jardakotesovec/pkp-e2e/issues/994) ([docs/issues/U22-A7-two-reader-roles-sign-in-access-denied.md](../issues/U22-A7-two-reader-roles-sign-in-access-denied.md)).
+Issue report: [pkp-e2e#994](https://github.com/pkp/e2e/issues/994) ([docs/issues/U22-A7-two-reader-roles-sign-in-access-denied.md](../issues/U22-A7-two-reader-roles-sign-in-access-denied.md)).
 
 <a id="fn-a8"></a>
 **a8 — A8 evidence.** `PKPSubmissionController::delete()` (`DELETE
@@ -1340,7 +1340,7 @@ to this operation." with the draft untouched, on both lines. On
 on all three apps. A Journal Manager's or Section Editor's request, and
 an API key as `Authorization: Bearer <key>` (*[User profile](U03-user-profile.md#fn-h)*), were
 not driven.
-Issue report: [pkp-e2e#1036](https://github.com/jardakotesovec/pkp-e2e/issues/1036) ([docs/issues/U22-A8-api-submission-delete-server-error.md](../issues/U22-A8-api-submission-delete-server-error.md)).
+Issue report: [pkp-e2e#1036](https://github.com/pkp/e2e/issues/1036) ([docs/issues/U22-A8-api-submission-delete-server-error.md](../issues/U22-A8-api-submission-delete-server-error.md)).
 
 <a id="fn-omp1"></a>
 **omp1 — OMP1 evidence.** OMP's filter form
@@ -1386,7 +1386,7 @@ the Preprint Server Manager deleting the same kind of draft from the
 Dashboard's "Active submissions" › "More Actions" › "Delete Incomplete
 Submissions" › "Confirm" got 200 and the draft was gone (OJS and OMP the
 same, as controls).
-Issue report: [pkp-e2e#331](https://github.com/jardakotesovec/pkp-e2e/issues/331) ([docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md](../issues/U21-OPS3-author-cancel-draft-does-nothing.md)).
+Issue report: [pkp-e2e#331](https://github.com/pkp/e2e/issues/331) ([docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md](../issues/U21-OPS3-author-cancel-draft-does-nothing.md)).
 
 ## Reference — entry points & surfaces
 

@@ -11,7 +11,7 @@
   - 3.3: none (code; no decision page)
 - **Introduced** `pkp/pkp-lib#12881` (with `pkp/ojs#5585`, `pkp/omp#2382`, `pkp/ops#1323`) for `pkp/pkp-lib#12799` · [d52aa4c84b](https://github.com/pkp/pkp-lib/commit/d52aa4c84b740ec537b13141f88401e8d2e4cdc4) · 2026-06-09 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-11-11)
-- **Tracked in** spec U34 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#a13)
+- **Tracked in** spec U34 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#a13)
 - **Checked** 2026-11-11, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ after it asks for them:
 ```
 
 The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/decision-address-done-decisions-blank-page/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/decision-address-done-decisions-blank-page/fix.diff).
 Placed in the one caller of `getSteps()`, it covers every type without
 steps, a plugin's included. It leaves the REST API and the policies,
 which other callers share, alone.
@@ -203,9 +203,9 @@ Small: a four-line guard in one file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/decision-address-done-decisions-blank-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/decision-address-done-decisions-blank-page/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/decision-address-done-decisions-blank-page/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/decision-address-done-decisions-blank-page/lib.js),
   on a freshly loaded default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/decision-address-done-decisions-blank-page/walk.js`
   (3.5: `PKP_E2E_LINE=stable-3_5_0` in front). `WALK_MODE=neighbour`

@@ -10,7 +10,7 @@
   - 3.3: none (code; the 3.3 email lists no figures)
 - **Introduced** `pkp/ops#240` for `pkp/pkp-lib#7265` · [1cd7aad](https://github.com/pkp/ops/commit/1cd7aad47c4b523d7d5f74bb95c1220b11c50f3a) · 2022-02-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U65 [OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#ops4)
+- **Tracked in** U65 [OPS4](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#ops4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 
 Take the list item out of OPS's email text, and out of the templates
 installs already store.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-monthly-email-accepted-blank/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-monthly-email-accepted-blank/fix.diff),
 against the OPS root, does both:
 
 - It deletes the `<li>…{$acceptedSubmissions}</li>` line from
@@ -233,9 +233,9 @@ templates in an upgrade step.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-monthly-email-accepted-blank/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-monthly-email-accepted-blank/walk.js)
   (it opens "Manage Emails" with the `openManageEmails()` of
-  [the U06 OPS1 report's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/lib.js)),
+  [the U06 OPS1 report's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/lib.js)),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all

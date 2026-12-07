@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** OJS: `pkp/pkp-lib#1457` (no PR) · [dba6c9d597](https://github.com/pkp/ojs/commit/dba6c9d5978b12ecd65fae02ab34e0229d3d8272) · 2015-12-06 · Bozana Bokan (bozana); OMP: `pkp/omp#306` for `pkp/pkp-lib#1527` · [825986f471](https://github.com/pkp/omp/commit/825986f471eeb933c5dd3a3dfec0f773efcdecd9) · 2016-07-12 · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#10927` (open) reports these codes under the box on OJS, and the window's intro line shown twice; it has no cause or fix
-- **Tracked in** spec U44 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a10)
+- **Tracked in** spec U44 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,7 +137,7 @@ Reach:
 - Out of scope: the refusal notice that appears only after the next
   good save, next to "Your changes have been saved.", is a separate
   fault. It is the form-redraw fault in
-  [U09-A11-static-page-refusal-repeated-after-save.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A11-static-page-refusal-repeated-after-save.md):
+  [U09-A11-static-page-refusal-repeated-after-save.md](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A11-static-page-refusal-repeated-after-save.md):
   after a refusal, `AjaxFormHandler.handleResponse()` announces the
   notice from the form it has just replaced, so the notice waits for
   the next fetch. The fix below changes only the notice's text.
@@ -161,9 +161,9 @@ top print it as text, as the box and the notice already do:
    translators' wording is left as it is.
 
 One diff per app:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-prefix-refusal-written-out-brackets/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-prefix-refusal-written-out-brackets/fix-ojs.diff)
 and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-prefix-refusal-written-out-brackets/fix-omp.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-prefix-refusal-written-out-brackets/fix-omp.diff).
 Tried on `main` in OJS and OMP: in step 7 the message under the box,
 and in step 8 the notice, read `…"urn:"<NID>":"<NSS>.`, the same as the
 list at the top. The registration page uses the same template, and its
@@ -212,7 +212,7 @@ forms include.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-prefix-refusal-written-out-brackets/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-prefix-refusal-written-out-brackets/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/urn-prefix-refusal-written-out-brackets/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

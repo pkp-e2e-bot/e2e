@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; present since the windows were written, [5e0d3c7](https://github.com/pkp/omp/commit/5e0d3c7ff97d3a777956ec3368f72d1694a170b6) · 2012-01-29 (the market window) and [c0c611a](https://github.com/pkp/omp/commit/c0c611aea59e581a16d7c12a2cefcf9c3ad918e9) · 2012-01-17 (the sales-rights window), [77e0e86](https://github.com/pkp/omp/commit/77e0e86b0aa1564daa2e1c989fcaa091683618d7) · 2012-01-02 and [47eeca3](https://github.com/pkp/omp/commit/47eeca316b08ac6536114d0cd289cfe06ad982c9) · 2012-01-11 (the sizes and page counts of the "Metadata" tab), all Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a7), [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a8); spec U73 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a17)
+- **Tracked in** spec U74 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a7), [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a8); spec U73 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a17)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -282,7 +282,7 @@ Reach:
   serve it too; it is left out of this fix.
 - The ONIX 3.0 tool builds the same product with the same filter
   (code). Its export works on a fresh `main` install since
-  pkp/omp#2372 (2026-10-05; [U74 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
+  pkp/omp#2372 (2026-10-05; [U74 A1](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
 - On the tab, "12abc" as a page count fails the export too, and a size
   of 0 or -3 fails with "[facet 'minExclusive'] The value '0' must be
   greater than '0'". A page count of 0 is left out of the product and
@@ -290,14 +290,14 @@ Reach:
 - A word typed as a size on a digital format is stored but not
   written, so the export completes (walked on "PDF"). The tab offers
   the size boxes on every format
-  ([U73 A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md)),
+  ([U73 A6](https://github.com/pkp/e2e/blob/main/docs/issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md)),
   and the word fails the export once the format's "Physical format"
   box is ticked (code).
 
 ## Proposed fix
 
 Check in the three forms what the ONIX product will need:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sales-rights-market-values-fail-native-export/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sales-rights-market-values-fail-native-export/fix.diff)
 (`MarketForm.php`, `SalesRightsForm.php`,
 `PublicationFormatMetadataForm.php`, `locale/en/locale.po`).
 
@@ -332,7 +332,7 @@ Check in the three forms what the ONIX product will need:
   format already holding a word as a size is refused at its next save
   until the box is cleared, and the word is wrong data that reaches the
   export as soon as "Physical format" is ticked. The fix for
-  [U73 A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md)
+  [U73 A6](https://github.com/pkp/e2e/blob/main/docs/issues/U73-A6-digital-format-metadata-tab-asks-physical-details.md)
   (pkp-e2e#796) stops showing the physical groups on a digital format;
   their boxes are then not posted, the optional checks skip them, and
   that refusal no longer arises.
@@ -391,7 +391,7 @@ tab still saved with empty sizes ("tall" typed there was refused).
   does there today. The window stays open with a second "Required fields are
   marked with an asterisk: *" line, and the reason is shown only as a
   notice once the next page loads. The fix for
-  [U09 A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)
+  [U09 A11](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)
   shows the reason at once.
 - The price check replaces the key `grid.catalogEntry.priceRequired`,
   which no locale file defines, so an empty price no longer shows
@@ -423,18 +423,18 @@ existing pattern. No data repair is counted, since none is possible.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sales-rights-market-values-fail-native-export/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sales-rights-market-values-fail-native-export/lib.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sales-rights-market-values-fail-native-export/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sales-rights-market-values-fail-native-export/lib.js)
   (which uses the U74 A17 walk's
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/lib.js)).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/lib.js)).
   It takes the Steps on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/sales-rights-market-values-fail-native-export/walk.js`.
   `MODE=reach` runs the excluded-country market and the discount,
   `MODE=triage` the "12,50" price, the price 0 in a two-book export and
   the "abcdefgh" date, and `MODE=neighbour` the valid entries the fix
   must still save.
-- Kept script for steps 12–14: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/page-counts-dimensions-fail-native-export/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/page-counts-dimensions-fail-native-export/lib.js):
+- Kept script for steps 12–14: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/page-counts-dimensions-fail-native-export/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/page-counts-dimensions-fail-native-export/lib.js):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/page-counts-dimensions-fail-native-export/walk.js`.
   It takes the preconditions and steps 12–14 on a freshly loaded
   dataset, without steps 1–11, then the numbers as the control.

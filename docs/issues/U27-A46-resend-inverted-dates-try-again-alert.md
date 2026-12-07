@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Resend Review Request")
 - **Introduced** `pkp/pkp-lib#9896` for `pkp/pkp-lib#4789` · [924e208ada](https://github.com/pkp/pkp-lib/commit/924e208ada664a4b7dc5f2dd5f9012b0db445e86) · merged 2024-10-10 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U27 [A46](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a46)
+- **Tracked in** spec U27 [A46](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a46)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -40,7 +40,7 @@ date.", so the editor learns the rule only when the request is refused.
 - **Way round**: dismiss the alert, set the review due date on or after
   the response due date, and press "Resend Review Request" again. The
   notice names the two dates (in the wording reported in
-  [U27-A45-inverted-review-dates-notice-says-adding.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A45-inverted-review-dates-notice-says-adding.md)),
+  [U27-A45-inverted-review-dates-notice-says-adding.md](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A45-inverted-review-dates-notice-says-adding.md)),
   but it disappears after a few seconds.
 
 ## Steps to reproduce
@@ -149,7 +149,7 @@ Reach:
 ## Proposed fix
 
 Make the Resend window refuse and guide the way "Edit" does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resend-inverted-dates-try-again-alert/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resend-inverted-dates-try-again-alert/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/controllers/grid/users/reviewer/PKPReviewerGridHandler.php
@@ -211,7 +211,7 @@ the diff in and without it.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resend-inverted-dates-try-again-alert/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resend-inverted-dates-try-again-alert/walk.js)
   (helpers in its `lib.js`), run in pkp-e2e's harness with
   `node bin/probe.js ojs,omp shared/playwright/checks/issues/resend-inverted-dates-try-again-alert/walk.js`.
   It takes steps 1 to 5 and records each window's "Important Dates"

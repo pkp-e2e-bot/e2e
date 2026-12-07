@@ -10,7 +10,7 @@
   - 3.3: none (code; the galley grid offers only what it allows)
 - **Introduced** `pkp/ui-library#478` for `pkp/pkp-lib#10760` · [f9aca59b](https://github.com/pkp/ui-library/commit/f9aca59bf6e91142d96a91fc01b8e8d04b5aa4e8) · 2025-01-06 · Jarda Kotěšovec (jardakotesovec); "Delete": `pkp/pkp-lib#13637` · [ff72e607ef](https://github.com/pkp/ops/commit/ff72e607efdb2e8b7961266d466a4f2857064b2f) (`main`), [ef55e33bcd](https://github.com/pkp/ops/commit/ef55e33bcd2fa605961567d5b23ba066f22488e3) (3.5) · 2026-10-27 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-29)
-- **Tracked in** spec U46 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#ops2)
+- **Tracked in** spec U46 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#ops2)
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -232,7 +232,7 @@ posting. An editorial assignment on the preprint is then enough, as the
 page and `pkp/pkp-lib#13039` state. The Author keeps their gate: they
 may change the galleys while the submission is unsubmitted, after that
 only with "Permissions" ticked, and never once it is posted. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/fix.diff):
 
 ```php
     public function canEdit()
@@ -303,9 +303,9 @@ same grid's uploads already use, and an e2e scenario.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/lib.js))
   takes steps 1–11 and the control on an install freshly loaded from the
   default dataset; `MODE=nb` takes the neighbour checks alone:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ops shared/playwright/checks/issues/moderator-galleys-offered-then-refused/walk.js`

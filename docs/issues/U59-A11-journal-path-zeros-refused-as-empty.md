@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6678` for `pkp/pkp-lib#6633` · [118d293e75](https://github.com/pkp/pkp-lib/commit/118d293e751413ad0e072cacd3d61a3f90d2ae42) · 2021-01-28 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U59 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a11)
+- **Tracked in** spec U59 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a11)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -32,7 +32,7 @@ the message shows as the raw code
 "##admin.contexts.form.pathRequired##" for these paths and for "0",
 while an empty "Path" is refused in words ("This field is required.").
 That raw code is a missing message, reported apart in U59 OPS1's report
-([pkp-e2e#503](https://github.com/jardakotesovec/pkp-e2e/issues/503)).
+([pkp-e2e#503](https://github.com/pkp/e2e/issues/503)).
 
 ## Impact
 
@@ -128,7 +128,7 @@ Where else the same fault applies:
 ## Proposed fix
 
 Compare strictly in the check, so only "0" itself is refused:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-path-zeros-refused-as-empty/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-path-zeros-refused-as-empty/fix.diff).
 
 ```diff
 --- a/lib/pkp/classes/services/PKPContextService.php
@@ -183,9 +183,9 @@ covers this check only; OPS's missing message is the other report's fix.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-path-zeros-refused-as-empty/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-path-zeros-refused-as-empty/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-path-zeros-refused-as-empty/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-path-zeros-refused-as-empty/lib.js))
   takes steps 1–8 on OJS, OMP and OPS, and opens any new path that was
   stored. Its argument `neighbour` takes "Create Journal" with the path
   "0" (the case the fix must still refuse), and `empty` the same form

@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/ojs#1344` for `pkp/pkp-lib#2407` · [a9ad0fe883](https://github.com/pkp/ojs/commit/a9ad0fe8837f009182d01f2eddf4a38066ec2b1a) · 2017-03-31 · Alec Smecher (asmecher), by a code read; OPS was made from OJS with the query as it was
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a19)
+- **Tracked in** spec U19 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a19)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -195,8 +195,8 @@ Reach:
   set from the deleted records and finds no section for it.
 - OMP (code, not driven): `APP\oai\omp\OAIDAO` joins a removed series
   the same way, but two other faults sit in the same lines there
-  ([pkp-e2e#254](https://github.com/jardakotesovec/pkp-e2e/issues/254),
-  [pkp-e2e#299](https://github.com/jardakotesovec/pkp-e2e/issues/299)),
+  ([pkp-e2e#254](https://github.com/pkp/e2e/issues/254),
+  [pkp-e2e#299](https://github.com/pkp/e2e/issues/299)),
   so a press is not in Affects.
 
 ## Proposed fix
@@ -204,7 +204,7 @@ Reach:
 Recommended, tried: skip the section join for deleted records when the
 set's journal was found and its section was not, and let the stored set
 identifier select them. In OJS, `classes/oai/ojs/OAIDAO.php`
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ojs.diff)):
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ojs.diff)):
 
 ```diff
 -            ->when(isset($sectionId), function ($query) use ($sectionId) {
@@ -214,7 +214,7 @@ identifier select them. In OJS, `classes/oai/ojs/OAIDAO.php`
 
 and the same line in OPS, `classes/oai/ops/OAIDAO.php`, with
 `$serverId`
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ops.diff)).
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ops.diff)).
 Only the deleted records' join changes. The published records' filters
 keep `isset($sectionId)`, so a set no section has still lists no
 published record.
@@ -224,13 +224,13 @@ The journal condition matters. `getSetJournalSectionId()` answers
 unknown journal. Skipping the join on section 0 alone would, on OJS,
 list journal 1's deleted records at another journal's address, because
 the journal join there asks for journal 1 whatever the request
-([pkp-e2e#254](https://github.com/jardakotesovec/pkp-e2e/issues/254)).
+([pkp-e2e#254](https://github.com/pkp/e2e/issues/254)).
 With the condition as proposed that request keeps its section join and
 lists nothing.
 
 Tried on `main`, OJS and OPS, in three walks (without the fix, with it,
 and with it and the fix of
-[pkp-e2e's report on A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md)
+[pkp-e2e's report on A20](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md)
 together):
 
 - With the fix the Steps show the Expected in both groups.
@@ -264,9 +264,9 @@ together):
 
 - The A20 report's fix, in the same change: without it the sets this
   fix brings back ignore `from` and `until` for their deleted records.
-  [fix-ojs-with-a20.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ojs-with-a20.diff)
+  [fix-ojs-with-a20.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ojs-with-a20.diff)
   and
-  [fix-ops-with-a20.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ops-with-a20.diff)
+  [fix-ops-with-a20.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ops-with-a20.diff)
   hold the two together, as tried.
 - OJS, a journal other than ID 1 (code, not driven): its deleted
   records are joined to journal 1 until pkp-e2e#254 is fixed, so there
@@ -297,9 +297,9 @@ proposal.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/lib.js),
   run after `npm run fleet-prep -- --feature issues --dataset 1 --reset` with
   `PROBE_FEATURE=issues PROBE_AGENT=walk ONLY=ojs,ops node bin/probe.js all shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/walk.js`.
   It reads each OAI address as a harvester does, without a session, and

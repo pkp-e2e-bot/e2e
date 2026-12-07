@@ -10,7 +10,7 @@
   - 3.3: none (code; "Upload File" gives the galley a new file)
 - **Introduced** `pkp/ui-library#947` for `pkp/pkp-lib#13039` · [e26e36b6](https://github.com/pkp/ui-library/commit/e26e36b653de9093d8afc1ead1976ae6d36fcb67) · 2026-07-27 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U46 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#ops3)
+- **Tracked in** spec U46 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#ops3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ Reach:
   `ownFilesOnly` is false and the server lets them through.
 - The same pattern on the workflow's file lists: an author offered
   "Update File Details" and "Delete" on files they did not upload,
-  [U36-A2-author-update-file-details-offered-then-refused](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A2-author-update-file-details-offered-then-refused.md),
+  [U36-A2-author-update-file-details-offered-then-refused](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A2-author-update-file-details-offered-then-refused.md),
   in the file manager rather than here; a separate fix.
 
 ## Proposed fix
@@ -149,7 +149,7 @@ Reach:
 Offer "Change File" to a user without an editorial role on the stage
 only on galleys that have no file yet or whose file that user
 uploaded, the server's rule. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-galley-change-file-refused/fix.diff);
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-galley-change-file-refused/fix.diff);
 its changed lines, without their context:
 
 ```diff
@@ -229,9 +229,9 @@ and no change to the server.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-galley-change-file-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-galley-change-file-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/moderator-galleys-offered-then-refused/lib.js))
   takes steps 1–5 and the control on an install freshly loaded from the
   default dataset; `MODE=nb` takes the neighbour checks alone:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ops shared/playwright/checks/issues/author-galley-change-file-refused/walk.js`

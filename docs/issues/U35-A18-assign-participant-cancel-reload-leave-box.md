@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (read in the code, not walked)
 - **Introduced** `pkp/pkp-lib#8229` for `pkp/pkp-lib#7894` · [2dbe15f07c](https://github.com/pkp/pkp-lib/commit/2dbe15f07ccda7c3cb2900a1b6e2ad859590c8f9) · 2022-08-31 · Dulip Withanage (withanage)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U35 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a18)
+- **Tracked in** spec U35 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a18)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -171,7 +171,7 @@ Reach:
 
 Put the option back. The people list's filter then never joins the
 page's list of unsaved forms, like every other grid filter. The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-participant-cancel-reload-leave-box/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-participant-cancel-reload-leave-box/fix.diff).
 Its paths start at the app root (`a/lib/pkp/…`), so it applies from an
 app checkout as it stands, and in pkp-lib itself with `git apply -p3`.
 
@@ -241,9 +241,9 @@ Small: one template option, tried as written.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-participant-cancel-reload-leave-box/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-participant-cancel-reload-leave-box/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-participant-cancel-reload-leave-box/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-participant-cancel-reload-leave-box/lib.js).
   It takes steps 7 to 12, then steps 3 to 6, then the control, each from
   a page just loaded. Before each reload it reads the page's
   unsaved-forms list as `pageUnloadHandler_()` iterates it. Other modes

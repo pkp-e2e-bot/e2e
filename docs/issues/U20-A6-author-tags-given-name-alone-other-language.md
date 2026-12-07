@@ -10,7 +10,7 @@
   - 3.3: none (code; the family name is copied with the given name)
 - **Introduced** `pkp/pkp-lib#10880` for `pkp/pkp-lib#7135` · [d7c67a46fe](https://github.com/pkp/pkp-lib/commit/d7c67a46fee724dfc003eb4b650021b5edb8e915) · 2025-01-31 · PR by Bozana Bokan (bozana), commit by GaziYucel (GaziYucel)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U20 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a6)
+- **Tracked in** spec U20 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a6)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -180,7 +180,7 @@ Reach, all from the same stored half name, beyond what the Steps show:
 Copy the family name of the same language along with the given name,
 when the account has no family name in the submission's language, in
 `Repository::newAuthorFromUser()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-tags-given-name-alone-other-language/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-tags-given-name-alone-other-language/fix.diff)):
 
 ```diff
          if (!array_key_exists($submissionLocale, $user->getGivenName(null))) {
@@ -249,7 +249,7 @@ the names stored since 3.5.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-tags-given-name-alone-other-language/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-tags-given-name-alone-other-language/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/author-tags-given-name-alone-other-language/walk.js`
   (`MODE=nb` in front runs the control alone). The fix was applied with

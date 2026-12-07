@@ -11,7 +11,7 @@
   - 3.3: none (code; no reviewer suggestions)
 - **Introduced** `pkp/ui-library#426` for `pkp/pkp-lib#4787` · [1e0faa4a0d](https://github.com/pkp/ui-library/commit/1e0faa4a0d5ea1bce3ec41d58a6aa3820da7bc80) · 2025-02-27 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U31 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a10)
+- **Tracked in** spec U31 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -236,7 +236,7 @@ Reviewer" and "Enroll Existing User" links already work this way:
 window's `AdvancedReviewerSearchHandler` replaces its content with
 the form. "Back to Search" then brings the search back in that same
 window
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/back-to-search-nests-add-reviewer-window/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/back-to-search-nests-add-reviewer-window/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -317,7 +317,7 @@ without it, the first window stays open behind the closed inner one.
   `updateReviewerSuggestionList()` (`SelectReviewerListPanel.vue`) and
   the `update:suggestions` emit lose their only caller and can go. That
   is also the path where spec U31's
-  [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a9)
+  [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a9)
   leaves its blank row: with this fix in, that row cannot appear. A9's
   own fix (`SelectReviewerListPanel.vue`) then only repeats the
   server's `withApproved(false)` filter and does no harm. The A8 fix
@@ -343,9 +343,9 @@ the window to stay open after an add from the list.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/back-to-search-nests-add-reviewer-window/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/back-to-search-nests-add-reviewer-window/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/back-to-search-nests-add-reviewer-window/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/back-to-search-nests-add-reviewer-window/lib.js).
   It takes the Steps on PKP's default dataset (pkp/datasets 566bb1f,
   2026-10-03; PostgreSQL) and records the open "Add Reviewer"
   windows, their headings, the "Selected Reviewer" readouts and the

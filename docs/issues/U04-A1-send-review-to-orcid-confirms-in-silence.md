@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Send Review To ORCID")
 - **Introduced** `pkp/pkp-lib#10756` and `pkp/ui-library#473` for `pkp/pkp-lib#10744` · [4a4b7f6b0d](https://github.com/pkp/pkp-lib/commit/4a4b7f6b0d2b1ed7796a47ce90da9e8a647985fe), [48887248d0](https://github.com/pkp/ui-library/commit/48887248d0207a9cf2878f13715413ce6e9f2206) · 2024-12-31 · Taslan Graham (taslangraham)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U04 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a1), its silent confirm (its offer before completion is [pkp-e2e#684](https://github.com/jardakotesovec/pkp-e2e/issues/684))
+- **Tracked in** spec U04 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a1), its silent confirm (its offer before completion is [pkp-e2e#684](https://github.com/pkp/e2e/issues/684))
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -180,8 +180,8 @@ endpoint is the only on-request send.
 
 Decide on the server, before queuing, whether the review can be sent,
 answer with the reason when it cannot, and show the answer either way
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/fix-ojs.diff);
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/fix-omp.diff)
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/fix-ojs.diff);
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/fix-omp.diff)
 is fix-ojs.diff without its three OJS files, `SendReviewToOrcid`,
 `DepositOrcidReview` and `locale/en/locale.po`):
 
@@ -286,9 +286,9 @@ tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/walk.js)
+  [`shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/walk.js)
   (helpers in its `lib.js` and in
-  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
+  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
   takes the preconditions and Steps on a journal and a press loaded from
   the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp shared/playwright/checks/issues/send-review-to-orcid-confirms-in-silence/walk.js`;

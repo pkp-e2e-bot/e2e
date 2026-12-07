@@ -13,7 +13,7 @@
   - the server error: no PR, for `pkp/pkp-lib#13512` · [07bc43fe67](https://github.com/pkp/pkp-lib/commit/07bc43fe6732e0da9d486cea432ac9898d0603ab) · 2026-10-16 · Alec Smecher (asmecher); on `stable-3_5_0` [092ec34b0f](https://github.com/pkp/pkp-lib/commit/092ec34b0ff6242a3fd9c4c63109f7d45096f259)
   - the links: `pkp/pkp-lib#7064` for `pkp/pkp-lib#5328` · [1f48f6e414](https://github.com/pkp/pkp-lib/commit/1f48f6e4148b410d9e5b731e17e54a751f5ca3b4) · 2021-06-03 · Nate Wright (NateWr)
 - **Upstream** none found (2026-11-09)
-- **Tracked in** spec U11 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a10), spec U12 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a19), spec U66 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#a12)
+- **Tracked in** spec U11 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a10), spec U12 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a19), spec U66 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#a12)
 - **Checked** 2026-11-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,7 +169,7 @@ Error: Call to a member function getId() on null in …/lib/pkp/classes/middlewa
 Every request to the site-level highlights fails there on 3.5, the
 list and the save of step 10 included; that failure is reported
 separately
-([U11-A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U11-A5-site-highlights-cannot-be-saved.md)).
+([U11-A5](https://github.com/pkp/e2e/blob/main/docs/issues/U11-A5-site-highlights-cannot-be-saved.md)).
 
 ## Cause
 
@@ -260,7 +260,7 @@ What else the same code touches:
 
 Make the request's context the default path in the shared
 `getApiUrl()`, and allow for the site in `HighlightsController::get()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlight-read-on-its-own-fails/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlight-read-on-its-own-fails/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/core/maps/Schema.php
@@ -369,9 +369,9 @@ rely on them.
 ## Evidence
 
 - The script saved in pkp-e2e walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlight-read-on-its-own-fails/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlight-read-on-its-own-fails/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlight-read-on-its-own-fails/lib.js);
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlight-read-on-its-own-fails/lib.js);
   from a pkp-e2e checkout,
   `node bin/probe.js all shared/playwright/checks/issues/highlight-read-on-its-own-fails/walk.js`
   on an install freshly loaded from the default dataset. Its `neighbour`

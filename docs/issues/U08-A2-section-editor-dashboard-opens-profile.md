@@ -10,7 +10,7 @@
   - 3.3: OJS (Section and Guest Editor), OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#2917` for `pkp/pkp-lib#2910` · [39912fe](https://github.com/pkp/pkp-lib/commit/39912fe17912b83edfedb7897fb28a686a85e1c4) (the Profile address) and [03f1cbe](https://github.com/pkp/pkp-lib/commit/03f1cbea007f65c59ebf8812c66f3287ce46dd38) (the count) · 2017-10-23 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-29)
-- **Tracked in** U08 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a2), U05 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a3)
+- **Tracked in** U08 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a2), U05 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a3)
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -45,7 +45,7 @@ entry has no number either. The other roles see the number in both places.
 
 A separate fault hides every role's number beside the name when a journal
 has more than one language under "Forms"
-([U05 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a15)).
+([U05 A15](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a15)).
 On such a journal the other roles still see it after "Dashboard" in the
 narrow menu, and these editors do not.
 
@@ -80,7 +80,7 @@ Preconditions:
   "Forms" column of Settings › Website › "Setup" › "Languages". With French
   there, no user's name in the header carries the count, whatever their
   role. That is a separate fault
-  ([U05 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a15)),
+  ([U05 A15](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a15)),
   so step 1 takes French out of "Forms".
 - `dbuskins` (David Buskins) is a Section editor of `publicknowledge`
   (a Series editor on OMP, a Moderator on OPS), holds no other role there,
@@ -238,7 +238,7 @@ which is `null` on `main` and 3.5, and `User::hasRole()` takes `?int`.
 The address check keeps `pkp/pkp-lib#13553`'s `$context &&` in front.
 Tried on `main` in all three apps. The excerpt below shows only the
 changed lines; the patch to apply is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/fix.diff).
 
 ```diff
                  // line 215, the title
@@ -305,9 +305,9 @@ test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/lib.js).
   It takes the Steps as `dbarnes` and `dbuskins`, and on OJS as the
   invited Guest Editor `u08h20d` (the accept link read from the install's
   mail catcher), on an install freshly loaded from the default dataset
@@ -334,7 +334,7 @@ test.
     changes and reads (`PKPNavigationMenuService.php`, `PKPPageRouter.php`,
     `dashboardMenuItem.tpl`) have no commit between that and today's
     df42984b46. On `main`, all three apps, with
-    [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/fix.diff)
+    [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-dashboard-opens-profile/fix.diff)
     applied (`node bin/try-fix.js apply <fix.diff> ojs omp ops`): the
     Steps with step 9, then `WALK_MODE=neighbour`; reverted, then
     `WALK_MODE=neighbour` again on the unpatched code. On the site page,

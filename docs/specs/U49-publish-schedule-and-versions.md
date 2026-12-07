@@ -2715,7 +2715,7 @@ promise is `publication.summaryOfChanges.description` ("This will
 appear publicly as the version amendment notice. Ensure it accurately
 reflects the changes made in this version before publishing."), shown
 on the panel and every entry page.
-Issue report: [pkp-e2e#547](https://github.com/jardakotesovec/pkp-e2e/issues/547) ([docs/issues/U49-A5-amendment-notice-shown-to-no-reader.md](../issues/U49-A5-amendment-notice-shown-to-no-reader.md)).
+Issue report: [pkp-e2e#547](https://github.com/pkp/e2e/issues/547) ([docs/issues/U49-A5-amendment-notice-shown-to-no-reader.md](../issues/U49-A5-amendment-notice-shown-to-no-reader.md)).
 
 <a id="fn-a6"></a>
 **f-a6** — Live-probed 2026-08-29, all three apps (scratch contexts):
@@ -2748,7 +2748,7 @@ window says nothing about the public page; no notice followed
 "Confirm". The page heads kept the real date (OJS `DC.Date.created`,
 `citation_date`; OMP `DC.Date.created`, `citation_publication_date`;
 OPS `citation_online_date`).
-Issue report: [pkp-e2e#550](https://github.com/jardakotesovec/pkp-e2e/issues/550) ([docs/issues/U49-A6-new-version-draft-rewrites-published-date.md](../issues/U49-A6-new-version-draft-rewrites-published-date.md)).
+Issue report: [pkp-e2e#550](https://github.com/pkp/e2e/issues/550) ([docs/issues/U49-A6-new-version-draft-rewrites-published-date.md](../issues/U49-A6-new-version-draft-rewrites-published-date.md)).
 
 <a id="fn-a7"></a>
 **f-a7** — Live-probed 2026-08-29 (scratch press + preprint server):
@@ -2807,8 +2807,8 @@ an empty `msgstr` (OPS `publication.datePublished` in
 `locale/fr_CA/submission.po`), and the client prints the key in place
 of the text. No request failed and no
 script error was logged.
-Issue report: [pkp-e2e#548](https://github.com/jardakotesovec/pkp-e2e/issues/548) ([docs/issues/U49-A10-ops-french-date-posted-raw-key.md](../issues/U49-A10-ops-french-date-posted-raw-key.md)).
-Issue report: [pkp-e2e#228](https://github.com/jardakotesovec/pkp-e2e/issues/228) ([docs/issues/U13-A1-french-version-name-raw-key.md](../issues/U13-A1-french-version-name-raw-key.md)), the list of versions to copy from.
+Issue report: [pkp-e2e#548](https://github.com/pkp/e2e/issues/548) ([docs/issues/U49-A10-ops-french-date-posted-raw-key.md](../issues/U49-A10-ops-french-date-posted-raw-key.md)).
+Issue report: [pkp-e2e#228](https://github.com/pkp/e2e/issues/228) ([docs/issues/U13-A1-french-version-name-raw-key.md](../issues/U13-A1-french-version-name-raw-key.md)), the list of versions to copy from.
 
 <a id="fn-a12"></a>
 **f-a12** — `PKP\publication\Repository::add()` (lib/pkp
@@ -2854,7 +2854,7 @@ versions stay at 1. Kept check
 `shared/playwright/checks/sync/pkp-lib-13512/followup.js`, fix
 `fix-followup.diff` in the same folder. Tracked in ci-triage "Open
 regressions".
-Issue report: [pkp-e2e#1169](https://github.com/jardakotesovec/pkp-e2e/issues/1169) ([docs/issues/2026-10-19-pkp-lib-13512-refused-cover-version-created.md](../issues/2026-10-19-pkp-lib-13512-refused-cover-version-created.md)).
+Issue report: [pkp-e2e#1169](https://github.com/pkp/e2e/issues/1169) ([docs/issues/2026-10-19-pkp-lib-13512-refused-cover-version-created.md](../issues/2026-10-19-pkp-lib-13512-refused-cover-version-created.md)).
 
 <a id="fn-a13"></a>
 **f-a13** — pkp-lib `07bc43fe67` (pkp/pkp-lib#13512, 2026-10-16; on
@@ -2921,7 +2921,7 @@ app has ("Unassigned version (2026-10-21)" for omitted and `null`,
 app's `VersionStage` values in the schema's validation, or
 `validateVersionStage()` in `addPublication()` when the stage is sent.
 Kept check `shared/playwright/checks/U49/H21/h21.js` (phase `stage`).
-Issue report: [pkp-e2e#1062](https://github.com/jardakotesovec/pkp-e2e/issues/1062) ([docs/issues/U49-A14-api-new-version-unknown-stage-server-error.md](../issues/U49-A14-api-new-version-unknown-stage-server-error.md)).
+Issue report: [pkp-e2e#1062](https://github.com/pkp/e2e/issues/1062) ([docs/issues/U49-A14-api-new-version-unknown-stage-server-error.md](../issues/U49-A14-api-new-version-unknown-stage-server-error.md)).
 
 <a id="fn-a15"></a>
 **f-a15** — `PKP\publication\Repository::edit()` and `add()` loop over
@@ -2967,7 +2967,7 @@ Still 500 at pkp-lib `main` `7269eaf6f0` (OJS) and on OJS 3.5
 `temporaryFileId` named under a second language
 (`checks/sync/pkp-lib-13512/fix-one-file-two-languages.diff`): 400
 under `coverImage.fr_CA`, no file left, no version added.
-Issue report: [pkp-e2e#1168](https://github.com/jardakotesovec/pkp-e2e/issues/1168) ([docs/issues/2026-10-19-pkp-lib-13512-one-cover-two-languages.md](../issues/2026-10-19-pkp-lib-13512-one-cover-two-languages.md)).
+Issue report: [pkp-e2e#1168](https://github.com/pkp/e2e/issues/1168) ([docs/issues/2026-10-19-pkp-lib-13512-one-cover-two-languages.md](../issues/2026-10-19-pkp-lib-13512-one-cover-two-languages.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — pkp-lib `7269eaf6f0` ("pkp/pkp-lib#13561 Improve hygeine
@@ -2997,7 +2997,7 @@ folder; OJS `stable-3_5_0` (`68512b5fda`): the same. Before, OMP and
 OPS at lib/pkp `042726ebf6`: 200 with the cover stored. Fix tried on
 OPS: `$publication->setData('coverImage', $value)` before that
 `edit()` (`checks/sync/pkp-lib-13561/fix.diff`): the cover stored.
-Issue report: [pkp-e2e#1146](https://github.com/jardakotesovec/pkp-e2e/issues/1146) ([docs/issues/2026-10-21-pkp-lib-13561.md](../issues/2026-10-21-pkp-lib-13561.md)).
+Issue report: [pkp-e2e#1146](https://github.com/pkp/e2e/issues/1146) ([docs/issues/2026-10-21-pkp-lib-13561.md](../issues/2026-10-21-pkp-lib-13561.md)).
 
 <a id="fn-a17"></a>
 **f-a17** — lib/pkp `schemas/publication.json` on `main` keeps
@@ -3036,7 +3036,7 @@ it is refused the same way, and with it adds a version. The fix (code;
 not tried): drop `version` from `required` in lib/pkp
 `schemas/publication.json` on `main`. Kept check
 `shared/playwright/checks/U49/I23G/i23g.js` (`PART=api`).
-Issue report: [pkp-e2e#1071](https://github.com/jardakotesovec/pkp-e2e/issues/1071) ([docs/issues/U49-A17-api-new-version-version-field-required.md](../issues/U49-A17-api-new-version-version-field-required.md)).
+Issue report: [pkp-e2e#1071](https://github.com/pkp/e2e/issues/1071) ([docs/issues/U49-A17-api-new-version-version-field-required.md](../issues/U49-A17-api-new-version-version-field-required.md)).
 
 <a id="fn-a18"></a>
 **f-a18** — OJS `c51c5caf1d` and OPS `ff72e607ef` (with pkp-lib
@@ -3068,7 +3068,7 @@ OPS: a `bool $log = true` flag on `add()`, as `edit()` has, passed
 `false` by `version()` and `versionSubmissionFile()`
 (`checks/sync/pkp-lib-13637/fix.diff`): only the version's own lines,
 the copy kept. Kept check `checks/sync/pkp-lib-13637/version-log.js`.
-Issue report: [pkp-e2e#1148](https://github.com/jardakotesovec/pkp-e2e/issues/1148) ([docs/issues/2026-10-28-pkp-lib-13637.md](../issues/2026-10-28-pkp-lib-13637.md)).
+Issue report: [pkp-e2e#1148](https://github.com/pkp/e2e/issues/1148) ([docs/issues/2026-10-28-pkp-lib-13637.md](../issues/2026-10-28-pkp-lib-13637.md)).
 
 <a id="fn-ojs1"></a>
 **f-ojs1** — OJS1 (retired). Live 2026-08-28 (metadata spec, register A1): with
@@ -3095,7 +3095,7 @@ Revision", "Assign To Current/Back Issue", "Vol. 1 No. 2 (2014)",
 window opened and "Publish" gave "Status: Published", the version
 holding no summary; at the base the `PUT` answered 400
 `plainLanguageSummary` and no confirmation opened.
-Issue report: [pkp-e2e#323](https://github.com/jardakotesovec/pkp-e2e/issues/323), closed 2026-10-21 at the merge of pkp/pkp-lib#13585 (`1f415a07ca`); the report and its kept walks deleted then, in git history.
+Issue report: [pkp-e2e#323](https://github.com/pkp/e2e/issues/323), closed 2026-10-21 at the merge of pkp/pkp-lib#13585 (`1f415a07ca`); the report and its kept walks deleted then, in git history.
 
 <a id="fn-ojs2"></a>
 **f-ojs2** — `getIssueAssignmentStatus()` returns the default
@@ -3138,7 +3138,7 @@ Current/Back choice the page does not offer there) and `status: 6`, and
 the page at once, a reload and the panel then showed "Don't Assign To
 An Issue" checked, the panel's untouched Confirm offering issueless
 publication.
-Issue report: [pkp-e2e#546](https://github.com/jardakotesovec/pkp-e2e/issues/546) ([docs/issues/U49-OJS2-future-issue-schedule-only-publishes-now.md](../issues/U49-OJS2-future-issue-schedule-only-publishes-now.md)).
+Issue report: [pkp-e2e#546](https://github.com/pkp/e2e/issues/546) ([docs/issues/U49-OJS2-future-issue-schedule-only-publishes-now.md](../issues/U49-OJS2-future-issue-schedule-only-publishes-now.md)).
 
 <a id="fn-ojs4"></a>
 **f-ojs4** — Live-probed 2026-09-28, two runs and two debug runs, the
@@ -3159,7 +3159,7 @@ published normally and queued the deposit; under "Public Sandbox" with
 no issue the publish succeeded; OMP and OPS published such a
 contributor normally under "Member Sandbox" (fn-ac). The no-issue path
 on a journal with issues ("Don't Assign To An Issue") was not driven.
-Issue report: [pkp-e2e#549](https://github.com/jardakotesovec/pkp-e2e/issues/549) ([docs/issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md](../issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md)).
+Issue report: [pkp-e2e#549](https://github.com/pkp/e2e/issues/549) ([docs/issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md](../issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md)).
 
 <a id="fn-ojs5"></a>
 **f-ojs5** — ui-library `useWorkflowVersionForm()`
@@ -3179,7 +3179,7 @@ client-side and send no request (fn-h, fn-o). Walked again 2026-10-15
 (issue reporter, OJS `main`): "Cancel" hides both panels but closes only
 the first, and the next "Schedule For Publication" opens the copy again
 with a new one; its own report, linked from
-[pkp-e2e#323](https://github.com/jardakotesovec/pkp-e2e/issues/323)'s
+[pkp-e2e#323](https://github.com/pkp/e2e/issues/323)'s
 neighbour. Test run 2026-12-01 (OJS `main`, scratch journal, two runs):
 the kept walk's required summary no longer refused, its Confirm saved
 (200) and the window opened, so the walk ended there. On a stage-less
@@ -3190,7 +3190,7 @@ showed, no field was marked, and a second panel opened over the first
 with Stage and Significance empty (two panel titles on screen); one
 "Cancel" left none shown, and "Schedule For Publication" again showed
 two blank panels.
-Issue report: [pkp-e2e#985](https://github.com/jardakotesovec/pkp-e2e/issues/985) ([docs/issues/U49-OJS5-refused-publish-confirm-opens-blank-panel.md](../issues/U49-OJS5-refused-publish-confirm-opens-blank-panel.md)).
+Issue report: [pkp-e2e#985](https://github.com/pkp/e2e/issues/985) ([docs/issues/U49-OJS5-refused-publish-confirm-opens-blank-panel.md](../issues/U49-OJS5-refused-publish-confirm-opens-blank-panel.md)).
 
 <a id="fn-ojs6"></a>
 **f-ojs6** — Code read 2026-10-05 (OJS `main`, lib/pkp `987776cd04`):
@@ -3248,7 +3248,7 @@ twice (scratch servers): "Date Posted" saved as a future date, the
 confirm → "Status: Scheduled" with controls Preview and Unschedule, the
 anonymous preprint page 404. The never-posts claim rests on the absent
 task registration.
-Issue report: [pkp-e2e#545](https://github.com/jardakotesovec/pkp-e2e/issues/545) ([docs/issues/U49-OPS1-scheduled-preprint-never-posted.md](../issues/U49-OPS1-scheduled-preprint-never-posted.md)).
+Issue report: [pkp-e2e#545](https://github.com/pkp/e2e/issues/545) ([docs/issues/U49-OPS1-scheduled-preprint-never-posted.md](../issues/U49-OPS1-scheduled-preprint-never-posted.md)).
 
 <a id="fn-ops2"></a>
 **f-ops2** — `SendPostedAcknowledgement` runs on the publish event with
@@ -3279,8 +3279,8 @@ your preprint… The new version is now available. If you have any
 questions, please contact me.{$signature}" — the "{$signature}"
 rendered raw; "Preprint Posted Acknowledgement" appeared in no mailbox
 (recipient-scoped Mailpit).
-Issue report: [pkp-e2e#551](https://github.com/jardakotesovec/pkp-e2e/issues/551) ([docs/issues/U49-OPS4-first-post-thanked-for-new-version.md](../issues/U49-OPS4-first-post-thanked-for-new-version.md)).
-Issue report: [pkp-e2e#552](https://github.com/jardakotesovec/pkp-e2e/issues/552) ([docs/issues/U49-OPS4-posted-acknowledgement-raw-signature.md](../issues/U49-OPS4-posted-acknowledgement-raw-signature.md)).
+Issue report: [pkp-e2e#551](https://github.com/pkp/e2e/issues/551) ([docs/issues/U49-OPS4-first-post-thanked-for-new-version.md](../issues/U49-OPS4-first-post-thanked-for-new-version.md)).
+Issue report: [pkp-e2e#552](https://github.com/pkp/e2e/issues/552) ([docs/issues/U49-OPS4-posted-acknowledgement-raw-signature.md](../issues/U49-OPS4-posted-acknowledgement-raw-signature.md)).
 
 <a id="fn-ops5"></a>
 **f-ops5** — Live-probed 2026-08-29 (scratch server): after a post the
@@ -3305,7 +3305,7 @@ Kept walk:
 `shared/playwright/checks/issues/preprint-posted-acknowledgement/walk.js`.
 Not reported; noted under "What goes with it" in
 [docs/issues/U49-OPS4-first-post-thanked-for-new-version.md](../issues/U49-OPS4-first-post-thanked-for-new-version.md).
-Issue report: [pkp-e2e#989](https://github.com/jardakotesovec/pkp-e2e/issues/989) ([docs/issues/U49-OPS6-posted-ack-preprint-url-opens-workflow.md](../issues/U49-OPS6-posted-ack-preprint-url-opens-workflow.md)).
+Issue report: [pkp-e2e#989](https://github.com/pkp/e2e/issues/989) ([docs/issues/U49-OPS6-posted-ack-preprint-url-opens-workflow.md](../issues/U49-OPS6-posted-ack-preprint-url-opens-workflow.md)).
 
 <a id="fn-s1"></a>
 **s1 — scenario 1 seeding.** A scratch submission moved to Production

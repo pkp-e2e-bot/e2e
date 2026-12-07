@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; an older form of the same gap)
 - **Introduced** `pkp/pkp-lib#11578` for `pkp/pkp-lib#8920` · [b44cf277](https://github.com/pkp/pkp-lib/commit/b44cf2779332947932c22bc3e3131d2c1ab09f1e) · 2025-08-01 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U64 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a21)
+- **Tracked in** spec U64 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a21)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -184,7 +184,7 @@ at the three bindings of `Collector::getQueryBuilder()`;
 above; and the same `addcslashes(…, '%_\\')` added where the four
 unescaped searches build their words or patterns. One diff, against
 pkp-lib's root:
-[`fix-pkp-lib.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-phrase-backslash-finds-nothing/fix-pkp-lib.diff).
+[`fix-pkp-lib.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-phrase-backslash-finds-nothing/fix-pkp-lib.diff).
 Tried on `main` in the three apps: with the diff applied, every phrase
 of steps 6 and 7 that the title holds lists the item, and
 `stats_u64r1` finds nothing; on the unchanged dataset, the dashboard's
@@ -239,7 +239,7 @@ parameters match.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/search-phrase-backslash-finds-nothing/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-phrase-backslash-finds-nothing/walk.js)
+  [`shared/playwright/checks/issues/search-phrase-backslash-finds-nothing/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-phrase-backslash-finds-nothing/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded
   from PKP's default test dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/search-phrase-backslash-finds-nothing/walk.js`

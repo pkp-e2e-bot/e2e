@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
 - **Upstream** `pkp/pkp-lib#11154` (open; fix in PR `pkp/pkp-lib#13259`, open against `stable-3_5_0`, not yet in main)
-- **Tracked in** spec U28 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a9)
+- **Tracked in** spec U28 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ Reach:
 Take PR `pkp/pkp-lib#13259` to main: let each invitation type say which
 earlier invitations a new one replaces, and have `ReviewerAccessInvite`
 replace only those of the same review assignment
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/fix.diff),
 the PR's two files as they apply to main):
 
 ```diff
@@ -189,7 +189,7 @@ reminder's own link opens the review.
 
 **What goes with it**:
 
-- [The report on replaced invitation links](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A3-replaced-invitation-links-not-found.md)
+- [The report on replaced invitation links](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A3-replaced-invitation-links-not-found.md)
   proposes to cancel replaced invitations instead of deleting them, in
   the same statement. With both, `invite()` loops over the rows
   `getInvitationsToDelete()` returns and calls
@@ -219,9 +219,9 @@ PR, and a unit test.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/walk.js)
   takes the Steps on OJS and OMP; its helpers are in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/lib.js).
   Run it as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/reviewer-link-dead-after-second-request/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). With

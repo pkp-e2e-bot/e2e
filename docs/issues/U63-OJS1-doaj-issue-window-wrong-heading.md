@@ -10,7 +10,7 @@
   - 3.3: OJS (code; the Crossref and DataCite export lists too)
 - **Introduced** no PR; commit for `pkp/pkp-lib#383` · [800f075fd7](https://github.com/pkp/ojs/commit/800f075fd722d51f86253f3a0df52873965cecde) · 2016-06-28 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** U63 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs1)
+- **Tracked in** U63 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -119,7 +119,7 @@ Reach:
 
 Title the window with the Issues page's string, in the shared cell
 provider and its two siblings
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-issue-window-wrong-heading/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-issue-window-wrong-heading/fix.diff)):
 
 ```diff
 --- a/controllers/grid/submissions/ExportPublishedSubmissionsListGridCellProvider.php
@@ -175,9 +175,9 @@ proposal; the team decides.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-issue-window-wrong-heading/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-issue-window-wrong-heading/walk.js),
   with its helper
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-issue-window-wrong-heading/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-issue-window-wrong-heading/lib.js),
   takes the Steps and then the Control on an install freshly loaded from
   PKP's default test dataset (pkp/datasets `38ab955`, 2026-09-30),
   PostgreSQL:

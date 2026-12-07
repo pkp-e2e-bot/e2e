@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** `pkp/pkp-lib#5430` · [c38bc57418](https://github.com/pkp/ops/commit/c38bc5741808db7118b4e68db1d6e549d2190ac5) · 2020-02-13 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#5575`, `pkp/pkp-lib#5954` and `pkp/pkp-lib#7138` (closed, each fixed in OJS only; the fixes never reached OPS)
-- **Tracked in** spec U13 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops2), [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops3); spec U20 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ops1)
+- **Tracked in** spec U13 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops2), [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops3); spec U20 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ops1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -181,7 +181,7 @@ Reach:
 
 Recommended: port OJS's three fixes into `PreprintHandler`
 (`pages/preprint/PreprintHandler.php`;
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-number-address-url-path/fix.diff)):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-number-address-url-path/fix.diff)):
 
 ```php
 // initialize(), lines 109–112: keep the rest of the address
@@ -254,7 +254,7 @@ uses, with no data repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-number-address-url-path/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-number-address-url-path/walk.js)
   takes the Steps on OPS (with the PDF reader's "Download") and the OJS
   control, on an install freshly loaded from the default dataset, then
   three neighbour checks:

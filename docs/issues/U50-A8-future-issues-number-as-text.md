@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** no PR (pkp's old tracker, bug 3580, "Add ability to indicate double issues") · [0ae870bbee](https://github.com/pkp/ojs/commit/0ae870bbee7bf6e6bc282d68637a50abe03e3fa7) · 2008-06-17 · michael (no GitHub handle on record)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U50 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a8)
+- **Tracked in** spec U50 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -110,14 +110,14 @@ Reach:
   (`useWorkflowPublicationFormIssue.js` in ui-library), not this
   ordering.
 - The proposed fix of
-  [pkp-e2e#271](https://github.com/jardakotesovec/pkp-e2e/issues/271)
+  [pkp-e2e#271](https://github.com/pkp/e2e/issues/271)
   uses this ordering for the "Export Issues" list's unpublished issues.
 
 ## Proposed fix
 
 Sort the number by its length first, then as text, in the Collector,
 for both orderings that use it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/fix.diff)).
 It follows the Collector's own pattern for an ordering that needs more
 than a column name, the private `ORDER_CURRENT_ISSUE` key that the
 ordering loop turns into raw SQL:
@@ -184,15 +184,15 @@ Small: one class, no data repair, and an e2e check.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/future-issues-number-as-text/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - The fix, tried 2026-10-02 on the `main` tip below with walk.js and the
   second walk,
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/future-issues-number-as-text/neighbour.js).
   The "1-2 after 10" trade-off is read from the SQL, not walked. No
   server error or page script error in any run.
 - Walked 2026-10-02 on PostgreSQL, each install freshly loaded from

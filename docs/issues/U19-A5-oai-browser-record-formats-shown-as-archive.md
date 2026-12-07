@@ -12,7 +12,7 @@
   [cdd5b10886](https://github.com/pkp/pkp-lib/commit/cdd5b108865517f8768e0d4d551116a280fc7c02)
   (2008-12-02), which added the stylesheet
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a5)
+- **Tracked in** spec U19 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -129,7 +129,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-browser-record-formats-shown-as-archive/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-browser-record-formats-shown-as-archive/fix.diff)
 applied to the three apps. With it, step 2 reads as Expected (on OJS
 the links are "marcxml", "oai_dc" and "oai_marc"), and each link opens
 that one record in that format. "ListMetadataFormats" in the top row
@@ -185,7 +185,7 @@ Small: one line in one file.
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 2c84c3c, 2026-10-01, the `main` and `stable-3_5_0`
   PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/oai-browser-record-formats-shown-as-archive/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-browser-record-formats-shown-as-archive/walk.js),
+  [`shared/playwright/checks/issues/oai-browser-record-formats-shown-as-archive/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-browser-record-formats-shown-as-archive/walk.js),
   run with `PROBE_FEATURE=issues-a4 PROBE_AGENT=a4 node bin/probe.js all shared/playwright/checks/issues/oai-browser-record-formats-shown-as-archive/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It presses the links
   on the page and reads the raw XML beside each. On 3.5 every step

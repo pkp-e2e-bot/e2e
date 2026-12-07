@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** not traced to a pull request; present since the first subscription code, [d76dc5eb75](https://github.com/pkp/ojs/commit/d76dc5eb754385bc3e5cc2fece7773a3ab4704f7) (2005-02-19)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a21)
+- **Tracked in** spec U51 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a21)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ Reach:
 
 Add the missing comparison to `SubscriptionForm::readInputData()`, next
 to the other date checks of an expiring type, with its own message
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-end-before-start-saved/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-end-before-start-saved/fix.diff),
 against the OJS root):
 
 ```diff
@@ -192,8 +192,8 @@ date still saves.
 
 ## Evidence
 
-- Script: [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-end-before-start-saved/walk.js)
-  (helpers in [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/lib.js)),
+- Script: [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-end-before-start-saved/walk.js)
+  (helpers in [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/lib.js)),
   the preconditions, steps 1 to 5 and the control, on an install freshly
   loaded from the default dataset, with the start date eleven months
   after the run and the end date a month before it:

@@ -11,7 +11,7 @@
   - 3.3: none (code; as 3.4)
 - **Introduced** `pkp/pkp-lib#10346` for `pkp/pkp-lib#10319` · [48d38e0a9a](https://github.com/pkp/pkp-lib/commit/48d38e0a9a288a1b604a763b2d85bf901fd06ebb) · 2024-09-23 · Taslan Graham (taslangraham)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U04 [A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a31)
+- **Tracked in** spec U04 [A31](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a31)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -135,7 +135,7 @@ Reach:
 
 - The site-level "What is ORCID?" page (`about`) fails for another
   reason, in `OrcidManager::getApiType()`, and is reported on its own
-  ([A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a28)).
+  ([A28](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a28)).
 - The handler's fourth operation, `authorizeOrcid`, was not checked at
   the site level, and the fix leaves it alone.
 - Other page handlers in `lib/pkp/pages` read `$request->getContext()->`
@@ -147,7 +147,7 @@ Reach:
 
 In `OrcidHandler::verify()` and `updateScope()`, answer "not found" when
 the request has no context, and read the name from that checked context
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-verify-site-level-blank-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-verify-site-level-blank-page/fix.diff)):
 
 ```php
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -209,7 +209,7 @@ test.
 
 - The walk, a Playwright script that takes the Steps on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-verify-site-level-blank-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-verify-site-level-blank-page/walk.js),
   run with
   `PROBE_FEATURE=<dataset fleet feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-verify-site-level-blank-page/walk.js`.
 - `fix.diff` paths start at the app root (`a/lib/pkp/…`); in a pkp-lib

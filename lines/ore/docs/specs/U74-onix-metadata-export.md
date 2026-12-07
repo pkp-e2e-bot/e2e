@@ -2330,7 +2330,7 @@ of the seven assigned assistant roles got 401 and the passing notice,
 no window (note td3); the Layout Editor's and the Marketing and sales
 coordinator's "Save" on "Publication Dates" did the same, while the
 Press manager's saved.
-Issue report: [pkp-e2e#705](https://github.com/jardakotesovec/pkp-e2e/issues/705) ([docs/issues/U74-A2-assistant-marketing-and-work-type-refused.md](../../../../docs/issues/U74-A2-assistant-marketing-and-work-type-refused.md)).
+Issue report: [pkp-e2e#705](https://github.com/pkp/e2e/issues/705) ([docs/issues/U74-A2-assistant-marketing-and-work-type-refused.md](../../../../docs/issues/U74-A2-assistant-marketing-and-work-type-refused.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Note d: no `FieldSelect` carries an empty option, and the
@@ -2344,7 +2344,7 @@ td6); in a Native XML file a book with no audience saved had no
 **f-a4** — Note g: `Market::getTerritoriesAsString()` joins the stored
 codes; `MarketsGridCellProvider` concatenates price and currency code.
 Live-probed 2026-09-28 (A4): note td8.
-Issue report: [pkp-e2e#710](https://github.com/jardakotesovec/pkp-e2e/issues/710) ([docs/issues/U74-A4-market-list-shows-codes-price-run-together.md](../../../../docs/issues/U74-A4-market-list-shows-codes-price-run-together.md)).
+Issue report: [pkp-e2e#710](https://github.com/pkp/e2e/issues/710) ([docs/issues/U74-A4-market-list-shows-codes-price-run-together.md](../../../../docs/issues/U74-A4-market-list-shows-codes-price-run-together.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Note g: `MarketForm::fetch()` assigns `dateFormat` `20` on a
@@ -2357,7 +2357,7 @@ it reached the Native XML file as `MarketDate` with `DateFormat` 20, and
 with "YYYYMMDD" chosen as `DateFormat` 00. The format window's
 "Publication Dates" › "Add publication date" also arrived on
 "YYYYMMDD (H)".
-Issue report: [pkp-e2e#700](https://github.com/jardakotesovec/pkp-e2e/issues/700) ([docs/issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md](../../../../docs/issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md)).
+Issue report: [pkp-e2e#700](https://github.com/pkp/e2e/issues/700) ([docs/issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md](../../../../docs/issues/U74-A5-new-market-and-date-preselect-hijri-calendar.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Note g: `MarketForm::fetch()` assigns `taxTypeCode` `02`
@@ -2367,7 +2367,7 @@ Live-probed 2026-09-28 (A6), two runs: notes td10 and td23; a book
 whose market had its tax type empty exported, and after a plain "Edit"
 › "OK" (stored tax type empty before, 02 after) its export failed on
 `Tax`.
-Issue report: [pkp-e2e#697](https://github.com/jardakotesovec/pkp-e2e/issues/697) ([docs/issues/U74-A6-market-edit-fills-in-gst-tax-type.md](../../../../docs/issues/U74-A6-market-edit-fills-in-gst-tax-type.md)).
+Issue report: [pkp-e2e#697](https://github.com/pkp/e2e/issues/697) ([docs/issues/U74-A6-market-edit-fills-in-gst-tax-type.md](../../../../docs/issues/U74-A6-market-edit-fills-in-gst-tax-type.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Notes f and k: `SalesRightsForm` has no territory check, the
@@ -2377,7 +2377,7 @@ the market's empty `Territory` is left out, which leaves `Market`
 without its required child. Live-probed 2026-09-28 (A7), three runs:
 notes td15, td16 and td23; the same book exported before the empty
 entry was added and after it was deleted.
-Issue report: [pkp-e2e#701](https://github.com/jardakotesovec/pkp-e2e/issues/701) ([docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md](../../../../docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md)).
+Issue report: [pkp-e2e#701](https://github.com/pkp/e2e/issues/701) ([docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md](../../../../docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Notes g and l: `MarketForm` checks presence only, though its
@@ -2386,7 +2386,7 @@ decimal, so the Native XML file fails its schema check with a non-number,
 as it does for the page counts of *Publication formats & proof terms*,
 its A17, while `Date` is plain text to the schema. Live-probed
 2026-09-28 (A8), two runs: notes td16, td22 and td23.
-Issue report: [pkp-e2e#701](https://github.com/jardakotesovec/pkp-e2e/issues/701) ([docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md](../../../../docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md)).
+Issue report: [pkp-e2e#701](https://github.com/pkp/e2e/issues/701) ([docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md](../../../../docs/issues/U74-A7-A8-sales-rights-market-values-fail-native-export.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Note k: ONIX 3.0 has `AudienceCodeType` from list 29 ("01"
@@ -2399,7 +2399,7 @@ into `audience` (note m). Live-probed 2026-09-28 (A9), two runs:
 "Children (02)" gave `02/01`, "General / adult (01)" `01/01`, "Teenage
 (03)" `03/01`; the import read "Children (02)" back and the re-export
 wrote `02/01` again.
-Issue report: [pkp-e2e#706](https://github.com/jardakotesovec/pkp-e2e/issues/706) ([docs/issues/U74-A9-onix-audience-code-type-value-swapped.md](../../../../docs/issues/U74-A9-onix-audience-code-type-value-swapped.md)).
+Issue report: [pkp-e2e#706](https://github.com/pkp/e2e/issues/706) ([docs/issues/U74-A9-onix-audience-code-type-value-swapped.md](../../../../docs/issues/U74-A9-onix-audience-code-type-value-swapped.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Notes e and k: `RepresentativeForm` stores
@@ -2415,22 +2415,22 @@ them (note td23).
 **f-a11** — Notes k and m: the export writes `ROWSalesRightsType` under
 `PublishingDetail`, the import looks for it inside each `SalesRights`
 element. Live-probed 2026-09-28 (A11), three runs: note td24.
-Issue report: [pkp-e2e#713](https://github.com/jardakotesovec/pkp-e2e/issues/713) ([docs/issues/U74-A11-native-import-unticks-rest-of-world.md](../../../../docs/issues/U74-A11-native-import-unticks-rest-of-world.md)).
+Issue report: [pkp-e2e#713](https://github.com/pkp/e2e/issues/713) ([docs/issues/U74-A11-native-import-unticks-rest-of-world.md](../../../../docs/issues/U74-A11-native-import-unticks-rest-of-world.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note e. Live-probed 2026-09-28 (A12), two runs: note td12;
 the scenario tooling's own check of the window saw the same.
-Issue report: [pkp-e2e#716](https://github.com/jardakotesovec/pkp-e2e/issues/716) ([docs/issues/U74-A12-representative-window-refuses-supplier.md](../../../../docs/issues/U74-A12-representative-window-refuses-supplier.md)).
+Issue report: [pkp-e2e#716](https://github.com/pkp/e2e/issues/716) ([docs/issues/U74-A12-representative-window-refuses-supplier.md](../../../../docs/issues/U74-A12-representative-window-refuses-supplier.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Note e. Live-probed 2026-09-28 (A13), four runs: note td12.
-Issue report: [pkp-e2e#717](https://github.com/jardakotesovec/pkp-e2e/issues/717) ([docs/issues/U74-A13-representative-type-change-listed-twice.md](../../../../docs/issues/U74-A13-representative-type-change-listed-twice.md)).
+Issue report: [pkp-e2e#717](https://github.com/pkp/e2e/issues/717) ([docs/issues/U74-A13-representative-type-change-listed-twice.md](../../../../docs/issues/U74-A13-representative-type-change-listed-twice.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note e: the refused delete answers 200 with
 `{"status":false,…}` (`manager.representative.inUse`). Live-probed
 2026-09-28 (A14), two runs, agent and supplier alike: note td13.
-Issue report: [pkp-e2e#511](https://github.com/jardakotesovec/pkp-e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../../../../docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
+Issue report: [pkp-e2e#511](https://github.com/pkp/e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../../../../docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Notes f and g: the refused "OK" answers 200 with the form
@@ -2438,13 +2438,13 @@ again and no field message; the form's error then surfaces as a
 notice on the next page load or request. `grid.catalogEntry.priceRequired`
 is a key no locale file defines. Live-probed 2026-09-28 (A15), two
 runs: notes td15 and td16.
-Issue report: [pkp-e2e#367](https://github.com/jardakotesovec/pkp-e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../../../../docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)).
+Issue report: [pkp-e2e#367](https://github.com/pkp/e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../../../../docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — Note j. Live-probed 2026-09-28 (A16), two runs: note td21;
 the server answered 500 to both requests, and nothing else in those
 runs did.
-Issue report: [pkp-e2e#258](https://github.com/jardakotesovec/pkp-e2e/issues/258) ([docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md](../../../../docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md)).
+Issue report: [pkp-e2e#258](https://github.com/pkp/e2e/issues/258) ([docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md](../../../../docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — Note k: the tax statement carries `TaxRatePercent` only for
@@ -2453,7 +2453,7 @@ note td23; "VAT (Value-added tax) (01)" with "Zero-rated (Z)" exported
 `Tax{TaxType=01; TaxRateCode=Z; TaxRatePercent=0; TaxableAmount=25}`,
 "GST (Sales tax) (02)" with "RRP including tax (02)" exported no `Tax`,
 all three lists empty exported, and "Standard rate (S)" failed.
-Issue report: [pkp-e2e#696](https://github.com/jardakotesovec/pkp-e2e/issues/696) ([docs/issues/U74-A17-market-tax-rate-fails-native-export.md](../../../../docs/issues/U74-A17-market-tax-rate-fails-native-export.md)).
+Issue report: [pkp-e2e#696](https://github.com/pkp/e2e/issues/696) ([docs/issues/U74-A17-market-tax-rate-fails-native-export.md](../../../../docs/issues/U74-A17-market-tax-rate-fails-native-export.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — Notes k and m: the filter writes `ReturnsConditions` only
@@ -2461,8 +2461,8 @@ from a stored returnable code and `ProductAvailability` 20 when none is
 stored; the import reads neither back. The tab's preselected choices
 are *Publication formats & proof terms*' screen. Live-probed 2026-09-28
 (A18), two runs: notes td23 and td24.
-Issue report: [pkp-e2e#715](https://github.com/jardakotesovec/pkp-e2e/issues/715) ([docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md](../../../../docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)).
-Issue report: [pkp-e2e#712](https://github.com/jardakotesovec/pkp-e2e/issues/712) ([docs/issues/U74-A18-native-import-resets-returns-and-availability.md](../../../../docs/issues/U74-A18-native-import-resets-returns-and-availability.md)).
+Issue report: [pkp-e2e#715](https://github.com/pkp/e2e/issues/715) ([docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md](../../../../docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)).
+Issue report: [pkp-e2e#712](https://github.com/pkp/e2e/issues/712) ([docs/issues/U74-A18-native-import-resets-returns-and-availability.md](../../../../docs/issues/U74-A18-native-import-resets-returns-and-availability.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — Notes k and m: an export without a supplier writes the
@@ -2473,8 +2473,8 @@ book's page (29), came back with no website; "Sigma Supply", exported
 with the book's page alone, came back with it. The re-export on the
 importing press named the exporting press's name, email and home page
 as the supplier.
-Issue report: [pkp-e2e#714](https://github.com/jardakotesovec/pkp-e2e/issues/714) ([docs/issues/U74-A19-native-import-adds-press-as-supplier.md](../../../../docs/issues/U74-A19-native-import-adds-press-as-supplier.md)).
-Issue report: [pkp-e2e#711](https://github.com/jardakotesovec/pkp-e2e/issues/711) ([docs/issues/U74-A19-native-import-changes-supplier-websites.md](../../../../docs/issues/U74-A19-native-import-changes-supplier-websites.md)).
+Issue report: [pkp-e2e#714](https://github.com/pkp/e2e/issues/714) ([docs/issues/U74-A19-native-import-adds-press-as-supplier.md](../../../../docs/issues/U74-A19-native-import-adds-press-as-supplier.md)).
+Issue report: [pkp-e2e#711](https://github.com/pkp/e2e/issues/711) ([docs/issues/U74-A19-native-import-changes-supplier-websites.md](../../../../docs/issues/U74-A19-native-import-changes-supplier-websites.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — Note e. After a save the table fetches the new row
@@ -2502,7 +2502,7 @@ manager: the first representative added answered "Representative
 added.", its `fetch-row?rowId=1&rowCategoryId=0` answered 500, and both
 groups kept "No Items" until a reload; every representative added after
 it was listed at once.
-Issue report: [pkp-e2e#945](https://github.com/jardakotesovec/pkp-e2e/issues/945) ([docs/issues/U74-A20-first-representative-not-listed.md](../../../../docs/issues/U74-A20-first-representative-not-listed.md)).
+Issue report: [pkp-e2e#945](https://github.com/pkp/e2e/issues/945) ([docs/issues/U74-A20-first-representative-not-listed.md](../../../../docs/issues/U74-A20-first-representative-not-listed.md)).
 
 <a id="fn-f-a21"></a>
 **f-a21** — Note e. lib/pkp `js/controllers/grid/GridHandler.js`

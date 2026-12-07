@@ -10,7 +10,7 @@
   - 3.3: none (code; unpublishing cleared only that issue's own "current" mark)
 - **Introduced** `pkp/ojs#3174` for `pkp/pkp-lib#7247` · [988946e5a8](https://github.com/pkp/ojs/commit/988946e5a895c2f58f89de64c31b653dd0dd05f0) · 2021-09-01 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U50 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a2)
+- **Tracked in** spec U50 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -131,7 +131,7 @@ Reach:
 Clear the current issue only when the issue being unpublished is the
 current one, with the check `deleteIssue()` makes on `main`, in
 `IssueGridHandler::unpublishIssue()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unpublish-back-issue-clears-current/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unpublish-back-issue-clears-current/fix.diff)):
 
 ```diff
          Repo::issue()->edit($issue, $updateParams);
@@ -181,13 +181,13 @@ already makes, and an e2e scenario.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unpublish-back-issue-clears-current/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unpublish-back-issue-clears-current/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/unpublish-back-issue-clears-current/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets
   c657990, 2026-10-01, PostgreSQL). The second walk, unpublishing the
   current issue itself (the Control):
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unpublish-back-issue-clears-current/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unpublish-back-issue-clears-current/neighbour.js).
 - Walked on `main` and `stable-3_5_0`, OJS, with the same observation on
   both. No request answered 500 and no script error was logged. OMP and
   OPS have no issues.

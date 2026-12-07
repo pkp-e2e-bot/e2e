@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR · [6bfef785aa](https://github.com/pkp/pkp-lib/commit/6bfef785aa7c1512dc37eba17ca79b394638d347) · 2024-07-05 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#10060` (open); its PR `pkp/pkp-lib#10064`, against `stable-3_4_0`, keeps the announcements like this fix and was never merged; `pkp/pkp-lib#10096` (open) proposes refusing the removal instead (searched 2026-10-03)
-- **Tracked in** spec U12 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a1)
+- **Tracked in** spec U12 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ Reach:
 Keep the announcements and let the foreign key clear their type: drop
 the announcement delete from `AnnouncementTypeDAO::deleteById()` and
 correct the two docblocks
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-announcement-type-deletes-announcements/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-announcement-type-deletes-announcements/fix.diff)):
 
 ```diff
      public function deleteById(int $typeId): int
@@ -181,7 +181,7 @@ correct the two docblocks
 ```
 
 A type is a label: no page, email or feed prints it (spec U12
-[A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a5)),
+[A5](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a5)),
 so losing published announcements with it is out of proportion, and the
 generic "delete this item?" becomes true as it stands.
 
@@ -221,9 +221,9 @@ repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-announcement-type-deletes-announcements/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-announcement-type-deletes-announcements/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-announcement-type-deletes-announcements/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-announcement-type-deletes-announcements/lib.js),
   on PKP's default test dataset (pkp/datasets 566bb1f, 2026-10-03,
   PostgreSQL): `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/remove-announcement-type-deletes-announcements/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It also reads the

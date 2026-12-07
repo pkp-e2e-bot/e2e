@@ -1967,7 +1967,7 @@ Code read 2026-09-17. Live-probed 2026-09-17 (A1), OJS, OMP and OPS: the
 dialog's text and buttons as the entry says, "Announcement type removed."
 the only message, the two typed announcements gone from the public site at
 once and from the list after a reload.
-Issue report: [pkp-e2e#762](https://github.com/jardakotesovec/pkp-e2e/issues/762) ([docs/issues/U12-A1-remove-announcement-type-deletes-announcements.md](../../../../docs/issues/U12-A1-remove-announcement-type-deletes-announcements.md)).
+Issue report: [pkp-e2e#762](https://github.com/pkp/e2e/issues/762) ([docs/issues/U12-A1-remove-announcement-type-deletes-announcements.md](../../../../docs/issues/U12-A1-remove-announcement-type-deletes-announcements.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2 — A2 evidence.** `PKPAnnouncementController::edit()`'s catch block
@@ -1978,14 +1978,14 @@ next fetch. Code read 2026-09-17. Live-probed 2026-09-17 (A2), OJS, OMP and OPS:
 `photo.jpeg` and `PHOTO.PNG` on an edit answered the message (PUT 400); the
 row stayed until a reload, then was gone with its page; the announcement's
 `{id}.png` stayed on disk.
-Issue report: [pkp-e2e#770](https://github.com/jardakotesovec/pkp-e2e/issues/770) (docs/issues/U12-A2-refused-image-deletes-announcement.md).
+Issue report: [pkp-e2e#770](https://github.com/pkp/e2e/issues/770) (docs/issues/U12-A2-refused-image-deletes-announcement.md).
 
 <a id="fn-f-a3"></a>
 **f-a3 — A3 evidence.** Note k: the edit modal prints through
 `formatShortDate()` and the API validates `date_format:Y-m-d`. Code read 2026-09-17. Live-probed 2026-09-17 (A3), OJS, OMP and OPS: with
 "Date (Short)" `d-m-Y` the panel printed "17-10-2026" and the unchanged save
 was refused; retyped as YYYY-MM-DD it saved.
-Issue report: [pkp-e2e#769](https://github.com/jardakotesovec/pkp-e2e/issues/769) ([docs/issues/U12-A3-announcement-expiry-date-refused-on-edit.md](../../../../docs/issues/U12-A3-announcement-expiry-date-refused-on-edit.md)).
+Issue report: [pkp-e2e#769](https://github.com/pkp/e2e/issues/769) ([docs/issues/U12-A3-announcement-expiry-date-refused-on-edit.md](../../../../docs/issues/U12-A3-announcement-expiry-date-refused-on-edit.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5 — A5 evidence.** Note l: no template prints `typeId` or the type's
@@ -2010,7 +2010,7 @@ kept "Oldest call (edited)" and "Typed notice", the two oldest of four, in
 all three feeds; RSS 2.0's channel `pubDate` was the older's. Re-read
 2026-09-26: the two kept are the first two in storage order, not the
 two oldest by date; on the probe the two coincided.
-Issue report: [pkp-e2e#767](https://github.com/jardakotesovec/pkp-e2e/issues/767) ([docs/issues/U12-A7-announcement-feed-limit-keeps-oldest.md](../../../../docs/issues/U12-A7-announcement-feed-limit-keeps-oldest.md)).
+Issue report: [pkp-e2e#767](https://github.com/pkp/e2e/issues/767) ([docs/issues/U12-A7-announcement-feed-limit-keeps-oldest.md](../../../../docs/issues/U12-A7-announcement-feed-limit-keeps-oldest.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8 — A8 evidence.** `ManagementHandler::announcements()` and
@@ -2026,7 +2026,7 @@ nowhere else; `edit()` reads `sendEmail` into `$params` and discards it.
 Code read 2026-09-17. Live-probed 2026-09-17 (A9), OJS, OMP and OPS: the
 edit's PUT carried `sendEmail=true`, answered 200 and queued nothing; every
 mailbox unchanged while the control add after it mailed.
-Issue report: [pkp-e2e#760](https://github.com/jardakotesovec/pkp-e2e/issues/760) ([docs/issues/U12-A9-edit-announcement-email-box-sends-nothing.md](../../../../docs/issues/U12-A9-edit-announcement-email-box-sends-nothing.md)).
+Issue report: [pkp-e2e#760](https://github.com/pkp/e2e/issues/760) ([docs/issues/U12-A9-edit-announcement-email-box-sends-nothing.md](../../../../docs/issues/U12-A9-edit-announcement-email-box-sends-nothing.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10 — A10 evidence.** Note p: `announcements.tpl` and
@@ -2061,7 +2061,7 @@ the row reading "Call for papers Draft"; "Edit" reopened with that title,
 and a "Save" made to add "Deadline in May." to "Short Description" stored
 it, the row after a reload and the public Announcements page reading
 "Call for papers Draft". Read into Rule 6 2026-10-01.
-Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12 — A12 evidence.** Note j's code read (`Announcement::delete()`
@@ -2071,7 +2071,7 @@ OJS, OMP and OPS: `{id}.gif` still under `public/…/announcements/` after
 left their `{id}.png`; a GIF replacing a PNG left `{id}.png` beside
 `{id}.gif`, a PNG replacing the GIF overwrote `{id}.png`; "Remove" then
 "Save" removed the file. Nothing on a screen shows the folder.
-Issue report: [pkp-e2e#771](https://github.com/jardakotesovec/pkp-e2e/issues/771) ([docs/issues/U12-A12-announcement-image-files-left-behind.md](../../../../docs/issues/U12-A12-announcement-image-files-left-behind.md)).
+Issue report: [pkp-e2e#771](https://github.com/pkp/e2e/issues/771) ([docs/issues/U12-A12-announcement-image-files-left-behind.md](../../../../docs/issues/U12-A12-announcement-image-files-left-behind.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13 — A13 evidence.** After the edit form's success the grid requests
@@ -2079,7 +2079,7 @@ its row again (`announcement-type-grid/fetch-row?rowId={id}`), and that
 request answered 500 on every edit. Live-probed 2026-09-17 (A13), OJS, OMP
 and OPS, the journal's tab and the site's: the row read the old name after
 the notice and three seconds later, the new one after a reload.
-Issue report: [pkp-e2e#757](https://github.com/jardakotesovec/pkp-e2e/issues/757) ([docs/issues/U12-A13-edited-announcement-type-keeps-old-name.md](../../../../docs/issues/U12-A13-edited-announcement-type-keeps-old-name.md)).
+Issue report: [pkp-e2e#757](https://github.com/pkp/e2e/issues/757) ([docs/issues/U12-A13-edited-announcement-type-keeps-old-name.md](../../../../docs/issues/U12-A13-edited-announcement-type-keeps-old-name.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14 — A14 evidence.** The job forces the recipient's locale to the
@@ -2091,7 +2091,7 @@ contributions", footer "Se désabonner … des courriels envoyés par …", body
 read "Visiter notre site Web pour consulter l'annonce complète". The likely
 cause is a French string of `emails.announcement.body` missing from the
 press's and server's locale files; the files were not compared.
-Issue report: [pkp-e2e#766](https://github.com/jardakotesovec/pkp-e2e/issues/766) ([docs/issues/U12-A14-french-announcement-email-english-sentence.md](../../../../docs/issues/U12-A14-french-announcement-email-english-sentence.md)).
+Issue report: [pkp-e2e#766](https://github.com/pkp/e2e/issues/766) ([docs/issues/U12-A14-french-announcement-email-english-sentence.md](../../../../docs/issues/U12-A14-french-announcement-email-english-sentence.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15 — A15 evidence.** The feeds are rendered by
@@ -2101,7 +2101,7 @@ Live-probed 2026-09-17 (A15), OJS: Atom's `<updated>` and `<published>` read
 `<dc:date>` "%2026-%09-%17", RSS 2.0's `<pubDate>` "Thu, 17 Sep 2026
 10:28:01 +0000"; the same under "Limit feed to 2". The date pattern the two
 templates pass was not read.
-Issue report: [pkp-e2e#768](https://github.com/jardakotesovec/pkp-e2e/issues/768) ([docs/issues/U12-A15-announcement-feed-dates-percent-signs.md](../../../../docs/issues/U12-A15-announcement-feed-dates-percent-signs.md)).
+Issue report: [pkp-e2e#768](https://github.com/pkp/e2e/issues/768) ([docs/issues/U12-A15-announcement-feed-dates-percent-signs.md](../../../../docs/issues/U12-A15-announcement-feed-dates-percent-signs.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16 — A16 evidence.** `AnnouncementFeedPlugin` adds the `<link
@@ -2155,7 +2155,7 @@ the press with no count carried one block, the site's "Site-only notice",
 linked at `{press}/announcement/view/{id}`; the press with a count of 2
 carried its own "Press with count" alone; the site's home page the site's;
 the site restored to off after (`index/announcement` 404 again).
-Issue report: [pkp-e2e#764](https://github.com/jardakotesovec/pkp-e2e/issues/764) ([docs/issues/U12-OMP2-press-home-shows-site-announcements.md](../../../../docs/issues/U12-OMP2-press-home-shows-site-announcements.md)).
+Issue report: [pkp-e2e#764](https://github.com/pkp/e2e/issues/764) ([docs/issues/U12-OMP2-press-home-shows-site-announcements.md](../../../../docs/issues/U12-OMP2-press-home-shows-site-announcements.md)).
 
 ## Reference — entry points & surfaces
 

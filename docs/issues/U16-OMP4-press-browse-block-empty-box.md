@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** the empty block: not traced; present since at least [ea473e0476](https://github.com/pkp/omp/commit/ea473e0476bf20570dafa6e20dc33fecafbb0eb8) (2015-02-02) · the empty "Series" line: `pkp/omp#1224` for `pkp/pkp-lib#8366` · [8e6416f1c1](https://github.com/pkp/omp/commit/8e6416f1c17552cc9fa18d21bfa7202bcf7078b7) · 2022-10-24 · franz-dev (franz-dev)
 - **Upstream** none found (2026-10-02; for the inactive series 2026-10-04)
-- **Tracked in** spec U16 [OMP4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#omp4); spec U68 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U68-catalog-browse.md#a11)
+- **Tracked in** spec U16 [OMP4](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#omp4); spec U68 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U68-catalog-browse.md#a11)
 - **Checked** 2026-10-02, each branch's tip; the inactive series 2026-10-04 (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -133,13 +133,13 @@ Reach:
   template and plugin (code). 3.3 has no inner test, so it lists the
   inactive series instead and shows no empty line (code).
 - The journal's and the server's block, a separate plugin, has the
-  same gap (spec U16 A10, [pkp-e2e#603](https://github.com/jardakotesovec/pkp-e2e/issues/603)).
+  same gap (spec U16 A10, [pkp-e2e#603](https://github.com/pkp/e2e/issues/603)).
 
 ## Proposed fix
 
 Collect what the block would list, leave out inactive series in the
 query rather than in the loop, and draw no block when nothing is left
-([fix-omp4.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-omp4.diff),
+([fix-omp4.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-omp4.diff),
 against the OMP app root):
 
 ```diff
@@ -213,7 +213,7 @@ A proposal; the team decides.
 **What goes with it**
 
 - The fix for the press's flat category list (spec U16 OMP2,
-  [pkp-e2e#605](https://github.com/jardakotesovec/pkp-e2e/issues/605))
+  [pkp-e2e#605](https://github.com/pkp/e2e/issues/605))
   changes the same lines. If both fixes land, the early return should
   test the array of top-level categories that OMP2's fix assigns to
   `browseCategories`, in place of this diff's `$categories`.
@@ -233,16 +233,16 @@ Small: one method, a few lines, following the collector's own filter.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js
   all shared/playwright/checks/issues/browse-block-sidebar/walk.js` on an
   install reset to the default dataset (its header gives the reset and
   the 3.5 commands). It reads the block's markup, text and aria
   snapshot, and also carries the other "Browse" block reports' steps.
 - Kept script for the "Every series inactive" steps:
-  [inactive-series.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/inactive-series.js)
+  [inactive-series.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/inactive-series.js)
   (the same lib.js), run with `PROBE_FEATURE=<feature>
   PROBE_AGENT=<agent> node bin/probe.js omp
   shared/playwright/checks/issues/browse-block-sidebar/inactive-series.js`

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; Announcements only)
 - **Introduced** `pkp/ui-library#88` for `pkp/pkp-lib#5865` · [d0ffc05ab4](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02; the Highlights part again 2026-11-09)
-- **Tracked in** specs U66 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#a2), U12 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a11), U11 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a4), U47 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U47-media-files.md#a5), U16 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a16), U41 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a22), U29 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a11)
+- **Tracked in** specs U66 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#a2), U12 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a11), U11 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a4), U47 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U47-media-files.md#a5), U16 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a16), U41 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a22), U29 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a11)
 - **Checked** 2026-09-30, each branch's tip (the commits in Evidence); the "Media files" Steps, and the Categories check on `main` and 3.5, again 2026-10-02; the Contributor Roles check on `main`, again 2026-10-03; the Highlights Steps on `main` and 3.5, again 2026-11-09
 - **Model** claude-opus-5-5
 
@@ -364,7 +364,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main` on all three apps
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/fix.diff)):
 with it, the Steps (the "Media" page's included) and the Categories,
 Contributor Roles and Reviewer Recommendations checks show the Expected:
 the abandoned text is dropped on close and the next "Save" stores the
@@ -442,12 +442,12 @@ two overrides, in one repo; it covers all seven windows.
 ## Evidence
 
 - Kept scripts, on an install loaded from PKP's default test dataset:
-  - [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/walk.js),
+  - [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/walk.js),
     the Institutions and Announcements Steps, the Highlights steps 17
     to 20 as first written, and the Control, on each app:
     `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/walk.js`
     (stable-3_5_0: `PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35` in front).
-  - [highlights.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/highlights.js)
+  - [highlights.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/highlights.js)
     (helpers in `lib.js` beside it), the Highlights Steps 17 to 28 as
     they stand since 2026-11-09:
     `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/highlights.js`
@@ -455,16 +455,16 @@ two overrides, in one repo; it covers all seven windows.
     ordinary edit of a journal highlight's and a site highlight's
     English and French "Title", saved with "Save" and read at once and
     after a reload.
-  - [reach.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/reach.js),
+  - [reach.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/reach.js),
     the Categories, Contributor Roles and Reviewer Recommendations checks
     of the Reach: the same command with `reach.js`; on stable-3_5_0
     (`PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35` in front) the Categories
     check alone, on the grid.
-  - [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/neighbour.js),
+  - [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/neighbour.js),
     an ordinary edit with a new English and French name or title in each
     of those six panels and in Masthead's acronym, then "Save" and a
     reload: the same command with `neighbour.js`.
-  - [media.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/media.js),
+  - [media.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsaved-name-kept-after-closing-edit-panel/media.js),
     the "Media files" Steps (29 to 37) and their Control, then an
     ordinary rename saved with "Save" and read before and after a
     reload: the same command with `media.js`.

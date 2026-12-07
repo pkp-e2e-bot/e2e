@@ -10,7 +10,7 @@
   - 3.3: none (code; no contributor edit in the REST API)
 - **Introduced** `pkp/pkp-lib#10880` for `pkp/pkp-lib#7135` · [d7c67a46fe](https://github.com/pkp/pkp-lib/commit/d7c67a46fee724dfc003eb4b650021b5edb8e915) · 2025-01-31 · Bozana Bokan (bozana), the PR's author; the commit's author is GaziYucel
 - **Upstream** `pkp/pkp-lib#13877` (open, fix in PR `pkp/pkp-lib#13878`, not yet in main), the PR covering `stable-3_5_0` only so far
-- **Tracked in** spec U41 [A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a30)
+- **Tracked in** spec U41 [A30](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a30)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -78,7 +78,7 @@ Steps (OJS's values; the table gives the others):
 2. Change the given name. The body names the contributor type
    ("PERSON"): without it the edit empties the whole contributor, a
    separate fault
-   ([U41-A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)).
+   ([U41-A31](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)).
 
    ```
    curl -X PUT -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
@@ -161,7 +161,7 @@ Reach:
 ## Proposed fix
 
 Proposed: replace the affiliations only when the request names them
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-drops-affiliations/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-drops-affiliations/fix.diff)):
 
 ```diff
 -        $author->setAffiliations($affiliations);
@@ -179,7 +179,7 @@ sets on `main` when the type changes to "Anonymous". The guard holds
 only for an edit that names the type: without it that method sets
 `affiliations` to null on `main`, the key is present, and the list is
 still emptied; that is
-[U41-A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md),
+[U41-A31](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md),
 whose fix this one needs beside it.
 
 Tried on `main` in all three apps: step 2 then answered 200 with the
@@ -212,7 +212,7 @@ the fix in and out.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-drops-affiliations/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-drops-affiliations/walk.js)
   with `lib.js` beside it, run on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 5f247d04, 2026-10-20), modes
   `steps`, `neighbour` and `published`. It sets `api_key_secret` in the

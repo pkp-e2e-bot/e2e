@@ -10,7 +10,7 @@
   - 3.3: OMP (code; file pages only, no chapter pages)
 - **Introduced** file pages: `pkp/omp#395` for `pkp/pkp-lib#1815` · [749f84f7db](https://github.com/pkp/omp/commit/749f84f7dbdeece4733ebf4ee58ebb406a2c6203) · 2017-02-27 (merged 2017-04-27) · Alec Smecher (asmecher); chapter pages: `pkp/omp#1061` for `pkp/pkp-lib#7003` · [ba905b0bac](https://github.com/pkp/omp/commit/ba905b0bac01c4af58b75e8d73a3492d82941589) · 2022-02-19 (merged 2022-02-25) · Dulip Withanage (withanage)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U20 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#omp3)
+- **Tracked in** spec U20 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#omp3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ Reach:
 
 A proposal for the team: take the type from the same book-or-chapter
 choice each method already makes
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-type-chapter/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-type-chapter/fix.diff)):
 
 ```diff
 @@ monographView()
@@ -189,9 +189,9 @@ pattern, and one Cypress test widened.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-type-chapter/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-type-chapter/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-type-chapter/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-type-chapter/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js omp shared/playwright/checks/issues/book-file-page-type-chapter/walk.js`;
   `WALK=neighbour` in front runs the neighbour check alone.
@@ -221,7 +221,7 @@ pattern, and one Cypress test widened.
 - Both walks' view pages also recorded a script error ("PDFJS is not
   defined") and, on `main`, a server error on the file download (since
   fixed by `pkp/pkp-lib#13444`). The script error is reported apart, in
-  [U69-A9-pdf-view-page-script-error.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U69-A9-pdf-view-page-script-error.md);
+  [U69-A9-pdf-view-page-script-error.md](https://github.com/pkp/e2e/blob/main/docs/issues/U69-A9-pdf-view-page-script-error.md);
   neither touches the tags.
 - Readers of the tag, read 2026-10-03: Google Scholar's inclusion
   guidelines (https://scholar.google.com/intl/en/scholar/inclusion.html)

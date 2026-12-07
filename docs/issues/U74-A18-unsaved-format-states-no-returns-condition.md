@@ -10,14 +10,14 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; present since the returnable indicator was added, [80bc049](https://github.com/pkp/omp/commit/80bc049b23620a3c31337b8a965f4acb61ee5552) · 2012-01-25 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-06)
-- **Tracked in** spec U74 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a18)
+- **Tracked in** spec U74 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a18)
 - **Checked** 2026-10-06, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 **Update 2026-10-06.** On `main` and 3.5 an e-book's "Metadata" tab
 also offers "Returnable Indicator", preset to "Yes", while its product
 rightly states no returns condition: there the tab is wrong, by a
-separate fault ([pkp-e2e#796](https://github.com/jardakotesovec/pkp-e2e/issues/796), every format's tab is
+separate fault ([pkp-e2e#796](https://github.com/pkp/e2e/issues/796), every format's tab is
 built as a physical format's). This report stays with physical formats,
 and its way round is not for e-books.
 
@@ -131,7 +131,7 @@ Reach:
 - Both exports build the product with this filter: the ONIX 3.0 tool
   (read in the code) and the Native XML Plugin (walked). The ONIX 3.0
   tool exports on a fresh `main` install too since pkp/omp#2372
-  (2026-10-05; [U74 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired), with this gap.
+  (2026-10-05; [U74 A1](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired), with this gap.
 - A digital format is not reached. Its tab shows "Returnable
   Indicator" preset to "Yes" (walked), but an e-book should state no
   returns condition, so its product is right and the tab is wrong.
@@ -142,7 +142,7 @@ Reach:
 - Saving an e-book's tab therefore stores `'Y'` and `'CA'` and empties
   its technical protection, because `execute()` stores what was
   posted; the way round above is not for e-books.
-- This fix and [pkp-e2e#796](https://github.com/jardakotesovec/pkp-e2e/issues/796) do not depend on each other:
+- This fix and [pkp-e2e#796](https://github.com/pkp/e2e/issues/796) do not depend on each other:
   this one covers physical formats, #796 takes the choice off e-books,
   and after #796 an e-book's tab and product agree only if its tab was
   never saved.
@@ -160,7 +160,7 @@ Reach:
 
 Give the export the tab's fallback for a physical format, the way it
 already does for the availability
-([fix-a18-tab.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a18-tab.diff)):
+([fix-a18-tab.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a18-tab.diff)):
 
 ```php
 // Until its "Metadata" tab is saved, a physical format's tab shows "Yes, returnable, full copies
@@ -175,7 +175,7 @@ if ($returnableIndicatorCode != '') {
 ```
 
 Tried on `main` within the combined
-[fix-trial.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
+[fix-trial.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
 which carries this fix and the four sibling ones; only this one touches
 the export. With it, the never-saved paperback's product carried
 `<onix:ReturnsCode>Y</onix:ReturnsCode>`, and a tab saved with "No,
@@ -222,14 +222,14 @@ availability, and a test.
 
 The sibling reports, same round trip, other causes:
 
-- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
-- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
-- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
-- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
+- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
+- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
+- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
+- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
   run as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/native-import-loses-trade-details/walk.js`.
   It takes these Steps and those of the four sibling reports in one run;

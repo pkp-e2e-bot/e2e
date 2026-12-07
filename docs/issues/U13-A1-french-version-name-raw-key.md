@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10810` for `pkp/pkp-lib#10669` · [958592a159](https://github.com/pkp/pkp-lib/commit/958592a15966ca41ce8b02cfe655b74d7f554241) · 2025-05-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a1), spec U69 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15) (the version names), spec U19 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a13) (a journal's MARC records), spec U49 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a10) (the "Create New Version" window's list of versions to copy from)
+- **Tracked in** spec U13 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a1), spec U69 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15) (the version names), spec U19 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a13) (a journal's MARC records), spec U49 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a10) (the "Create New Version" window's list of versions to copy from)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -187,7 +187,7 @@ on, before and after this fix.
 
 Build the name in `__toString()` instead of translating a pattern, and
 drop the key
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-version-name-raw-key/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-version-name-raw-key/fix.diff)):
 
 ```diff
 -        $versionStageLabel = $this->stage->label();
@@ -282,7 +282,7 @@ English locale entry removed, tried, with no data to repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/french-version-name-raw-key/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-version-name-raw-key/walk.js)
+  [`shared/playwright/checks/issues/french-version-name-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-version-name-raw-key/walk.js)
   takes the Steps on the three apps, then the same pages in English (the
   control, and the neighbour check with the fix in and out), then the
   editor's steps on each app's same submission (the Steps name OJS,
@@ -326,7 +326,7 @@ English locale entry removed, tried, with no data to repair.
   pattern's translation).
 - The "Create New Version" window: read on `main` (2026-10-02, pkp/datasets
   e8dafbc) with `MODE=dialog` of
-  [`ops-french-date-posted-raw-key/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js)
+  [`ops-french-date-posted-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js)
   (spec U49 A10): `dbarnes` in French opened the window from the side
   menu on OJS submission 1, OMP book 5 and OPS preprint 3 and pressed
   "Annuler". The versions to copy from read
@@ -337,14 +337,14 @@ English locale entry removed, tried, with no data to repair.
   `lib/ui-library/src/pages/workflow/composables/useWorkflowVersionForm.js`,
   which prints each publication's `versionString`.
 - The MARC records: field 251 was read in the walk of
-  [`oai-french-records-raw-keys/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-french-records-raw-keys/walk.js)
+  [`oai-french-records-raw-keys/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-french-records-raw-keys/walk.js)
   (spec U19 A13), on OJS `main` at 06fd981b01 (`lib/pkp` 2e377d27fc),
   in `marcxml` and `oai_marc`, at the French and the English address,
   with this fix in and out. On `stable-3_5_0` the records have no field
   251. Field 780 was not walked: the dataset has no article with two
   published major versions.
 - The chapter page: a press's chapter page was read in the walk of
-  [`omp-french-purchase-link-and-availability-title-wrong/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/walk.js)
+  [`omp-french-purchase-link-and-availability-title-wrong/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/walk.js)
   (the walk of spec U69 A15's report, which also reads a book's and a
   chapter's French pages). Its
   "Versions" list read "2026-10-01

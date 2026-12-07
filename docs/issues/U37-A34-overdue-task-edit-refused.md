@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks)
 - **Introduced** `pkp/pkp-lib#11587` for `pkp/pkp-lib#10406` · [c8471d3156](https://github.com/pkp/pkp-lib/commit/c8471d315624671823afbb78a09e63afb63bad16) · committed 2025-07-31, merged 2025-08-05 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U37 [A34](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a34)
+- **Tracked in** spec U37 [A34](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a34)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -50,7 +50,7 @@ with the same date twice.
   passed meets the refusal.
 - **Way round**: set "Due Date" to today or later and press "Save"
   again. The message that should lead there names a start date
-  ([pkp-e2e#425](https://github.com/jardakotesovec/pkp-e2e/issues/425)).
+  ([pkp-e2e#425](https://github.com/pkp/e2e/issues/425)).
   A task's name, participants, owner and message can be changed nowhere
   else. Starting, closing, deleting and answering an overdue task still
   work.
@@ -232,7 +232,7 @@ Reach:
 Let the request say whether it repeats the task's due date, and use
 that answer in both places: the rule runs only for a date that changes,
 and a repeated date is not written back
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/overdue-task-edit-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/overdue-task-edit-refused/fix.diff)):
 
 ```diff
 --- a/lib/pkp/api/v1/submissions/tasks/EditorialTaskController.php
@@ -331,7 +331,7 @@ past date in "Add Task Details" on a discussion.
   stay, and a task whose time of day an edit has reset keeps its day.
 - The API changes only by accepting a repeated date it used to refuse.
 - The fix of the refusal's wording
-  ([pkp-e2e#425](https://github.com/jardakotesovec/pkp-e2e/issues/425))
+  ([pkp-e2e#425](https://github.com/pkp/e2e/issues/425))
   changes `messages()` in the same file. The two do not overlap.
 - An e2e check: a task past its due date is renamed in "Edit" and keeps
   its date; a changed date before today is still refused; an edit of a
@@ -344,7 +344,7 @@ controller method that saves it, and a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/overdue-task-edit-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/overdue-task-edit-refused/walk.js)
   (helpers in `lib.js` beside it) takes steps 1–8 and the control on
   each app, on an install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/overdue-task-edit-refused/walk.js`
@@ -377,7 +377,7 @@ controller method that saves it, and a test.
 - After step 8 the row still reads "This task is overdue. Remind the
   task owner to complete it as soon as possible", because a task reads
   overdue on its due date: that is
-  [pkp-e2e#418](https://github.com/jardakotesovec/pkp-e2e/issues/418),
+  [pkp-e2e#418](https://github.com/pkp/e2e/issues/418),
   not this fault. The window's "Overdue" badge was read in the code
   (`useDiscussionManagerForm.js`, `getBadgeProps()`) and walked for
   that report, not here.

@@ -11,7 +11,7 @@
 - **Environment** only on MySQL 8.0 and MariaDB 10.11 (walked on MySQL 8.0.46 and MariaDB 10.11.19 with PHP 8.3; the same result on PHP 8.2 in automated tests); not on PostgreSQL (walked on 18.6)
 - **Introduced** `pkp/pkp-lib#11243` for `pkp/pkp-lib#10404` · [198595800a](https://github.com/pkp/pkp-lib/commit/198595800a0bd40db5db4d41d1a7b34556894719) · 2025-05-12 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** U16 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a26) · ci-triage row C-U16-1
+- **Tracked in** U16 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a26) · ci-triage row C-U16-1
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach: every list built from the Collector, on all three apps.
 Make the order explicit in the Collector: a category with no title in
 the request's language goes after the titled ones, and ties keep the
 order the categories were made in
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-without-translation-listed-first-mysql/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-without-translation-listed-first-mysql/fix.diff)):
 
 ```diff
 -        $qb->orderByRaw('COALESCE(category_settings.setting_value) ASC');
@@ -216,7 +216,7 @@ Small: three lines in one shared class, and a new unit test.
   PostgreSQL 18.6, all on PHP 8.3. No server error and no page script
   error beyond the Plugin Gallery list's failure on every test install.
 - PHP 8.2: the daily configurations run
-  [43340246182](https://github.com/jardakotesovec/pkp-e2e/actions/runs/43340246182)
+  [43340246182](https://github.com/pkp/e2e/actions/runs/43340246182)
   (OJS `3c99722dc8`, OPS `c74e5bf190`) fails the categories scenario S7
   (the French "Browse" block on OJS and OPS) the same way on PHP 8.2
   with MySQL 8.0 and with MariaDB 10.11, and on PHP 8.3 with MySQL 8.0.

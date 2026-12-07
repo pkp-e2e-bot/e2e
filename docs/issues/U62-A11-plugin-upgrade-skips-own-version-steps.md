@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** present since the web-based plugin upgrade arrived in OJS, [ab8022c5d0](https://github.com/pkp/ojs/commit/ab8022c5d04720932bd02778ee182b06c8e7df08) (2008-10-20); no later change brought it in
 - **Upstream** `pkp/pkp-lib#9545` reported this fault; it was closed without a fix on 2023-12-06, the team preferring to replace `upgrade.xml` later rather than change it
-- **Tracked in** spec U62 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a11)
+- **Tracked in** spec U62 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a11)
 - **Checked** 2026-10-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -124,7 +124,7 @@ Preconditions:
     }
     ```
 
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-skips-own-version-steps/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-skips-own-version-steps/lib.js)
   builds both (`buildPackages()`).
 
 Steps:
@@ -221,7 +221,7 @@ Reach:
 In `PluginHelper::upgradePlugin()`, give the upgrade installer the
 installed plugin version before it runs, as `installPlugin()` does with
 the version it installs
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-skips-own-version-steps/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-skips-own-version-steps/fix.diff)):
 
 ```diff
                      ], $upgradeFile, true);
@@ -298,7 +298,7 @@ keep when releasing or backporting.
 ## Evidence
 
 - By hand: the Steps above, with the two packages built by
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-skips-own-version-steps/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-skips-own-version-steps/lib.js)
   (`buildPackages(dir)` writes `pkg/hkq27b-1.0.0.0.tar.gz`,
   `-1.0.1.0` and the second upgrade's `-1.0.2.0` under `dir`).
 - Kept script:

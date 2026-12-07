@@ -10,7 +10,7 @@
   - 3.3: none (code; the publisher is left out on a server)
 - **Introduced** `pkp/webFeed#14` for `pkp/pkp-lib#11795` · [85a7d803e9](https://github.com/pkp/webFeed/commit/85a7d803e9efa5daad7c8d39ab998e88413ae748) · 2025-09-15 · Kaitlin Newson (kaitlinnewson); on 3.5 `pkp/webFeed#13`, on 3.4 `pkp/webFeed#12`
 - **Upstream** none found (2026-12-04)
-- **Tracked in** spec U18 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U18-web-feeds.md#ops1)
+- **Tracked in** spec U18 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U18-web-feeds.md#ops1)
 - **Checked** 2026-09-25 and 2026-09-26 (walked on `main`); the Cause's code re-read at `main` on 2026-12-04 (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -117,7 +117,7 @@ Small: one line in the plugin, and a test.
 
 ## Evidence
 
-- Kept script: [shared/playwright/checks/U18/reports/rep.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U18/reports/rep.js):
+- Kept script: [shared/playwright/checks/U18/reports/rep.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U18/reports/rep.js):
   `PROBE_FEATURE=U18 PROBE_AGENT=rep PHASES=seed,ops1 node bin/probe.js ops shared/playwright/checks/U18/reports/rep.js`.
   It creates its own server ("Sea Letters …") and places the box
   through its seed, on the campaign's installs rather than the default

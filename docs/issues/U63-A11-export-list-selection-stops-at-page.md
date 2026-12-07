@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code; OPS 3.3 has no Native XML tool)
 - **Introduced** `pkp/ui-library#88` and `pkp/ojs#2746` for `pkp/pkp-lib#5865` · [d0ffc05ab4](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3), [8420969872](https://github.com/pkp/ojs/commit/842096987251d154cc6d3c0f7c3f010e091f8aef) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#11716` (open), covering only "Select All" never turning into "Select None", reported on OMP 3.4
-- **Tracked in** spec U63 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a11)
+- **Tracked in** spec U63 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a11)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,10 +153,10 @@ Reach:
 
 We propose three changes that together keep the selection across pages
 and get all of it to the export. They are in the
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/fix-omp.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/fix-omp.diff)
 and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/fix-ops.diff).
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/fix-ops.diff).
 Each holds the shared ui-library and pkp-lib parts and that app's
 templates.
 
@@ -280,16 +280,16 @@ plugins.
 ## Evidence
 
 - Scripts, in `shared/playwright/checks/issues/export-list-selection-stops-at-page/`:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/walk.js)
   takes the precondition and Steps 1–6.
-  [many.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/many.js)
+  [many.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/many.js)
   grows the list past 300 by importing the dataset's own export file
   again and again, then exports three pages of "Select All" and records
   the length of the results tab's address.
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/neighbour.js)
   is the control: what the fix must not change on a one-page list, plus
   the search case. The helpers are in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-selection-stops-at-page/lib.js).
   Run from the pkp-e2e repo after resetting the install to the dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/export-list-selection-stops-at-page/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). Fix trial:

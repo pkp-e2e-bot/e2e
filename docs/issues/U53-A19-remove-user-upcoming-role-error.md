@@ -10,7 +10,7 @@
   - 3.3: none (code; no role start dates)
 - **Introduced** `pkp/pkp-lib#9529` for `pkp/pkp-lib#9462` · [459aac972d](https://github.com/pkp/pkp-lib/commit/459aac972d6aaf3b25a54f7db879e4ace88c7f9d) · 2023-10-26 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a19)
+- **Tracked in** spec U53 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a19)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -170,7 +170,7 @@ Reach:
 
 Have "ending a role" also withdraw a role that has not begun, and count
 such a role as one the user has
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/fix.diff),
 against the app root, all in pkp-lib):
 
 ```diff
@@ -256,9 +256,9 @@ the other callers of `endAssignments()` do in one case.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/lib.js))
   takes the Steps on each app; `walk.js nb` takes the two nearby cases
   named in the fix ("Remove Role" on an upcoming role beside current
   ones, and "Remove User" on an author with current roles only). On an

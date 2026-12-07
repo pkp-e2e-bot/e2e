@@ -11,7 +11,7 @@
   - 3.3: none (code; the email falls back to the principal contact)
 - **Introduced** `pkp/pkp-lib#7221` for `pkp/pkp-lib#7141` · [875de4a8f3](https://github.com/pkp/pkp-lib/commit/875de4a8f3855882ea2a26506e935ce85282dc3d) · 2021-06-21 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** `pkp/pkp-lib#13130` (open; fix in PR `pkp/pkp-lib#13150` for `main` and `pkp/pkp-lib#13131` for 3.5, neither merged yet; the fix does nothing for accounts already locked)
-- **Tracked in** spec U02 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a6)
+- **Tracked in** spec U02 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a6)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -209,7 +209,7 @@ contact when the journal has one, otherwise the principal contact, which
 every context must have, and as a last resort the site's contact. This
 goes in `ValidateRegisteredEmail`, the one place that builds the
 email
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/fix.diff)):
 
 ```php
 $mailable->from(...$this->getContextSender($event->context));
@@ -268,7 +268,7 @@ PR, plus a test.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/walk.js)
   (helpers in `lib.js` beside it) takes steps 1–8 through the screens on
   OJS, OMP and OPS. It runs on an install freshly loaded from the default
   dataset, and serves that install under a copy of its `config.inc.php`
@@ -286,7 +286,7 @@ PR, plus a test.
   state steps 1–7 had left, after the first process stopped at the
   admin's sign-in before step 8.
 - The new private windows of steps 3, 5, 7 and 8 avoid spec U01's
-  [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a12):
+  [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a12):
   after a refused sign-in, the browser's next correct sign-in lands back
   on the Login page once.
 - Datasets: pkp/datasets 566bb1f (2026-10-03), `main` and

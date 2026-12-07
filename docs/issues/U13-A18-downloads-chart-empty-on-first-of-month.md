@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12930` for `pkp/pkp-lib#12929` · [52f4725a2a](https://github.com/pkp/pkp-lib/commit/52f4725a2abd0e7005109037270e434a84d16ebd) · 2026-06-19 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U13 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a18) · spec U69 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a29)
+- **Tracked in** spec U13 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a18) · spec U69 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a29)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -204,7 +204,7 @@ Tried on `main`, on OJS, OMP and OPS. With the fix, the Steps show "Jan
 2026" to "Dec 2026" at 0, and so does the 1st-of-month route on all
 three apps. The charts of the dataset's own published items, read on an
 ordinary day, are the same with the fix and without it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/downloads-chart-empty-on-first-of-month/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/downloads-chart-empty-on-first-of-month/fix.diff)).
 
 **Alternatives**:
 
@@ -239,7 +239,7 @@ Small: a few lines in one method, and a unit test.
 ## Evidence
 
 - The kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/downloads-chart-empty-on-first-of-month/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/downloads-chart-empty-on-first-of-month/walk.js),
   with its helpers in `lib.js` beside it. With no `MODE` it takes steps
   1 to 7 on OJS. `MODE=first` takes the 1st-of-month route on the three
   apps and sets `time_zone` in the install's config first when today is

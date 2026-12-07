@@ -10,7 +10,7 @@
   - 3.3: none (code; the same single box in the older author form)
 - **Introduced** the affiliation boxes: `pkp/ui-library#507` (PR by Bozana Bokan, bozana) for `pkp/pkp-lib#7135` · [682f8e94](https://github.com/pkp/ui-library/commit/682f8e9421893f67b06576373b8d9084cb58050f) by GaziYucel and [34e219cc3](https://github.com/pkp/ui-library/commit/34e219cc3c7ceba322a83bb5f1925b01687553cb) by Jarda Kotěšovec (jardakotesovec) · 2025-02; the funder boxes: `pkp/ui-library#813` for `pkp/pkp-lib#12392` · [32636ed8c](https://github.com/pkp/ui-library/commit/32636ed8c21c4a8e066579e9dda6185b3ff960bc) · 2026-05-09 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U41 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a10) · spec U43 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U43-funding.md#a5) (its typed-name boxes only)
+- **Tracked in** spec U41 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a10) · spec U43 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U43-funding.md#a5) (its typed-name boxes only)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,7 +160,7 @@ Reach:
     label at all, so unique ids alone would not name them.
   - `UserInvitationUserGroupsTable.vue`, the role invitation's roles
     table: reported on its own
-    ([U06-A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A8-invitation-role-rows-unnamed.md)),
+    ([U06-A8](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A8-invitation-role-rows-unnamed.md)),
     with a per-row `formId` fix.
 
 ## Proposed fix
@@ -168,7 +168,7 @@ Reach:
 Recommended (a proposal; the team decides): give each name box a `formId`
 built from the field's own `formId` and name, as `FormGroup` does for a
 form's fields, so every id is unique
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/name-boxes-labels-run-together/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/name-boxes-labels-run-together/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -223,7 +223,7 @@ API change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/name-boxes-labels-run-together/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/name-boxes-labels-run-together/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps as `dbarnes` on PKP's
   default dataset (pkp/datasets 566bb1f, 2026-10-03) and reads each box's
   id, the labels the browser ties to it, its name in Chromium's

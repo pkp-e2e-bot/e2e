@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ojs#2067` for `pkp/pkp-lib#3594` · [43b3907299](https://github.com/pkp/ojs/commit/43b3907299b8cfd08c0903f672027fc32320beeb) · 2018-10-23 · Nate Wright (NateWr); up to 3.1 the list was sorted in the Hosted Journals order
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U60 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a11)
+- **Tracked in** spec U60 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a11)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -170,7 +170,7 @@ The reach of the cause:
 Sort the context service's query by the site's order, with the id as a
 tie-breaker, in `PKPContextQueryBuilder::getQuery()`, and drop the now
 duplicate sort from `getManySummary()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-ignores-journal-order/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-ignores-journal-order/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/services/queryBuilders/PKPContextQueryBuilder.php
@@ -245,7 +245,7 @@ Small: one line in the shared query builder and a unit test.
 - Kept script, which takes the Steps in the browser on an install loaded
   from PKP's default test dataset and records the redirect list, "Bulk
   Emails" and the Hosted Journals table at each step:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-ignores-journal-order/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-ignores-journal-order/walk.js)
   (helpers in `lib.js` beside it), run from pkp-e2e with `node
   bin/probe.js all
   shared/playwright/checks/issues/site-redirect-list-ignores-journal-order/walk.js`.

@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/pkp-lib#2279` for `pkp/pkp-lib#2265` · [ff7f606182](https://github.com/pkp/pkp-lib/commit/ff7f606182d746eaee090924fb278b35ef538e5e) · 2017-02-09 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#1346` (closed without a fix). In 2016 OMP showed the same raw key, because its admin plugins page did not load the OMP locale file that holds the key. OJS and OPS have never had the key.
-- **Tracked in** spec U62 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a9)
+- **Tracked in** spec U62 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -91,7 +91,7 @@ Control: the same steps on OMP ("Hosted Presses", "Press manager")
 show the alert "You do not have sufficient privileges to manage this
 plugin." After step 8 the "Disable" window stays open with a spinner
 on all three apps; that is a fault of its own
-([U62-A9-refused-confirmation-window-keeps-spinning.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
+([U62-A9-refused-confirmation-window-keeps-spinning.md](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
 
 ## Cause
 
@@ -132,14 +132,14 @@ Reach:
 - No other code uses the key (searched in lib/pkp, OJS, OMP and OPS).
 - Whether a Site Administrator should be refused here at all is a
   separate, open question (spec U62
-  [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a6)).
+  [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a6)).
   The fix below changes only what the refusal says.
 
 ## Proposed fix
 
 Define the key in lib/pkp, beside the other `user.authorization.*`
 messages of `locale/en/user.po`, with OMP's sentence:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-switch-refusal-raw-key/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-switch-refusal-raw-key/fix.diff).
 
 ```diff
 --- a/lib/pkp/locale/en/user.po
@@ -195,9 +195,9 @@ Small: one message added to pkp-lib's locale files, in English and the
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/lib.js))
   takes steps 1–8 on OJS, OMP and OPS, records each browser alert and
   each `enable`/`disable` answer, then reloads and reads both boxes.
   With `dismiss` it also reads the journal dashboard's side menu after

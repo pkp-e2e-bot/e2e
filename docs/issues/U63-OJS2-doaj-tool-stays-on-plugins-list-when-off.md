@@ -10,7 +10,7 @@
   - 3.3: none (code; no "DOAJ Plugin")
 - **Introduced** `pkp/ojs#4985` for `pkp/pkp-lib#11589` and `pkp/pkp-lib#11593` · [b10a6cb667](https://github.com/pkp/ojs/commit/b10a6cb667fd6ee041d1393e82b9f16c479c1f43) · 2025-06-30 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs2)
+- **Tracked in** spec U63 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs2)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -142,7 +142,7 @@ Reach:
 
 Register the tool and its hooks only while the plugin is enabled, in
 the shared base class (tried,
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/fix.diff)):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/fix.diff)):
 
 ```diff
 --- a/classes/plugins/PubObjectsExportGenericPlugin.php
@@ -215,9 +215,9 @@ the team decides.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/walk.js`
   after `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`
@@ -225,7 +225,7 @@ the team decides.
 - The fix, tried 2026-10-01 on the `main` tip below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/fix.diff ojs`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-tool-stays-on-plugins-list-when-off/neighbour.js)
   (each after a reset), then `node bin/try-fix.js revert …` the same
   way. neighbour.js was also run without the fix. The only difference
   between the two runs: with "DOAJ Plugin" off, the Plugins list lost

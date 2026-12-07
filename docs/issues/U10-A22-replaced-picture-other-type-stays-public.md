@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [60b6071632](https://github.com/pkp/pkp-lib/commit/60b60716324cbbcb494dbf792d6989e2dc99c631) (2013-01-30)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U10 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a22)
+- **Tracked in** spec U10 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a22)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,7 +161,7 @@ Reach:
   in the walk). `afterEditContext()` passes `$newContext`, which
   already holds the submitted value, so `_saveFileParam()` cannot read
   the stored file name there. That is the defect of
-  [pkp-e2e#1020](https://github.com/jardakotesovec/pkp-e2e/issues/1020),
+  [pkp-e2e#1020](https://github.com/pkp/e2e/issues/1020),
   whose fix passes the stored context; the fix below covers the
   thumbnail only together with that one (tried).
 - The site's "Logo": seen in the walk on all three apps. The style
@@ -176,13 +176,13 @@ Reach:
   still belong to an earlier version of the same submission.
 - An announcement's picture is left behind on replacement by a
   separate fault with its own report
-  ([pkp-e2e#771](https://github.com/jardakotesovec/pkp-e2e/issues/771)).
+  ([pkp-e2e#771](https://github.com/pkp/e2e/issues/771)).
 
 ## Proposed fix
 
 In both `_saveFileParam()` methods, once the new file is in place,
 remove the stored file when its name differs from the new one
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/replaced-picture-other-type-stays-public/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/replaced-picture-other-type-stays-public/fix.diff),
 to apply at an app's root with `patch -p1`):
 
 ```diff
@@ -268,7 +268,7 @@ Small: two short additions in one pkp-lib class pair, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/replaced-picture-other-type-stays-public/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/replaced-picture-other-type-stays-public/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded
   with the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/replaced-picture-other-type-stays-public/walk.js`

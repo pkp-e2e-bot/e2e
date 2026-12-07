@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** pushed without a pull request, for `pkp/pkp-lib#9303` · [22c03902e1](https://github.com/pkp/pkp-lib/commit/22c03902e1404e8c0bf8766d25d069fa6d9151d5) · 2024-09-06 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a28)
+- **Tracked in** spec U51 [A28](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a28)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -154,7 +154,7 @@ Reach:
 
 Give `smartyDateFormat()` back the empty-value handling of the Smarty
 modifier it replaces, so every template gets it
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/fix.diff),
 against the app root):
 
 ```diff
@@ -205,8 +205,8 @@ dates.
 
 ## Evidence
 
-- Script: [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/walk.js)
-  (helpers in [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/lib.js)),
+- Script: [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/walk.js)
+  (helpers in [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/lib.js)),
   which types each date key by key and reads after each step what each
   box shows and what its hidden field holds, on an install freshly
   loaded from the default dataset:
@@ -238,11 +238,11 @@ dates.
 - Upstream: `pkp/pkp-lib#10966` (closed: a 500 from the same method
   when `$format` is null) and `pkp/pkp-lib#7165` (closed: an issue's
   publication date before publishing) are other faults.
-- Related, not the same fault: [U19-A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)
+- Related, not the same fault: [U19-A15](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)
   (MARC 008 dates with "%" signs) also comes from 22c03902e1, where the
   override stopped reading Smarty's `strftime()` patterns; its fix is in
   the MARC templates. A change to `smartyDateFormat()` for either should
-  be read beside the other. [U13-OJS8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md)
+  be read beside the other. [U13-OJS8](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md)
   (a typed date that does not exist saved as another date) is the hidden
   field keeping the last date the datepicker could read; this one is the
   server drawing a date nobody chose.

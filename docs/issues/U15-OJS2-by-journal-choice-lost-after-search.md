@@ -10,7 +10,7 @@
   - 3.3: none (code; no "By Journal" select)
 - **Introduced** `pkp/ojs#5267` with `pkp/pkp-lib#12199` for `pkp/pkp-lib#8920` · [9771be0e21](https://github.com/pkp/ojs/commit/9771be0e215f3021dcd10e4f6362b31a5b699e45) · 2026-01-09 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U15 [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#ojs2)
+- **Tracked in** spec U15 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#ojs2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Reach:
 A proposal; the team decides. Read the journal being searched back from the builder, the way the
 handler already reads the query (`'query' => $builder->query`), and use
 it for the year range and the template
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/by-journal-choice-lost-after-search/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/by-journal-choice-lost-after-search/fix.diff)):
 
 ```diff
          $builder = (new SubmissionSearchResult())->builderFromRequest($request, $rangeInfo);
@@ -230,9 +230,9 @@ following the pattern it already uses for the query, and one e2e test.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/by-journal-choice-lost-after-search/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/by-journal-choice-lost-after-search/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/by-journal-choice-lost-after-search/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/by-journal-choice-lost-after-search/lib.js),
   run after `npm run fleet-prep -- --feature issues --dataset 1 --reset`
   with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/by-journal-choice-lost-after-search/walk.js`
@@ -282,6 +282,6 @@ following the pattern it already uses for the query, and one e2e test.
 - Default theme only: that no link leads to the site-wide Search page
   was checked on the screens of OJS's default theme, the only theme OJS
   ships (the site home and About pages, a journal's home, Search and
-  About pages; [U15 footnote i](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#fn-i)).
+  About pages; [U15 footnote i](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#fn-i)).
   Other themes were not looked at.
 - MySQL not checked; nothing in the fault depends on the database.

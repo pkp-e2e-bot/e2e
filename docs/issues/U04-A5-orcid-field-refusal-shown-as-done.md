@@ -10,7 +10,7 @@
   - 3.3: none (code; the same plugin boxes)
 - **Introduced** `pkp/ui-library#339` for `pkp/pkp-lib#9771` · [50e3204043](https://github.com/pkp/ui-library/commit/50e32040431e8954f73e6a64a8849734ce0346d6) · 2023-10-10 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-11-27)
-- **Tracked in** spec U04 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a5), [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a25) (its `main` half)
+- **Tracked in** spec U04 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a5), [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a25) (its `main` half)
 - **Checked** 2026-11-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -306,7 +306,7 @@ Reach:
 
 Read the ref's value, and let a refusal of any status open the "Error"
 window
-([field-fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/field-fix.diff),
+([field-fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/field-fix.diff),
 ui-library only):
 
 ```diff
@@ -414,11 +414,11 @@ test.
 ## Evidence
 
 - Kept scripts, with their `lib.js`, in
-  [assistant-orcid-controls-refused/](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/):
-  [walk-signed-out.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/walk-signed-out.js)
+  [assistant-orcid-controls-refused/](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/):
+  [walk-signed-out.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/walk-signed-out.js)
   takes steps 1–10 (`WALK_MODE=neighbour`: the same `dbarnes` requests
   and deletes without signing out), and
-  [walk-refused-at-once.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/walk-refused-at-once.js)
+  [walk-refused-at-once.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/walk-refused-at-once.js)
   takes steps 11–18.
 - Walked 2026-11-27 on PKP's default test dataset (pkp/datasets
   98360bca), PostgreSQL. Steps 1–10 on `main` and 3.5, all three apps;
@@ -432,7 +432,7 @@ test.
   `NOT NULL`. Not established: which route left a person without an
   email on a real install.
 - Fix trial: both scripts run with
-  [field-fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/field-fix.diff)
+  [field-fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-orcid-controls-refused/field-fix.diff)
   applied and the JavaScript rebuilt, and the neighbour run with it and
   without it.
 - `main` tips: OJS d37c63cc7c, OMP 39fc76c2be, OPS ae2f3c5026 (pkp-lib

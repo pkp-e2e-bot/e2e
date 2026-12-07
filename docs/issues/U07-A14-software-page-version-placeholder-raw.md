@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code; Hindi and Turkish only)
 - **Introduced** not traced to one change (one translation per language, 2020 to 2023, each listed in Evidence); present since at least [7b80e15879](https://github.com/pkp/ojs/commit/7b80e15879aefff4a0b2ac75e166f5301a8ebf6f) (2020-05-27)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** U07 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a14)
+- **Tracked in** U07 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a14)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -184,9 +184,9 @@ Reach:
 
 Correct the six translated texts. The diffs, against each app root, were
 tried on `main`:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/fix-ops.diff).
 
 - `hi`, `uz_Latn`: `{$ ojsVersion}` → `{$ojsVersion}` (and the stray
   `<` dropped in Hindi).
@@ -237,7 +237,7 @@ stays.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/software-page-version-placeholder-raw/walk.js).
   It takes the Steps on one app (installing that app's languages through
   "Install Locale" and ticking "UI" on the context's Website Languages),
   on an install freshly loaded from the default dataset (pkp/datasets

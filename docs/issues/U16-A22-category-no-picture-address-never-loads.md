@@ -11,7 +11,7 @@
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/pkp-lib#4369` for `pkp/pkp-lib#4158` · [75f76c503a](https://github.com/pkp/pkp-lib/commit/75f76c503a603a0a0b4d1edda5a31ab82fb233e8) · 2018-12-17 · Alec Smecher (asmecher); OMP: `pkp/omp#2553` for `pkp/pkp-lib#13730` · [1ac42011ad](https://github.com/pkp/omp/commit/1ac42011adbd6331524cffa5f43645bba64fc85d) · 2026-11-06 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-11-10)
-- **Tracked in** spec U16 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a22)
+- **Tracked in** spec U16 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a22)
 - **Checked** 2026-11-10, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -205,7 +205,7 @@ category, a few lines up, and it covers OMP on `main` too, which now
 calls these methods. Reading `downloadByPath()`'s answer follows
 `IssueHandler::download()` in OJS, which already treats a falsy answer
 as a failed download. The whole diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-no-picture-address-never-loads/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-no-picture-address-never-loads/fix.diff).
 Tried on `main`, OJS and OPS (2026-10-07) and OMP (2026-11-10): with the
 fix, both addresses of "Computer Science" answer "404 Not Found", and a
 category with a picture still gets its small copy and full-size
@@ -248,7 +248,7 @@ data repair.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-no-picture-address-never-loads/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-no-picture-address-never-loads/walk.js)
   takes these Steps on all three apps, on an install loaded from the
   default dataset:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/category-no-picture-address-never-loads/walk.js`

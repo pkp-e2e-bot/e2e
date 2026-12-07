@@ -10,7 +10,7 @@
   - 3.3: OMP (code; a format's DOI too)
 - **Introduced** `pkp/omp#152` for `pkp/pkp-lib#836` · [891fda6cec](https://github.com/pkp/omp/commit/891fda6cecc33886602a20ce8f7bcfcbf2bb1e4f) · 2015-10-28 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#13774` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-02)
-- **Tracked in** spec U44 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp2)
+- **Tracked in** spec U44 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -115,17 +115,17 @@ Reach:
   descriptor marks the plugin as always loaded, so the "enabled only"
   list `CatalogBookHandler` reads still holds it; that fault has its
   own report,
-  [U24-OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U24-OMP3-press-identifiers-page-stays-after-plugin-off.md).
+  [U24-OMP3](https://github.com/pkp/e2e/blob/main/docs/issues/U24-OMP3-press-identifiers-page-stays-after-plugin-off.md).
   After the fix below, such a row reads "URN" with a link.
 - Not this fault: the monograph's own URN and chapter URNs, which the
   book page does not show at all (U44
-  [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp3)).
+  [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp3)).
 
 ## Proposed fix
 
 Label the row with the plugin's display name and link the value to its
 resolving address, as the journal's article page does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-format-urn-code-label/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-format-urn-code-label/fix.diff),
 against OMP `main`):
 
 ```diff
@@ -175,7 +175,7 @@ Small: a few lines in one template, with no data or API change.
 ## Evidence
 
 - Walk script, kept in this repo:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-format-urn-code-label/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-format-urn-code-label/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js omp shared/playwright/checks/issues/book-page-format-urn-code-label/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

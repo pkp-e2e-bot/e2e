@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#700` for `pkp/pkp-lib#2072` · [ce205d583](https://github.com/pkp/omp/commit/ce205d58362e3bdcfaf1dc59e43c6c068e12415c) · 2019-08-21 · Nate Wright (NateWr), for "Audience" and the work type; "Publication Dates" by `pkp/omp#727` for `pkp/pkp-lib#4920` · [4c45c11dd](https://github.com/pkp/omp/commit/4c45c11ddc23daeac3d44f949298911d784ab3a8) · 2019-11-04, the same author; all three carried into the new workflow by `pkp/ui-library#428` ([80daa02d](https://github.com/pkp/ui-library/commit/80daa02d4ce03c9011b386265d664410190d5b51), 2024-10-16, Jarda Kotěšovec (jardakotesovec))
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a2) · spec U72 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a2)
+- **Tracked in** spec U74 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a2) · spec U72 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ Reach:
   URL as their action; OJS and OPS have none (code).
 - The Author's view offers neither the "Marketing" group nor the
   work-type menu (`workflowConfigAuthorOMP.js`, code).
-- [U47 OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)
+- [U47 OMP2](https://github.com/pkp/e2e/blob/main/docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)
   is the same kind of fault on the "Media" page, with another gate and
   its own fix.
 
@@ -182,7 +182,7 @@ Marketing forms as `canEdit`. `WorkflowMarketingForm.vue` takes
 does. The assistant then sees "Audience" and "Publication Dates"
 with "Save" greyed, the way the view greys "Save" on "Title & Abstract"
 for whoever may not edit the publication, and no work-type menu. The full diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-marketing-work-type-offered-then-refused/fix.diff);
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-marketing-work-type-offered-then-refused/fix.diff);
 the work-type part:
 
 ```diff
@@ -258,9 +258,9 @@ uses, with one unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-marketing-work-type-offered-then-refused/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-marketing-work-type-offered-then-refused/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-marketing-work-type-offered-then-refused/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-marketing-work-type-offered-then-refused/lib.js).
   It takes the Steps on an install loaded from the default dataset, then
   `dbarnes`'s control save:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/assistant-marketing-work-type-offered-then-refused/walk.js`;

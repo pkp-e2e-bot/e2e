@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code; the older "Revisions" grid)
 - **Introduced** not traced; the older grid offered the upload on every round since at least [baad1adb92](https://github.com/pkp/pkp-lib/commit/baad1adb92d3c7924f2529af9fc4b939a0cc6330) (2016-03-07). The table that carries it on `main` and 3.5 came with `pkp/ui-library#386` for `pkp/pkp-lib#7495` · [6e950268](https://github.com/pkp/ui-library/commit/6e95026819e8a3d0852f2168341b8675807d1b1a) · 2024-07-18 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** `pkp/pkp-lib#13048` (open) reports this as the third of three refusals (the other two are not covered here) and asks that the upload be allowed; `pkp/pkp-lib#8976` (open) reports it on 3.4 as the first of three remarks and suggests hiding the button
-- **Tracked in** spec U36 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a7)
+- **Tracked in** spec U36 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a7)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -171,12 +171,12 @@ Reach:
 - The reverse mismatch, "Upload revisions" disappearing after a
   resubmission's first file while "Upload" still works, is a wrong
   status list in the author configs and has its own report:
-  [U26-A1-upload-revisions-button-gone-after-resubmit-upload.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U26-A1-upload-revisions-button-gone-after-resubmit-upload.md).
+  [U26-A1-upload-revisions-button-gone-after-resubmit-upload.md](https://github.com/pkp/e2e/blob/main/docs/issues/U26-A1-upload-revisions-button-gone-after-resubmit-upload.md).
 - The same table's "Update File Details" and "Delete", refused on a file
   an editor uploaded, break a different rule and have their own reports:
-  [U36-A2-author-update-file-details-offered-then-refused.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A2-author-update-file-details-offered-then-refused.md)
+  [U36-A2-author-update-file-details-offered-then-refused.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A2-author-update-file-details-offered-then-refused.md)
   and
-  [U36-A2-author-refused-on-editors-revision-file.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A2-author-refused-on-editors-revision-file.md).
+  [U36-A2-author-refused-on-editors-revision-file.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A2-author-refused-on-editors-revision-file.md).
 
 ## Proposed fix
 
@@ -188,7 +188,7 @@ old (an author adds revision files once a decision asks for them), the
 rule, only the one control that contradicts it.
 
 The change is in ui-library alone:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/fix.diff).
 
 - `fileManagerStore.js` passes the `reviewRoundId` prop to
   `getManagerConfig()`.
@@ -296,9 +296,9 @@ choose between the two before either is merged.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/lib.js))
   takes steps 1 to 4 on OJS (submission 7, the control on 13 and the
   accepted round of 3) and on OMP (submissions 2 and 17, and the accepted
   round of 7), opening each submission by its address. It

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced; present since at least [e0d3f3bc68](https://github.com/pkp/ojs/commit/e0d3f3bc68afab5920c167773999c219595b4b1c) (2013-01-29, OJS) and [0d396f4769](https://github.com/pkp/omp/commit/0d396f4769cb2dad6992f08da53de015d8aced61) (2011-07-05, OMP)
 - **Upstream** `pkp/pkp-lib#5962` (open), covering the journal manager's row only; `pkp/pkp-lib#10929` (open, milestone 3.6, waiting for a decision), whose third option, every stage for every manager-level role, this fix takes for the manager role alone; `pkp/pkp-lib#2849` (closed) set the rule and asked for an upgrade that was never written
-- **Tracked in** spec U54 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a2)
+- **Tracked in** spec U54 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -39,10 +39,10 @@ upgrade for existing ones. A preprint server's manager row is right.
 - **Way round**: assign the person as "Journal editor". The row cannot
   be repaired on screen. It is the first row of the list, and the first
   row has no "Edit"
-  ([report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md)).
+  ([report](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md)).
   Where it is not first, "Edit" then "OK" would store every stage
   except "Done", by the code
-  ([report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md)).
+  ([report](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md)).
 
 Low. It would be medium if the team decides "Assign" must offer the
 manager role, as it does on a preprint server.
@@ -185,8 +185,8 @@ Give the manager entry the stages of the editor entry beside it in OJS
 and OMP `registry/userGroups.xml`, "Done" included. Add an upgrade
 migration in pkp-lib that gives every stage to the manager-level roles
 that hold no workflow stage. Diffs:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/fix-omp.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/fix-omp.diff).
 
 ```diff
 -	<group roleId="0x00000010" name="default.groups.name.manager" ...
@@ -206,7 +206,7 @@ those stages and `WORKFLOW_STAGE_ID_DONE` with the group's own
 The condition is narrow on purpose. A manager-level role that has been
 created or saved holds every workflow stage but "Done", so it is left
 alone; the save's loss of "Done" is its own fault
-([report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md)).
+([report](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md)).
 The only roles that hold no workflow stage are the installed manager
 roles, and the upgraded ones holding "Done" alone. "Production editor"
 keeps Copyediting and Production, which `pkp/pkp-lib#10387` treats as
@@ -258,15 +258,15 @@ Medium: two repos, and a repair of the existing data.
 ## Evidence
 
 - Kept scripts, with their helpers in `lib.js` beside them:
-  - [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/walk.js):
+  - [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/walk.js):
     the Steps and the OPS control, reading every row of the Roles list.
     Comparing those rows with and without the fix checks that no other
     role changes.
-  - [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/neighbour.js):
+  - [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/neighbour.js):
     the registry half of the fix. A context is created through the
     campaign's test API (not a team tool), and its manager reads its
     Roles list.
-  - [submit.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/submit.js):
+  - [submit.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-role-row-shows-no-stage/submit.js):
     `rvaca` on "Make a Submission" through "Begin Submission", then `rvaca`'s
     roles and the new submission's participants (OJS `main`). The start
     page showed no "Submit As"; the submission listed `rvaca` as

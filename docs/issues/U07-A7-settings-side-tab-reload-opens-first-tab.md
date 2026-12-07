@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#9280` for `pkp/pkp-lib#8919` · [da352e49d8](https://github.com/pkp/pkp-lib/commit/da352e49d820f4868917539c3f4bd6806c883708) · 2023-10-02 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U07 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a7), spec U60 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a7)
+- **Tracked in** spec U07 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a7), spec U60 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a7)
 - **Checked** 2026-10-03 (Site Settings 2026-10-04), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
   opens "Site Setup" › "Settings" (checked by typing that address on
   today's code). It needs its own one-line change, a new id for that
   side tab in pkp-lib's `templates/admin/settings.tpl`, reported in
-  [pkp-e2e#887](https://github.com/jardakotesovec/pkp-e2e/issues/887).
+  [pkp-e2e#887](https://github.com/pkp/e2e/issues/887).
   With this fix and that one applied together, a reload reopens every
   side and inner tab of Site Settings (walked); this fix alone leaves
   "Appearance" › "Setup" opening "Site Setup".
@@ -176,7 +176,7 @@ Reach:
 Let a `<tab>` tell the `<tabs>` nested in it its id through
 provide/inject, the channel the two components already use
 (`registerTab`), instead of reading `$parent`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/settings-side-tab-reload-opens-first-tab/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/settings-side-tab-reload-opens-first-tab/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/components/Tabs/Tab.vue
@@ -249,7 +249,7 @@ address's old shape.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/settings-side-tab-reload-opens-first-tab/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/settings-side-tab-reload-opens-first-tab/walk.js)
   takes the Steps on all three apps as `rvaca` and records, after each
   press and reload, which top tab and side tab are open and the
   address's hash; it also walks the controls (Journal › "Contact",
@@ -257,7 +257,7 @@ address's old shape.
   Guidance", the typed `#setup/privacy`):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/settings-side-tab-reload-opens-first-tab/walk.js`.
 - The Site Settings steps were walked with the related report's script,
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-settings-appearance-setup-tab-opens-site-setup/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-settings-appearance-setup-tab-opens-site-setup/walk.js)
   (its reload group), on 2026-10-04 on the same tips.
 - Walks: OJS, OMP and OPS on `main` without the fix and on
   `stable-3_5_0` showed the Observed; `main` with the fix showed the

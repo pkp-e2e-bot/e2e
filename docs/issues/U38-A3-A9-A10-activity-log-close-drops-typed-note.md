@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the notes, the "Identifiers" tabs and the review form window)
 - **Introduced** `pkp/pkp-lib#1648` for `pkp/pkp-lib#1647` · [a90c31b1e8](https://github.com/pkp/pkp-lib/commit/a90c31b1e8164c8a441821181dd47b07e50ef826) · 2016-07-26 · Nate Wright (NateWr), for the notes window's silent close; [ea8d4cda2f](https://github.com/pkp/pkp-lib/commit/ea8d4cda2f959149b9f5471f858f4defef931355) · 2012-07-24 · Jason Nugent (jnugent), no PR (the old tracker's bug 6725), for the close asking only the window's first form and for the question repeated after a tab switch. The close has picked the first form since [fa58d3dc19](https://github.com/pkp/pkp-lib/commit/fa58d3dc190cbfa85efe073d66d0c739a259e401) (2011-12-06), which only unregistered it without asking
 - **Upstream** none found (2026-10-04; for the "Identifiers" tabs, 2026-10-19; for the review form window, 2026-12-01)
-- **Tracked in** spec U38 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a3), [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a9), [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a10); spec U44 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a17); spec U29 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a19)
+- **Tracked in** spec U38 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a3), [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a9), [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a10); spec U44 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a17); spec U29 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a19)
 - **Checked** 2026-10-04, 2026-10-19 for the "Identifiers" tabs and 2026-12-01 for the review form window, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -262,7 +262,7 @@ Reach:
   (`eventLogFilterForm`, `eventLogGridFilter.tpl`, a `ToggleFormHandler`
   that tracks no changes) as its first form. For them its "Close" never
   asks, with notes or without, and leaves the same stray "Leave site?"
-  (checked on screen, all three apps; spec U36 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a18)).
+  (checked on screen, all three apps; spec U36 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a18)).
   `SubmissionFileEventLogGridHandler::getFilterForm()` gives an author
   no such filter, so an author's file window behaves like the notes
   case (checked in the code).
@@ -278,7 +278,7 @@ Reach:
   of the tab's `publicIdentifiersForm`, which holds the Publisher ID box
   and each identifier plugin's fields (checked on screen with a
   Publisher ID on `main` and 3.5, all three apps; spec U44
-  [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a17)).
+  [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a17)).
   On 3.3 the DOI plugin's fields join that form (checked in the
   code).
 - Every other legacy window opened in a side panel goes through the same
@@ -347,7 +347,7 @@ again whether or not the submission has notes.
 ```
 
 The diff against the app root is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activity-log-close-drops-typed-note/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activity-log-close-drops-typed-note/fix.diff),
 and it applies unchanged to all three apps. Both changes follow code
 already there. `tabsBeforeActivate()` itself finds a changed form among
 all the tab's forms with `Handler.getHandler(...).formChangesTracked`.
@@ -422,15 +422,15 @@ close check reaches every legacy window.
 - Kept scripts, each taking its Steps on an install loaded with the
   default dataset and reading what the browser asked at each step:
   - notes, steps 1 to 11, signed in as `dbarnes`:
-    [shared/playwright/checks/issues/activity-log-close-drops-typed-note/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activity-log-close-drops-typed-note/walk.js)
+    [shared/playwright/checks/issues/activity-log-close-drops-typed-note/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activity-log-close-drops-typed-note/walk.js)
     (helpers in `lib.js` beside it);
   - "Identifiers" tabs, steps 12 to 16 with their preconditions and the
     control:
-    [shared/playwright/checks/issues/identifiers-tab-close-drops-typed-value/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/identifiers-tab-close-drops-typed-value/walk.js)
+    [shared/playwright/checks/issues/identifiers-tab-close-drops-typed-value/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/identifiers-tab-close-drops-typed-value/walk.js)
     (it reads the database only to confirm nothing was saved);
   - review form editor, steps 17 to 22 and the control, signed in as
     `rvaca`:
-    [shared/playwright/checks/issues/review-form-close-asks-again/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-close-asks-again/walk.js).
+    [shared/playwright/checks/issues/review-form-close-asks-again/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-close-asks-again/walk.js).
 
   Each runs under pkp-e2e's probe runner,
   `node bin/probe.js <apps> <script>`, and has a neighbour mode that

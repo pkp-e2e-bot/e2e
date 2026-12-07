@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** no PR, for PKP bug 7280 · [9e017dcd25](https://github.com/pkp/pkp-lib/commit/9e017dcd25b3a9fc2b250a1ce0d00c467ec25525) · 2012-04-12 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U72 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a12)
+- **Tracked in** spec U72 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a12)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ Reach:
 Recommended: give `OrderCategoryGridItemsFeature` an
 `updateOrderCallback()` that puts the placeholders back under their
 chapters after every drop
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/dragged-chapter-leaves-no-items-line/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/dragged-chapter-leaves-no-items-line/fix.diff)):
 
 ```diff
 +	$.pkp.classes.features.OrderCategoryGridItemsFeature.prototype.
@@ -186,9 +186,9 @@ Small: four lines in one lib/pkp file, and an e2e check.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/dragged-chapter-leaves-no-items-line/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/dragged-chapter-leaves-no-items-line/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/dragged-chapter-leaves-no-items-line/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/dragged-chapter-leaves-no-items-line/lib.js),
   run on an install freshly loaded from the dataset. Without an argument
   it takes steps 1–7; `neighbour` drags "Part Four…" above
   "Introduction" and, on submission 12, Raymond Hyma above Frank Tulus,

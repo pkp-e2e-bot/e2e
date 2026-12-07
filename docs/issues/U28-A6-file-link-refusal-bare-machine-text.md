@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [31106b7537](https://github.com/pkp/pkp-lib/commit/31106b7537751974abf937a3a8996fd9132046c8) (2010-09-07)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U28 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a6)
+- **Tracked in** spec U28 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -174,9 +174,9 @@ Reach:
 - Where a screen offers a file link to someone the policy then
   refuses, that person sees the same line. Two reports fix the reason
   for such a refusal:
-  [U36 A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A19-select-files-other-stage-row-actions-refused.md)
+  [U36 A19](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A19-select-files-other-stage-row-actions-refused.md)
   (a file's name in "Upload/Select Files") and
-  [U47 OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)
+  [U47 OMP2](https://github.com/pkp/e2e/blob/main/docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)
   (a media file's name on a press).
 - A page address and a REST API address are not affected: their routers
   answer with Login or the access-denied page, and with a 403.
@@ -185,7 +185,7 @@ Reach:
 
 A proposal: when the browser opens a component address as a page and
 the request is denied, answer as the page router does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-link-refusal-bare-machine-text/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-link-refusal-bare-machine-text/fix.diff)).
 
 ```diff
 --- a/lib/pkp/classes/core/PKPComponentRouter.php
@@ -293,9 +293,9 @@ hook set-up above.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-link-refusal-bare-machine-text/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-link-refusal-bare-machine-text/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-link-refusal-bare-machine-text/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-link-refusal-bare-machine-text/lib.js).
   On an install of PKP's default dataset, in pkp-e2e:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/file-link-refusal-bare-machine-text/walk.js`;
   `MODE=neighbour` in front for what the fix must leave unchanged, and
@@ -354,5 +354,5 @@ hook set-up above.
 - Unverified: a browser other than Chromium; an install on plain HTTP
   under a host name other than localhost; what the fix does for a
   link with the `download` attribute (the "JATS XML" page's "Download",
-  [U48 A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A11-jats-download-saves-refusal-json.md)),
+  [U48 A11](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A11-jats-download-saves-refusal-json.md)),
   whose refused answer the browser saves as a file.

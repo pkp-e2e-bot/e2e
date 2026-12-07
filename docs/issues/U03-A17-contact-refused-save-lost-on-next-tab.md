@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [ea8d4cda2f](https://github.com/pkp/pkp-lib/commit/ea8d4cda2f959149b9f5471f858f4defef931355) (2012-07-24)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U03 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a17)
+- **Tracked in** spec U03 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a17)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,7 +123,7 @@ Reach (read in the code, not walked, unless a bullet says so):
   `::savePassword()`, `::saveAPIProfile()`).
 - Every other legacy form, in a tab or a side window, refused by
   drawing the form again: the scan in
-  [U08 A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U08-A18-item-window-refused-save-closes-unasked.md)
+  [U08 A18](https://github.com/pkp/e2e/blob/main/docs/issues/U08-A18-item-window-refused-save-closes-unasked.md)
   counts 47 server responses that send a refused form back
   (`new JSONMessage(true, $form->fetch($request))`) in pkp-lib and the
   three apps. A side window's
@@ -136,18 +136,18 @@ Reach (read in the code, not walked, unless a bullet says so):
   on screen with the fix in and out (Proposed fix).
 - A different answer shape, a refusal with `status: false` that keeps
   the form, has its own report with its own fix:
-  [U08 A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U08-A18-item-window-refused-save-closes-unasked.md),
+  [U08 A18](https://github.com/pkp/e2e/blob/main/docs/issues/U08-A18-item-window-refused-save-closes-unasked.md),
   whose reach names the redrawn forms and leaves them to a separate
   change. This report is that change.
 - Text typed only into a rich-text box ("Signature", "Mailing Address")
   is never counted as a change at all, refused save or not: another
-  fault, [U09 A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A19-static-page-content-change-lost-on-close.md).
+  fault, [U09 A19](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A19-static-page-content-change-lost-on-close.md).
 
 ## Proposed fix
 
 Make a redrawn form that the server marked in error start as changed,
 in pkp-lib's `AjaxFormHandler` constructor
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/fix.diff)).
 
 ```diff
  		this.bind('refreshForm', this.refreshFormHandler_);
@@ -228,15 +228,15 @@ the team decides.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/walk.js`.
   It records each browser box with its words and the answer given, which
   tab is selected after each press, and the boxes' values. The neighbour
   check is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contact-refused-save-lost-on-next-tab/neighbour.js),
   run the same way.
 - The fix was tried on installs with `enable_minified = Off`, so they
   served the unbuilt script; the rebuilt `pkp.min.js` was not tried.

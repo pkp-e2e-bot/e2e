@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code; on PHP 8)
 - **Introduced** not traced; present since at least [99344aa68b](https://github.com/pkp/pkp-lib/commit/99344aa68bdc107ccb463f0397f70b0b04687d36) (2008-10-16)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U15 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a13)
+- **Tracked in** spec U15 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Reach of the same unchecked value:
 
 Make `getRangeInfo()` read the page number as a whole number and treat
 anything below 1 as "no page given"
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-text-page-number-blank-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-text-page-number-blank-page/fix.diff)):
 
 ```diff
 -        $pageNum = $request->getUserVar(self::getPageParamName($rangeName));
@@ -192,7 +192,7 @@ Small: two lines in one shared method and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-text-page-number-blank-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-text-page-number-blank-page/walk.js)
   takes the Steps as a visitor on OJS, OMP and OPS, and records each
   page's status, heading, text, results and the server log lines the
   request wrote. Run from the pkp-e2e repo on an install loaded from the

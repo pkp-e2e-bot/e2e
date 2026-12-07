@@ -2074,13 +2074,13 @@ manager role and an empty "Start Date".
 `canLoginAs` / `canMergeUsers`; `UserGridHandler::editDisableUser()`
 refuses unless `getAdministrationLevel()` is `FULL` (note n). Live-probed
 2026-09-25: note td8.
-Issue report: [pkp-e2e#455](https://github.com/jardakotesovec/pkp-e2e/issues/455) ([docs/issues/U53-A1-A2-user-menu-offers-refused-actions.md](../issues/U53-A1-A2-user-menu-offers-refused-actions.md)).
+Issue report: [pkp-e2e#455](https://github.com/pkp/e2e/issues/455) ([docs/issues/U53-A1-A2-user-menu-offers-refused-actions.md](../issues/U53-A1-A2-user-menu-offers-refused-actions.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Code read 2026-09-25: note td9. The remove guard is only
 `user.groups.find(g => g.dateEnd === null)` and not-own-row. Live-probed
 2026-09-25: note td9.
-Issue report: [pkp-e2e#455](https://github.com/jardakotesovec/pkp-e2e/issues/455) ([docs/issues/U53-A1-A2-user-menu-offers-refused-actions.md](../issues/U53-A1-A2-user-menu-offers-refused-actions.md)).
+Issue report: [pkp-e2e#455](https://github.com/pkp/e2e/issues/455) ([docs/issues/U53-A1-A2-user-menu-offers-refused-actions.md](../issues/U53-A1-A2-user-menu-offers-refused-actions.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Seen 2026-09-23 (journal-identity claim check K4-3); a reviewer
@@ -2097,7 +2097,7 @@ overrides it. OMP's editor group is `default.groups.name.editor` "Press
 editor"; OPS installs no editor group. Live-probed 2026-09-25: the same
 text on all three apps; the press's roles include "Press editor", the
 preprint server's no editor.
-Issue report: [pkp-e2e#458](https://github.com/jardakotesovec/pkp-e2e/issues/458) ([docs/issues/U53-A4-user-search-example-journal-role.md](../issues/U53-A4-user-search-example-journal-role.md)).
+Issue report: [pkp-e2e#458](https://github.com/pkp/e2e/issues/458) ([docs/issues/U53-A4-user-search-example-journal-role.md](../issues/U53-A4-user-search-example-journal-role.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Live-probed 2026-09-25, all three apps: a throwaway Author
@@ -2107,11 +2107,11 @@ read "Current Roles : Author, Section editor". Code: `disableUser()` joins
 `user.groups.map(g => g.name)`, every assignment in the context
 (`preloadGroups()`), without the `dateEnd` filter the "Roles" cell uses;
 `user.disabledModal.description` is "Current Roles : {$roles}".
-Issue report: [pkp-e2e#453](https://github.com/jardakotesovec/pkp-e2e/issues/453) ([docs/issues/U53-A6-disable-window-lists-ended-roles.md](../issues/U53-A6-disable-window-lists-ended-roles.md)).
+Issue report: [pkp-e2e#453](https://github.com/pkp/e2e/issues/453) ([docs/issues/U53-A6-disable-window-lists-ended-roles.md](../issues/U53-A6-disable-window-lists-ended-roles.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Code: note h. Live-probed 2026-09-25: note td6.
-Issue report: [pkp-e2e#454](https://github.com/jardakotesovec/pkp-e2e/issues/454) ([docs/issues/U53-A7-enabling-reason-kept-as-disabling-reason.md](../issues/U53-A7-enabling-reason-kept-as-disabling-reason.md)).
+Issue report: [pkp-e2e#454](https://github.com/pkp/e2e/issues/454) ([docs/issues/U53-A7-enabling-reason-kept-as-disabling-reason.md](../issues/U53-A7-enabling-reason-kept-as-disabling-reason.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Code read 2026-09-25: `UserGridHandler::removeUser()` writes
@@ -2132,7 +2132,7 @@ assignment of a new submission to that section uses (code), so after
 such a merge new submissions there would reach neither account; not
 seen, since only the seeded journal assigns editors automatically and
 its accounts are never merged in testing.
-Issue report: [pkp-e2e#449](https://github.com/jardakotesovec/pkp-e2e/issues/449) ([docs/issues/U53-A9-merge-drops-section-editor-assignments.md](../issues/U53-A9-merge-drops-section-editor-assignments.md)).
+Issue report: [pkp-e2e#449](https://github.com/pkp/e2e/issues/449) ([docs/issues/U53-A9-merge-drops-section-editor-assignments.md](../issues/U53-A9-merge-drops-section-editor-assignments.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Code: note k. Live-probed 2026-09-25: note td11. The Vue list
@@ -2144,7 +2144,7 @@ accessibility tree a disabled account's and an ORCID holder's "Name" cell
 read the name, then an image with no name. The icons
 (`UserAccessManagerCellName.vue`, note g) carry no `aria-label` and no
 `aria-hidden`.
-Issue report: [pkp-e2e#452](https://github.com/jardakotesovec/pkp-e2e/issues/452) ([docs/issues/U53-A12-users-list-status-icons-unnamed.md](../issues/U53-A12-users-list-status-icons-unnamed.md)).
+Issue report: [pkp-e2e#452](https://github.com/pkp/e2e/issues/452) ([docs/issues/U53-A12-users-list-status-icons-unnamed.md](../issues/U53-A12-users-list-status-icons-unnamed.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Live-probed 2026-09-25, OMP and OPS: after "Confirm" on a
@@ -2154,7 +2154,7 @@ answered 500 and the dialog quoted showed; after a reload the choice read
 "Your journal masthead visibility has been updated". Presses and preprint
 servers ship without the `USER_ROLE_MASTHEAD_UPDATE` template (*User
 invitations*, note f-omp1).
-Issue report: [pkp-e2e#447](https://github.com/jardakotesovec/pkp-e2e/issues/447) ([docs/issues/U53-A14-masthead-change-error-no-email.md](../issues/U53-A14-masthead-change-error-no-email.md)).
+Issue report: [pkp-e2e#447](https://github.com/pkp/e2e/issues/447) ([docs/issues/U53-A14-masthead-change-error-no-email.md](../issues/U53-A14-masthead-change-error-no-email.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Live-probed 2026-09-25, all three apps, three times each:
@@ -2168,7 +2168,7 @@ ticked, signed in with its old password (landing on the journal's home
 page), and the discussion read "Created by: {old username}". An account
 that was only a participant in someone else's discussion merged cleanly:
 200, deleted, its sign-in refused.
-Issue report: [pkp-e2e#448](https://github.com/jardakotesovec/pkp-e2e/issues/448) ([docs/issues/U53-A15-merge-fails-for-discussion-opener.md](../issues/U53-A15-merge-fails-for-discussion-opener.md)).
+Issue report: [pkp-e2e#448](https://github.com/pkp/e2e/issues/448) ([docs/issues/U53-A15-merge-fails-for-discussion-opener.md](../issues/U53-A15-merge-fails-for-discussion-opener.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — Live-probed 2026-09-25, all three apps: after "Generate
@@ -2176,7 +2176,7 @@ Password" was ticked and then unticked, the password boxes were empty and
 open, "Notify User" disabled and unticked. Code:
 `UserDetailsFormHandler::setGenerateRandom()` unticks with
 `.attr('disabled', '')`, which leaves the `disabled` attribute in place.
-Issue report: [pkp-e2e#451](https://github.com/jardakotesovec/pkp-e2e/issues/451) ([docs/issues/U53-A16-add-user-notify-stays-greyed.md](../issues/U53-A16-add-user-notify-stays-greyed.md)).
+Issue report: [pkp-e2e#451](https://github.com/pkp/e2e/issues/451) ([docs/issues/U53-A16-add-user-notify-stays-greyed.md](../issues/U53-A16-add-user-notify-stays-greyed.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — Test run 2026-09-26 (Rule 24; scenario 8), OJS and OPS: after
@@ -2202,7 +2202,7 @@ answered in the second `endAssignments()` stamped as the role's
 `date_end` (`UserUserGroup::scopeWithActiveAndActiveInFuture()` keeps a
 `date_end >=` now), and read "Reader" when it came a second later; the
 report's guard test fails 3 of 3 on `main` and passes with the fix.
-Issue report: [pkp-e2e#450](https://github.com/jardakotesovec/pkp-e2e/issues/450) ([docs/issues/U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md](../issues/U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md)).
+Issue report: [pkp-e2e#450](https://github.com/pkp/e2e/issues/450) ([docs/issues/U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md](../issues/U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — Live-probed 2026-09-30, all three apps: the list as note b
@@ -2232,7 +2232,7 @@ after a reload, the row read the role and 2027-06-01 and the menu offered
 menu's guard `user.groups.find(g => g.dateEnd === null)` (note c) counts
 a role not yet begun, while `removeUser()` ends only roles active now and
 answers `grid.user.userNoRoles` when there are none.
-Issue report: [pkp-e2e#456](https://github.com/jardakotesovec/pkp-e2e/issues/456) ([docs/issues/U53-A19-remove-user-upcoming-role-error.md](../issues/U53-A19-remove-user-upcoming-role-error.md)).
+Issue report: [pkp-e2e#456](https://github.com/pkp/e2e/issues/456) ([docs/issues/U53-A19-remove-user-upcoming-role-error.md](../issues/U53-A19-remove-user-upcoming-role-error.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — Live-probed 2026-09-30, OJS and OMP, two runs each, users
@@ -2256,14 +2256,14 @@ refusal is `UserGridHandler::mergeUsers()` answering 200
 acting Site Administrator `ADMINISTRATION_FULL` over the old account
 (note i), and the page shows nothing for that answer. Seen on `main`
 only.
-Issue report: [pkp-e2e#1052](https://github.com/jardakotesovec/pkp-e2e/issues/1052) ([docs/issues/U53-A21-merge-second-site-admin-hangs.md](../issues/U53-A21-merge-second-site-admin-hangs.md)).
+Issue report: [pkp-e2e#1052](https://github.com/pkp/e2e/issues/1052) ([docs/issues/U53-A21-merge-second-site-admin-hangs.md](../issues/U53-A21-merge-second-site-admin-hangs.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Seen 2026-09-04 (user-profile claim check K2), OPS French
 interface; the same raw moderator key shows on the preprint server's
 French "Editorial Masthead" (2026-09-24). Mechanism: note u; driven by
 td14. Live-probed 2026-09-25: note td14.
-Issue report: [pkp-e2e#360](https://github.com/jardakotesovec/pkp-e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
+Issue report: [pkp-e2e#360](https://github.com/pkp/e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
 
 ## Reference — entry points & surfaces
 

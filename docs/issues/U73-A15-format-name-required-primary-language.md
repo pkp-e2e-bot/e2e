@@ -10,7 +10,7 @@
   - 3.3: OMP (code; as on 3.4, through the 2023 backport `pkp/pkp-lib#8440`)
 - **Introduced** `pkp/pkp-lib#8554` for `pkp/pkp-lib#7369` · [7f4ef28995](https://github.com/pkp/pkp-lib/commit/7f4ef289950b6fd435b2d57d0b201c79cf8ab5d0) · 2023-01-20 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U73 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a15) · spec U72 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a10)
+- **Tracked in** spec U73 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a15) · spec U72 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -158,7 +158,7 @@ Mark the extra box required by the form's own required language rather
 than the press's primary one. `Form::fetch()` already passes the form's
 languages to the template (`formLocales`, `formLocale`), so it passes
 the required one beside them, and the template compares against that
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-name-required-primary-language/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-name-required-primary-language/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/form/Form.php
@@ -222,9 +222,9 @@ test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-name-required-primary-language/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-name-required-primary-language/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-name-required-primary-language/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-name-required-primary-language/lib.js),
   on an install freshly loaded from the default dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL):
   `node bin/probe.js omp shared/playwright/checks/issues/format-name-required-primary-language/walk.js`

@@ -10,7 +10,7 @@
   - 3.3: none (code; no COUNTER R5 reports)
 - **Introduced** `pkp/ojs#4137` and `pkp/ops#616` for `pkp/pkp-lib#8248` · [0a97d87ae2](https://github.com/pkp/ojs/commit/0a97d87ae249f4f88a7c236480cb561b6dae5631) · 2023-12-12 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U64 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a15)
+- **Tracked in** spec U64 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a15)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -40,7 +40,7 @@ file says that names are missing.
   SUSHI address instead, which journals and preprint servers both have
   for this report. It lists every author, but gives authors without an
   iD the iD of an author listed before them
-  ([U64 A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A16-sushi-ir-authors-share-orcid.md),
+  ([U64 A16](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A16-sushi-ir-authors-share-orcid.md),
   a separate fault). By hand, each work's public page lists all its
   authors.
 
@@ -130,7 +130,7 @@ The report:
    with "Start Date" 2026-07-01 and "End Date" 2026-09-30.
 6. Tick "Authors" under "Attributes To Show", press "Download" and open
    "counterReport.tsv". Its values are comma-separated despite the name
-   ([pkp-e2e#621](https://github.com/jardakotesovec/pkp-e2e/issues/621)).
+   ([pkp-e2e#621](https://github.com/pkp/e2e/issues/621)).
 7. On the journal, press "Edit" on "Journal Article Requests (IR_A1)",
    press "Download" and open the file.
 
@@ -193,7 +193,7 @@ Reach:
 - The SUSHI address's JSON (`IR::getReportItems()`) builds its own
   author list in a separate loop that keeps every author; its fault
   with the iDs is
-  [U64 A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A16-sushi-ir-authors-share-orcid.md)
+  [U64 A16](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A16-sushi-ir-authors-share-orcid.md)
   (code, and walked there).
 - OMP is not affected: its COUNTER reports are title and platform
   reports, with no item report and no author column. No other report
@@ -205,9 +205,9 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main`:
-[`fix-ojs.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-ir-authors-last-only/fix-ojs.diff)
+[`fix-ojs.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-ir-authors-last-only/fix-ojs.diff)
 and
-[`fix-ops.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-ir-authors-last-only/fix-ops.diff),
+[`fix-ops.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-ir-authors-last-only/fix-ops.diff),
 the same change in each app's `IR.php`, joining the authors with "; ".
 With it, the IR and IR_A1 files read "Alan
 Mwandenga(ORCID:https://orcid.org/0000-0002-1825-0097); Amina Mansour;
@@ -255,7 +255,7 @@ recommends at most three authors. Neither is taken here:
 
 **What goes with it:**
 
-- [U64 A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A16-sushi-ir-authors-share-orcid.md)
+- [U64 A16](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A16-sushi-ir-authors-share-orcid.md)
   is the JSON's fault in the same file, with a fix of its own; the two
   can go in one pull request.
 - Backport: `IR.php` is the same file on 3.5, so the diffs apply there
@@ -270,7 +270,7 @@ Small: three lines in each app's `IR.php`, no data repair, tried.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/counter-ir-authors-last-only/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-ir-authors-last-only/walk.js)
+  [`shared/playwright/checks/issues/counter-ir-authors-last-only/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-ir-authors-last-only/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,ops <walk.js>`
   (add `neighbour` for the fix's control). It ran on installs freshly

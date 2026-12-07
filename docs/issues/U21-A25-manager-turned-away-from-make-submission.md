@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11435`, a temporary workaround while `pkp/pkp-lib#10929` stays open · [24e9ca169e](https://github.com/pkp/pkp-lib/commit/24e9ca169e39b8edcabaf8ce80f84ee37f117aac) · 2025-05-28 · Taslan A. Graham (taslangraham); on `stable-3_5_0` `pkp/pkp-lib#11075`
 - **Upstream** `pkp/pkp-lib#10929` (open): a Production editor's refused file upload, and the decision still owed on how manager-level roles submit; it does not name this page
-- **Tracked in** spec U21 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a25)
+- **Tracked in** spec U21 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a25)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -152,7 +152,7 @@ Reach:
 - A site administrator takes the method's other branch, which lists their
   manager groups, so an administrator who is a manager gets the form
   (code).
-- A related report, [U21 A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A14-section-editor-submit-as-refused.md),
+- A related report, [U21 A14](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A14-section-editor-submit-as-refused.md),
   has the opposite symptom from the same line: a section editor who is
   also an author is offered a role the API refuses. Its fix adds a role
   filter to the same query and does not cover this one; the two compose.
@@ -163,7 +163,7 @@ Before the self-registration fallback, give a user who has no
 submission-stage group the manager groups they hold that have no stage
 rows at all, the role `PKPSubmissionController::add()` will submit them
 in. In `PKPSubmissionHandler::getSubmitUserGroups()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-turned-away-from-make-submission/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-turned-away-from-make-submission/fix.diff)):
 
 ```diff
 +        if ($userGroups->isEmpty()) {
@@ -203,7 +203,7 @@ Allowed".
 **Alternatives**
 
 - Give the manager role its stage rows (the
-  [U54 A2 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A2-manager-role-row-shows-no-stage.md)).
+  [U54 A2 report](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A2-manager-role-row-shows-no-stage.md)).
   That would also let the stock manager in, through the stage filter,
   but needs an upgrade migration.
 - Return every manager group, "Production editor" included. That lets a
@@ -228,7 +228,7 @@ decision first.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-turned-away-from-make-submission/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-turned-away-from-make-submission/walk.js),
   helpers in `lib.js` beside it. `MODE=walk` (default) takes the Steps;
   `MODE=nb` is the neighbour (the author roles closed as in step 2, then
   a newcomer registered on the "Register" page and `dbarnes` open "Make a

@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#429` for `pkp/pkp-lib#2708` · [dcd50306ed](https://github.com/pkp/omp/commit/dcd50306ed8546798992f81120a2774cdb917876) · 2017-08-14 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a3), together with [U70-A3-catalog-filter-order-reversed.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U70-A3-catalog-filter-order-reversed.md): both faults sit in OMP `CatalogListPanel::getConfig()` and can be fixed in one change, though each has its own cause and diff
+- **Tracked in** spec U70 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a3), together with [U70-A3-catalog-filter-order-reversed.md](https://github.com/pkp/e2e/blob/main/docs/issues/U70-A3-catalog-filter-order-reversed.md): both faults sit in OMP `CatalogListPanel::getConfig()` and can be fixed in one change, though each has its own cause and diff
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ Reach:
 Set the two values after `parent::getConfig()`, where the class sets its
 other values, and let ui-library take the direction as the string the
 endpoint expects
-([fix-press-order.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/fix-press-order.diff),
+([fix-press-order.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/fix-press-order.diff),
 OMP and ui-library):
 
 ```diff
@@ -194,7 +194,7 @@ Medium: two repositories, though each change is a few lines.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js)
+  [`shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js)
   (helpers in its `lib.js`), one walk for both A3 reports; these Steps
   are its steps 1 to 8, and it records each list's titles and each list
   request's `orderBy` and `orderDirection`. `MODE=neighbour` runs the

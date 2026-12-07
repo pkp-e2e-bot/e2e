@@ -10,7 +10,7 @@
   - 3.3: none (code; the links are made there and work there)
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U28 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a21)
+- **Tracked in** spec U28 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a21)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -193,7 +193,7 @@ Write each reviewer key straight into `invitations` as the pending
 invitation it was in 3.4: its `md5()` hash, which `getByKey()` already
 matches for these links, its own expiry, and status `PENDING`; skip the
 keys of reviews that are over. The whole
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-from-before-upgrade-opens-login/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-from-before-upgrade-opens-login/fix.diff):
 
 ```diff
 --- a/lib/pkp/classes/migration/upgrade/v3_5_0/I9197_MigrateAccessKeys.php
@@ -313,7 +313,7 @@ database holding a 3.4 key.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/reviewer-link-from-before-upgrade-opens-login/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-from-before-upgrade-opens-login/walk.js)
+  [`shared/playwright/checks/issues/reviewer-link-from-before-upgrade-opens-login/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-from-before-upgrade-opens-login/walk.js)
   with its `lib.js`, run with
   `PROBE_FEATURE=issues-u28r9 PROBE_AGENT=u28r9 node bin/probe.js all <script>`
   on the dataset fleets its header prepares. It takes steps 1–5 on the

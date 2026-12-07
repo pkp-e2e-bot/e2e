@@ -10,7 +10,7 @@
   - 3.3: none (code; the version number is a stored field there)
 - **Introduced** `pkp/pkp-lib#10810` for `pkp/pkp-lib#10669` (`pkp/pkp-lib#4860`) · [958592a159](https://github.com/pkp/pkp-lib/commit/958592a15966ca41ce8b02cfe655b74d7f554241) · 2025-05-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U49 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a17)
+- **Tracked in** spec U49 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a17)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,14 +161,14 @@ Reach:
 - The removed field is still read in two other places, each a separate
   fault with its own fix: OPS's `SendPostedAcknowledgement::handle()`
   chooses the authors' email by it (filed as
-  [U49 OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U49-OPS4-first-post-thanked-for-new-version.md)),
+  [U49 OPS4](https://github.com/pkp/e2e/blob/main/docs/issues/U49-OPS4-first-post-thanked-for-new-version.md)),
   and OJS's `APP\submission\maps\Schema::getPropertyIssueToBePublished()`
   sorts scheduled versions by it, which no longer orders them (code).
 
 ## Proposed fix
 
 Drop `version` from the shared schema's `required` list
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-new-version-version-field-required/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-new-version-version-field-required/fix.diff)):
 
 ```diff
  	"required": [
@@ -222,7 +222,7 @@ Small: one line in the shared schema, one in an existing test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-new-version-version-field-required/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-new-version-version-field-required/walk.js)
   with `lib.js` beside it, run on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 300c68e, 2026-10-22):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js <app|all> shared/playwright/checks/issues/api-new-version-version-field-required/walk.js [steps|neighbour]`.

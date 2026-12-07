@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Invite to a role")
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-02); a comment on `pkp/pkp-lib#12608` (closed) reports the 404 for a reviewer's link after a reminder and is answered as a design decision (Evidence)
-- **Tracked in** spec U06 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a3) · spec U28 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a9)
+- **Tracked in** spec U06 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a3) · spec U28 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,10 +165,10 @@ Reach:
 - A reviewer's access link is also replaced when it should not be:
   by a request to the same reviewer on another submission of the
   journal
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U28-A9-reviewer-link-dead-after-second-request.md),
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U28-A9-reviewer-link-dead-after-second-request.md),
   `pkp/pkp-lib#11154`), and by opening the "Send Reminder" window
   without sending
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U28-A9-reminder-window-kills-reviewer-link.md)).
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U28-A9-reminder-window-kills-reviewer-link.md)).
   Those are faults of their own and not this report's. With this
   report's fix in, such a wrongly withdrawn link shows "Invitation
   Unavailable" instead of a 404, which looks deliberate. So both still
@@ -184,7 +184,7 @@ Reach:
 
 In `Invitation::invite()`, cancel the earlier invitations instead of
 deleting them
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/replaced-invitation-links-not-found/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/replaced-invitation-links-not-found/fix.diff)):
 
 ```diff
 -        InvitationModel::byStatus(InvitationStatus::PENDING)
@@ -288,19 +288,19 @@ part, still within a couple of hours.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/replaced-invitation-links-not-found/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/replaced-invitation-links-not-found/walk.js)
   takes the Steps, plus the cancelled control, on OJS, OMP and OPS. Its
   helpers are in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/replaced-invitation-links-not-found/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/replaced-invitation-links-not-found/lib.js),
   and it sends invitations through
-  [invitation-sent-promises-decision-updates/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-sent-promises-decision-updates/lib.js).
+  [invitation-sent-promises-decision-updates/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-sent-promises-decision-updates/lib.js).
   Run it as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/replaced-invitation-links-not-found/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). With
   `WALK_MODE=neighbour` it runs only the two further checks of the
   Proposed fix.
 - The reviewer-link reach was walked by
-  [reminder-window-kills-reviewer-link/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reminder-window-kills-reviewer-link/walk.js)
+  [reminder-window-kills-reviewer-link/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reminder-window-kills-reviewer-link/walk.js)
   on OJS and OMP (a preprint server has no review), run the same way:
   its last step opens a request email's link after a reminder was sent.
 - No request failed on the server and no page script failed in any

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10810` and `pkp/ops#971` for `pkp/pkp-lib#10669` · [958592a159](https://github.com/pkp/pkp-lib/commit/958592a15966ca41ce8b02cfe655b74d7f554241) · 2025-05-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U49 [OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops4)
+- **Tracked in** spec U49 [OPS4](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -142,7 +142,7 @@ Decide "first post" the way `PKP\publication\Repository::publish()`
 already does for the activity log entry ("The submission was posted." or
 "A new version was posted."): by the number of the submission's
 publications
-([fix-first-post.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/fix-first-post.diff)):
+([fix-first-post.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/fix-first-post.diff)):
 
 ```diff
 -        $mailableClass = $event->publication->getData('version') == 1
@@ -204,9 +204,9 @@ fix.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/lib.js))
   takes steps 1–4 and reads the mailbox, keeping only messages that link
   to the install walked; its `nb` mode takes steps 5–8. On an install
   freshly loaded from the default dataset:

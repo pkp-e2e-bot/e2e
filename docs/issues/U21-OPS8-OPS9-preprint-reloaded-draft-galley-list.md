@@ -11,7 +11,7 @@
   - 3.3: none (code; older form-by-form wizard)
 - **Introduced** issue `pkp/pkp-lib#13003`, in commits from PR `pkp/pkp-lib#13179` pushed straight to main · [c6babb5dbe](https://github.com/pkp/pkp-lib/commit/c6babb5dbecf73a7528c8ef3bad1761bcc7f5987) · 2026-08-27 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [OPS8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#ops8), [OPS9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#ops9)
+- **Tracked in** spec U21 [OPS8](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops8), [OPS9](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -195,7 +195,7 @@ Proposed: add `->values()` where the handler writes the state.
          ]);
 ```
 
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-reloaded-draft-galley-list/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-reloaded-draft-galley-list/fix.diff),
 OPS only.) The other page states and list panels built from a
 `getMany()` collection already do this: `PKPSubmissionHandler`'s
 submission files, the publication schema map's galleys, and the
@@ -238,8 +238,8 @@ Small: one line in OPS's wizard handler, and an e2e check.
 ## Evidence
 
 - Script that takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-reloaded-draft-galley-list/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-reloaded-draft-galley-list/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-reloaded-draft-galley-list/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-reloaded-draft-galley-list/lib.js),
   run on an install loaded from the default dataset:
   `node bin/probe.js ops shared/playwright/checks/issues/preprint-reloaded-draft-galley-list/walk.js`.
   It ends with the draft-without-galley check.

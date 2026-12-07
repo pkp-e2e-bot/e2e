@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Current Roles" line, the older users grid)
 - **Introduced** `pkp/ui-library#515` for `pkp/pkp-lib#9658` · [888feebd07](https://github.com/pkp/ui-library/commit/888feebd07da305d8f55e6db19e70e48c9bfedbb) · 2025-02-14 · Ipula Indeewara (ipula)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a6)
+- **Tracked in** spec U53 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -118,7 +118,7 @@ Reach:
 
 Filter the line with the rule the list's cells use, and drop the stray
 space in the English text
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/fix.diff),
 against the app root; inside ui-library apply it with `git apply -p3`):
 
 ```diff
@@ -174,9 +174,9 @@ the English text.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/lib.js))
   takes the Steps on each app, and with the argument `neighbour` the
   second check named under the fix. On an install freshly loaded from
   the default dataset:

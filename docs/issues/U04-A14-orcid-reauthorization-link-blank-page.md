@@ -11,7 +11,7 @@
   - 3.3: none (code; the ORCID Profile plugin sends no re-authorization email)
 - **Introduced** `pkp/pkp-lib#10872` for `pkp/pkp-lib#10819` · [5fafc6ffbb](https://github.com/pkp/pkp-lib/commit/5fafc6ffbb5412b47dfeda38706faedb468e76ca) · 2025-01-23 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-07)
-- **Tracked in** spec U04 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a14)
+- **Tracked in** spec U04 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a14)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -199,7 +199,7 @@ Make `updateScope()` find the author the way the link names them, stop
 at "no author" or "denied" as `verify()` does, and let the deposit take
 the author's own publication instead of a request parameter only one
 of the two links carries
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-reauthorization-link-blank-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-reauthorization-link-blank-page/fix.diff)):
 
 ```diff
 --- a/lib/pkp/pages/orcid/OrcidHandler.php
@@ -323,10 +323,10 @@ that needs a context, a published work and a stored token.
 ## Evidence
 
 - Kept script:
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-reauthorization-link-blank-page/walk.js)
-  with [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-reauthorization-link-blank-page/lib.js)
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-reauthorization-link-blank-page/walk.js)
+  with [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-reauthorization-link-blank-page/lib.js)
   beside it (and `setOrcidMember()` from
-  [`../publish-without-issue-orcid-contributor-error/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/lib.js)),
+  [`../publish-without-issue-orcid-contributor-error/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/lib.js)),
   on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-reauthorization-link-blank-page/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It takes the Steps,

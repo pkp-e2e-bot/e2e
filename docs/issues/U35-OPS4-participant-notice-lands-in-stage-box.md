@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#467` for `pkp/pkp-lib#10701` · [d61faa2b2e](https://github.com/pkp/ui-library/commit/d61faa2b2eb6c1fd712da91e5728778d718c9223) · 2024-12-16 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#ops4)
+- **Tracked in** spec U35 [OPS4](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#ops4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -199,7 +199,7 @@ Reach:
 
 Give the data-change callback the condition the mount-time `watch`
 already has, so a stage without notices of its own never asks.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/participant-notice-lands-in-stage-box/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/participant-notice-lands-in-stage-box/fix.diff)
 (its paths start at an app's root, `lib/ui-library/src/…`; in a
 ui-library checkout apply it with `patch -p3`):
 
@@ -250,7 +250,7 @@ Small: one condition in one component, with an e2e scenario.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/participant-notice-lands-in-stage-box/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/participant-notice-lands-in-stage-box/walk.js)
   takes the steps on OPS and the control on OJS and OMP. After each
   action it reads the top right, the stage's box and the page's own
   `fetchNotification` requests (who sent each, in which order, the

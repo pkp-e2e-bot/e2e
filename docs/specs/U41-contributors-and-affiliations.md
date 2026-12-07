@@ -1381,7 +1381,7 @@ a link with no name, with nothing to say what it leads to.
 
 Usually the organisation's name is printed beside the logo, so only the
 link's purpose is hidden. When the organisation was saved without a name
-(pkp-e2e [#754](https://github.com/jardakotesovec/pkp-e2e/issues/754)),
+(pkp-e2e [#754](https://github.com/pkp/e2e/issues/754)),
 the logo stands alone, and a screen-reader user meets only this unnamed
 link.
 
@@ -2825,8 +2825,8 @@ wizard's "Review" step read "Contributors Edit Ada Author Primary
 Contact Author Wendy Wizard Author", Wendy Wizard holding "Wizard
 Institute" in her "Edit" window; the workflow and wizard rows' subtitle
 line was present and empty for every affiliated contributor.
-Issue report: [pkp-e2e#756](https://github.com/jardakotesovec/pkp-e2e/issues/756) ([docs/issues/U41-A1-contributor-rows-no-affiliation.md](../issues/U41-A1-contributor-rows-no-affiliation.md)).
-Issue report: [pkp-e2e#758](https://github.com/jardakotesovec/pkp-e2e/issues/758) ([docs/issues/U41-A1-book-page-long-credits-dangling-comma.md](../issues/U41-A1-book-page-long-credits-dangling-comma.md)).
+Issue report: [pkp-e2e#756](https://github.com/pkp/e2e/issues/756) ([docs/issues/U41-A1-contributor-rows-no-affiliation.md](../issues/U41-A1-contributor-rows-no-affiliation.md)).
+Issue report: [pkp-e2e#758](https://github.com/pkp/e2e/issues/758) ([docs/issues/U41-A1-book-page-long-credits-dangling-comma.md](../issues/U41-A1-book-page-long-credits-dangling-comma.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2 — A2 evidence.** `PKP\author\DAO::delete()` sets
@@ -2856,7 +2856,7 @@ Live-probed 2026-08-28 cross-app: the unticked contributor showed in
 OJS's issue TOC and search and OPS's archive and search, was dropped
 from OMP's catalog listing, and was credited on every landing page
 (see fn h).
-Issue report: [pkp-e2e#753](https://github.com/jardakotesovec/pkp-e2e/issues/753) ([docs/issues/U41-A3-publication-lists-tick-ignored.md](../issues/U41-A3-publication-lists-tick-ignored.md)). The team's copy for OPS is `pkp/pkp-lib#13775` (2026-11-10).
+Issue report: [pkp-e2e#753](https://github.com/pkp/e2e/issues/753) ([docs/issues/U41-A3-publication-lists-tick-ignored.md](../issues/U41-A3-publication-lists-tick-ignored.md)). The team's copy for OPS is `pkp/pkp-lib#13775` (2026-11-10).
 
 <a id="fn-f-a4"></a>
 **f-a4 — A4 evidence.** `author.json` `rorId`: `[nullable]` only — no
@@ -2899,7 +2899,7 @@ the same day (Rule 16): the name comes only from the install's copy
 monthly (fn k), so a connected install shows the name once the copy
 gains the institution; on a server that never reaches the registry the
 copy stays empty.
-Issue report: [pkp-e2e#754](https://github.com/jardakotesovec/pkp-e2e/issues/754) ([docs/issues/U41-A5-registry-pick-saves-nameless.md](../issues/U41-A5-registry-pick-saves-nameless.md)), shared with [Funding A3](U43-funding.md#a3).
+Issue report: [pkp-e2e#754](https://github.com/pkp/e2e/issues/754) ([docs/issues/U41-A5-registry-pick-saves-nameless.md](../issues/U41-A5-registry-pick-saves-nameless.md)), shared with [Funding A3](U43-funding.md#a3).
 
 <a id="fn-f-a6"></a>
 **f-a6 — A6 evidence.** The badge and "Set Primary Contact" render in
@@ -2924,7 +2924,7 @@ one button "Go to Affiliations: [object Object]", beside "Jump to next
 error", while the field showed the message. The second way to the same
 button, an institution named in a language since unticked under
 "Metadata" (walked 2026-10-08), is f-a28.
-Issue report: [pkp-e2e#759](https://github.com/jardakotesovec/pkp-e2e/issues/759) ([docs/issues/U41-A7-affiliation-error-list-object-object.md](../issues/U41-A7-affiliation-error-list-object-object.md)).
+Issue report: [pkp-e2e#759](https://github.com/pkp/e2e/issues/759) ([docs/issues/U41-A7-affiliation-error-list-object-object.md](../issues/U41-A7-affiliation-error-list-object-object.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8 — A8 evidence.** Live-probed 2026-08-28 (OJS; shared field):
@@ -2947,7 +2947,7 @@ published; on the article page, OMP's book page (a three-contributor
 book) and the preprint page, both logo links had an empty accessible
 name (3.5: the affiliation only; it has no funders). OMP's book page
 with five or more contributors prints names only, with no link (OMP1).
-Issue report: [pkp-e2e#763](https://github.com/jardakotesovec/pkp-e2e/issues/763) ([docs/issues/U41-A9-ror-logo-link-unnamed.md](../issues/U41-A9-ror-logo-link-unnamed.md)).
+Issue report: [pkp-e2e#763](https://github.com/pkp/e2e/issues/763) ([docs/issues/U41-A9-ror-logo-link-unnamed.md](../issues/U41-A9-ror-logo-link-unnamed.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10 — A10 evidence.** Live-probed 2026-08-28 (OJS; shared
@@ -2956,7 +2956,7 @@ name concatenates both languages' labels ("Type the institution name
 in English Type the institution name in French (Canada)") and the FR
 box has no accessible name — the same shared-component defect the
 Funding list's typed-name boxes show.
-Issue report: [pkp-e2e#755](https://github.com/jardakotesovec/pkp-e2e/issues/755) ([docs/issues/U41-A10-name-boxes-labels-run-together.md](../issues/U41-A10-name-boxes-labels-run-together.md)), shared with [Funding A5](U43-funding.md#a5).
+Issue report: [pkp-e2e#755](https://github.com/pkp/e2e/issues/755) ([docs/issues/U41-A10-name-boxes-labels-run-together.md](../issues/U41-A10-name-boxes-labels-run-together.md)), shared with [Funding A5](U43-funding.md#a5).
 
 <a id="fn-f-a11"></a>
 **f-a11 — A11 evidence.** Probed 2026-08-28 (OJS) with SIMULATED
@@ -2984,7 +2984,7 @@ until "TRANSLATOR" was typed, then "Role Deleted". pkp-lib
 understand the consequences, delete this role") for this button, and
 nothing reads it; `common.delete` ("Delete") is the report's
 alternative.
-Issue report: [pkp-e2e#761](https://github.com/jardakotesovec/pkp-e2e/issues/761) ([docs/issues/U41-A12-delete-role-button-label-sentence.md](../issues/U41-A12-delete-role-button-label-sentence.md)).
+Issue report: [pkp-e2e#761](https://github.com/pkp/e2e/issues/761) ([docs/issues/U41-A12-delete-role-button-label-sentence.md](../issues/U41-A12-delete-role-button-label-sentence.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13 — A13 evidence.** Live-probed 2026-08-28 (OJS scratch journal,
@@ -3018,7 +3018,7 @@ contributor role per user group holding the Author role in each
 context (Author → AUTHOR, Translator → TRANSLATOR, Chapter Author →
 AUTHOR, Volume editor → EDITOR), and a preprint server's only such
 group is "Author".
-Issue report: [pkp-e2e#752](https://github.com/jardakotesovec/pkp-e2e/issues/752) ([docs/issues/U41-A14-one-role-journal-contributor-save-fails.md](../issues/U41-A14-one-role-journal-contributor-save-fails.md)).
+Issue report: [pkp-e2e#752](https://github.com/pkp/e2e/issues/752) ([docs/issues/U41-A14-one-role-journal-contributor-save-fails.md](../issues/U41-A14-one-role-journal-contributor-save-fails.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16 — A16 evidence.** `Repository::newAuthorFromUser()` copies the
@@ -3107,7 +3107,7 @@ holds French text saves; the dataset has none). On OJS, as the Section
 Editor, an add that got an Organization Name typed under "Organization
 or group" before switching back to "Person" saved.
 Upstream: fixed in PR `pkp/pkp-lib#13879` (round 3, `8f429d1760`, issue `pkp/pkp-lib#13877`), walked fixed at that head on OJS, OMP and OPS with the kept script (PR review, 2026-11-25; companion `13877-main` retires A20 at the merge).
-Issue report: [pkp-e2e#751](https://github.com/jardakotesovec/pkp-e2e/issues/751) ([docs/issues/U41-A20-add-contributor-refused-hidden-fields.md](../issues/U41-A20-add-contributor-refused-hidden-fields.md)).
+Issue report: [pkp-e2e#751](https://github.com/pkp/e2e/issues/751) ([docs/issues/U41-A20-add-contributor-refused-hidden-fields.md](../issues/U41-A20-add-contributor-refused-hidden-fields.md)).
 
 <a id="fn-f-a21"></a>
 **f-a21 — A21 evidence.** Live-probed 2026-09-29 (OJS, OMP, OPS; two
@@ -3157,7 +3157,7 @@ that object (`field[prop][localeKey] = value`); the row prints
 "Contributor Roles and Type"), the date read from the checkout's
 history.
 Re-walked 2026-10-03 with the same `reach.js` on OJS, OMP and OPS `main` (dataset fleet 3): the row read "Translator Draft" after "Close", the reopened box the same, and the unchanged "Save" stored it (200, kept after a reload).
-Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a23"></a>
 **f-a23 — A23 evidence.** Live-probed 2026-09-29 (OJS, two runs,
@@ -3223,7 +3223,7 @@ an error, with no transaction around the two; `editContributor()`
 validates the affiliations before `Repo::author()->edit()`. A14's
 role-less contributors come from the same early insert (f-a14).
 `stable-3_5_0` not driven.
-Issue report: [pkp-e2e#954](https://github.com/jardakotesovec/pkp-e2e/issues/954) ([docs/issues/U41-A24-refused-add-contributor-saved-twice.md](../issues/U41-A24-refused-add-contributor-saved-twice.md)).
+Issue report: [pkp-e2e#954](https://github.com/pkp/e2e/issues/954) ([docs/issues/U41-A24-refused-add-contributor-saved-twice.md](../issues/U41-A24-refused-add-contributor-saved-twice.md)).
 
 <a id="fn-f-a25"></a>
 **f-a25 — A25 evidence.** Live-probed 2026-10-07 (Fields "CRediT roles
@@ -3252,7 +3252,7 @@ per-row `formId`, so every row gets the same ids, as A10's name boxes
 do (f-a10); A10's issue report names this component in its Reach, read
 in the code and left out of its fix. `main` only: `stable-3_5_0` has no
 CRediT roles (f-a23).
-Issue report: [pkp-e2e#955](https://github.com/jardakotesovec/pkp-e2e/issues/955) ([docs/issues/U41-A25-credit-role-rows-labels-first-row.md](../issues/U41-A25-credit-role-rows-labels-first-row.md)).
+Issue report: [pkp-e2e#955](https://github.com/pkp/e2e/issues/955) ([docs/issues/U41-A25-credit-role-rows-labels-first-row.md](../issues/U41-A25-credit-role-rows-labels-first-row.md)).
 
 <a id="fn-f-a26"></a>
 **f-a26 — A26 evidence.** Live-probed 2026-10-07 (Rule 14; Fields
@@ -3305,7 +3305,7 @@ added on OJS r2 (registry variant) and OMP r1. Each page's four reads
 agreed. The issue report's walk on PKP's default test dataset
 (three contributors on a journal, four on a press or a preprint server)
 showed the reversal in both runs, on every load.
-Issue report: [pkp-e2e#956](https://github.com/jardakotesovec/pkp-e2e/issues/956) ([docs/issues/U41-A26-affiliations-print-out-of-order.md](../issues/U41-A26-affiliations-print-out-of-order.md)).
+Issue report: [pkp-e2e#956](https://github.com/pkp/e2e/issues/956) ([docs/issues/U41-A26-affiliations-print-out-of-order.md](../issues/U41-A26-affiliations-print-out-of-order.md)).
 
 <a id="fn-f-a27"></a>
 **f-a27 — A27 evidence.** Live-probed 2026-10-07 (Rule 14; the OJS
@@ -3320,7 +3320,7 @@ template line of its own between the entries, outside any `{strip}`, so
 the line break before it shows as a space; the contributor-role loop
 under it wraps the same separator in `{strip}`. `stable-3_5_0`'s
 article template has the same loop (code read, not driven).
-Issue report: [pkp-e2e#957](https://github.com/jardakotesovec/pkp-e2e/issues/957) ([docs/issues/U41-A27-affiliations-space-before-comma.md](../issues/U41-A27-affiliations-space-before-comma.md)). The team's copy for OPS is `pkp/pkp-lib#13775` (2026-11-10).
+Issue report: [pkp-e2e#957](https://github.com/pkp/e2e/issues/957) ([docs/issues/U41-A27-affiliations-space-before-comma.md](../issues/U41-A27-affiliations-space-before-comma.md)). The team's copy for OPS is `pkp/pkp-lib#13775` (2026-11-10).
 
 <a id="fn-f-a28"></a>
 **f-a28 — A28 evidence.** Live-probed 2026-10-08 (Fields
@@ -3363,7 +3363,7 @@ ticking the language again), the submission wizard's step, a second
 "Save", and whether "Save" is disabled after the refusal. A7's report
 names this refusal as a fault of its own that its fix does not cover
 (counted there it would rate medium); no issue report covers it yet.
-Issue report: [pkp-e2e#953](https://github.com/jardakotesovec/pkp-e2e/issues/953) ([docs/issues/U41-A28-affiliation-dropped-language-save-refused.md](../issues/U41-A28-affiliation-dropped-language-save-refused.md)).
+Issue report: [pkp-e2e#953](https://github.com/pkp/e2e/issues/953) ([docs/issues/U41-A28-affiliation-dropped-language-save-refused.md](../issues/U41-A28-affiliation-dropped-language-save-refused.md)).
 
 <a id="fn-f-a29"></a>
 **f-a29 — A29 evidence.** Live-probed 2026-10-15 (Fields "CRediT roles
@@ -3387,7 +3387,7 @@ fields left out (the record sent back as it is read fails: A32), plus
   curation and Software kept their old degrees (none, `SUPPORTING`).
 - Conceptualization alone with the lower-case `"lead"`: 500; Data
   curation and Software were gone, Conceptualization still `EQUAL`.
-Issue report: [pkp-e2e#978](https://github.com/jardakotesovec/pkp-e2e/issues/978) ([docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md](../issues/U41-A29-contributor-unknown-credit-degree-server-error.md)).
+Issue report: [pkp-e2e#978](https://github.com/pkp/e2e/issues/978) ([docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md](../issues/U41-A29-contributor-unknown-credit-degree-server-error.md)).
 
 Three server errors per run. The form itself sends `""` for an empty
 "Degree", which saves (fn c). Mechanism: `schemas/author.json` types
@@ -3426,7 +3426,7 @@ must be of type array|object, null given` in
 issue report's "A neighbouring gap" bullet records the loss on OJS
 together with A31's
 ([docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md](../issues/U41-A29-contributor-unknown-credit-degree-server-error.md)).
-Issue report: [pkp-e2e#1042](https://github.com/jardakotesovec/pkp-e2e/issues/1042) ([docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md](../issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
+Issue report: [pkp-e2e#1042](https://github.com/pkp/e2e/issues/1042) ([docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md](../issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
 
 <a id="fn-f-a31"></a>
 **f-a31 — A31 evidence.** Live-probed 2026-10-19 (fn o): on `main`,
@@ -3508,7 +3508,7 @@ country, the list row still "Anonymous Author …", and its "Edit" after
 a reload showed Email and Country empty; the same edit naming
 `ANONYMOUS` saved "Germany" and kept "wipeanon@example.test". Kept
 script `shared/playwright/checks/U41/S11972/s11972.js` (part `api`).
-Issue report: [pkp-e2e#1043](https://github.com/jardakotesovec/pkp-e2e/issues/1043) ([docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md](../issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)).
+Issue report: [pkp-e2e#1043](https://github.com/pkp/e2e/issues/1043) ([docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md](../issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)).
 
 <a id="fn-f-a32"></a>
 **f-a32 — A32 evidence.** Live-probed 2026-10-19 (fn o), two runs per
@@ -3527,8 +3527,8 @@ affiliation kept with its id. `stable-3_5_0`: the body as read answered
 `"isVolumeEditor":["This field must be true or false."]` on OMP; without
 those keys, 200 and nothing lost. One server error per `main` run, none
 on 3.5.
-Issue report: [pkp-e2e#1044](https://github.com/jardakotesovec/pkp-e2e/issues/1044) ([docs/issues/U41-A32-api-contributor-roles-as-read-server-error.md](../issues/U41-A32-api-contributor-roles-as-read-server-error.md)).
-Issue report: [pkp-e2e#1045](https://github.com/jardakotesovec/pkp-e2e/issues/1045) ([docs/issues/U41-A32-api-contributor-read-empty-flags-refused.md](../issues/U41-A32-api-contributor-read-empty-flags-refused.md)).
+Issue report: [pkp-e2e#1044](https://github.com/pkp/e2e/issues/1044) ([docs/issues/U41-A32-api-contributor-roles-as-read-server-error.md](../issues/U41-A32-api-contributor-roles-as-read-server-error.md)).
+Issue report: [pkp-e2e#1045](https://github.com/pkp/e2e/issues/1045) ([docs/issues/U41-A32-api-contributor-read-empty-flags-refused.md](../issues/U41-A32-api-contributor-read-empty-flags-refused.md)).
 
 <a id="fn-f-a33"></a>
 **f-a33 — A33 evidence.** Live-probed 2026-10-29 (fn o for the
@@ -3561,7 +3561,7 @@ fix, `Rule::in(ContributorType::getTypes())` in
 written. A31's fix (the stored type when none is sent) does not reach
 it, since the type is sent. Kept script
 `shared/playwright/checks/U41/H29/h29.js` (steps N4, N4b).
-Issue report: [pkp-e2e#978](https://github.com/jardakotesovec/pkp-e2e/issues/978) ([docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md](../issues/U41-A29-contributor-unknown-credit-degree-server-error.md)), A29's report.
+Issue report: [pkp-e2e#978](https://github.com/pkp/e2e/issues/978) ([docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md](../issues/U41-A29-contributor-unknown-credit-degree-server-error.md)), A29's report.
 
 <a id="fn-f-omp1"></a>
 **f-omp1 — OMP1 evidence.** OMP
@@ -3609,7 +3609,7 @@ empty save's error list, read in the accessibility tree, held the button
 `Go to Competing interests <a target="_new" class="action" href="{$competingInterestGuidelinesUrl}">CI Policy</a>: This field is required.`
 beside "Jump to next error"; on OJS and OMP it read "Go to Competing
 Interests: This field is required.".
-Issue report: [pkp-e2e#765](https://github.com/jardakotesovec/pkp-e2e/issues/765) ([docs/issues/U41-OPS2-competing-interests-label-raw-markup.md](../issues/U41-OPS2-competing-interests-label-raw-markup.md)).
+Issue report: [pkp-e2e#765](https://github.com/pkp/e2e/issues/765) ([docs/issues/U41-OPS2-competing-interests-label-raw-markup.md](../issues/U41-OPS2-competing-interests-label-raw-markup.md)).
 
 ## Reference — entry points & surfaces
 

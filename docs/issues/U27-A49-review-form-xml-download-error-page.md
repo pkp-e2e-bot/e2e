@@ -10,7 +10,7 @@
   - 3.3: none (code; no review download)
 - **Introduced** `pkp/pkp-lib#10226` for `pkp/pkp-lib#9873` · [d5d08a789a](https://github.com/pkp/pkp-lib/commit/d5d08a789a7d2a1b0defe13e643c500b828409b8) · 2024-07-01 · RobA (MrRob100)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** U27 [A49](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a49)
+- **Tracked in** U27 [A49](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a49)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ Reach:
 
 Write the XML through the file manager, as `generatePDF()` does for the
 PDF, so the folder is created when missing
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-xml-download-error-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-xml-download-error-page/fix.diff)):
 
 ```diff
          $fileManager = new TemporaryFileManager();
@@ -228,7 +228,7 @@ a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-xml-download-error-page/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-xml-download-error-page/walk.js).
   It takes steps 1–7 on an install freshly loaded with the default
   dataset, and reads the files folder for `temp` before and after
   each press. Run it with

@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks)
 - **Introduced** `pkp/pkp-lib#12451` for `pkp/pkp-lib#12248` · [be9d75f5c5](https://github.com/pkp/pkp-lib/commit/be9d75f5c5825732c927187083c0c94c0ca8df21) · committed 2026-03-14, merged 2026-03-15 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a10)
+- **Tracked in** spec U37 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -115,7 +115,7 @@ Reach:
 Give the task's due date a message of its own, beside the other task
 validation texts in pkp-lib's `locale/en/submission.po`, and point the
 mapping at it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/past-due-date-start-date-text/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/past-due-date-start-date-text/fix.diff)):
 
 ```diff
 --- a/lib/pkp/api/v1/submissions/tasks/formRequests/EditTask.php
@@ -175,7 +175,7 @@ wording is a proposal.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/past-due-date-start-date-text/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/past-due-date-start-date-text/walk.js)
   takes steps 1–4 and the control on each app. Run it on an install
   freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/past-due-date-start-date-text/walk.js`.

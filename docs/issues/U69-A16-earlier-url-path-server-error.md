@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** a pkp/pkp-lib commit without a PR · [bee9547b49](https://github.com/pkp/pkp-lib/commit/bee9547b491353e92e53e5ed2da2d197a24be972) · 2024-06-26 · Alec Smecher (asmecher), for all three symptoms
 - **Upstream** none found (2026-10-01; for the HTML file's links, 2026-10-13)
-- **Tracked in** spec U69 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a16); spec U69 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a25); spec U50 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a14)
+- **Tracked in** spec U69 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a16); spec U69 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a25); spec U50 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a14)
 - **Checked** 2026-10-01, and 2026-10-13 for the HTML file's links, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -84,9 +84,9 @@ Preconditions:
   loaded: published book 5, "Bomb Canada and Other Unkind Remarks in
   the American Media", and "HTML Monograph File" on, as the dataset has
   it. The dataset has no HTML book file, so steps 12 to 17 add one,
-  [`u69h13n-links.html`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/u69h13n-links.html),
+  [`u69h13n-links.html`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/u69h13n-links.html),
   with the figure it embeds,
-  [`u69h13n-figure.png`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/u69h13n-figure.png)
+  [`u69h13n-figure.png`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/u69h13n-figure.png)
   (any PNG serves). Its body holds the lines below. The attributes must
   be in double quotes: the app rewrites only `omp://` addresses written
   that way.
@@ -193,7 +193,7 @@ Control: on the same install, steps 12 to 21 again (signed in as
 `dbarnes` at step 12), with a format "HTML u69h13n press" and a file
 whose only link is `omp://press`, with the same placeholder line and no
 figure
-([`u69h13n-press.html`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/u69h13n-press.html)). Its last line reads "Published by Public Knowledge Press.", its
+([`u69h13n-press.html`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/u69h13n-press.html)). Its last line reads "Published by Public Knowledge Press.", its
 link points to the press's home address, and pressing it opens "Public
 Knowledge Press".
 
@@ -312,8 +312,8 @@ Reach:
 
 Recommended: pass a list in the three callers, and correct
 `redirect()`'s docblock
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/earlier-url-path-server-error/fix-omp.diff),
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/earlier-url-path-server-error/fix-ojs.diff);
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/earlier-url-path-server-error/fix-omp.diff),
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/earlier-url-path-server-error/fix-ojs.diff);
 each carries the same pkp-lib docblock line).
 
 ```php
@@ -392,7 +392,7 @@ the pattern its siblings use, and no data needs repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/earlier-url-path-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/earlier-url-path-server-error/walk.js)
   takes the Steps on OMP and OJS, on an install freshly loaded from the
   default dataset, then the controls, the neighbour checks and one more
   version with the URL Path cleared:
@@ -400,7 +400,7 @@ the pattern its siblings use, and no data needs repair.
   The fix was tried with `node bin/try-fix.js apply …/fix-omp.diff omp`
   and `… apply …/fix-ojs.diff ojs`, the same script, then `revert`.
 - Kept script for the HTML file's steps (12 to 21, U69 A25):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-file-omp-links-dead/walk.js)
   with its three files beside it, on OMP:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/html-file-omp-links-dead/walk.js`
   (`MODE=steps` the steps alone, `MODE=nb` the control alone; the

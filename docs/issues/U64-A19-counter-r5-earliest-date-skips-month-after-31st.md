@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Counter R5" page)
 - **Introduced** `pkp/pkp-lib#8109` for `pkp/pkp-lib#6782` · [28b366b248](https://github.com/pkp/pkp-lib/commit/28b366b2487b9b293e1b820048e7fb2f67ca9038) · merged 2022-07-23 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-11-02)
-- **Tracked in** spec U64 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a19)
+- **Tracked in** spec U64 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a19)
 - **Checked** 2026-11-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Reach (all checked in the code):
 - The form's "Download": `PKPStatsSushiController::_validateUserInput()`
   refuses an earlier "Start Date" (`after_or_equal`). The message is
   the one with a raw key that
-  [U64 A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A3-counter-report-date-refusal-raw-code.md)
+  [U64 A3](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A3-counter-report-date-refusal-raw-code.md)
   reports.
 - The SUSHI address: `CounterR5Report::checkDate()` adds warning 3032
   ("Usage No Longer Available for Requested Dates") and moves
@@ -149,7 +149,7 @@ Reach (all checked in the code):
 
 Compute the month from its first day, with the relative format
 "first day of next month", which never overflows
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-r5-earliest-date-skips-month-after-31st/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-r5-earliest-date-skips-month-after-31st/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/sushi/CounterR5Report.php
@@ -208,7 +208,7 @@ Small: one line in one method, and a unit test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-r5-earliest-date-skips-month-after-31st/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-r5-earliest-date-skips-month-after-31st/walk.js)
   takes steps 1–5 and the control on each app. Run it on an install
   freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/counter-r5-earliest-date-skips-month-after-31st/walk.js`
@@ -229,7 +229,7 @@ Small: one line in one method, and a unit test.
   shared/playwright/checks/issues/counter-r5-earliest-date-skips-month-after-31st/fix.diff ojs omp ops`,
   the script again on freshly loaded fleets, then `revert`.
 - First seen in pkp-e2e's nightly run
-  [41164101437](https://github.com/jardakotesovec/pkp-e2e/actions/runs/41164101437)
+  [41164101437](https://github.com/pkp/e2e/actions/runs/41164101437)
   on 2026-10-31, U64 S8 on all three apps, first try and retry: a
   journal whose only article was published that day was offered
   `begin_date` 2026-12-01, not 2026-11-01.

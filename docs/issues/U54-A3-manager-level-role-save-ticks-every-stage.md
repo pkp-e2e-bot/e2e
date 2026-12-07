@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3018` for `pkp/pkp-lib#2849` · [60858b8df8](https://github.com/pkp/pkp-lib/commit/60858b8df8161876cb774fa425e9c94518557927) · 2017-11-04 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found for this fault (2026-10-02); `pkp/pkp-lib#10387` (closed, deferred; PRs `pkp/pkp-lib#11731` and `pkp/pkp-lib#12040` open on `stable-3_5_0`) discusses whether an assigned Production editor should be held to its stages at all
-- **Tracked in** spec U54 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a3)
+- **Tracked in** spec U54 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -200,7 +200,7 @@ Reach:
 - "Journal manager" holds no stage, and a save of its window would give
   it every stage. Its row is normally the first of the Roles list, and
   the first row has no "Edit"
-  ([A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a1)).
+  ([A1](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a1)).
   Read in the code.
 - A preprint server has one stage, which every manager-level role
   already holds, so nothing changes there. Read in the code.
@@ -209,7 +209,7 @@ Reach:
 
 Let a save of an existing manager-level group keep the stages it has,
 and give every stage only to a new one
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/fix.diff)):
 
 ```diff
 -        // Always set all stages active for some permission levels.
@@ -284,12 +284,12 @@ what other callers rely on.
 
 - The kept scripts, with their helpers in `lib.js` beside them, run on
   an install freshly loaded from the default dataset:
-  - [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/walk.js):
+  - [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/walk.js):
     Steps part A, the control, and the neighbour check (a role created
     at the manager level).
-  - [access.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/access.js):
+  - [access.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/access.js):
     Steps part B.
-  - [done-stage.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/done-stage.js):
+  - [done-stage.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/done-stage.js):
     the "Done" stage check (OJS).
   - Command:
     `ONLY=ojs,omp PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/manager-level-role-save-ticks-every-stage/<script>.js`

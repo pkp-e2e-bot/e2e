@@ -11,7 +11,7 @@
   - 3.3: none (code; no contributor edit in the REST API)
 - **Introduced** `pkp/pkp-lib#12075` for `pkp/pkp-lib#10263` · [1b5f1a59a5](https://github.com/pkp/pkp-lib/commit/1b5f1a59a53bdcf91ea707e43deefebded58adb2) · 2026-01-12 · Hafsa-Naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U41 [A32](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a32)
+- **Tracked in** spec U41 [A32](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a32)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -74,7 +74,7 @@ Steps (OJS's values; the table gives the others):
    as step 1 read them. The roles alone give the 500; the affiliations
    are there so that a fixed edit keeps them, since an edit without them
    removes them
-   ([U41-A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
+   ([U41-A30](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
 
    ```
    curl -X PUT -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
@@ -161,17 +161,17 @@ Reach:
   `id` is itself a list (`[{"id": [1]}]`) passes `whereIn()`'s check,
   is bound as 1 and saves with "Author" (walked). A single value is a
   separate fault
-  ([U41-A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A14-one-role-journal-contributor-save-fails.md)).
+  ([U41-A14](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A14-one-role-journal-contributor-save-fails.md)).
 - With the roles fixed, the record sent back exactly as read is still
   refused, for an empty ORCID flag
-  ([U41-A32 empty flags](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A32-api-contributor-read-empty-flags-refused.md)).
+  ([U41-A32 empty flags](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A32-api-contributor-read-empty-flags-refused.md)).
 
 ## Proposed fix
 
 Proposed, pending the question below: take each role by its integer id,
 also when it is sent as the read's record, and let anything else match
 no role, in both the add and the edit
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-roles-as-read-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-roles-as-read-server-error/fix.diff)):
 
 ```diff
          if (isset($params['contributorRoles']) && is_array($params['contributorRoles'])) {
@@ -228,7 +228,7 @@ the 500 above and a save with "Author".
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-roles-as-read-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-roles-as-read-server-error/walk.js)
   with `lib.js` beside it, run on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 5f247d04, 2026-10-20), modes
   `steps` and `neighbour`. It sets `api_key_secret` in the install's

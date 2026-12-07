@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Resend Review Request")
 - **Introduced** `pkp/pkp-lib#8242` for `pkp/pkp-lib#4789` · [79daa420](https://github.com/pkp/pkp-lib/commit/79daa4200a7d8e49ddc9060bb74d771b07b9d580) · 2022-09-08 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U27 [A47](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a47)
+- **Tracked in** spec U27 [A47](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a47)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -94,7 +94,7 @@ Paul Hudson  Request Resent  Response due: 2026-11-10
 
 in plain text, with no "Send Reminder". (The date shown is the review
 deadline, a separate fault: spec U27
-[A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a2).)
+[A2](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a2).)
 The round status reads "Awaiting responses from reviewers." His menu
 reads "Review Details", "Edit", "Unassign Reviewer", "Email Reviewer",
 "History", "Login As", "Editorial Notes", "Log Response": no reminder.
@@ -173,7 +173,7 @@ In `getStatus()`, remove the three-line early return and add a
 two-line `elseif` for the re-sent case inside the "no answer yet"
 branch. It goes after the two overdue checks and before the final
 `AWAITING_RESPONSE`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resent-request-never-overdue/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resent-request-never-overdue/fix.diff)):
 
 ```diff
 -        if (!$this->getDeclined() && !$this->getDateConfirmed() && $this->getRequestResent()) {
@@ -243,7 +243,7 @@ two-line one added, plus a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resent-request-never-overdue/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resent-request-never-overdue/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–8 on a dataset
   install, but in step 3 it opens the workflow by its address
   (`/index.php/publicknowledge/en/dashboard/editorial?workflowSubmissionId=12`)

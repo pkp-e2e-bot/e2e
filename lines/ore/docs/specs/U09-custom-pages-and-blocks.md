@@ -2003,7 +2003,7 @@ column, and `CustomBlockPlugin::getDisplayName()` gives the "Sidebar"
 label "{name} (Custom Block)". `Str::kebab()` drops the spaces and puts
 "-" before each word whose first letter it can capitalise (a to z), so a
 word opening with a digit, a sign or an accented letter runs into the one
-Issue report: [pkp-e2e#365](https://github.com/jardakotesovec/pkp-e2e/issues/365) ([docs/issues/U09-A1-custom-block-listed-by-made-up-name.md](../../../../docs/issues/U09-A1-custom-block-listed-by-made-up-name.md)).
+Issue report: [pkp-e2e#365](https://github.com/pkp/e2e/issues/365) ([docs/issues/U09-A1-custom-block-listed-by-made-up-name.md](../../../../docs/issues/U09-A1-custom-block-listed-by-made-up-name.md)).
 before. Live-probed 2026-09-24 (three apps): td19, td22.
 
 <a id="fn-f-a2"></a>
@@ -2024,7 +2024,7 @@ a MySQL installation: delete a placed block, add one with the same
 2026-09-24 (OJS, OMP): td12; on the same journal the custom page
 "Shared custom" had the breadcrumbs "Home / Shared custom" and a main
 heading. The static page's preview has the same layout.
-Issue report: [pkp-e2e#377](https://github.com/jardakotesovec/pkp-e2e/issues/377) ([docs/issues/U09-A3-static-page-no-breadcrumbs-or-main-heading.md](../../../../docs/issues/U09-A3-static-page-no-breadcrumbs-or-main-heading.md)).
+Issue report: [pkp-e2e#377](https://github.com/pkp/e2e/issues/377) ([docs/issues/U09-A3-static-page-no-breadcrumbs-or-main-heading.md](../../../../docs/issues/U09-A3-static-page-no-breadcrumbs-or-main-heading.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — The screen checks only the primary language's "Block Name"
@@ -2033,7 +2033,7 @@ interface language's box (note g), empty for a manager working in French
 who typed the English name only; `CustomBlockGridRow::initialize()` adds
 "Edit" and "Delete" only for a non-empty row id, and the "Sidebar" save
 refuses the blank name with the two messages Rule 26a quotes. Live-probed
-Issue report: [pkp-e2e#378](https://github.com/jardakotesovec/pkp-e2e/issues/378) ([docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md](../../../../docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md)).
+Issue report: [pkp-e2e#378](https://github.com/pkp/e2e/issues/378) ([docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md](../../../../docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md)).
 2026-09-24 (three apps): td26.
 
 <a id="fn-f-a5"></a>
@@ -2056,7 +2056,7 @@ the manager or site administrator role in the journal, and for a
 signed-out request, which has no role list; nothing turns it into the
 access-denied page or Login, so the answer is status 500 with an empty
 body. Live-probed 2026-09-24 (three apps, `pages/preview` OJS OMP): td7.
-Issue report: [pkp-e2e#379](https://github.com/jardakotesovec/pkp-e2e/issues/379) ([docs/issues/U09-A7-typed-preview-address-blank-page.md](../../../../docs/issues/U09-A7-typed-preview-address-blank-page.md)).
+Issue report: [pkp-e2e#379](https://github.com/pkp/e2e/issues/379) ([docs/issues/U09-A7-typed-preview-address-blank-page.md](../../../../docs/issues/U09-A7-typed-preview-address-blank-page.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — The site's list (`AdminPluginGridHandler`) lists every
@@ -2095,7 +2095,7 @@ pages at "dot.only" (from the list's "Path" link) and "deep/Mixed_1.x"
 answered the same and "one/two/three.x" opened (OJS, OMP). A "Custom
 Page" item with the "." in the second part only, and the site's own
 items, read in the code, not driven.
-Issue report: [pkp-e2e#366](https://github.com/jardakotesovec/pkp-e2e/issues/366) ([docs/issues/U09-A10-static-page-dot-path-not-found.md](../../../../docs/issues/U09-A10-static-page-dot-path-not-found.md)).
+Issue report: [pkp-e2e#366](https://github.com/pkp/e2e/issues/366) ([docs/issues/U09-A10-static-page-dot-path-not-found.md](../../../../docs/issues/U09-A10-static-page-dot-path-not-found.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — `Form::validate()` keeps a refusal's messages for the form
@@ -2131,7 +2131,7 @@ characters message in a red notice at the top right; with the window
 closed after "This path already exists for another static page.", that
 message showed on the Editor Dashboard; no notification request was
 sent after either refusal.
-Issue report: [pkp-e2e#367](https://github.com/jardakotesovec/pkp-e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../../../../docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)).
+Issue report: [pkp-e2e#367](https://github.com/pkp/e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../../../../docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — The open page keeps the tab it loaded with, while the
@@ -2139,7 +2139,7 @@ unticked plugin no longer registers its grid (note e, `LoadComponentHandler`
 only while enabled), so the grid's `add-static-page` request answers
 status 500. Live-probed 2026-09-24 (OJS, OMP): td15; the request failed
 twice per app.
-Issue report: [pkp-e2e#368](https://github.com/jardakotesovec/pkp-e2e/issues/368),
+Issue report: [pkp-e2e#368](https://github.com/pkp/e2e/issues/368),
 closed when `main` took the fix (`pkp/pkp-lib#13755`, pkp-lib
 `b3323b4aad`, 2026-11-30: `PKPComponentRouter::route()` answers 404
 for an address no handler serves); the report deleted, git keeps it.
@@ -2158,7 +2158,7 @@ the links get no action. The "Sidebar" save refuses an entry outside
 letters, digits, "-" and "_", accented letters counting as letters.
 Live-probed 2026-09-24 (three apps): td19; "Edit" and "Delete" on
 "news2026&-events" opened nothing, and ticking it under "Sidebar" was
-Issue report: [pkp-e2e#378](https://github.com/jardakotesovec/pkp-e2e/issues/378) ([docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md](../../../../docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md)).
+Issue report: [pkp-e2e#378](https://github.com/pkp/e2e/issues/378) ([docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md](../../../../docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md)).
 refused (status 400).
 
 <a id="fn-f-a14"></a>
@@ -2171,7 +2171,7 @@ case, so the call works there (read, not driven). The test installs run
 PostgreSQL. Present since pkp-lib#7111 (the caching rewrite), on
 stable-3_5_0 too. Live-probed 2026-09-24 (three apps): td24, td27; the
 server log recorded the error on every "OK".
-Issue report: [pkp-e2e#369](https://github.com/jardakotesovec/pkp-e2e/issues/369) (docs/issues/U09-A14-custom-block-delete-fails-postgresql.md).
+Issue report: [pkp-e2e#369](https://github.com/pkp/e2e/issues/369) (docs/issues/U09-A14-custom-block-delete-fails-postgresql.md).
 
 <a id="fn-f-a15"></a>
 **f-a15** — With the plugin unticked its blocks are not loaded, but the
@@ -2181,7 +2181,7 @@ an enabled block with `manager.setup.layout.sidebar.invalidBlock` (note
 h). Once the list is changed on screen, `FieldOptions.vue` keeps only the
 listed options, which drops the block. Live-probed 2026-09-24 (three
 apps): td25.
-Issue report: [pkp-e2e#370](https://github.com/jardakotesovec/pkp-e2e/issues/370) ([docs/issues/U09-A15-setup-save-refused-disabled-block.md](../../../../docs/issues/U09-A15-setup-save-refused-disabled-block.md)) (with U10 A4).
+Issue report: [pkp-e2e#370](https://github.com/pkp/e2e/issues/370) ([docs/issues/U09-A15-setup-save-refused-disabled-block.md](../../../../docs/issues/U09-A15-setup-save-refused-disabled-block.md)) (with U10 A4).
 
 <a id="fn-f-a16"></a>
 **f-a16** — TinyMCE 7.9.3's "Upload" tab takes only files it reads as
@@ -2189,7 +2189,7 @@ pictures and drops any other without a message; the application adds no
 message of its own. Live-probed 2026-09-24 (three apps): "doc.pdf" and
 "drawing.svg" chosen through "Browse for an image": no request, no
 message, the window unchanged.
-Issue report: [pkp-e2e#371](https://github.com/jardakotesovec/pkp-e2e/issues/371) ([docs/issues/U09-A16-picture-window-ignores-svg-pdf.md](../../../../docs/issues/U09-A16-picture-window-ignores-svg-pdf.md)).
+Issue report: [pkp-e2e#371](https://github.com/pkp/e2e/issues/371) ([docs/issues/U09-A16-picture-window-ignores-svg-pdf.md](../../../../docs/issues/U09-A16-picture-window-ignores-svg-pdf.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — TinyMCE 7.9.3 puts a pasted or dropped picture into the text
@@ -2203,7 +2203,7 @@ uploaded is not valid."; the saved block held it as
 broken picture. Earlier that day, while every upload failed on the
 server, pasted and dropped real pictures stayed the same way and showed
 on the public page.
-Issue report: [pkp-e2e#372](https://github.com/jardakotesovec/pkp-e2e/issues/372) ([docs/issues/U09-A17-refused-pasted-picture-kept-embedded.md](../../../../docs/issues/U09-A17-refused-pasted-picture-kept-embedded.md)).
+Issue report: [pkp-e2e#372](https://github.com/pkp/e2e/issues/372) ([docs/issues/U09-A17-refused-pasted-picture-kept-embedded.md](../../../../docs/issues/U09-A17-refused-pasted-picture-kept-embedded.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — A file over PHP's `upload_max_filesize` arrives with an
@@ -2215,7 +2215,7 @@ never reached and `api.files.400.uploadFailed` answers. A request over
 `post_max_size` fails before the application runs ("The POST data is too
 large.", status 500). Live-probed 2026-09-24 (three apps): td30; the
 test installs' limits are 2 MB per file and 8 MB per request.
-Issue reports, one per cause: [pkp-e2e#374](https://github.com/jardakotesovec/pkp-e2e/issues/374) ([docs/issues/U09-A18-picture-over-upload-limit-server-error.md](../../../../docs/issues/U09-A18-picture-over-upload-limit-server-error.md)) (the file limit) and [pkp-e2e#373](https://github.com/jardakotesovec/pkp-e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../../../../docs/issues/U09-A18-picture-over-request-limit-server-error.md)) (the request limit).
+Issue reports, one per cause: [pkp-e2e#374](https://github.com/pkp/e2e/issues/374) ([docs/issues/U09-A18-picture-over-upload-limit-server-error.md](../../../../docs/issues/U09-A18-picture-over-upload-limit-server-error.md)) (the file limit) and [pkp-e2e#373](https://github.com/pkp/e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../../../../docs/issues/U09-A18-picture-over-request-limit-server-error.md)) (the request limit).
 
 <a id="fn-f-a19"></a>
 **f-a19** — Both windows inherit their unsaved-change tracking (notes f
@@ -2254,7 +2254,7 @@ same runs "Block Name" typed instead raised the question each time
 (note td17). The static page window's "Content"-only change, then
 another address, was seen again the same day (OJS, OMP): no question,
 the list empty afterwards.
-Issue report: [pkp-e2e#375](https://github.com/jardakotesovec/pkp-e2e/issues/375) ([docs/issues/U09-A19-static-page-content-change-lost-on-close.md](../../../../docs/issues/U09-A19-static-page-content-change-lost-on-close.md)).
+Issue report: [pkp-e2e#375](https://github.com/pkp/e2e/issues/375) ([docs/issues/U09-A19-static-page-content-change-lost-on-close.md](../../../../docs/issues/U09-A19-static-page-content-change-lost-on-close.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — `Handler.js::initializeTinyMCE()` renders one TinyMCE 7.9.3
@@ -2295,7 +2295,7 @@ passed 35 of 35 runs per app. Not driven: the static page window, whose
 language boxes are built the same way, and whether closing and
 reopening the window clears it. The suites take no workaround; a stuck
 box fails its test with a message naming it.
-Issue report: [pkp-e2e#376](https://github.com/jardakotesovec/pkp-e2e/issues/376) (docs/issues/U09-A20-first-language-content-box-stuck-loading.md).
+Issue report: [pkp-e2e#376](https://github.com/pkp/e2e/issues/376) (docs/issues/U09-A20-first-language-content-box-stuck-loading.md).
 
 ## Reference — entry points & surfaces
 

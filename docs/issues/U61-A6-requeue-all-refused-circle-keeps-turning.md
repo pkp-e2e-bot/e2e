@@ -10,7 +10,7 @@
   - 3.3: none (code; no Failed Jobs page)
 - **Introduced** `pkp/ui-library#248` for `pkp/pkp-lib#8306` · [b4a76e40a2](https://github.com/pkp/ui-library/commit/b4a76e40a2a0bf8ea5e8ff5d4d3d626bcab62912) · 2023-02-16 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U61 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U61-system-administration.md#a6)
+- **Tracked in** spec U61 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U61-system-administration.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -35,7 +35,7 @@ error answer to this button does the same, whatever its reason.
   list emptied elsewhere in the meantime (another tab, another
   administrator). The other is the server error when no failed job has
   stored data, a state no screen creates (spec U61
-  [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U61-system-administration.md#a4)).
+  [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U61-system-administration.md#a4)).
   Both are rare.
 - **Way round**: reload the page. Meanwhile the page stays usable: in the
   walk the button stayed pressable and the page link "2" stayed shown, and
@@ -143,7 +143,7 @@ Reach:
   another request deletes the selected rows between the method's read and
   its delete;
 - the server error of spec U61
-  [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U61-system-administration.md#a4),
+  [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U61-system-administration.md#a4),
   "Requeue All" when no failed job has stored data: the same circles after
   "OK" (seen on screen; a separate fault with its own report). A4's
   proposed fix makes `redispatchToQueue()` return 0 in that case, so the
@@ -157,7 +157,7 @@ Reach:
 ## Proposed fix
 
 Clear the flag on every way out of the two requests, in ui-library
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/requeue-all-refused-circle-keeps-turning/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/requeue-all-refused-circle-keeps-turning/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/pages/jobs/FailedJobsPage.vue
@@ -217,14 +217,14 @@ Small: two handlers in ui-library, with no data repair and no API change.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/requeue-all-refused-circle-keeps-turning/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/requeue-all-refused-circle-keeps-turning/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/requeue-all-refused-circle-keeps-turning/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets
   c657990, 2026-10-01, PostgreSQL). The precondition runs exactly the two
   commands above under the install's config. The script reads the page at
   once, 3 s and 10 s after "OK". Neighbour check:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/requeue-all-refused-circle-keeps-turning/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/requeue-all-refused-circle-keeps-turning/neighbour.js).
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, with the same
   observation on all six. No request answered 500 and the first tab logged
   no script error; the second tab's console was not recorded.

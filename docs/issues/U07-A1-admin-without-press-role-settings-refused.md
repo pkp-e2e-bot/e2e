@@ -10,7 +10,7 @@
   - 3.3: none (code; not offered "Settings" and refused it, on every app)
 - **Introduced** `pkp/pkp-lib#7906`, `pkp/omp#1116` and `pkp/ops#278` for `pkp/pkp-lib#7392` · [443e0e3](https://github.com/pkp/pkp-lib/commit/443e0e37d55732faff43139930005c76cc096375) (the side menu), [e2f79d6](https://github.com/pkp/omp/commit/e2f79d662519f78073ba6878c8397d4a3ee0d098) (OMP) and [a9e40b9](https://github.com/pkp/ops/commit/a9e40b91ae97226272bdb6dd50ac19ff5ee88dc8) (OPS) · 2022-05-09/10 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U07 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a1)
+- **Tracked in** spec U07 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -80,7 +80,7 @@ Steps:
    Role", then "Remove Role" in the window.
 5. Open "Editor Dashboard". A window "Error", "The current role does not
    have access to this operation." opens, a separate fault
-   ([U08 A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U08-A22-admin-without-role-dashboard-error.md)):
+   ([U08 A22](https://github.com/pkp/e2e/blob/main/docs/issues/U08-A22-admin-without-role-dashboard-error.md)):
    press "OK". Look at the side menu's "Settings" group.
 6. Press each "Settings" entry in turn: "Press" ("Server"), "Website",
    "Workflow", "Distribution", "Users & Roles".
@@ -177,8 +177,8 @@ Reach:
 
 Give the site admin the `settings` operation in OMP's and OPS's
 `SettingsHandler`, as OJS's does
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/admin-without-press-role-settings-refused/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/admin-without-press-role-settings-refused/fix-ops.diff)):
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/admin-without-press-role-settings-refused/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/admin-without-press-role-settings-refused/fix-ops.diff)):
 
 ```diff
 --- a/pages/management/SettingsHandler.php
@@ -222,12 +222,12 @@ OJS's, tried. This is a proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/admin-without-press-role-settings-refused/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/admin-without-press-role-settings-refused/walk.js),
   using the helpers of
-  [admin-without-role-dashboard-error/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/lib.js),
-  [remove-user-upcoming-role-error/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/lib.js)
+  [admin-without-role-dashboard-error/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/lib.js),
+  [remove-user-upcoming-role-error/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-user-upcoming-role-error/lib.js)
   and
-  [users-grid-roles-admin-empty-ended-listed/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/lib.js).
+  [users-grid-roles-admin-empty-ended-listed/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/lib.js).
   From a pkp-e2e checkout, on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/admin-without-press-role-settings-refused/walk.js`.
   Its argument picks a mode: `nb` (`rvaca` and `dbuskins` open Settings ›

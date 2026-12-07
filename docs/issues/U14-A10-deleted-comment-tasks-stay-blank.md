@@ -10,7 +10,7 @@
   - 3.3: none (code; no reader comments)
 - **Introduced** PR `pkp/pkp-lib#12258` for `pkp/pkp-lib#12205` · [85afa0b822](https://github.com/pkp/pkp-lib/commit/85afa0b8226abb435aafb0fc5ff8c60eb19964f5) · 2026-01-30 · Taslan A. Graham (taslangraham)
 - **Upstream** none open (2026-10-04); `pkp/pkp-lib#12401` (closed) fixed the same symptom for a comment deleted on its own, not for one that goes with its submission or its writer's account
-- **Tracked in** spec U14 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a10)
+- **Tracked in** spec U14 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -198,7 +198,7 @@ Reach:
 
 Delete the tasks in the two places that delete comments by cascade,
 before the rows go, through one helper on the comment model that the API
-route uses too ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deleted-comment-tasks-stay-blank/fix.diff),
+route uses too ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deleted-comment-tasks-stay-blank/fix.diff),
 lib/pkp only):
 
 - `UserComment::deleteNotifications(array $commentIds, array $reportIds = [])`
@@ -268,7 +268,7 @@ deletions, so the fix spans four files and needs a unit test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deleted-comment-tasks-stay-blank/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deleted-comment-tasks-stay-blank/walk.js)
   (helpers in `lib.js` beside it) takes steps 1–18 on an OJS install
   loaded from the default dataset (pkp/datasets `1a5552c`, 2026-10-04,
   the `pgsql` dump; the walks ran on PostgreSQL):

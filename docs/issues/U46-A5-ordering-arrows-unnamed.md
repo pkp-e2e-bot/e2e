@@ -10,7 +10,7 @@
   - 3.3: none (code; the same older list)
 - **Introduced** the unnamed buttons: `pkp/ui-library#412` (no linked issue) · [f77229c3bf](https://github.com/pkp/ui-library/commit/f77229c3bf383292c840fe98c77dba66cac6402b) · 2024-09-19 · Jarda Kotěšovec (jardakotesovec); moved unchanged into the shared cell the Funders and Data Citations tables now use: `pkp/ui-library#740` for `pkp/pkp-lib#12027` · [9c2becb7e6](https://github.com/pkp/ui-library/commit/9c2becb7e6f0e658e30aa6502450cb66eec10be4) · 2025-11-17 · the same author
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U46 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#a5) · spec U42 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a19) · spec U43 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U43-funding.md#a5) (its ordering arrows only)
+- **Tracked in** spec U46 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a5) · spec U42 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a19) · spec U43 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U43-funding.md#a5) (its ordering arrows only)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,7 +162,7 @@ Recommended (a proposal; the team decides): give `TableCellOrder` a
 required `itemTitle` prop and a hidden text per button built from the
 existing keys, as `Orderer.vue` does, and pass each row's name from the
 three callers
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ordering-arrows-unnamed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ordering-arrows-unnamed/fix.diff),
 in `lib/ui-library`; an excerpt of `TableCellOrder.vue`):
 
 ```diff
@@ -231,7 +231,7 @@ change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ordering-arrows-unnamed/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ordering-arrows-unnamed/walk.js).
   It takes the Steps as `dbarnes` on PKP's default dataset (pkp/datasets
   e8dafbc, 2026-10-02) and reads each button's name from Chromium's
   accessibility tree (CDP `Accessibility.getPartialAXTree`). The Funder

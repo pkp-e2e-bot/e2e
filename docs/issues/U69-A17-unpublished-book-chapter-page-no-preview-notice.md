@@ -10,7 +10,7 @@
   - 3.3: none (code; no chapter pages)
 - **Introduced** `pkp/omp#1350` for `pkp/pkp-lib#8679` · [5d855f74fe](https://github.com/pkp/omp/commit/5d855f74feeb2a86206a6493568a8ea620c50401) · 2023-02-28 · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#13774` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-01)
-- **Tracked in** spec U69 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a17)
+- **Tracked in** spec U69 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a17)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -107,18 +107,18 @@ Reach:
   "This is an outdated version published on {today}. Read the most
   recent version.", alone (on screen, on 3.5 and, with "DOI Versioning"
   "Yes", on `main`). That is the wrong notice the
-  [new version's preview report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OPS1-new-version-preview-called-outdated.md)
+  [new version's preview report](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OPS1-new-version-preview-called-outdated.md)
   describes for the book's page; its fix left `chapter.tpl` to this
   report.
 - On `main`, on a press with "DOI Versioning" "No", a new version's
   chapter page fails on the server before any notice shows
-  ([separate report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U69-A19-older-version-chapter-page-server-error.md)).
+  ([separate report](https://github.com/pkp/e2e/blob/main/docs/issues/U69-A19-older-version-chapter-page-server-error.md)).
 
 ## Proposed fix
 
 Recommended: give `chapter.tpl` the book page's preview notice, and
 make the older-version notice its `{elseif}`
-([fix-a17.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/fix-a17.diff)):
+([fix-a17.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/fix-a17.diff)):
 
 ```diff
 +	{* Indicate if this is only a preview *}
@@ -170,7 +170,7 @@ Small: one block copied into one template, with no data repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/walk.js)
   takes these Steps on OMP on an install freshly loaded from the default
   dataset, beside those of two other reports about the chapter page,
   then the neighbour checks (the older version's chapter page; a new,

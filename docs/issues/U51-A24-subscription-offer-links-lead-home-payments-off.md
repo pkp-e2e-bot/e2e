@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1832` for `pkp/pkp-lib#3206` · [e0b84f6317](https://github.com/pkp/ojs/commit/e0b84f6317a31df6f5eb514f36cd118d9c3b0439) · 2018-02-12 · Dimitris Efstathiou (defstat)
 - **Upstream** `pkp/pkp-lib#6515` (open), covering "View Available Subscription Types" only
-- **Tracked in** spec U51 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a24)
+- **Tracked in** spec U51 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a24)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -45,7 +45,7 @@ purpose, so the reader loses nothing they could otherwise reach. It
 would be medium if the team decides that readers should see the
 subscription types and contact while payments are off (the open
 question in U51
-[A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a5));
+[A5](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a5));
 then the closed page is the fault, not the links.
 
 ## Steps to reproduce
@@ -134,14 +134,14 @@ Reach:
 - A locked galley pressed by a signed-in reader while payments are off
   is redirected to the same closed page by `ArticleHandler` and
   `IssueHandler`. That is U51
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a5),
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a5),
   an open question, and is left out here.
 
 ## Proposed fix
 
 Proposal: show the two links only while the "Subscriptions" page is
 open
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-offer-links-lead-home-payments-off/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-offer-links-lead-home-payments-off/fix.diff)):
 
 - `userSubscriptions.tpl`: drop the two `{else}` branches holding "View
   Available Subscription Types", so each part shows "Purchase New
@@ -195,7 +195,7 @@ condition OJS already uses, with nothing an API or another plugin reads.
 ## Evidence
 
 - Kept walk:
-  [`shared/playwright/checks/issues/subscription-offer-links-lead-home-payments-off/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-offer-links-lead-home-payments-off/walk.js)
+  [`shared/playwright/checks/issues/subscription-offer-links-lead-home-payments-off/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-offer-links-lead-home-payments-off/walk.js)
   (helpers in `../individual-purchase-refusal-says-nothing/lib.js`), on
   an install reset to the default dataset; run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/subscription-offer-links-lead-home-payments-off/walk.js`.

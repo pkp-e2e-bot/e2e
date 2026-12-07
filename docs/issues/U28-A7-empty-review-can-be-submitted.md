@@ -13,7 +13,7 @@
   sentence, which its acceptance criteria settle by rewording "must"
   to "should", and also the editor confirming a review that has no
   recommendation
-- **Tracked in** spec U28 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a7)
+- **Tracked in** spec U28 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,8 +176,8 @@ Reach:
 Follow the acceptance criteria of `pkp/pkp-lib#11418`: make the
 sentence advice, and remove the handler code that tries to require
 the boxes and does nothing
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/fix-ojs.diff)).
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/fix-omp.diff)
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/fix-ojs.diff)).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/fix-omp.diff)
 is the same removal without the locale change, for a press checkout:
 it removes ineffective code and fixes nothing on a press.
 
@@ -236,9 +236,9 @@ rebuilt `pkp.min.js`.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-review-can-be-submitted/lib.js).
   It takes the Steps, and the same on the press's submission 17, on
   an install loaded from the default dataset (pkp/datasets
   e8dafbc, 2026-10-02; PostgreSQL) and records the step's texts, what

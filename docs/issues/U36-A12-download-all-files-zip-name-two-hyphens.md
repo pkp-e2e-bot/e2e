@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** no PR · [1979b7a55e](https://github.com/pkp/pkp-lib/commit/1979b7a55eb1cdea648de423d06a6378dc7e5fc2) · 2024-02-08 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a12)
+- **Tracked in** spec U36 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a12)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ over the number and the title together, in place of both statements:
 +        $filename = Str::slug($args['submissionId'] . ' ' . $filename);
 ```
 
-The diff: [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/download-all-files-zip-name-two-hyphens/fix.diff).
+The diff: [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/download-all-files-zip-name-two-hyphens/fix.diff).
 
 `Str::slug()` does what the two calls were meant to do together: it
 transliterates, lowercases, turns every run of spaces, hyphens and
@@ -199,7 +199,7 @@ Small: one line in one method, with no stored data and no API involved.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/download-all-files-zip-name-two-hyphens/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/download-all-files-zip-name-two-hyphens/walk.js)
   with its `lib.js`. It takes the Steps on OJS (submission 4) and OMP
   (submission 3), reads the name the browser is given and lists the
   zip's content, then presses the first file's name link as the

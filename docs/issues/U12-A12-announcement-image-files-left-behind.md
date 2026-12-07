@@ -11,13 +11,13 @@
   - 3.3: none (code; no announcement picture)
 - **Introduced** `pkp/pkp-lib#10787` for `pkp/pkp-lib#10668` · [0b2ca57ed8](https://github.com/pkp/pkp-lib/commit/0b2ca57ed84822c48eb23c13de3726371623a02e) · 2025-01-09 · Touhidur Rahman (touhidurabir); the file left by a replacement since `pkp/pkp-lib#10382` for `pkp/pkp-lib#10328` · [070aa6f77b](https://github.com/pkp/pkp-lib/commit/070aa6f77b2b14e31b9089b5f82a48e8ba11c329) · 2024-09-30 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U12 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a12)
+- **Tracked in** spec U12 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a12)
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 Update 2026-10-27: an edit whose new picture is refused is now stopped
 before anything is written, by the fix for
-[pkp-e2e#1076](https://github.com/jardakotesovec/pkp-e2e/issues/1076),
+[pkp-e2e#1076](https://github.com/pkp/e2e/issues/1076),
 merged in pkp-lib as
 [334906a436](https://github.com/pkp/pkp-lib/commit/334906a43628e679b4f57d2f47b0244b5c8a30a9) (`main`)
 and [c31cbe60f8](https://github.com/pkp/pkp-lib/commit/c31cbe60f8b81b6d584e3938b277273d8721bcc6)
@@ -28,7 +28,7 @@ report now also says what a failed file copy on an edit leaves.
 Update 2026-10-29: on a press or a preprint server, a site announcement
 with a picture already takes the site's public pages down with a server
 error; that is its own report,
-[U12 A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U12-A22-site-announcement-picture-breaks-site-pages.md).
+[U12 A22](https://github.com/pkp/e2e/blob/main/docs/issues/U12-A22-site-announcement-picture-breaks-site-pages.md).
 The two fixes are independent: either can land alone, and both diffs
 apply together.
 
@@ -225,7 +225,7 @@ Take the picture to delete from the announcement as it was loaded,
 before the write, and pass it to `deleteImage()`; on a replacement,
 remove the old file only once the new one is copied; and pick the
 folder the way `storeTemporaryFile()` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-image-files-left-behind/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-image-files-left-behind/fix.diff)):
 
 ```diff
      public function delete()
@@ -310,7 +310,7 @@ and removed `2.png`.
   (`->get()->each->delete()`) to remove the files.
 - `imageUrl()` builds the picture's address with the same
   `hasAttribute('assocId')` test: that is
-  [U12 A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U12-A22-site-announcement-picture-breaks-site-pages.md),
+  [U12 A22](https://github.com/pkp/e2e/blob/main/docs/issues/U12-A22-site-announcement-picture-breaks-site-pages.md),
   whose diff changes only `imageUrl()`.
 - Files left by earlier deletes and replacements stay. A cleanup would
   compare each `announcements/` folder with the stored `uploadName`s.
@@ -323,7 +323,7 @@ class, with a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-image-files-left-behind/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-image-files-left-behind/walk.js)
   (helpers in `lib.js` and the pictures beside it), run on an install
   freshly loaded with the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/announcement-image-files-left-behind/walk.js`.

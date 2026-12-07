@@ -10,7 +10,7 @@
   - 3.3: none (code; the refusal reads "Files of this type can not be uploaded.")
 - **Introduced** `pkp/pkp-lib#7075` for `pkp/pkp-lib#6092` and `pkp/pkp-lib#6077` · [b0bf4d766f](https://github.com/pkp/pkp-lib/commit/b0bf4d766f66cf24516d4bdd635d2b7a52872dfa) · 2021-05-21 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#4243` (closed), the same request for the code before `pkp/pkp-lib#7075` replaced it
-- **Tracked in** spec U62 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a10)
+- **Tracked in** spec U62 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
 Catch `PharData`'s failure where the archive is opened and throw the
 refusal in the application's words, keeping PHP's exception as the
 previous one
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-plugin-not-archive-server-message/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-plugin-not-archive-server-message/fix.diff)):
 
 ```php
 use PharException;
@@ -179,7 +179,7 @@ Small: a `try` around one call, one locale key and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-plugin-not-archive-server-message/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-plugin-not-archive-server-message/walk.js),
   takes the Steps on an install reset to the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/upload-plugin-not-archive-server-message/walk.js`.
   Nothing it uploads is installed.

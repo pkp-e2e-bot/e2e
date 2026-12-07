@@ -10,7 +10,7 @@
   - 3.3: none (code; no public review option)
 - **Introduced** not traced (a part never added, not a changed line); present since at least [865ac924a5](https://github.com/pkp/ojs/commit/865ac924a53607f843623ed33f283e8d9dd847bd) (2025-10-15)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs12)
+- **Tracked in** spec U13 [OJS12](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ design decision on the layout the components were built for.
 **The section.** Mount the display in the default theme's article page,
 where the handler already prepares it, the way the public comments
 section beside it mounts `pkp-comments`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/public-review-never-shown/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/public-review-never-shown/fix.diff)):
 
 ```diff
 --- a/templates/frontend/objects/article_details.tpl
@@ -241,7 +241,7 @@ decision first.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/public-review-never-shown/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/public-review-never-shown/walk.js)
   (helpers in `lib.js` beside it): Steps 1–9, then articles 1 and 17 as
   controls; with `neighbour` it adds article 7 (Paul Hudson's submitted
   review made public, the Accept decision's reviewer email skipped so it

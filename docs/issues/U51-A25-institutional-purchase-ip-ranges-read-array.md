@@ -10,7 +10,7 @@
   - 3.3: OJS (code; only with two or more ranges)
 - **Introduced** `pkp/ojs#3465` for `pkp/pkp-lib#6782` · [11f902f20f](https://github.com/pkp/ojs/commit/11f902f20f45c803d9b42e21032d0bd57608ca10) · 2022-03-16 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U51 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a25)
+- **Tracked in** spec U51 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a25)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -36,7 +36,7 @@ ranges nowhere; the manager can read them on the Institutions page.
   and takes payments.
 - **Way round.** Retyping the ranges (or clearing the box) and pressing
   "Continue". Today that leads straight on to the loss of access that
-  [A subscriber who presses "Purchase" beside an active subscription loses access before paying](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A10-purchase-on-active-subscription-removes-access.md)
+  [A subscriber who presses "Purchase" beside an active subscription loses access before paying](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A10-purchase-on-active-subscription-removes-access.md)
   reports: the subscription becomes "Awaiting Manual Payment" at once.
 
 Low: no data is lost by this fault itself; the harm on this path is
@@ -141,7 +141,7 @@ Reach:
 
 Join the institution's ranges into the box's one-per-line form, and
 fill the type and membership as the individual form does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/fix.diff)),
 in `UserInstitutionalSubscriptionForm::initData()`:
 
 ```php
@@ -168,7 +168,7 @@ empty.
   would leave the form's data in two shapes; the form owns the
   conversion, as it does when it reads the box.
 - **What goes with it.** No API or plugin hook is involved. The
-  [fix for "Purchase" beside an active subscription](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A10-purchase-on-active-subscription-removes-access.md)
+  [fix for "Purchase" beside an active subscription](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A10-purchase-on-active-subscription-removes-access.md)
   keeps this page for an expired subscription and for one awaiting
   payment, so this fix is still needed with it. The diff applies as is
   to 3.5 and 3.4. On 3.3 the box is a one-line input whose ranges the
@@ -183,9 +183,9 @@ already uses to read the box.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/lib.js).
   After step 4 it retypes the range, presses "Continue" and reads
   "My Subscriptions", the manager's list and the Institutions page,
   for the two sibling reports.

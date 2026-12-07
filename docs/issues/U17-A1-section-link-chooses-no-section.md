@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ojs#3638` and `pkp/ops#411` (with `pkp/pkp-lib#8495`) for `pkp/pkp-lib#7191` · [6358d611e3](https://github.com/pkp/ojs/commit/6358d611e3463893222bc2d2bd06179879477963), [8fd2c6d834](https://github.com/pkp/ops/commit/8fd2c6d8341aef30ca36115520f399af1e45494e) · 2022-10-18 and 2022-10-19, merged 2022-12-14 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a1)
+- **Tracked in** spec U17 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -109,8 +109,8 @@ Reach:
 
 Read the parameter where the form is built and preselect it when it is
 one of the sections offered. In OJS and OPS
-([fix-a1-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a1-ojs.diff),
-[fix-a1-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a1-ops.diff);
+([fix-a1-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a1-ojs.diff),
+[fix-a1-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a1-ops.diff);
 the two differ only in context lines):
 
 ```diff
@@ -173,8 +173,8 @@ repositories, OJS and OPS; in one repository it would be small.
 ## Evidence
 
 - The kept script,
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/lib.js),
   takes these steps on an install freshly loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/section-link-chooses-no-section/walk.js`

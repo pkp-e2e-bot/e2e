@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#9176` for `pkp/pkp-lib#7698` · [71e79e31e3](https://github.com/pkp/pkp-lib/commit/71e79e31e3d5c827e4bfa2443bbe81e5ec4c1dba) · 2023-10-13 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-26)
-- **Tracked in** spec U10 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a24)
+- **Tracked in** spec U10 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a24)
 - **Checked** 2026-10-26, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,16 +123,16 @@ Reach:
   its own, on a `null` theme at `$selectedTheme->validateOptions()`;
   that is a separate cause, not touched by this fix, reported apart
   (U10
-  [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a26)).
+  [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a26)).
 - Once the refusal is returned, its message shows the
   `{$themePluginPath}` placeholder unfilled, as the journal's read does
-  (U10 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a23),
+  (U10 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a23),
   reported apart with its own fix).
 
 ## Proposed fix
 
 Return the refusal
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-theme-api-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-theme-api-server-error/fix.diff)):
 
 ```diff
  // api/v1/site/PKPSiteController.php, getTheme()
@@ -172,8 +172,8 @@ Small: one missing `return`, and its test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-theme-api-server-error/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-theme-api-server-error/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-theme-api-server-error/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-theme-api-server-error/lib.js),
   run on an install reset to the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/site-theme-api-server-error/walk.js`
   (`MODE=neighbour` for the reads with the theme switched on;

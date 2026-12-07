@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** `pkp/pkp-lib#8584` and `pkp/ui-library#252` for `pkp/pkp-lib#2564` · [d98043a31e](https://github.com/pkp/pkp-lib/commit/d98043a31e87296c57de968e6b4b1331e170cf0c) and [c34891623d](https://github.com/pkp/ui-library/commit/c34891623d4ca7745d47e1f312f8f234f8b79276) · 2023-02-16 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U45 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a24)
+- **Tracked in** spec U45 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a24)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -193,7 +193,7 @@ Give the row the author string and the title as two values, print the
 authors as text and render the title through `v-strip-unsafe-html`,
 the directive ui-library uses for stored HTML. An issue's row keeps
 its text interpolation.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-row-title-formatting-codes/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-row-title-formatting-codes/fix.diff),
 two files of one component:
 
 ```diff
@@ -275,7 +275,7 @@ no change to the API or to stored data.
 ## Evidence
 
 - The walk script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-row-title-formatting-codes/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-row-title-formatting-codes/walk.js)
   takes steps 1 to 4 as `dbarnes` and, before step 2, reads the DOIs
   page's row of the dataset's "Hansen & Pinto: Reason Reclaimed" (OJS
   9, OPS 8) and the title the database holds for it. With the argument

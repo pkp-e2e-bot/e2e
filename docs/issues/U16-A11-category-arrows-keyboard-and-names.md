@@ -10,7 +10,7 @@
   - 3.3: none (code; the older list)
 - **Introduced** `pkp/ui-library#550` for `pkp/pkp-lib#10449` · [b35c06bc8b](https://github.com/pkp/ui-library/commit/b35c06bc8b87fa5aa6845ba52432efacd46c9a4b) · 2025-05-12 · Taslan A. Graham (taslangraham); the name that never changes from `pkp/ui-library#620` · [e85a63e477](https://github.com/pkp/ui-library/commit/e85a63e4778a25c451d81459ee2bc8ffbf6e335f) · 2025-06-19 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a11), spec U42 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a16)
+- **Tracked in** spec U16 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a11), spec U42 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a16)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -201,7 +201,7 @@ Reach (every user of the component):
 Recommended (a proposal; the team decides): put the handler and the
 `v-if` on the button, mark it `type="button"`, read the prop directly,
 and give each label the state it names
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -274,7 +274,7 @@ data or API change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/walk.js).
   It takes the Steps as `rvaca` on PKP's default dataset (pkp/datasets
   e8dafbc, 2026-10-02) and reads names from Chromium's accessibility
   tree (CDP `Accessibility.getPartialAXTree`). Run:
@@ -305,7 +305,7 @@ data or API change.
   first read the "Engineering" row's arrow after step 10 had closed
   "Applied Science" and hidden it.
 - Steps 13 to 19 (spec U42 A16):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-row-expander-always-collapse/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-row-expander-always-collapse/walk.js),
   as `dbarnes` on PKP's default dataset (pkp/datasets 566bb1f,
   2026-10-03), on `main` OJS ff004d0973 (ui-library 64d67363), OMP
   3b0ecf794 and OPS c8af945bb7 (ui-library 280f98c5). Run:

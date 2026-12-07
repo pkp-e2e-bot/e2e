@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced; present since at least [781de5cb7](https://github.com/pkp/omp/commit/781de5cb70624836ee2c30285e04a1db6cea9436) (2016-11-02)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a12)
+- **Tracked in** spec U74 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ Reach:
 Hide the list of the type not chosen with an inline `display: none`,
 the same style `RepresentativeFormHandler` sets and clears, and start
 that list on its empty choice:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/fix.diff).
 
 ```diff
 -			{if $isSupplier}{assign var="agentClass" value="hidden"}{/if}
@@ -212,7 +212,7 @@ Small: one template in OMP, following a pattern the app already uses.
 - The kept script, which takes steps 1 to 9 on an install freshly
   loaded from the default dataset and records each list's computed
   `display`, its class and style, and the field messages:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js).
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - Chromium on PostgreSQL. Datasets: pkp/datasets e8dafbc (2026-10-02).
@@ -242,7 +242,7 @@ Small: one template in OMP, following a pattern the app already uses.
   representative not listed, closed in 2023 with a fix to
   `CategoryGridHandler`), is another fault of the same page.
 - Neighbouring reports on this page:
-  [U74-A13-representative-type-change-listed-twice.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A13-representative-type-change-listed-twice.md)
+  [U74-A13-representative-type-change-listed-twice.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A13-representative-type-change-listed-twice.md)
   and, for a refused "Delete",
-  [U62-A9-refused-confirmation-window-keeps-spinning.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md).
+  [U62-A9-refused-confirmation-window-keeps-spinning.md](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md).
 - MySQL not checked (nothing here depends on the database).

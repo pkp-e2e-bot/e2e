@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2059` for `pkp/pkp-lib#3705` · [ca17e94c27](https://github.com/pkp/ojs/commit/ca17e94c271368043a33e07b92f3b50c321b7925) · 2018-07-11 · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#4523` and `pkp/pkp-lib#4065` (both closed without a fix in 2022 as outdated, asking for steps on a recent version): the same fault, reported on 3.1.1
-- **Tracked in** spec U50 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a13)
+- **Tracked in** spec U50 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a13)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,12 +151,12 @@ Reach:
   sends it (checked in the code, OJS and its ui-library).
 - Not this fault: lists that have no ordering at all, such as the
   "Export Issues" list
-  ([pkp-e2e#271](https://github.com/jardakotesovec/pkp-e2e/issues/271)).
+  ([pkp-e2e#271](https://github.com/pkp/e2e/issues/271)).
 
 ## Proposed fix
 
 Order the archive the way "Back Issues" does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/fix.diff);
 on `stable-3_5_0` it applies one line lower):
 
 ```diff
@@ -228,19 +228,19 @@ Small: one line in one OJS file, and an e2e check.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/archive-issues-no-set-order/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - The fix, tried 2026-10-02 on the `main` tip below, with walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/neighbour.js).
   neighbour.js takes steps 1 to 4, then "Order" on "Back Issues", drags
   "Vol. 1 No. 2 (2014)" to the top and presses "Done". No server error
   or page script error in any run.
 - The way round's cost:
-  [after-order.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/after-order.js),
+  [after-order.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archive-issues-no-set-order/after-order.js),
   walked on `main`, takes steps 1 and 2, then saves an order with
   "Order" (2014 above 2015, "Done"), then creates and publishes "Vol. 3
   No. 1 (2016): u50a13", which becomes current. "Back Issues" and

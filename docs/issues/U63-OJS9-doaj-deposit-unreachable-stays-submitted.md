@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ojs#4985` for `pkp/pkp-lib#11593` · [34a2dc86b9](https://github.com/pkp/ojs/commit/34a2dc86b965d3c3037ceb21d1a2e2e974d5713b) · 2025-10-04 · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#13591` (open; the A18 Crossref and DataCite issue, `pkp-e2e#210`), whose DOAJ fix is `pkp/ojs#6047` (open, 2026-11-06)
-- **Tracked in** spec U63 [OJS9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs9)
+- **Tracked in** spec U63 [OJS9](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,7 +163,7 @@ Reach:
   cannot reach DOAJ).
 - Crossref and DataCite have a like narrow catch in their own deposit
   code, reported in
-  [pkp-e2e#210](https://github.com/jardakotesovec/pkp-e2e/issues/210);
+  [pkp-e2e#210](https://github.com/pkp/e2e/issues/210);
   its fix does not touch the DOAJ plugin. OJS `main` ships no mEDRA
   plugin; a third-party one was not read.
 
@@ -185,7 +185,7 @@ failed transfer, and read DOAJ's answer only when there is one:
 ```
 
 The full diff, both methods:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-deposit-unreachable-stays-submitted/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-deposit-unreachable-stays-submitted/fix.diff).
 
 The plugin makes the request and already writes "Registered" and
 "Error", so the fix goes there. `TransferException` is what the code
@@ -246,9 +246,9 @@ mock.
 ## Evidence
 
 - Kept script, which takes the Steps through the screens:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-deposit-unreachable-stays-submitted/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-deposit-unreachable-stays-submitted/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-deposit-unreachable-stays-submitted/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-deposit-unreachable-stays-submitted/lib.js).
   Run it on an install loaded from the default dataset with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/doaj-deposit-unreachable-stays-submitted/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).

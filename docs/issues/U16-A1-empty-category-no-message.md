@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12199` with `pkp/ojs#5267`, `pkp/omp#2208` and `pkp/ops#1179`, for `pkp/pkp-lib#8920` · [606ad4ef0b](https://github.com/pkp/ojs/commit/606ad4ef0bb68542a59ce14cdb2ade033746af61), [97e86e54e3](https://github.com/pkp/omp/commit/97e86e54e3b3889f9ac430fa5c52f486e60e2d48), [ee6b8a94fd](https://github.com/pkp/ops/commit/ee6b8a94fd429844abcb497d1b5a087df56476af) · 2026-01-09 to 2026-01-12, merged 2026-01-22 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a1)
+- **Tracked in** spec U16 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -117,7 +117,7 @@ Reach:
 - OPS's "Archives" page has the same mistake on a `LazyCollection`
   (`empty($publishedSubmissions)` in `preprints.tpl`), with another
   cause and fix: pkp-e2e's issue report
-  [U17-OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-OPS1-archives-empty-server-says-nothing.md)
+  [U17-OPS1](https://github.com/pkp/e2e/blob/main/docs/issues/U17-OPS1-archives-empty-server-says-nothing.md)
   (code).
 - The other frontend pages that test `empty()` (OJS's issue archive,
   OMP's catalog, series, new releases and home lists) are handed arrays
@@ -150,9 +150,9 @@ already does:
 ```
 
 The diffs, one per app:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/fix-ops.diff).
 Tried on `main`, all three apps: the page then matched the Expected.
 With one item placed in the category, its page listed the item and no
 message. Its page 2, past the last one, showed no message either, with
@@ -191,7 +191,7 @@ Small: one line in each app's copy of the template, and a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/empty-category-no-message/walk.js)
   takes the Steps signed out and records what stands under the
   category's heading.
   - **Run:** on an install freshly loaded from the default dataset,
@@ -199,7 +199,7 @@ Small: one line in each app's copy of the template, and a test.
   - **Category with one item:** `WALK=neighbour` in front places a
     published item in the category through the screens (as `dbarnes`:
     "Unpublish", "Categories", "Publish" again; helpers in
-    [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/lib.js))
+    [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/lib.js))
     and reads the category page and its page 2, to show the fix leaves
     a category with items as it was.
 - Walks: OJS, OMP and OPS on `main` and `stable-3_5_0`, on PostgreSQL;

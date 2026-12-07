@@ -3837,7 +3837,7 @@ and the deposit call re-confirmed in the confirm path
 (`PKPReviewerGridHandler::reviewConfirmed` → `SendReviewToOrcid`,
 PKPReviewerGridHandler.php:818); attaching an iD still needs the external
 OAuth flow no screen here provides. Settling observation unchanged.
-Issue report: [pkp-e2e#684](https://github.com/jardakotesovec/pkp-e2e/issues/684) ([docs/issues/U27-A1-send-review-to-orcid-offered-before-complete.md](../issues/U27-A1-send-review-to-orcid-offered-before-complete.md)).
+Issue report: [pkp-e2e#684](https://github.com/pkp/e2e/issues/684) ([docs/issues/U27-A1-send-review-to-orcid-offered-before-complete.md](../issues/U27-A1-send-review-to-orcid-offered-before-complete.md)).
 
 <a id="fn-a2"></a>
 **f-a2** — `getCellStatusItems`, case REQUEST_RESEND: `message:
@@ -3850,7 +3850,7 @@ due 2026-09-10 set in the Resend window, the resent row's cell read
 Section Editor) with a second distinct pair — response +10 days / review
 +20 days — and the cell again printed the review date under the
 response-due label.
-Issue report: [pkp-e2e#681](https://github.com/jardakotesovec/pkp-e2e/issues/681) ([docs/issues/U27-A2-request-resent-row-shows-review-deadline.md](../issues/U27-A2-request-resent-row-shows-review-deadline.md)).
+Issue report: [pkp-e2e#681](https://github.com/pkp/e2e/issues/681) ([docs/issues/U27-A2-request-resent-row-shows-review-deadline.md](../issues/U27-A2-request-resent-row-shows-review-deadline.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — Disproof live-probed 2026-08-02 (claim check, OJS): a throwaway
@@ -3910,7 +3910,7 @@ both rows with "More Actions" and the author's view stayed the same.
 assignment, and the constructor authorizes `ROLE_ID_ASSISTANT`. Kept
 check `shared/playwright/checks/sync/pkp-lib-10076/walk.js`, fix
 `fix.diff` in the same folder. Tracked in ci-triage "Open regressions".
-Issue report: [pkp-e2e#1150](https://github.com/jardakotesovec/pkp-e2e/issues/1150) ([docs/issues/2026-11-25-pkp-lib-10076.md](../issues/2026-11-25-pkp-lib-10076.md)).
+Issue report: [pkp-e2e#1150](https://github.com/pkp/e2e/issues/1150) ([docs/issues/2026-11-25-pkp-lib-10076.md](../issues/2026-11-25-pkp-lib-10076.md)).
 
 <a id="fn-a7"></a>
 **f-a7** — Live-probed 2026-08-02 (OJS + OMP): every fresh invitation's
@@ -3918,7 +3918,7 @@ status cell rendered the title alone; the response due date was set and
 visible in the Edit window. An earlier code reading placed the
 `editor.review.responseDue` sub-line here (note b); the live cell never
 shows it.
-Issue report: [pkp-e2e#680](https://github.com/jardakotesovec/pkp-e2e/issues/680) ([docs/issues/U27-A7-request-sent-row-no-response-due.md](../issues/U27-A7-request-sent-row-no-response-due.md)).
+Issue report: [pkp-e2e#680](https://github.com/pkp/e2e/issues/680) ([docs/issues/U27-A7-request-sent-row-no-response-due.md](../issues/U27-A7-request-sent-row-no-response-due.md)).
 
 <a id="fn-a8"></a>
 **f-a8** — Originally live-probed 2026-08-02 (OJS + OMP): review date set
@@ -3955,7 +3955,7 @@ Re-driven in the claim check (2026-08-02) by fetching the actual
 unsubscribe link out of a live change notice: the page lists eleven email
 types (issues, submissions, discussions, announcements, tasks, statistics)
 — the changed-assignment type absent. The suppression guard itself: note g.
-Issue report: [pkp-e2e#699](https://github.com/jardakotesovec/pkp-e2e/issues/699) ([docs/issues/U27-A12-review-change-email-unsubscribe-ignored.md](../issues/U27-A12-review-change-email-unsubscribe-ignored.md)).
+Issue report: [pkp-e2e#699](https://github.com/pkp/e2e/issues/699) ([docs/issues/U27-A12-review-change-email-unsubscribe-ignored.md](../issues/U27-A12-review-change-email-unsubscribe-ignored.md)).
 
 <a id="fn-a13"></a>
 **f-a13** — Live-probed 2026-08-02 (OJS + OMP; the OMP subject-only send
@@ -3965,7 +3965,7 @@ mail with an empty body on both apps; a both-empty submit showed "This
 field is
 required." under Subject only — the body's error node never renders
 (note l).
-Issue report: [pkp-e2e#728](https://github.com/jardakotesovec/pkp-e2e/issues/728) ([docs/issues/U27-A13-email-reviewer-sends-empty-body.md](../issues/U27-A13-email-reviewer-sends-empty-body.md)).
+Issue report: [pkp-e2e#728](https://github.com/pkp/e2e/issues/728) ([docs/issues/U27-A13-email-reviewer-sends-empty-body.md](../issues/U27-A13-email-reviewer-sends-empty-body.md)).
 
 <a id="fn-a14"></a>
 **f-a14** — Disproof live-probed 2026-08-02 (claim check; OJS, the sequence
@@ -3988,7 +3988,7 @@ both reminder fields (note h), erasing the line. Since pkp/pkp-lib#13346
 (driven 2026-09-24 on OJS at the PR head `26a5efcb74` (pkp-lib) / `ad0fdd33` (ui-library), before its merge) the line reads
 `Reviewer Reminded: {date and time}`; the reset that erases it is
 untouched by that change (code-read, not re-driven after a response).
-Issue report: [pkp-e2e#682](https://github.com/jardakotesovec/pkp-e2e/issues/682) ([docs/issues/U27-A15-reviewer-response-erases-reminder-history.md](../issues/U27-A15-reviewer-response-erases-reminder-history.md)).
+Issue report: [pkp-e2e#682](https://github.com/pkp/e2e/issues/682) ([docs/issues/U27-A15-reviewer-response-erases-reminder-history.md](../issues/U27-A15-reviewer-response-erases-reminder-history.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — Rescoped by the claim check, live-probed 2026-08-02 (OJS + OMP;
@@ -4021,7 +4021,7 @@ field holds the last text that read as a date while the keys were typed
 code, not walked: the same for "Response Due Date" and the Resend
 window's pickers. Kept script:
 `shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js`.
-Issue report: [pkp-e2e#230](https://github.com/jardakotesovec/pkp-e2e/issues/230) ([docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md](../issues/U13-OJS8-impossible-typed-date-saved-wrong.md)).
+Issue report: [pkp-e2e#230](https://github.com/pkp/e2e/issues/230) ([docs/issues/U13-OJS8-impossible-typed-date-saved-wrong.md](../issues/U13-OJS8-impossible-typed-date-saved-wrong.md)).
 
 <a id="fn-a17"></a>
 **f-a17** — Live-probed 2026-08-02 (OJS + OMP): past response and review
@@ -4049,7 +4049,7 @@ The issue report's walk (2026-10-03, OJS and OMP, `main` and
 `stable-3_5_0`, PKP's default test dataset) found the reviewer's mailbox
 holding the request email with an empty body (HTML `" \r\n"`, no text
 part); the 2026-08-02 read of zero request mails is superseded.
-Issue report: [pkp-e2e#685](https://github.com/jardakotesovec/pkp-e2e/issues/685) ([docs/issues/U27-A18-emptied-request-letter-half-adds-reviewer.md](../issues/U27-A18-emptied-request-letter-half-adds-reviewer.md)).
+Issue report: [pkp-e2e#685](https://github.com/pkp/e2e/issues/685) ([docs/issues/U27-A18-emptied-request-letter-half-adds-reviewer.md](../issues/U27-A18-emptied-request-letter-half-adds-reviewer.md)).
 
 <a id="fn-a19"></a>
 **f-a19** — Live-probed 2026-08-02 (claim check; OJS with two acting roles
@@ -4062,7 +4062,7 @@ count-based chooser gate (note d) always passes; the subsequent entry then
 drops out of the rendered select, leaving a single visible option. Adjacent
 to finding A5, retired 2026-08-25 — no alternate access check remains
 (note f-a5); the unconditional append this note describes is unchanged.
-Issue report: [pkp-e2e#722](https://github.com/jardakotesovec/pkp-e2e/issues/722) ([docs/issues/U27-A19-reviewer-template-chooser-nothing-to-choose.md](../issues/U27-A19-reviewer-template-chooser-nothing-to-choose.md)).
+Issue report: [pkp-e2e#722](https://github.com/pkp/e2e/issues/722) ([docs/issues/U27-A19-reviewer-template-chooser-nothing-to-choose.md](../issues/U27-A19-reviewer-template-chooser-nothing-to-choose.md)).
 
 <a id="fn-a20"></a>
 **f-a20** — Live-probed 2026-08-27 (OMP, fresh reset, `enable_minified =
@@ -4127,7 +4127,7 @@ as Complete'…" as displayed — and the same rework's commit
 Live-probed 2026-08-29 (OJS + OMP): the view window renders no upload
 control anywhere; the "Upload" control exists only in
 `ReviewDetailsEditModal.vue` (Rule 14b).
-Issue report: [pkp-e2e#686](https://github.com/jardakotesovec/pkp-e2e/issues/686) ([docs/issues/U27-A22-review-details-guidance-promises-upload.md](../issues/U27-A22-review-details-guidance-promises-upload.md)).
+Issue report: [pkp-e2e#686](https://github.com/pkp/e2e/issues/686) ([docs/issues/U27-A22-review-details-guidance-promises-upload.md](../issues/U27-A22-review-details-guidance-promises-upload.md)).
 
 <a id="fn-a23"></a>
 **f-a23** — Live-probed 2026-08-29 (OJS): "Recommendation: {label}" in
@@ -4177,7 +4177,7 @@ the French cancellation subject, "Annulation de la demande d'évaluation"
 Reviewer Unassign body; on main the French Reviewer Unassign template
 ships with an empty subject and body (a new template whose translation
 has not arrived yet).
-Issue report: [pkp-e2e#689](https://github.com/jardakotesovec/pkp-e2e/issues/689) ([docs/issues/U27-A26-unassign-notice-cancel-subject.md](../issues/U27-A26-unassign-notice-cancel-subject.md)).
+Issue report: [pkp-e2e#689](https://github.com/pkp/e2e/issues/689) ([docs/issues/U27-A26-unassign-notice-cancel-subject.md](../issues/U27-A26-unassign-notice-cancel-subject.md)).
 
 <a id="fn-a27"></a>
 **f-a27** — Test run 2026-09-12 (OJS and OMP, scenario 9, one run each):
@@ -4251,7 +4251,7 @@ editable because it was declined."}` and the assignment read unchanged.
 assignments, while `ReviewDetailsModal.vue` disables the button only while
 the review loads. After "Resend Review Request" the same save went through
 and the row read "Review Submitted" (OMP, the same day).
-Issue report: [pkp-e2e#702](https://github.com/jardakotesovec/pkp-e2e/issues/702) ([docs/issues/U27-A30-A31-modify-review-offered-then-refused.md](../issues/U27-A30-A31-modify-review-offered-then-refused.md)).
+Issue report: [pkp-e2e#702](https://github.com/pkp/e2e/issues/702) ([docs/issues/U27-A30-A31-modify-review-offered-then-refused.md](../issues/U27-A30-A31-modify-review-offered-then-refused.md)).
 
 <a id="fn-a31"></a>
 **f-a31** — Driven 2026-09-17 (OJS + OMP): a throwaway Funding Coordinator
@@ -4270,7 +4270,7 @@ the "Competing Interests" group with "Modify Review" enabled, the edit
 window offered the competing-interests radios, and "Save Changes" answered
 401 with the same "Error" dialog; "Cancel" asked the unsaved-changes
 warning and the row was unchanged.
-Issue report: [pkp-e2e#702](https://github.com/jardakotesovec/pkp-e2e/issues/702) ([docs/issues/U27-A30-A31-modify-review-offered-then-refused.md](../issues/U27-A30-A31-modify-review-offered-then-refused.md)).
+Issue report: [pkp-e2e#702](https://github.com/pkp/e2e/issues/702) ([docs/issues/U27-A30-A31-modify-review-offered-then-refused.md](../issues/U27-A30-A31-modify-review-offered-then-refused.md)).
 
 <a id="fn-a32"></a>
 **f-a32** — `useReviewDetails.js` used to reload the opener once the mark
@@ -4337,7 +4337,7 @@ for a figure above 1, and `reviewer.list.daySinceLastAssignment`
 ("Yesterday") for any figure of 1 or less, 0 included; the figure is the
 whole days since `dateLastReviewAssignment`, floored at 0, so the hour
 does not matter.
-Issue report: [pkp-e2e#724](https://github.com/jardakotesovec/pkp-e2e/issues/724) ([docs/issues/U27-A36-reviewer-assigned-today-reads-yesterday.md](../issues/U27-A36-reviewer-assigned-today-reads-yesterday.md)).
+Issue report: [pkp-e2e#724](https://github.com/pkp/e2e/issues/724) ([docs/issues/U27-A36-reviewer-assigned-today-reads-yesterday.md](../issues/U27-A36-reviewer-assigned-today-reads-yesterday.md)).
 
 <a id="fn-a37"></a>
 **f-a37** — Driven 2026-09-28 (OJS and OMP, two runs each, as the Editor
@@ -4351,7 +4351,7 @@ the submission's number. Mechanism: the string
 names `{$submissionid}`, while `ResendRequestReviewerForm::execute()`
 logs the parameter as `submissionId`, so the lower-case placeholder finds
 no value.
-Issue report: [pkp-e2e#683](https://github.com/jardakotesovec/pkp-e2e/issues/683) ([docs/issues/U27-A37-resend-request-log-raw-submission-placeholder.md](../issues/U27-A37-resend-request-log-raw-submission-placeholder.md)).
+Issue report: [pkp-e2e#683](https://github.com/pkp/e2e/issues/683) ([docs/issues/U27-A37-resend-request-log-raw-submission-placeholder.md](../issues/U27-A37-resend-request-log-raw-submission-placeholder.md)).
 
 <a id="fn-a38"></a>
 **f-a38** — Driven: *Tasks & discussions* note td13 and its kept check
@@ -4385,7 +4385,7 @@ flag, which records that the question was answered, not which answer;
 "Competing Interests declared: NO"
 (`…competingInterestsWithNoDeclaration`) prints only for a previous state
 never answered.
-Issue report: [pkp-e2e#688](https://github.com/jardakotesovec/pkp-e2e/issues/688) ([docs/issues/U27-A39-competing-interests-no-reads-declared-yes.md](../issues/U27-A39-competing-interests-no-reads-declared-yes.md)).
+Issue report: [pkp-e2e#688](https://github.com/pkp/e2e/issues/688) ([docs/issues/U27-A39-competing-interests-no-reads-declared-yes.md](../issues/U27-A39-competing-interests-no-reads-declared-yes.md)).
 
 <a id="fn-a40"></a>
 **f-a40** — Driven 2026-09-29 (a context with a "Competing Interests"
@@ -4458,7 +4458,7 @@ Thank Reviewer runs on `AjaxFormHandler`, Unassign on
 Reminder", "Resend Review Request", "Cancel Reviewer", "Reinstate
 Reviewer" and a participant's "Notify". Kept script:
 `shared/playwright/checks/issues/static-page-content-change-lost-on-close/review.js`.
-Issue report: [pkp-e2e#375](https://github.com/jardakotesovec/pkp-e2e/issues/375) ([docs/issues/U09-A19-static-page-content-change-lost-on-close.md](../issues/U09-A19-static-page-content-change-lost-on-close.md)).
+Issue report: [pkp-e2e#375](https://github.com/pkp/e2e/issues/375) ([docs/issues/U09-A19-static-page-content-change-lost-on-close.md](../issues/U09-A19-static-page-content-change-lost-on-close.md)).
 
 <a id="fn-a44"></a>
 **f-a44** — Walked 2026-10-03 (OJS `main`, `dbarnes`, the dataset's
@@ -4476,7 +4476,7 @@ lib/pkp form and template, with no override in OMP (read in the code
 ([docs/issues/U27-A2-request-resent-row-shows-review-deadline.md](../issues/U27-A2-request-resent-row-shows-review-deadline.md)),
 which names it as a separate fault; that walk read the stored dates
 (the two picked) on 3.5.
-Issue report: [pkp-e2e#958](https://github.com/jardakotesovec/pkp-e2e/issues/958) ([docs/issues/U27-A44-resend-email-names-old-response-date.md](../issues/U27-A44-resend-email-names-old-response-date.md)).
+Issue report: [pkp-e2e#958](https://github.com/pkp/e2e/issues/958) ([docs/issues/U27-A44-resend-email-names-old-response-date.md](../issues/U27-A44-resend-email-names-old-response-date.md)).
 
 <a id="fn-a45"></a>
 **f-a45** — Live-probed 2026-10-05 (OJS and OMP, main and
@@ -4485,7 +4485,7 @@ quoted in the entry is `editor.review.errorAddingReviewer.dateValidationFailed`
 (note f), shown unchanged by "Add Reviewer", "Edit" and "Resend Review
 Request" after an inverted pair; the misspelling is in the shipped en
 locale on both lines.
-Issue report: [pkp-e2e#959](https://github.com/jardakotesovec/pkp-e2e/issues/959) ([docs/issues/U27-A45-inverted-review-dates-notice-says-adding.md](../issues/U27-A45-inverted-review-dates-notice-says-adding.md)).
+Issue report: [pkp-e2e#959](https://github.com/pkp/e2e/issues/959) ([docs/issues/U27-A45-inverted-review-dates-notice-says-adding.md](../issues/U27-A45-inverted-review-dates-notice-says-adding.md)).
 
 <a id="fn-a46"></a>
 **f-a46** — Live-probed 2026-10-05 (OJS and OMP, main and
@@ -4498,7 +4498,7 @@ date-validation notice (note f-a45). The window reads "Email to be sent
 to reviewer", "Do not send email to Reviewer.", "Important Dates" with the
 two pickers, and "Cancel" / "Resend Review Request", with no guidance
 sentence; "Add Reviewer" and "Edit" show it in the same runs.
-Issue report: [pkp-e2e#960](https://github.com/jardakotesovec/pkp-e2e/issues/960) ([docs/issues/U27-A46-resend-inverted-dates-try-again-alert.md](../issues/U27-A46-resend-inverted-dates-try-again-alert.md)).
+Issue report: [pkp-e2e#960](https://github.com/pkp/e2e/issues/960) ([docs/issues/U27-A46-resend-inverted-dates-try-again-alert.md](../issues/U27-A46-resend-inverted-dates-try-again-alert.md)).
 
 <a id="fn-a47"></a>
 **f-a47** — Mechanism: `ReviewAssignment::getStatus()` returns
@@ -4518,7 +4518,7 @@ Notes", "Log Response". Control: a first request moved to yesterday
 through "Edit" read "Overdue" in red with "Response due: {date}" and
 "Send Reminder". First read in the code 2026-10-03, while tracing
 finding A2.
-Issue report: [pkp-e2e#961](https://github.com/jardakotesovec/pkp-e2e/issues/961) ([docs/issues/U27-A47-resent-request-never-overdue.md](../issues/U27-A47-resent-request-never-overdue.md)).
+Issue report: [pkp-e2e#961](https://github.com/pkp/e2e/issues/961) ([docs/issues/U27-A47-resent-request-never-overdue.md](../issues/U27-A47-resent-request-never-overdue.md)).
 
 <a id="fn-a48"></a>
 **f-a48** — Code read 2026-10-13, lib/pkp `f4c2578c94` (OJS `7c6fba2064`
@@ -4604,7 +4604,7 @@ submission wizard's, reviewers' and revision files go through
 `app()->get('file')->add()` from PHP's upload as the workflow wizard
 does; OMP runs the same lib/pkp code. Kept script
 `shared/playwright/checks/U27/H19/h19.js`, `ORDER=sub|lib`.
-Issue report: [pkp-e2e#998](https://github.com/jardakotesovec/pkp-e2e/issues/998) ([docs/issues/U27-A49-review-form-xml-download-error-page.md](../issues/U27-A49-review-form-xml-download-error-page.md)).
+Issue report: [pkp-e2e#998](https://github.com/pkp/e2e/issues/998) ([docs/issues/U27-A49-review-form-xml-download-error-page.md](../issues/U27-A49-review-form-xml-download-error-page.md)).
 
 <a id="fn-a50"></a>
 **f-a50** — Live-probed 2026-10-23 (OJS and OMP `main`, OJS
@@ -4635,7 +4635,7 @@ review this submission and sent an email notification." and a "Request
 Sent" row, kept after a reload). OPS has no review stage (no "Reviewers"
 panel, no "Add Reviewer" on a preprint). Kept script
 `shared/playwright/checks/U27/I23A/i23a.js`.
-Issue report: [pkp-e2e#1068](https://github.com/jardakotesovec/pkp-e2e/issues/1068) ([docs/issues/U27-A50-enroll-reviewer-no-matches-hangs.md](../issues/U27-A50-enroll-reviewer-no-matches-hangs.md)).
+Issue report: [pkp-e2e#1068](https://github.com/pkp/e2e/issues/1068) ([docs/issues/U27-A50-enroll-reviewer-no-matches-hangs.md](../issues/U27-A50-enroll-reviewer-no-matches-hangs.md)).
 
 <a id="fn-a51"></a>
 **f-a51** — Driven 2026-11-16 (OJS and OMP `main`, pkp-lib `3ed5d1c3b3`,
@@ -4681,7 +4681,7 @@ script `shared/playwright/checks/U27/K16a/k16a.js` (parts `add`, `past`,
 `page`, `int`); the 2026-11-13 sighting's script
 `shared/playwright/checks/U26/K13b/k13b.js` (part `fc`) ran twice per app
 the same day with the same result.
-Issue report: [pkp-e2e#1105](https://github.com/jardakotesovec/pkp-e2e/issues/1105) ([docs/issues/U27-A51-assistant-add-reviewer-search-refused.md](../issues/U27-A51-assistant-add-reviewer-search-refused.md)).
+Issue report: [pkp-e2e#1105](https://github.com/pkp/e2e/issues/1105) ([docs/issues/U27-A51-assistant-add-reviewer-search-refused.md](../issues/U27-A51-assistant-add-reviewer-search-refused.md)).
 
 <a id="fn-a52"></a>
 **f-a52** — Driven 2026-11-16 (OJS and OMP `main`, pkp-lib `3ed5d1c3b3`,
@@ -4758,7 +4758,7 @@ happens only once the first window is open. Each side window
 `data-aria-hidden` when it opens, and lifts the mark when it closes; from
 the second window on, the calendar is one of those children. The
 "Resend Review Request" window's pickers were not driven.
-Issue report: [pkp-e2e#1106](https://github.com/jardakotesovec/pkp-e2e/issues/1106) ([docs/issues/U27-A54-later-date-window-calendar-hidden-screen-reader.md](../issues/U27-A54-later-date-window-calendar-hidden-screen-reader.md)).
+Issue report: [pkp-e2e#1106](https://github.com/pkp/e2e/issues/1106) ([docs/issues/U27-A54-later-date-window-calendar-hidden-screen-reader.md](../issues/U27-A54-later-date-window-calendar-hidden-screen-reader.md)).
 
 <a id="fn-a55"></a>
 **f-a55** — Live-probed 2026-11-23 (Rule 15; OJS and OMP `main`, ojs
@@ -4796,7 +4796,7 @@ parents, before rendering, so a failed press creates the temporary
 files folder (A49); not driven, the fleet had it. Kept script
 `shared/playwright/checks/U27/I27/i27.js` (`PHASES=err` for the dialog
 and its "OK").
-Issue report: [pkp-e2e#1112](https://github.com/jardakotesovec/pkp-e2e/issues/1112) ([docs/issues/U27-A55-review-form-pdf-download-error-window.md](../issues/U27-A55-review-form-pdf-download-error-window.md)).
+Issue report: [pkp-e2e#1112](https://github.com/pkp/e2e/issues/1112) ([docs/issues/U27-A55-review-form-pdf-download-error-window.md](../issues/U27-A55-review-form-pdf-download-error-window.md)).
 
 <a id="fn-a56"></a>
 **f-a56** — Live-probed 2026-11-23 (Rule 15; the runs of f-a55, two per
@@ -4836,7 +4836,7 @@ drop-down answer as `int`, so `""` becomes `0`, the first option;
 `stable-3_5_0` makes the same cast in
 `PKPReviewerReviewStep3Form::execute()` (read in the code, not walked).
 Kept script as f-a55.
-Issue report: [pkp-e2e#1113](https://github.com/jardakotesovec/pkp-e2e/issues/1113) ([docs/issues/U27-A57-review-form-blank-drop-down-reads-first-option.md](../issues/U27-A57-review-form-blank-drop-down-reads-first-option.md)).
+Issue report: [pkp-e2e#1113](https://github.com/pkp/e2e/issues/1113) ([docs/issues/U27-A57-review-form-blank-drop-down-reads-first-option.md](../issues/U27-A57-review-form-blank-drop-down-reads-first-option.md)).
 
 <a id="fn-a58"></a>
 **f-a58** — Live-probed 2026-11-27 (Rule 15; OJS and OMP `main`, ojs
@@ -4866,7 +4866,7 @@ possible responses, null when none were saved, and passes them to
 `array_key_exists()` in its radio/drop-down branch, an uncaught
 TypeError. Kept script `shared/playwright/checks/U27/I27I/i27i.js`
 (`PARTS=forms`).
-Issue report: [pkp-e2e#1117](https://github.com/jardakotesovec/pkp-e2e/issues/1117) ([docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md](../issues/U27-A58-review-form-choice-no-options-xml-error-window.md)).
+Issue report: [pkp-e2e#1117](https://github.com/pkp/e2e/issues/1117) ([docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md](../issues/U27-A58-review-form-choice-no-options-xml-error-window.md)).
 
 <a id="fn-a59"></a>
 **f-a59** — Live-probed 2026-11-27 (Rule 14b; the runs of f-a58, OJS,
@@ -4911,7 +4911,7 @@ was ignored, and the op marked the review considered: the row read
 "Complete" with "Thank Reviewer" and "Revert Decision", Review Details
 "Review Completed: …", one `log.review.reviewConfirmed` event. Kept
 script as f-a58 (`PARTS=legacy`).
-Issue report: [pkp-e2e#1116](https://github.com/jardakotesovec/pkp-e2e/issues/1116) ([docs/issues/U27-A60-unknown-recommendation-logged-then-server-error.md](../issues/U27-A60-unknown-recommendation-logged-then-server-error.md)).
+Issue report: [pkp-e2e#1116](https://github.com/pkp/e2e/issues/1116) ([docs/issues/U27-A60-unknown-recommendation-logged-then-server-error.md](../issues/U27-A60-unknown-recommendation-logged-then-server-error.md)).
 
 <a id="fn-omp1"></a>
 **f-omp1** — Mechanism in notes b, i, o: recommendation roster passed only
@@ -4947,7 +4947,7 @@ and sent an email notification." under the heading "Internal Review
 read "Request Sent" on the same page and after a reload, and signed in as
 him, his list showed "Please accept or decline this request by …" with
 "Respond to request", the review page opening on "1. Request".
-Issue report: [pkp-e2e#723](https://github.com/jardakotesovec/pkp-e2e/issues/723) ([docs/issues/U27-OMP2-press-add-reviewer-list-both-stages.md](../issues/U27-OMP2-press-add-reviewer-list-both-stages.md)).
+Issue report: [pkp-e2e#723](https://github.com/pkp/e2e/issues/723) ([docs/issues/U27-OMP2-press-add-reviewer-list-both-stages.md](../issues/U27-OMP2-press-add-reviewer-list-both-stages.md)).
 
 <a id="fn-omp3"></a>
 **f-omp3** — Test run 2026-09-12 (scenario 11; the two messages read from
@@ -4972,7 +4972,7 @@ head already storing `{$contextName}` in both emails and the base
 no `{$journalName}`; a fresh install takes the new text. PKP's `main`
 dataset dump was built before the fix, so a fleet loaded from it still
 stores the old text until PKP rebuilds the dump.
-Issue report: [pkp-e2e#690](https://github.com/jardakotesovec/pkp-e2e/issues/690), retired with the fix; the report and its walk deleted. The team's copy `pkp/pkp-lib#13646` (2026-10-28).
+Issue report: [pkp-e2e#690](https://github.com/pkp/e2e/issues/690), retired with the fix; the report and its walk deleted. The team's copy `pkp/pkp-lib#13646` (2026-10-28).
 
 <a id="fn-omp5"></a>
 **f-omp5** — Driven 2026-09-17 (OMP, three runs): "Save Changes" pressed
@@ -5012,7 +5012,7 @@ review form: the block's title is the form's own, the line under it the
 fixed string "The questions this journal asks reviewers to answer."
 (`editor.review.reviewerForm.description.default`, lib/pkp
 `locale/en/editor.po`), shared by OJS and OMP with no press override.
-Issue report: [pkp-e2e#687](https://github.com/jardakotesovec/pkp-e2e/issues/687) ([docs/issues/U27-OMP6-press-review-form-line-says-this-journal.md](../issues/U27-OMP6-press-review-form-line-says-this-journal.md)).
+Issue report: [pkp-e2e#687](https://github.com/pkp/e2e/issues/687) ([docs/issues/U27-OMP6-press-review-form-line-says-this-journal.md](../issues/U27-OMP6-press-review-form-line-says-this-journal.md)).
 
 <a id="fn-ops1"></a>
 **f-ops1** — Code+registry inspection 2026-08-27 (pkp/ops main

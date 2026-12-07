@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** [56b809dcd2](https://github.com/pkp/ui-library/commit/56b809dcd2ff5c472be84c418f7c9af952fbfe68) · 2017-09-05 · Nate Wright (NateWr), the list's first version, without a PR
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a12)
+- **Tracked in** spec U70 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ Reach:
 Recommended (a proposal; the team decides): add the column to the
 styles that hide controls while ordering, in ui-library's
 `src/components/ListPanel/submissions/CatalogListPanel.vue`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-filters-column-stays-while-ordering/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-filters-column-stays-while-ordering/fix.diff)):
 
 ```diff
  	.pkpSearch,
@@ -207,7 +207,7 @@ Small: one selector added to existing styles in one component.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-filters-column-stays-while-ordering/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-filters-column-stays-while-ordering/walk.js),
   on PKP's default dataset (pkp/datasets 566bb1f, 2026-10-03). Run:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/catalog-filters-column-stays-while-ordering/walk.js [steps|nonempty|nb]`
   (`steps` takes steps 1 to 8, `nonempty` steps 1 to 4 and 9 to 15,

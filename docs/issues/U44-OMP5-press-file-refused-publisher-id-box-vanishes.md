@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#765` for `pkp/pkp-lib#5430` · [fde7f3c8b](https://github.com/pkp/omp/commit/fde7f3c8b1b12209049c48776840eb6982f47ffa) · 2020-02-17 (merged 2020-02-20) · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [OMP5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp5)
+- **Tracked in** spec U44 [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -111,7 +111,7 @@ Reach:
 Use OMP's `PublicIdentifiersForm` in `updateIdentifiers()` and
 `clearPubId()` too, as `identifiers()` and OJS's twin handler do, and
 drop the unused import
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-file-refused-publisher-id-box-vanishes/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-file-refused-publisher-id-box-vanishes/fix.diff)):
 
 ```diff
 -use PKP\controllers\tab\pubIds\form\PKPPublicIdentifiersForm;
@@ -154,7 +154,7 @@ Small: two class names in one handler, and a test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/walk.js)
   of the companion report on the Publisher ID never kept. Its OMP part
   takes this report's steps 1 to 4, saves a valid value, and then takes
   this report's step 5 (its own step 7). Run with

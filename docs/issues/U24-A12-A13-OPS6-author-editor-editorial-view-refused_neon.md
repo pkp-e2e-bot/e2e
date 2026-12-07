@@ -13,7 +13,7 @@
   - `pkp/ui-library#547` (`pkp/pkp-lib#10768`) · [2805cd9d46](https://github.com/pkp/ui-library/commit/2805cd9d46194ed6e180412ed706201ca8850666) · 2025-03-06 — blocks author-editors from opening their own submissions, but only in the dashboard list UI
   - Author: Jarda Kotěšovec (jardakotesovec)
 - **Upstream:** none found (2026-10-21)
-- **Tracked in:** spec U24 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a12), [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a13), [OPS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops6)
+- **Tracked in:** spec U24 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a12), [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a13), [OPS6](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops6)
 - **Checked:** 2026-10-21, each branch tip (commits in Evidence)
 - **Model:** claude-opus-5-5 *(rewrite experiment for comparison)*
 
@@ -148,7 +148,7 @@ The bug happens because **four different layers disagree** on how to treat an ed
 
 ## Proposed fix
 
-Redirect author-only users inside `PKPDashboardHandler::editorial()` before the page renders, sending them to `Repo::submission()->getWorkflowUrlByUserRoles()` while preserving query parameters ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/fix.diff)):
+Redirect author-only users inside `PKPDashboardHandler::editorial()` before the page renders, sending them to `Repo::submission()->getWorkflowUrlByUserRoles()` while preserving query parameters ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/fix.diff)):
 
 ```diff
      public function editorial($args, $request)
@@ -209,7 +209,7 @@ Tested on `main` across OJS, OMP, and OPS:
 
 - **Enforce the list's rule in ui-library (show a notice instead of the panel):** Shares one composable with the dashboard table, but waits for the submission API request to finish, requires a frontend rebuild, and leaves the user stranded on the wrong page instead of redirecting them to **My Submissions**.
 - **Patch each broken control individually** (gate **Files for Review** and **Post the preprint**, and fix `checkDecisionPermissions()`'s fallback): Requires three changes across two repositories and still leaves the user inside an empty, unusable editorial view.
-- **Generate per-recipient URLs in discussion emails** (spec U05 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a16), a separate fix for plain authors): Fixes the discussion email link, but leaves direct/bookmarked URLs and other `{$submissionUrl}` emails broken.
+- **Generate per-recipient URLs in discussion emails** (spec U05 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a16), a separate fix for plain authors): Fixes the discussion email link, but leaves direct/bookmarked URLs and other `{$submissionUrl}` emails broken.
 
 ### What goes with it
 
@@ -224,7 +224,7 @@ Tested on `main` across OJS, OMP, and OPS:
 
 *(Per repo convention, this section stays in `docs/issues/` and is omitted from the GitHub issue body.)*
 
-- **Repro script:** [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/walk.js) (helpers in `lib.js`), run on freshly reset default test datasets via:
+- **Repro script:** [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/walk.js) (helpers in `lib.js`), run on freshly reset default test datasets via:
   ```bash
   PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/author-editor-editorial-view-refused/walk.js
   ```

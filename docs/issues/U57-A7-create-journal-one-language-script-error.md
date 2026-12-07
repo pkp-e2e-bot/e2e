@@ -11,7 +11,7 @@
   - 3.3: none (code; there the window has "Languages" and "Primary locale" on every site)
 - **Introduced** `pkp/ui-library#155` and `pkp/pkp-lib#6980` for `pkp/pkp-lib#6957` · [5415e03787](https://github.com/pkp/ui-library/commit/5415e0378798dbf4d0903a832330d8c3e3cd2543) and [e2cf9d261d](https://github.com/pkp/pkp-lib/commit/e2cf9d261d5a59a2523a66c468ea36ff7e83f0d6) · committed 2021-04-22, both PRs merged 2021-04-26 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U57 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U57-languages-and-locales.md#a7)
+- **Tracked in** spec U57 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 
 Let the watcher skip the check when the form has no "Languages" field,
 in `src/components/Form/context/AddContextForm.vue`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/create-journal-one-language-script-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/create-journal-one-language-script-error/fix.diff)):
 
 ```diff
  		submitValues(newVal, oldVal) {
@@ -187,9 +187,9 @@ change.
 ## Evidence
 
 - The kept script walks the Steps, then the control and the neighbour:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/create-journal-one-language-script-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/create-journal-one-language-script-error/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/create-journal-one-language-script-error/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/create-journal-one-language-script-error/lib.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout (`<feature>` names the set of test installs, `<id>` the
   output folder):

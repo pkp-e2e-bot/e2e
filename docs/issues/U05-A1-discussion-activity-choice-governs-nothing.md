@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12323` for `pkp/pkp-lib#12322` · [139bde1e65](https://github.com/pkp/pkp-lib/commit/139bde1e6574f8a55e8c27c4e250d41e7b6bfa1f) · committed 2026-02-10, merged 2026-02-11 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U05 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a1)
+- **Tracked in** spec U05 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -179,12 +179,12 @@ Reach:
   "Discussion activity." too, and ticking it there stores the same
   ignored setting (code). The test installs have no `api_key_secret`,
   so the link was not opened (spec U05
-  [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a6)).
+  [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a6)).
 - A reply to a task, as against a discussion, takes the same
   `addNote()` path (code).
 - Not this fault: whoever writes a message also gets it back
   (`pkp-e2e` U37
-  [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U37-A3-writer-told-of-own-message.md)),
+  [A3](https://github.com/pkp/e2e/blob/main/docs/issues/U37-A3-writer-told-of-own-message.md)),
   in the same method. That report's fix leaves the writer out; this one
   sets the type.
 
@@ -197,7 +197,7 @@ For a reply, it first deletes the recipient's earlier activity notice
 for the discussion, as `insertedNoteNotify()` did on 3.5. The activity
 row's message is worded from the latest reply, so earlier rows would
 otherwise all show that same latest reply
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-activity-choice-governs-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-activity-choice-governs-nothing/fix.diff)):
 
 ```diff
 @@ addNote()
@@ -276,9 +276,9 @@ Small: one method in pkp-lib and its one reply caller, plus a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-activity-choice-governs-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-activity-choice-governs-nothing/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-activity-choice-governs-nothing/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-activity-choice-governs-nothing/lib.js),
   which needs `writer-told-of-own-message/lib.js` from the same folder
   tree) takes the Steps on each app and reads the two participants'
   Tasks windows and mailboxes. Its `control` argument takes the

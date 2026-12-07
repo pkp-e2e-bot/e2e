@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [d8f96f4249](https://github.com/pkp/pkp-lib/commit/d8f96f4249c18749e5bbd7bc20361332779c33af) (2014-03-20)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a13)
+- **Tracked in** spec U54 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a13)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -69,7 +69,7 @@ step 4 [OJS and OMP; a preprint server lists five roles and shows no
    [Press manager]) and open the same "Roles" tab. Press "Settings" ›
    "Edit" on "Production editor", tick "Consider role in masthead list"
    and press "OK". [This save also gives "Production editor" every stage
-   ([U54-A3-manager-level-role-save-ticks-every-stage.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md));
+   ([U54-A3-manager-level-role-save-ticks-every-stage.md](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md));
    the order fault is the same with any role whose options change.]
 7. In `rvaca`'s browser, press the page link "2".
 
@@ -143,7 +143,7 @@ Reach:
   On an install where roles or contexts have been removed, that can be
   ahead of the context's other rows, so a role just made can be listed
   first. On `main` the first row of the list has no "Edit" or "Remove"
-  ([U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md),
+  ([U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md),
   whose fix is proposed, not merged), so that role can then be neither
   changed nor removed. This report's fix lists created roles last, so it
   ends that case too; the A1–A5 fix gives any first row its actions back.
@@ -165,7 +165,7 @@ in, so a context's installed roles come in the order of
 already has the scope (`UserGroup::scopeOrderById()`), and pkp-lib fixed
 the same missing order for contributor roles the same way, with an
 `orderBy` on the primary key (`pkp/pkp-lib#13102`).
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/fix.diff):
 
 ```diff
 -        $pageResults = $builder->offset($offset)
@@ -224,12 +224,12 @@ Small: one line in the shared handler, and an e2e check.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/walk.js),
   with its helpers in `lib.js` beside it. The check of the fix's reach
   is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/neighbour.js),
   and the unchanged "OK" is
-  [unchanged-ok.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/unchanged-ok.js).
+  [unchanged-ok.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/unchanged-ok.js).
   In a pkp-e2e checkout, on an install freshly loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/roles-list-order-moves-and-pages-repeat/walk.js`
@@ -258,7 +258,7 @@ Small: one line in the shared handler, and an e2e check.
 - A role just made listed first was not walked: on the default dataset
   the roles table fits in one block with room at its end, so a new role
   is stored last. Spec U54 register
-  [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a13)
+  [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a13)
   records it on the campaign's own test installs, where many contexts had
   been created and deleted: in one setup a created role came first in 10
   of 10 runs, and in another on about one new journal in eighty.

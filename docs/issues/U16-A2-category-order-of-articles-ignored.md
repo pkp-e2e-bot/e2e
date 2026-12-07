@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12199` for `pkp/pkp-lib#8920` · [ce23e18e83](https://github.com/pkp/pkp-lib/commit/ce23e18e832681aadf557dc143ef7f33a249bcbd) · 2026-01-09 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a2)
+- **Tracked in** spec U16 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -190,7 +190,7 @@ Reach:
 Hand the category's order to the search builder when the request names
 none, and let `DatabaseEngine` apply several orders in turn, each over
 an aggregate so that the grouped query stays valid
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/fix.diff),
 lib/pkp only, the same for the three apps):
 
 ```diff
@@ -296,9 +296,9 @@ which changes for every caller of the search builder.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/lib.js),
   on an install freshly loaded from PKP's default test dataset (pkp/datasets
   `e8dafbc`, 2026-10-02, the PostgreSQL dumps): `PROBE_FEATURE=<dataset
   fleet> PROBE_AGENT=<id> node bin/probe.js all
@@ -307,7 +307,7 @@ which changes for every caller of the search builder.
   page's titles in order. It opens step 4's address without the `/en`
   segment, which redirects to the address in the Steps.
 - The fix tried:
-  [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/fix.diff),
+  [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-order-of-articles-ignored/fix.diff),
   applied to the three apps, the install reloaded, the walk run, then
   reverted.
 - Tips walked or read: `main` OJS `b84f8e2e44` (lib/pkp `ddd8ab243a`), OMP

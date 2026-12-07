@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the Activity Log only, as 3.3 has no role invitations)
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat) for the email; the Activity Log's sentence is older, not traced: present since at least [631efb9665](https://github.com/pkp/pkp-lib/commit/631efb966542b6de2766e0aea847d3d3d8bdb618) (2019-09-27)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U06 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
+- **Tracked in** spec U06 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -135,7 +135,7 @@ Reach:
   before a role name.
 - Not this fault: whether the email should mention the masthead at all
   for a role the masthead never lists
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A11-invitation-promises-masthead-for-unlisted-roles.md)).
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A11-invitation-promises-masthead-for-unlisted-roles.md)).
   That fix chooses which of the two sentences is sent, and this one
   changes their wording, so they do not conflict.
 
@@ -144,7 +144,7 @@ Reach:
 Drop the article, as English does before a role used as a title ("as
 Author", "as Section editor"), in the four English texts of pkp-lib.
 The diff is against the application's root
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-email-role-article/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-email-role-article/fix.diff)):
 
 ```diff
  # lib/pkp/locale/en/emails.po
@@ -188,7 +188,7 @@ log line reads "… was assigned to this submission as Author.".
 - Backport: on `stable-3_5_0` and 3.4 the removal text reads
   "\"{$userFullName}\" ({$username}) is removed as a {$userGroupName}.",
   so `fix.diff`'s fourth hunk does not apply there;
-  [fix-stable-3_5_0.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-email-role-article/fix-stable-3_5_0.diff)
+  [fix-stable-3_5_0.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-email-role-article/fix-stable-3_5_0.diff)
   carries all four texts in their 3.5 form. On 3.3 both log texts name
   `{$name}` and live in `locale/en_US/submission.po`, and the change is
   made by hand.
@@ -198,7 +198,7 @@ Small: four English texts in one repository, and no code.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/invitation-email-role-article/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-email-role-article/walk.js)
+  [`shared/playwright/checks/issues/invitation-email-role-article/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-email-role-article/walk.js)
   takes steps 1 to 8:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/invitation-email-role-article/walk.js`
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, on PostgreSQL,

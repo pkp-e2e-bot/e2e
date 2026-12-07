@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12881` for `pkp/pkp-lib#12799` · [d52aa4c84b](https://github.com/pkp/pkp-lib/commit/d52aa4c84b740ec537b13141f88401e8d2e4cdc4) · 2026-06-09, merged 2026-06-29 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U63 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a26)
+- **Tracked in** spec U63 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a26)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ The reach:
   filters: seen on screen on all three apps for the tab, on OJS and OPS
   for the command line. On OMP the command-line import of a book fails
   earlier, for a reason of its own (spec U63
-  [OMP6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#omp6)).
+  [OMP6](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#omp6)).
 - An OJS issue file's articles go through the same filters
   (`NativeXmlIssueFilter` imports them with `native-xml=>article`):
   checked in the code only.
@@ -147,7 +147,7 @@ The reach:
   as published in Production (`CSVImportExportPlugin::executeCLI()`),
   seen in the code only. That tool stops with a fatal error before it
   gets there, which has its own report
-  ([pkp-e2e#279](https://github.com/jardakotesovec/pkp-e2e/issues/279)).
+  ([pkp-e2e#279](https://github.com/pkp/e2e/issues/279)).
 - Every other way a publication gets published (the workflow's
   "Publish", an issue's "Publish Issue", the scheduled
   `PublishSubmissions` task) calls `Repo::publication()->publish()`,
@@ -158,7 +158,7 @@ The reach:
 Apply the listener's rule to the imported submission once its
 publications are in, and give a published publication the default
 version when the file names none
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/fix.diff)).
 `ApplyDoneWorkflowStage` gets a public `apply()` holding what `handle()`
 did:
 
@@ -260,7 +260,7 @@ only calls them.
 ## Evidence
 
 - Kept script:
-  [shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/walk.js),
+  [shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/walk.js),
   run on PKP's default test dataset, freshly loaded before each mode, on
   all three apps: `PROBE_FEATURE=<feature> node bin/probe.js all <walk.js>`
   with `H21F_MODE` set to `walk` (the Steps, the default), `nover` (the
@@ -268,7 +268,7 @@ only calls them.
   OMP 4, OPS 1, in Production and unpublished), `cli` (the command-line
   export and import as `admin`), `file` (a given file, here the 3.5
   export) or `title` (the search by title, read only). The fix:
-  [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/fix.diff),
+  [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/imported-published-submission-off-dashboard-lists/fix.diff),
   three pkp-lib files, the same in the three apps.
 - Read in the database on each run: without the fix, the copy stored
   with submission status 3 in stage 5, its current publication status 3

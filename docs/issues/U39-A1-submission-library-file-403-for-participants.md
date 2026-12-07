@@ -14,7 +14,7 @@
   library file policy checks") is other work on the same method, which
   left this check as it was (Cause); the fix proposed here fits its
   theme and could go in under it
-- **Tracked in** spec U39 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a1)
+- **Tracked in** spec U39 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a1)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -188,8 +188,8 @@ On a preprint server the Moderator and the Author passed it on 3.4 and
 earlier, and are refused since 3.5.
 
 The two preprint-server reports that name this line in their reach
-([U35 OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-OPS3-moderator-assigned-email-never-sent.md),
-[U21 OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md))
+([U35 OPS3](https://github.com/pkp/e2e/blob/main/docs/issues/U35-OPS3-moderator-assigned-email-never-sent.md),
+[U21 OPS3](https://github.com/pkp/e2e/blob/main/docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md))
 have another cause: their queries are right on a journal or press, where
 this one is not.
 
@@ -208,7 +208,7 @@ Reach:
 Proposed: allow the download when the submission's workflow is open to
 the person in any stage, by asking the method the window's own
 `SubmissionAccessPolicy` asks, `Repo::user()->getAccessibleWorkflowStages()`.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submission-library-file-403-for-participants/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submission-library-file-403-for-participants/fix.diff),
 one diff for all three apps:
 
 ```diff
@@ -297,9 +297,9 @@ already calls, tried on the three apps, and an e2e check.
 ## Evidence
 
 - The kept script takes the Steps on all three apps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submission-library-file-403-for-participants/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submission-library-file-403-for-participants/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submission-library-file-403-for-participants/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submission-library-file-403-for-participants/lib.js).
   `neighbour` as its argument runs only the fix trial's second check (a
   person removed under "Participants" loses the download, and a Publisher
   Library file still downloads). It runs from a pkp-e2e checkout against

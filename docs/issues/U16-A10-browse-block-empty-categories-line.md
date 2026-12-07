@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#6093` · [7e038550e5](https://github.com/pkp/browse/commit/7e038550e5167501e0b25c4133029827b7d6bbf8) (pkp/browse) · 2021-12-07 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02); `pkp/pkp-lib#924` (closed 2015) fixed the same line on a press's block
-- **Tracked in** spec U16 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a10)
+- **Tracked in** spec U16 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -114,7 +114,7 @@ Reach:
 In pkp/browse, turn the collection into an array, as
 `getSubCategories()` beside it already does, and draw no block when
 there is no category
-([fix-a10.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-a10.diff),
+([fix-a10.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-a10.diff),
 written against the OJS and OPS app roots, where the plugin sits):
 
 ```diff
@@ -184,9 +184,9 @@ following the sibling method.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js
   all shared/playwright/checks/issues/browse-block-sidebar/walk.js` on an
   install reset to the default dataset (its header gives the reset and

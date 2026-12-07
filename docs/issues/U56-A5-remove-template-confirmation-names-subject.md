@@ -10,7 +10,7 @@
   - 3.3: none (code; the confirmation names no template)
 - **Introduced** `pkp/ui-library#227` for `pkp/pkp-lib#5716` · [20c3930eda](https://github.com/pkp/ui-library/commit/20c3930eda3e6731f5c91a359d545c931dc1f451) · 2022-11-03 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U56 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#a5)
+- **Tracked in** spec U56 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#a5)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Other places checked:
 
 Name the template in the confirmation the way its row does, in
 `lib/ui-library/src/components/Container/ManageEmailsPage.vue`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-template-confirmation-names-subject/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-template-confirmation-names-subject/fix.diff)):
 
 ```diff
  				message: this.i18nRemoveTemplateMessage.replace(
@@ -171,7 +171,7 @@ Small: one line in ui-library, tried on all three apps.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/remove-template-confirmation-names-subject/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remove-template-confirmation-names-subject/walk.js),
+  [`shared/playwright/checks/issues/remove-template-confirmation-names-subject/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remove-template-confirmation-names-subject/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all <script>`
   on an install loaded from PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03), PostgreSQL; `PKP_E2E_LINE=stable-3_5_0` in

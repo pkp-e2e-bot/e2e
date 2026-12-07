@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#4992` for `pkp/pkp-lib#4684` · [3e642aa456](https://github.com/pkp/pkp-lib/commit/3e642aa456841ba8132546ddee3d6bdacdd2800d) · 2019-07-16 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a7)
+- **Tracked in** spec U08 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -144,7 +144,7 @@ Reach:
 
 Name the button with the key the header already uses for the menus it
 opens. This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/open-menu-button-always-english/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/open-menu-button-always-english/fix.diff),
 one line in pkp-lib that covers the three apps.
 
 ```diff
@@ -212,7 +212,7 @@ translated, tried on all three apps, with no stored data involved.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/open-menu-button-always-english/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/open-menu-button-always-english/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/open-menu-button-always-english/walk.js`.
   It records the page's language, the skip links, "Search", the

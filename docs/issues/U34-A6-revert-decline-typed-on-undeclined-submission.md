@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; a second open window only, no email)
 - **Introduced** `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U34 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#a6)
+- **Tracked in** spec U34 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#a6)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -249,7 +249,7 @@ A proposal: follow the pattern `record()` already uses for
 `DecisionHandler::record()` beside the `canRetract()` guard (line 114),
 and in each revert type's `validate()`, as `CancelReviewRound::validate()`
 checks `canRetract()` (line 124). The diff is in
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/fix.diff)
 (pkp-lib only, the same files on all three apps). The heart of it:
 
 ```php
@@ -334,9 +334,9 @@ reversal on a submission that is not declined now answers 400.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/lib.js),
   on a freshly loaded default dataset:
   `PROBE_FEATURE=<feature> node bin/probe.js all shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/walk.js`
   (3.5: `PKP_E2E_LINE=stable-3_5_0` in front). The default mode takes

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#885` and `pkp/pkp-lib#12622` for `pkp/pkp-lib#12584` · [881503b4f9](https://github.com/pkp/ui-library/commit/881503b4f986ddc06a50553a0726bd0cf3347758) and [de26641811](https://github.com/pkp/pkp-lib/commit/de2664181146787103afbf094a8d6c8105bbe7b6) · 2026-05-28 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U36 [A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a30) (the format file's window: spec U73 [Rule 11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md))
+- **Tracked in** spec U36 [A30](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a30) (the format file's window: spec U73 [Rule 11](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md))
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -170,7 +170,7 @@ leave-page question. Answer the window's legacy `containerClose` event
 on the form's container with the same `confirm()` that
 `FormHandler.containerCloseHandler()` uses. Reset the tracked state on
 "Save" and "Cancel" so neither asks
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-a-file-close-drops-name-unasked/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-a-file-close-drops-name-unasked/fix.diff)):
 
 ```diff
 +import {useFormChanged} from '@/composables/useFormChanged';
@@ -249,7 +249,7 @@ Small: one component in ui-library, following its own bridge and the
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-a-file-close-drops-name-unasked/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-a-file-close-drops-name-unasked/walk.js),
   run on installs freshly loaded from PKP's default test dataset
   (pkp/datasets 7912e09, 2026-10-14), PostgreSQL:
   `MODE=walk node bin/probe.js ojs,omp,ops shared/playwright/checks/issues/edit-a-file-close-drops-name-unasked/walk.js`.

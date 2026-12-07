@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6339` for `pkp/pkp-lib#2773` · [451766dfd7](https://github.com/pkp/pkp-lib/commit/451766dfd7f3538524a3545c23751de5617d9c86) · 2020-11-16 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04); `pkp/pkp-lib#6209` fixed the same clash on Settings › Website only
-- **Tracked in** spec U60 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a7)
+- **Tracked in** spec U60 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a7)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -26,7 +26,7 @@ The same clash means a reload or a bookmark cannot reopen "Appearance"
 › "Setup". On 3.4 and 3.3 it is the only side tab of the page with that
 problem. On 3.5 and `main` a reload reopens none of the page's side
 tabs today, a separate fault
-([pkp-e2e#784](https://github.com/jardakotesovec/pkp-e2e/issues/784));
+([pkp-e2e#784](https://github.com/pkp/e2e/issues/784));
 once that is fixed, "Appearance" › "Setup" will be the one still
 failing, so the two fixes belong together.
 
@@ -116,7 +116,7 @@ Reach:
 Give the "Appearance" side tab its own id, `appearance-setup`, the name
 Settings › Website already gives its "Appearance" › "Setup" tab since
 `pkp/pkp-lib#6209`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-settings-appearance-setup-tab-opens-site-setup/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-settings-appearance-setup-tab-opens-site-setup/fix.diff)):
 
 ```diff
 --- a/lib/pkp/templates/admin/settings.tpl
@@ -170,7 +170,7 @@ Small: one id in one template, with no data repair and no API change.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-settings-appearance-setup-tab-opens-site-setup/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-settings-appearance-setup-tab-opens-site-setup/walk.js)
   creates the second journal on screen, takes the Steps as `admin`, and
   records after each press, Back and reload which tabs are open, the
   address's hash, and how many elements carry the ids `setup` and

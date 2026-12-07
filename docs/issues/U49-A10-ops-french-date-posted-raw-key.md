@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** `pkp/pkp-lib#6438` for `pkp/pkp-lib#5610` · [79dfc15996](https://github.com/pkp/pkp-lib/commit/79dfc15996960f4d959afb843383f3ac736f6974) · 2020-12-06 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U49 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a10) (the "Date Posted" label), spec U24 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a11) (a preprint server's codes: the "Preprint" heading, the status line, the "Post" and "Unpost" buttons and the "Production Tasks & Discussions" entry), spec U40 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#ops3) (the Author's "posted" banner and the Copyright Holder and Copyright Year descriptions)
+- **Tracked in** spec U49 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a10) (the "Date Posted" label), spec U24 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a11) (a preprint server's codes: the "Preprint" heading, the status line, the "Post" and "Unpost" buttons and the "Production Tasks & Discussions" entry), spec U40 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#ops3) (the Author's "posted" banner and the Copyright Holder and Copyright Year descriptions)
 - **Checked** 2026-10-02, the Author's banner and "Permissions & Disclosure" 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -247,7 +247,7 @@ Reach (code, unless marked on screen):
 
 Give the 27 entries of OPS's `locale/fr_CA/submission.po` on `main`
 that have an English text their French texts
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-date-posted-raw-key/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-date-posted-raw-key/fix.diff)),
 for example:
 
 ```diff
@@ -328,7 +328,7 @@ Small: texts in one locale file, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js)
+  [`shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js)
   takes Steps 1 to 5 on OPS, then the same page in English. `MODE=nb`
   reads the English page and the French field description, the texts
   the fix must leave alone. It changes nothing in the dataset. Run it
@@ -336,7 +336,7 @@ Small: texts in one locale file, tried.
   `node bin/probe.js ops shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - Kept script for Steps 6 to 14:
-  [`shared/playwright/checks/issues/ops-french-author-banner-copyright-codes/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-author-banner-copyright-codes/walk.js)
+  [`shared/playwright/checks/issues/ops-french-author-banner-copyright-codes/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-author-banner-copyright-codes/walk.js)
   (helpers in `lib.js` beside it) takes them on OPS, then the same
   pages in English; run with `all`, it takes the same two paths on OJS
   (submissions 17 and 5, author `vkarbasizaed`) and OMP (submissions

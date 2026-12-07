@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#426` for `pkp/pkp-lib#2513` · [64debc22ec](https://github.com/pkp/omp/commit/64debc22ecd7f07e6c25bed70348304b8122a4f4) · 2017-07-22 · Dimitris Efstathiou (defstat), which put SVG in the picker; the silent refusal dates from [ce508930ea](https://github.com/pkp/omp/commit/ce508930ea632eb329e8fd56ba7ac28eb537f422) · 2012-07-16 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp3)
+- **Tracked in** spec U17 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 Let `SeriesForm::validate()` record the error and fall through to
 `parent::validate()`, and stop offering SVG in the series window. This
 is a proposal; the team decides. The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-svg-cover-dropped-silently/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-svg-cover-dropped-silently/fix.diff).
 
 ```diff
 --- a/controllers/grid/settings/series/form/SeriesForm.php
@@ -218,7 +218,7 @@ code already uses, and an e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-svg-cover-dropped-silently/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-svg-cover-dropped-silently/walk.js),
   on an install loaded from PKP's default test dataset (pkp/datasets
   c657990, 2026-10-01, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/series-svg-cover-dropped-silently/walk.js`

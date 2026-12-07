@@ -11,7 +11,7 @@
   - 3.3: none (code; OMP and OPS ship the class)
 - **Introduced** `pkp/pkp-lib#12323` for `pkp/pkp-lib#12322` · [139bde1e65](https://github.com/pkp/pkp-lib/commit/139bde1e6574f8a55e8c27c4e250d41e7b6bfa1f) · 2026-02-11 · Vitaliy (Vitaliy-1)
 - **Upstream** none found (2026-12-04)
-- **Tracked in** spec U37 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a1) · app-changes row 12
+- **Tracked in** spec U37 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a1) · app-changes row 12
 - **Checked** 2026-09-04 (walked on `main`), 2026-09-10 (code); the Cause's code re-read at `main` on 2026-12-04 (the commits in Evidence)
 - **Model** claude-fable-5-1, parts on claude-opus-5-5
 
@@ -137,8 +137,8 @@ Small: one line in pkp-lib, and a test.
 - The introducing change: `139bde1e65` (Vitaliy-1, 2026-02-10), merged
   by `pkp/pkp-lib#12323` on 2026-02-11 (merged by Vitaliy-1).
 - The campaign's test installs mount option 2 as an overlay
-  ([apps/omp/php/classes/notification/Notification.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/apps/omp/php/classes/notification/Notification.php),
-  [apps/ops/php/classes/notification/Notification.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/apps/ops/php/classes/notification/Notification.php)),
+  ([apps/omp/php/classes/notification/Notification.php](https://github.com/pkp/e2e/blob/main/apps/omp/php/classes/notification/Notification.php),
+  [apps/ops/php/classes/notification/Notification.php](https://github.com/pkp/e2e/blob/main/apps/ops/php/classes/notification/Notification.php)),
   so a walk on them does not show the error; the overlay is removed
   when upstream picks a fix.
 - The Steps name dataset submissions at this conversion (2026-12-04);

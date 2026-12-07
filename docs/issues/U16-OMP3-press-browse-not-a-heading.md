@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#783` for `pkp/pkp-lib#5176` · [4607f62dd1](https://github.com/pkp/omp/commit/4607f62dd14434f9d1b5a2c6dd418187734f9568) (the heading change for sidebar blocks, which left this block out) · 2020-03-11 · thinkbulecount2
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#omp3)
+- **Tracked in** spec U16 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#omp3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -94,7 +94,7 @@ Reach:
 ## Proposed fix
 
 Print the title as the other blocks do
-([fix-omp3.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-omp3.diff),
+([fix-omp3.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-omp3.diff),
 against the OMP app root):
 
 ```diff
@@ -154,9 +154,9 @@ Small: one element in one template and one line in the theme.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js
   all shared/playwright/checks/issues/browse-block-sidebar/walk.js` on an
   install reset to the default dataset (its header gives the reset and

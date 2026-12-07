@@ -10,7 +10,7 @@
   - 3.3: OMP, OPS (code; the checklist, the privacy statement, OPS's role names)
 - **Introduced** not traced; present since at least [95cec4d325](https://github.com/pkp/ops/commit/95cec4d3258d99cd87761f975f3112c104cb04d8) (2020-02-27)
 - **Upstream** none found (2026-10-01; the components 2026-10-04; the invitation email 2026-11-03)
-- **Tracked in** spec U57 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U57-languages-and-locales.md#a8), spec U07 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#ops3), [OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#ops4), spec U53 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#ops1), spec U58 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a9) (the component names)
+- **Tracked in** spec U57 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a8), spec U07 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#ops3), [OPS4](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#ops4), spec U53 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#ops1), spec U58 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a9) (the component names)
 - **Checked** 2026-10-01, the components list 2026-10-04, steps 1 to 12 and the invitation email 2026-11-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -333,7 +333,7 @@ Reach:
     OMP Central Kurdish, Persian and Kyrgyz; OPS Croatian, Indonesian,
     Kyrgyz and Turkish; OJS eight languages.
 - Not this fault, read at display time from missing keys (like spec U69
-  [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15)):
+  [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15)):
   OMP's signed-in French "Submissions" page shows
   "##about.onlineSubmissions.submissionActions##" and its "Roles" tab
   "##workflow.review.externalReview##"; the French users list of all
@@ -353,7 +353,7 @@ Reach:
    `UserGroup\Repository::installLocale()` (two),
    `GenreDAO::installDefaults()` and the contributor roles in
    `PKPContextService::add()`
-   ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/fix.diff)):
+   ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/fix.diff)):
 
    ```diff
    +    public function getIfTranslated(string $key, array $params = [], ?string $locale = null): string
@@ -467,9 +467,9 @@ migration to repair stored data, and translations in two applications.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/french-default-texts-stored-as-codes/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/walk.js)
+  [`shared/playwright/checks/issues/french-default-texts-stored-as-codes/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/walk.js)
   with its
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/lib.js)
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/lib.js)
   takes steps 1 to 12 on all three apps, the journal as the control,
   reads the English pages as a control, and reads the saved French
   values of each context's three texts and roles. Run it on an install
@@ -477,10 +477,10 @@ migration to repair stored data, and translations in two applications.
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/french-default-texts-stored-as-codes/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). Steps 13 to 16
   are taken by
-  [`shared/playwright/checks/issues/french-components-list-heading-raw-key/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-components-list-heading-raw-key/walk.js),
+  [`shared/playwright/checks/issues/french-components-list-heading-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-components-list-heading-raw-key/walk.js),
   run the same way, which also reads the saved French names
   (`genre_settings`). Steps 17 to 22 are taken by
-  [`walk-invite.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/walk-invite.js)
+  [`walk-invite.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-default-texts-stored-as-codes/walk-invite.js)
   beside `walk.js`, run the same way, on all three apps (the journal's
   Section editor and the press's Series editor the control); it reads
   the email from the install's mail catcher and the new context's saved

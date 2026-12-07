@@ -10,7 +10,7 @@
   - 3.3: none (code; the same)
 - **Introduced** `pkp/ui-library#418` for `pkp/pkp-lib#7495` · [619f90a9](https://github.com/pkp/ui-library/commit/619f90a9a38cf0e88aab74bd0b081ea4b7ed9f70) · 2024-10-03 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a7)
+- **Tracked in** spec U27 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -109,7 +109,7 @@ Reach:
   branches show their line (read in the code; "Request Accepted" and
   "Request Resent" driven in a browser). The "Request Resent" row prints
   a "Response due:" line, but with the review date:
-  [its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A2-request-resent-row-shows-review-deadline.md).
+  [its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A2-request-resent-row-shows-review-deadline.md).
 - The reviewer's own assignments list is built by another function and
   shows the date ("Please accept or decline this request by
   2026-10-30"); authors never see the status column.
@@ -118,7 +118,7 @@ Reach:
 
 Pass the line under the name the component reads, as the sibling
 branches do
-([fix-a7.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/fix-a7.diff)):
+([fix-a7.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/fix-a7.diff)):
 
 ```diff
  						title: t('editor.review.requestSent'),
@@ -142,7 +142,7 @@ without it.
 
 - The "Request Resent" branch, further down the same
   switch, needs its own one-line fix
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A2-request-resent-row-shows-review-deadline.md));
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A2-request-resent-row-shows-review-deadline.md));
   the two are best landed together.
 - No stored data, API or plugin hook is involved. On 3.5 the lines are
   the same, so the diff applies there as written.
@@ -155,9 +155,9 @@ it.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/lib.js)),
   shared with the "Request Resent" report:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp
   shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/walk.js`.

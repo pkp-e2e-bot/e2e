@@ -10,7 +10,7 @@
   - 3.3: none (code; no Change Submission Language panel)
 - **Introduced** not traced; present since at least [80f1467d6e](https://github.com/pkp/pkp-lib/commit/80f1467d6ef2da5976c8e8bc7210e9e944c40f58) (2024-09-18), which added the panel and its Title box, shown only once a new language is picked
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U40 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a22)
+- **Tracked in** spec U40 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a22)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 
 Keep each Vue rich-text box disabled until its editor has initialized,
 in the shared `FieldRichTextarea`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-panel-title-typed-early-lost/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-panel-title-typed-early-lost/fix.diff),
 against each app's `lib/ui-library` on `main`):
 
 ```diff
@@ -212,9 +212,9 @@ floors in the apps.
 ## Evidence
 
 - Walk script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-panel-title-typed-early-lost/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-panel-title-typed-early-lost/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-panel-title-typed-early-lost/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-panel-title-typed-early-lost/lib.js)),
   run with
   `node bin/probe.js all shared/playwright/checks/issues/language-panel-title-typed-early-lost/walk.js`
   on installs freshly loaded from the default dataset (pkp/datasets

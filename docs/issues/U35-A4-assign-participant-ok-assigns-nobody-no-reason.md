@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** pkp-lib commit without a PR (Bugzilla 8315) · [38d309b18d](https://github.com/pkp/pkp-lib/commit/38d309b18da2700e27a1452cd0c28a743e20afae) · 2013-08-06 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a4)
+- **Tracked in** spec U35 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -188,7 +188,7 @@ and answer a refused save the way the same handler's
 `sendNotification()` answers a refused "Notify": `new JSONMessage(false)`,
 which leaves the form as the person filled it and lets the page fetch
 the notice. The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/fix.diff).
 
 ```diff
 --- a/lib/pkp/controllers/grid/users/stageParticipant/form/AddParticipantForm.php
@@ -268,12 +268,12 @@ list reloading the people is the separate alternative above.
 - Kept scripts (pkp-e2e's probe kit, on an install loaded from the
   default dataset; `<feature>` names that install's fleet file, `<id>`
   the output folder):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/walk.js)
   takes the steps and the control;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/neighbour.js)
   has `rvaca` change the Author's "Permissions" box in "Edit Assignment"
   and press "Notify" with no message;
-  [message.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/message.js)
+  [message.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/message.js)
   takes steps 3 to 5 with the predefined message and the typed text and
   reads both after "OK" (OJS `main`, with the fix out and in). Run:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/assign-participant-ok-assigns-nobody-no-reason/walk.js`,

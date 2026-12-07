@@ -11,7 +11,7 @@
   - 3.3: none (code; no channel date without a date to print)
 - **Introduced** `pkp/webFeed#19` · [8d18563d0f](https://github.com/pkp/webFeed/commit/8d18563d0fce94fd6b2031fd6ddc0f34a291a621) · 2026-07-02 · Antti-Jussi Nygård (ajnyga); on 3.5 the same change as [2780559e3a](https://github.com/pkp/webFeed/commit/2780559e3a1404785b713e767495a2388be8a11c) (no PR)
 - **Upstream** `pkp/pkp-lib#13689` (open)
-- **Tracked in** spec U18 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U18-web-feeds.md#a1)
+- **Tracked in** spec U18 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U18-web-feeds.md#a1)
 - **Checked** 2026-09-25 and 2026-09-26 (walked on `main`); the Cause's code re-read at `main` on 2026-12-04 (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ Small: one template, two lines, and a test.
 
 ## Evidence
 
-- Kept script: [shared/playwright/checks/U18/reports/rep.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U18/reports/rep.js),
+- Kept script: [shared/playwright/checks/U18/reports/rep.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U18/reports/rep.js),
   phases `seed,a1,a1issue`:
   `PROBE_FEATURE=U18 PROBE_AGENT=rep node bin/probe.js <ojs|omp|ops> shared/playwright/checks/U18/reports/rep.js`.
   It creates its own contexts (the "Sea Letters" and "Tide Notes" of

@@ -5697,14 +5697,14 @@ for every type but `default`. Neither `AssignDOIs`, `VersionDois` nor
 check either; only the new immediate paths require `default`, note
 q39). Live-probed 2026-09-26
 (q13, q14), all three apps and a journal's peer review.
-Issue report: [pkp-e2e#213](https://github.com/jardakotesovec/pkp-e2e/issues/213) ([docs/issues/U45-A2-A9-unfinished-doi-assigned.md](../issues/U45-A2-A9-unfinished-doi-assigned.md)).
+Issue report: [pkp-e2e#213](https://github.com/pkp/e2e/issues/213) ([docs/issues/U45-A2-A9-unfinished-doi-assigned.md](../issues/U45-A2-A9-unfinished-doi-assigned.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — `DoiListItem.postUpdatedDoiError()` records only a failure
 flag; `postUpdatedDoiComplete()` emits `manager.dois.update.partialFailure`
 and restores the old values; the 400 body's messages are dropped.
 Live-probed 2026-09-26 (q9), all three apps.
-Issue report: [pkp-e2e#233](https://github.com/jardakotesovec/pkp-e2e/issues/233) ([docs/issues/U45-A3-doi-edit-refusal-no-reason.md](../issues/U45-A3-doi-edit-refusal-no-reason.md)).
+Issue report: [pkp-e2e#233](https://github.com/pkp/e2e/issues/233) ([docs/issues/U45-A3-doi-edit-refusal-no-reason.md](../issues/U45-A3-doi-edit-refusal-no-reason.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — `DAO::markSubmitted()` sets only the status;
@@ -5712,7 +5712,7 @@ Issue report: [pkp-e2e#233](https://github.com/jardakotesovec/pkp-e2e/issues/233
 (submitted or registered) item as "manually registered". Live-probed
 2026-09-26 (q20), OJS Crossref and DataCite, OPS Crossref: at once,
 after a reload, ten minutes later, and after the jobs had run and failed.
-Issue report: [pkp-e2e#232](https://github.com/jardakotesovec/pkp-e2e/issues/232) ([docs/issues/U45-A4-deposited-item-reads-manually-registered.md](../issues/U45-A4-deposited-item-reads-manually-registered.md)).
+Issue report: [pkp-e2e#232](https://github.com/pkp/e2e/issues/232) ([docs/issues/U45-A4-deposited-item-reads-manually-registered.md](../issues/U45-A4-deposited-item-reads-manually-registered.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — `PKPContextController::editDoiRegistrationAgencyPlugin()`
@@ -5746,7 +5746,7 @@ have no label. Live-probed 2026-09-26 (q8), all three apps: the page's
 accessibility tree reads `button` with only an image beside "Filters"
 and `checkbox` with no name on every row; the journal's "Issues" box is
 named "Issues".
-Issue report: [pkp-e2e#237](https://github.com/jardakotesovec/pkp-e2e/issues/237) ([docs/issues/U45-A8-doi-page-controls-unnamed.md](../issues/U45-A8-doi-page-controls-unnamed.md)).
+Issue report: [pkp-e2e#237](https://github.com/pkp/e2e/issues/237) ([docs/issues/U45-A8-doi-page-controls-unnamed.md](../issues/U45-A8-doi-page-controls-unnamed.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Live-probed 2026-09-26 (q14): "%p" on a journal (two runs),
@@ -5757,7 +5757,7 @@ OJS `p%p`, `x%x`, `f%f` (in "Article Galleys") and `%a` (in "Issues");
 OMP `x%x` and `c%c` (in "Files"); OPS `x%x` and `f%f` (in "Preprint
 Galleys"); each listed "Unregistered" after "Items successfully assigned
 new DOIs".
-Issue report: [pkp-e2e#213](https://github.com/jardakotesovec/pkp-e2e/issues/213) ([docs/issues/U45-A2-A9-unfinished-doi-assigned.md](../issues/U45-A2-A9-unfinished-doi-assigned.md)).
+Issue report: [pkp-e2e#213](https://github.com/pkp/e2e/issues/213) ([docs/issues/U45-A2-A9-unfinished-doi-assigned.md](../issues/U45-A2-A9-unfinished-doi-assigned.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Live-probed 2026-09-26, OJS, two journals: the DOIs page
@@ -5799,7 +5799,7 @@ Live-probed 2026-09-26 (q8), all three apps (the journal twice): after
 `doiStatus=3&status[]=3`; after "Clear filter: Registered" no filter
 read chosen and the request still carried `status[]=3` (the journal
 showed 4 of its 6 works) until a reload.
-Issue report: [pkp-e2e#231](https://github.com/jardakotesovec/pkp-e2e/issues/231) ([docs/issues/U45-A12-doi-filter-clear-hides-unpublished.md](../issues/U45-A12-doi-filter-clear-hides-unpublished.md)).
+Issue report: [pkp-e2e#231](https://github.com/pkp/e2e/issues/231) ([docs/issues/U45-A12-doi-filter-clear-hides-unpublished.md](../issues/U45-A12-doi-filter-clear-hides-unpublished.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Live-probed 2026-09-26 (q19; p), all three apps (export and
@@ -5811,7 +5811,7 @@ answered 400 `api.dois.400.invalidPubObjectIncluded`; exports answered
 400 "An XML validation error occurred and the XML could not be
 exported.". In each case the confirm window closed, no other window or
 notice appeared, and the list reloaded with nothing ticked.
-Issue report: [pkp-e2e#234](https://github.com/jardakotesovec/pkp-e2e/issues/234) (the report, deleted at the PR review below, is in git).
+Issue report: [pkp-e2e#234](https://github.com/pkp/e2e/issues/234) (the report, deleted at the PR review below, is in git).
 PR review 2026-10-13, at the PR heads of round 2 (`pkp/ui-library#1016`
 `47b565cb42`, `pkp/pkp-lib#13508` `f1586e0d37`, `pkp/crossref-ojs#114`
 `477eec29d0`, `pkp/crossref-ops#73` `8e82eda7cc`, through `pkp/ojs#5928`
@@ -5845,7 +5845,7 @@ fix this review suggested.
 <a id="fn-f-a14"></a>
 **f-a14** — Live-probed 2026-09-26 (Rule 28), all three apps: the
 window text as quoted, with nothing ticked and with one item ticked.
-Issue report: [pkp-e2e#250](https://github.com/jardakotesovec/pkp-e2e/issues/250) ([docs/issues/U45-A14-needs-sync-question-says-stale.md](../issues/U45-A14-needs-sync-question-says-stale.md)).
+Issue report: [pkp-e2e#250](https://github.com/pkp/e2e/issues/250) ([docs/issues/U45-A14-needs-sync-question-says-stale.md](../issues/U45-A14-needs-sync-question-says-stale.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Live-probed 2026-09-26, OJS and OPS Crossref (DataCite the
@@ -5902,7 +5902,7 @@ filter (not run). The team's answer (@bozana, 2026-10-08, the review's
 Mattermost thread): "Crossref does not allow assigning DOIs to
 galleys", so the state exists only as that leftover and no entry is
 kept for it.
-Issue report: [pkp-e2e#223](https://github.com/jardakotesovec/pkp-e2e/issues/223) ([docs/issues/U45-A15-deposit-without-doi-reports-success.md](../issues/U45-A15-deposit-without-doi-reports-success.md)).
+Issue report: [pkp-e2e#223](https://github.com/pkp/e2e/issues/223) ([docs/issues/U45-A15-deposit-without-doi-reports-success.md](../issues/U45-A15-deposit-without-doi-reports-success.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — `DoiListItem.vue` shows `notSubmittedDescription` and
@@ -5915,7 +5915,7 @@ three apps, one run each. Still shows at the round-8 PR heads of
 `pkp/pkp-lib#13447` (2026-10-08, OJS and OPS, note q48): a 1.0 marked
 "Registered" read "Registered" after its 2.0 was published, and
 "Deposit All" then left it so.
-Issue report: [pkp-e2e#229](https://github.com/jardakotesovec/pkp-e2e/issues/229) ([docs/issues/U45-A17-major-version-earlier-doi-stays-registered.md](../issues/U45-A17-major-version-earlier-doi-stays-registered.md)).
+Issue report: [pkp-e2e#229](https://github.com/pkp/e2e/issues/229) ([docs/issues/U45-A17-major-version-earlier-doi-stays-registered.md](../issues/U45-A17-major-version-earlier-doi-stays-registered.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — `editDoiRegistrationAgencyPlugin()`'s `array_intersect()`
@@ -5928,13 +5928,13 @@ only) instead of a list; the Setup form then ticks nothing and
 not a function`. Live-probed 2026-09-26, OJS, three journals over two
 processes (Crossref and DataCite); controls with the dropped kind last,
 and DataCite with nothing to drop, kept the other kinds.
-Issue report: [pkp-e2e#206](https://github.com/jardakotesovec/pkp-e2e/issues/206) ([docs/issues/U45-A19-agency-choice-unticks-every-doi-kind.md](../issues/U45-A19-agency-choice-unticks-every-doi-kind.md)).
+Issue report: [pkp-e2e#206](https://github.com/pkp/e2e/issues/206) ([docs/issues/U45-A19-agency-choice-unticks-every-doi-kind.md](../issues/U45-A19-agency-choice-unticks-every-doi-kind.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — Live-probed 2026-09-26 (q26), OJS (both plugins) and OPS
 (Crossref): the page's `h1` is empty (the accessibility tree reads
 `heading [level=1]` with no name).
-Issue report: [pkp-e2e#238](https://github.com/jardakotesovec/pkp-e2e/issues/238) ([docs/issues/U45-A20-doi-agency-tool-page-empty-heading.md](../issues/U45-A20-doi-agency-tool-page-empty-heading.md)).
+Issue report: [pkp-e2e#238](https://github.com/pkp/e2e/issues/238) ([docs/issues/U45-A20-doi-agency-tool-page-empty-heading.md](../issues/U45-A20-doi-agency-tool-page-empty-heading.md)).
 
 <a id="fn-f-a21"></a>
 **f-a21** — `PKPContextController::editDoiRegistrationAgencyPlugin()`
@@ -5951,7 +5951,7 @@ Where the warning is read: the test install's PHP server output,
 `apps/<app>/playwright/.server-logs/server-<port>.log` (harness.md
 "Server output"; a probe server's is `server-<port>-probe.log`, which
 the probe kit's `serverLog(app)` reads from a mark).
-Issue report: [pkp-e2e#245](https://github.com/jardakotesovec/pkp-e2e/issues/245) ([docs/issues/U45-A21-registration-save-without-agency-logs-warning.md](../issues/U45-A21-registration-save-without-agency-logs-warning.md)).
+Issue report: [pkp-e2e#245](https://github.com/pkp/e2e/issues/245) ([docs/issues/U45-A21-registration-save-without-agency-logs-warning.md](../issues/U45-A21-registration-save-without-agency-logs-warning.md)).
 
 <a id="fn-f-a22"></a>
 **f-a22** — ui-library `Dropdown.vue` `closeOnBlur()` (the "Bulk
@@ -5977,7 +5977,7 @@ Only "Assign DOIs" was driven; the other actions open their windows
 through the same code. The suites wait, once the window is open, for the
 menu to close before answering it (`docs/tracking/app-changes.md` row
 21; app code unchanged).
-Issue report: [pkp-e2e#251](https://github.com/jardakotesovec/pkp-e2e/issues/251) ([docs/issues/U45-A22-bulk-actions-menu-stays-open.md](../issues/U45-A22-bulk-actions-menu-stays-open.md)).
+Issue report: [pkp-e2e#251](https://github.com/pkp/e2e/issues/251) ([docs/issues/U45-A22-bulk-actions-menu-stays-open.md](../issues/U45-A22-bulk-actions-menu-stays-open.md)).
 
 <a id="fn-f-a24"></a>
 **f-a24** — ui-library `DoiListPanel.vue` `getItemTitleBase()` builds the
@@ -5993,7 +5993,7 @@ link (`.listPanel__itemTitle a`, its HTML `Okapi &lt;i&gt;forest&lt;/i&gt;
 census &amp;amp; tapir`); a plain title read as typed. The work's
 page's `h1` rendered the italic word and the "&"; the "DOI Updates
 Failed" line printed the unpublished title plain.
-Issue report: [pkp-e2e#942](https://github.com/jardakotesovec/pkp-e2e/issues/942) ([docs/issues/U45-A24-doi-row-title-formatting-codes.md](../issues/U45-A24-doi-row-title-formatting-codes.md)).
+Issue report: [pkp-e2e#942](https://github.com/pkp/e2e/issues/942) ([docs/issues/U45-A24-doi-row-title-formatting-codes.md](../issues/U45-A24-doi-row-title-formatting-codes.md)).
 
 <a id="fn-f-a29"></a>
 **f-a29** — `PKPI7014_DoiMigration::_migrateDoiSettingsToContext()`
@@ -6024,7 +6024,7 @@ as `_transferDefaultPatterns()` in the same class does) kept 10.1234:
 leftover context-level `doiPrefix` comes from was not found (3.3's
 code neither reads nor writes one). The upgrader is outside the
 suites' reach (an install is never upgraded in a test run).
-Issue report: [pkp-e2e#1163](https://github.com/jardakotesovec/pkp-e2e/issues/1163) ([docs/issues/2026-10-09-pkp-lib-13481.md](../issues/2026-10-09-pkp-lib-13481.md)).
+Issue report: [pkp-e2e#1163](https://github.com/pkp/e2e/issues/1163) ([docs/issues/2026-10-09-pkp-lib-13481.md](../issues/2026-10-09-pkp-lib-13481.md)).
 
 <a id="fn-f-a32"></a>
 **f-a32** — Live-probed 2026-12-04 (Fields, "Custom DOI Suffix
@@ -6083,7 +6083,7 @@ at those tips, the same kept script on a preprint server: status 4 with
 `crossrefplugin_failedMsg` "cURL error 7: Failed to connect to
 api.crossref.org port 443 …", no failed job, on `main` and on 3.5.
 
-Issue report: [pkp-e2e#1107](https://github.com/jardakotesovec/pkp-e2e/issues/1107) (closed 2026-11-27, fixed by `pkp/pkp-lib#13860`); the report was deleted then (git history keeps it).
+Issue report: [pkp-e2e#1107](https://github.com/pkp/e2e/issues/1107) (closed 2026-11-27, fixed by `pkp/pkp-lib#13860`); the report was deleted then (git history keeps it).
 
 <a id="fn-f-a25"></a>
 **f-a25** — At the PR heads of `pkp/pkp-lib#13460` (`246e5387f6`, with
@@ -6187,7 +6187,7 @@ Argument #2 ($publication) must be of type APP\publication\Publication,
 null given"); after "Deposit All" the issue's deposit job failed with the
 same error. On a Crossref journal the issue export answers the 400 of
 A13 instead.
-Issue report: [pkp-e2e#204](https://github.com/jardakotesovec/pkp-e2e/issues/204) (closed 2026-10-15 at the fix); the team's copy, `pkp/pkp-lib#13519`, closed as completed 2026-10-15.
+Issue report: [pkp-e2e#204](https://github.com/pkp/e2e/issues/204) (closed 2026-10-15 at the fix); the team's copy, `pkp/pkp-lib#13519`, closed as completed 2026-10-15.
 Fixed by `pkp/ojs#5935` (`createFundingReferencesNode()` takes a null
 publication and submission and returns no node), reviewed 2026-10-15 at
 its head `b933234b4d` and merged as `e591926d11`, tree-equal: the
@@ -6201,7 +6201,7 @@ never had the funding references.
 <a id="fn-f-ojs3"></a>
 **f-ojs3** — Live-probed 2026-09-26 (q23), OJS, two processes and two
 journals.
-Issue report: [pkp-e2e#242](https://github.com/jardakotesovec/pkp-e2e/issues/242) ([docs/issues/U45-OJS3-publish-window-issn-warning-twice.md](../issues/U45-OJS3-publish-window-issn-warning-twice.md)).
+Issue report: [pkp-e2e#242](https://github.com/pkp/e2e/issues/242) ([docs/issues/U45-OJS3-publish-window-issn-warning-twice.md](../issues/U45-OJS3-publish-window-issn-warning-twice.md)).
 
 <a id="fn-f-ojs4"></a>
 **f-ojs4** — OJS `api/v1/dois/DoiController::depositIssues()` dispatches
@@ -6219,7 +6219,7 @@ at connection ([A18](#a18)); with DataCite each `DepositIssue` failed on
 the server with `DataciteXmlFilter::createFundingReferencesNode():
 Argument #2 ($publication) must be of type APP\publication\Publication,
 null given` (the [OJS2](#ojs2) error).
-Issue report: [pkp-e2e#943](https://github.com/jardakotesovec/pkp-e2e/issues/943) ([docs/issues/U45-OJS4-issue-deposit-dois-stays-unregistered.md](../issues/U45-OJS4-issue-deposit-dois-stays-unregistered.md)).
+Issue report: [pkp-e2e#943](https://github.com/pkp/e2e/issues/943) ([docs/issues/U45-OJS4-issue-deposit-dois-stays-unregistered.md](../issues/U45-OJS4-issue-deposit-dois-stays-unregistered.md)).
 
 <a id="fn-f-ojs5"></a>
 **f-ojs5** — Split from [A15](#a15) on 2026-10-06, when the issue
@@ -6279,7 +6279,7 @@ with an empty identifier beside the galley's. DataCite's schema check
 is unreachable on the test installs, so its verdict on the empty
 identifier is open.
 Issue report:
-[pkp-e2e#931](https://github.com/jardakotesovec/pkp-e2e/issues/931) ([docs/issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md](../issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md)).
+[pkp-e2e#931](https://github.com/pkp/e2e/issues/931) ([docs/issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md](../issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md)).
 
 <a id="fn-f-ojs6"></a>
 **f-ojs6** — At the round-5 PR heads of `pkp/pkp-lib#13447` (`pkp/pkp-lib#13460` `6331e43478`, `pkp/ojs#5903` `11377fcee3`, `pkp/omp#2495` `b631d4568a`, `pkp/ops#1435` `f9bc84db30`; `pkp/crossref-ojs#113` `f358a32628` unchanged),
@@ -6472,7 +6472,7 @@ nor the DOIs page's rows (`filterByIsConfirmedByEditor()`,
 `filterByIsPubliclyVisible()`, note j) test the cancel; the deposit jobs
 failed at connection, as every test-install deposit does (Rule 33).
 3.5 has no peer-review DOIs.
-Issue report: [pkp-e2e#983](https://github.com/jardakotesovec/pkp-e2e/issues/983) ([docs/issues/U45-OJS10-cancelled-review-doi-still-deposited.md](../issues/U45-OJS10-cancelled-review-doi-still-deposited.md)).
+Issue report: [pkp-e2e#983](https://github.com/pkp/e2e/issues/983) ([docs/issues/U45-OJS10-cancelled-review-doi-still-deposited.md](../issues/U45-OJS10-cancelled-review-doi-still-deposited.md)).
 
 <a id="fn-f-ojs11"></a>
 **f-ojs11** — Live-probed 2026-10-19, OJS `main`, four runs (note q52):
@@ -6482,7 +6482,7 @@ before 2.0 was published, each twice; the walk on 3.5.0.5 found no
 answers to a file naming a DOI twice was not tried: the test installs
 reach no agency; the outcome is the preprint server's, read from the
 same deposit code. The preprint server's twin is [OPS6](#ops6), issue
-report [pkp-e2e#980](https://github.com/jardakotesovec/pkp-e2e/issues/980)
+report [pkp-e2e#980](https://github.com/pkp/e2e/issues/980)
 ([docs/issues/U45-OPS6-preprint-crossref-file-doi-twice.md](../issues/U45-OPS6-preprint-crossref-file-doi-twice.md)),
 which reads this journal case from the code only: the same cause
 shape, another filter. Code: ojs `plugins/generic/crossref`
@@ -6491,7 +6491,7 @@ shape, another filter. Code: ojs `plugins/generic/crossref`
 publication per version stage and major version, never one per DOI;
 lib/pkp `publication\Repository::version()` keeps the source's DOI
 unless "DOI Versioning" is on and the version is not minor.
-Issue report: [pkp-e2e#1030](https://github.com/jardakotesovec/pkp-e2e/issues/1030) ([docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md](../issues/U45-OJS11-journal-crossref-file-doi-twice.md)).
+Issue report: [pkp-e2e#1030](https://github.com/pkp/e2e/issues/1030) ([docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md](../issues/U45-OJS11-journal-crossref-file-doi-twice.md)).
 
 <a id="fn-f-ojs12"></a>
 **f-ojs12** — Live-probed 2026-10-19, OJS `main`, four runs (note q52).
@@ -6572,7 +6572,7 @@ variable $resourceType" from
 the type only for a document component; whether the record's
 `resourceType` then comes out right was not read, since the file never
 downloads on the test installs.
-Issue report: [pkp-e2e#1083](https://github.com/jardakotesovec/pkp-e2e/issues/1083) ([docs/issues/U45-OJS13-datacite-file-subject-export-fails.md](../issues/U45-OJS13-datacite-file-subject-export-fails.md)).
+Issue report: [pkp-e2e#1083](https://github.com/pkp/e2e/issues/1083) ([docs/issues/U45-OJS13-datacite-file-subject-export-fails.md](../issues/U45-OJS13-datacite-file-subject-export-fails.md)).
 
 <a id="fn-f-ojs14"></a>
 **f-ojs14** — Live-probed 2026-12-01 at the merge of
@@ -6596,7 +6596,7 @@ options it offers, while pkp/ojs#6013 took `authorResponse` out of
 The journal settings API answering 400 to `authorResponse` was walked
 on the same fleet by the retired OJS9's walk (step 2: "The selected
 enabledDoiTypes.2 is invalid.", nothing stored; the response got no
-DOI through two "Assign DOIs"). Issue report: [pkp-e2e#1151](https://github.com/jardakotesovec/pkp-e2e/issues/1151) ([docs/issues/2026-12-01-pkp-lib-13672.md](../issues/2026-12-01-pkp-lib-13672.md)).
+DOI through two "Assign DOIs"). Issue report: [pkp-e2e#1151](https://github.com/pkp/e2e/issues/1151) ([docs/issues/2026-12-01-pkp-lib-13672.md](../issues/2026-12-01-pkp-lib-13672.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — `omp/classes/submission/Collector.php`
@@ -6613,7 +6613,7 @@ with its own DOI and an empty file DOI is not under "Needs DOI" (two
 runs). Live-probed again 2026-09-29 (q28, q33), OMP, two runs: "Files"
 alone "No items found."; with the four kinds ticked a book missing only
 its file DOI is not under "Needs DOI".
-Issue report: [pkp-e2e#214](https://github.com/jardakotesovec/pkp-e2e/issues/214) ([docs/issues/U45-OMP1-file-dois-ignored-on-dois-page.md](../issues/U45-OMP1-file-dois-ignored-on-dois-page.md)).
+Issue report: [pkp-e2e#214](https://github.com/pkp/e2e/issues/214) ([docs/issues/U45-OMP1-file-dois-ignored-on-dois-page.md](../issues/U45-OMP1-file-dois-ignored-on-dois-page.md)).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — Live-probed 2026-09-29 (Rule 45), OMP, two runs: on a
@@ -6632,7 +6632,7 @@ PKP\db\DAOResultFactory::toArrayAssociative()". The call read
 `toArray()` until OMP commit `4f3ca0fd1` ("pkp/pkp-lib#11682 Optimize
 the software", 2025-08-20). "Assign DOIs" fills file rows without that
 request.
-Issue report: [pkp-e2e#224](https://github.com/jardakotesovec/pkp-e2e/issues/224) ([docs/issues/U45-OMP2-file-row-doi-save-error.md](../issues/U45-OMP2-file-row-doi-save-error.md)).
+Issue report: [pkp-e2e#224](https://github.com/pkp/e2e/issues/224) ([docs/issues/U45-OMP2-file-row-doi-save-error.md](../issues/U45-OMP2-file-row-doi-save-error.md)).
 
 <a id="fn-f-omp3"></a>
 **f-omp3** — Live-probed 2026-09-29 (Rule 47), OMP, two runs: the
@@ -6644,7 +6644,7 @@ missing only that chapter (q33; the filter's rule is note z8).
 <a id="fn-f-ops1"></a>
 **f-ops1** — `ops/locale/en/manager.po`
 `manager.setup.enableDois.description`. Live-probed 2026-09-26, OPS.
-Issue report: [pkp-e2e#248](https://github.com/jardakotesovec/pkp-e2e/issues/248) ([docs/issues/U45-OPS1-preprint-server-dois-box-label-wording.md](../issues/U45-OPS1-preprint-server-dois-box-label-wording.md)).
+Issue report: [pkp-e2e#248](https://github.com/pkp/e2e/issues/248) ([docs/issues/U45-OPS1-preprint-server-dois-box-label-wording.md](../issues/U45-OPS1-preprint-server-dois-box-label-wording.md)).
 
 <a id="fn-f-ops2"></a>
 **f-ops2** — `ops/classes/scheduler/Scheduler.php` registers only the
@@ -6658,7 +6658,7 @@ deposit task.
 <a id="fn-f-ops3"></a>
 **f-ops3** — Live-probed 2026-09-26, OPS (both reads of the tab),
 against the journal's help.
-Issue report: [pkp-e2e#249](https://github.com/jardakotesovec/pkp-e2e/issues/249) ([docs/issues/U45-OPS3-preprint-server-crossref-username-help-wording.md](../issues/U45-OPS3-preprint-server-crossref-username-help-wording.md)).
+Issue report: [pkp-e2e#249](https://github.com/pkp/e2e/issues/249) ([docs/issues/U45-OPS3-preprint-server-crossref-username-help-wording.md](../issues/U45-OPS3-preprint-server-crossref-username-help-wording.md)).
 
 <a id="fn-f-ops4"></a>
 **f-ops4** — `ops/classes/publication/Repository.php` `version()` clears
@@ -6683,7 +6683,7 @@ at the merged tips the same day
 minor version 1.1 kept the preprint's DOI and its galley's, as article
 17 and book 14 did. The issue report is deleted with its fix diff, the
 walk kept (other walks use its helpers);
-[pkp-e2e#220](https://github.com/jardakotesovec/pkp-e2e/issues/220)
+[pkp-e2e#220](https://github.com/pkp/e2e/issues/220)
 closed.
 
 <a id="fn-f-ops5"></a>
@@ -6694,7 +6694,7 @@ a journal and a press listed no draft.
 **f-ops6** — Live-probed 2026-10-15, OPS, two runs (note q51,
 versions). What Crossref answers to one file
 naming a DOI twice was not tried: the test installs reach no agency.
-Issue report: [pkp-e2e#980](https://github.com/jardakotesovec/pkp-e2e/issues/980) ([docs/issues/U45-OPS6-preprint-crossref-file-doi-twice.md](../issues/U45-OPS6-preprint-crossref-file-doi-twice.md)).
+Issue report: [pkp-e2e#980](https://github.com/pkp/e2e/issues/980) ([docs/issues/U45-OPS6-preprint-crossref-file-doi-twice.md](../issues/U45-OPS6-preprint-crossref-file-doi-twice.md)).
 
 <a id="fn-f-ops8"></a>
 **f-ops8** — Live-probed 2026-11-23 (Rules 29b, 33b; OPS8), two runs, each
@@ -6726,7 +6726,7 @@ falling back to the site's path `index` when the job tool runs
 pages give the right path and a site administration page the site's
 (code-read, not seen). `stable-3_5_0`'s filter passes the same `null`
 (since pkp/pkp-lib#6091, 2022), code-read.
-Issue report: [pkp-e2e#1110](https://github.com/jardakotesovec/pkp-e2e/issues/1110) ([docs/issues/U45-OPS8-preprint-deposit-job-tool-site-address.md](../issues/U45-OPS8-preprint-deposit-job-tool-site-address.md)).
+Issue report: [pkp-e2e#1110](https://github.com/pkp/e2e/issues/1110) ([docs/issues/U45-OPS8-preprint-deposit-job-tool-site-address.md](../issues/U45-OPS8-preprint-deposit-job-tool-site-address.md)).
 
 ## Reference — entry points & surfaces
 

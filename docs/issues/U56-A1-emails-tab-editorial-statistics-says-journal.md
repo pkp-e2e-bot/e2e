@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Editorial statistics" choice)
 - **Introduced** `pkp/pkp-lib#8407`, `pkp/omp#1242` and `pkp/ops#387` for `pkp/pkp-lib#5716` · [1a7fbb216f](https://github.com/pkp/pkp-lib/commit/1a7fbb216faff64f262d5ac14f263ea70f7ae6f5) · 2022-11-03 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U56 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#a1)
+- **Tracked in** spec U56 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -108,8 +108,8 @@ Both apps already override a shared string that names a journal this
 way: `admin.settings.statistics.sushiPlatform.isSiteSushiPlatform`
 reads "…for all presses." in OMP's `locale/en/admin.po` and "…for all
 servers." in OPS's. One diff per app:
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/fix-ops.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/fix-ops.diff).
 OMP's:
 
 ```diff
@@ -155,7 +155,7 @@ tab, read the same with and without the fix.
   the same kind of mistake in another shared string
   (`stats.description.daysToDecision`, "…your journal…"), reported
   apart because its fix is another string, on OMP only:
-  U65 OMP2 ([pkp-e2e#653](https://github.com/jardakotesovec/pkp-e2e/issues/653)),
+  U65 OMP2 ([pkp-e2e#653](https://github.com/pkp/e2e/issues/653)),
   fixed by `pkp/omp#2563` (`main`) and `pkp/omp#2529` (3.5) for
   `pkp/pkp-lib#13646`, merged 2026-11-09.
   That report names a third, `admin.settings.statistics.sushiPlatform.description`
@@ -169,9 +169,9 @@ Small: two locale entries and no code, tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-tab-editorial-statistics-says-journal/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all

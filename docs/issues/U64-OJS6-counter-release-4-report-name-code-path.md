@@ -10,7 +10,7 @@
   - 3.3: none (code; the report's class has no namespace there)
 - **Introduced** [72bbb7a442](https://github.com/pkp/ojs/commit/72bbb7a442fd02f09b7d59f88c24af1316a881c1) for `pkp/pkp-lib#6091` · 2022-08-17 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U64 [OJS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs6)
+- **Tracked in** spec U64 [OJS6](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs6)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -182,7 +182,7 @@ only):
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-release-4-report-name-code-path/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-release-4-report-name-code-path/fix.diff),
 applied to OJS. With it the files of the Steps read `Name="JR1"` and
 `Name="AR1"`, and everything else in them is the same as without it.
 
@@ -232,7 +232,7 @@ Small: one line in one OJS method.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/counter-release-4-report-name-code-path/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-release-4-report-name-code-path/walk.js)
+  [`shared/playwright/checks/issues/counter-release-4-report-name-code-path/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-release-4-report-name-code-path/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/counter-release-4-report-name-code-path/walk.js`;
   the argument `neighbour` runs the check of the page and the

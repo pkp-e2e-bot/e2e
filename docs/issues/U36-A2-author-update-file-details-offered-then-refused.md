@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced to one change. The workflow's file lists of 3.5 and `main` carry it since `pkp/ui-library#412` · [f77229c3](https://github.com/pkp/ui-library/commit/f77229c3bf383292c840fe98c77dba66cac6402b) · 2024-09-19 · Jarda Kotěšovec (jardakotesovec); the file grids of 3.4 and 3.3 show it since at least [9ac9b65283](https://github.com/pkp/pkp-lib/commit/9ac9b65283a8019f167253a3cc01534e3ee831a5) (2014-12-03)
 - **Upstream** `pkp/pkp-lib#13048` (open), covering the refused "Update File Details" and "Delete" on "Revisions Uploaded" after an editor's upload, and asking whether the author should be allowed. This report adds "Submission Files", the cause in the menu, and a fix that stops offering the entries
-- **Tracked in** spec U36 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a2)
+- **Tracked in** spec U36 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Reach:
   refused the same way, but there rule 3b is meant to let them through.
   A typo in `SubmissionFileRequestedRevisionRequiredPolicy` makes that
   rule always deny; it is the report
-  [U36-A2-author-refused-on-editors-revision-file](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A2-author-refused-on-editors-revision-file.md).
+  [U36-A2-author-refused-on-editors-revision-file](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A2-author-refused-on-editors-revision-file.md).
 - A second author with their own account on the submission is refused on
   the first author's files by the same rule 3a (read in the code, not
   walked).
@@ -148,7 +148,7 @@ Reach:
 Let `getItemActions()` offer "Update File Details" and "Delete" to a
 user without an editorial role in the stage only on the files that user
 uploaded, which is the server's rule 3a. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/fix.diff);
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/fix.diff);
 its changed lines, without their context:
 
 ```diff
@@ -244,9 +244,9 @@ counted; 3.4 and 3.3 are left as they are.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/lib.js))
   takes steps 1–7 on OJS and OMP, then the control. With `MODE=nb` it
   takes the two neighbouring behaviours alone. Each run starts from an
   install freshly loaded from the default dataset:
@@ -256,7 +256,7 @@ counted; 3.4 and 3.3 are left as they are.
 - Datasets: pkp/datasets c657990 (2026-10-01).
 - "Revisions Uploaded" on a round that asks for no revisions was walked
   on screen by the other A2 report's script
-  ([walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-refused-on-editors-revision-file/walk.js),
+  ([walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-refused-on-editors-revision-file/walk.js),
   `MODE=nb`): an editor's upload to the list on OJS submission 7 and OMP
   submission 2, then the author's two entries.
 - Branch tips. `main`: OJS b84f8e2e44, OMP 3b0ecf794; pkp-lib ddd8ab243a

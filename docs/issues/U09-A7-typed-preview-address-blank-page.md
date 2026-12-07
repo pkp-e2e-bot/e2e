@@ -15,7 +15,7 @@
     page.
 - **Introduced** `pkp/pkp-lib#2813` for `pkp/pkp-lib#2178` · [46c4132edd](https://github.com/pkp/pkp-lib/commit/46c4132edd9f2f80313d74fd82e1cc810167a555) · 2017-06-15 · Dimitris Efstathiou (defstat), which copied the check from the static pages plugin's preview: [cfb2a67567](https://github.com/pkp/staticPages/commit/cfb2a6756721e1d32ba29f0a1dce96dea656d9c2) · 2014-09-26 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U09 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a7)
+- **Tracked in** spec U09 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -175,11 +175,11 @@ In pkp-lib, `NavigationMenuItemHandler`:
 In pkp/staticPages, `StaticPagesHandler` gets the same `authorize()`,
 keyed on the unsaved page (`if (!$this->staticPage->getId())`), and
 `view()` loses its test. The full diffs, relative to the app root:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/fix-ojs.diff)
 and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/fix-omp.diff)
 (both files),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/fix-ops.diff)
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/fix-ops.diff)
 (pkp-lib only). The OJS and OMP files hold both repositories' changes,
 so a PR applies them in two parts. For pkp-lib, apply `fix-ops.diff`
 with `git apply -p3`; it is the same pkp-lib change the other two files
@@ -246,10 +246,10 @@ pattern; it would be small within one.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/lib.js);
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/neighbour.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/lib.js);
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-preview-address-blank-page/neighbour.js)
   walks what the fix must leave alone, with the fix in and out. On an
   install freshly loaded from the default dataset, from a pkp-e2e
   checkout:

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3682` for `pkp/pkp-lib#3575` · [8235a21f27](https://github.com/pkp/pkp-lib/commit/8235a21f27b1299a0234aee6c761d6f491b0c68a) · 2018-05-10 · Nate Wright (NateWr), which added the "Privacy Statement" page and pointed the application's own links at it, leaving the default text's link (written in 2005, [3450a690da](https://github.com/pkp/ojs/commit/3450a690da151b749aed857d2b33d5c328b5a7f2)) on the Submissions page
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U07 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a9)
+- **Tracked in** spec U07 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -135,9 +135,9 @@ Reach:
 Point the default texts' link at the "Privacy Statement" page: replace
 `/about/submissions#privacyStatement` with `/about/privacy` in every
 language's `default.po` of OJS, OMP and OPS. One diff per application:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/fix-ops.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/fix-ops.diff)
 (the obsolete `#~` entries in five files are left alone). The English
 line:
 
@@ -197,9 +197,9 @@ commit has to be made and merged in each repository; no data repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/walk.js)
+  [`shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/walk.js)
   with its
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/lib.js).
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/for-readers-privacy-link-opens-submissions/lib.js).
   It takes the Steps on OJS and OMP, on an install freshly loaded from
   the default dataset, and before them reads the dataset journal's own
   "Information For Readers" link and opens its path on the install

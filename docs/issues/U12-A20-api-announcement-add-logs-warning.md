@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; a PHP notice on PHP 7)
 - **Introduced** `pkp/pkp-lib#7547` for `pkp/pkp-lib#7213` · [adf443ba49](https://github.com/pkp/pkp-lib/commit/adf443ba4935e48e67db50ddbaec6ec9ad54e925) · 2021-12-15 · rahmanramsi (rahmanramsi); on `main` [5726086916](https://github.com/pkp/pkp-lib/commit/572608691618ed10ae9fda0730b51c43e9cf0d2f) · 2021-12-20 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U12 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a20)
+- **Tracked in** spec U12 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a20)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -120,7 +120,7 @@ Reach:
 
 A proposal: give the key the default the form's unticked box means, in
 `PKPAnnouncementController::add()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-announcement-add-logs-warning/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-announcement-add-logs-warning/fix.diff)):
 
 ```diff
 -        $sendEmail = (bool) filter_var($params['sendEmail'], FILTER_VALIDATE_BOOLEAN);
@@ -166,7 +166,7 @@ on OPS.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/api-announcement-add-logs-warning/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-announcement-add-logs-warning/walk.js)
+  [`shared/playwright/checks/issues/api-announcement-add-logs-warning/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-announcement-add-logs-warning/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps on a fresh load of
   PKP's default test dataset (pkp/datasets 300c68e, 2026-10-22, the
   `pgsql` dumps; PostgreSQL), reading the server log from a mark before

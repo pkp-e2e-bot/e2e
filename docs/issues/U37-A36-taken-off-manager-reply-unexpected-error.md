@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11828` for `pkp/pkp-lib#11701` · [b898737294](https://github.com/pkp/pkp-lib/commit/b8987372949baa561955d8cd1adbac78042905d0) · committed 2025-09-15, merged 2025-09-22 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U37 [A36](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a36)
+- **Tracked in** spec U37 [A36](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a36)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -217,7 +217,7 @@ Let the controller's check answer, with a text that exists. Drop the
 participant condition from `AddNote::rules()` and give
 `EditorialTaskController::addNote()`'s refusal the line the window shows
 after a reload
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/taken-off-manager-reply-unexpected-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/taken-off-manager-reply-unexpected-error/fix.diff)):
 
 ```diff
 --- a/lib/pkp/api/v1/submissions/tasks/formRequests/AddNote.php
@@ -277,7 +277,7 @@ gained no line. The control read the same with the fix in and out.
   refusals (`deleteNote()` for a first message, three in
   `getParticipants()`), which would read as the raw key. They need a
   text of their own; the scan in
-  [pkp-e2e#482](https://github.com/jardakotesovec/pkp-e2e/issues/482)
+  [pkp-e2e#482](https://github.com/pkp/e2e/issues/482)
   lists them.
 - Guard: no PHPUnit test in pkp-lib covers `EditorialTaskController` or
   its form requests today, so there is none to extend. The check meant
@@ -293,7 +293,7 @@ Small: two changes in pkp-lib's task API, and one test case.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/taken-off-manager-reply-unexpected-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/taken-off-manager-reply-unexpected-error/walk.js)
   takes steps 1 to 6 with two browsers, its helpers in `lib.js` beside
   it. On an install freshly loaded from the default dataset:
   `PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/taken-off-manager-reply-unexpected-error/walk.js`

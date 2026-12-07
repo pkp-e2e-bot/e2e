@@ -10,7 +10,7 @@
   - 3.3: none (code; no site announcements)
 - **Introduced** `pkp/omp#1453` for `pkp/pkp-lib#9253` · [553f0739bb](https://github.com/pkp/omp/commit/553f0739bbcc5b08f73fdf395c8a97b6666dad72) · 2023-11-02 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U12 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#omp2)
+- **Tracked in** spec U12 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#omp2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,7 +165,7 @@ Reach:
 ## Proposed fix
 
 Pass the press, and drop the second call that then repeats it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-home-shows-site-announcements/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-home-shows-site-announcements/fix.diff)):
 
 ```diff
 -        $this->_setupAnnouncements($journal ?? $request->getSite(), $templateMgr);
@@ -221,9 +221,9 @@ pattern OJS and OPS already use.
 - A Playwright script that takes the Steps on installs loaded from PKP's
   default test dataset (OMP, with OJS and OPS as the control in the same
   run):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-home-shows-site-announcements/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-home-shows-site-announcements/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-home-shows-site-announcements/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-home-shows-site-announcements/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/press-home-shows-site-announcements/walk.js`
   (`NB=1` in front runs the neighbour check alone). The script also

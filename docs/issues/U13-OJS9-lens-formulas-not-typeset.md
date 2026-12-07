@@ -11,7 +11,7 @@
   - 3.3: none (code; the reader still loads MathJax 2)
 - **Introduced** `asmecher/lensGalley#75` (MathJax 2.7.5 to 3.2.2) · [ba84af1](https://github.com/asmecher/lensGalley/commit/ba84af18668dc3e7cd7baa5617025b64358d8b45) · 2025-09-19 · Adam Sanchez (asanchez75); shipped in the OJS 3.4.0-10 and 3.5.0-2 releases
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs9)
+- **Tracked in** spec U13 [OJS9](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,7 +165,7 @@ Reach:
 A proposal; the team decides. Recommended: keep MathJax 3, and let the
 template provide the MathJax 2 API calls Lens makes. All of it goes in
 `plugins/generic/lensGalley/templates/display.tpl`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/lens-formulas-not-typeset/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/lens-formulas-not-typeset/fix.diff)):
 
 1. Set `window.MathJax` before the MathJax script, so the configuration
    applies.
@@ -223,7 +223,7 @@ pattern, tried on `main`.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps):
-  [`shared/playwright/checks/issues/lens-formulas-not-typeset/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/lens-formulas-not-typeset/walk.js),
+  [`shared/playwright/checks/issues/lens-formulas-not-typeset/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/lens-formulas-not-typeset/walk.js),
   with `lib.js` and the `formulas.xml` file beside it. It also uses
   `publishLatestVersion()` from `../older-version-pdf-reader-empty/lib.js`.
   Run it with

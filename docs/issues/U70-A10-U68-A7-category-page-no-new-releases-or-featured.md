@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#619` for `pkp/pkp-lib#4158` · [38a6184f5](https://github.com/pkp/omp/commit/38a6184f5d9a2059f386c55e52f4e79d294c30f9) · 2018-12-17 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a10) (its missing "New Releases" list; A10's wrong order of books is [a separate report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U70-A10-category-page-books-featured-elsewhere-first.md)), spec U68 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U68-catalog-browse.md#a7)
+- **Tracked in** spec U70 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a10) (its missing "New Releases" list; A10's wrong order of books is [a separate report](https://github.com/pkp/e2e/blob/main/docs/issues/U70-A10-category-page-books-featured-elsewhere-first.md)), spec U68 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U68-catalog-browse.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ Reach:
 
 Give OMP's `CatalogHandler` a `category()` that assigns the category's
 featured books and new releases, then hands over to the shared page
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-no-new-releases-or-featured/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-no-new-releases-or-featured/fix.diff),
 OMP only):
 
 ```php
@@ -215,9 +215,9 @@ Small: one method in OMP's catalog handler and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-no-new-releases-or-featured/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-no-new-releases-or-featured/walk.js),
   with the helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets `566bb1f`, 2026-10-03, the PostgreSQL dumps):
   `PROBE_FEATURE=<dataset fleet> PROBE_AGENT=<id> node bin/probe.js omp

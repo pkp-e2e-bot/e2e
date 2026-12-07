@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** [6eecffda15](https://github.com/pkp/ui-library/commit/6eecffda159acb76e0278570132cbe6d08e93bc2) for `pkp/pkp-lib#7014` · 2021-12-16 · Erik Hanson (ewhanson)
 - **Upstream** `pkp/pkp-lib#9714` (closed as a duplicate on 2026-10-02, no other issue named), the same fault reported on OJS 3.4 for a wrongly formatted DOI; this report adds the two other refusals, OMP and OPS, 3.5 and `main`, the cause and a tried fix
-- **Tracked in** spec U45 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a3)
+- **Tracked in** spec U45 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ when it has one, otherwise every field's validation messages, and falls
 back to `common.unknownError`. `postUpdatedDoiComplete()` builds one line
 per message, "{row label} ({value typed}): {message}", and opens the
 window. The whole diff, against the app root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-edit-refusal-no-reason/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-edit-refusal-no-reason/fix.diff).
 It needs no new string and no server change.
 
 Tried on `main` on the three apps. With the fix in, steps 4 to 6 opened
@@ -194,7 +194,7 @@ spans two repos.
 
 - Kept script, which takes the Steps through the screens and then the
   accepted value:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-edit-refusal-no-reason/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-edit-refusal-no-reason/walk.js)
   (helpers in `../bulk-action-refusal-no-message/lib.js`). Run it on an
   install loaded from the default dataset with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/doi-edit-refusal-no-reason/walk.js`

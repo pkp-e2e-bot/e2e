@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** OPS: [df0ab2a2f5](https://github.com/pkp/ops/commit/df0ab2a2f534b4c3767205d3eda67353d7d8275f) (no pull request) · 2019-09-26 · Antti-Jussi Nygård (ajnyga). OJS: [9486d8e182](https://github.com/pkp/ojs/commit/9486d8e182356a101a018450ea2073c747addbaa) (no pull request found), written for `pkp/pkp-lib#9295` · 2025-05-27 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a4)
+- **Tracked in** spec U13 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -233,9 +233,9 @@ Reach:
 
 Two changes, which do different jobs, so both are recommended. The
 diffs to apply are
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/fix-ojs.diff)
 and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/fix-ops.diff).
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/fix-ops.diff).
 
 1. **In the two summary templates, always skip a galley with neither a
    file nor a remote address.** This removes the dead link for every
@@ -344,7 +344,7 @@ waits on a decision.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/listing-offers-galley-without-file/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/walk.js)
+  [`shared/playwright/checks/issues/listing-offers-galley-without-file/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/walk.js)
   takes both sets of Steps. Run it on an install freshly loaded from the
   default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/listing-offers-galley-without-file/walk.js`
@@ -356,7 +356,7 @@ waits on a decision.
   website." ticked, address `https://example.org/u13ir19`). It is the
   case next to the finding that the fix must leave alone: no file, but
   an address, so it must stay listed.
-- [`reach.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/reach.js)
+- [`reach.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/listing-offers-galley-without-file/reach.js)
   beside it is the check of what the fix must not change. Signed out,
   on the state the walk leaves, it reads every list, the item's own page
   and another item's entry.

@@ -11,7 +11,7 @@
   - 3.3: OJS (code; on an institutional subscription's "IP ranges")
 - **Introduced** not traced; present since at least [5091b6949e](https://github.com/pkp/ojs/commit/5091b6949e1c9f6f50b62f5d41951d8506949995) (2009-05-20)
 - **Upstream** none found (2026-09-30)
-- **Tracked in** spec U66 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#a9)
+- **Tracked in** spec U66 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#a9)
 - **Checked** 2026-09-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,7 +161,7 @@ Reach:
 
 ## Proposed fix
 
-A proposal, tried on `main` as [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institution-long-ip-range-save-error/fix.diff): the padded line
+A proposal, tried on `main` as [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institution-long-ip-range-save-error/fix.diff): the padded line
 saves and reads back as `142.58.103.1 - 142.58.103.4`, the list holds one
 "Long Library", and "Campus Library" keeps `10.1.0.0/16` beside the new
 line. A normal range still saves as typed and an invalid line is still
@@ -235,13 +235,13 @@ the code base already uses, and a unit test.
 - Kept script that runs the Steps and the 40-character control in the
   browser on each app, on an install loaded from PKP's default test
   dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institution-long-ip-range-save-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institution-long-ip-range-save-error/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/institution-long-ip-range-save-error/walk.js`.
 - The fix, tried 2026-09-30 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/institution-long-ip-range-save-error/fix.diff ojs omp ops`,
   then walk.js and
-  [neighbours.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institution-long-ip-range-save-error/neighbours.js)
+  [neighbours.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institution-long-ip-range-save-error/neighbours.js)
   (a normal range, an invalid line) with the same command, then
   `node bin/try-fix.js revert ojs omp ops`. neighbours.js showed the
   same with the fix out.

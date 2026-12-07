@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ojs#1869` for `pkp/pkp-lib#3459` · [00be20808c](https://github.com/pkp/ojs/commit/00be20808c34c5c60c50e7488a38e6e8bb599d04) · 2018-03-08 · Bozana Bokan (bozana); moved to pkp-lib for OJS and OMP in `pkp/pkp-lib#3463` · [a77b057743](https://github.com/pkp/pkp-lib/commit/a77b05774317c7c8314ee547191d75e150a5c34f), and inherited by OPS
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U20 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a5)
+- **Tracked in** spec U20 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a5)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -122,7 +122,7 @@ Reach:
 
 Filter the sitemap's announcements as the public list does, in the
 shared handler
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sitemap-lists-expired-announcements/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sitemap-lists-expired-announcements/fix.diff)):
 
 ```diff
 -            $announcementIds = Announcement::withContextIds([$context->getId()])->pluck((new Announcement())->getKeyName())->toArray();
@@ -180,9 +180,9 @@ pattern, plus one Cypress assertion.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sitemap-lists-expired-announcements/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sitemap-lists-expired-announcements/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sitemap-lists-expired-announcements/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sitemap-lists-expired-announcements/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/sitemap-lists-expired-announcements/walk.js`
   (`NB=1` in front runs the control check alone). It reads the sitemap's

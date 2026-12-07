@@ -10,7 +10,7 @@
   - 3.3: none (code; a published version cannot be edited)
 - **Introduced** `pkp/pkp-lib#11578` for `pkp/pkp-lib#8920` · [b44cf27793](https://github.com/pkp/pkp-lib/commit/b44cf2779332947932c22bc3e3131d2c1ab09f1e) · 2025-08-01 · Alec Smecher (asmecher); contributors: since `pkp/pkp-lib#11225` (3.5, [315d04e935](https://github.com/pkp/pkp-lib/commit/315d04e93508960079f7057b4f90fdc183f3cc85), 2025-05-01) and `pkp/pkp-lib#11431` (`main`, [9b866bac4d](https://github.com/pkp/pkp-lib/commit/9b866bac4d9b0607a3a80ba240977e7990cf6f7a), 2025-11-09) for `pkp/pkp-lib#10263` · Hafsa-Naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-03); `pkp/pkp-lib#8435` (open) is related: it asks where the change event should be fired, not why nothing hears it
-- **Tracked in** spec U15 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a3)
+- **Tracked in** spec U15 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ Reach (each read in the code, not walked):
   search at once (`DatabaseEngine::buildQuery()`).
 - A galley added or replaced after publication fires no event either;
   its text is covered by
-  [U15-A11-galley-text-never-searched.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U15-A11-galley-text-never-searched.md)
+  [U15-A11-galley-text-never-searched.md](https://github.com/pkp/e2e/blob/main/docs/issues/U15-A11-galley-text-never-searched.md)
   (galley text is not indexed at all on `main`), not by this report.
 
 ## Proposed fix
@@ -185,7 +185,7 @@ and make the three contributor endpoints fire that event, as
 ```
 
 The full diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-edits-never-reach-search/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-edits-never-reach-search/fix.diff),
 against the app root. What wires the handler is its name and type: PKP's
 `EventServiceProvider` registers no subscribers and instead discovers
 every public `handle*` method in `lib/pkp/classes/observers/listeners/`
@@ -256,7 +256,7 @@ pattern, with a unit test; tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-edits-never-reach-search/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-edits-never-reach-search/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on OJS 17, OMP 14 and
   OPS 12 and records each search, the index rows and the job queue;
   `NB=1` runs the unpublished-submission check alone. Run it from the

@@ -2109,7 +2109,7 @@ the chosen period. Live-probed 2026-09-02 on OJS and OPS: Year 2025 alone
 unfiltered, selects blank Year / "Dec" / "2"; Sep + 2, Sep alone and Day 2
 alone (no Year) → unfiltered, all three selects blank; 2026 + Sep →
 "2026" / "Aug" / "31"; 2026 + Dec → "2026" / "Nov" / "30".
-Issue report: [docs/issues/U15-A1-partial-date-filter-ignored.md](../issues/U15-A1-partial-date-filter-ignored.md), filed as [pkp-e2e#707](https://github.com/jardakotesovec/pkp-e2e/issues/707).
+Issue report: [docs/issues/U15-A1-partial-date-filter-ignored.md](../issues/U15-A1-partial-date-filter-ignored.md), filed as [pkp-e2e#707](https://github.com/pkp/e2e/issues/707).
 
 <a id="fn-f-a2"></a>
 **f-a2** — fn-h: `whereDate(…, '<', $publishedTo)` versus the OpenSearch
@@ -2124,7 +2124,7 @@ in a modernization window (pkp/pkp-lib#8920, 2025-08) → decay, not choice.
 Live-probed 2026-09-02 on all three apps: a title edited and saved on the
 published version was shown in the result at once, but only the old word
 found it, before and after a queue run.
-Issue report: [docs/issues/U15-A3-published-edits-never-reach-search.md](../issues/U15-A3-published-edits-never-reach-search.md), filed as [pkp-e2e#704](https://github.com/jardakotesovec/pkp-e2e/issues/704).
+Issue report: [docs/issues/U15-A3-published-edits-never-reach-search.md](../issues/U15-A3-published-edits-never-reach-search.md), filed as [pkp-e2e#704](https://github.com/pkp/e2e/issues/704).
 
 <a id="fn-f-a4"></a>
 **f-a4** — fn-j. Live-probed 2026-09-02: the order was neither date order,
@@ -2170,7 +2170,7 @@ exercised (fn-m); `orderBy=datePublished` is f-a12.
 
 <a id="fn-f-a9"></a>
 **f-a9** — fn-n. Judgment from a repository-wide grep; no screen to probe.
-Issue report: [docs/issues/U15-A9-search-config-settings-do-nothing.md](../issues/U15-A9-search-config-settings-do-nothing.md), filed as [pkp-e2e#726](https://github.com/jardakotesovec/pkp-e2e/issues/726).
+Issue report: [docs/issues/U15-A9-search-config-settings-do-nothing.md](../issues/U15-A9-search-config-settings-do-nothing.md), filed as [pkp-e2e#726](https://github.com/pkp/e2e/issues/726).
 
 <a id="fn-f-a10"></a>
 **f-a10** — fn-b, fn-f, fn-i: the OPS `search.tpl` copy lacks the
@@ -2198,7 +2198,7 @@ a publication format with approved, available files), the article was
 published and the queue run; both words gave "No Results" while the title
 word found the article; on OJS and OPS the galleys were served to the
 visitor from the landing page with the words inside.
-Issue report: [docs/issues/U15-A11-galley-text-never-searched.md](../issues/U15-A11-galley-text-never-searched.md), filed as [pkp-e2e#703](https://github.com/jardakotesovec/pkp-e2e/issues/703).
+Issue report: [docs/issues/U15-A11-galley-text-never-searched.md](../issues/U15-A11-galley-text-never-searched.md), filed as [pkp-e2e#703](https://github.com/pkp/e2e/issues/703).
 
 <a id="fn-f-a12"></a>
 **f-a12** — fn-m: `SubmissionSearchResult::builderFromRequest()` accepts
@@ -2210,7 +2210,7 @@ Live-probed 2026-09-02 as a visitor: `…/search/search?query=&orderBy=datePubli
 and `…&orderDir=asc` answered "HTTP 500" on a journal (OJS) and a server
 (OPS); `orderBy=title` with either direction listed the results sorted.
 Not tried on a press.
-Issue report: [docs/issues/U15-A12-search-sort-by-date-error-page.md](../issues/U15-A12-search-sort-by-date-error-page.md), filed as [pkp-e2e#718](https://github.com/jardakotesovec/pkp-e2e/issues/718).
+Issue report: [docs/issues/U15-A12-search-sort-by-date-error-page.md](../issues/U15-A12-search-sort-by-date-error-page.md), filed as [pkp-e2e#718](https://github.com/pkp/e2e/issues/718).
 
 <a id="fn-f-a13"></a>
 **f-a13** — fn-g: `PKPHandler::getRangeInfo()` passes the raw
@@ -2220,7 +2220,7 @@ on OJS, OMP and OPS: `…/search/search?query=uckaharbour&searchPage=abc`
 answered status 500 with an empty body (a blank page, no text);
 `searchPage=9` on a one-hit search answered "No Results" with the box
 holding the word.
-Issue report: [docs/issues/U15-A13-search-text-page-number-blank-page.md](../issues/U15-A13-search-text-page-number-blank-page.md), filed as [pkp-e2e#721](https://github.com/jardakotesovec/pkp-e2e/issues/721).
+Issue report: [docs/issues/U15-A13-search-text-page-number-blank-page.md](../issues/U15-A13-search-text-page-number-blank-page.md), filed as [pkp-e2e#721](https://github.com/pkp/e2e/issues/721).
 
 <a id="fn-f-a14"></a>
 **f-a14** — fn-h: `SearchHandler::_assignDateFromTo()` builds the date
@@ -2272,7 +2272,7 @@ supported in 1!", the engine's app-name check assigning the comparison's
 result. Recorded beside the date-sort report,
 [docs/issues/U15-A12-search-sort-by-date-error-page.md](../issues/U15-A12-search-sort-by-date-error-page.md)
 (Cause, Reach), which leaves it out of its fix.
-Issue report: [pkp-e2e#935](https://github.com/jardakotesovec/pkp-e2e/issues/935) ([docs/issues/U15-A17-search-unknown-sort-error-page.md](../issues/U15-A17-search-unknown-sort-error-page.md)).
+Issue report: [pkp-e2e#935](https://github.com/pkp/e2e/issues/935) ([docs/issues/U15-A17-search-unknown-sort-error-page.md](../issues/U15-A17-search-unknown-sort-error-page.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — fn-h: `PKPRequest::getUserDateVar()` returns
@@ -2315,7 +2315,7 @@ zone, `\Carbon\Carbon::createFromTimestamp($value,
 date_default_timezone_get())`, in both engines (checked in PHP: all four
 zones give `2025-01-31`; not tried live). Upstream: none found (pkp/pkp-lib
 issue search "search date timezone", "publishedFrom", 2026-10-15).
-Issue report: [pkp-e2e#977](https://github.com/jardakotesovec/pkp-e2e/issues/977) ([docs/issues/U15-A18-search-date-filter-day-early-east-of-utc.md](../issues/U15-A18-search-date-filter-day-early-east-of-utc.md)).
+Issue report: [pkp-e2e#977](https://github.com/pkp/e2e/issues/977) ([docs/issues/U15-A18-search-date-filter-day-early-east-of-utc.md](../issues/U15-A18-search-date-filter-day-early-east-of-utc.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — fn-k: `NativeXmlSubmissionFilter` still dispatches
@@ -2334,7 +2334,7 @@ import` answered "The import completed successfully", its page 200, no
 job queued, no `submissions_fulltext` row, search for its title "No
 Results"; indexing that one item by hand made search find it. On OJS
 `stable-3_5_0` the same import queued a `BatchMetadataChangedJob`, and
-with that job run search reported "Found one item." Issue report: [pkp-e2e#1147](https://github.com/jardakotesovec/pkp-e2e/issues/1147) ([docs/issues/2026-10-22-pkp-lib-8920.md](../issues/2026-10-22-pkp-lib-8920.md)).
+with that job run search reported "Found one item." Issue report: [pkp-e2e#1147](https://github.com/pkp/e2e/issues/1147) ([docs/issues/2026-10-22-pkp-lib-8920.md](../issues/2026-10-22-pkp-lib-8920.md)).
 Kept script
 `shared/playwright/checks/sync/pkp-lib-8920/metadata-changed.js`.
 
@@ -2363,7 +2363,7 @@ items.") has no plural forms, so `translatePlural()` returns null and the
 key prints as `##search.searchResults.foundPlural##`. Live-probed
 2026-09-02 with 2, 3, 5, 7 and 25 results, on every page and on the bare
 page; "Found one item." with one result.
-Issue report: [docs/issues/U15-OJS1-OPS1-search-result-count-screen-reader.md](../issues/U15-OJS1-OPS1-search-result-count-screen-reader.md), filed as [pkp-e2e#725](https://github.com/jardakotesovec/pkp-e2e/issues/725).
+Issue report: [docs/issues/U15-OJS1-OPS1-search-result-count-screen-reader.md](../issues/U15-OJS1-OPS1-search-result-count-screen-reader.md), filed as [pkp-e2e#725](https://github.com/pkp/e2e/issues/725).
 
 <a id="fn-f-ojs2"></a>
 **f-ojs2** — fn-g, fn-i: `smartyPageLinks()` forwards `searchContext`
@@ -2380,7 +2380,7 @@ upcpage" chosen read "1 - 25 of 28 items 1 2 > >>", the address carried
 `searchContext=3`, every page link carried `searchContext=` empty, and "2"
 read "26 - 50 of 175 items << < 1 2 3 4 5 6 7 > >>": the whole site's
 listing.
-Issue report: [docs/issues/U15-OJS2-by-journal-choice-lost-after-search.md](../issues/U15-OJS2-by-journal-choice-lost-after-search.md), filed as [pkp-e2e#708](https://github.com/jardakotesovec/pkp-e2e/issues/708).
+Issue report: [docs/issues/U15-OJS2-by-journal-choice-lost-after-search.md](../issues/U15-OJS2-by-journal-choice-lost-after-search.md), filed as [pkp-e2e#708](https://github.com/pkp/e2e/issues/708).
 
 <a id="fn-f-ojs3"></a>
 **f-ojs3** — fn-l: a denied authorization policy redirects an anonymous
@@ -2405,7 +2405,7 @@ before, read "No Results" after the rebuild and again after the queue
 was worked off. On `stable-3_5_0` the tool printed "Indexing "u15i
 Second" ... 0 articles scheduled for indexation" and `publicknowledge`
 stayed searchable.
-Issue report: [docs/issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md](../issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md), filed as [pkp-e2e#727](https://github.com/jardakotesovec/pkp-e2e/issues/727).
+Issue report: [docs/issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md](../issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md), filed as [pkp-e2e#727](https://github.com/pkp/e2e/issues/727).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — fn-o: `$press` assigned, `$journal` filtered. Walked
@@ -2415,7 +2415,7 @@ nothing and exited 0, and "We have 18 queued jobs" followed, one per
 submission of `publicknowledge`; on `stable-3_5_0` the tool refused the
 path with "This search implementation does not allow per-press
 re-indexing.".
-Issue report: [docs/issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md](../issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md), filed as [pkp-e2e#727](https://github.com/jardakotesovec/pkp-e2e/issues/727).
+Issue report: [docs/issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md](../issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md), filed as [pkp-e2e#727](https://github.com/pkp/e2e/issues/727).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — fn-b, fn-f, fn-g: `omp/templates/frontend/pages/search.tpl`
@@ -2447,13 +2447,13 @@ submission's status to `STATUS_QUEUED` while the publication stays
 `PreprintHandler::initialize()`, like the catalog and preprint lists,
 read the submission's status, whereas the search reads the
 publication's.
-Issue report: [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/jardakotesovec/pkp-e2e/issues/709).
+Issue report: [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/pkp/e2e/issues/709).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — fn-g: `{if $results->count > 1}` reads a property the
 paginator does not have. Live-probed 2026-09-02: "Found one item." with 1,
 3, 7 and 25 results.
-Issue report: [docs/issues/U15-OJS1-OPS1-search-result-count-screen-reader.md](../issues/U15-OJS1-OPS1-search-result-count-screen-reader.md), filed as [pkp-e2e#725](https://github.com/jardakotesovec/pkp-e2e/issues/725).
+Issue report: [docs/issues/U15-OJS1-OPS1-search-result-count-screen-reader.md](../issues/U15-OJS1-OPS1-search-result-count-screen-reader.md), filed as [pkp-e2e#725](https://github.com/pkp/e2e/issues/725).
 
 <a id="fn-f-ops2"></a>
 **f-ops2** — fn-l: the policy's message key exists in no `.po` file of the
@@ -2474,7 +2474,7 @@ nothing and exited 0, and "We have 19 queued jobs" followed; on
 `stable-3_5_0` it printed "Indexing "Public Knowledge Preprint Server"
 ... 19 articles scheduled for indexation", and the index's 136 rows went
 to 0 and back to 136 once the queue had run.
-Issue report: [docs/issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md](../issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md), filed as [pkp-e2e#727](https://github.com/jardakotesovec/pkp-e2e/issues/727).
+Issue report: [docs/issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md](../issues/U15-OMP1-OPS3-search-rebuild-by-path-empties-other-contexts.md), filed as [pkp-e2e#727](https://github.com/pkp/e2e/issues/727).
 
 <a id="fn-f-ops4"></a>
 **f-ops4** — fn-c, fn-s12. Suite run of 2026-09-13 on a scratch server,
@@ -2487,7 +2487,7 @@ and nothing else), where an undeclined preprint's `preprint/view/{id}` had
 answered 200 earlier in the same run. Not read as the signed-in Preprint
 Server Manager. The 2026-10-03 walk and the cause, with the decline
 changing nothing after the return: f-omp3.
-Issue report: [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/jardakotesovec/pkp-e2e/issues/709).
+Issue report: [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/pkp/e2e/issues/709).
 
 ## Reference — entry points & surfaces
 

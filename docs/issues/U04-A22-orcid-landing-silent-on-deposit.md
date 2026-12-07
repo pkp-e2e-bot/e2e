@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2024-06-21 (merged into main) · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U04 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a22)
+- **Tracked in** spec U04 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a22)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -146,7 +146,7 @@ Reach:
   carries no `state`, `getAuthorToVerify()` finds no contributor, and
   constructing `VerifyIdentityWithOrcid` with the null identity throws a
   `TypeError` (reported as
-  [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a14)).
+  [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a14)).
   Once that is fixed, the change below in `depositOrcidItem()` applies
   to that path too.
 
@@ -155,7 +155,7 @@ Reach:
 Let `PKPSendSubmissionToOrcid::execute()` say whether it queued a
 deposit, and set both template flags from that in
 `VerifyIdentityWithOrcid::depositOrcidItem()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-landing-published-no-deposit-line/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-landing-published-no-deposit-line/fix.diff)):
 
 ```diff
 -    public function execute(): void
@@ -249,8 +249,8 @@ Small: two methods in pkp-lib, no data to repair, tried as written.
 ## Evidence
 
 - Kept script:
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-landing-published-no-deposit-line/walk.js)
-  with [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-landing-published-no-deposit-line/lib.js)
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-landing-published-no-deposit-line/walk.js)
+  with [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-landing-published-no-deposit-line/lib.js)
   beside it, on an install loaded from the default dataset. PHP on that
   install must trust the local ORCID stand-in's TLS certificate; the
   script's header says how. The command:
@@ -264,7 +264,7 @@ Small: two methods in pkp-lib, no data to repair, tried as written.
   OJS and OMP with the fix applied and again after removing it.
 - Not driven: ORCID's sign-in and consent screens. ORCID's token answer
   came from a local stand-in
-  ([`orcid-token-stub.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13493/orcid-token-stub.js))
+  ([`orcid-token-stub.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13493/orcid-token-stub.js))
   with ORCID's documented success body, and the return was taken by
   ORCID's redirect back to the install was simulated by opening the
   email link's `redirect_uri` directly with `&code=…` added.

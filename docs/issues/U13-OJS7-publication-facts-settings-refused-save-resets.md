@@ -10,7 +10,7 @@
   - 3.3: none (code; not bundled, a Plugin Gallery install has the same lines)
 - **Introduced** pkp/pflPlugin, no pull request · [99efca6b81](https://github.com/pkp/pflPlugin/commit/99efca6b8108deb5467e729cd842622555f5a9ee) · 2023-11-23 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs7)
+- **Tracked in** spec U13 [OJS7](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,7 +162,7 @@ Call `initData()` only when the window is opened, as
 refused save then renders the form from the posted values, with its
 errors. The change goes in pkp/pflPlugin, followed by a submodule bump
 in OJS
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-refused-save-resets/fix.diff)):
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-refused-save-resets/fix.diff)):
 
 ```diff
 --- a/plugins/generic/pflPlugin/PflPlugin.php
@@ -218,7 +218,7 @@ A proposal. Small: three lines in one method, and a submodule bump.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/publication-facts-settings-refused-save-resets/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-refused-save-resets/walk.js),
+  [`shared/playwright/checks/issues/publication-facts-settings-refused-save-resets/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-refused-save-resets/walk.js),
   with its helpers in `lib.js` beside it, run with
   `PROBE_FEATURE=issues-ir16 PROBE_AGENT=ir16 node bin/probe.js ojs shared/playwright/checks/issues/publication-facts-settings-refused-save-resets/walk.js`.
   It records the window's fields when opened, as typed and after "OK",

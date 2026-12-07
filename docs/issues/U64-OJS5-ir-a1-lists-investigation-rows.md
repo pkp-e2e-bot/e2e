@@ -10,7 +10,7 @@
   - 3.3: none (code; no COUNTER R5 reports)
 - **Introduced** `pkp/ojs#3465` for `pkp/pkp-lib#6782` · [5b00b02642](https://github.com/pkp/ojs/commit/5b00b026428b1c6856b24e7208fe17accc9c1235) · 2021-12-10 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U64 [OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs5)
+- **Tracked in** spec U64 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs5)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -197,7 +197,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main`:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ir-a1-lists-investigation-rows/fix.diff).
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ir-a1-lists-investigation-rows/fix.diff).
 With it the file holds the two request rows of "The Signalling Theory
 Dividends" and nothing else. A second check, run with the patch
 applied and without, gave the same files both times: "Item Master
@@ -263,7 +263,7 @@ above, if taken, is a few more lines in `IR.php`.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/ir-a1-lists-investigation-rows/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ir-a1-lists-investigation-rows/walk.js)
+  [`shared/playwright/checks/issues/ir-a1-lists-investigation-rows/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ir-a1-lists-investigation-rows/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs <walk.js>`:
   no argument for the Steps, `neighbour` for the fix's control. It ran on installs freshly

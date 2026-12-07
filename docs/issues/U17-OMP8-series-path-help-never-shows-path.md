@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; [cfa9f61ee](https://github.com/pkp/omp/commit/cfa9f61ee1f82eea40c684a996d2045b6b68dc04) · 2012-02-20 · jmacgreg (jmacgreg)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [OMP8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp8)
+- **Tracked in** spec U17 [OMP8](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,7 +137,7 @@ sample for a new series, which has none yet:
 ```
 
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-path-help-never-shows-path/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-path-help-never-shows-path/fix.diff).
 Tried on `main`: step 4 read "…/catalog/series/his", step 5 kept it,
 and step 7 read "…/catalog/series/history". The "Add Series" window
 still read "…/catalog/series/Path", with the fix in and out. With the
@@ -177,7 +177,7 @@ Small: one attribute in one template, with no data repair.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-path-help-never-shows-path/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-path-help-never-shows-path/walk.js)
   takes the Steps and records the "Path" box and its help at steps 4, 5
   and 7, and the answer to "Save".
   - **Run:** on an install freshly loaded from the default dataset,

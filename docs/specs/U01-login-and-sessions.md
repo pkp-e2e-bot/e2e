@@ -1842,7 +1842,7 @@ imported accounts, or pre-cap registrations). Live-probed: typing 34
 characters leaves 32 in the box and sign-in fails with the generic error
 (OJS and OMP, 2026-07-31); the same cap observed on the reset form
 (2026-07-31) and the Confirm Access box (2026-08-01).
-Issue report: [pkp-e2e#795](https://github.com/jardakotesovec/pkp-e2e/issues/795) ([docs/issues/U03-A7-password-boxes-keep-32-characters.md](../issues/U03-A7-password-boxes-keep-32-characters.md)) (with [User profile A7](U03-user-profile.md#a7)).
+Issue report: [pkp-e2e#795](https://github.com/pkp/e2e/issues/795) ([docs/issues/U03-A7-password-boxes-keep-32-characters.md](../issues/U03-A7-password-boxes-keep-32-characters.md)) (with [User profile A7](U03-user-profile.md#a7)).
 
 <a id="fn-a2"></a>
 **f-a2** — `userLogin.tpl`: `<input type="checkbox" name="remember" ...
@@ -1857,7 +1857,7 @@ What the tick costs on `main` and `stable-3_5_0` since pkp-lib
 OMP and OPS of both lines (note c), a ticked sign-in comes back signed
 in after its session ended, within the remember cookie's 30 days from
 the sign-in; an unticked one meets the Login page.
-Issue report: [pkp-e2e#820](https://github.com/jardakotesovec/pkp-e2e/issues/820) ([docs/issues/U01-A2-keep-me-logged-in-always-ticked.md](../issues/U01-A2-keep-me-logged-in-always-ticked.md)).
+Issue report: [pkp-e2e#820](https://github.com/pkp/e2e/issues/820) ([docs/issues/U01-A2-keep-me-logged-in-always-ticked.md](../issues/U01-A2-keep-me-logged-in-always-ticked.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — Live-probed 2026-07-31 (OJS) and 2026-08-01 (OPS; the form's
@@ -1897,7 +1897,7 @@ on another participant's row mid-impersonation too (its action config,
 Fix per review: return false from `getPropertyCanLoginAs` when
 `Validation::loggedInAs()` is active, so every Vue consumer inherits the
 legacy rule.
-Issue report: [pkp-e2e#824](https://github.com/jardakotesovec/pkp-e2e/issues/824) ([docs/issues/U01-A4-second-login-as-strands-operator.md](../issues/U01-A4-second-login-as-strands-operator.md)).
+Issue report: [pkp-e2e#824](https://github.com/pkp/e2e/issues/824) ([docs/issues/U01-A4-second-login-as-strands-operator.md](../issues/U01-A4-second-login-as-strands-operator.md)).
 
 <a id="fn-a5"></a>
 **f-a5** — Flag `user.mustChangePassword`. Live-probed 2026-07-31 (OJS,
@@ -1979,7 +1979,7 @@ hand-built address for `admin` gave "People", "Sorry, you do not have
 administrative rights over this user…" (Rule 14); unticked, the same
 lapse gave the Login page. `dash`: the bare Dashboard address led
 `rvaca` to `dashboard/editorial`, the public header ending "rvaca".
-Issue report: [pkp-e2e#828](https://github.com/jardakotesovec/pkp-e2e/issues/828) (closed 2026-11-01, fixed by `pkp/pkp-lib#12780`); the report was deleted then (git history keeps it).
+Issue report: [pkp-e2e#828](https://github.com/pkp/e2e/issues/828) (closed 2026-11-01, fixed by `pkp/pkp-lib#12780`); the report was deleted then (git history keeps it).
 
 <a id="fn-a9"></a>
 **f-a9** — `dateLastLogin`, set by `Validation::registerUserSession()` and
@@ -2015,7 +2015,7 @@ account's next sign-in diverts to "Change Password". A second account,
 flagged the same way, then opened with "Edit User" and saved with "OK"
 with nothing changed, signs in next straight to My Submissions with no
 "Change Password".
-Issue report: [pkp-e2e#829](https://github.com/jardakotesovec/pkp-e2e/issues/829) ([docs/issues/U01-A10-edit-user-hides-clears-change-password.md](../issues/U01-A10-edit-user-hides-clears-change-password.md)).
+Issue report: [pkp-e2e#829](https://github.com/pkp/e2e/issues/829) ([docs/issues/U01-A10-edit-user-hides-clears-change-password.md](../issues/U01-A10-edit-user-hides-clears-change-password.md)).
 
 <a id="fn-a11"></a>
 **f-a11** — Live-probed 2026-09-28 (OJS, OMP, OPS; two runs each; scratch
@@ -2027,7 +2027,7 @@ Password" and the error, and the title reads only the journal's name
 (`LoginHandler::savePassword()` re-displays
 `user/loginChangePassword.tpl` without the page title the
 `changePassword` op sets).
-Issue report: [pkp-e2e#821](https://github.com/jardakotesovec/pkp-e2e/issues/821) ([docs/issues/U01-A11-refused-password-form-tab-loses-name.md](../issues/U01-A11-refused-password-form-tab-loses-name.md)).
+Issue report: [pkp-e2e#821](https://github.com/pkp/e2e/issues/821) ([docs/issues/U01-A11-refused-password-form-tab-loses-name.md](../issues/U01-A11-refused-password-form-tab-loses-name.md)).
 
 <a id="fn-a12"></a>
 **f-a12** — Live-probed 2026-09-29 (Rule 2; OJS, OMP, OPS identical; two
@@ -2121,7 +2121,7 @@ the merge OJS's `lib/pkp` points at the PR's round-2 head `f37a174626`
 (the gate without the navigation menu API's), OMP's and OPS's at
 `042726ebf6` (no gate); they take the merge with their next pointer
 bump.
-Issue report: [pkp-e2e-sec#6](https://github.com/jardakotesovec/pkp-e2e-sec/issues/6) (closed 2026-10-20, fixed by `pkp/pkp-lib#13521`).
+Issue report: [pkp-e2e-sec#6](https://github.com/pkp/e2e-sec/issues/6) (closed 2026-10-20, fixed by `pkp/pkp-lib#13521`).
 
 <a id="fn-a14"></a>
 **f-a14** — pkp-lib `3407fc5bc0` ("Fix an issue with disabled accounts
@@ -2199,7 +2199,7 @@ So any account whose stored hash has another cost (PHP's default 10
 before 8.4, an import, the test seed's 4) meets it once, at its next
 sign-in; not driven outside the test seed. The same check is what ends
 the account's other sessions on a reset or a forced change (Rules 9, 11).
-Issue report: [pkp-e2e#1014](https://github.com/jardakotesovec/pkp-e2e/issues/1014) ([docs/issues/U01-A15-author-sign-in-ends-login-as.md](../issues/U01-A15-author-sign-in-ends-login-as.md)).
+Issue report: [pkp-e2e#1014](https://github.com/pkp/e2e/issues/1014) ([docs/issues/U01-A15-author-sign-in-ends-login-as.md](../issues/U01-A15-author-sign-in-ends-login-as.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — Live-probed 2026-10-15 (Rules 5a, 6, 18; OJS, OMP, OPS on
@@ -2264,7 +2264,7 @@ no window. Cause (code read): since `442148e14e` (pkp/pkp-lib#12780,
 2026-10-31) `PKPSessionGuard::userFromRecaller()` signs a remembered
 user in again on page and component requests but returns `null` on
 REST API requests, so the open page's search arrives with no user.
-Issue reports (two causes): [pkp-e2e#1015](https://github.com/jardakotesovec/pkp-e2e/issues/1015) ([docs/issues/U01-A16-plugins-search-after-session-ended-role-alert.md](../issues/U01-A16-plugins-search-after-session-ended-role-alert.md)) (the older lists, tabs and forms: the role alert); [pkp-e2e#1016](https://github.com/jardakotesovec/pkp-e2e/issues/1016) ([docs/issues/U01-A16-users-search-after-session-ended-error-window.md](../issues/U01-A16-users-search-after-session-ended-error-window.md)) (the newer lists: the "Error" window).
+Issue reports (two causes): [pkp-e2e#1015](https://github.com/pkp/e2e/issues/1015) ([docs/issues/U01-A16-plugins-search-after-session-ended-role-alert.md](../issues/U01-A16-plugins-search-after-session-ended-role-alert.md)) (the older lists, tabs and forms: the role alert); [pkp-e2e#1016](https://github.com/pkp/e2e/issues/1016) ([docs/issues/U01-A16-users-search-after-session-ended-error-window.md](../issues/U01-A16-users-search-after-session-ended-error-window.md)) (the newer lists: the "Error" window).
 
 <a id="fn-a17"></a>
 **f-a17** — Laravel's `AuthenticateSession::handle()` calls
@@ -2295,7 +2295,7 @@ only line was `NOTICE User password reset by an administrator`
 was the Login page with no line for it. Control: B's own "Logout" wrote
 `INFO User logged out` (`session_logout`). No server error beyond the
 known Plugin Gallery list behind the test configuration's dead proxy.
-Issue report: [pkp-e2e#1031](https://github.com/jardakotesovec/pkp-e2e/issues/1031) ([docs/issues/U01-A17-password-change-logout-audited-as-ip-change.md](../issues/U01-A17-password-change-logout-audited-as-ip-change.md)).
+Issue report: [pkp-e2e#1031](https://github.com/pkp/e2e/issues/1031) ([docs/issues/U01-A17-password-change-logout-audited-as-ip-change.md](../issues/U01-A17-password-change-logout-audited-as-ip-change.md)).
 
 ## Reference — entry points & surfaces
 

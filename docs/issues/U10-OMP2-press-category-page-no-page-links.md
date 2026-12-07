@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12199` with `pkp/omp#2208`, for `pkp/pkp-lib#8920` · [ce23e18e83](https://github.com/pkp/pkp-lib/commit/ce23e18e832681aadf557dc143ef7f33a249bcbd), [97e86e54e3](https://github.com/pkp/omp/commit/97e86e54e3b3889f9ac430fa5c52f486e60e2d48) · 2026-01-09 and 2026-01-12, merged 2026-01-22 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#omp2)
+- **Tracked in** spec U10 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#omp2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 Print the paging from `$results` as OJS's and OPS's templates do:
 replace the dead block in OMP's `catalogCategory.tpl` with their two
 lines
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-category-page-no-page-links/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-category-page-no-page-links/fix.diff)):
 
 ```diff
  		{* Pagination *}
@@ -209,7 +209,7 @@ three pages. Trimming those belongs in all three templates at once.
 
 - The page-info line is new on a press's category page. On an empty
   category it reads "0 - 0 of 0 items" until pkp-e2e's
-  [U16-A1 fix](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U16-A1-empty-category-no-message.md)
+  [U16-A1 fix](https://github.com/pkp/e2e/blob/main/docs/issues/U16-A1-empty-category-no-message.md)
   is in: today `{if empty($results)}` is never true, because
   `$results` is a paginator object, so an empty category never shows
   its "No titles have been published yet." message. The two diffs change different
@@ -227,7 +227,7 @@ and OPS's, and a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-category-page-no-page-links/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-category-page-no-page-links/walk.js)
   takes the Steps on OMP and, as the control, on OPS (preprints 2 and 5
   in "Anthropology"). It records the category page, its page links and
   page 2, the two typed addresses and the catalog.

@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code; OMP ships no ORCID plugin)
 - **Introduced** `pkp/orcidProfile#57` for `pkp/pkp-lib#2818` · [1a4daf7949](https://github.com/pkp/orcidProfile/commit/1a4daf79497ccebb79d14d19e34143a190a4fe12) · 2018-12-20 · Nils Weiher (nils-stefan-weiher), in the ORCID Profile plugin; brought into pkp-lib unchanged by `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` ([c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff), merged 2024-06-21)
 - **Upstream** none found (2026-12-01); `pkp/orcidProfile#230` (closed 2023-02-27) is an earlier time the same image broke on every install, when ORCID moved it; that fix updated the address and kept loading the image from ORCID's site
-- **Tracked in** spec U04 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a29)
+- **Tracked in** spec U04 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a29)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ Put the placeholder back and fill it: in every `user.po`, replace the
 `<img …>` tag in `orcid.about.display` with `{$orcidIcon}`, and have the
 template's `{translate}` call pass the icon, with a 16×16 size of its
 own. The fix, as tried:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-about-icon-from-orcid-site/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-about-icon-from-orcid-site/fix.diff).
 
 ```diff
 --- a/lib/pkp/templates/frontend/pages/orcidAbout.tpl
@@ -226,7 +226,7 @@ Small: one template line and a one-tag replacement per translation.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-about-icon-from-orcid-site/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-about-icon-from-orcid-site/walk.js)
   (helpers in `lib.js` beside it), on an install of PKP's default test
   dataset (pkp/datasets 45d4a191):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/orcid-about-icon-from-orcid-site/walk.js`.

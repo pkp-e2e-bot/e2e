@@ -10,7 +10,7 @@
   - 3.3: none (code; "Revert Decline" asks for a confirmation only, with no email and no closing window)
 - **Introduced** `pkp/ops#240` for `pkp/pkp-lib#7265` · [1cd7aad47c](https://github.com/pkp/ops/commit/1cd7aad47c4b523d7d5f74bb95c1220b11c50f3a) · 2022-02-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U33 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U33-production-stage.md#ops2)
+- **Tracked in** spec U33 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U33-production-stage.md#ops2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -177,7 +177,7 @@ Reach:
 
 Give the revert decision OPS's own words, the way OPS already does for
 the decline. The tried diff,
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-revert-decline-names-submission-stage/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-revert-decline-names-submission-stage/fix.diff),
 makes these changes:
 
 - In OPS's `locale/en/submission.po`, override
@@ -254,7 +254,7 @@ renaming the stored template on existing servers needs an upgrade step.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-revert-decline-names-submission-stage/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-revert-decline-names-submission-stage/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps through the
   screens on PKP's default test dataset. `MODE=nb` runs the control,
   "Decline Submission" on submission 1, alone. Run from pkp-e2e on a

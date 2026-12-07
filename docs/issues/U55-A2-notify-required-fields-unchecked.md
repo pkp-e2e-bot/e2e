@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6374` and `pkp/ui-library#129` for `pkp/pkp-lib#4017` · [891eba2020](https://github.com/pkp/pkp-lib/commit/891eba202036ec9d41ff8896949330918c0a4565) · 2020-11-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U55 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a2)
+- **Tracked in** spec U55 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -129,7 +129,7 @@ Reach:
 
 Name the key correctly in the form, and run the form's own check in
 `nextPage()` before the dialog, as `Form.vue::submit()` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-required-fields-unchecked/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-required-fields-unchecked/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/components/forms/context/PKPNotifyUsersForm.php
@@ -188,11 +188,11 @@ still queues the email, which arrives, as without the fix.
   server's specific ones. The server's checks stay for API clients.
 - Two other reports touch the same code, and their diffs need merging
   with this one:
-  - [Users & Roles › "Notify": the button that emails whole roles reads "Save"](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A1-notify-send-button-reads-save.md)
+  - [Users & Roles › "Notify": the button that emails whole roles reads "Save"](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A1-notify-send-button-reads-save.md)
     declares the form's single `default` page and group in this
     constructor. It adds no second page, so `validateRequired()` still
     sees every field from the one button.
-  - [Notify users: the "Send Email" window counts a person once per ticked role and leaves out the copy](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md)
+  - [Notify users: the "Send Email" window counts a person once per ticked role and leaves out the copy](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md)
     makes `nextPage()` ask the server for the count. The merged
     `nextPage()` checks the fields first, then asks for the count, then
     opens the window.
@@ -212,9 +212,9 @@ each change is a few lines.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-required-fields-unchecked/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-required-fields-unchecked/walk.js),
   using the page objects in
-  [NotifyUsersPages.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/pages/NotifyUsersPages.js).
+  [NotifyUsersPages.js](https://github.com/pkp/e2e/blob/main/shared/playwright/pages/NotifyUsersPages.js).
   It takes the Steps on OJS, OMP and OPS on an install loaded from PKP's
   default test dataset, run from the pkp-e2e repo:
   `node bin/probe.js all shared/playwright/checks/issues/notify-required-fields-unchecked/walk.js`

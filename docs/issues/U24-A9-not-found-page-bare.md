@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [c2825b8453](https://github.com/pkp/pkp-lib/commit/c2825b84535335a83c19ed7de786e346b243ffda) (2009-07-17)
 - **Upstream** `pkp/pkp-lib#13084` (open; fix in PRs `pkp/pkp-lib#13085` for 3.3 and `pkp/pkp-lib#13087` for 3.5, not yet merged; no PR for `main`). This report adds the walk on today's `main` and 3.5, a fix tried on `main`, and a fault in `pkp/pkp-lib#13087`: its change, tried on `main`, answered status 200
-- **Tracked in** spec U24 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a9)
+- **Tracked in** spec U24 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -146,7 +146,7 @@ Reach:
   (`…/workflow/index/<number>/<stage>`, `…/workflow/submission/<number>`)
   fail earlier for the same deleted submission: a server error and a
   blank page, the fault of
-  [U71-OMP9-stage-address-without-number-blank-page.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U71-OMP9-stage-address-without-number-blank-page.md)
+  [U71-OMP9-stage-address-without-number-blank-page.md](https://github.com/pkp/e2e/blob/main/docs/issues/U71-OMP9-stage-address-without-number-blank-page.md)
   (walked here after the deletion). With that fault fixed they answer
   with the bare "404 Not Found" page too.
 - 3.4 and 3.3 (code): `Dispatcher::handle404()` and `fatalError()`
@@ -161,7 +161,7 @@ the not-found message through the generic error template,
 already use for their errors. This is the change of
 `pkp/pkp-lib#13087` taken to `main`, kept to page requests, with the
 status line it lacks
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/not-found-page-bare/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/not-found-page-bare/fix.diff),
 printed whole):
 
 ```diff
@@ -302,7 +302,7 @@ template.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/not-found-page-bare/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/not-found-page-bare/walk.js).
   It takes steps 1 to 7 on the three apps, and the two stage-naming
   addresses after the deletion; with `MODE=nb` it runs the neighbour
   checks, step 8's addresses among them. Run on a dataset fleet:

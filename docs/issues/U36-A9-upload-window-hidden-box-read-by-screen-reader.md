@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#1176` for `pkp/pkp-lib#988` · [516d3891c8](https://github.com/pkp/pkp-lib/commit/516d3891c8eee4c3c4f6815bd6c95c05d7be04db) · 2016-02-16 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a9)
+- **Tracked in** spec U36 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -155,20 +155,20 @@ Reach:
 - Tab reaches neither entry of the hidden box today. The button carries
   `tabindex="-1"` from `fileUploadContainer.tpl`, and plupload gives
   its own file input ("Choose File") the same.
-- [U63 A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md)
+- [U63 A6](https://github.com/pkp/e2e/blob/main/docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md)
   proposes removing the button's `tabindex`. If that fix went in
   without this one, Tab would stop on the button while it is off
   screen. This is read from the code; the two fixes were not tried
   together.
 - The drop-downs' missing names, which weaken the way round, are a
   different fault, in the form's template:
-  [U36-A9-upload-window-drop-downs-unnamed.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A9-upload-window-drop-downs-unnamed.md).
+  [U36-A9-upload-window-drop-downs-unnamed.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A9-upload-window-drop-downs-unnamed.md).
 
 ## Proposed fix
 
 Hide the box for everyone: use jQuery's `hide()` and `show()` in the
 two methods
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/fix.diff)).
 
 ```diff
  			hideUploader_ = function() {
@@ -233,9 +233,9 @@ Small: two lines in one handler, and a test.
   builds, read as Playwright's `ariaSnapshot()`.
 - Kept script, run on an install loaded from PKP's default test dataset
   (PostgreSQL; pkp/datasets c657990, 2026-10-01):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/lib.js);
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/lib.js);
   its header gives the commands.
   - The default mode takes steps 1 to 4 and 6. It records the box's
     class, computed style and position, and counts the buttons the tree

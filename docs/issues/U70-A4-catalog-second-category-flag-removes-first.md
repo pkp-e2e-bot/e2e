@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#412` for `pkp/pkp-lib#2163` · [c10ec79833](https://github.com/pkp/omp/commit/c10ec79833ff250fc6b9c7c95fa908a2671c2902) · 2017-05-18 · Nate Wright (NateWr); moved to ui-library in [56b809dc](https://github.com/pkp/ui-library/commit/56b809dcd2ff5c472be84c418f7c9af952fbfe68) (2017-09-05)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a4)
+- **Tracked in** spec U70 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -185,7 +185,7 @@ Reach:
 
 Match the list on screen by kind and id in the presses, as the box's
 own state already does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-second-category-flag-removes-first/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-second-category-flag-removes-first/fix.diff),
 ui-library only):
 
 ```diff
@@ -249,10 +249,10 @@ Small: a few lines in two ui-library components, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/catalog-second-category-flag-removes-first/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-second-category-flag-removes-first/walk.js)
+  [`shared/playwright/checks/issues/catalog-second-category-flag-removes-first/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-second-category-flag-removes-first/walk.js)
   (helpers in its `lib.js`, and the unpublish, "Categories" and publish
   helpers in
-  [`../one-item-reads-1-items/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/lib.js))
+  [`../one-item-reads-1-items/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/lib.js))
   takes the preconditions and Steps on OMP loaded from the default
   dataset, and reads the book's `features` and `new_releases` rows
   after each group:

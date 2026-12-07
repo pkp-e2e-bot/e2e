@@ -2308,7 +2308,7 @@ pressable: a comment's opened the Comments page at "?commentId={n}" under
 "Error" / "The requested resource was not found.", a report's opened the
 page at "?reportId={r}&commentId=" with no panel; the rows stayed, marked
 read.
-Issue report: [pkp-e2e#904](https://github.com/jardakotesovec/pkp-e2e/issues/904) ([docs/issues/U14-A10-deleted-comment-tasks-stay-blank.md](../issues/U14-A10-deleted-comment-tasks-stay-blank.md)).
+Issue report: [pkp-e2e#904](https://github.com/pkp/e2e/issues/904) ([docs/issues/U14-A10-deleted-comment-tasks-stay-blank.md](../issues/U14-A10-deleted-comment-tasks-stay-blank.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13 — A13.** `ManagementHandler::userComments()` assigns no
@@ -2334,7 +2334,7 @@ Emails", each followed by " | {context name}"; the dashboard "Submissions
 Settings › Website answered the Plugin Gallery's server error,
 *[Plugins management](U62-plugins-management.md#a1)*'s A1, which is not
 this entry's.
-Issue report: [pkp-e2e#903](https://github.com/jardakotesovec/pkp-e2e/issues/903) ([docs/issues/U14-A13-comments-page-tab-no-page-name.md](../issues/U14-A13-comments-page-tab-no-page-name.md)).
+Issue report: [pkp-e2e#903](https://github.com/pkp/e2e/issues/903) ([docs/issues/U14-A13-comments-page-tab-no-page-name.md](../issues/U14-A13-comments-page-tab-no-page-name.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14 — A14.** `performCommentReport()` in ui-library
@@ -2374,7 +2374,7 @@ head `f810cbba`, the same patch on `e47a4887`, with pkp-lib
 "Report Comment" window; at the bases (`e47a4887`, `1f415a07ca`) no
 dialog. Keeping the typed reason is left to a separate change (the
 ruling under the entry).
-Issue report: [pkp-e2e#1073](https://github.com/jardakotesovec/pkp-e2e/issues/1073) ([docs/issues/U14-A14-refused-comment-report-loses-reason.md](../issues/U14-A14-refused-comment-report-loses-reason.md)).
+Issue report: [pkp-e2e#1073](https://github.com/pkp/e2e/issues/1073) ([docs/issues/U14-A14-refused-comment-report-loses-reason.md](../issues/U14-A14-refused-comment-report-loses-reason.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15 — A15.** pkp/pkp-lib#13422 ("For consistency the orcid is now
@@ -2405,7 +2405,7 @@ Live-probed 2026-10-04 on OJS `main` with the kept walk
 (its steps 14 to 17): the merged reader's pending comment was on none of
 the Comments page's four tabs. The press and the server were not driven:
 they have no comment box. The A10 issue report
-([pkp-e2e#904](https://github.com/jardakotesovec/pkp-e2e/issues/904))
+([pkp-e2e#904](https://github.com/pkp/e2e/issues/904))
 names this question and leaves it out; its fix for the blank tasks is
 needed either way.
 
@@ -2437,7 +2437,7 @@ viewer's). The Comments page, every comment-panel and report-panel open,
 the panel's address opened directly, writing a comment, filing a report
 and deleting one logged nothing. OMP and OPS build no comment block.
 PKP's `config.TEMPLATE.inc.php` ships `[debug] display_errors = Off`.
-Issue report: [pkp-e2e#1099](https://github.com/jardakotesovec/pkp-e2e/issues/1099) ([docs/issues/U14-A24-landing-page-logs-warnings-per-comment.md](../issues/U14-A24-landing-page-logs-warnings-per-comment.md)).
+Issue report: [pkp-e2e#1099](https://github.com/pkp/e2e/issues/1099) ([docs/issues/U14-A24-landing-page-logs-warnings-per-comment.md](../issues/U14-A24-landing-page-logs-warnings-per-comment.md)).
 
 <a id="fn-f-a25"></a>
 **f-a25 — A25.** `UserComment::getSettings()` names `approvedAt` and
@@ -2454,7 +2454,7 @@ zzedd's, two warnings each, the request answering 200 and the notice
 "The comment has been updated successfully." showing; on OMP and OPS
 `main`, "Approve Comment" and "Hide Comment" on a comment the tooling
 wrote (those apps have no comment box), two each.
-Issue report: [pkp-e2e#1100](https://github.com/jardakotesovec/pkp-e2e/issues/1100) ([docs/issues/U14-A25-approve-hide-comment-logs-warnings.md](../issues/U14-A25-approve-hide-comment-logs-warnings.md)).
+Issue report: [pkp-e2e#1100](https://github.com/pkp/e2e/issues/1100) ([docs/issues/U14-A25-approve-hide-comment-logs-warnings.md](../issues/U14-A25-approve-hide-comment-logs-warnings.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1 — OMP1.** Footnote m: `omp/pages/management/SettingsHandler::__construct()`

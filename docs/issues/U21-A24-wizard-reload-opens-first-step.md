@@ -10,7 +10,7 @@
   - 3.3: none (code; the older tabbed wizard has no step in its address)
 - **Introduced** `pkp/ui-library#286` for `pkp/pkp-lib#8919` · [7f13651e](https://github.com/pkp/ui-library/commit/7f13651e9137170ee513e98c61b2cf8127796168) · 2023-10-02 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** spec U21 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a24)
+- **Tracked in** spec U21 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a24)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 Recommended: let `created()` settle the step itself, from the hash
 first and the recorded step otherwise, and count every step up to the
 recorded one as started whichever step opens
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-reload-opens-first-step/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-reload-opens-first-step/fix.diff),
 paths from the app root; inside a ui-library clone apply it with `-p3`):
 
 ```diff
@@ -222,7 +222,7 @@ Small: one method in one shared component, and a test.
 ## Evidence
 
 - Kept walk:
-  [shared/playwright/checks/issues/wizard-reload-opens-first-step/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-reload-opens-first-step/walk.js)
+  [shared/playwright/checks/issues/wizard-reload-opens-first-step/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-reload-opens-first-step/walk.js)
   with its `lib.js`, on an install freshly loaded from the default
   dataset (pkp/datasets 961a9871, 2026-11-15):
   `node bin/probe.js all shared/playwright/checks/issues/wizard-reload-opens-first-step/walk.js`

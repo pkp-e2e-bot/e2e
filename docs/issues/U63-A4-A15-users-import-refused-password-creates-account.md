@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3494` for `pkp/pkp-lib#3462` · [bc01a6a126](https://github.com/pkp/pkp-lib/commit/bc01a6a1267c888311b0a731beea2770bc38ccc0) · 2018-04-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a4), [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a15)
+- **Tracked in** spec U63 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a4), [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a15)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -243,7 +243,7 @@ line already says. `importUserPasswordValidation()` returns `false` on a
 refusal so the caller can tell. The node variable that shared the name
 `$password` is renamed, since the result no longer overwrites it in
 every branch:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/fix.diff).
 
 ```diff
 -                            $password = $passwordValueNodeList->item(0);
@@ -322,9 +322,9 @@ skip the method already uses, plus a test.
 - Kept script that runs the Steps in the browser on OJS and OMP, and
   checks that OPS's Tools list has no Users XML Plugin. It runs on an
   install loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/walk.js)
   (the files in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/users-import-refused-password-creates-account/walk.js r1 r2`.
   Part `r1` is steps 1–9 and part `r2` holds the control. The mail was

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12323` for `pkp/pkp-lib#12322` · [139bde1e65](https://github.com/pkp/pkp-lib/commit/139bde1e6574f8a55e8c27c4e250d41e7b6bfa1f) · committed 2026-02-10, merged 2026-02-11 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a3)
+- **Tracked in** spec U37 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -192,7 +192,7 @@ Leave the current user out in `notifyParticipants()` itself, the one
 place that turns a list of ids into notices, as the old grid handlers
 did. Every caller then follows the rule. Then drop the lines in
 `addTask()` that add the current user to the list
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/writer-told-of-own-message/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/writer-told-of-own-message/fix.diff)):
 
 ```diff
 @@ addTask()
@@ -246,9 +246,9 @@ Small: a few lines in one pkp-lib method, plus a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/writer-told-of-own-message/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/writer-told-of-own-message/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/writer-told-of-own-message/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/writer-told-of-own-message/lib.js))
   takes the Steps on each app, reads the four mailboxes and the two Tasks
   windows, and ends with the "Edit" control. On an install freshly
   loaded from the default dataset:

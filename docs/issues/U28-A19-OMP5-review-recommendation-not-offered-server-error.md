@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP (code; only with a number above 32767)
 - **Introduced** not traced; present since at least [29df949036](https://github.com/pkp/pkp-lib/commit/29df949036a8cec69f0213eaf8652878bfefe2b6) (2013-08-14)
 - **Upstream** none found (2026-11-30)
-- **Tracked in** spec U28 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a19), [OMP5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#omp5)
+- **Tracked in** spec U28 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a19), [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#omp5)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -231,7 +231,7 @@ Reach:
   none (code).
 - OJS `ReviewerGridHandler::reviewRead()` takes the recommendation from
   the request too. No screen on `main` posts to it, and it is reported
-  on its own in [U27 A60](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a60)
+  on its own in [U27 A60](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a60)
   (code).
 
 ## Proposed fix
@@ -245,9 +245,9 @@ turns null into an empty string, and that `""` fails the same `bigint`
 query (a trial with the pkp-lib part alone showed
 `invalid input syntax for type bigint: ""` at "Submit Review"). So the
 OJS check tests for a number before it queries. Diffs:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/fix-ojs.diff)
 (pkp-lib and OJS) and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/fix-omp.diff)
 (the pkp-lib part alone).
 
 ```diff
@@ -306,7 +306,7 @@ the field where `hasCustomizableReviewerRecommendation()` is false.
 Unlike `EditReview`, it does not limit the choice to active
 recommendations: like today's OJS check it accepts any of the
 journal's recommendations, so whether a switched-off one may be
-submitted stays an open question ([U28 A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a20)).
+submitted stays an open question ([U28 A20](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a20)).
 At "Save for Later" an invalid value is dropped without a word, as
 today's code drops 0; refusing it instead would need the save to
 validate, which it does not today.
@@ -356,9 +356,9 @@ OJS's own check must change with the shared form; with a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-step3-recommendation-unchecked-server-error/lib.js).
   It takes the Steps on an install loaded from the default dataset
   (pkp/datasets 3e8b70c4, 2026-11-29; PHP 8.3, PostgreSQL 18), and
   records each press's posted value, its answer, the server log lines,

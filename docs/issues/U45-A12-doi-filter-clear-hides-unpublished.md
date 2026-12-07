@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** `pkp/ui-library#256` for `pkp/pkp-lib#7524` · [4534505d41](https://github.com/pkp/ui-library/commit/4534505d413c4bfefbbf38a4baa3a80929c90600) · 2023-02-10 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a12)
+- **Tracked in** spec U45 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ Reach:
 Recommended: when another "Registration" filter replaces "Unregistered",
 take the status that "Unregistered" brought out with it, in
 `addFilter()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-filter-clear-hides-unpublished/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-filter-clear-hides-unpublished/fix.diff)):
 
 ```diff
  				param === 'doiStatus' &&
@@ -215,7 +215,7 @@ the team decides.
 - Kept script, which takes the Steps through the screens, then the
   control, the neighbours and the "Publication Status" sequence named
   under Reach:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-filter-clear-hides-unpublished/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-filter-clear-hides-unpublished/walk.js).
   Run it on an install loaded from the default dataset with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/doi-filter-clear-hides-unpublished/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5), where `<feature>` is

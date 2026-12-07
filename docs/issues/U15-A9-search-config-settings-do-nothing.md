@@ -10,7 +10,7 @@
   - 3.3: none (code; both settings in force)
 - **Introduced** `pkp/pkp-lib#11578` with `pkp/ojs#4963`, `pkp/omp#2081` and `pkp/ops#1067` for `pkp/pkp-lib#8920` · [b44cf27793](https://github.com/pkp/pkp-lib/commit/b44cf2779332947932c22bc3e3131d2c1ab09f1e) · 2025-08-01 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#11711` (open): the 3.6.0 release-notes checklist, which will tell administrators that both settings are no longer supported; no issue asks for the lines to be taken out of the configuration file
-- **Tracked in** spec U15 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a9)
+- **Tracked in** spec U15 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,7 +123,7 @@ The reach:
 Delete the two entries and their notes from the `[search]` section of
 each app's `config.TEMPLATE.inc.php`, and the two keys from pkp-lib's
 test configurations
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-config-settings-do-nothing/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-config-settings-do-nothing/fix.diff),
 one diff against the app root that applies to all three apps):
 
 ```diff
@@ -171,9 +171,9 @@ nothing an API client or plugin relies on.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-config-settings-do-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-config-settings-do-nothing/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-config-settings-do-nothing/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-config-settings-do-nothing/lib.js),
   which edits the install's configuration file for step 2 and restores
   it afterwards. It was walked on OJS on `main` and on 3.5, PostgreSQL,
   default dataset. OMP and OPS were not walked: they run the same

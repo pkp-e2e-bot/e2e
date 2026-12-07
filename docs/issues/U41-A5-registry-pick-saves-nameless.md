@@ -10,7 +10,7 @@
   - 3.3: none (code; no ROR search)
 - **Introduced** `pkp/pkp-lib#13019` for `pkp/pkp-lib#13018` · [cde76e6bd8](https://github.com/pkp/pkp-lib/commit/cde76e6bd8c367f1661f080bfa945d6164af0a5b) · 2026-07-09 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U41 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a5), spec U43 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U43-funding.md#a3)
+- **Tracked in** spec U41 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a5), spec U43 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U43-funding.md#a3)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -242,7 +242,7 @@ Reach:
 
 Save a ROR ID only once the server holds its record. When it does not,
 keep the pick as a typed name without the ROR ID, and tell the user so
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/registry-pick-saves-nameless/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/registry-pick-saves-nameless/fix.diff)):
 
 - `Affiliation\Repository::saveAffiliations()`: when the cache holds the
   ROR record, drop the name as now. When it does not and a name was
@@ -328,7 +328,7 @@ pointer update.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/registry-pick-saves-nameless/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/registry-pick-saves-nameless/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<dataset fleet feature> node bin/probe.js all shared/playwright/checks/issues/registry-pick-saves-nameless/walk.js`
   on an install freshly loaded with the default dataset whose `[proxy]`

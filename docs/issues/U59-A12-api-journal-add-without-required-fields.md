@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#7064` for `pkp/pkp-lib#5328` · [1f48f6e414](https://github.com/pkp/pkp-lib/commit/1f48f6e4148b410d9e5b731e17e54a751f5ca3b4) · 2021-06-03 · Nate Wright (NateWr)
 - **Upstream** none found (2026-11-30)
-- **Tracked in** spec U59 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a12)
+- **Tracked in** spec U59 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a12)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -230,7 +230,7 @@ Reach:
 A proposal; the team decides. In `PKPContextService::validate()`, pass
 `null` to `ValidatorFactory::required()` on an add, as the repositories
 pass `null` for a new object
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-journal-add-without-required-fields/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-journal-add-without-required-fields/fix.diff)):
 
 ```diff
 -        // Check required fields
@@ -298,9 +298,9 @@ Small: one line, and a unit test on the existing test setup.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-journal-add-without-required-fields/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-journal-add-without-required-fields/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-journal-add-without-required-fields/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-journal-add-without-required-fields/lib.js))
   takes steps 1–8 on OJS, OMP and OPS, and also sends two adds the Steps
   leave out, without `primaryLocale` and without `supportedLocales`
   (200, the site's values taken; 400 with the fix in). Its argument

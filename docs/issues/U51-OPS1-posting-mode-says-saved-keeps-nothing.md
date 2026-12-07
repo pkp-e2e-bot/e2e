@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** [3f69b496b5](https://github.com/pkp/ops/commit/3f69b496b5b6b6fa37de1c5b67ee6a41d0d9a8e6) · 2019-06-03 (no PR; before the first OPS release) · Antti-Jussi Nygård (ajnyga)
 - **Upstream** `pkp/pkp-lib#8343` (open), covering more: it wants the does-not-post mode to work in OMP and OPS with no setting on screen, so the fix proposed here leaves it open
-- **Tracked in** spec U51 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#ops1), spec U08 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#ops2)
+- **Tracked in** spec U51 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#ops1), spec U08 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#ops2)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -164,7 +164,7 @@ and so behaves as open:
 
 Remove the "Posting Mode" radio from OPS's `AccessForm`, so the tab
 offers only what it keeps. This is a proposal. The patch is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/fix.diff),
 against the OPS root:
 
 ```diff
@@ -225,9 +225,9 @@ not part of it.
 
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/lib.js).
   Run it with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ops shared/playwright/checks/issues/posting-mode-not-kept/walk.js`.
   It records the radios before and after each save, the save request,
@@ -235,7 +235,7 @@ not part of it.
   the "Archives" list, preprint 9 and its PDF viewer for the visitor and
   for `ccorino`, and every server error and page script error.
 - The second check ("Enable OAI"):
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/posting-mode-not-kept/neighbour.js),
   run the same way.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/posting-mode-not-kept/fix.diff ops`,

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/ui-library#118` for `pkp/pkp-lib#6057` · [5cf37c989a](https://github.com/pkp/ui-library/commit/5cf37c989afe79c2a401b09c2d6c97e41ad1f4d5) · 2020-10-19 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U36 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a29)
+- **Tracked in** spec U36 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a29)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,7 +137,7 @@ after a file is removed.
 In `FileUploader.vue`, clear the status when no upload is running:
 when Dropzone reports a total of 0 bytes (a cancel), and when the files
 the status reported on leave the list
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-upload-status-reads-complete/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-upload-status-reads-complete/fix.diff)):
 
 ```diff
 +	watch: {
@@ -219,8 +219,8 @@ component test; tried.
 ## Evidence
 
 - The kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-upload-status-reads-complete/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-upload-status-reads-complete/lib.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-upload-status-reads-complete/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-upload-status-reads-complete/lib.js)
   takes the Steps on OJS and OMP; its header names the commands
   (`MODE=removal`: removals after normal uploads; `MODE=nb`: uploads
   left alone, both for the trial).

@@ -11,7 +11,7 @@
   - 3.3: none (code; the ORCID Profile plugin's page handles a missing journal)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2024-06-21 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U04 [A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a28)
+- **Tracked in** spec U04 [A28](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a28)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ Reach:
 
 Read the fallback context null-safely in `OrcidManager::getApiType()`,
 as `isEnabled()` and `getLogLevel()` already do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-about-site-level-blank-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-about-site-level-blank-page/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/orcid/OrcidManager.php
@@ -193,7 +193,7 @@ fix in and out.
   line.
 - The browser tab of the fixed page is empty, because the page sets no
   title (a separate report,
-  [U04 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U04-A15-orcid-pages-tab-no-page-name.md)).
+  [U04 A15](https://github.com/pkp/e2e/blob/main/docs/issues/U04-A15-orcid-pages-tab-no-page-name.md)).
 - A unit test of `OrcidManager::isMemberApiEnabled()` with no context
   and the site setting `orcidEnabled` off. `getApiType()` reads the
   site and the context from `Application::get()->getRequest()`, so the
@@ -210,7 +210,7 @@ siblings, and a unit test.
 
 - The walk, a Playwright script that takes the Steps on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-about-site-level-blank-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-about-site-level-blank-page/walk.js),
   run with
   `PROBE_FEATURE=<dataset fleet feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-about-site-level-blank-page/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). `MODE=nb` runs the

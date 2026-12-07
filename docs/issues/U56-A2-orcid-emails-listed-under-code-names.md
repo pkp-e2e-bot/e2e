@@ -10,7 +10,7 @@
   - 3.3: none (code; the list names each email by its subject)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2023-10-06 · Erik Hanson (ewhanson); the third name with `pkp/pkp-lib#10872` for `pkp/pkp-lib#10819` · [5fafc6ffbb](https://github.com/pkp/pkp-lib/commit/5fafc6ffbb5412b47dfeda38706faedb468e76ca) · 2025-01-23 · Erik Hanson (ewhanson)
 - **Upstream** `pkp/pkp-lib#13207` (open PR, not yet in main), covering the English strings only
-- **Tracked in** spec U56 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#a2)
+- **Tracked in** spec U56 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -91,7 +91,7 @@ Template" directly, with no window listing templates in between:
 | orcidRequestUpdateScope | orcidRequestUpdateScope | Requesting updated ORCID record access |
 
 A preprint server lists no ORCID email at all, a separate fault
-([U06 OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md));
+([U06 OPS1](https://github.com/pkp/e2e/blob/main/docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md));
 its stored templates carry the same code names, so they will show once
 that is fixed.
 
@@ -153,9 +153,9 @@ Give the three keys names in plain words in
 rewrite the stored default names with an upgrade migration. The three
 diffs share the pkp-lib part and differ only in their app's
 `upgrade.xml`
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/fix-ops.diff)).
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/fix-ops.diff)).
 The wording is the team's to choose:
 
 ```diff
@@ -235,7 +235,7 @@ site.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-emails-listed-under-code-names/walk.js)
   takes the Steps; `STEPS=nb` runs the neighbour check (the whole list,
   every stored default template's name, subject and body hash, and
   "Edit" on the first ORCID row), and `STEPS=wayround` types a name into

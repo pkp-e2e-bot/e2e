@@ -12,7 +12,7 @@
 - **Upstream**
   - `pkp/pkp-lib#11863` (open). Its second scenario is the rename.
   - `pkp/customBlockManager#17` (open). It asks for the title in the list.
-- **Tracked in** spec U09 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a1)
+- **Tracked in** spec U09 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -88,7 +88,7 @@ title the manager types and edits ("Block Name") is stored apart, as
 the block's `blockTitle` setting, per language, and the public block
 reads it (`CustomBlockPlugin::getContents()`). How that name keeps an
 "&" or comes out empty is the companion report
-[U09-A4-A13-custom-block-stuck-with-unusable-name.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md).
+[U09-A4-A13-custom-block-stuck-with-unusable-name.md](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A4-A13-custom-block-stuck-with-unusable-name.md).
 
 Two places show the name where the manager expects the title
 (pkp/customBlockManager):
@@ -113,7 +113,7 @@ grid and in the site's "Sidebar" (`PKPSiteAppearanceForm` calls the same
 Show the block's title, in the interface language or else the primary
 language, in the list and in the "Sidebar" label, and keep the name as
 the identifier it is
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/custom-block-listed-by-made-up-name/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/custom-block-listed-by-made-up-name/fix.diff);
 its paths are relative to the app, `plugins/generic/customBlockManager/…`,
 so a PR on pkp/customBlockManager applies it with `git apply -p4`):
 
@@ -201,9 +201,9 @@ Small: two short changes in one plugin, and a test.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/custom-block-listed-by-made-up-name/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/custom-block-listed-by-made-up-name/walk.js),
   with its helpers in `custom-block-stuck-with-unusable-name/lib.js`;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/custom-block-listed-by-made-up-name/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/custom-block-listed-by-made-up-name/neighbour.js)
   walks the check of what the fix leaves alone, with the fix in and
   out. On an install freshly loaded from the default dataset, from a
   pkp-e2e checkout (`<feature>` names the set of test installs, `<id>`

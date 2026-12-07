@@ -10,7 +10,7 @@
   - 3.3: none (code; the same)
 - **Introduced** `pkp/pkp-lib#9309` for `pkp/pkp-lib#9425` · [7781b8a799](https://github.com/pkp/pkp-lib/commit/7781b8a799b5e218e42b56d52235691b4f55dfba) · 2024-03-21 · jyhein (jyhein)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U57 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U57-languages-and-locales.md#a1)
+- **Tracked in** spec U57 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -222,7 +222,7 @@ languages with the site's:
 ```
 
 The diff against the app root is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-language-change-unticks-submission-languages/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-language-change-unticks-submission-languages/fix.diff).
 It finishes what `pkp/pkp-lib#9425` set out to do. The website languages
 ("UI", "Forms") still follow the site, and the submission languages are
 left to the journal, which `AddLanguageForm` already checks against the
@@ -269,9 +269,9 @@ Small: one line in one pkp-lib file, and a test.
 ## Evidence
 
 - The kept script walks the Steps and the control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-language-change-unticks-submission-languages/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-language-change-unticks-submission-languages/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-language-change-unticks-submission-languages/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-language-change-unticks-submission-languages/lib.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout (`<feature>` names the set of test installs, `<id>` the
   output folder):

@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12221` for `pkp/pkp-lib#12197` · [8a9c145806](https://github.com/pkp/pkp-lib/commit/8a9c14580699690fc2ba5b23e9fd5bcf02fb2b32) · 2026-01-26 · Hafsa-Naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a1), [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a5)
+- **Tracked in** spec U54 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a1), [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -182,7 +182,7 @@ Two symptoms follow:
   role's id, which `authorize()` refuses with an exception.
 
 The manager role leads the list because `loadData()` sets no order
-(spec U54 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a13)):
+(spec U54 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a13)):
 the database returns the roles in about the order they were stored, and
 a context's roles are installed from `registry/userGroups.xml`, the
 manager role first. The stage filter leaves it out on a journal and a
@@ -200,7 +200,7 @@ Reach:
   `SubEditorsDAO::assignEditors()` and
   `UpdateAuthorStageAssignments::handle()`. Both are already reported,
   each with its own fix at the caller
-  ([U21-A8-section-editors-not-assigned-second-journal.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A8-section-editors-not-assigned-second-journal.md)).
+  ([U21-A8-section-editors-not-assigned-second-journal.md](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A8-section-editors-not-assigned-second-journal.md)).
 - The other grids whose rows add their actions only for a non-empty row
   id (review forms, genres, navigation menus, announcement types,
   galleys, subscription types, users, stage participants) build their
@@ -215,7 +215,7 @@ assumption elsewhere (`Repository::getSortedMastheadUserGroups()` ends in
 rows with `keyBy()`), and how the other paged grid that builds a
 `VirtualArrayIterator`, `UserGridHandler`, keeps its rows keyed
 (`iterator_to_array($iterator, true)`).
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-list-first-row-no-edit-stale-rows/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-list-first-row-no-edit-stale-rows/fix.diff):
 
 ```diff
 +        // Key the rows by the role's id: the grid's row ids, which its row actions
@@ -270,9 +270,9 @@ Small: one line in the shared handler, and an e2e check.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-list-first-row-no-edit-stale-rows/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-list-first-row-no-edit-stale-rows/walk.js),
   with its helpers in `lib.js` beside it; the neighbour check is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-list-first-row-no-edit-stale-rows/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-list-first-row-no-edit-stale-rows/neighbour.js).
   In a pkp-e2e checkout, on an install freshly loaded from the default
   dataset (`<feature>` names that install's fleet, `<id>` any short name
   for the output folder):

@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2327` for `pkp/pkp-lib#3330` · [46eb7c6237](https://github.com/pkp/ojs/commit/46eb7c6237866758e46649794ff7aa3ebc29b74b) · 2019-03-12 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U51 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a17)
+- **Tracked in** spec U51 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a17)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -112,7 +112,7 @@ Reach:
   value matches none of the three choices. Whether a new journal should
   arrive with "open access" selected is an open product question,
   tracked as U51
-  [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a1),
+  [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a1),
   so it is not part of this fix.
 - The "Access" tab is the only screen for this setting (checked in the
   code). The REST API returns `delayedOpenAccessDuration: null` for
@@ -130,7 +130,7 @@ Reach:
 
 Fall back to "Disabled" in the form, as `OrcidSettingsForm` does for its
 selects
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delayed-open-access-box-empty/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delayed-open-access-box-empty/fix.diff)):
 
 ```diff
 -                'value' => $context->getData('delayedOpenAccessDuration'),
@@ -167,10 +167,10 @@ it needs no change to stored data.
 - Script that takes the Steps and the control, on an install freshly
   loaded from the default dataset (3.5: `PKP_E2E_LINE=stable-3_5_0` in
   front):
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delayed-open-access-box-empty/walk.js):
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delayed-open-access-box-empty/walk.js):
   `PROBE_FEATURE=issues-sb8 PROBE_AGENT=sb8 node bin/probe.js ojs shared/playwright/checks/issues/delayed-open-access-box-empty/walk.js`
 - The fix, with
-  [`neighbour.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delayed-open-access-box-empty/neighbour.js)
+  [`neighbour.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delayed-open-access-box-empty/neighbour.js)
   checking that a saved choice still shows:
   `node bin/try-fix.js apply shared/playwright/checks/issues/delayed-open-access-box-empty/fix.diff ojs`
 - Commits checked (the head of each branch): OJS `main`

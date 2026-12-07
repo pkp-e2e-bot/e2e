@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [dc439078bb](https://github.com/pkp/pkp-lib/commit/dc439078bbd7d9bceec03df7f05db3573fba549f) (2013-03-15)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a9)
+- **Tracked in** spec U36 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -131,14 +131,14 @@ Reach:
   leaves them out.
 - The same screen's hidden upload box, which a screen reader still
   reads, has another cause, in the form's JavaScript:
-  [U36-A9-upload-window-hidden-box-read-by-screen-reader.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A9-upload-window-hidden-box-read-by-screen-reader.md).
+  [U36-A9-upload-window-hidden-box-read-by-screen-reader.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A9-upload-window-hidden-box-read-by-screen-reader.md).
   That report's way round, choosing the component first, is easier to
   find once this drop-down has its name.
 
 ## Proposed fix
 
 Pass `for` to the two sections
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-window-drop-downs-unnamed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-window-drop-downs-unnamed/fix.diff)):
 
 ```diff
 -			{fbvFormSection title=$revisionSelectTitle required=$revisionOnly}
@@ -201,9 +201,9 @@ Small: two attributes in one template, and a test.
   Tab is unverified.
 - Kept script, run on an install loaded from PKP's default test dataset
   (PostgreSQL; pkp/datasets c657990, 2026-10-01):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-window-hidden-box-read-by-screen-reader/lib.js),
   shared with the hidden-box report; its header gives the commands.
   - For each drop-down the default mode records the label's text and
     `for`, the number of labels tied to the select, its `aria-label`

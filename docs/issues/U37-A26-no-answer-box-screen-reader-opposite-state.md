@@ -10,7 +10,7 @@
   - 3.3: none (code; no question on the "Closed" box)
 - **Introduced** `pkp/ui-library#691` for `pkp/pkp-lib#11291` · [652ce6460](https://github.com/pkp/ui-library/commit/652ce6460c7270bde542da21f32c1c62f1561898) · 2025-08-28 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a26)
+- **Tracked in** spec U37 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a26)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -203,7 +203,7 @@ which do nothing:
 ```
 
 The whole change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/fix.diff).
 The fix belongs in `Checkbox` because that component already draws its
 icon from `checked`, so it is the one place that can keep its input
 agreeing with that prop. It covers every way of leaving the question,
@@ -247,16 +247,16 @@ Small: a few lines in one ui-library component, plus the e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/walk.js)
   takes the Steps. It reads each box's icon (the path of ui-library's
   `CheckboxTicked` or `Checkbox`) and its state in the accessibility tree
   (Playwright `isChecked()` and the cell's aria snapshot), and records
   every non-GET request a press sends.
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/neighbour.js)
   covers the box with no question in "Attach Workflow Files", "Yes" on
   "Start this task" and "Close this Task", Escape on "Confirm Automatic
   Addition", and "Yes" on it in both directions.
-  [again.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/again.js)
+  [again.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/no-answer-box-screen-reader-state/again.js)
   presses each box again after "No" (the Impact's second press), driven
   on OJS. Each script runs on an install freshly loaded from the default
   dataset:

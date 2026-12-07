@@ -11,7 +11,7 @@
   - 3.3: none (code; an import that records an error deletes what it added)
 - **Introduced** `pkp/pkp-lib#7918` for `pkp/pkp-lib#5960` · [c27d476af7](https://github.com/pkp/pkp-lib/commit/c27d476af76d7faf2fb8c5b9947fce5a14d166f6) · 2022-05-10 · Dimitris Efstathiou (defstat)
 - **Upstream** `pkp/pkp-lib#5960` (closed with a fix that reports the missing publication but still keeps the submission)
-- **Tracked in** spec U63 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a9)
+- **Tracked in** spec U63 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -190,12 +190,12 @@ Reach:
   in views that list every submission (read in the code).
 - OMP is not affected: a monograph naming a series the press lacks is
   imported, and the series is created
-  ([U63 OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#omp3)).
+  ([U63 OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#omp3)).
 
 ## Proposed fix
 
 A proposal, tried on `main` as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/fix.diff)
 on all three apps. With the fix, step 5 reads "The process failed. Check
 below for errors/warnings." with the lines "The submission's current
 publication is missing", "Unknown section ZZZ" and "The submission's
@@ -236,7 +236,7 @@ failure, in OJS and OPS, in the issue import and on the command line.
   the import had added), by making `isProcessFailed()` count recorded
   errors: `addError()` also records problems that do not stop an import
   today, such as the lines a clean round trip reports
-  ([U63 A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a8)),
+  ([U63 A8](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a8)),
   so imports that succeed now would be refused.
 - Leaving the article out and importing the rest, as the "Unknown
   section" message suggests: the submission row is already inserted
@@ -275,9 +275,9 @@ submissions that installs already hold need a repair step.
 
 - Kept script that runs the Steps in the browser on OJS and OPS, on an
   install loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/unknown-section-import-broken-submission/walk.js`.
   After the import it also reads the new submission's rows in the
@@ -285,7 +285,7 @@ submissions that installs already hold need a repair step.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/unknown-section-import-broken-submission/fix.diff ojs omp ops`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/neighbour.js)
   with the same command, then
   `node bin/try-fix.js revert shared/playwright/checks/issues/unknown-section-import-broken-submission/fix.diff ojs omp ops`.
   neighbour.js imports an unedited file on OJS and OPS and a file naming

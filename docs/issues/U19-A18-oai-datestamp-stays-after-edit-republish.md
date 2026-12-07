@@ -10,7 +10,7 @@
   - 3.3: none (code; unpublishing and publishing stamp the submission)
 - **Introduced** `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr), for the publish-again half; the edit half not traced, present since published versions can be edited (3.5)
 - **Upstream** `pkp/pkp-lib#12958` (open), the same symptom stated without steps or an app; this report adds to it the apps, the steps, the cause and a tried fix
-- **Tracked in** spec U19 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a18)
+- **Tracked in** spec U19 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a18)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -164,7 +164,7 @@ Reach:
 
 Recommended, tried: read the publication's date too, the way OJS's
 query does, with a `COALESCE` that OJS's line does not have. In OMP `classes/oai/omp/OAIDAO.php`
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/fix-omp.diff)),
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/fix-omp.diff)),
 in the select and in the `from` and `until` filters:
 
 ```diff
@@ -176,7 +176,7 @@ in the select and in the `from` and `until` filters:
 ```
 
 In OPS `classes/oai/ops/OAIDAO.php`
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/fix-ops.diff))
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/fix-ops.diff))
 the same three lines with `a` and `p`. The query already joins the
 current publication in both apps. The `COALESCE` is where the fix
 differs from OJS's line: `publications.last_modified` is nullable and
@@ -185,7 +185,7 @@ NULL argument would turn the whole datestamp NULL. With it the
 submission's date stands in.
 
 The OPS `until` line is the one
-[U19-OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-OPS1-preprint-server-oai-until-fails.md)
+[U19-OPS1](https://github.com/pkp/e2e/blob/main/docs/issues/U19-OPS1-preprint-server-oai-until-fails.md)
 reports (`a.last-modified`); the diff rewrites it, so it carries that
 fix as well.
 
@@ -247,9 +247,9 @@ test each. This is a proposal; the team decides.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/walk.js)
   with its helper in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/lib.js),
   run after `npm run fleet-prep -- --feature issues --dataset 1 --reset` with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js omp,ops shared/playwright/checks/issues/oai-datestamp-stays-after-edit-republish/walk.js`
   (`ojs` for the control, which takes steps 1 to 3). It reads each OAI

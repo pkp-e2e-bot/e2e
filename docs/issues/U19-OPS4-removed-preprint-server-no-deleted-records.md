@@ -10,7 +10,7 @@
   - 3.3: none (code; a preprint server writes no deleted records there)
 - **Introduced** `pkp/ops#170` for `pkp/pkp-lib#6685` · [7f9865b625](https://github.com/pkp/ops/commit/7f9865b62587eb716794898f1aa8fde2924cfa91) · 2021-08-15 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#ops4)
+- **Tracked in** spec U19 [OPS4](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#ops4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Reach:
 
 Register the method, as OJS and OMP do, in the constructor of
 `classes/services/ContextService.php` in OPS
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-preprint-server-no-deleted-records/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-preprint-server-no-deleted-records/fix.diff)):
 
 ```diff
          Hook::add('Context::add', [$this, 'afterAddContext']);
@@ -210,7 +210,7 @@ Small: one line, and a test.
   control, each on an install freshly loaded from PKP's default test
   dataset (pkp/datasets 2c84c3c, 2026-10-01, the `main` and
   `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/removed-preprint-server-no-deleted-records/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/removed-preprint-server-no-deleted-records/walk.js),
+  [`shared/playwright/checks/issues/removed-preprint-server-no-deleted-records/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/removed-preprint-server-no-deleted-records/walk.js),
   run with `PROBE_FEATURE=issues-ops4 PROBE_AGENT=ops4 node bin/probe.js all shared/playwright/checks/issues/removed-preprint-server-no-deleted-records/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - Where the walk differs from the Steps: step 2 gives the server's name

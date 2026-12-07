@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [002fb605a8](https://github.com/pkp/pkp-lib/commit/002fb605a8ec5627b717dccf81fbc887a6baf52f) (2013-03-28), which brought the form into pkp-lib with no check on the text
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a10), spec U38 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a2)
+- **Tracked in** spec U36 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a10), spec U38 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ Reach:
 
 Add the missing check to the shared form, so both windows and both
 subclasses are covered
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-note-empty-box-posts-empty-note/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-note-empty-box-posts-empty-note/fix.diff)):
 
 ```diff
 --- a/lib/pkp/controllers/informationCenter/form/NewNoteForm.php
@@ -216,9 +216,9 @@ sibling forms, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-note-empty-box-posts-empty-note/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-note-empty-box-posts-empty-note/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-note-empty-box-posts-empty-note/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-note-empty-box-posts-empty-note/lib.js).
   It takes the Steps as `dbarnes` on an install loaded from the default
   dataset (pkp/datasets c657990, 2026-10-01; PostgreSQL), and reads the
   `notes` and `event_log` tables before and after:

@@ -10,7 +10,7 @@
   - 3.3: none (code; no invitation wizard)
 - **Introduced** `pkp/ui-library#362` for `pkp/pkp-lib#9658` · [88070798](https://github.com/pkp/ui-library/commit/88070798fdf145ca1313acc1d5b4354e385a8942) · 2024-06-13 · Ipula Indeewara (ipula)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U06 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a8)
+- **Tracked in** spec U06 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -179,7 +179,7 @@ Reach:
 Recommended: give each row's fields a `formId` of their own in
 `UserInvitationUserGroupsTable.vue`, the way `FormGroup` passes its
 own, so every id is unique per row
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-role-rows-unnamed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-role-rows-unnamed/fix.diff)):
 
 ```diff
  					<FieldSelect
@@ -238,7 +238,7 @@ command, following the prefix pattern `FormGroup` already uses.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-role-rows-unnamed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-role-rows-unnamed/walk.js)
   (helpers in `lib.js` beside it). It takes the steps on each app, reads
   each field's id, the labels the browser ties to it and its name in the
   accessibility tree, and clicks the second row's label. With `neighbour`

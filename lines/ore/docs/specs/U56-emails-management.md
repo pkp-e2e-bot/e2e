@@ -1739,7 +1739,7 @@ versions. Live-probed 2026-09-26, all three apps: the press and the
 preprint server read "…editorial statistics of the journal…" while the
 tab's other lines name the press or the preprint server; the journal
 reads "journal".
-Issue report: [pkp-e2e#864](https://github.com/jardakotesovec/pkp-e2e/issues/864) ([docs/issues/U56-A1-emails-tab-editorial-statistics-says-journal.md](../../../../docs/issues/U56-A1-emails-tab-editorial-statistics-says-journal.md)).
+Issue report: [pkp-e2e#864](https://github.com/pkp/e2e/issues/864) ([docs/issues/U56-A1-emails-tab-editorial-statistics-says-journal.md](../../../../docs/issues/U56-A1-emails-tab-editorial-statistics-says-journal.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — lib/pkp `locale/en/emails.po`: `orcid.orcidCollectAuthorId.name`
@@ -1750,7 +1750,7 @@ last. Live-probed 2026-09-26, OJS and OMP: the three rows end the list,
 each opens "Edit Template" at once with the code name in "Name" and the
 subjects "Submission ORCID", "Requesting ORCID record access" and
 "Requesting updated ORCID record access".
-Issue report: [pkp-e2e#865](https://github.com/jardakotesovec/pkp-e2e/issues/865) ([docs/issues/U56-A2-orcid-emails-listed-under-code-names.md](../../../../docs/issues/U56-A2-orcid-emails-listed-under-code-names.md)).
+Issue report: [pkp-e2e#865](https://github.com/pkp/e2e/issues/865) ([docs/issues/U56-A2-orcid-emails-listed-under-code-names.md](../../../../docs/issues/U56-A2-orcid-emails-listed-under-code-names.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — `ManageEmailsPage::currentMailables()` filters once per active
@@ -1759,7 +1759,7 @@ value. Live-probed 2026-09-26, all three apps: note i.
 <a id="fn-f-a4"></a>
 **f-a4** — `ManageEmailsPage::openTemplate()`; see note m. Live-probed
 2026-09-26, all three apps.
-Issue report: [pkp-e2e#868](https://github.com/jardakotesovec/pkp-e2e/issues/868) ([docs/issues/U56-A4-add-template-window-titled-edit-template.md](../../../../docs/issues/U56-A4-add-template-window-titled-edit-template.md)).
+Issue report: [pkp-e2e#868](https://github.com/pkp/e2e/issues/868) ([docs/issues/U56-A4-add-template-window-titled-edit-template.md](../../../../docs/issues/U56-A4-add-template-window-titled-edit-template.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — `ManageEmailsPage::confirmRemoveTemplate()` replaces
@@ -1770,7 +1770,7 @@ the subject "Beta …" is confirmed as "Are you sure you want to delete
 the template Beta …?"; a subject "Delta {$contextName} <u>k4</u>" reads
 "Delta {$contextName} k4", the placeholder unfilled and "k4"
 underlined.
-Issue report: [pkp-e2e#867](https://github.com/jardakotesovec/pkp-e2e/issues/867) ([docs/issues/U56-A5-remove-template-confirmation-names-subject.md](../../../../docs/issues/U56-A5-remove-template-confirmation-names-subject.md)).
+Issue report: [pkp-e2e#867](https://github.com/pkp/e2e/issues/867) ([docs/issues/U56-A5-remove-template-confirmation-names-subject.md](../../../../docs/issues/U56-A5-remove-template-confirmation-names-subject.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — `EditTemplateModal.vue` renders the form alone; the "Reset"
@@ -1831,7 +1831,7 @@ English list reads "This email is automatically sent to an author when
 they make a submission and a moderator must approve it.", and
 "Création de l'utilisateur-trice" "… pour lui souhaiter la bienvenue à
 la revue …".
-Issue report: [pkp-e2e#882](https://github.com/jardakotesovec/pkp-e2e/issues/882) ([docs/issues/U56-A10-french-submission-confirmation-names-journal.md](../../../../docs/issues/U56-A10-french-submission-confirmation-names-journal.md)).
+Issue report: [pkp-e2e#882](https://github.com/pkp/e2e/issues/882) ([docs/issues/U56-A10-french-submission-confirmation-names-journal.md](../../../../docs/issues/U56-A10-french-submission-confirmation-names-journal.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — A text the language's translation lacks prints as
@@ -1895,7 +1895,7 @@ migration `I11800_AddUserRoleMastheadUpdateEmail` installs it, so a
 fresh press has the email but not its template.
 `ManageEmailsPage::openMailable()` stops the spinner only in its success
 callback.
-Issue report: [pkp-e2e#447](https://github.com/jardakotesovec/pkp-e2e/issues/447) ([docs/issues/U53-A14-masthead-change-error-no-email.md](../../../../docs/issues/U53-A14-masthead-change-error-no-email.md)).
+Issue report: [pkp-e2e#447](https://github.com/pkp/e2e/issues/447) ([docs/issues/U53-A14-masthead-change-error-no-email.md](../../../../docs/issues/U53-A14-masthead-change-error-no-email.md)).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — Live-probed 2026-09-26 on the seeded press and on a new
@@ -1903,7 +1903,7 @@ scratch press: both "Notify Primary Contact" choices unchecked on
 arrival; the journal and the preprint server arrive at "No". OMP's
 `schemas/context.json` redefines `copySubmissionAckPrimaryContact`
 without lib/pkp's `default: false`.
-Issue report: [pkp-e2e#877](https://github.com/jardakotesovec/pkp-e2e/issues/877) ([docs/issues/U56-OMP2-press-notify-primary-contact-unselected.md](../../../../docs/issues/U56-OMP2-press-notify-primary-contact-unselected.md)).
+Issue report: [pkp-e2e#877](https://github.com/pkp/e2e/issues/877) ([docs/issues/U56-OMP2-press-notify-primary-contact-unselected.md](../../../../docs/issues/U56-OMP2-press-notify-primary-contact-unselected.md)).
 
 <a id="fn-f-omp3"></a>
 **f-omp3** — lib/pkp `locale/fr_CA/emails.po`
@@ -1951,7 +1951,7 @@ other placeholder description resolves in all three apps (checked across
 and in "Edit Template"'s "Insert Content" on a preprint server; the
 journal reads "The journal's initials", the press "The press's
 initials".
-Issue report: [pkp-e2e#861](https://github.com/jardakotesovec/pkp-e2e/issues/861) ([docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md](../../../../docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md)).
+Issue report: [pkp-e2e#861](https://github.com/pkp/e2e/issues/861) ([docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md](../../../../docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md)).
 
 <a id="fn-f-ops2"></a>
 **f-ops2** — OPS `APP\mail\Repository::map()` lists

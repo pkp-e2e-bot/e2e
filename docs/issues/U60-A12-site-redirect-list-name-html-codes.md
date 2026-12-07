@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; since 3.3.0-16)
 - **Introduced** `pkp/pkp-lib#9306` (no PR) · [952ca777cd](https://github.com/pkp/pkp-lib/commit/952ca777cdb8b53158d62a051b5a98d93f5f7e4a) · 2023-09-15 · Alec Smecher (asmecher); 3.4 and 3.3 got it through their own backports of the same change
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U60 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a12)
+- **Tracked in** spec U60 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a12)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -144,7 +144,7 @@ Reach:
 
 Proposed: remove the escape from the four labels that feed a
 `FieldSelect` list in pkp-lib, and keep it on the `FieldOptions` labels
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-name-html-codes/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-name-html-codes/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/components/forms/site/PKPSiteConfigForm.php
@@ -211,9 +211,9 @@ Small: four lines in three shared pkp-lib forms.
 ## Evidence
 
 - The walk script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-name-html-codes/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-name-html-codes/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-name-html-codes/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-redirect-list-name-html-codes/lib.js))
   takes the Steps as `admin`. With the argument `neighbour`, it checks
   the nearby fields instead: the French Payments lists (after ticking
   the box that turns payments on, without saving), "Bulk Emails", and

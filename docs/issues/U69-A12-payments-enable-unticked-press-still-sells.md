@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** commit for `pkp/pkp-lib#2964` · [001116191d](https://github.com/pkp/pkp-lib/commit/001116191dfad53c1b72c6ccfee8b0a7dff2d9be) · 2017-10-26 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U69 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a12)
+- **Tracked in** spec U69 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -77,7 +77,7 @@ Setting a file for sale:
 4. Sign in as `aclark`. Open "Catalog", press the book's title and, in
    the side column, "Segmentation of Vascular Ultrasound Imag.pdf".
    (The link reads the file's name with no price, because "PDF" lists
-   two files; that wording is `jardakotesovec/pkp-e2e#289`.) The
+   two files; that wording is `pkp/e2e#289`.) The
    payment page "Manual Fee Payment" opens: the press sells the file.
 
 Turning payments off:
@@ -167,7 +167,7 @@ Two parts. Have the press's manager read the box, as the journal's
 does, and add an upgrade migration that ticks the box for every press
 that sells today, so that the first part switches nobody off. The
 migration is what makes this more than a one-line fix
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payments-enable-unticked-press-still-sells/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payments-enable-unticked-press-still-sells/fix.diff)):
 
 ```diff
 --- a/classes/payment/omp/OMPPaymentManager.php
@@ -240,7 +240,7 @@ which was not written or tried.
     payment method does today: a signed-in reader who opens a priced
     file's link is sent to "Catalog" with no message, and a visitor to
     Login. That behaviour is its own finding (spec U73
-    [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a9)),
+    [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a9)),
     and after this fix an unticked box is a second way to reach it.
   - OMP's Cypress test `cypress/tests/integration/Payments.cy.js`
     ticks the box before it sells a file, so it passes with the fix.
@@ -254,7 +254,7 @@ that no press selling today is switched off by it.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payments-enable-unticked-press-still-sells/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payments-enable-unticked-press-still-sells/walk.js),
   with its helpers in `lib.js` beside it and in
   `priced-file-link-price-twice-or-missing/lib.js`. Run it on an
   install freshly loaded from the default dataset:

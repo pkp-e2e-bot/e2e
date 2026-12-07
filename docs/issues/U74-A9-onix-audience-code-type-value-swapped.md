@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; [47eeca3](https://github.com/pkp/omp/commit/47eeca316b08ac6536114d0cd289cfe06ad982c9) · 2012-01-11 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a9)
+- **Tracked in** spec U74 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -69,7 +69,7 @@ Preconditions:
 The steps read the ONIX data inside the Native XML export, because on a
 fresh `main` install the ONIX 3.0 tool's own export failed for every book
 until pkp/omp#2372 (2026-10-05;
-[U74 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
+[U74 A1](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
 Both exports build the ONIX data with the same PHP filter.
 
 1. Open submission 4, "How Canadians Communicate: Contexts of Canadian
@@ -155,7 +155,7 @@ Reach:
 
 Swap the two values in the export, and make the Native XML import read
 both the corrected files and the files earlier versions wrote:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/onix-audience-code-type-value-swapped/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/onix-audience-code-type-value-swapped/fix.diff).
 
 ```diff
 -            $audienceNode->appendChild($this->buildTextNode($doc, 'AudienceCodeType', $submission->getData('audience')));
@@ -233,7 +233,7 @@ import, with a new case in an existing unit test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/onix-audience-code-type-value-swapped/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/onix-audience-code-type-value-swapped/walk.js),
   which takes the Steps on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/onix-audience-code-type-value-swapped/walk.js`.
 - Walked on `main` and 3.5 on PostgreSQL, with pkp/datasets e8dafbc

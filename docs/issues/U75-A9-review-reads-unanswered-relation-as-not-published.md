@@ -10,7 +10,7 @@
   - 3.3: none (code; no relation question in the submission form)
 - **Introduced** issue `pkp/pkp-lib#11719`, no PR · [5614d772ef](https://github.com/pkp/ops/commit/5614d772ef2967b4295dcb9ed86ccbbd904c28f6) · 2025-08-21 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#11719` (open, milestone 3.6): the issue whose change left this
-- **Tracked in** spec U75 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a9)
+- **Tracked in** spec U75 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -73,7 +73,7 @@ The manager's view of the same state:
 8. Press "Submit" and "Submit" in the confirmation ("Submission
    complete" shows). [This works only while the required question can be
    skipped:
-   [U75-A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A8-preprint-submits-without-required-relation-status.md).]
+   [U75-A8](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A8-preprint-submits-without-required-relation-status.md).]
 9. Sign out, sign in as `dbarnes`, open the new submission (its "View"
    in "Active submissions") and press "Post".
 
@@ -126,7 +126,7 @@ Reach:
   which read them correctly.
 - Submitting without an answer, which the question's "* Required" mark
   forbids, is a separate fault with its own fix:
-  [U75-A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A8-preprint-submits-without-required-relation-status.md).
+  [U75-A8](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A8-preprint-submits-without-required-relation-status.md).
 
 ## Proposed fix
 
@@ -148,7 +148,7 @@ migration:
              <template v-else>
 ```
 
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-reads-unanswered-relation-as-not-published/fix.diff).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-reads-unanswered-relation-as-not-published/fix.diff).
 The condition may be shortened to `publication.relationStatus == null ||
 publication.relationStatus == …UNKNOWN`, since a loose `== null` also
 matches `undefined`.)
@@ -191,15 +191,15 @@ Small: one template condition, with no data or API change.
 ## Evidence
 
 - Script that takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/walk.js)
   of the U75-A8 report, which takes these steps on its way, with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/lib.js),
   run on an install loaded from the default dataset:
   `node bin/probe.js ops shared/playwright/checks/issues/preprint-submits-without-required-relation-status/walk.js`.
   In step 9 it opens the submission by its address
   (`dashboard/editorial?workflowSubmissionId=<id>`). The answered-draft
   check is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-reads-unanswered-relation-as-not-published/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-reads-unanswered-relation-as-not-published/neighbour.js),
   run with the fix applied and without it.
 - Tips walked: `main`: OPS c8af945bb7 (pkp-lib 3dc90c81a6, ui-library
   280f98c5). `stable-3_5_0`: OPS 38b61882d3 (pkp-lib cf3f984335,

@@ -11,7 +11,7 @@
   - 3.3: none (code; no "Appear on the masthead" select per role)
 - **Introduced** `pkp/omp#2305` and `pkp/ops#1265` for `pkp/pkp-lib#11800` · [39debf40a8](https://github.com/pkp/omp/commit/39debf40a8da0fbd88a98a480b424f3d4a911682), [b2493ba00c](https://github.com/pkp/ops/commit/b2493ba00c260d38537de711f7fe8bf910cd4437) · 2026-04-10 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a14), spec U06 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#omp1), spec U56 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#omp1)
+- **Tracked in** spec U53 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a14), spec U06 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#omp1), spec U56 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#omp1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -191,8 +191,8 @@ Reach:
 
 Add the missing line to OMP's and OPS's `registry/emailTemplates.xml`,
 where `stable-3_5_0` has it, after `USER_ROLE_END`
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/fix-ops.diff)):
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/fix-ops.diff)):
 
 ```diff
  	<email key="USER_ROLE_END" name="mailable.userRoleEndNotify.name" subject="emails.userRoleEndNotify.subject" body="emails.userRoleEndNotify.body"/>
@@ -242,9 +242,9 @@ Small: one line in each of two registry files, and a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/masthead-change-error-no-email/lib.js))
   takes the Steps on each app, with OJS as the control, and reads the
   masthead request's answer, the dialog, the select after a reload, the
   server log and each member's mailbox; with `neighbour` as argument it

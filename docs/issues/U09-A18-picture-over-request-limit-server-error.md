@@ -11,7 +11,7 @@
   - 3.3: none (code; refused without a server error)
 - **Introduced** `pkp/pkp-lib#9176` for `pkp/pkp-lib#7698` · [71e79e31e3](https://github.com/pkp/pkp-lib/commit/71e79e31e3d5c827e4bfa2443bbe81e5ec4c1dba) · 2023-10-13 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-11-13)
-- **Tracked in** spec U09 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a18); spec U17 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a10); spec U47 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U47-media-files.md#a4); spec U48 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a26); spec U36 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a21) (the server error; the exact-limit file passing the size check is [U36-A21-exact-limit-file-passes-size-check-then-refused](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md)); pictures over the per-file limit but under this one are [U09-A18-picture-over-upload-limit-server-error](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A18-picture-over-upload-limit-server-error.md)
+- **Tracked in** spec U09 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a18); spec U17 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a10); spec U47 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U47-media-files.md#a4); spec U48 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a26); spec U36 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a21) (the server error; the exact-limit file passing the size check is [U36-A21-exact-limit-file-passes-size-check-then-refused](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md)); pictures over the per-file limit but under this one are [U09-A18-picture-over-upload-limit-server-error](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A18-picture-over-upload-limit-server-error.md)
 - **Checked** 2026-11-13 (the Body Text), 2026-11-02 (the picture), 2026-10-02 (the other steps), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -376,7 +376,7 @@ Reach:
 In `PKPExceptionHandler::render()`, answer an HTTP exception with its
 own status, and answer a request over the request limit with the size
 message the API already has
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/picture-over-request-limit-server-error/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/picture-over-request-limit-server-error/fix.diff),
 which also adds the `use` lines for `PostTooLargeException` and
 `HttpExceptionInterface` that this excerpt leaves out):
 
@@ -505,9 +505,9 @@ answer built from an HTTP exception, which REST clients see.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/picture-over-request-limit-server-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/picture-over-request-limit-server-error/walk.js),
   with its helpers in U09-A18-picture-over-upload-limit-server-error's
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/picture-over-upload-limit-server-error/lib.js);
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/picture-over-upload-limit-server-error/lib.js);
   the control (a 1 KB PNG, a text file named ".png" and a 3 MB PNG) is
   in the same script, walked with the fix in and out. On an install
   freshly loaded from the default dataset, from a pkp-e2e checkout:
@@ -515,8 +515,8 @@ answer built from an HTTP exception, which REST clients see.
   with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5. The fix:
   `node bin/try-fix.js apply shared/playwright/checks/issues/picture-over-request-limit-server-error/fix.diff ojs omp ops`.
 - The Body Text steps (spec U48 A26):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-over-request-limit-server-error/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-over-request-limit-server-error/lib.js);
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-over-request-limit-server-error/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-over-request-limit-server-error/lib.js);
   `MODE=nb` walks the control alone (a 3 MB text, "Save", the reload),
   with the fix in and out. On an install freshly loaded from the default
   dataset, from a pkp-e2e checkout:
@@ -541,15 +541,15 @@ answer built from an HTTP exception, which REST clients see.
   controller came with 21585b09ab (2025-12-10, `pkp/pkp-lib#11994`).
   "Preview: PDF" › "Create PDF" over the limit was not walked.
 - The unknown-route steps (spec U17 A10) are step 4 of
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sections-interface-site-address-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sections-interface-site-address-server-error/walk.js)
   of U17-A10-sections-interface-site-address-server-error, walked on OJS `main`
   and `stable-3_5_0` on 2026-10-02 (OJS `main` b84f8e2e44 with lib/pkp
   ddd8ab243a, `stable-3_5_0` 091fb65453 with lib/pkp cf3f984335), and
   on `main` with this fix in:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/sections-interface-site-address-server-error/walk.js`.
 - The media file and exact-limit steps (specs U47 A4, U36 A21):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/lib.js),
   which serves the exact-limit part through a second `php -S` of the
   same install with both limits at 8M; its control (a 1 MB and a 3 MB
   PNG on the media window, a 9 MiB and a 1 MiB file in the files list)

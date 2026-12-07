@@ -11,7 +11,7 @@
   - 3.3: none (code; no Done stage)
 - **Introduced** `pkp/ops#1392` and `pkp/pkp-lib#13273` for `pkp/pkp-lib#13109` · [16bbd9b90e](https://github.com/pkp/ops/commit/16bbd9b90e905f414228886bb61a18f1c201fd52) · 2026-09-07 · Vitaliy (Vitaliy-1)
 - **Upstream** none found (2026-11-11)
-- **Tracked in** spec U34 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#ops3)
+- **Tracked in** spec U34 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#ops3)
 - **Checked** 2026-11-11, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -180,7 +180,7 @@ Reach:
 ## Proposed fix
 
 Assign the recommending list in OPS, as OJS and OMP do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/limited-moderator-posted-preprint-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/limited-moderator-posted-preprint-error/fix.diff)):
 
 ```diff
 --- a/classes/submission/maps/Schema.php
@@ -239,9 +239,9 @@ Small: one line in one app class, following its twins, tried.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/limited-moderator-posted-preprint-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/limited-moderator-posted-preprint-error/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/limited-moderator-posted-preprint-error/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/limited-moderator-posted-preprint-error/lib.js))
   takes steps 1–9 and the control on OPS, OJS and OMP, recording the
   submission's read, the "Error" window and what the workflow shows
   after it. Given `neighbour`, it walks instead the three OPS cases the

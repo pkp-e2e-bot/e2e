@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Platform" setting)
 - **Introduced** `pkp/pkp-lib#8109` for `pkp/pkp-lib#6782` · [28b366b248](https://github.com/pkp/pkp-lib/commit/28b366b2487b9b293e1b820048e7fb2f67ca9038) · 2022-01-27 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a10)
+- **Tracked in** spec U64 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ Reach:
 
 Leave the Platform ID out of a site save that has the platform off, in
 `PKPSiteController::edit()`, before the values are validated and stored
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/hidden-platform-id-blocks-site-statistics-save/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/hidden-platform-id-blocks-site-statistics-save/fix.diff)):
 
 ```diff
 --- a/lib/pkp/api/v1/site/PKPSiteController.php
@@ -240,9 +240,9 @@ file, and the test.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/hidden-platform-id-blocks-site-statistics-save/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/hidden-platform-id-blocks-site-statistics-save/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/hidden-platform-id-blocks-site-statistics-save/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/hidden-platform-id-blocks-site-statistics-save/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/hidden-platform-id-blocks-site-statistics-save/walk.js [neighbour]`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). `neighbour` is the

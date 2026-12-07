@@ -11,7 +11,7 @@
   - 3.3: OJS, OPS (code)
 - **Introduced** not traced; present since at least [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) (2023-10-06), `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771`, Erik Hanson (ewhanson), which moved the ORCID Profile plugin's code into pkp-lib
 - **Upstream** none found (2026-10-19); `pkp/pkp-lib#13283` (closed) made the profile show ORCID's refusal of the journal's credentials, and covers no other failure
-- **Tracked in** spec U04 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a18)
+- **Tracked in** spec U04 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a18)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5, parts on claude-fable-5-2
 
@@ -209,7 +209,7 @@ Reach:
 In `AuthorizeUserData::execute()`, catch every Guzzle failure of the
 token request, as `VerifyIdentityWithOrcid` does, and make the messages
 reach the registration page. The diff
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-popup-blank-when-orcid-unreachable/fix.diff))
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-popup-blank-when-orcid-unreachable/fix.diff))
 changes one pkp-lib file, the same in the three apps:
 
 - A `catch (GuzzleException …)` after the `ClientException` one, as
@@ -287,15 +287,15 @@ catch.
 ## Evidence
 
 - Kept script:
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-popup-blank-when-orcid-unreachable/walk.js)
-  with [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-popup-blank-when-orcid-unreachable/lib.js),
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-popup-blank-when-orcid-unreachable/walk.js)
+  with [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-popup-blank-when-orcid-unreachable/lib.js),
   on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-popup-blank-when-orcid-unreachable/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It takes the Steps
   once for each answer to the token request: `off` (the dead-port
   proxy, as in the Steps), then `500` and `401-invalid-client` through
   a local stand-in for ORCID's token endpoint
-  ([`orcid-token-stub.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13493/orcid-token-stub.js)).
+  ([`orcid-token-stub.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13493/orcid-token-stub.js)).
   The stand-in is an HTTPS proxy that the fleet's `[proxy]` points at.
   It ends TLS with a throwaway CA, which PHP trusts through `curl.cainfo`
   in an ini file on `PHP_INI_SCAN_DIR` when the server starts.

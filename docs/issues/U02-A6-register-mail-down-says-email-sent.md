@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [b615d0e4ce](https://github.com/pkp/pkp-lib/commit/b615d0e4ce9c377280858b585d88b51725f57959) (2018-11-15)
 - **Upstream** `pkp/pkp-lib#4646` (open; asks for a way for managers to resend the validation email, which would give these accounts a way out, but would not change what the registrant is told)
-- **Tracked in** spec U02 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a6)
+- **Tracked in** spec U02 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a6)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ Reach:
 - A failure that is not a `TransportException` (a missing sender) is not
   caught at all and ends on an empty page. That fault and its fix are in
   a separate report,
-  [U02-A6-register-no-support-contact-empty-page](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U02-A6-register-no-support-contact-empty-page.md).
+  [U02-A6-register-no-support-contact-empty-page](https://github.com/pkp/e2e/blob/main/docs/issues/U02-A6-register-no-support-contact-empty-page.md).
 
 ## Proposed fix
 
@@ -198,7 +198,7 @@ existing screen does, and the resend path is a feature of its own.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/walk.js)
   with the argument `smtp` (helpers in `lib.js` beside it) takes steps 1–2
   on OJS, OMP and OPS. It runs on an install freshly loaded from the
   default dataset. A second PHP server serves the same install under a

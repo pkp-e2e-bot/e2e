@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced as one change; present since at least [56b809dc](https://github.com/pkp/ui-library/commit/56b809dcd2ff5c472be84c418f7c9af952fbfe68) (2017-09-05) for a book featured after the page loaded, and for the last book's down arrow since `pkp/ui-library#29` for `pkp/pkp-lib#2906` · [b5c3fb2c98](https://github.com/pkp/ui-library/commit/b5c3fb2c98ea630d1f2755db85dfe1d8e577f35c) · 2019-03-14 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a13)
+- **Tracked in** spec U70 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -154,7 +154,7 @@ Reach:
   (walked, step 13). Its lookup checks only the kind of list, not
   which category or series, which the report on a book's second
   category flag covers
-  ([pkp-e2e#730](https://github.com/jardakotesovec/pkp-e2e/issues/730)).
+  ([pkp-e2e#730](https://github.com/pkp/e2e/issues/730)).
 - `ContributorsListPanel.vue`, `HighlightsListPanel.vue` and
   `FieldOptions.vue` use the same bound but hide no rows while ordering,
   so they are not affected (code).
@@ -168,7 +168,7 @@ list, and nothing happens when there is none. The test of "featured in
 the current list" is the one `CatalogListItem.vue`'s `isFeatured` and
 the panel's `canOrderCurrent` already use (the feature's `assoc_type`
 and `assoc_id` equal to the filter's), added as `isFeaturedInList()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-last-featured-down-arrow-extra-press/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-last-featured-down-arrow-extra-press/fix.diff)):
 
 ```diff
  		itemOrderDown(item) {
@@ -236,7 +236,7 @@ Small: two methods and a helper in one ui-library file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-last-featured-down-arrow-extra-press/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-last-featured-down-arrow-extra-press/walk.js).
   It takes steps 1 to 13 as `dbarnes` on PKP's default dataset
   (pkp/datasets 566bb1f, 2026-10-03), opening the Catalog page by its
   address, and after each arrow press records the rows on screen and

@@ -10,7 +10,7 @@
   - 3.3: none (code; the email went out only with the task)
 - **Introduced** `pkp/pkp-lib#8495` for `pkp/pkp-lib#7191` · [e79fc21e20](https://github.com/pkp/pkp-lib/commit/e79fc21e20f7c47c194d87e25b23897bbc036e77) · committed 2022-10-18, merged 2022-12-14 · Nate Wright (NateWr), in a PR opened by Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U05 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a10)
+- **Tracked in** spec U05 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -184,7 +184,7 @@ Reach:
 ## Proposed fix
 
 Skip the email when `createNotification()` created no notification
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/needs-editor-email-ignores-notification-off/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/needs-editor-email-ignores-notification-off/fix.diff)):
 
 ```diff
                  Notification::NOTIFICATION_LEVEL_TASK
@@ -257,7 +257,7 @@ use, and a test. It is a proposal; the team decides.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/needs-editor-email-ignores-notification-off/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/needs-editor-email-ignores-notification-off/walk.js),
   with its helpers in `lib.js` beside it, which uses
   `section-editors-not-assigned-second-journal/lib.js` for the wizard.
   On an install freshly loaded from the default dataset, from a pkp-e2e

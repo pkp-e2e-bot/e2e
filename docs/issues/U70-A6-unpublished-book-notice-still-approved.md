@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#700` for `pkp/pkp-lib#2072` · [ce205d5836](https://github.com/pkp/omp/commit/ce205d58362e3bdcfaf1dc59e43c6c068e12415c) · 2019-08-21 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#10618` (closed without a fix; a comment on it lists this notice staying after an unpublish)
-- **Tracked in** spec U70 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a6), spec U33 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U33-production-stage.md#omp2)
+- **Tracked in** spec U70 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a6), spec U33 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U33-production-stage.md#omp2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 Pick the notice by the publication's status, the way `main`'s
 `Submission\Repository` (its `$lockedPublication` test) and
 `PKPSubmissionController` already test for "published or scheduled"
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unpublished-book-notice-still-approved/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unpublished-book-notice-still-approved/fix.diff)):
 
 ```diff
 +use PKP\publication\PKPPublication;
@@ -194,7 +194,7 @@ required.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unpublished-book-notice-still-approved/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unpublished-book-notice-still-approved/walk.js)
   takes the Steps on OMP (`WALK=neighbour` runs the three controls
   alone), on an install loaded from PKP's default test dataset
   (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL):

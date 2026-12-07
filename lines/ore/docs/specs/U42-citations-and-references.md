@@ -2352,24 +2352,24 @@ context's default review type (scenarios.md, `reviewRounds[]`).
 `.empty`, `.errors` (lib/pkp `locale/en/submission.po`); no caller in
 ui-library or lib/pkp (grep 2026-09-24). Live-probed 2026-09-24: q5 and
 note e; none of the four strings appeared.
-Issue report: [pkp-e2e#878](https://github.com/jardakotesovec/pkp-e2e/issues/878) ([docs/issues/U42-A2-pasted-repeat-reference-dropped-saved.md](../../../../docs/issues/U42-A2-pasted-repeat-reference-dropped-saved.md)).
+Issue report: [pkp-e2e#878](https://github.com/pkp/e2e/issues/878) ([docs/issues/U42-A2-pasted-repeat-reference-dropped-saved.md](../../../../docs/issues/U42-A2-pasted-repeat-reference-dropped-saved.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3 — A3 evidence.** Note g. Live-probed 2026-09-24: q8.
-Issue report: [pkp-e2e#879](https://github.com/jardakotesovec/pkp-e2e/issues/879) ([docs/issues/U42-A3-reference-search-keeps-rows-without-word.md](../../../../docs/issues/U42-A3-reference-search-keeps-rows-without-word.md)).
+Issue report: [pkp-e2e#879](https://github.com/pkp/e2e/issues/879) ([docs/issues/U42-A3-reference-search-keeps-rows-without-word.md](../../../../docs/issues/U42-A3-reference-search-keeps-rows-without-word.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4 — A4 evidence.** `submission.citations.structured.citationsMetadataLookup.description`
 exists only in lib/pkp's `locale/en/submission.po`; neither OMP's nor OPS's
 `locale/en` overrides it. Live-probed 2026-09-24: q12.
-Issue report: [pkp-e2e#869](https://github.com/jardakotesovec/pkp-e2e/issues/869) ([docs/issues/U42-A4-press-server-lookup-text-says-journal.md](../../../../docs/issues/U42-A4-press-server-lookup-text-says-journal.md)).
+Issue report: [pkp-e2e#869](https://github.com/pkp/e2e/issues/869) ([docs/issues/U42-A4-press-server-lookup-text-says-journal.md](../../../../docs/issues/U42-A4-press-server-lookup-text-says-journal.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8 — A8 evidence.** Note m. The funders list shows the same behavior
 after a saved order (*Funding*, A7). Live-probed 2026-09-24 (the data
 citation added after a saved order): note m. Code read 2026-09-26 (the
 order before a save): note m; not yet seen out of order on screen.
-Issue report: [pkp-e2e#876](https://github.com/jardakotesovec/pkp-e2e/issues/876) ([docs/issues/U42-A8-data-citation-added-after-order-goes-first.md](../../../../docs/issues/U42-A8-data-citation-added-after-order-goes-first.md)).
+Issue report: [pkp-e2e#876](https://github.com/pkp/e2e/issues/876) ([docs/issues/U42-A8-data-citation-added-after-order-goes-first.md](../../../../docs/issues/U42-A8-data-citation-added-after-order-goes-first.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9 — A9 evidence.** `Context::getRequiredMetadata()` includes
@@ -2381,7 +2381,7 @@ draft carrying its main file, at "Require…" with no data citation, landed
 on "Submission complete" (the Review step's own check answered 200), while
 required references kept "Submit" grayed out on the same screens (q19,
 note k).
-Issue report: [pkp-e2e#870](https://github.com/jardakotesovec/pkp-e2e/issues/870) ([docs/issues/U42-A9-submits-without-required-data-citations.md](../../../../docs/issues/U42-A9-submits-without-required-data-citations.md)).
+Issue report: [pkp-e2e#870](https://github.com/pkp/e2e/issues/870) ([docs/issues/U42-A9-submits-without-required-data-citations.md](../../../../docs/issues/U42-A9-submits-without-required-data-citations.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10 — A10 evidence.** `DataCitationManager` refreshes the wizard through
@@ -2390,7 +2390,7 @@ Issue report: [pkp-e2e#870](https://github.com/jardakotesovec/pkp-e2e/issues/870
 extend it. The funders section, built the same way, stays stale on OMP and
 OPS only too (*Funding*, A4); the cause is unexplained at code level.
 Live-probed 2026-09-24: q20.
-Issue report: [pkp-e2e#873](https://github.com/jardakotesovec/pkp-e2e/issues/873) ([docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md](../../../../docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md)).
+Issue report: [pkp-e2e#873](https://github.com/pkp/e2e/issues/873) ([docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md](../../../../docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11 — A11 evidence.** Note p (no reader template renders data
@@ -2474,7 +2474,7 @@ typed forms read "2101.12345v2", of type "ARXIV" the address saved as
 "1234.12345v2" and "3456.34567v4" as typed; `walk.js` 21 cases changed
 as intended and 7 unchanged per app; the "URI" and "PURL" addresses and
 the two capital-scheme addresses kept as written.
-Issue report: [pkp-e2e#866](https://github.com/jardakotesovec/pkp-e2e/issues/866), closed 2026-10-09 with the fix; the report, its `fix.diff` and its place under `checks/issues/` deleted (git keeps them).
+Issue report: [pkp-e2e#866](https://github.com/pkp/e2e/issues/866), closed 2026-10-09 with the fix; the report, its `fix.diff` and its place under `checks/issues/` deleted (git keeps them).
 
 <a id="fn-f-a13"></a>
 **f-a13 — A13 evidence.** Note h (`Citation::isStructured()` tests that
@@ -2488,7 +2488,7 @@ the close and the reopen, removes the blank row. A row added empty and
 saved made a reference with a DOI and a title structured, took
 "Reprocess" off its menu and moved the box to "0/2"; deleting the row and
 saving undid all of it.
-Issue report: [pkp-e2e#880](https://github.com/jardakotesovec/pkp-e2e/issues/880) ([docs/issues/U42-A13-citation-author-row-kept-after-close.md](../../../../docs/issues/U42-A13-citation-author-row-kept-after-close.md)).
+Issue report: [pkp-e2e#880](https://github.com/pkp/e2e/issues/880) ([docs/issues/U42-A13-citation-author-row-kept-after-close.md](../../../../docs/issues/U42-A13-citation-author-row-kept-after-close.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14 — A14 evidence.** `FieldAuthors.vue` renders each row's boxes as
@@ -2496,7 +2496,7 @@ Issue report: [pkp-e2e#880](https://github.com/jardakotesovec/pkp-e2e/issues/880
 header. Live-probed 2026-09-24, all
 three apps: the accessibility tree lists each box as a text box with no
 name under the table "Author Information".
-Issue report: [pkp-e2e#874](https://github.com/jardakotesovec/pkp-e2e/issues/874) ([docs/issues/U42-A14-citation-author-boxes-unnamed.md](../../../../docs/issues/U42-A14-citation-author-boxes-unnamed.md)).
+Issue report: [pkp-e2e#874](https://github.com/pkp/e2e/issues/874) ([docs/issues/U42-A14-citation-author-boxes-unnamed.md](../../../../docs/issues/U42-A14-citation-author-boxes-unnamed.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15 — A15 evidence.** Note l (`identifier` `required_with:identifierType`,
@@ -2504,7 +2504,7 @@ the select given no empty option). Live-probed 2026-09-24, all three apps:
 the list's options hold no empty entry, and clearing "Identifier" on a
 saved data citation answered 400 with "This field is required when
 identifier type is present.".
-Issue report: [pkp-e2e#881](https://github.com/jardakotesovec/pkp-e2e/issues/881) ([docs/issues/U42-A15-data-citation-identifier-cannot-be-removed.md](../../../../docs/issues/U42-A15-data-citation-identifier-cannot-be-removed.md)).
+Issue report: [pkp-e2e#881](https://github.com/pkp/e2e/issues/881) ([docs/issues/U42-A15-data-citation-identifier-cannot-be-removed.md](../../../../docs/issues/U42-A15-data-citation-identifier-cannot-be-removed.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16 — A16 evidence.** `CitationManagerCellToggle.vue` uses the shared
@@ -2514,7 +2514,7 @@ the click to the icon rather than the button, and computes its
 screen-reader text from `props.isExpanded.value`, always undefined, so the
 text is always `list.collapse` "Collapse". Live-probed 2026-09-24, all three apps (two runs on OJS): note i;
 the 0×0 buttons refused a click as outside the viewport.
-Issue report: [pkp-e2e#588](https://github.com/jardakotesovec/pkp-e2e/issues/588) ([docs/issues/U16-A11-category-arrows-keyboard-and-names.md](../../../../docs/issues/U16-A11-category-arrows-keyboard-and-names.md)), shared with [Categories A11](U16-categories.md#a11): the same shared expander (`TableCellTreeExpand.vue`), re-walked 2026-10-04 on main, all three apps.
+Issue report: [pkp-e2e#588](https://github.com/pkp/e2e/issues/588) ([docs/issues/U16-A11-category-arrows-keyboard-and-names.md](../../../../docs/issues/U16-A11-category-arrows-keyboard-and-names.md)), shared with [Categories A11](U16-categories.md#a11): the same shared expander (`TableCellTreeExpand.vue`), re-walked 2026-10-04 on main, all three apps.
 
 <a id="fn-f-a17"></a>
 **f-a17 — A17 evidence.** Note f (`PKPCitationController::edit()` runs no
@@ -2527,7 +2527,7 @@ a reload.
 **f-a19 — A19 evidence.** Note m (`TableCellOrder`, icon-only buttons).
 Live-probed 2026-09-24, all three apps: the accessibility tree lists two
 unnamed buttons, each holding an image, per row in ordering mode.
-Issue report: [pkp-e2e#619](https://github.com/jardakotesovec/pkp-e2e/issues/619) ([docs/issues/U46-A5-ordering-arrows-unnamed.md](../../../../docs/issues/U46-A5-ordering-arrows-unnamed.md)).
+Issue report: [pkp-e2e#619](https://github.com/pkp/e2e/issues/619) ([docs/issues/U46-A5-ordering-arrows-unnamed.md](../../../../docs/issues/U46-A5-ordering-arrows-unnamed.md)).
 
 <a id="fn-f-a22"></a>
 **f-a22 — A22 evidence.** lib/pkp `schemas/citation.json:43-45` declares
@@ -2604,7 +2604,7 @@ empty), and pkp/ojs#5925 as ojs `5c056f34b7` (OJS's `lib/pkp` at
 `fd2b199c3c`). `walk.js` again on the default dataset, OJS at its tip and
 OMP and OPS with `lib/pkp` at the merge (`side.sh merge`): every mode
 reads as at the head.
-Issue report: [pkp-e2e#927](https://github.com/jardakotesovec/pkp-e2e/issues/927), closed 2026-10-13 with the fix; the report, its `fix.diff` and its place under `checks/issues/` deleted at the PR review (git keeps them).
+Issue report: [pkp-e2e#927](https://github.com/pkp/e2e/issues/927), closed 2026-10-13 with the fix; the report, its `fix.diff` and its place under `checks/issues/` deleted at the PR review (git keeps them).
 
 <a id="fn-f-a24"></a>
 **f-a24 — A24 evidence.** ui-library

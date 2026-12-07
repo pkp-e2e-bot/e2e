@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the same)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · 2019-01-09 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#13756` (closed 2026-11-23 with a change to PKP's test setup only; pkp-lib's code is unchanged), the same race met by PKP's own Cypress data build
-- **Tracked in** spec U57 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U57-languages-and-locales.md#a16)
+- **Tracked in** spec U57 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a16)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -181,7 +181,7 @@ Reach:
 A proposal; the team decides. Make `edit()` write only what the save
 changes, and make the "Forms" and "Submissions" ticks fill only the
 empty default texts:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/two-language-saves-undo-each-other/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/two-language-saves-undo-each-other/fix.diff).
 
 - `SchemaDAO::updateObject($object, ?array $propNames = null)`: with
   `$propNames`, write (or delete) only those properties' rows and
@@ -285,9 +285,9 @@ the two Crossref plugins' own repositories.
 - The kept script walks the Steps; after its path, `tabs` walks them
   with browser B a second tab of browser A's sign-in, and `nb` walks the
   neighbour alone:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/two-language-saves-undo-each-other/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/two-language-saves-undo-each-other/walk.js),
   helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/two-language-saves-undo-each-other/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/two-language-saves-undo-each-other/lib.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/two-language-saves-undo-each-other/walk.js`,

@@ -11,7 +11,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1307` for `pkp/pkp-lib#2336` · [a96cb05987](https://github.com/pkp/ojs/commit/a96cb05987e473fe8c83caa0d2ef9904baf5b5f6) · 2017-03-08 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U52 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a9), spec U51 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a12)
+- **Tracked in** spec U52 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a9), spec U51 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -107,7 +107,7 @@ checking that there is one; with nobody signed in
 
 The four subscription operations do this after their own journal and
 payment checks; `payMembership()` has no payment check at all (the
-[report on the payment link](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)
+[report on the payment link](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)
 covers that).
 
 Until a96cb05987 `UserHandler` had its own `validate($loginCheck =
@@ -136,7 +136,7 @@ Reach:
 Send a signed-out visitor to Login before the user is read, in each of
 the five operations, with the check `PaymentHandler::pay()` and
 `ArticleHandler` already make
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/membership-address-signed-out-blank-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/membership-address-signed-out-blank-page/fix.diff)):
 
 ```php
 if (!Validation::isLoggedIn()) {
@@ -156,7 +156,7 @@ is left to the team.
 This fix alone is not enough for the membership page on a journal
 whose payments are not set up, the default: a signed-out visitor goes
 to Login and, once signed in, back to the blank page that the
-[report on the payment link](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)
+[report on the payment link](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)
 covers. Both fixes are needed; they apply together.
 
 Tried on OJS `main`: signed out, each of the three addresses led to
@@ -183,7 +183,7 @@ Small: the same three lines in five operations of one handler.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/membership-address-signed-out-blank-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/membership-address-signed-out-blank-page/walk.js),
   with helpers in `shared/playwright/checks/issues/`. Run it on an
   install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/membership-address-signed-out-blank-page/walk.js`

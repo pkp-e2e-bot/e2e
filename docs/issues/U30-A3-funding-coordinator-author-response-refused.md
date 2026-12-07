@@ -10,7 +10,7 @@
   - 3.3: none (code; no author response)
 - **Introduced** `pkp/ui-library#767` for `pkp/pkp-lib#12048` · [8d29739f](https://github.com/pkp/ui-library/commit/8d29739f60c4f2fd21417a8c68f74e42efed8cbf) · 2026-01-23 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U30 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a3)
+- **Tracked in** spec U30 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -199,7 +199,7 @@ changes are in ui-library, under
   so "Cancel" goes too; the window's own "Close" remains.
 
 An excerpt of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-author-response-offered-then-refused/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-author-response-offered-then-refused/fix.diff),
 the table part of `useReviewRoundAuthorResponseConfig.js`; the file
 has every line:
 
@@ -258,7 +258,7 @@ A note of its own for read-only readers would need a new locale key.
   team's decision.
 - A server-computed flag on the review round, like the one the
   "Modify Review" report proposes
-  ([U27 A30, A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A30-A31-modify-review-offered-then-refused.md)).
+  ([U27 A30, A31](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A30-A31-modify-review-offered-then-refused.md)).
   It would match the server exactly, also for the manager or section
   editor assigned in an assistant group (next section), but it adds an
   API field for a rule the window already reads on the client.
@@ -290,9 +290,9 @@ the window already uses, with no data repair and no API change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-author-response-offered-then-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-author-response-offered-then-refused/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-author-response-offered-then-refused/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-author-response-offered-then-refused/lib.js).
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/funding-coordinator-author-response-offered-then-refused/walk.js`
   takes the Steps; `MODE=nb` in front takes the editors' and the
   author's paths alone.

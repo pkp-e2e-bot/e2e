@@ -10,13 +10,13 @@
   - 3.3: OJS (code)
 - **Introduced** no PR (pkp bug 4169) · [a161d6c72b](https://github.com/pkp/ojs/commit/a161d6c72b4cb0ecfe2ce836a737f48b4bdaf590) · 2010-12-30 · michael-pkp (commit author)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U51 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a20)
+- **Tracked in** spec U51 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a20)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 Update 2026-12-01: a separate fault stops a paid "Association
 Membership" from opening any galley on 3.4 and later
-([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md)). This report no longer counts on the membership
+([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md)). This report no longer counts on the membership
 check to open the "Full Issue", the Summary names every signed-in
 reader without a subscription, and "What goes with it" says how the two
 fixes combine.
@@ -143,7 +143,7 @@ Reach:
 - Members: on 3.4 and later the "current membership" half of the check
   reads `dateEndMembership`, which is always null there, so a reader
   who paid the membership reaches the same `else`
-  ([A reader who has paid the "Association Membership" is refused restricted galleys like any other reader](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md)).
+  ([A reader who has paid the "Association Membership" is refused restricted galleys like any other reader](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md)).
   That fault has its own cause and fix. On 3.3 a current member is let
   through (code).
 - Stored data: the queued payments of 0 grant nothing, so nothing needs
@@ -161,7 +161,7 @@ Reach:
 Proposal: give the issue handler the article handler's guard, so a
 reader is sent to the payment page only while an issue fee is set and
 otherwise falls through to the "Subscriptions" page
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/fix.diff)):
 
 ```diff
                          if ($completedPaymentDao->hasPaidPurchaseIssue($userId, $issue->getId()) || (!is_null($dateEndMembership) && $dateEndMembership > time())) {
@@ -202,11 +202,11 @@ the Login page, with the fix in and out.
   tab-indented `pages/issue/IssueHandler.inc.php`, so the diff does not
   apply there; the same one-line change is made by hand.
 - The fix proposed in
-  [A journal restricting only PDFs shows its HTML galleys unlocked, then refuses them to readers without a subscription](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A14-non-pdf-galley-shown-open-refused.md)
+  [A journal restricting only PDFs shows its HTML galleys unlocked, then refuses them to readers without a subscription](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A14-non-pdf-galley-shown-open-refused.md)
   touches the lines just above in the same method; the two diffs apply
   one after the other cleanly.
 - The membership fix
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md))
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md))
   rewrites the membership check on the line just above. With both in, a
   paid member is let through before the new `elseif` and every other
   reader reaches it. The diff applied second needs its context updated;
@@ -219,7 +219,7 @@ land without the membership fix.
 
 ## Evidence
 
-- Scripts: [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/walk.js) (the steps) and [`neighbour.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/neighbour.js) (an issue fee of 20 beside the membership fee), helpers in `lib.js` beside them, each after `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`: `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/walk.js` (3.5: `PKP_E2E_LINE=stable-3_5_0` in front of both).
+- Scripts: [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/walk.js) (the steps) and [`neighbour.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/neighbour.js) (an issue fee of 20 beside the membership fee), helpers in `lib.js` beside them, each after `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`: `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/walk.js` (3.5: `PKP_E2E_LINE=stable-3_5_0` in front of both).
 - Fix: `node bin/try-fix.js apply shared/playwright/checks/issues/full-issue-asks-fee-of-no-amount/fix.diff ojs`, `walk.js` and `neighbour.js` (each after a reset), `revert`, `neighbour.js` again.
 - Tips: OJS `main`
   [36e281175d](https://github.com/pkp/ojs/commit/36e281175d624b98a653556e5aad53d4ef41dc97)

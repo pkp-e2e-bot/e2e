@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5861` for `pkp/pkp-lib#2493` · [c7e640593a](https://github.com/pkp/pkp-lib/commit/c7e640593a7eb513904949d86e68859f3bcb0e18) · 2020-05-12 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-11-23)
-- **Tracked in** spec U62 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a14)
+- **Tracked in** spec U62 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a14)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -66,7 +66,7 @@ Preconditions:
 - PKP's default test dataset for `main` (OJS, OMP or OPS).
 - Three plugin packages on the computer, each a `.tar.gz` of one
   folder.
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-runs-replaced-install-step/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-runs-replaced-install-step/lib.js)
   builds them (`buildPackages(dir)`); by hand, `tar -czf <file> <folder>`
   in the folder's parent.
   - `u62n23i-1.0.0.0.tar.gz`, folder `u62n23i/` with four files.
@@ -311,7 +311,7 @@ Reach:
 In `Plugin::register()`, add the `updateSchema()` hook without asking
 for the migration, so the class is first loaded when the installer
 runs it, after the upgrade has put the new files in place
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-runs-replaced-install-step/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-runs-replaced-install-step/fix.diff)):
 
 ```diff
          $this->pluginPath = $path;
@@ -381,7 +381,7 @@ the upgrade flow changes.
   (`opcache.validate_timestamps=0`), a file the upgrade replaces can
   still be served from the old compiled copy until PHP restarts, with
   or without this fix; that is the spec's open question
-  [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a15),
+  [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a15),
   not part of this fix.
 - No stored data to repair: a site that upgraded such a plugin gets
   the missing change at its next plugin installation, or from
@@ -401,7 +401,7 @@ pattern, tried on all three apps.
 ## Evidence
 
 - By hand: the Steps above, with the three packages built by
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-runs-replaced-install-step/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-upgrade-runs-replaced-install-step/lib.js)
   (`buildPackages(dir)` writes `pkg/u62n23i-1.0.0.0.tar.gz`,
   `-1.0.1.0`, `pkg/u62n23ix-1.0.0.0.tar.gz` and the neighbour's
   `u62n23ix-1.0.1.0` under `dir`).

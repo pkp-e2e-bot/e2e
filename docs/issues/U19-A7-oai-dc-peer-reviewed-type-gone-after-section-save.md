@@ -15,7 +15,7 @@
   whether "Peer-reviewed Article" should be the default at all, and
   notes that the default is skipped for a section whose type is stored
   empty
-- **Tracked in** spec U19 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a7)
+- **Tracked in** spec U19 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -172,7 +172,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-dc-peer-reviewed-type-gone-after-section-save/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-dc-peer-reviewed-type-gone-after-section-save/fix.diff)
 applied to OJS. With it, steps 2, 7 and 9 all read "Peer-reviewed
 Article". Two neighbours read the same with the fix as without it: a
 section saved with "Will not be peer-reviewed" ticked gives no
@@ -251,7 +251,7 @@ as few lines, but it is a product decision first.
   loaded from PKP's default test dataset (pkp/datasets 2c84c3c,
   2026-10-01, the `main` and `stable-3_5_0` PostgreSQL dumps, no
   upgrade needed):
-  [`shared/playwright/checks/issues/oai-dc-peer-reviewed-type-gone-after-section-save/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-dc-peer-reviewed-type-gone-after-section-save/walk.js),
+  [`shared/playwright/checks/issues/oai-dc-peer-reviewed-type-gone-after-section-save/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-dc-peer-reviewed-type-gone-after-section-save/walk.js),
   run with `PROBE_FEATURE=issues-a7 PROBE_AGENT=a7 node bin/probe.js ojs shared/playwright/checks/issues/oai-dc-peer-reviewed-type-gone-after-section-save/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). After the steps it
   takes the two neighbour saves on the new journal's "Articles".

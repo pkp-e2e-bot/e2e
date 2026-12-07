@@ -10,7 +10,7 @@
   - 3.3: none (code; no role invitations)
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U06 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a4)
+- **Tracked in** spec U06 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -118,7 +118,7 @@ Reach:
 
 Sign the newcomer in where `finalize()` creates the account, as
 registration does, and send the session cookie with the API's answer
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/newcomer-not-signed-in-after-accepting/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/newcomer-not-signed-in-after-accepting/fix.diff)):
 
 ```diff
              Repo::user()->add($user);
@@ -167,9 +167,9 @@ Small: a few lines in one method; tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/newcomer-not-signed-in-after-accepting/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/newcomer-not-signed-in-after-accepting/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/newcomer-not-signed-in-after-accepting/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/newcomer-not-signed-in-after-accepting/lib.js).
   It takes the Steps on an install loaded from the default dataset
   (pkp/datasets 3788b55, 2026-10-02; PostgreSQL, and nothing here depends
   on the database), then the two existing users walked as the control

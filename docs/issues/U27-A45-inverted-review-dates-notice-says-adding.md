@@ -10,7 +10,7 @@
   - 3.3: none (code; no date-order check)
 - **Introduced** `pkp/pkp-lib#9612` for `pkp/pkp-lib#5885` · [41b38eb240](https://github.com/pkp/pkp-lib/commit/41b38eb24052a5d7a51e658b3460d42da76e20c5) · 2024-08-30 · Touhidur Rahman (touhidurabir); reused in the Resend window by `pkp/pkp-lib#9896` for `pkp/pkp-lib#4789` · [924e208ada](https://github.com/pkp/pkp-lib/commit/924e208ada664a4b7dc5f2dd5f9012b0db445e86)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U27 [A45](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a45)
+- **Tracked in** spec U27 [A45](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a45)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -110,7 +110,7 @@ There was an error adding the reviewer as review due date must be equal or great
 
 In "Resend Review Request", a browser alert also appears. That alert is
 a separate report:
-[U27-A46-resend-inverted-dates-try-again-alert.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A46-resend-inverted-dates-try-again-alert.md).
+[U27-A46-resend-inverted-dates-try-again-alert.md](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A46-resend-inverted-dates-try-again-alert.md).
 
 ## Cause
 
@@ -167,10 +167,10 @@ already show under "Important Dates", `editor.review.importantDates.notice`
 ("Review due date must be greater or equal to response due date."). It
 names no action, it is spelled right, and 31 locales already translate
 it. (The Resend window does not show the sentence yet;
-[U27-A46](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A46-resend-inverted-dates-try-again-alert.md)
+[U27-A46](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A46-resend-inverted-dates-try-again-alert.md)
 adds it there.) The change is one line in each of `ReviewerForm.php`,
 `EditReviewForm.php` and `ResendRequestReviewerForm.php`, in full in
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/inverted-review-dates-notice-says-adding/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/inverted-review-dates-notice-says-adding/fix.diff):
 
 ```diff
 -                'editor.review.errorAddingReviewer.dateValidationFailed'
@@ -214,7 +214,7 @@ Small: three one-line changes in pkp-lib, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/inverted-review-dates-notice-says-adding/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/inverted-review-dates-notice-says-adding/walk.js)
   (helpers in its `lib.js`). It takes steps 1 to 6 and records, for each
   window, the save's answer, the notice and any browser dialog. Its
   `WALK_MODE=neighbour` mode runs the equal-dates control in "Edit". The

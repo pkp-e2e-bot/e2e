@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#658` for `pkp/pkp-lib#639` · [be949906f5](https://github.com/pkp/pkp-lib/commit/be949906f5aee16ff88668615986ec141f43445f) · 2015-08-07 · Nate Wright (NateWr)
 - **Upstream** none found for the ticked box (2026-11-02)
-- **Tracked in** spec U01 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a2)
+- **Tracked in** spec U01 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a2)
 - **Checked** 2026-11-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -201,7 +201,7 @@ Print the attribute only when the user ticked the box, as the sibling
 checkboxes of `userRegister.tpl` do
 (`{if $privacyConsent} checked="checked"{/if}`) and as the form helpers'
 `checkboxGroup.tpl` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/keep-me-logged-in-always-ticked/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/keep-me-logged-in-always-ticked/fix.diff)):
 
 ```diff
 --- a/lib/pkp/templates/frontend/pages/userLogin.tpl
@@ -276,7 +276,7 @@ small; it leaves the five themes ticked.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/keep-me-logged-in-always-ticked/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/keep-me-logged-in-always-ticked/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/keep-me-logged-in-always-ticked/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). `neighbour` as the
@@ -319,7 +319,7 @@ small; it leaves the five themes ticked.
   were not looked at. No theme was installed or walked, nor read again
   on 2026-11-02.
 - The fix was tried on 2026-11-02 on the `main` tips above:
-  [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/keep-me-logged-in-always-ticked/fix.diff),
+  [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/keep-me-logged-in-always-ticked/fix.diff),
   `node bin/try-fix.js apply shared/playwright/checks/issues/keep-me-logged-in-always-ticked/fix.diff ojs omp ops`,
   then walk.js and walk.js `neighbour` with the command above, each on a
   freshly loaded dataset, then `revert` and walk.js `neighbour` again.

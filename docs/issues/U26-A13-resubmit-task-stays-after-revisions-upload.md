@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code; a press's Internal Review too)
 - **Introduced** `pkp/pkp-lib#3399` for `pkp/pkp-lib#2618` · [5d980888a6](https://github.com/pkp/pkp-lib/commit/5d980888a69def70c0569a482cfcb3b2a87300cf) · 2018-01-22 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U26 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a13)
+- **Tracked in** spec U26 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a13)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,15 +162,15 @@ Reach:
   upload window posts `reviewRoundId=null`.
 - Deleting the only revised file does not bring the task back, with or
   without the fix below; that is the delete path's own fault, spec U26
-  [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a9)
-  (pkp-e2e [#862](https://github.com/jardakotesovec/pkp-e2e/issues/862)).
+  [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a9)
+  (pkp-e2e [#862](https://github.com/pkp/e2e/issues/862)).
 
 ## Proposed fix
 
 Treat the resubmit task as done once a revised file has come in since
 the "Resubmit for Review" decision, in the same delegate that already
 does this for the pending-revisions task. Proposed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resubmit-task-stays-after-revisions-upload/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resubmit-task-stays-after-revisions-upload/fix.diff)),
 in `PendingRevisionsNotificationManager::updateNotification()`:
 
 ```diff
@@ -208,8 +208,8 @@ What the fix touches:
 - It acts for the first author on the stage only, like the rest of the
   method. With several authors the others keep their resubmit task:
   spec U26
-  [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a14)
-  ([U26-A14-co-author-revisions-task-stays-after-upload.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U26-A14-co-author-revisions-task-stays-after-upload.md)),
+  [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a14)
+  ([U26-A14-co-author-revisions-task-stays-after-upload.md](https://github.com/pkp/e2e/blob/main/docs/issues/U26-A14-co-author-revisions-task-stays-after-upload.md)),
   whose report gives the two fixes as one diff.
 - A recommendation recorded after the "Resubmit for Review" decision and
   before the upload ends the decision's lookup
@@ -243,7 +243,7 @@ Small: a few lines in one method, following the branch beside it.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resubmit-task-stays-after-revisions-upload/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resubmit-task-stays-after-revisions-upload/walk.js)
   (`MODE=second` adds the second upload, `MODE=nb` is the control):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp shared/playwright/checks/issues/resubmit-task-stays-after-revisions-upload/walk.js`.
   Stored rows: `jnovak` holds one `0x1000011`

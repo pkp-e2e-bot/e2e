@@ -10,7 +10,7 @@
   - 3.3: none (code; no Highlights)
 - **Introduced** `pkp/ui-library#288` and `pkp/pkp-lib#9321` for `pkp/pkp-lib#9262` · [0abe290a00](https://github.com/pkp/ui-library/commit/0abe290a00a12a22927ade7c379fb446af3b9ee8) and [9984fe4470](https://github.com/pkp/pkp-lib/commit/9984fe447071d461189e58904f47308e7b2920c4) · 2023-10-12 · Nate Wright (NateWr); on 3.4 the backport `pkp/ui-library#285` and `pkp/pkp-lib#9270`
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U11 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a3)
+- **Tracked in** spec U11 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach:
 Render the title as HTML in the row, through the directive the rest
 of ui-library uses for stored HTML. Give the ordering arrows the title
 as plain text.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlights-list-title-html-codes/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlights-list-title-html-codes/fix.diff),
 one file, the same on `main` and 3.5:
 
 ```diff
@@ -210,7 +210,7 @@ tried.
 ## Evidence
 
 - The walk script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlights-list-title-html-codes/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlights-list-title-html-codes/walk.js)
   takes the Steps as `rvaca`. With the argument `neighbour` it adds the
   title typed with angle brackets and a plain title instead, then
   reloads and reads the rows and the arrows' names. Run it with

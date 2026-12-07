@@ -10,7 +10,7 @@
   - 3.3: none (code; the current version only)
 - **Introduced** `pkp/crossref-ojs#81` for `pkp/pkp-lib#11590` · [6970a0b](https://github.com/pkp/crossref-ojs/commit/6970a0b89442e405cd984f1b5837d654c3d0dc25) · 2025-11-26 (merged 2025-12-07) · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-20)
-- **Tracked in** spec U45 [OJS11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ojs11)
+- **Tracked in** spec U45 [OJS11](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs11)
 - **Checked** 2026-10-20, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -226,7 +226,7 @@ Reach:
   the fix.
 - A preprint server writes a DOI once per posted version from its own
   filter, newest first:
-  [pkp-e2e#980](https://github.com/jardakotesovec/pkp-e2e/issues/980),
+  [pkp-e2e#980](https://github.com/pkp/e2e/issues/980),
   with a fix of its own in `pkp/crossref-ops`. A press has no Crossref
   plugin.
 
@@ -236,7 +236,7 @@ Keep each DOI once in `getLatestMinorPublicationsForDoiDeposit()`, with
 the newest of the publications that carry it. The helper already
 receives the versions in version order (`Collector::orderByVersion()`),
 so the last publication picked for a DOI is the one to keep
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-crossref-file-doi-twice/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-crossref-file-doi-twice/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/doi/Repository.php
@@ -320,8 +320,8 @@ Small: one shared method, tried, and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-crossref-file-doi-twice/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-crossref-file-doi-twice/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-crossref-file-doi-twice/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-crossref-file-doi-twice/lib.js),
   on an install freshly loaded from the dataset:
   `[WALK=wayround|neighbour] PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/journal-crossref-file-doi-twice/walk.js`.
   No `WALK` takes steps 1-12 (walked on 3.5 too, where step 11's file
@@ -330,7 +330,7 @@ Small: one shared method, tried, and a unit test.
   applied and again without it. The script reads the file "Export DOIs" leaves in
   the files directory's `temp` folder and checks it against Crossref's
   5.4.0 schema outside the app
-  ([validate.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/validate.php)).
+  ([validate.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/validate.php)).
 - Walks ran on PostgreSQL, on these tips. `main`: ojs `6b4323ced7`
   (pkp-lib `042726ebf6`, crossref-ojs `a49e612`). `stable-3_5_0`: ojs
   `b56f8b74ff` (pkp-lib `cd82be0528`, crossref-ojs `97a9311`). Dataset

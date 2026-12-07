@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced as one change. Each French (Canada) text matched its English when it was written in 2013, and was left as it was when the English changed under the same key: the link gained the format's name for `pkp/pkp-lib#958` · [905eed2d37](https://github.com/pkp/omp/commit/905eed2d37ae971713f5285df3992be06f634ea9) · 2016-02-03 · Nate Wright (NateWr), and the window became "Format Availability" for `pkp/pkp-lib#825` · [b9affacac](https://github.com/pkp/omp/commit/b9affacacd5f72429b0bd6b620cef29a10fcf4fe) · 2015-10-19 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U69 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15) (the purchase link), spec U73 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a25) (the window's title)
+- **Tracked in** spec U69 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15) (the purchase link), spec U73 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a25) (the window's title)
 - **Checked** 2026-10-01 to 2026-10-04, each branch's tip (the commits in Evidence); the locale files read again 2026-10-08
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ Correct the two French (Canada) texts, and the French (France) link, on
 PKP's Weblate (translate.pkp.sfu.ca), which writes the locale files,
 rather than commit them: the `locale` component of Weblate's `omp`
 project. The texts are those of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/fix.diff):
 
 ```diff
  msgid "grid.catalogEntry.availableRepresentation.title"
@@ -235,7 +235,7 @@ Small: three texts entered on Weblate and no code.
 ## Evidence
 
 - Kept scripts, in
-  [`shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/):
+  [`shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/):
   `walk.js` takes Steps 1 to 3 (its steps 10 to 12) and `formats.js`
   Steps 4 to 6 (its steps 41, 42 and 47), each in French and then in
   English. `walk.js` changes books 14 and 5 and the press's payment

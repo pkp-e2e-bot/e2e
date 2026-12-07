@@ -10,7 +10,7 @@
   - 3.3: none (code; no reader comments)
 - **Introduced** `pkp/pkp-lib#11647` for `pkp/pkp-lib#11576` · [1869f217fd](https://github.com/pkp/pkp-lib/commit/1869f217fda0b6f3ce5c86445b181516ce89e552) · 2025-08-28 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U14 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a13)
+- **Tracked in** spec U14 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a13)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -132,7 +132,7 @@ Administration pages (checked in the code: `ManagementHandler`,
 Assign the page's heading as its title in `userComments()`, as the
 sibling methods do, with the locale key the side menu entry and the
 page heading already use
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/comments-page-tab-no-page-name/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/comments-page-tab-no-page-name/fix.diff)):
 
 ```diff
 --- a/lib/pkp/pages/management/ManagementHandler.php
@@ -181,9 +181,9 @@ Small: one line in the shared handler, following its siblings.
 
 - The walk, a Playwright script that takes the Steps on an install loaded
   from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/comments-page-tab-no-page-name/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/comments-page-tab-no-page-name/walk.js)
   (helper in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/comments-page-tab-no-page-name/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/comments-page-tab-no-page-name/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/comments-page-tab-no-page-name/walk.js`.
   It records the browser tab after each step. The neighbour check, run

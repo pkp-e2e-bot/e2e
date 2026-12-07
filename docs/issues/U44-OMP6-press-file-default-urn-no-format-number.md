@@ -10,7 +10,7 @@
   - 3.3: OMP (code; there file DOIs also lose the format under the default pattern)
 - **Introduced** `pkp/omp#300` for `pkp/pkp-lib#1527` · [773825db3b](https://github.com/pkp/omp/commit/773825db3b472cab3e764c170414d832de2a73c0) · 2016-06-20 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [OMP6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp6)
+- **Tracked in** spec U44 [OMP6](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -174,7 +174,7 @@ Reach:
   `getPubId()`, whose default DOI pattern was also "%p.%m.%f.%s for
   files" (code).
 - A symbol left in a DOI because the item lacks its value is
-  [U45 A2/A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-A2-A9-unfinished-doi-assigned.md);
+  [U45 A2/A9](https://github.com/pkp/e2e/blob/main/docs/issues/U45-A2-A9-unfinished-doi-assigned.md);
   its fix would refuse a DOI holding "%f" rather than fill it.
 - OJS has no file URNs or file DOIs, and OPS has no URN plugin (code).
 
@@ -183,7 +183,7 @@ Reach:
 Look up a format file's publication format where the other parents are
 looked up: in `getPubId()`, and in the DOI twin
 `mintSubmissionFileDoi()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-file-default-urn-no-format-number/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-file-default-urn-no-format-number/fix.diff)).
 `classes/plugins/PubIdPlugin.php`:
 
 ```diff
@@ -246,7 +246,7 @@ Small: a three-line lookup in two OMP methods, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-file-default-urn-no-format-number/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-file-default-urn-no-format-number/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js omp
   shared/playwright/checks/issues/press-file-default-urn-no-format-number/walk.js`
   on an install reset to the default dataset (its header gives the reset
@@ -258,7 +258,7 @@ Small: a three-line lookup in two OMP methods, and a test.
   dataset from pkp/datasets c657990 (2026-10-01): the same URNs and DOIs
   on both. The page script error that comes with choosing the own
   pattern in step 7 is spec U44's
-  [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a11);
+  [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a11);
   no server error came with any step. MySQL not checked (nothing here
   depends on the database).
 - Tips: OMP `main` 3b0ecf794c (lib/pkp 3dc90c81a6); OMP `stable-3_5_0`

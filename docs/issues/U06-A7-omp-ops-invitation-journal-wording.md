@@ -10,7 +10,7 @@
   - 3.3: none (code; no role invitations, no masthead select per role)
 - **Introduced** `pkp/pkp-lib#12472` for `pkp/pkp-lib#11800` · [a3582c0919](https://github.com/pkp/pkp-lib/commit/a3582c09199bd8d3b7685a3a02ab8dd0663f8456) · 2026-03-19 · Bozana Bokan (bozana) for the masthead confirmation; `pkp/pkp-lib#12488` for `pkp/pkp-lib#12332` · [6bfd654c02](https://github.com/pkp/pkp-lib/commit/6bfd654c021c0c0d26133efaaaaf13e456aeef98) · 2026-03-22 · Touhidur Rahman (touhidurabir) for the "Invitation Unavailable" page
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U06 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
+- **Tracked in** spec U06 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -135,20 +135,20 @@ Reach:
   the journal manager" (`emails.po`). On presses and preprint servers
   that email template is not installed today, so "Confirm" ends in an
   error there
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U53-A14-masthead-change-error-no-email.md)).
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U53-A14-masthead-change-error-no-email.md)).
   An email template's text is copied into each install's database when
   the template is installed. So its wording is best settled in that
   fix, before the template reaches presses and servers.
 - Not this fault: other pkp-lib English texts that name a journal
   outside these screens
-  ([a report that counts them](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U53-A4-user-search-example-journal-role.md)).
+  ([a report that counts them](https://github.com/pkp/e2e/blob/main/docs/issues/U53-A4-user-search-example-journal-role.md)).
 
 ## Proposed fix
 
 Make both pkp-lib texts neutral, as the select beside the first one
 already is. The diff is against the application's root, so the pkp-lib
 paths start with `lib/pkp/`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-ops-invitation-journal-wording/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-ops-invitation-journal-wording/fix.diff)):
 
 ```diff
  # lib/pkp/locale/en/user.po
@@ -189,7 +189,7 @@ editorial team for further assistance.".
   presses are left to their translators.
 - Backport: on `stable-3_5_0`, pkp-lib's `invitation.po` ends with a
   blank line, so `fix.diff`'s `invitation.po` hunk does not apply there;
-  [fix-stable-3_5_0.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-ops-invitation-journal-wording/fix-stable-3_5_0.diff)
+  [fix-stable-3_5_0.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-ops-invitation-journal-wording/fix-stable-3_5_0.diff)
   is the same change made against that branch.
 
 Small: two English texts in one repository, and no code.
@@ -197,7 +197,7 @@ Small: two English texts in one repository, and no code.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/omp-ops-invitation-journal-wording/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-ops-invitation-journal-wording/walk.js)
+  [`shared/playwright/checks/issues/omp-ops-invitation-journal-wording/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-ops-invitation-journal-wording/walk.js)
   takes steps 1 to 9:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/omp-ops-invitation-journal-wording/walk.js`
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, on PostgreSQL,

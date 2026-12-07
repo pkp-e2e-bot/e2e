@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced to one change. `Plugin::installFilters()` has overwritten the installation's result since [78ca0ce930](https://github.com/pkp/pkp-lib/commit/78ca0ce93012565a708aab5e26835a9e1a53d0be) (2010-10-13, jerico.dev, no PR). An installed plugin's install migration that runs again throws, where the ADOdb schema it replaced did not, since `pkp/pkp-lib#5861` for `pkp/pkp-lib#2493` · [c7e640593a](https://github.com/pkp/pkp-lib/commit/c7e640593a7eb513904949d86e68859f3bcb0e18) · 2020-05-12 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-11-05)
-- **Tracked in** spec U62 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a12)
+- **Tracked in** spec U62 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a12)
 - **Checked** 2026-11-05, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -30,7 +30,7 @@ other plugin types. A failing plugin of a type the application loads
 after its import/export plugins (themes, report and payment plugins on
 a journal or a preprint server) is reported as failed instead; that
 notice has faults of its own
-([U62-A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)).
+([U62-A13](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)).
 
 Each installation also runs the install migration of every plugin
 already installed, and hides their failures the same way. With the
@@ -118,7 +118,7 @@ Preconditions:
     }
     ```
 
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-install-step-fails-reported-installed/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-install-step-fails-reported-installed/lib.js)
   builds both.
 
 Steps:
@@ -147,7 +147,7 @@ Steps:
 "hkq05b Half-Install Plugin" is not listed at step 5 or after the
 reload. Step 7 finds no `versions` row for `hkq05bf`, no
 `hkq05bf_items` table (removing it is
-[U62-A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)'s
+[U62-A13](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)'s
 part), and the counter still at 1: installing one plugin runs that
 plugin's migration only.
 
@@ -259,7 +259,7 @@ fail when one of them fails. The fix tells the installer which plugin
 it installs, lets each of `Plugin`'s install callbacks skip other
 plugins, and has `PluginHelper::installPlugin()` treat a recorded error
 as a failure
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-install-step-fails-reported-installed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-install-step-fails-reported-installed/fix.diff),
 `lib/pkp` only, the same for the three apps):
 
 ```diff
@@ -295,7 +295,7 @@ callback as before, so the bundled plugins that rely on that keep
 working. A failed installation then takes the path a failing theme
 takes today: "Installation failed. DB: …", the plugin's files removed,
 nothing recorded. The tables the migration made before failing still
-stay; [U62-A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)'s
+stay; [U62-A13](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A13-plugin-install-failure-notice-raw-markup-blocks-retry.md)'s
 fix removes them on PostgreSQL and cleans up the notice. Land the two
 together, or U62-A13 first: with this fix alone, every failed
 installation meets that notice and its retry dead end.
@@ -340,7 +340,7 @@ documentation should name.
   `<tt>APP\plugins\generic\staticPages\StaticPagesSchemaMigration</tt>`.
   The exception was SQLSTATE[42P07]: Duplicate table: 7 ERROR: relation
   "static_pages" already exists …"
-  ([alt-installfilters.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-install-step-fails-reported-installed/alt-installfilters.diff)).
+  ([alt-installfilters.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-install-step-fails-reported-installed/alt-installfilters.diff)).
 - Make every bundled install migration re-runnable (`hasTable()`
   checks): needed for Static Pages either way, but third-party plugins
   would keep failing other plugins' installations.
@@ -363,9 +363,9 @@ documentation should name.
   `hasTable()` check in `StaticPagesSchemaMigration::up()`
   (pkp/staticPages) would let it be fixed later.
 - The fixes proposed for a failed upgrade
-  ([U62-A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A5-failed-upgrade-removes-plugin.md))
+  ([U62-A5](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A5-failed-upgrade-removes-plugin.md))
   and for an upgrade file's version ranges
-  ([U62-A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A11-plugin-upgrade-skips-own-version-steps.md))
+  ([U62-A11](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A11-plugin-upgrade-skips-own-version-steps.md))
   change `PluginHelper::upgradePlugin()` only and apply beside this
   one.
 - 3.5 has the same four callbacks: the fix applies as written. 3.4 also

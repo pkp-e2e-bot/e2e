@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; present since the import of a format's ONIX data was written, [2c06909](https://github.com/pkp/omp/commit/2c06909d05067deadcd289386a58604bfebd83fa) · 2013-12-03 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a19)
+- **Tracked in** spec U74 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a19)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 Leave the market without a supplier when its `Supplier` is the press's
 stand-in: role `09`, named as the product's publisher, and without a
 role-29 website
-([fix-a19-press.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a19-press.diff)):
+([fix-a19-press.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a19-press.diff)):
 
 ```php
 $supplierNode = $supplierNodeList->item(0);
@@ -188,7 +188,7 @@ book made there would. Both names are written as plain text nodes and
 read back with `textContent`, so the exact comparison holds.
 
 Tried on `main` within the combined
-[fix-trial.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
+[fix-trial.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
 which carries this fix and the four sibling ones; only this one decides
 whether a supplier is created. With it, imported into the same press,
 the copy's market without a supplier came back without one, no
@@ -241,15 +241,15 @@ Small: one condition and a helper in the import, and a test.
 
 The sibling reports, same round trip, other causes:
 
-- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
+- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
   (the same supplier block, the websites)
-- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
-- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
-- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
+- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
+- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
+- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
   run as
   `MODE=reach PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/native-import-loses-trade-details/walk.js`
   for these Steps (without `MODE=` for the same-press import,

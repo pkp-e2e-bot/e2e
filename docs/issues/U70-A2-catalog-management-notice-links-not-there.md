@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#412` (the new workflow page, `pkp/pkp-lib#7495`) · [f77229c3](https://github.com/pkp/ui-library/commit/f77229c3bf383292c840fe98c77dba66cac6402b) · 2024-09-19 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a2)
+- **Tracked in** spec U70 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,7 +160,7 @@ Reach:
   also names an old screen, but no screen on `main` requests that
   notice (code).
 - The notice staying after "Unpublish" is a different fault, see
-  [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a6).
+  [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a6).
 
 ## Proposed fix
 
@@ -171,7 +171,7 @@ rewording. Delete OMP's author Production entry, so the Author's view
 inherits OJS's, which shows the stage's discussions and no notices.
 This finishes what 14c7d534 did for OJS, and takes "Awaiting approval."
 off the Author's view along with "Catalog Management". Excerpt from
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-management-notice-links-not-there/fix.diff):
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-management-notice-links-not-there/fix.diff):
 
 ```diff
  // lib/ui-library/src/pages/workflow/composables/useWorkflowConfig/workflowConfigAuthorOMP.js
@@ -238,7 +238,7 @@ locale, so two pull requests and a submodule update.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/catalog-management-notice-links-not-there/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-management-notice-links-not-there/walk.js)
+  [`shared/playwright/checks/issues/catalog-management-notice-links-not-there/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-management-notice-links-not-there/walk.js)
   (helper in its `lib.js`). It takes Steps 1 to 13 on OMP loaded from the
   default dataset and records each Production stage's boxes, the links
   and buttons above them, and the side menu. `MODE=neighbour` runs the

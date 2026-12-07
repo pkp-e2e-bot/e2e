@@ -10,7 +10,7 @@
   - 3.3: none (code; an empty or unfilled suffix was refused)
 - **Introduced** `pkp/pkp-lib#7014` · [75f5c71339](https://github.com/pkp/pkp-lib/commit/75f5c713391f663bef74c309242ff38d40e10c74) · 2022-02-15 · Erik Hanson (ewhanson)
 - **Upstream** `pkp/pkp-lib#3317` reported the leftover symbol and was closed in 2021, when 3.3 refused such DOIs; the "None" half was never reported. `pkp/pkp-lib#12603` (a server error from an empty pattern box) was closed 2026-10-09 as a duplicate of `pkp/pkp-lib#12637`, which is fixed
-- **Tracked in** spec U45 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a2), [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a9)
+- **Tracked in** spec U45 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a2), [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a9)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -256,7 +256,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main` as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unfinished-doi-assigned/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unfinished-doi-assigned/fix.diff):
 - Steps 6, 10 and 16 open "DOI Updates Failed", with the new message for
   each work or issue that got no DOI.
 - Those works read "Needs DOI", and the work's page has no DOI line.
@@ -367,7 +367,7 @@ first.
 
 - Kept script that takes the Steps on each app, on an install loaded
   from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unfinished-doi-assigned/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unfinished-doi-assigned/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/unfinished-doi-assigned/walk.js`.
   `WALK=issue` in front takes steps 12 to 16 (OJS only, on a fresh

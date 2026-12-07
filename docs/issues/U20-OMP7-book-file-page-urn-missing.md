@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#395` for `pkp/pkp-lib#1815` · [749f84f7db](https://github.com/pkp/omp/commit/749f84f7dbdeece4733ebf4ee58ebb406a2c6203) · 2017-02-27 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U20 [OMP7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#omp7)
+- **Tracked in** spec U20 [OMP7](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#omp7)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
 
 Assign the variable where the view page's other template variables are
 assigned, and put the parentheses where 98e456aa8e meant them
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-urn-missing/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-urn-missing/fix.diff),
 against OMP):
 
 ```diff
@@ -228,9 +228,9 @@ the check.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-urn-missing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-urn-missing/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-urn-missing/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-urn-missing/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js omp shared/playwright/checks/issues/book-file-page-urn-missing/walk.js`;
   `MODE=nb` in front runs the fallback walk alone. The fix was tried 2026-10-21 on the `main` tip

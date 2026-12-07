@@ -10,7 +10,7 @@
   - 3.3: OMP (code; Internal Review never offered "Assign Editor" there)
 - **Introduced** `pkp/pkp-lib#12842` and `pkp/omp#2423` for `pkp/pkp-lib#12593` · [b3b882bec9](https://github.com/pkp/pkp-lib/commit/b3b882bec95e2d328799f0a3d36724042ff246c4), [914b392b10](https://github.com/pkp/omp/commit/914b392b106862c2a3ed7d3af6a6a4bc25f26d7a) · the pkp-lib PR merged 2026-08-21 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** `pkp/pkp-lib#12593` (closed 2026-10-05), covering "Discussion (Review)" only
-- **Tracked in** spec U35 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#omp1)
+- **Tracked in** spec U35 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#omp1)
 - **Checked** 2026-10-06, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -121,7 +121,7 @@ Reach:
 
 Give Internal Review its own "Assign Editor" in the same places that
 `pkp/omp#2487` used for "Discussion (Review)":
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-review-no-predefined-message/fix-omp.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-review-no-predefined-message/fix-omp.diff).
 
 - `registry/taskTemplates.xml` (OMP), for presses created from now on:
 
@@ -187,7 +187,7 @@ Tried on OMP `main`:
 - No "Assign Editor" key gives the editor-assignment task today:
   `sendMessage()`'s `switch` matches only `EDITOR_ASSIGN`. The fix
   proposed for that, spec U35 A6
-  ([pkp-e2e#351](https://github.com/jardakotesovec/pkp-e2e/issues/351)),
+  ([pkp-e2e#351](https://github.com/pkp/e2e/issues/351)),
   names the `EDITOR_ASSIGN_*` keys there and is not filed with pkp. If
   it lands, `EDITOR_ASSIGN_INTERNAL_REVIEW` belongs with those keys.
 - A test: on a press's Internal Review, the list holds "Discussion
@@ -199,7 +199,7 @@ Medium: the fix spans two repos, OMP and pkp-lib.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-review-no-predefined-message/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-review-no-predefined-message/walk.js).
   Run:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js omp shared/playwright/checks/issues/internal-review-no-predefined-message/walk.js`.
   Put `PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35` in front for 3.5.
@@ -208,7 +208,7 @@ Medium: the fix spans two repos, OMP and pkp-lib.
 - The fix:
   `node bin/try-fix.js apply shared/playwright/checks/issues/internal-review-no-predefined-message/fix-omp.diff omp`.
   For a new press, run
-  [replay-install.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-review-no-predefined-message/replay-install.php)
+  [replay-install.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-review-no-predefined-message/replay-install.php)
   (`installTaskTemplates()` for the press) from the OMP root, then the
   script with `SEND=1`. For an upgraded press, load the
   `stable-3_5_0` dataset into `main`. Revert afterwards.

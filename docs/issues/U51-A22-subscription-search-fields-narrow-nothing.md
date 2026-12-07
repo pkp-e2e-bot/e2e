@@ -10,7 +10,7 @@
   - 3.3: none (code; its search compares the field loosely)
 - **Introduced** `pkp/ojs#3870` for `pkp/pkp-lib#8700` · [5283e8ae00](https://github.com/pkp/ojs/commit/5283e8ae00e6f6f64e1a2a2afba02a4a8633729a), on `main` as the cherry-pick [60867c2d74](https://github.com/pkp/ojs/commit/60867c2d744fcad5c5cdc3a632c63a1c5d770c42) · 2024-05-29 · Jonas Raoni Soares da Silva (jonasraoni)
 - **Upstream** `pkp/pkp-lib#11027` (open), covering one symptom: "Institution name" on the institutional list, on 3.4
-- **Tracked in** spec U51 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a22)
+- **Tracked in** spec U51 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a22)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Cast a numeric search field back to an integer before it is matched,
 in a helper on `SubscriptionDAO` called at the two places that match
 it: `SubscriptionDAO::applySearchFilters()` (used by the individual and
 the institutional lists) and `InstitutionalSubscriptionDAO::getByJournalId()`
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/fix.diff),
 against the OJS root):
 
 ```diff
@@ -221,13 +221,13 @@ already uses.
 ## Evidence
 
 - Kept walk:
-  [`shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/walk.js)
+  [`shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/walk.js)
   (helpers in `lib.js` beside it), the preconditions and steps 1–11, on
   an install freshly loaded from the default dataset (3.5: with
   `PKP_E2E_LINE=stable-3_5_0` in front):
   `PROBE_FEATURE=issues-sb10 PROBE_AGENT=sb10 node bin/probe.js ojs shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/walk.js`
 - Searches the fix must leave as they were:
-  [`neighbour.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/neighbour.js)
+  [`neighbour.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-search-fields-narrow-nothing/neighbour.js)
   beside it, run right after `walk.js` on the same install. Two of its
   searches ("Reference Number" "is" and "Institution name" "is") use
   affected fields, so they pass only with the fix in.

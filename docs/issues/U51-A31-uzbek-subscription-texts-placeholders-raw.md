@@ -10,7 +10,7 @@
   - 3.3: OJS (code; the translation files: Romanian only)
 - **Introduced** not traced to one change (one translation per language, listed in Evidence); Uzbek (Latin) from [fd68592b29](https://github.com/pkp/ojs/commit/fd68592b29330faf4664bd2fb546a669d5c95f63) (`locale.po`, 2021-09-08) and [43aeb9a051](https://github.com/pkp/ojs/commit/43aeb9a05154b16a4428f22f05d4eb2c09cbfc34) (`manager.po`, 2021-09-10) · Ruslan Shodmonov (ruslanshodmonov), Weblate commits with no pull request; the oldest broken text present since at least [6a25657810](https://github.com/pkp/ojs/commit/6a2565781017d3c4b99873348234c059a4797eb5) (2020-08-06, Romanian)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** U51 [A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a31)
+- **Tracked in** U51 [A31](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a31)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -193,7 +193,7 @@ Reach:
   8, `locale.po` 59, `manager.po` 17, `submission.po` 11), the same on
   `stable-3_5_0`. Five are this report's;
   `about.aboutOJSJournal` and `about.aboutOJSSite` are
-  [U07-A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U07-A14-software-page-version-placeholder-raw.md)'s;
+  [U07-A14](https://github.com/pkp/e2e/blob/main/docs/issues/U07-A14-software-page-version-placeholder-raw.md)'s;
   the other 94 sit on other screens and were not driven. pkp-lib's,
   OMP's and OPS's Uzbek (Latin) files have none.
 - OMP and OPS have no subscriptions.
@@ -202,7 +202,7 @@ Reach:
 
 Correct the nine translated strings in OJS's locale files, writing each
 placeholder as English writes it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/uzbek-subscription-texts-placeholders-raw/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/uzbek-subscription-texts-placeholders-raw/fix.diff)):
 
 - `uz_Latn`: `{$ x}` → `{$x}` (two strings), `({$ currency} {$ price})`
   → `({$currency} {$price})`, `Muddati: {$ date}` → `Muddati: {$date}`
@@ -263,9 +263,9 @@ Small: nine lines in six `.po` files, no code change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/uzbek-subscription-texts-placeholders-raw/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/uzbek-subscription-texts-placeholders-raw/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/uzbek-subscription-texts-placeholders-raw/lib.js):
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/uzbek-subscription-texts-placeholders-raw/lib.js):
   `node bin/probe.js ojs <walk.js> [others|neighbour]` from a pkp-e2e
   checkout. It takes the Steps on OJS through the screens on an install
   freshly loaded from the default dataset (pkp/datasets 5f247d04,

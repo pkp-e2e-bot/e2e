@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** the URN plugin's first commit · [1b7d1d6262](https://github.com/pkp/ojs/commit/1b7d1d6262c87b6bf049ef4e04cac1d21b321a78) · 2012-01-12 · Bozana Bokan (bozana); "NaN" rather than "N" since PRs `pkp/ojs#2519` and `pkp/omp#721` for `pkp/pkp-lib#5208` · [ce8a2617a0](https://github.com/pkp/ojs/commit/ce8a2617a0ba9f02b8129c431e2870ec75ce0e4e) · 2019-10-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U44 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a15)
+- **Tracked in** spec U44 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a15)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -127,7 +127,7 @@ In PHP a missing key gives `null` and an "Undefined array key" warning,
 so the server leaves the character out and still returns a digit. The
 two copies already disagree on other grounds: the browser computes over
 the suffix alone and the server over the whole URN
-([the check-digit report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)).
+([the check-digit report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)).
 
 The fault is as old as the plugin: its first version (2012) built the
 digit the same way and appended the last character of `"NaN"`, an "N".
@@ -160,8 +160,8 @@ Reach:
 Skip characters that have no value in the conversion table, in both
 copies of the calculation. The diffs are relative to each app's
 repository root, OJS and OMP
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-check-number-nan-unlisted-character/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-check-number-nan-unlisted-character/fix-omp.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-check-number-nan-unlisted-character/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-check-number-nan-unlisted-character/fix-omp.diff);
 the same change, at different line numbers):
 
 ```diff
@@ -235,11 +235,11 @@ driven.
   unlisted characters are skipped on purpose.
 
 **What goes with it**:
-- Land it with [the check-digit report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)'s
+- Land it with [the check-digit report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)'s
   fix, as above. Until that lands, a suffix made only of such
   characters (`~`) still gets "NaN", since nothing is left to compute
   over.
-- [The empty-box report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A13-check-number-empty-urn-suffix-nan.md)
+- [The empty-box report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A13-check-number-empty-urn-suffix-nan.md)
   has a separate cause (the tab's button is active on an empty box).
 - No stored data to repair: a "NaN" suffix exists only where an editor
   saved the box as it stood.
@@ -260,7 +260,7 @@ loop.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-check-number-nan-unlisted-character/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-check-number-nan-unlisted-character/walk.js)
   (helpers in `lib.js` beside it), on an install freshly loaded from the
   default dataset (pkp/datasets eaf024c5, 2026-10-18, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/urn-check-number-nan-unlisted-character/walk.js`.

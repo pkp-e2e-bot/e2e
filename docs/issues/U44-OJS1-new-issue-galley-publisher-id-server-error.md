@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** no PR · [3e76f6d8ae](https://github.com/pkp/ojs/commit/3e76f6d8aeea4fc7b487cb3f0167a4035f653e18) ("Coding standards") · 2024-06-21 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#ojs1)
+- **Tracked in** spec U44 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#ojs1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -127,7 +127,7 @@ Pass `0` for a new galley, the "leave nothing out" value that
 `anyPubIdExists()` already uses as its default, and that
 `anyPubIdExists()` sends to the DAOs of the other object types when it
 checks them all
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-issue-galley-publisher-id-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-issue-galley-publisher-id-server-error/fix.diff)):
 
 ```diff
 -            } elseif ($journalDao->anyPubIdExists($journal->getId(), 'publisher-id', $publicGalleyId, Application::ASSOC_TYPE_ISSUE_GALLEY, $this->_issueGalley ? $this->_issueGalley->getId() : null, true)) {
@@ -173,7 +173,7 @@ Small: one argument in one form, and a test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-issue-galley-publisher-id-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-issue-galley-publisher-id-server-error/walk.js)
   (helpers in `lib.js` beside it and in the U50 A11 walk's `lib.js`), run
   with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/new-issue-galley-publisher-id-server-error/walk.js`

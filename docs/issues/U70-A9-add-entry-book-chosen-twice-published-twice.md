@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/ui-library#88` for `pkp/pkp-lib#5865` · [d0ffc05a](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a9)
+- **Tracked in** spec U70 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ Reach of the filter:
 
 Make the filter compare the right key, and make `addToCatalog()` take
 each ID once.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-book-chosen-twice-published-twice/fix.diff):
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-book-chosen-twice-published-twice/fix.diff):
 
 ```diff
 --- a/api/v1/_submissions/BackendSubmissionsController.php
@@ -236,9 +236,9 @@ each app.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/add-entry-book-chosen-twice-published-twice/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-book-chosen-twice-published-twice/walk.js)
+  [`shared/playwright/checks/issues/add-entry-book-chosen-twice-published-twice/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-book-chosen-twice-published-twice/walk.js)
   (helpers in its `lib.js`, which reuses the "Add Entry" helpers of
-  [`../add-entry-save-publishes-unchosen-book/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/lib.js))
+  [`../add-entry-save-publishes-unchosen-book/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/lib.js))
   takes Steps 1 to 10 on OMP loaded from the default dataset and reads
   book 7's publications and log rows as stored. `MODE=neighbour` runs the
   two-books control alone. The fix was tried with

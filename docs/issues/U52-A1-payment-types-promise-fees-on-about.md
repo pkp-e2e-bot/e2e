@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/pkp-lib#1816`, no PR · [6d3fa52e52](https://github.com/pkp/ojs/commit/6d3fa52e5264a2e45e5b51453c1a93d8813a6076) · 2017-09-28 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#4701` (closed without a fix), covering the membership sentence only
-- **Tracked in** spec U52 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a1)
+- **Tracked in** spec U52 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -110,7 +110,7 @@ The membership cannot be bought at all: no page links to
 `user/payMembership`, and `OJSPaymentManager::createQueuedPayment()`
 treats `PAYMENT_TYPE_MEMBERSHIP` as deprecated, so the "General Fees"
 sentence promises a listing of a fee nobody can pay (spec U52
-[A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a7)).
+[A7](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a7)).
 
 Reach:
 
@@ -134,7 +134,7 @@ Reach:
 
 Reword the "Reader Fees" sentence to what readers meet today, and drop
 the "General Fees" sentence, as `pkp/pkp-lib#4701` asked
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-types-promise-fees-on-about/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-types-promise-fees-on-about/fix.diff)):
 
 ```diff
  msgid "manager.payment.readerFeesDescription"
@@ -188,7 +188,7 @@ Small: one string and one template line, no code change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-types-promise-fees-on-about/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-types-promise-fees-on-about/walk.js)
   (steps 1 to 6; helpers in its `lib.js`), run on an install freshly
   loaded from PKP's default test dataset (pkp/datasets c657990,
   2026-10-01, PostgreSQL):
@@ -196,7 +196,7 @@ Small: one string and one template line, no code change.
   Walked on `main` and on `stable-3_5_0`, with the same result on both.
 - The fix: `node bin/try-fix.js apply …/fix.diff ojs`, then `walk.js`
   and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-types-promise-fees-on-about/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-types-promise-fees-on-about/neighbour.js),
   which read the same with the fix in and out (headings, the "Author
   Fees" sentence, the box labels, a valid save, the refusal of "abc").
 - The walk checked the pages of step 6 for any of the four amounts and

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced; present since at least [1db7507965](https://github.com/pkp/pkp-lib/commit/1db7507965de6dad8f7a82b493857bfcde9faffb) (2014-03-21)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U29 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a16)
+- **Tracked in** spec U29 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a16)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -40,7 +40,7 @@ reviewer has no way to complete the review.
   required, so the save goes through whenever "Save" is pressed before
   the options are added. It also goes through after a refused save
   drops the options still listed (spec U29
-  [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a17)),
+  [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a17)),
   and when an existing text question is changed to a choice type.
 - **Way round**: on the reviewer's row in the workflow, an editor
   presses "Edit" and, under "Review Form", chooses another form or
@@ -121,7 +121,7 @@ line reads
 `##reviewer.submission.reviewFormResponse.form.responseRequired##`
 instead: that is a separate fault, a text the press lacks, already
 filed as
-[pkp-e2e#601](https://github.com/jardakotesovec/pkp-e2e/issues/601),
+[pkp-e2e#601](https://github.com/pkp/e2e/issues/601),
 and the fix here does not cover it. In step 9 the review opens on "3.
 Download & Review", not submitted, and the second submit is refused the
 same way. No request failed and the server logged no error.
@@ -156,7 +156,7 @@ marked):
 - Downstream, a review made on such a form fails its XML download in
   Review Details when the question is a drop-down or radio question.
   That has its own report, spec U27
-  [A58](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a58),
+  [A58](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a58),
   which makes the export accept the forms already stored this way.
 - The item window is the only writer of this state (code). The form
   list's "Copy" copies items as they are, options or none. No REST
@@ -171,7 +171,7 @@ the context's primary language. "After the save" means the stored
 options with the posted list's additions, edits and deletions applied.
 The unpacking that `execute()` already does moves into one helper,
 which both the check and `execute()` call. The
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-choice-question-no-options-saved/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-choice-question-no-options-saved/fix.diff),
 against the app root and the same for OJS and OMP, abridged (the
 helper's doc comment and the `.po` hunk are left out here):
 
@@ -265,7 +265,7 @@ Tried on `main` in OJS and OMP, on a freshly loaded dataset:
   A17's own fix lands.
 - The diff changes other lines of the same file than the fix for spec
   U29
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a5),
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a5),
   the warning on a change to a text type. The two were not tried
   together.
 - Backport: the file is the same on `stable-3_5_0`. On `stable-3_4_0`
@@ -283,7 +283,7 @@ one English string. This is a proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-choice-question-no-options-saved/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-choice-question-no-options-saved/walk.js),
   with its helpers in `lib.js` beside it. It takes steps 1 to 8 on an
   install freshly loaded with the default dataset. It records each
   screen, each item save's answer and notice, what each question offers
@@ -361,7 +361,7 @@ one English string. This is a proposal; the team decides.
   - MySQL: the fault is in PHP validation, not in a query.
 - Unverified: why the step 8 message disappears and "Recommendation"
   goes back to "Choose One" after a refused submit. Spec U28
-  [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a14)'s
+  [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a14)'s
   report covers the box that appears while the reviewer types, not
   this. The cause was not traced for this report, and it may affect
   any required question.

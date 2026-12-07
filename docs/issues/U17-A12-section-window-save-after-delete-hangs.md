@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [a941bd9ff6](https://github.com/pkp/ojs/commit/a941bd9ff614d4ad49fe9bd301fa9f6bc57784b4) (OJS, 2013-02-18) and [d9f9c2a5a4](https://github.com/pkp/omp/commit/d9f9c2a5a4cf7a7c0b9deeb1de67758718c613cb) (OMP, 2011-11-22)
 - **Upstream** none found (2026-11-03)
-- **Tracked in** spec U17 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a12)
+- **Tracked in** spec U17 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a12)
 - **Checked** 2026-11-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ Reach:
   calls `getPath()` before validation (code, not driven).
 - **A series cover's "Delete" on a series that is gone**: answers a raw
   code, a separate fault (spec U17
-  [OMP11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp11)).
+  [OMP11](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp11)).
 - **The same mistake in other settings forms**: lib/pkp
   `GenreForm::execute()` (Workflow › "Components") and
   `ReviewFormForm::execute()` load their object by id and use it
@@ -153,11 +153,11 @@ Check at the top of each save handler that a posted id still names a
 section of this context, and answer with the handler's own
 `sendErrorToUser()`, as `deleteSection()` does a few lines below. The
 OJS change
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/fix-ojs.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/fix-ojs.diff);
 OPS the same,
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/fix-ops.diff);
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/fix-ops.diff);
 OMP with `$seriesId`,
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/fix-omp.diff)):
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/fix-omp.diff)):
 
 ```diff
 --- a/controllers/grid/settings/sections/SectionGridHandler.php
@@ -219,7 +219,7 @@ already has, but it lands in three application repositories.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-window-save-after-delete-hangs/walk.js),
   on installs loaded from PKP's default test dataset (pkp/datasets
   2fd5c320, 2026-11-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/section-window-save-after-delete-hangs/walk.js`

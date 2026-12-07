@@ -10,8 +10,8 @@
   - 3.3: OJS, OMP, OPS (code; Escape only)
 - **Introduced** for the click beside the window: `pkp/ui-library#668` (3.5) and `pkp/ui-library#671` (main) for `pkp/pkp-lib#11258` · [c5f8466652](https://github.com/pkp/ui-library/commit/c5f8466652b3de58c8310ae5ddf6073b2cd5c385) (2025-07-17) and [39ebe864f9](https://github.com/pkp/ui-library/commit/39ebe864f98f11b81e9baddfc50cd11032eed723) (2025-07-22) · Jarda Kotěšovec (jardakotesovec). For Escape: not traced; present since at least [3cdf1f20b7](https://github.com/pkp/pkp-lib/commit/3cdf1f20b7e2fe8ee4a48ce1b9ec5eb9b537d425) (2015-08-05)
 - **Upstream** `pkp/pkp-lib#10217` (open), a design issue asking that a click outside a window or Escape close it only when nothing was edited and ask otherwise; it does not name this fault
-- **Tracked in** spec U58 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a15),
-  spec U09 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a21)
+- **Tracked in** spec U58 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a15),
+  spec U09 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a21)
 - **Checked** 2026-10-21; the custom block window 2026-11-16; each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -189,7 +189,7 @@ Reach:
   (walked on `main`, three apps).
 - Rich-text boxes (TinyMCE) never send `change`; that is another cause,
   tracked as spec U09
-  [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a19).
+  [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a19).
 
 ## Proposed fix
 
@@ -197,7 +197,7 @@ Take the focus out of the form's focused field at the start of
 `containerCloseHandler()`, so that its `change` runs `formChange()`
 before the flag is read, and give it back when the question is answered
 "Cancel" and the window stays. An excerpt of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/fix.diff),
 which holds the whole hunk (it goes on with the existing
 `closePermitted = false` lines):
 
@@ -302,7 +302,7 @@ handler. On 3.3 the hunk needs its context adjusted by hand (the
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/walk.js),
   run on installs freshly loaded from PKP's default test dataset
   (pkp/datasets 5f247d04, 2026-10-20), PostgreSQL:
   `node bin/probe.js all shared/playwright/checks/issues/component-window-outside-press-loses-name/walk.js [neighbour|reach]`.
@@ -334,9 +334,9 @@ handler. On 3.3 the hunk needs its context adjusted by hand (the
   3.3's `opt_event.which == 27` line gives 3cdf1f20b7, a linting change;
   older history not traced.
 - The custom block window (steps 10–14), kept script
-  [block.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/block.js)
+  [block.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/block.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/component-window-outside-press-loses-name/lib.js),
   run on installs freshly loaded from PKP's default test dataset
   (pkp/datasets 961a9871, 2026-11-15), PostgreSQL:
   `node bin/probe.js all shared/playwright/checks/issues/component-window-outside-press-loses-name/block.js [neighbour]`.

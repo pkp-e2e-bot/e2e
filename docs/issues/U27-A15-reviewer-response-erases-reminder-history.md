@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** commit for `pkp/pkp-lib#6904`, no pull request · [14f9044681](https://github.com/pkp/pkp-lib/commit/14f904468134c8780d470e36bba9f7f63ff4055c) · 2021-04-01 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a15)
+- **Tracked in** spec U27 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a15)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ Reach:
 Keep the reminder date through the response, and let the task tell a
 reminder about the request from one about the review by comparing it
 with the response date
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/fix.diff),
 lib/pkp only, the same for OJS and OMP):
 
 ```diff
@@ -246,9 +246,9 @@ logic, with its test; tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/reviewer-response-erases-reminder-history/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/walk.js)
+  [`shared/playwright/checks/issues/reviewer-response-erases-reminder-history/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/walk.js)
   (helpers in
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
   takes the Steps on a journal and a press loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/reviewer-response-erases-reminder-history/walk.js`.

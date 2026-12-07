@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page, a deposit runs while the manager waits)
 - **Introduced** `pkp/ojs#3435` for `pkp/pkp-lib#8020` · [5abe94b642](https://github.com/pkp/ojs/commit/5abe94b6425f28dbad88ccc1fc114899ebfd1d5d) · 2022-06-21 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-11-23)
-- **Tracked in** spec U45 [OJS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ojs4)
+- **Tracked in** spec U45 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs4)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -219,7 +219,7 @@ Reach (each item seen on screen, unless it says "read in the code"):
 ## Proposed fix
 
 A proposal, as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-deposit-dois-stays-unregistered/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-deposit-dois-stays-unregistered/fix.diff).
 The diff as written, with `true`, is not tried. The same assignment
 without `true` was tried on `main`; with "Issues" ticked, as in the
 Steps, both forms return the same DOI (`Repository::getDoisForIssue()`),
@@ -279,7 +279,7 @@ stuck at "Submitted".
 - A "Submitted" issue's expanded view reads "This item has been manually
   registered with a registration agency.", as a "Submitted" article's
   does: that is
-  [U45 A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a4).
+  [U45 A4](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a4).
 - A deposit job that throws, rather than getting an answer or failing
   to connect, still leaves its DOIs "Submitted" for good, as it does an
   article's: `DepositIssue` and `DepositSubmission` have no `failed()`
@@ -316,8 +316,8 @@ and it lands without a test of OJS's own.
 
 - Kept script that takes the Steps through the screens on OJS, on an
   install loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-deposit-dois-stays-unregistered/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-deposit-dois-stays-unregistered/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-deposit-dois-stays-unregistered/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-deposit-dois-stays-unregistered/lib.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/issue-deposit-dois-stays-unregistered/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). Steps 1 to 10 are the
@@ -335,7 +335,7 @@ and it lands without a test of OJS's own.
 - Step 10: on 3.5 with Crossref, and on `main` with DataCite, the
   command-line job runner's "Error" kept no message and the agency box
   offered no "View Error": that is a separate fault,
-  [U45 A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a31).
+  [U45 A31](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a31).
 - `job_runner = On` (`WALK=default`): the issue read "Error" about 2
   seconds after the press on `main` and 7 on 3.5, with no deposit job
   left in the queue. The install serves one request at a time

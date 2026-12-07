@@ -10,7 +10,7 @@
   - 3.3: none (code; the export writes no series block)
 - **Introduced** `pkp/omp#929` for `pkp/pkp-lib#6742` · [d5e4e512bf](https://github.com/pkp/omp/commit/d5e4e512bfb57dec535fd6d9f5b408c132e8990c) · 2021-02-10, merged 2021-02-11 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U63 [OMP5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#omp5)
+- **Tracked in** spec U63 [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#omp5)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -135,7 +135,7 @@ Reach:
 ## Proposed fix
 
 Read the element in `parseSeries()`, as the block's other fields are
-read: [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-native-import-series-sequence-warning/fix.diff),
+read: [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-native-import-series-sequence-warning/fix.diff),
 one file in OMP.
 
 ```diff
@@ -192,9 +192,9 @@ Small: three lines in one file, guarded by the end-to-end round trip.
 
 - The steps, as a Playwright script on an install loaded from PKP's
   default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-native-import-series-sequence-warning/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-native-import-series-sequence-warning/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-native-import-series-sequence-warning/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-native-import-series-sequence-warning/lib.js)),
   on a freshly loaded install. It also reads the copy's series in the
   database (`publications.series_id`). With the argument `nb` it takes
   the edited-file import of the Proposed fix and reads the new series'

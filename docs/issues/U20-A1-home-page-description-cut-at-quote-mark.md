@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#1586` for `pkp/pkp-lib#1468` · [3ebecf512d](https://github.com/pkp/pkp-lib/commit/3ebecf512dd40d6701505c29122e17b122942939) · 2016-06-30 · PR by Alec Smecher (asmecher), commit by Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U20 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a1)
+- **Tracked in** spec U20 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ The same fault elsewhere, each checked in the code:
 
 Escape the value where the tag is built, as every plugin tag beside it
 does. This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/home-page-description-cut-at-quote-mark/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/home-page-description-cut-at-quote-mark/fix.diff),
 one line in pkp-lib, written against the app root (`git apply -p3`
 in a pkp-lib clone).
 
@@ -199,7 +199,7 @@ of the plugin tags beside it, tried on the three apps.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/home-page-description-cut-at-quote-mark/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/home-page-description-cut-at-quote-mark/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/home-page-description-cut-at-quote-mark/walk.js`
   (`NB=1` in front runs the neighbour check alone: markup and "&"

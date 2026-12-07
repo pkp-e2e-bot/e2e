@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#750` for `pkp/pkp-lib#11826` · [9b02262b](https://github.com/pkp/ui-library/commit/9b02262b9d2512d58bf3f258223788d840b13d27) · 2025-12-10 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a5)
+- **Tracked in** spec U37 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 
 Make the three texts say what a template fills, keeping the decision of
 `pkp/pkp-lib#11826`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/template-participants-not-filled/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/template-participants-not-filled/fix.diff)):
 
 ```diff
  msgid "discussion.template.discussionDescription"
@@ -194,10 +194,10 @@ Small: three strings.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/template-participants-not-filled/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/template-participants-not-filled/walk.js)
   takes the Steps on each app and records the form before and after each
   press and the `fromTemplate` answer's participants;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/template-participants-not-filled/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/template-participants-not-filled/neighbour.js)
   is the second check (the panel's line, the "Details" and
   "Participants" hints, the template's line, the Settings line, raw
   keys on both screens, and the installed template's fill). On an

@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Journal Content Organization")
 - **Introduced** `pkp/ojs#4875` for `pkp/pkp-lib#9295` · [9486d8e182](https://github.com/pkp/ojs/commit/9486d8e182356a101a018450ea2073c747addbaa) · 2025-06-26 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#ojs5)
+- **Tracked in** spec U10 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#ojs5)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Reach:
 
 Keep an emptied list option as an empty list in
 `ThemePlugin::saveOption()`, the one place every theme option is saved
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/home-page-parts-all-unticked-come-back/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/home-page-parts-all-unticked-come-back/fix.diff)):
 
 ```diff
          $pluginSettingsDao = DAORegistry::getDAO('PluginSettingsDAO'); /** @var PluginSettingsDAO $pluginSettingsDao */
@@ -191,9 +191,9 @@ changes.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/home-page-parts-all-unticked-come-back/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/home-page-parts-all-unticked-come-back/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/home-page-parts-all-unticked-come-back/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/home-page-parts-all-unticked-come-back/lib.js).
   It takes the Steps as `rvaca` on PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03) and also reads the stored option from
   `plugin_settings` after the save. Run:

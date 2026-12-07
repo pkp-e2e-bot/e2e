@@ -10,7 +10,7 @@
   - 3.3: none (code; no sortable columns on the submissions list)
 - **Introduced** `pkp/ui-library#332` for `pkp/pkp-lib#7495` · [bba26a37](https://github.com/pkp/ui-library/commit/bba26a37be92686ff8329cbbab3de0fc9437a1b8) · 2024-02-20 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U23 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a15)
+- **Tracked in** spec U23 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a15)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 
 Compute the header's state from the table's `sortDescriptor` in
 `TableColumn.vue`, so only the sorted column carries it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/dashboard-sorted-header-not-announced/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/dashboard-sorted-header-not-announced/fix.diff)):
 
 ```diff
 -		:aria-sort="props.allowsSorting ? tableContext.sortDirection : undefined"
@@ -198,7 +198,7 @@ and once without it. The two runs differed only in the sorted header's
   reads the sorted header's `aria-sort` on the dashboard, after each
   click on "ID" and "Days", guards it without new infrastructure.
 - Backport: the same change on `stable-3_5_0`, as its own patch
-  ([fix-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/dashboard-sorted-header-not-announced/fix-3_5.diff)).
+  ([fix-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/dashboard-sorted-header-not-announced/fix-3_5.diff)).
   `fix.diff`'s first hunk does not apply there, because 3.5's header has
   no `noTextWrap` class binding beside the line.
 - No API, plugin hook or stored data is involved.
@@ -209,7 +209,7 @@ check; a component test would add the test setup on top.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/dashboard-sorted-header-not-announced/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/dashboard-sorted-header-not-announced/walk.js)
+  [`shared/playwright/checks/issues/dashboard-sorted-header-not-announced/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/dashboard-sorted-header-not-announced/walk.js)
   (the Steps by default; `reach` for the author's and reviewer's lists;
   `neighbour` for the walk around the fix). Each step records every
   header's `aria-sort`, the first rows' IDs and the ordering the list

@@ -10,7 +10,7 @@
   - 3.3: none (code; the older discussion window labels its message box)
 - **Introduced** `pkp/ui-library#655` for `pkp/pkp-lib#11291` · [bc9a03b9fc](https://github.com/pkp/ui-library/commit/bc9a03b9fc1aaa8bcba51879e10b5d487d2f4c2d) · 2025-07-30 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a21)
+- **Tracked in** spec U37 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a21)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ as the older discussion window did and as ui-library's
 line in the shared `messageFieldOptions` labels both discussion boxes
 ("Add"/"Edit" and "Add New Message"); the template form takes the same
 line
-([fix-a21.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/fix-a21.diff)):
+([fix-a21.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/fix-a21.diff)):
 
 ```diff
 --- a/lib/ui-library/src/managers/DiscussionManager/useDiscussionMessages.js
@@ -186,7 +186,7 @@ to Name: …" was unchanged.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/discussion-window-placeholder-and-unnamed-message/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on each app and records
   each list's buttons by accessible name, the list's accessibility tree,
   the message box's `<label>` and the "Add New Message" box's. On an

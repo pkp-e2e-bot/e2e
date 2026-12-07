@@ -10,7 +10,7 @@
   - 3.3: OJS (code; OMP and OPS do not ship the plugin)
 - **Introduced** `pkp/citationStyleLanguage` commit, no pull request · [6307695](https://github.com/pkp/citationStyleLanguage/commit/63076950ed0a65e9f66d22458f90732e746ff2db) · 2017-07-05 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a9)
+- **Tracked in** spec U13 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,11 +147,11 @@ that can land independently:
 
 - `pkp/citationStyleLanguage` (`js/articleCitation.js` and
   `templates/citation-block.blade`):
-  [`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/more-citation-formats-opens-nothing/fix.diff), written against the app root, so its paths
+  [`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/more-citation-formats-opens-nothing/fix.diff), written against the app root, so its paths
   start with `plugins/generic/citationStyleLanguage/`. This one alone
   gives readers the downloads back on the three apps.
 - `pkp/ops` (`templates/frontend/objects/preprint_details.tpl`): the
-  last part of [`fix-ops.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/more-citation-formats-opens-nothing/fix-ops.diff), which holds the plugin's
+  last part of [`fix-ops.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/more-citation-formats-opens-nothing/fix-ops.diff), which holds the plugin's
   change too so that it applies to an OPS checkout in one go.
 
 ```diff
@@ -260,7 +260,7 @@ waits for the other.
 - Kept script that takes the Steps on OJS, OPS and OMP, on installs
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/more-citation-formats-opens-nothing/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/more-citation-formats-opens-nothing/walk.js),
+  [`shared/playwright/checks/issues/more-citation-formats-opens-nothing/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/more-citation-formats-opens-nothing/walk.js),
   run with `PROBE_FEATURE=issues-ir26 PROBE_AGENT=ir26 node bin/probe.js all shared/playwright/checks/issues/more-citation-formats-opens-nothing/walk.js`.
   It records the control first, then the block after step 3 (the button,
   its state after each press, the links in the page's markup, the page's

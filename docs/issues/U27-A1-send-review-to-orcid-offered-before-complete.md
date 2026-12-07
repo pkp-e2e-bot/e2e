@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Send Review To ORCID")
 - **Introduced** `pkp/ui-library#473` for `pkp/pkp-lib#10744` · [48887248d0](https://github.com/pkp/ui-library/commit/48887248d0207a9cf2878f13715413ce6e9f2206) · 2024-12-31 · Taslan Graham (taslangraham)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a1) · spec U04 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a1), its offer before completion
+- **Tracked in** spec U27 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a1) · spec U04 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a1), its offer before completion
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ Reach:
 ## Proposed fix
 
 Compare the row's status with the statuses the deposit accepts
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-offered-before-complete/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-offered-before-complete/fix.diff),
 ui-library only, the same for OJS and OMP):
 
 ```diff
@@ -224,9 +224,9 @@ Small: one condition in one ui-library file, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/send-review-to-orcid-offered-before-complete/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-offered-before-complete/walk.js)
+  [`shared/playwright/checks/issues/send-review-to-orcid-offered-before-complete/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/send-review-to-orcid-offered-before-complete/walk.js)
   (helpers in
-  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
+  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
   takes the preconditions and Steps on a journal and a press loaded from
   the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/send-review-to-orcid-offered-before-complete/walk.js`;

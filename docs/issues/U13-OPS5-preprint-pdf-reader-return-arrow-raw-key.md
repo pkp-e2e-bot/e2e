@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** no PR · [7d407550d4](https://github.com/pkp/ops/commit/7d407550d4ede539c8be2386ccb7722f30f71465) · 2020-02-06 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OPS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops5)
+- **Tracked in** spec U13 [OPS5](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -111,7 +111,7 @@ Reach:
   "Download PDF" come from pkp-lib and show. The browser tab's
   `article.pageTitle` shows in English and is a code in French, for
   another reason (OPS renamed that key), reported in
-  `jardakotesovec/pkp-e2e#207`.
+  `pkp/e2e#207`.
 - `issue.return`, the template's other text (code): OPS lacks it too,
   but a preprint server has no issues and the plugin sets `issue` to
   null there, so nothing reads it.
@@ -126,7 +126,7 @@ Reach:
 ## Proposed fix
 
 Give OPS the key the shared template reads, in OPS's locale files
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/fix.diff)):
 
 ```diff
  # locale/en/locale.po
@@ -200,7 +200,7 @@ in both languages, changed in nothing else: the French tab still read
   anchor is missing (there is no `article.pageTitle` entry): put the
   entry beside `preprint.pageTitle`. On `stable-3_3_0` the file is
   `locale/en_US/locale.po`, where `article.pageTitle` is the anchor.
-- It can ship with the fix of `jardakotesovec/pkp-e2e#207`, which
+- It can ship with the fix of `pkp/e2e#207`, which
   edits the same files for the tab's key.
 
 Small: two locale entries, tried, with no data to repair.
@@ -208,7 +208,7 @@ Small: two locale entries, tried, with no data to repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js)
+  [`shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js)
   takes the Steps on OPS in English and in French, and the same steps on
   the journal (OJS article 17) as the control; it records every `##`
   code on each reader page, which is the neighbour check. Run it on an
@@ -216,7 +216,7 @@ Small: two locale entries, tried, with no data to repair.
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> ONLY=ojs,ops node bin/probe.js all shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It uses the
   helper file of
-  [`pdf-reader-return-arrow-names-issue/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/lib.js).
+  [`pdf-reader-return-arrow-names-issue/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/lib.js).
 - Walked on `main` and `stable-3_5_0`, on PostgreSQL, from
   pkp/datasets 38ab955 (2026-09-30). No request failed and no script
   error showed. A database plays no part (locale files).
@@ -241,7 +241,7 @@ Small: two locale entries, tried, with no data to repair.
   plugin's own 5194aff ("Prepare for OPS support", same day) made it
   serve preprints. 7d407550d4 is on `stable-3_2_0`, `stable-3_2_1` and
   every later branch, and was committed without a PR.
-- Why not part of `jardakotesovec/pkp-e2e#207`: that report's tab key
+- Why not part of `pkp/e2e#207`: that report's tab key
   was renamed in 2021 and its texts exist under the new name, so it
   shows in some languages only and its fix renames the key back. This
   key was removed in 2019, has no text in any language, and shows in

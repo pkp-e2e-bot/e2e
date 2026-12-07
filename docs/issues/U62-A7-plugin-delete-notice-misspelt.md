@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR (PKP bug 3745, before GitHub) · [ab8022c5d0](https://github.com/pkp/ojs/commit/ab8022c5d04720932bd02778ee182b06c8e7df08) · 2008-10-20 · mcrider (commit author)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U62 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a7)
+- **Tracked in** spec U62 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -113,7 +113,7 @@ Reach:
 ## Proposed fix
 
 Correct the English message in lib/pkp's `locale/en/manager.po`:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-delete-notice-misspelt/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-delete-notice-misspelt/fix.diff).
 
 ```diff
 --- a/lib/pkp/locale/en/manager.po
@@ -148,9 +148,9 @@ Small: one word in one locale file.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-delete-notice-misspelt/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-delete-notice-misspelt/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-delete-notice-misspelt/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-delete-notice-misspelt/lib.js))
   takes steps 1–5 on OJS, OMP and OPS, building the plugin package
   itself and removing its folder afterwards if the delete left it.
   `MODE=nb` (the neighbour check) runs the same steps in the French

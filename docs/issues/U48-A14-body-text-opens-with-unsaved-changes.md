@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Body Text" page)
 - **Introduced** `pkp/ui-library#799` · [1e9b0896](https://github.com/pkp/ui-library/commit/1e9b089664eb22bd4572cef20705488ed598a782) · 2026-02-11 · Frederik Eichler (frederik)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14) (its first symptom; the second is [U48-A14-body-text-import-reads-saved-while-unsaved.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A14-body-text-import-reads-saved-while-unsaved.md))
+- **Tracked in** spec U48 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14) (its first symptom; the second is [U48-A14-body-text-import-reads-saved-while-unsaved.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A14-body-text-import-reads-saved-while-unsaved.md))
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -38,7 +38,7 @@ changed anything, on every version until its Body Text is first saved.
 
 Low: only an indicator is wrong. It would matter more with the leave
 question proposed in
-[U48-A15-body-text-leaving-loses-text-unasked.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md) (not yet in
+[U48-A15-body-text-leaving-loses-text-unasked.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md) (not yet in
 the code): with it, leaving any untouched never-saved page would ask
 about unsaved changes.
 
@@ -102,7 +102,7 @@ seen).
 
 On the first load, take the editor's report of the document (the
 change with no operations) as the saved state
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/fix.diff)):
 
 ```diff
  const isSaved = ref(false);
@@ -162,9 +162,9 @@ component, no data or API change.
 ## Evidence
 
 - Kept script:
-  [shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/walk.js)
+  [shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/lib.js),
   run on a freshly loaded dataset with
   `node bin/probe.js ojs shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/walk.js`
   (`MODE=nb` runs the control: typing, saving and typing again). The

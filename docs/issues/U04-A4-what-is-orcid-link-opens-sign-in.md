@@ -10,7 +10,7 @@
   - 3.3: none (code; the ORCID Profile plugin's link opens the "What is ORCID?" page)
 - **Introduced** `pkp/pkp-lib#10829` for `pkp/pkp-lib#10792` · [3f903cbaab](https://github.com/pkp/pkp-lib/commit/3f903cbaab83a9d6af9ce32d6a68ab7b370b9de3) · 2025-01-24 · Taslan Graham (taslangraham)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U04 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a4)
+- **Tracked in** spec U04 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
 
 Drop the handler from the link, and open the page in a new tab, so a
 half-filled registration form or unsaved profile stays open
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-about-link-opens-sign-in/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-about-link-opens-sign-in/fix.diff)):
 
 ```diff
 -    <a href="{url router="page" page="orcid" op="about"}" onclick="return openORCID();">{translate key='orcid.about.title'}</a>
@@ -184,9 +184,9 @@ Small: one attribute in one template, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/orcid-about-link-opens-sign-in/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-about-link-opens-sign-in/walk.js)
+  [`shared/playwright/checks/issues/orcid-about-link-opens-sign-in/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-about-link-opens-sign-in/walk.js)
   (the ORCID settings helper is `setOrcidMember()` in
-  [`../publish-without-issue-orcid-contributor-error/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/lib.js),
+  [`../publish-without-issue-orcid-contributor-error/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/lib.js),
   called with the "Public" API) takes the preconditions and Steps on
   the three apps loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-about-link-opens-sign-in/walk.js`;

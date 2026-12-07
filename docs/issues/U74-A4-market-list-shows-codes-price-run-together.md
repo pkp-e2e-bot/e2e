@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; [5e0d3c7](https://github.com/pkp/omp/commit/5e0d3c7ff97d3a777956ec3368f72d1694a170b6) · 2012-01-29 · Jason Nugent (jnugent), PKP bug 6975 ("Add multiple Markets, Agents, more ONIX fields")
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a4)
+- **Tracked in** spec U74 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -116,7 +116,7 @@ Name the territories in `Market::getTerritoriesAsString()` through
 their code lists, as the window and the sibling `getNameForONIXCode()`
 methods do, and format the price cell with OMP's existing
 `payment.directSales.amount` string, "{$amount} ({$currency})":
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-list-shows-codes-price-run-together/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-list-shows-codes-price-run-together/fix.diff).
 
 ```diff
      public function getTerritoriesAsString()
@@ -187,8 +187,8 @@ Small: two methods in one app, no data to repair.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-list-shows-codes-price-run-together/walk.js),
-  with its helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-list-shows-codes-price-run-together/lib.js).
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-list-shows-codes-price-run-together/walk.js),
+  with its helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-list-shows-codes-price-run-together/lib.js).
   It takes the Steps on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/market-list-shows-codes-price-run-together/walk.js`.
   With the argument `neighbour` it takes the second market of

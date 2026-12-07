@@ -10,7 +10,7 @@
   - 3.3: none (code; no submission language change)
 - **Introduced** `pkp/pkp-lib#12881` and `pkp/ojs#5585` for `pkp/pkp-lib#12799` · [d52aa4c84b](https://github.com/pkp/pkp-lib/commit/d52aa4c84b740ec537b13141f88401e8d2e4cdc4) · 2026-06-28 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U40 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#ojs1)
+- **Tracked in** spec U40 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#ojs1)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -172,7 +172,7 @@ Reach:
 ## Proposed fix
 
 Check the versions' own status in the guard, as `changeLocale()` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-early-version-language-change-refused/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-early-version-language-change-refused/fix.diff)),
 in `lib/ui-library/src/pages/workflow/composables/useWorkflowConfig/workflowConfigEditorialOJS.js`:
 
 ```diff

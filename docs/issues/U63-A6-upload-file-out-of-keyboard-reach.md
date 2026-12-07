@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** [3342372300](https://github.com/pkp/pkp-lib/commit/334237230016e84e8a5bf99d4d65cbccb721a717) · 2018-10-22 · Alec Smecher (asmecher): the update from plupload 2.1.9 to 2.3.6, which made the button's earlier `tabindex="-1"` (below) leave nothing reachable
 - **Upstream** none open (2026-10-01); `pkp/pkp-lib#1411` (closed 2016 with a fix, the same symptom on the submission file upload; the 2018 plupload update undid that fix)
-- **Tracked in** spec U63 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a6) · spec U36 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a26)
+- **Tracked in** spec U63 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a6) · spec U36 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a26)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -183,7 +183,7 @@ Where the box appears, each through the same template line:
 
 Remove `tabindex="-1"` from the button in
 `lib/pkp/templates/controllers/fileUploadContainer.tpl`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/fix.diff)).
 Then plupload decides which element the keyboard reaches:
 
 ```diff
@@ -237,11 +237,11 @@ Small: one attribute in one shared template, and a test.
 
 - Kept script, run on an install loaded from PKP's default test dataset
   (PostgreSQL), in Chromium:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/lib.js)
   and
-  [the A9 report's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js).
+  [the A9 report's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js).
   Run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/walk.js`
   (`WALK_GROUPS=editor,author,wizard,import` picks groups;
@@ -257,7 +257,7 @@ Small: one attribute in one shared template, and a test.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/fix.diff ojs omp ops`,
   then walk.js (the editor, author and import groups) and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-file-out-of-keyboard-reach/neighbour.js),
   then the same with `revert`. With the fix, the button has no
   `tabindex` and the input stays `-1`. In the upload window, Tab stops
   on "Upload File", then "Cancel", or "Continue" once a file is up. Run

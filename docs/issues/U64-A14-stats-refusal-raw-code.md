@@ -10,7 +10,7 @@
   - 3.3: none (code; the answer carries the sentence)
 - **Introduced** `pkp/pkp-lib#9176` for `pkp/pkp-lib#7698` · [71e79e31e3](https://github.com/pkp/pkp-lib/commit/71e79e31e3d5c827e4bfa2443bbe81e5ec4c1dba) · 2023-10-13 · Touhidur Rahman (touhidurabir); OJS's issue statistics in `pkp/ojs#3980` · [7cdc10c1b5](https://github.com/pkp/ojs/commit/7cdc10c1b5eae971101240d7c0872a7b952d9233)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U64 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a14)
+- **Tracked in** spec U64 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a14)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -21,7 +21,7 @@ asks for, its answer carries only a code such as
 "api.stats.400.wrongDateFormat", where a sentence saying what is wrong
 with the dates is expected. Choosing "All dates" on a journal, press or
 server with nothing published is refused this way
-([pkp-e2e#610](https://github.com/jardakotesovec/pkp-e2e/issues/610)),
+([pkp-e2e#610](https://github.com/pkp/e2e/issues/610)),
 and the "Error" window shows the code.
 
 A program that sends the statistics API a date or an "orderDirection"
@@ -175,12 +175,12 @@ Reach, checked in the code unless marked:
   `wrongTimelineInterval`), and the "Counter R5" form's refusals, which
   have messages of their own (their date placeholder is a separate
   fault,
-  [pkp-e2e#626](https://github.com/jardakotesovec/pkp-e2e/issues/626)).
+  [pkp-e2e#626](https://github.com/pkp/e2e/issues/626)).
 
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/stats-refusal-raw-code/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/stats-refusal-raw-code/fix.diff),
 applied to OJS, OMP and OPS. With it, the Steps show Expected, and the
 control's sentence is not translated twice. A neighbour check on the
 dataset's own journal, press and server gave the same with the fix in
@@ -237,7 +237,7 @@ Small: two pkp-lib files, the port's own pattern, and a test.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/stats-refusal-raw-code/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/stats-refusal-raw-code/walk.js)
+  [`shared/playwright/checks/issues/stats-refusal-raw-code/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/stats-refusal-raw-code/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all <walk.js>`
   on an install freshly loaded from PKP's default test dataset

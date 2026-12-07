@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** commit for issue 7154 in pkp's old bug tracker (no pull request) · [3809de272](https://github.com/pkp/omp/commit/3809de27278d8d532e2ab9943270526e71e618de) · 2012-03-30 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a9)
+- **Tracked in** spec U73 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -43,7 +43,7 @@ back to "Open Access", but nothing on screen tells it that it needs to.
   payments, or it emptied "Manual Payment Instructions" later. In the
   code, choosing "Paypal Fee Payment" without an account name has the
   same effect. The currency cannot be cleared once chosen. After the
-  fix proposed in `jardakotesovec/pkp-e2e#294`, which makes the
+  fix proposed in `pkp/e2e#294`, which makes the
   Payments tab's "Enable" box switch a press's payments off, unticking
   that box is a further way in.
 - **Way round.** For the reader, none. The press learns of it only when
@@ -196,7 +196,7 @@ Reach:
 
 Ask the payment manager, which owns the question "can this press take a
 payment", in the two places that miss it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/priced-file-no-payment-method-turns-readers-away/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/priced-file-no-payment-method-turns-readers-away/fix.diff)):
 
 - **Where the price is set.** `ApprovedProofForm` refuses "Direct
   Sales" while the press cannot take payments, with the app's existing
@@ -290,7 +290,7 @@ the fix.
   - The "Metadata" tab's dead notification request, and the
     `paymentConfigured` and `currency` it assigns, can go in the same
     change. The diff leaves them.
-  - `jardakotesovec/pkp-e2e#295` proposes a change to the Login redirect
+  - `pkp/e2e#295` proposes a change to the Login redirect
     line just below. The two diffs touch neighbouring lines, so the
     second to land needs a rebase. With both, the payment check still
     comes before the Login page.
@@ -314,7 +314,7 @@ in the terms window that presses will notice.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/priced-file-no-payment-method-turns-readers-away/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/priced-file-no-payment-method-turns-readers-away/walk.js),
   with its helpers in `lib.js` beside it and in
   `priced-file-link-price-twice-or-missing/lib.js`. Run it on an
   install freshly loaded from the default dataset:
@@ -332,7 +332,7 @@ in the terms window that presses will notice.
   Steps 7 to 11 were walked on `main` only.
 - The free files' view pages logged a server error on `main` in every
   walk, and a script error on both lines. These are
-  `jardakotesovec/pkp-e2e#282` and `jardakotesovec/pkp-e2e#283`. The
+  `pkp/e2e#282` and `pkp/e2e#283`. The
   steps on the priced file logged nothing.
 - Tips: OMP `main` 3b0ecf794 (pkp-lib 3dc90c81a6), `stable-3_5_0`
   9c5e24246 (pkp-lib cf3f984335), `stable-3_4_0` 0aec65441 (pkp-lib

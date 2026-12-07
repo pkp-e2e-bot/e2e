@@ -10,7 +10,7 @@
   - 3.3: none (code; the page passes the title once, the breadcrumb escapes it)
 - **Introduced** a direct commit, [909d50fe14](https://github.com/pkp/pkp-lib/commit/909d50fe14e3a289999eab482d747826daa53226) ("Escape announcement titles"; [a6dd6e243c](https://github.com/pkp/pkp-lib/commit/a6dd6e243cb1f923070d9eb1eda2c742fb02fd7a) on `stable-3_4_0`, first in 3.4.0-4) · 2023-09-15 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U12 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a24)
+- **Tracked in** spec U12 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a24)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -152,7 +152,7 @@ Drop the page's `|escape` from the breadcrumb include, so the
 component escapes the title once. This is the fix `pkp/pkp-lib#10372`
 made for the category page, and it matches how every other page passes
 `currentTitle`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-breadcrumb-title-html-codes/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-breadcrumb-title-html-codes/fix.diff)):
 
 ```diff
 --- a/lib/pkp/templates/frontend/pages/announcement.tpl
@@ -196,7 +196,7 @@ Small: one escape removed from one line of a shared template.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/announcement-breadcrumb-title-html-codes/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-breadcrumb-title-html-codes/walk.js)
+  [`shared/playwright/checks/issues/announcement-breadcrumb-title-html-codes/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-breadcrumb-title-html-codes/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded
   from PKP's default test dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/announcement-breadcrumb-title-html-codes/walk.js`

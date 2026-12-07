@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#125` for `pkp/pkp-lib#513` · [2af702de57](https://github.com/pkp/omp/commit/2af702de570d08bbbabb9ad3673b9563073d672c) · 2015-05-05 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a19)
+- **Tracked in** spec U73 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a19)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Reach:
 
 Remove the paragraph from pkp-lib's template, as 9f2aa18c0b did for the
 sibling windows
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/select-files-text-names-missing-controls/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/select-files-text-names-missing-controls/fix.diff)).
 The diff's paths start at the app root (`lib/pkp/templates/…`): apply
 it to pkp-lib with that prefix stripped (`patch -p3`).
 
@@ -183,7 +183,7 @@ mechanical deletion in four repositories.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/select-files-text-names-missing-controls/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/select-files-text-names-missing-controls/walk.js)
+  [`shared/playwright/checks/issues/select-files-text-names-missing-controls/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/select-files-text-names-missing-controls/walk.js)
   takes steps 1 to 7:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js omp shared/playwright/checks/issues/select-files-text-names-missing-controls/walk.js`.
   With `MODE=nb` in front, the same command runs the neighbour check

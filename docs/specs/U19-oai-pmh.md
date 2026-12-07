@@ -2145,95 +2145,95 @@ Code read 2026-09-26 at the checkouts: ojs `71bb244152` (the working tree) and `
 <a id="fn-f-a1"></a>
 **f-a1** — Live-probed 2026-09-26 and, on OMP, 2026-09-29: note q8. "Earliest Datestamp": OJS scratch journals with and without published items all gave 2026-09-26T05:20:08Z, a deleted record of `publicknowledge`; OMP gave the moment of the request, for an empty press and for one whose only book was unpublished, while `publicknowledge` held no deleted record; with one, the empty press gave that record's datestamp (2026-09-29); OPS gave the deleted record's datestamp. Code: note n; the OJS closure dates from `08c3cddc6c` (pkp/ojs#3134 for pkp/pkp-lib#6963, "Improve OAI performance", 2021-06-08), OMP's from its port `26edcaf788` (pkp/omp#983, 2021-06-11); the later `88aaa6b49f` (OJS) and `79302a1bd0` (OMP) only reformatted the line (git history, issue report A1 Evidence, 2026-10-01). The test installs' first context is `publicknowledge`.
 Fix verified 2026-10-22 on `main`, `stable-3_5_0` and `stable-3_4_0`, OJS and OMP, base and head: note q8a.
-Issue report: [pkp-e2e#254](https://github.com/jardakotesovec/pkp-e2e/issues/254), closed 2026-10-22 at the fix; the team's copy is `pkp/pkp-lib#13566`.
+Issue report: [pkp-e2e#254](https://github.com/pkp/e2e/issues/254), closed 2026-10-22 at the fix; the team's copy is `pkp/pkp-lib#13566`.
 
 <a id="fn-f-a2"></a>
 **f-a2** — Live-probed 2026-09-26: note q11, the reads with a time. Code: note l.
-Issue report: [pkp-e2e#300](https://github.com/jardakotesovec/pkp-e2e/issues/300) ([docs/issues/U19-A2-oai-from-until-ignore-time-of-day.md](../issues/U19-A2-oai-from-until-ignore-time-of-day.md)). The team's copy is `pkp/pkp-lib#13903` (2026-11-27), one issue for A2, A20 and OPS1.
+Issue report: [pkp-e2e#300](https://github.com/pkp/e2e/issues/300) ([docs/issues/U19-A2-oai-from-until-ignore-time-of-day.md](../issues/U19-A2-oai-from-until-ignore-time-of-day.md)). The team's copy is `pkp/pkp-lib#13903` (2026-11-27), one issue for A2, A20 and OPS1.
 
 <a id="fn-f-a3"></a>
 **f-a3** — Live-probed 2026-09-26: note q11, `2026-13-01` as `from` and `until`, "2026-02-30", `T25:00:00Z` and the roll-over of "2026-09-31". Code: note l.
-Issue report: [pkp-e2e#301](https://github.com/jardakotesovec/pkp-e2e/issues/301) ([docs/issues/U19-A3-oai-impossible-date-accepted.md](../issues/U19-A3-oai-impossible-date-accepted.md)).
+Issue report: [pkp-e2e#301](https://github.com/pkp/e2e/issues/301) ([docs/issues/U19-A3-oai-impossible-date-accepted.md](../issues/U19-A3-oai-impossible-date-accepted.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Live-probed 2026-09-26: note q15, the last part of each list. Code: note k.
-Issue report: [pkp-e2e#303](https://github.com/jardakotesovec/pkp-e2e/issues/303) ([docs/issues/U19-A4-oai-browser-last-part-says-more-results.md](../issues/U19-A4-oai-browser-last-part-says-more-results.md)).
+Issue report: [pkp-e2e#303](https://github.com/pkp/e2e/issues/303) ([docs/issues/U19-A4-oai-browser-last-part-says-more-results.md](../issues/U19-A4-oai-browser-last-part-says-more-results.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Live-probed 2026-09-26, all three apps: "formats" on a record's header opened ListMetadataFormats with the identifier, which read "This is a list of metadata formats available from this archive." and linked each prefix to the whole archive's records. Code: `oai2.xsl` sets `$identifier` from the text of `oai:request` after "identifier=", but that text is the base URL (the arguments are attributes), so the "for the record" branch never shows.
-Issue report: [pkp-e2e#304](https://github.com/jardakotesovec/pkp-e2e/issues/304) ([docs/issues/U19-A5-oai-browser-record-formats-shown-as-archive.md](../issues/U19-A5-oai-browser-record-formats-shown-as-archive.md)).
+Issue report: [pkp-e2e#304](https://github.com/pkp/e2e/issues/304) ([docs/issues/U19-A5-oai-browser-record-formats-shown-as-archive.md](../issues/U19-A5-oai-browser-record-formats-shown-as-archive.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Live-probed 2026-09-26: note q13; "Supporting Agencies", "Rights" and "Source" were saved on a published version's "Metadata" page on each app and reached no `oai_dc`, `oai_marc` or `marcxml` answer. Code: note f; `sponsor` left `schemas/publication.json` in `718ad72e5` "pkp/pkp-lib#2072 Working prototype of versioning based on new publication entity" (2019-06-26); no adapter reads `supportingAgencies`, `rights` or `source`.
 
 <a id="fn-f-a7"></a>
 **f-a7** — Live-probed 2026-09-26, OJS: the same article was typed "Peer-reviewed Article" before its section "Articles" was saved in its window and not after; a second journal's untouched "Articles" gave it ("Article évalué par les pairs" at `…/fr_CA/oai`) until the window was opened and saved unchanged; a section created on screen with "Will not be peer-reviewed" ticked gave none. The saved box is stored as an empty string per language, which the adapter's fallback to `metadata.pkp.peerReviewed` does not replace. Code: note f; the "Peer-reviewed Article" default came with `5d177baa85` (2005-07-30); no adapter reads `metaReviewed`.
-Issue report: [pkp-e2e#312](https://github.com/jardakotesovec/pkp-e2e/issues/312) ([docs/issues/U19-A7-oai-dc-peer-reviewed-type-gone-after-section-save.md](../issues/U19-A7-oai-dc-peer-reviewed-type-gone-after-section-save.md)).
+Issue report: [pkp-e2e#312](https://github.com/pkp/e2e/issues/312) ([docs/issues/U19-A7-oai-dc-peer-reviewed-type-gone-after-section-save.md](../issues/U19-A7-oai-dc-peer-reviewed-type-gone-after-section-save.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Live-probed 2026-09-26: an article in no issue read "{journal}; " and, with "Pages" "15-20", "{journal}; ; 15-20"; a press record "{press}; ". Code: note f (`'; ' . $issue?->getIssueIdentification()` with a null issue; OMP appends "; " unconditionally).
-Issue report: [pkp-e2e#313](https://github.com/jardakotesovec/pkp-e2e/issues/313) ([docs/issues/U19-A8-oai-dc-source-keeps-empty-part.md](../issues/U19-A8-oai-dc-source-keeps-empty-part.md)).
+Issue report: [pkp-e2e#313](https://github.com/pkp/e2e/issues/313) ([docs/issues/U19-A8-oai-dc-source-keeps-empty-part.md](../issues/U19-A8-oai-dc-source-keeps-empty-part.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Live-probed 2026-09-26, OJS, two runs: with "OJS will not be used to publish the journal's contents online." chosen, ListRecords listed the article; its Dublin Core record had no address under "Resource Identifier" or "Relation"; both MARC records kept 856 with the article page; that page sent a signed-out visitor to Login and showed a signed-in Reader "This journal does not publish its content online." (`user/authorizationDenied?message=user.authorization.journalDoesNotPublish`). The question and lean are judgment. Code: notes f, g; `OjsJournalMustPublishPolicy` is not added to the OAI handler.
 
 <a id="fn-f-a10"></a>
 **f-a10** — Live-probed 2026-09-26: note q5, step 5. Code: note h (`error()` then `exit()` inside `toXml()`, which `listRecords()` calls while building the answer).
-Issue report: [pkp-e2e#335](https://github.com/jardakotesovec/pkp-e2e/issues/335) ([docs/issues/U19-A10-oai-jats-list-refused-for-one-subscription-article.md](../issues/U19-A10-oai-jats-list-refused-for-one-subscription-article.md)).
+Issue report: [pkp-e2e#335](https://github.com/pkp/e2e/issues/335) ([docs/issues/U19-A10-oai-jats-list-refused-for-one-subscription-article.md](../issues/U19-A10-oai-jats-list-refused-for-one-subscription-article.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Live-probed 2026-09-26, OJS, two runs: note q21, the last step. The unpublish request answered 200, the publication became unpublished and its tombstone carried no `driver` setting; the server log recorded "Plugin APP\plugins\generic\driver\DRIVERPlugin failed to handle the hook ArticleTombstoneManager::insertArticleTombstone" with the `Repository::get()` TypeError, which `Hook::call` catches. Code: note i.
-Issue report: [pkp-e2e#342](https://github.com/jardakotesovec/pkp-e2e/issues/342) ([docs/issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md](../issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md)).
+Issue report: [pkp-e2e#342](https://github.com/pkp/e2e/issues/342) ([docs/issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md](../issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Live-probed 2026-09-26: note q4. Code: note g.
-Issue report: [pkp-e2e#305](https://github.com/jardakotesovec/pkp-e2e/issues/305) ([docs/issues/U19-A12-oai-marc-records-not-valid-for-their-schemas.md](../issues/U19-A12-oai-marc-records-not-valid-for-their-schemas.md)).
+Issue report: [pkp-e2e#305](https://github.com/pkp/e2e/issues/305) ([docs/issues/U19-A12-oai-marc-records-not-valid-for-their-schemas.md](../issues/U19-A12-oai-marc-records-not-valid-for-their-schemas.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Live-probed 2026-09-26: note q19; OJS `oai_marc` and `marcxml` read at `…/fr_CA/oai` wrote 251 and 780 `$i` "##publication.versionStage.display##" where the English read "Version of Record 2.0" and "Version of Record 1.1". The `##…##` form is how the app prints a key it has no text for in that language. Code: notes f, g, u.
-Issue report: [pkp-e2e#228](https://github.com/jardakotesovec/pkp-e2e/issues/228) ([docs/issues/U13-A1-french-version-name-raw-key.md](../issues/U13-A1-french-version-name-raw-key.md)).
+Issue report: [pkp-e2e#228](https://github.com/pkp/e2e/issues/228) ([docs/issues/U13-A1-french-version-name-raw-key.md](../issues/U13-A1-french-version-name-raw-key.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Live-probed 2026-09-26, OJS and OPS: an article with the galleys "PDF" (en) and "PDF FR" (fr_CA) read "Language" "en" and "fr_CA", and its French values `xml:lang="fr-CA"`. Code: note f (`dc:language` the galleys' stored `locale`; `xml:lang` turns `_` into `-`).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Live-probed 2026-09-26, OJS: every `oai_marc` and `marcxml` record read `"%26%09%26 %2026                        eng  "`, quotes included. Code: note g (`datePublished|date_format:"%y%m%d %Y"`; the `%` signs are printed as they stand).
-Issue report: [pkp-e2e#306](https://github.com/jardakotesovec/pkp-e2e/issues/306) ([docs/issues/U19-A15-oai-marc-008-date-percent-signs.md](../issues/U19-A15-oai-marc-008-date-percent-signs.md)).
+Issue report: [pkp-e2e#306](https://github.com/pkp/e2e/issues/306) ([docs/issues/U19-A15-oai-marc-008-date-percent-signs.md](../issues/U19-A15-oai-marc-008-date-percent-signs.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — Live-probed 2026-09-26, all three apps (OJS twice): `verb=ListRecords&metadataPrefix=oai_dc&metadataPrefix=oai_dc`, and the same with `set` twice, answered 500 with an empty body; the server log: `PKP\oai\OAI::getParam(): Return value must be of type ?string, array returned`; the next Identify answered. Code: notes c, m.
-Issue report: [pkp-e2e#287](https://github.com/jardakotesovec/pkp-e2e/issues/287) ([docs/issues/U19-A16-oai-argument-twice-server-error.md](../issues/U19-A16-oai-argument-twice-server-error.md)).
+Issue report: [pkp-e2e#287](https://github.com/pkp/e2e/issues/287) ([docs/issues/U19-A16-oai-argument-twice-server-error.md](../issues/U19-A16-oai-argument-twice-server-error.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — Live-probed 2026-09-26: note q16. Code: note e (OMP and OPS accept any identifier containing their start and cast the rest with `(int)`).
-Issue report: [pkp-e2e#290](https://github.com/jardakotesovec/pkp-e2e/issues/290) ([docs/issues/U19-A17-oai-malformed-identifier-answers-record.md](../issues/U19-A17-oai-malformed-identifier-answers-record.md)).
+Issue report: [pkp-e2e#290](https://github.com/pkp/e2e/issues/290) ([docs/issues/U19-A17-oai-malformed-identifier-answers-record.md](../issues/U19-A17-oai-malformed-identifier-answers-record.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — Live-probed 2026-09-26: note q9. OMP: a format published at 08:28:23Z, deleted at 09:09:59Z and published again read 08:28:23Z; OPS the same with 08:28:36Z and 09:13:38Z; `submissions.last_modified` did not change. Code: note e (the datestamp is `ms.last_modified` on OMP, `a.last_modified` on OPS).
-Issue report: [pkp-e2e#280](https://github.com/jardakotesovec/pkp-e2e/issues/280) ([docs/issues/U19-A18-oai-datestamp-stays-after-edit-republish.md](../issues/U19-A18-oai-datestamp-stays-after-edit-republish.md)).
+Issue report: [pkp-e2e#280](https://github.com/pkp/e2e/issues/280) ([docs/issues/U19-A18-oai-datestamp-stays-after-edit-republish.md](../issues/U19-A18-oai-datestamp-stays-after-edit-republish.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — Live-probed 2026-09-26, OJS and OPS: note q10. Code: note j.
-Issue report: [pkp-e2e#309](https://github.com/jardakotesovec/pkp-e2e/issues/309) ([docs/issues/U19-A19-oai-deleted-section-set-lists-nothing.md](../issues/U19-A19-oai-deleted-section-set-lists-nothing.md)).
+Issue report: [pkp-e2e#309](https://github.com/pkp/e2e/issues/309) ([docs/issues/U19-A19-oai-deleted-section-set-lists-nothing.md](../issues/U19-A19-oai-deleted-section-set-lists-nothing.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — Live-probed 2026-09-26, OJS and OPS, two sweep runs: note q11, the last read; `publicknowledge`'s deleted records of the day (OJS 198, 447, 512; OPS 174, 227) were listed for `from=2030-01-01` at its own and the site-wide address. Code: note l.
-Issue report: [pkp-e2e#310](https://github.com/jardakotesovec/pkp-e2e/issues/310) ([docs/issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md](../issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md)). The team's copy is `pkp/pkp-lib#13903` (2026-11-27), one issue for A2, A20 and OPS1.
+Issue report: [pkp-e2e#310](https://github.com/pkp/e2e/issues/310) ([docs/issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md](../issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md)). The team's copy is `pkp/pkp-lib#13903` (2026-11-27), one issue for A2, A20 and OPS1.
 
 <a id="fn-f-a21"></a>
 **f-a21** — Live-probed 2026-09-26, OJS and OPS: note q19; the record headers read at `…/fr_CA/oai` named "{path}:ARTF". Code: note j (`getLocalizedAbbrev()` under the request's locale).
 
 <a id="fn-f-a23"></a>
 **f-a23** — Live-probed 2026-09-26, OJS, three journals, two runs: note q21; the member without a galley had no `publication_galleys` row. Code: note i.
-Issue report: [pkp-e2e#340](https://github.com/jardakotesovec/pkp-e2e/issues/340) ([docs/issues/U19-A23-oai-driver-set-lists-article-without-galley.md](../issues/U19-A23-oai-driver-set-lists-article-without-galley.md)).
+Issue report: [pkp-e2e#340](https://github.com/pkp/e2e/issues/340) ([docs/issues/U19-A23-oai-driver-set-lists-article-without-galley.md](../issues/U19-A23-oai-driver-set-lists-article-without-galley.md)).
 
 <a id="fn-f-a24"></a>
 **f-a24** — Live-probed 2026-09-26, OJS: note q21; a second walk of a two-member set answered the parts 1221 1222, 1221 1222, then 1222. Code: note i.
-Issue report: [pkp-e2e#341](https://github.com/jardakotesovec/pkp-e2e/issues/341) ([docs/issues/U19-A24-oai-driver-list-says-more-results.md](../issues/U19-A24-oai-driver-list-says-more-results.md)).
+Issue report: [pkp-e2e#341](https://github.com/pkp/e2e/issues/341) ([docs/issues/U19-A24-oai-driver-list-says-more-results.md](../issues/U19-A24-oai-driver-list-says-more-results.md)).
 
 <a id="fn-f-a26"></a>
-**f-a26** — Live-probed 2026-11-13 on the `mysql` line (MySQL 8.0.46, PHP 8.3; OJS `3c99722dc8`, pkp-lib `ad75b174f0`) and the `mariadb` line (MariaDB 10.11), each from a reset install: a scratch journal, "Nowhere Article" published in no issue, "Issue Article" published in a published issue. ListIdentifiers read twice, 3 s apart, gave "Nowhere Article" the datestamp of each request (`2026-11-13T13:41:37Z`, then `…:40Z`) and "Issue Article" its own (`…:35Z`) both times; `from=` and `until=` today listed "Issue Article" alone; Identify's `earliestDatestamp` was the request's moment. The configurations run [43340246182](https://github.com/jardakotesovec/pkp-e2e/actions/runs/43340246182) reds U19 S3 (Identify's "Earliest Datestamp" later than the older record's) and S5 (`from` today lists nothing) on PHP 8.2 MySQL, PHP 8.2 MariaDB and PHP 8.3 MySQL. Code: OJS `APP\oai\ojs\OAIDAO::getRecordsRecordSetQuery()` selects and filters on `GREATEST(a.last_modified, i.last_modified, p.last_modified)` (six places) over `leftJoin('issues AS i', …)`; with no issue `i.last_modified` is NULL, and MySQL's and MariaDB's `GREATEST` answers NULL when any argument is (PostgreSQL's skips NULLs). `PKPOAIDAO::doCommonOAIFromRowOperations()` turns the NULL into `OAIUtils::UTCDate(strtotime(null))`, `UTCDate(false)`, which is `gmdate()` of now; `whereDate(NULL, …)` holds for no date; `getEarliestDatestamp()` takes the first row by `last_modified`, NULLs first on MySQL. The left join came with `1fb080776e` (pkp/pkp-lib#9295, 2025-08-06; 3.5 joins `issues` inner, so no article without an issue reaches its lists); on `ore` too (`9dffdeb147`). Fix tried on the `mysql` line: `COALESCE(i.last_modified, a.last_modified)` inside the `GREATEST`, the six places (`fix.diff` beside the script); with it the datestamp holds, both dated lists hold both articles, and U19 S3 and S5 pass. Re-walked 2026-11-17 by the issue report's script `shared/playwright/checks/issues/oai-datestamp-no-issue-mysql/walk.js` (OJS `925ed49f3b`, pkp-lib `3ed5d1c3b3`; MySQL 8.0.46, MariaDB 10.11.19, PostgreSQL 18.6 as the control), the two articles published through the publish window on a new journal: the same on MySQL and MariaDB, the expected answers on PostgreSQL. A publication whose `last_modified` is empty, as an install upgraded through 3.2 can hold, gives an article in an issue the same moving datestamp on MySQL; the fix the report tries gives every `GREATEST` argument a `COALESCE` fallback and showed the expected answers on all three databases.
-Issue report: [pkp-e2e#1096](https://github.com/jardakotesovec/pkp-e2e/issues/1096) ([docs/issues/U19-A26-oai-datestamp-no-issue-mysql.md](../issues/U19-A26-oai-datestamp-no-issue-mysql.md)).
+**f-a26** — Live-probed 2026-11-13 on the `mysql` line (MySQL 8.0.46, PHP 8.3; OJS `3c99722dc8`, pkp-lib `ad75b174f0`) and the `mariadb` line (MariaDB 10.11), each from a reset install: a scratch journal, "Nowhere Article" published in no issue, "Issue Article" published in a published issue. ListIdentifiers read twice, 3 s apart, gave "Nowhere Article" the datestamp of each request (`2026-11-13T13:41:37Z`, then `…:40Z`) and "Issue Article" its own (`…:35Z`) both times; `from=` and `until=` today listed "Issue Article" alone; Identify's `earliestDatestamp` was the request's moment. The configurations run [43340246182](https://github.com/pkp/e2e/actions/runs/43340246182) reds U19 S3 (Identify's "Earliest Datestamp" later than the older record's) and S5 (`from` today lists nothing) on PHP 8.2 MySQL, PHP 8.2 MariaDB and PHP 8.3 MySQL. Code: OJS `APP\oai\ojs\OAIDAO::getRecordsRecordSetQuery()` selects and filters on `GREATEST(a.last_modified, i.last_modified, p.last_modified)` (six places) over `leftJoin('issues AS i', …)`; with no issue `i.last_modified` is NULL, and MySQL's and MariaDB's `GREATEST` answers NULL when any argument is (PostgreSQL's skips NULLs). `PKPOAIDAO::doCommonOAIFromRowOperations()` turns the NULL into `OAIUtils::UTCDate(strtotime(null))`, `UTCDate(false)`, which is `gmdate()` of now; `whereDate(NULL, …)` holds for no date; `getEarliestDatestamp()` takes the first row by `last_modified`, NULLs first on MySQL. The left join came with `1fb080776e` (pkp/pkp-lib#9295, 2025-08-06; 3.5 joins `issues` inner, so no article without an issue reaches its lists); on `ore` too (`9dffdeb147`). Fix tried on the `mysql` line: `COALESCE(i.last_modified, a.last_modified)` inside the `GREATEST`, the six places (`fix.diff` beside the script); with it the datestamp holds, both dated lists hold both articles, and U19 S3 and S5 pass. Re-walked 2026-11-17 by the issue report's script `shared/playwright/checks/issues/oai-datestamp-no-issue-mysql/walk.js` (OJS `925ed49f3b`, pkp-lib `3ed5d1c3b3`; MySQL 8.0.46, MariaDB 10.11.19, PostgreSQL 18.6 as the control), the two articles published through the publish window on a new journal: the same on MySQL and MariaDB, the expected answers on PostgreSQL. A publication whose `last_modified` is empty, as an install upgraded through 3.2 can hold, gives an article in an issue the same moving datestamp on MySQL; the fix the report tries gives every `GREATEST` argument a `COALESCE` fallback and showed the expected answers on all three databases.
+Issue report: [pkp-e2e#1096](https://github.com/pkp/e2e/issues/1096) ([docs/issues/U19-A26-oai-datestamp-no-issue-mysql.md](../issues/U19-A26-oai-datestamp-no-issue-mysql.md)).
 
 <a id="fn-f-a27"></a>
 **f-a27** — Live-probed 2026-10-16 at pkp/ojs#5947's head (note q20a), OJS: the earlier version's record gave `…/article/view/17` as its only "Resource Identifier"; that page showed version 2.0. Code: `APP\oai\ojs\OAIDAO::setOAIData()` points the submission's `currentPublicationId` at the rendered version, while `plugins/metadata/dc11/filter/Dc11SchemaArticleAdapter.php` writes "Resource Identifier" as `article/view/{getBestId()}` (line 172), with no version. Not the PR's: the per-version records came with `pkp/ojs#5674`, and the PR only reorders the UNION.
@@ -2246,7 +2246,7 @@ Issue report: [pkp-e2e#1096](https://github.com/jardakotesovec/pkp-e2e/issues/10
 
 <a id="fn-f-omp3"></a>
 **f-omp3** — Live-probed 2026-09-26: note q10, the OMP part. Code: note j.
-Issue report: [pkp-e2e#299](https://github.com/jardakotesovec/pkp-e2e/issues/299) ([docs/issues/U19-OMP3-oai-unknown-set-lists-other-records.md](../issues/U19-OMP3-oai-unknown-set-lists-other-records.md)).
+Issue report: [pkp-e2e#299](https://github.com/pkp/e2e/issues/299) ([docs/issues/U19-OMP3-oai-unknown-set-lists-other-records.md](../issues/U19-OMP3-oai-unknown-set-lists-other-records.md)).
 
 <a id="fn-f-omp4"></a>
 **f-omp4** — Live-probed 2026-09-26: a book published with its abstract saved empty on "Title & Abstract" made the press's ListRecords, its GetRecord and the site-wide `set={press}` list answer 500, while the site-wide first page (without the book) and ListIdentifiers answered; the server log: `Dc11SchemaPublicationFormatAdapter::addLocalizedElements(): Argument #3 ($localizedValues) must be of type array, null given`. The book was unpublished again at once. Code: note f (`Dc11SchemaPublicationFormatAdapter::addLocalizedElements(…, array $localizedValues)` receives `$publication->getData('abstract')`, null when never set; OMP's "Title & Abstract" does not require the abstract). Fixed by pkp/omp#2490 (the `(array)` cast and `?array`, as pkp/ojs#5753 did for OJS): walked 2026-10-05 at the PR head `bd8c5a28c6`, before its merge, on the default dataset (the issue report's steps, its kept walk): after the abstract is emptied the press's ListRecords, the site-wide list with and without `set=publicknowledge` and GetRecord of book 14's format answer 200, book 14's record with 20 elements and no `dc:description`; the abstract typed back gives the 21st.
@@ -2254,33 +2254,33 @@ Issue report: pkp-e2e#253, closed at the merge (the report and its walk deleted;
 
 <a id="fn-f-omp6"></a>
 **f-omp6** — Live-probed 2026-09-26: note q10; the deleted record's set name keeps the space, and the seeded press's series read " Monographs" and " Textbooks" at `…/fr_CA/oai`. Code: note j.
-Issue report: [pkp-e2e#334](https://github.com/jardakotesovec/pkp-e2e/issues/334) ([docs/issues/U19-OMP6-oai-series-set-name-leading-space.md](../issues/U19-OMP6-oai-series-set-name-leading-space.md)).
+Issue report: [pkp-e2e#334](https://github.com/pkp/e2e/issues/334) ([docs/issues/U19-OMP6-oai-series-set-name-leading-space.md](../issues/U19-OMP6-oai-series-set-name-leading-space.md)).
 
 <a id="fn-f-omp7"></a>
 **f-omp7** — Live-probed 2026-09-26: a book whose formats were `publicationFormat/131` and `/132` listed `/136` and `/137` once "Version of Record 2.0" was published on screen, and GetRecord of `/131` answered "No matching identifier in this repository", with no deleted record. Code: note e (each version has formats of its own, and the record is a format of the current version).
 
 <a id="fn-f-omp8"></a>
 **f-omp8** — Live-probed 2026-10-03 on OMP `main` (`3b0ecf794c`, lib/pkp `3dc90c81a6`), PKP's default test dataset (pkp/datasets `e8dafbc`), PostgreSQL: book 14 ("From Bricks to Brains: …"), published, returned with "Return to Workflow" › "Confirm" as `dbarnes`; the press's signed-out ListRecords in `oai_dc` then no longer carried the book, and held no deleted record for it. With omp `OAIDAO` reading the current publication's status in place of the submission's (the fix the issue report proposes, tried the same day), the book's record was listed again. Code: `ReturnToWorkflow::getNewStatus()` returns `PKPSubmission::STATUS_QUEUED` and the version keeps `PKPPublication::STATUS_PUBLISHED`; omp `OAIDAO` lists formats of submissions with `ms.status = STATUS_PUBLISHED`, and OMP writes format tombstones only on unpublish and on a format's availability or approval change (note n). OJS's `OAIDAO` selects on `p.status` (the publication), so a returned article stays listed (read in the code, not walked). Since: d52aa4c84b (pkp/pkp-lib#12881 for pkp/pkp-lib#12799, 2026-06-09), which created the decision. Kept walk: `shared/playwright/checks/issues/returned-item-gone-search-still-lists/walk.js` (step 4 reads the OAI list).
-Issue report (the Search spec's OMP3 and OPS4, this entry under its "Reach"): [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/jardakotesovec/pkp-e2e/issues/709).
+Issue report (the Search spec's OMP3 and OPS4, this entry under its "Reach"): [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/pkp/e2e/issues/709).
 
 <a id="fn-f-omp9"></a>
 **f-omp9** — Live-probed 2026-10-22 on a second press once A1 was fixed, `main` and 3.5: note q8a (`set=u19a1` at the press's address and the site-wide one listed the deleted record of the book in no series and not that of the book in the series `psy`). Not walked on the first press: on the test installs `publicknowledge` holds no published book, and its own ListIdentifiers answered "No matching records in this repository" on all three apps before and after the walk below. Live-probed 2026-10-05 (Rules 4b, 7b, 7d, 8; A1), OMP `main`, two runs, each on a scratch press seeded with a series `ser` and two published books, one in the series and one in none, both then unpublished with "Unpublish" as the press's Press Manager: before, ListSets named `{press}` and `{press}:ser`, the headers read `[{press}:ser]` and `[{press}]`, `set={press}:ser` listed the series book only and `set={press}` both, at both addresses; after, the site-wide list without a set gave the two deleted records with the same sets, while the press's own lists, `set={press}` and `set={press}:ser` at both addresses, answered "No matching records in this repository" and GetRecord at the press's address "No matching identifier in this repository" (A1). OPS control the same day: an unposted preprint's deleted record, set `{server}:PRE`, was listed under `set={server}` at the server's address and the site-wide one. Code: omp `APP\oai\omp\OAIDAO::getRecordsRecordSetQuery()` compares the tombstone's set with `where('dot.set_spec', '=', $set)`; OJS and OPS add `orWhere(…, 'like', $set . ':%')`; OMP on `stable-3_5_0` has the same exact match. First noted in the A1 issue report's "Left out" (2026-10-01). Kept walk: `shared/playwright/checks/U19/I05/i05.js`.
-Issue report: [pkp-e2e#1060](https://github.com/jardakotesovec/pkp-e2e/issues/1060) ([docs/issues/U19-OMP9-oai-press-set-misses-series-deleted-records.md](../issues/U19-OMP9-oai-press-set-misses-series-deleted-records.md)).
+Issue report: [pkp-e2e#1060](https://github.com/pkp/e2e/issues/1060) ([docs/issues/U19-OMP9-oai-press-set-misses-series-deleted-records.md](../issues/U19-OMP9-oai-press-set-misses-series-deleted-records.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Live-probed 2026-09-26: note q11, the preprint server part. Code: note l; the column name `a.last-modified` came with ops `5df1969511` "pkp/pkp-lib#6963 Port OAI rewrite to Laravel to OPS" (2021-06-11). Postgres answers "column … does not exist".
-Issue report: [pkp-e2e#252](https://github.com/jardakotesovec/pkp-e2e/issues/252) ([docs/issues/U19-OPS1-preprint-server-oai-until-fails.md](../issues/U19-OPS1-preprint-server-oai-until-fails.md)). The team's copy is `pkp/pkp-lib#13903` (2026-11-27), one issue for A2, A20 and OPS1.
+Issue report: [pkp-e2e#252](https://github.com/pkp/e2e/issues/252) ([docs/issues/U19-OPS1-preprint-server-oai-until-fails.md](../issues/U19-OPS1-preprint-server-oai-until-fails.md)). The team's copy is `pkp/pkp-lib#13903` (2026-11-27), one issue for A2, A20 and OPS1.
 
 <a id="fn-f-ops3"></a>
 **f-ops3** — Live-probed 2026-09-26: "Working Paper" typed in a section's "Identify items posted in this section as a(n)"; its preprint's record read the two eu-repo words only, and the preprint's page, signed out, did not show the words. Code: note f; ops `512707bc6d` "Additional changes to OAI in PPS" (2019-11-21) removed `getIdentifyType()` from the adapter; the section form still offers the field (`sectionForm.tpl`, `manager.sections.identifyType`).
 
 <a id="fn-f-ops4"></a>
 **f-ops4** — Live-probed 2026-09-26, all three apps, two runs: after "Remove" under Administration › Hosted Journals ("Are you sure you want to permanently delete … and all of its contents?", "OK"), site-wide GetRecord of a posted preprint answered "No matching identifier in this repository" and no tombstone row was left; a removed journal's and press's items read as deleted, with a tombstone row each. Code: note n.
-Issue report: [pkp-e2e#302](https://github.com/jardakotesovec/pkp-e2e/issues/302) ([docs/issues/U19-OPS4-removed-preprint-server-no-deleted-records.md](../issues/U19-OPS4-removed-preprint-server-no-deleted-records.md)).
+Issue report: [pkp-e2e#302](https://github.com/pkp/e2e/issues/302) ([docs/issues/U19-OPS4-removed-preprint-server-no-deleted-records.md](../issues/U19-OPS4-removed-preprint-server-no-deleted-records.md)).
 
 <a id="fn-f-ops5"></a>
 **f-ops5** — Live-probed 2026-10-03 on OPS `main` (`c8af945bb7`, lib/pkp `3dc90c81a6`), PKP's default test dataset (pkp/datasets `e8dafbc`), PostgreSQL: preprint 12 ("Sodium butyrate improves growth performance …"), posted, returned with "Return to Workflow" › "Confirm" as `dbarnes`. With the server's list query changed to read the current publication's status (a trial of the issue report's fix), the signed-out ListRecords in `oai_dc` answered 18 records after the return where it had answered 17 before: the preprint's live record and the deleted record written at the return. The unchanged query lists only submissions with `a.status = STATUS_PUBLISHED`, so on an unpatched server the live record leaves and the deleted record alone remains (read in the code; the Search spec's OPS4 records the same day's probe). Code: `ReturnToWorkflow::getNewStatus()` returns `PKPSubmission::STATUS_QUEUED`, which ops `Repository::updateStatus()` takes as the submission leaving `STATUS_PUBLISHED` and answers with a `PreprintTombstoneManager` tombstone (note n), while the version keeps `PKPPublication::STATUS_PUBLISHED`. A decline after the return, and "Return to Done", were not read in the OAI lists. Since: d52aa4c84b (pkp/pkp-lib#12881 for pkp/pkp-lib#12799, 2026-06-09), which created the decision. Kept walk: `shared/playwright/checks/issues/returned-item-gone-search-still-lists/walk.js` (step 4 reads the OAI list).
-Issue report (the Search spec's OMP3 and OPS4; this half under its "Reach" and "What goes with it", and left out of its OPS diff): [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/jardakotesovec/pkp-e2e/issues/709).
+Issue report (the Search spec's OMP3 and OPS4; this half under its "Reach" and "What goes with it", and left out of its OPS diff): [docs/issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md](../issues/U15-OMP3-OPS4-returned-item-gone-search-still-lists.md), filed as [pkp-e2e#709](https://github.com/pkp/e2e/issues/709).
 
 ## Reference — entry points & surfaces
 

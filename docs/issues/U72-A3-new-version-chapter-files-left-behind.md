@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#700` for `pkp/pkp-lib#2072` · [ce205d5836](https://github.com/pkp/omp/commit/ce205d58362e3bdcfaf1dc59e43c6c068e12415c) · 2019-08-21 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U72 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a3)
+- **Tracked in** spec U72 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -205,7 +205,7 @@ In `version()`, treat a file assigned to any version's copy of a chapter
 (the chapters with the same source chapter) as that chapter's file:
 move the working files to the new chapter, and assign the proof copies
 by the same rule
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-chapter-files-left-behind/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-chapter-files-left-behind/fix.diff)):
 
 ```diff
 +        // Files linked to a chapter that belong to the submission rather than to a publication
@@ -312,9 +312,9 @@ books that already have versions need the upgrade migration.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-chapter-files-left-behind/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-chapter-files-left-behind/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-chapter-files-left-behind/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-chapter-files-left-behind/lib.js),
   run on an install freshly loaded from the dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/new-version-chapter-files-left-behind/walk.js [neighbour|repair|wayround|older-source]`.
   Without a mode it takes steps 1–10; `repair` adds steps 11–13,

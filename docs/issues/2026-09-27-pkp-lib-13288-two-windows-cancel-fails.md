@@ -10,7 +10,7 @@
   - 3.3: none (code; the same restore)
 - **Introduced** `pkp/pkp-lib#13288` for `pkp/pkp-lib#13286` · [11c86d536f](https://github.com/pkp/pkp-lib/commit/11c86d536fa291cbadbaa9094c4cb770f5046bdf) · 2026-09-08 · Touhidur Rahman (touhidurabir); merged 2026-09-27 as [f38c4a4a10](https://github.com/pkp/pkp-lib/commit/f38c4a4a10c13a0764a7fd93f0bce1b51d947660)
 - **Upstream** none found (2026-12-04); `pkp/pkp-lib#13286` (open) is the change's own issue
-- **Tracked in** spec U36 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a24); ci-triage row
+- **Tracked in** spec U36 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a24); ci-triage row
 - **Checked** 2026-09-27 (OJS, OMP) and 2026-09-30 (OJS), each branch's tip then; the Cause's code re-read at `main` on 2026-12-04
 - **Model** claude-opus-5-5
 
@@ -105,7 +105,7 @@ Reach:
 - a galley's "Change File" (not driven);
 - the same session key is what fails on a second pick in one window, a
   separate issue report
-  (https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/2026-09-27-pkp-lib-13288.md).
+  (https://github.com/pkp/e2e/blob/main/docs/issues/2026-09-27-pkp-lib-13288.md).
 
 ## Proposed fix
 
@@ -129,7 +129,7 @@ token, and it is not yet tried.
 ## Evidence
 
 - **Kept script**: `cancel-picks.js` in
-  https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13288/,
+  https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13288/,
   `MODE=s2` (two windows, cancel B then A):
   `PROBE_FEATURE=sync PROBE_AGENT=<agent> MODE=s2 node bin/probe.js ojs shared/playwright/checks/sync/pkp-lib-13288/cancel-picks.js`.
   It runs on a scratch journal of its own, not the default dataset, and

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#8407` for `pkp/pkp-lib#5716` · [1a7fbb216f](https://github.com/pkp/pkp-lib/commit/1a7fbb216faff64f262d5ac14f263ea70f7ae6f5) · 2022-11-03 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a19)
+- **Tracked in** spec U27 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a19)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -108,7 +108,7 @@ Reach:
 ## Proposed fix
 
 Leave the two default request templates out of the test
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/fix.diff)):
 
 ```diff
          $templates = $this->getEmailTemplates();
@@ -156,9 +156,9 @@ Small: one condition in one shared form class.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/lib.js),
   run on an install loaded from the default dataset (pkp/datasets
   e8dafbc, 2026-10-02; PostgreSQL):
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<id> ONLY=ojs,omp node bin/probe.js all shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/walk.js`

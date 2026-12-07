@@ -1796,7 +1796,7 @@ one journal put the two components in different orders.
 store fetches `genres` through the programming interface, which returns
 disabled rows too, and filters on `dependent` only. Live-probed
 2026-09-27, all three apps (note td8).
-Issue report: [pkp-e2e#818](https://github.com/jardakotesovec/pkp-e2e/issues/818) ([docs/issues/U58-A2-media-page-offers-deleted-component.md](../../../../docs/issues/U58-A2-media-page-offers-deleted-component.md)).
+Issue report: [pkp-e2e#818](https://github.com/pkp/e2e/issues/818) ([docs/issues/U58-A2-media-page-offers-deleted-component.md](../../../../docs/issues/U58-A2-media-page-offers-deleted-component.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Notes f, g and h: `deleteById()` keeps the row, `keyExists()`
@@ -1826,12 +1826,12 @@ Statement" page (live-probed 2026-09-27, all three apps).
 **f-a7** — `manager.setup.workflow.reviewerSuggestionsHelp.description`
 (lib/pkp `manager.po`): its second sentence repeats
 `manager.setup.workflow.contributorsHelp.description` word for word.
-Issue report: [pkp-e2e#827](https://github.com/jardakotesovec/pkp-e2e/issues/827) ([docs/issues/U58-A7-reviewer-suggestion-help-describes-contributors.md](../../../../docs/issues/U58-A7-reviewer-suggestion-help-describes-contributors.md)).
+Issue report: [pkp-e2e#827](https://github.com/pkp/e2e/issues/827) ([docs/issues/U58-A7-reviewer-suggestion-help-describes-contributors.md](../../../../docs/issues/U58-A7-reviewer-suggestion-help-describes-contributors.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — `manager.setup.genres.key.description` (lib/pkp `manager.po`),
 "An optional short symbolic identifer for this genre.", in the three apps.
-Issue report: [pkp-e2e#830](https://github.com/jardakotesovec/pkp-e2e/issues/830) ([docs/issues/U58-A8-component-key-help-misspelled-genre.md](../../../../docs/issues/U58-A8-component-key-help-misspelled-genre.md)).
+Issue report: [pkp-e2e#830](https://github.com/pkp/e2e/issues/830) ([docs/issues/U58-A8-component-key-help-misspelled-genre.md](../../../../docs/issues/U58-A8-component-key-help-misspelled-genre.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — OPS `locale/fr_CA/default.po` leaves
@@ -1841,13 +1841,13 @@ untranslated key as the French name. Live-probed 2026-09-27, two runs
 per app, OJS the control: the list in French, and on a preprint server
 with English and French form languages the seven names in the list, in
 each "Edit" window and after "Restore Defaults".
-Issue report: [pkp-e2e#360](https://github.com/jardakotesovec/pkp-e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../../../../docs/issues/U57-A8-french-default-texts-stored-as-codes.md)).
+Issue report: [pkp-e2e#360](https://github.com/pkp/e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../../../../docs/issues/U57-A8-french-default-texts-stored-as-codes.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note f: the box's own check accepts spaces, and the server's
 `FormValidatorLocale` answers with `manager.setup.form.genre.nameRequired`,
 which no locale file defines. Live-probed 2026-09-27, two runs per app.
-Issue report: [pkp-e2e#480](https://github.com/jardakotesovec/pkp-e2e/issues/480) ([docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md](../../../../docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md)).
+Issue report: [pkp-e2e#480](https://github.com/pkp/e2e/issues/480) ([docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md](../../../../docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Note d: the default texts carry `submissionGuidelinesUrl`,
@@ -1859,7 +1859,7 @@ filled once at context creation with the absolute address. Live-probed
 `manager.genres.alertDelete`, shown as a browser alert; the confirmation
 window does not close on it. Live-probed 2026-09-27, two runs per
 app (note td6).
-Issue report: [pkp-e2e#511](https://github.com/jardakotesovec/pkp-e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../../../../docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
+Issue report: [pkp-e2e#511](https://github.com/pkp/e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../../../../docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Live-probed 2026-10-06, all three apps, one run each (note
@@ -1890,7 +1890,7 @@ home page; a press and a preprint server answer "404 Not Found" there.
 Live-probed 2026-09-27, OJS, two journals: no "Copyright" row without a
 copyright notice; an empty row once one was saved; the License Terms in
 it once those were saved on Settings › Distribution › "License".
-Issue report: [pkp-e2e#822](https://github.com/jardakotesovec/pkp-e2e/issues/822) ([docs/issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md](../../../../docs/issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md)).
+Issue report: [pkp-e2e#822](https://github.com/pkp/e2e/issues/822) ([docs/issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md](../../../../docs/issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — OMP `locale/en/manager.po`:
@@ -1898,7 +1898,7 @@ Issue report: [pkp-e2e#822](https://github.com/jardakotesovec/pkp-e2e/issues/822
 submitting new articles to the press. …" and `manager.setup.copyrightNotice`
 "Copyright notice"; OMP's `about.copyrightNotice` on the page reads
 "Copyright Notice".
-Issue reports: "Disable Submissions" [pkp-e2e#831](https://github.com/jardakotesovec/pkp-e2e/issues/831) (docs/issues/U58-OMP1-press-disable-submissions-help-says-articles.md); the label [pkp-e2e#832](https://github.com/jardakotesovec/pkp-e2e/issues/832) (docs/issues/U58-OMP1-press-copyright-notice-label-lowercase.md).
+Issue reports: "Disable Submissions" [pkp-e2e#831](https://github.com/pkp/e2e/issues/831) (docs/issues/U58-OMP1-press-disable-submissions-help-says-articles.md); the label [pkp-e2e#832](https://github.com/pkp/e2e/issues/832) (docs/issues/U58-OMP1-press-copyright-notice-label-lowercase.md).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — OMP `templates/frontend/pages/submissions.tpl`: the
@@ -1907,7 +1907,7 @@ copyright notice's `editLink.tpl` include passes
 `submission/instructions`; `workflow.tpl` has no side tab `authorGuidelines`.
 Live-probed 2026-09-27, OMP with journal and server controls (note
 td10).
-Issue report: [pkp-e2e#823](https://github.com/jardakotesovec/pkp-e2e/issues/823) (docs/issues/U58-OMP2-press-copyright-edit-opens-disable-submissions.md).
+Issue report: [pkp-e2e#823](https://github.com/pkp/e2e/issues/823) (docs/issues/U58-OMP2-press-copyright-edit-opens-disable-submissions.md).
 
 <a id="fn-f-omp3"></a>
 **f-omp3** — OMP `registry/genres.xml` (note f); OMP `schemas/context.json`

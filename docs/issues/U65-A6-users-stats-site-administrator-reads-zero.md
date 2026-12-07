@@ -12,7 +12,7 @@
   [bacbe92996](https://github.com/pkp/pkp-lib/commit/bacbe92996b4d8b389aae46f89574fef91969bf1)
   · 2021-08-19 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U65 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a6)
+- **Tracked in** spec U65 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -120,7 +120,7 @@ Reach:
 
 Restore the guard in `getRolesOverview()`, where the rows are chosen,
 using the `$contextOnly` flag `getRoleNames()` already has for this:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-stats-site-administrator-reads-zero/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-stats-site-administrator-reads-zero/fix.diff).
 
 ```diff
 -        $roleNames = Application::get()->getRoleNames();
@@ -169,7 +169,7 @@ Small: one line in the shared repository, restoring 3.3's behaviour.
 ## Evidence
 
 - Kept script, which takes the Steps on the three apps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-stats-site-administrator-reads-zero/walk.js);
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-stats-site-administrator-reads-zero/walk.js);
   with the argument `neighbour` it reads the same page signed in as
   `rvaca` instead, the check that the fix changes no other row.
 - Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/users-stats-site-administrator-reads-zero/walk.js`

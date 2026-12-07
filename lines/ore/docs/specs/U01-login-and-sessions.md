@@ -1413,7 +1413,7 @@ imported accounts, or pre-cap registrations). Live-probed: typing 34
 characters leaves 32 in the box and sign-in fails with the generic error
 (OJS and OMP, 2026-07-31); the same cap observed on the reset form
 (2026-07-31) and the Confirm Access box (2026-08-01).
-Issue report: [pkp-e2e#795](https://github.com/jardakotesovec/pkp-e2e/issues/795) ([docs/issues/U03-A7-password-boxes-keep-32-characters.md](../../../../docs/issues/U03-A7-password-boxes-keep-32-characters.md)) (with [User profile A7](U03-user-profile.md#a7)).
+Issue report: [pkp-e2e#795](https://github.com/pkp/e2e/issues/795) ([docs/issues/U03-A7-password-boxes-keep-32-characters.md](../../../../docs/issues/U03-A7-password-boxes-keep-32-characters.md)) (with [User profile A7](U03-user-profile.md#a7)).
 
 <a id="fn-a2"></a>
 **f-a2** — `userLogin.tpl`: `<input type="checkbox" name="remember" ...
@@ -1423,7 +1423,7 @@ renders the box ticked regardless of any prior choice. Live-confirmed
 2026-07-31: pre-ticked on a fresh Login page in OJS, OMP and OPS.
 Live-probed 2026-09-29 (OJS, OMP, OPS; two runs each): a sign-in refused
 with the box unticked shows the form again with it ticked.
-Issue report: [pkp-e2e#820](https://github.com/jardakotesovec/pkp-e2e/issues/820) ([docs/issues/U01-A2-keep-me-logged-in-always-ticked.md](../../../../docs/issues/U01-A2-keep-me-logged-in-always-ticked.md)).
+Issue report: [pkp-e2e#820](https://github.com/pkp/e2e/issues/820) ([docs/issues/U01-A2-keep-me-logged-in-always-ticked.md](../../../../docs/issues/U01-A2-keep-me-logged-in-always-ticked.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — Live-probed 2026-07-31 (OJS) and 2026-08-01 (OPS; the form's
@@ -1463,7 +1463,7 @@ on another participant's row mid-impersonation too (its action config,
 Fix per review: return false from `getPropertyCanLoginAs` when
 `Validation::loggedInAs()` is active, so every Vue consumer inherits the
 legacy rule.
-Issue report: [pkp-e2e#824](https://github.com/jardakotesovec/pkp-e2e/issues/824) ([docs/issues/U01-A4-second-login-as-strands-operator.md](../../../../docs/issues/U01-A4-second-login-as-strands-operator.md)).
+Issue report: [pkp-e2e#824](https://github.com/pkp/e2e/issues/824) ([docs/issues/U01-A4-second-login-as-strands-operator.md](../../../../docs/issues/U01-A4-second-login-as-strands-operator.md)).
 
 <a id="fn-a5"></a>
 **f-a5** — Flag `user.mustChangePassword`. Live-probed 2026-07-31 (OJS,
@@ -1528,7 +1528,7 @@ Since pkp-lib `3407fc5bc0` (2026-10-06; 3.5 `edc3d36c74`) nothing reads
 the remember cookie, so the lapsed sign-in is signed out on every page
 (live-probed 2026-10-07, notes c and f-a14) and the half-signed-in state
 does not arise on either line; the "Login As" walk above was not re-run.
-Issue report: [pkp-e2e#828](https://github.com/jardakotesovec/pkp-e2e/issues/828) (docs/issues/U01-A8-login-as-after-idle-limit-server-error.md).
+Issue report: [pkp-e2e#828](https://github.com/pkp/e2e/issues/828) (docs/issues/U01-A8-login-as-after-idle-limit-server-error.md).
 
 <a id="fn-a9"></a>
 **f-a9** — `dateLastLogin`, set by `Validation::registerUserSession()` and
@@ -1564,7 +1564,7 @@ account's next sign-in diverts to "Change Password". A second account,
 flagged the same way, then opened with "Edit User" and saved with "OK"
 with nothing changed, signs in next straight to My Submissions with no
 "Change Password".
-Issue report: [pkp-e2e#829](https://github.com/jardakotesovec/pkp-e2e/issues/829) ([docs/issues/U01-A10-edit-user-hides-clears-change-password.md](../../../../docs/issues/U01-A10-edit-user-hides-clears-change-password.md)).
+Issue report: [pkp-e2e#829](https://github.com/pkp/e2e/issues/829) ([docs/issues/U01-A10-edit-user-hides-clears-change-password.md](../../../../docs/issues/U01-A10-edit-user-hides-clears-change-password.md)).
 
 <a id="fn-a11"></a>
 **f-a11** — Live-probed 2026-09-28 (OJS, OMP, OPS; two runs each; scratch
@@ -1576,7 +1576,7 @@ Password" and the error, and the title reads only the journal's name
 (`LoginHandler::savePassword()` re-displays
 `user/loginChangePassword.tpl` without the page title the
 `changePassword` op sets).
-Issue report: [pkp-e2e#821](https://github.com/jardakotesovec/pkp-e2e/issues/821) ([docs/issues/U01-A11-refused-password-form-tab-loses-name.md](../../../../docs/issues/U01-A11-refused-password-form-tab-loses-name.md)).
+Issue report: [pkp-e2e#821](https://github.com/pkp/e2e/issues/821) ([docs/issues/U01-A11-refused-password-form-tab-loses-name.md](../../../../docs/issues/U01-A11-refused-password-form-tab-loses-name.md)).
 
 <a id="fn-a12"></a>
 **f-a12** — Live-probed 2026-09-29 (Rule 2; OJS, OMP, OPS identical; two
@@ -1670,7 +1670,7 @@ the merge OJS's `lib/pkp` points at the PR's round-2 head `f37a174626`
 (the gate without the navigation menu API's), OMP's and OPS's at
 `042726ebf6` (no gate); they take the merge with their next pointer
 bump.
-Issue report: [pkp-e2e-sec#6](https://github.com/jardakotesovec/pkp-e2e-sec/issues/6) (closed 2026-10-20, fixed by `pkp/pkp-lib#13521`).
+Issue report: [pkp-e2e-sec#6](https://github.com/pkp/e2e-sec/issues/6) (closed 2026-10-20, fixed by `pkp/pkp-lib#13521`).
 
 <a id="fn-a14"></a>
 **f-a14** — pkp-lib `3407fc5bc0` ("Fix an issue with disabled accounts

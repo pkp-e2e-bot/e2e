@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#3018` for `pkp/pkp-lib#6419` · [f891410d45](https://github.com/pkp/ojs/commit/f891410d45bffedc7b55c802b0b48828efa271d1) · 2021-01-26 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U52 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a2)
+- **Tracked in** spec U52 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a2)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ Settle the request where a publication fee is settled: in
 case. When it fulfils a fee payment, it also deletes every other queued
 publication fee payment for the same submission through
 `QueuedPaymentDAO::deleteById()`, which takes the Authors' tasks with
-them. [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/fee-task-stays-after-fee-recorded/fix.diff)
+them. [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/fee-task-stays-after-fee-recorded/fix.diff)
 adds `deleteQueuedPublicationPayments()` and calls it from that case:
 
 ```php
@@ -238,8 +238,8 @@ an upgrade migration to repair them.
 
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/fee-task-stays-after-fee-recorded/walk.js)
-  (helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/fee-task-stays-after-fee-recorded/lib.js)),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/fee-task-stays-after-fee-recorded/walk.js)
+  (helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/fee-task-stays-after-fee-recorded/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/fee-task-stays-after-fee-recorded/walk.js`.
   It records each screen and also reads, without writing, the rows of

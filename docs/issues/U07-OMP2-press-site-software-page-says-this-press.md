@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** [130046e0b2](https://github.com/pkp/omp/commit/130046e0b23d11306247aab42e235fdfbf57a79e) (a Weblate commit, no PR) · 2022-07-02 · Jonas Raoni Soares da Silva (jonasraoni); reached `main` in the translations merge [9cf7f6160](https://github.com/pkp/omp/commit/9cf7f6160747dafb9e8d74e9bc6c42d6e33b2c3e)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U07 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#omp2)
+- **Tracked in** U07 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#omp2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -128,7 +128,7 @@ Reach:
 Restore the opening of the English site string with a pkp/omp commit to
 `locale/en/locale.po` on `main`, backported to `stable-3_5_0` and
 `stable-3_4_0`. Tried on `main`:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-software-page-says-this-press/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-software-page-says-this-press/fix.diff).
 
 ```diff
  msgid "about.aboutOMPSite"
@@ -179,7 +179,7 @@ Small: one line in one English locale file, and the fuzzy flags.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-software-page-says-this-press/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-software-page-says-this-press/walk.js).
   It takes the Steps on OJS, OMP and OPS, the second context created
   through Administration's screens, on an install freshly loaded from the
   default dataset (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL). From a
@@ -209,4 +209,4 @@ Small: one line in one English locale file, and the fuzzy flags.
 - Seen on the way, a separate fault (in the code, not walked): the Russian
   site string reads `{$ompVersion, которая` with no closing brace, so the
   placeholder is not filled. Written up in
-  [U07-A14-software-page-version-placeholder-raw.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U07-A14-software-page-version-placeholder-raw.md).
+  [U07-A14-software-page-version-placeholder-raw.md](https://github.com/pkp/e2e/blob/main/docs/issues/U07-A14-software-page-version-placeholder-raw.md).

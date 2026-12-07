@@ -10,7 +10,7 @@
   - 3.3: none (code; no Data Citations table)
 - **Introduced** the type list without an empty entry: `pkp/pkp-lib#12079` for `pkp/pkp-lib#6278` · [bd6bebd1fa](https://github.com/pkp/pkp-lib/commit/bd6bebd1faa00435910c67ee46fb1d7eb7298f00) · 2026-02-13 · Antti-Jussi Nygård (ajnyga); the rule that refuses a cleared identifier: `pkp/pkp-lib#12455` for `pkp/pkp-lib#12354` · [6be6b501c1](https://github.com/pkp/pkp-lib/commit/6be6b501c1817cec29efdd1e4aa072f3e4340ae2) · 2026-04-01 · the same author; the save that keeps a cleared field: `pkp/pkp-lib#10542` for `pkp/pkp-lib#10292` · [88ab86bb99](https://github.com/pkp/pkp-lib/commit/88ab86bb9930b4f3872dcb8f0d523b5d75c50c96) · 2024-11-12 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** `pkp/pkp-lib#12658` (closed): the same fault, a cleared setting kept on save, fixed in the shared code for settings stored per language only; a field with one value, like these, is still kept
-- **Tracked in** spec U42 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a15)
+- **Tracked in** spec U42 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a15)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ empty entry; let a `null` delete a setting of one value on the
 `SettingsBuilder` path, as it already does a multilingual one; check an
 edit's identifier and type as a pair against what is stored; and have
 `Announcement::save()` read its stored picture before saving
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/data-citation-identifier-cannot-be-removed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/data-citation-identifier-cannot-be-removed/fix.diff),
 four files in `lib/pkp`; excerpts):
 
 ```diff
@@ -237,8 +237,8 @@ four files in `lib/pkp`; excerpts):
   `fresh()->image` reads `null`, and the picture's file would stay on
   disk. Reading the image as loaded (`getOriginal()`) before
   `parent::save()` keeps the file delete working. The fix for
-  [pkp-e2e#771](https://github.com/jardakotesovec/pkp-e2e/issues/771)
-  ([U12-A12-announcement-image-files-left-behind.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U12-A12-announcement-image-files-left-behind.md))
+  [pkp-e2e#771](https://github.com/pkp/e2e/issues/771)
+  ([U12-A12-announcement-image-files-left-behind.md](https://github.com/pkp/e2e/blob/main/docs/issues/U12-A12-announcement-image-files-left-behind.md))
   makes the same change and more, with another `deleteImage()`
   signature; the two diffs conflict in `save()` and `deleteImage()`, and
   neither applies on top of the other. If that fix lands first, this one
@@ -291,9 +291,9 @@ Medium: four files in pkp-lib, and the shared trait's new meaning of
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/data-citation-identifier-cannot-be-removed/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/data-citation-identifier-cannot-be-removed/walk.js),
   with the helpers of
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/lib.js).
   It takes the Steps as `dbarnes` on PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03), reads the panel's fields, the save's answer and
   the stored settings for reference; between steps 7 and 8 it also
@@ -302,7 +302,7 @@ Medium: four files in pkp-lib, and the shared trait's new meaning of
   the argument `nb` instead checks what the fix must keep (the refusals,
   an identifier change, an add without an identifier) and clears "Year"
   and "URL". The announcement check is the U12 A12 report's
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-image-files-left-behind/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-image-files-left-behind/walk.js)
   with `MODE=neighbour`, which lists the public files folder after each
   step.
 - Tips walked, on PostgreSQL (the fault does not depend on the

@@ -10,7 +10,7 @@
   - 3.3: none (code; no such check)
 - **Introduced** `pkp/pkp-lib#12527` for `pkp/pkp-lib#12497` · [7ce4f2e80b](https://github.com/pkp/pkp-lib/commit/7ce4f2e80b42bef81caf473a325e3064bdd78725) · 2026-04-02 · Vitaliy (Vitaliy-1); on `stable-3_5_0` `pkp/pkp-lib#12525`, [75e92f8dd5](https://github.com/pkp/pkp-lib/commit/75e92f8dd53bb661e83fcfe5b47a263c1a0d67ca)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a1)
+- **Tracked in** spec U35 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -170,7 +170,7 @@ rule the panel already applies, so that the server and the panel agree
 once the check starts passing editors. Both callers already hold the
 stage the request was authorized for (`$this->getStageId()`), and the
 panel's own test takes the stage the same way. The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-edit-assignment-saves-nothing/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-edit-assignment-saves-nothing/fix.diff).
 
 ```diff
 --- a/lib/pkp/classes/security/Validation.php
@@ -263,9 +263,9 @@ Small: one method and its two callers in pkp-lib, with no data repair.
 - Kept scripts (pkp-e2e's probe kit, on an install loaded from the
   default dataset; `<feature>` names that install's fleet file, `<id>`
   the output folder):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-edit-assignment-saves-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-edit-assignment-saves-nothing/walk.js)
   takes the steps and the manager's control;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-edit-assignment-saves-nothing/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-edit-assignment-saves-nothing/neighbour.js)
   reads the row menus and the legacy grid's links as `dbuskins` and
   `rvaca`, then has `rvaca` tick "Assignment privileges" on `dbuskins`'s
   row and reads both again as `dbuskins`. Run:

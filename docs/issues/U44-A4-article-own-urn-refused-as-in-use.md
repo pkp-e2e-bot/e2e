@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10826` for `pkp/pkp-lib#10821` · [3fdd61a86a](https://github.com/pkp/pkp-lib/commit/3fdd61a86aa5ba6e72aac38304de38dea4c540b5) · 2025-01-20 · Bozana Bokan (bozana); with `pkp/ojs#4613` ([3576a57f07](https://github.com/pkp/ojs/commit/3576a57f0777a0a82a5698eddd7de41c815a9cd0)) and `pkp/omp#1813` ([0de89cb31c](https://github.com/pkp/omp/commit/0de89cb31cbd711110fe063a4ac500a11420e838))
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a4)
+- **Tracked in** spec U44 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -210,7 +210,7 @@ DAO's `pubIdExists()`. This is a proposal; the team decides.
 ```
 
 The full diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/article-own-urn-refused-as-in-use/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/article-own-urn-refused-as-in-use/fix.diff),
 one change in pkp-lib, so it covers OJS and OMP. It was tried on `main`.
 With it, steps 6 and 11 showed "Saved" on OJS and OMP, and step 13 was
 refused. As a neighbour check, a URN that one submission holds was typed
@@ -244,7 +244,7 @@ Small: one line in the shared plugin class, a doc comment, and a test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/article-own-urn-refused-as-in-use/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/article-own-urn-refused-as-in-use/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/article-own-urn-refused-as-in-use/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

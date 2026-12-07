@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; DOIs too)
 - **Introduced** `pkp/omp#498` for `pkp/pkp-lib#1692` (chapters) · [83dd274bc](https://github.com/pkp/omp/commit/83dd274bc17a7313d396d4b02962248fa742bcc4) · 2018-02-07, and with no PR [219dea05d0](https://github.com/pkp/ojs/commit/219dea05d07d5caa6c59707f496dc8f8193f4c20) for `pkp/pkp-lib#1457` (galleys) · 2016-06-09 · Bozana Bokan (bozana). The issue's tab: `pkp/pkp-lib#6665` and `pkp/ojs#3012` for `pkp/pkp-lib#6444` · [956c34fca9](https://github.com/pkp/pkp-lib/commit/956c34fca93511f3133f43a38ed3868b33c5da6d) · 2021-01-21 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#6444` (closed; its fix redraws only the issue's tab, and not in a subscription journal)
-- **Tracked in** spec U44 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a14)
+- **Tracked in** spec U44 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a14)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -185,9 +185,9 @@ tabs, and each of those windows gives its "Identifiers" tab the
 `identifiersTab` id the issue's already has. `reloadTabHandler_` looks
 the tab up by that selector and passes its position, which is what
 jQuery UI expects.
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cleared-urn-stays-on-tab/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cleared-urn-stays-on-tab/fix-ojs.diff)
 and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cleared-urn-stays-on-tab/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cleared-urn-stays-on-tab/fix-omp.diff)
 carry the full change; its core:
 
 ```diff
@@ -235,7 +235,7 @@ open, with its "URN Suffix" box, so a "Save" there posts the suffix.
 **What goes with it**:
 - No stored data, REST API or plugin hook changes. The `reloadTab`
   payload stays as it is, and only `SiteHandler` reads it.
-- [U44-OMP5-press-file-refused-publisher-id-box-vanishes.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-OMP5-press-file-refused-publisher-id-box-vanishes.md)
+- [U44-OMP5-press-file-refused-publisher-id-box-vanishes.md](https://github.com/pkp/e2e/blob/main/docs/issues/U44-OMP5-press-file-refused-publisher-id-box-vanishes.md)
   changes the `new PKPPublicIdentifiersForm(…)` line of OMP
   `ManageFileApiHandler::clearPubId()`, two lines above the `return`
   this fix replaces, so the two diffs conflict if applied as they stand.
@@ -254,7 +254,7 @@ and their templates across OJS and OMP, with e2e checks.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cleared-urn-stays-on-tab/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cleared-urn-stays-on-tab/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–8 on OJS and OMP and
   then, on OJS, the open-access control and steps 9–11, on a freshly
   loaded default dataset:
@@ -267,7 +267,7 @@ and their templates across OJS and OMP, with e2e checks.
   PostgreSQL), with the same outcome on both; steps 12–15 on OJS `main`
   only. OPS has no URN plugin. The press needs "Monographs" ticked
   beside "Chapters" because the URN settings refuse "Chapters" alone
-  ([U44 OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp1)).
+  ([U44 OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp1)).
 - Code reads on `main`: OJS `IssueGridHandler`, `ArticleGalleyGridHandler`
   and `ManageFileApiHandler` `clearPubId()`, `issue.tpl` and the galley's
   `editFormat.tpl`; OMP `ChapterGridHandler`,

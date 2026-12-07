@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Registration" tab)
 - **Introduced** `pkp/pkp-lib#8610` for `pkp/pkp-lib#7513` · [b6f6a63513](https://github.com/pkp/pkp-lib/commit/b6f6a63513bc5d7f954765ae33e03866926a10e5) · 2023-02-01 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a21)
+- **Tracked in** spec U45 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a21)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main` as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/registration-save-without-agency-logs-warning/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/registration-save-without-agency-logs-warning/fix.diff):
 with it, the Steps show "Saved" and the log gains nothing on the three
 apps. With the fix applied and without it, a "Save" with "Crossref"
 chosen stores the agency, a "Save" with "None" chosen clears it, and
@@ -198,7 +198,7 @@ Small: one expression in one method.
   an install loaded from PKP's default test dataset, pressing "Save"
   twice and reading the lines PHP wrote to the server log for each
   press:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/registration-save-without-agency-logs-warning/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/registration-save-without-agency-logs-warning/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/registration-save-without-agency-logs-warning/walk.js`.
   `WALK=neighbour` in front takes the control on OJS and OPS: it ticks

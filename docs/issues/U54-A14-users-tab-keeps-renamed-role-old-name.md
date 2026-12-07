@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Roles" column in the users list)
 - **Introduced** `pkp/pkp-lib#10576` and `pkp/ui-library#437` for `pkp/pkp-lib#9658` · [4729a3cd9c](https://github.com/pkp/pkp-lib/commit/4729a3cd9cabc98712aaf91a227d984bdce7dcb9), [e65555cf](https://github.com/pkp/ui-library/commit/e65555cf63f327dcad705eb6aa3bb43150ef7c38) · 2025-02-04 · Ipula Indeewara (ipula)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a14)
+- **Tracked in** spec U54 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a14)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ rather than `onUnmounted`, so that it runs when the store itself is
 disposed (`defineComponentStore` calls `$dispose()` once the last
 component using it unmounts), not when whichever component made the
 store first unmounts.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/fix.diff),
 the users list's half (the invitations store gets the same lines after
 its `watch`, calling `fetchInvitations()`):
 
@@ -180,12 +180,12 @@ Small: the same few lines in two ui-library stores.
 
 ## Evidence
 
-- [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/walk.js),
+- [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/walk.js),
   automates the Steps for the users list on all three apps, and
-  [invitation.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/invitation.js)
+  [invitation.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/invitation.js)
   the invitation precondition and the "Invitations" table on OJS; their
   helpers are in `lib.js` beside them. The check of the fix's reach is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/neighbour.js).
   In a pkp-e2e checkout, on an install freshly loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/users-tab-keeps-renamed-role-old-name/walk.js`

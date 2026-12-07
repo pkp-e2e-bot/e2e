@@ -1471,7 +1471,7 @@ The drop area empties and "Upload File" works again, but the tab's
 error. Go to Logo: undefined Jump to next error", naming no error the
 box shows. "Save" comes back once a picture is chosen for the box, or
 after a reload. This is a second fault beside
-[pkp-e2e#772](https://github.com/jardakotesovec/pkp-e2e/issues/772)
+[pkp-e2e#772](https://github.com/pkp/e2e/issues/772)
 ([A7](#a7)), where the refusal itself disables "Upload File" and "Save". Fixing that
 one removes the refused preview and its link, so this exact path goes,
 but not the cause: the same "Go to Logo: undefined" then shows while the
@@ -2186,7 +2186,7 @@ read 2026-10-03. Live-probed 2026-09-24 on all three
 apps: typed "Home picture" (and "Our building"), the journal's picture
 read the typed text, the press's and the server's `alt=""`; the tab
 still held the text after a reload.
-Issue report: [pkp-e2e#775](https://github.com/jardakotesovec/pkp-e2e/issues/775) ([docs/issues/U10-A1-homepage-image-alt-text-dropped.md](../../../../docs/issues/U10-A1-homepage-image-alt-text-dropped.md)).
+Issue report: [pkp-e2e#775](https://github.com/pkp/e2e/issues/775) ([docs/issues/U10-A1-homepage-image-alt-text-dropped.md](../../../../docs/issues/U10-A1-homepage-image-alt-text-dropped.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Seen 2026-09-23 in passing on all three apps (twice): the
@@ -2204,7 +2204,7 @@ announced "{role} Decrease position of {role}". Re-probed 2026-09-29 (all three 
 runs): unchanged; the two masthead boxes carry their own names only
 ("Present a masthead based on user enrollments", "Enable listing of
 reviewers on the masthead").
-Issue report: [pkp-e2e#776](https://github.com/jardakotesovec/pkp-e2e/issues/776) ([docs/issues/U10-A3-appearance-ordering-arrows-misnamed.md](../../../../docs/issues/U10-A3-appearance-ordering-arrows-misnamed.md)).
+Issue report: [pkp-e2e#776](https://github.com/pkp/e2e/issues/776) ([docs/issues/U10-A3-appearance-ordering-arrows-misnamed.md](../../../../docs/issues/U10-A3-appearance-ordering-arrows-misnamed.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note s: the stored value keeps the disabled block's name, the
@@ -2215,7 +2215,7 @@ Footer" save answered 400 with the message under "Sidebar" and "Please
 correct one error. Go to Sidebar: … Jump to next error" at the form's
 foot; the footer was not saved. The Custom pages & blocks spec drove the
 custom-block case the same day (its A15).
-Issue report: [pkp-e2e#370](https://github.com/jardakotesovec/pkp-e2e/issues/370) ([docs/issues/U09-A15-setup-save-refused-disabled-block.md](../../../../docs/issues/U09-A15-setup-save-refused-disabled-block.md)) (with U09 A15).
+Issue report: [pkp-e2e#370](https://github.com/pkp/e2e/issues/370) ([docs/issues/U09-A15-setup-save-refused-disabled-block.md](../../../../docs/issues/U09-A15-setup-save-refused-disabled-block.md)) (with U09 A15).
 
 <a id="fn-f-a5"></a>
 **f-a5** — `PKPContextService::_saveFileParam()` with a `null` value
@@ -2235,7 +2235,7 @@ after "Remove" and "Saved", the pages no longer linked the style sheet,
 and its old address (`/public/journals/<id>/styleSheet.css`, OMP
 `presses`, OPS `contexts`) still answered 200 with the file, signed out;
 a removed favicon's and logo's addresses answered 404.
-Issue report: [pkp-e2e#780](https://github.com/jardakotesovec/pkp-e2e/issues/780) ([docs/issues/U10-A5-removed-style-sheet-stays-public.md](../../../../docs/issues/U10-A5-removed-style-sheet-stays-public.md)).
+Issue report: [pkp-e2e#780](https://github.com/pkp/e2e/issues/780) ([docs/issues/U10-A5-removed-style-sheet-stays-public.md](../../../../docs/issues/U10-A5-removed-style-sheet-stays-public.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Live-probed 2026-09-24 on all three apps ("Logo", "Favicon",
@@ -2244,7 +2244,7 @@ an empty frame, its "Upload File" and the form's "Save" were disabled,
 and the foot line stayed; a picture dropped on the box cleared the
 error and enabled both. A file dropped rather than picked is refused
 the same way, with nothing sent.
-Issue report: [pkp-e2e#772](https://github.com/jardakotesovec/pkp-e2e/issues/772) ([docs/issues/U10-A7-refused-upload-locks-box.md](../../../../docs/issues/U10-A7-refused-upload-locks-box.md)).
+Issue report: [pkp-e2e#772](https://github.com/pkp/e2e/issues/772) ([docs/issues/U10-A7-refused-upload-locks-box.md](../../../../docs/issues/U10-A7-refused-upload-locks-box.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note j: the label is luxon's rendering of `g:ia`, the pages
@@ -2258,7 +2258,7 @@ message read "11:58AM" while a library file's "Date uploaded" read
 author's workflow printed "PM". Up to 3.4 the labels were drawn with
 moment, whose `a` is lower case, so the choice itself read "3:05pm"
 (code read).
-Issue report: [pkp-e2e#779](https://github.com/jardakotesovec/pkp-e2e/issues/779) ([docs/issues/U10-A8-time-choice-3-05pm-prints-lower-case.md](../../../../docs/issues/U10-A8-time-choice-3-05pm-prints-lower-case.md)).
+Issue report: [pkp-e2e#779](https://github.com/pkp/e2e/issues/779) ([docs/issues/U10-A8-time-choice-3-05pm-prints-lower-case.md](../../../../docs/issues/U10-A8-time-choice-3-05pm-prints-lower-case.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Note j. Live-probed 2026-09-24 on all three apps, two runs:
@@ -2267,7 +2267,7 @@ saved; the tab then showed "2026-09-24" marked under "Date (Short)" and
 "Custom" with "h:i A" under "Date & Time (Short)"; a library file's "Date
 uploaded" read "07:17 PM" (all three) and a file's note "admin admin
 07:17 PM" (OJS, OMP).
-Issue report: [pkp-e2e#773](https://github.com/jardakotesovec/pkp-e2e/issues/773) ([docs/issues/U10-A9-date-short-empty-custom-strips-editorial-dates.md](../../../../docs/issues/U10-A9-date-short-empty-custom-strips-editorial-dates.md)).
+Issue report: [pkp-e2e#773](https://github.com/pkp/e2e/issues/773) ([docs/issues/U10-A9-date-short-empty-custom-strips-editorial-dates.md](../../../../docs/issues/U10-A9-date-short-empty-custom-strips-editorial-dates.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note l. Live-probed 2026-09-28 (Rules 2, 6, 6a; all three
@@ -2303,7 +2303,7 @@ presse", "Rédacteur/Rédactrice en chef de la série", "Membre du comité
 éditorial" (OMP); "##default.groups.name.sectionEditor##", "Membre du
 comité éditorial" (OPS). A role moved up with its arrow and left
 unsaved was back in its old place after a reload, with no dialog.
-Issue report: [pkp-e2e#781](https://github.com/jardakotesovec/pkp-e2e/issues/781) ([docs/issues/U10-A11-french-masthead-order-text-names-journal.md](../../../../docs/issues/U10-A11-french-masthead-order-text-names-journal.md)).
+Issue report: [pkp-e2e#781](https://github.com/pkp/e2e/issues/781) ([docs/issues/U10-A11-french-masthead-order-text-names-journal.md](../../../../docs/issues/U10-A11-french-masthead-order-text-names-journal.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — lib/pkp `FieldUpload` passes the text as
@@ -2315,7 +2315,7 @@ affected (only French driven). Live-probed 2026-09-28 (Rule 35; all
 three apps, two runs): "Logo", the thumbnail and "Homepage Image" on
 "Setup" and the style sheet and "Favicon" on "Advanced" each read "Drop
 files here to upload" beside "Téléverser un fichier".
-Issue report: [pkp-e2e#778](https://github.com/jardakotesovec/pkp-e2e/issues/778) ([docs/issues/U10-A12-upload-boxes-drop-text-english.md](../../../../docs/issues/U10-A12-upload-boxes-drop-text-english.md)).
+Issue report: [pkp-e2e#778](https://github.com/pkp/e2e/issues/778) ([docs/issues/U10-A12-upload-boxes-drop-text-english.md](../../../../docs/issues/U10-A12-upload-boxes-drop-text-english.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Each app's configuration file has one `[general]`
@@ -2362,8 +2362,8 @@ leaves an empty object under the field's name, which the form still
 counts as an error. The fix proposed for A7 removes the refused file
 and its link, but by the code the empty entry still shows while the
 next file uploads. Issue report for A7, which records this walk:
-[pkp-e2e#772](https://github.com/jardakotesovec/pkp-e2e/issues/772).
-Issue report: [pkp-e2e#938](https://github.com/jardakotesovec/pkp-e2e/issues/938) ([docs/issues/U10-A15-refused-file-remove-keeps-save-disabled.md](../../../../docs/issues/U10-A15-refused-file-remove-keeps-save-disabled.md)).
+[pkp-e2e#772](https://github.com/pkp/e2e/issues/772).
+Issue report: [pkp-e2e#938](https://github.com/pkp/e2e/issues/938) ([docs/issues/U10-A15-refused-file-remove-keeps-save-disabled.md](../../../../docs/issues/U10-A15-refused-file-remove-keeps-save-disabled.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — Walked 2026-10-02 on `main` and 3.5, all three apps, on a
@@ -2382,7 +2382,7 @@ the message is empty; any server refusal of a settings upload that
 carries `error` would show the same (not driven). Why the file is sent
 and the server error itself belong to Submission files' A21 and Custom
 pages & blocks' A18 (pkp-e2e#373).
-Issue report: [pkp-e2e#937](https://github.com/jardakotesovec/pkp-e2e/issues/937) ([docs/issues/U10-A16-upload-box-server-refusal-no-message.md](../../../../docs/issues/U10-A16-upload-box-server-refusal-no-message.md)).
+Issue report: [pkp-e2e#937](https://github.com/pkp/e2e/issues/937) ([docs/issues/U10-A16-upload-box-server-refusal-no-message.md](../../../../docs/issues/U10-A16-upload-box-server-refusal-no-message.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — `FieldOptions.vue` prints `option.label` as HTML
@@ -2520,7 +2520,7 @@ the same `saveOption()` and meet it too. Code read 2026-10-03; walked
 journals with an issue, two runs: "Saved", the tab reopened with
 "Include the current issue's table of contents" ticked, and the home
 page showed "Current Issue".
-Issue report: [pkp-e2e#782](https://github.com/jardakotesovec/pkp-e2e/issues/782) ([docs/issues/U10-OJS5-home-page-parts-all-unticked-come-back.md](../../../../docs/issues/U10-OJS5-home-page-parts-all-unticked-come-back.md)).
+Issue report: [pkp-e2e#782](https://github.com/pkp/e2e/issues/782) ([docs/issues/U10-OJS5-home-page-parts-all-unticked-come-back.md](../../../../docs/issues/U10-OJS5-home-page-parts-all-unticked-come-back.md)).
 
 <a id="fn-f-ojs6"></a>
 **f-ojs6** — `latest_article.tpl` passes `heading=$articleHeading`,
@@ -2528,7 +2528,7 @@ which nothing assigns there, so `article_summary.tpl` falls back to `h2`.
 Live-probed 2026-09-24: "Latest Publications" a level-2 heading and each
 article title level 2; under "Current Issue", "Articles" level 3 and
 each article level 4.
-Issue report: [pkp-e2e#783](https://github.com/jardakotesovec/pkp-e2e/issues/783) ([docs/issues/U10-OJS6-latest-publications-titles-same-heading-level.md](../../../../docs/issues/U10-OJS6-latest-publications-titles-same-heading-level.md)).
+Issue report: [pkp-e2e#783](https://github.com/pkp/e2e/issues/783) ([docs/issues/U10-OJS6-latest-publications-titles-same-heading-level.md](../../../../docs/issues/U10-OJS6-latest-publications-titles-same-heading-level.md)).
 
 <a id="fn-f-ojs7"></a>
 **f-ojs7** — Note q: the journal's template omits `alt` when the text is
@@ -2547,7 +2547,7 @@ Live-probed 2026-09-24, two runs: at "Items per page" 1 a press category
 holding three books showed "3 Titles" and one book with no page links,
 while the catalog showed one book with "Next"; on a journal and a
 server a category of two items read "1 - 1 of 2 items 1 2 > >>".
-Issue report: [pkp-e2e#774](https://github.com/jardakotesovec/pkp-e2e/issues/774) ([docs/issues/U10-OMP2-press-category-page-no-page-links.md](../../../../docs/issues/U10-OMP2-press-category-page-no-page-links.md)).
+Issue report: [pkp-e2e#774](https://github.com/pkp/e2e/issues/774) ([docs/issues/U10-OMP2-press-category-page-no-page-links.md](../../../../docs/issues/U10-OMP2-press-category-page-no-page-links.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — OPS `IndexHandler::index()` and `indexServer.tpl` (notes m,

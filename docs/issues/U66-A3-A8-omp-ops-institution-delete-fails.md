@@ -11,7 +11,7 @@
   - 3.3: none (no Institutions page)
 - **Introduced** `pkp/pkp-lib#8109` for `pkp/pkp-lib#6782` · [bed0ee4c3b](https://github.com/pkp/pkp-lib/commit/bed0ee4c3bcde7cf48c9f70bdee9400b061a31c1) · 2021-06-15 (merged 2022-07-23) · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U66 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#a3), [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#a8); spec U59 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a10)
+- **Tracked in** spec U66 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#a3), [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#a8); spec U59 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -199,7 +199,7 @@ Reach, checked in the code:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/fix.diff)
 applied to OJS, OMP and OPS. With it, the Steps show Expected on OMP and
 OPS: "Campus Library" is deleted, and the press or server that held it
 is removed. On OJS, an institution a subscription refers to is still
@@ -277,7 +277,7 @@ migration's `up()`, and a test.
   each on an install freshly loaded from PKP's default test dataset
   (pkp/datasets c0f9f10, the `main` and `stable-3_5_0` PostgreSQL
   dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/omp-ops-institution-delete-fails/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/walk.js),
+  [`shared/playwright/checks/issues/omp-ops-institution-delete-fails/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/walk.js),
   run with `PROBE_FEATURE=issues-rv1 PROBE_AGENT=rv1 node bin/probe.js all shared/playwright/checks/issues/omp-ops-institution-delete-fails/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). The control press
   gets a generated name and path. Besides the screens, the script
@@ -285,7 +285,7 @@ migration's `up()`, and a test.
   tombstones in the database.
 - The fix, tried with `node bin/try-fix.js apply shared/playwright/checks/issues/omp-ops-institution-delete-fails/fix.diff ojs omp ops`,
   then `walk.js` as above on a freshly loaded install, and
-  [`neighbour.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/neighbour.js)
+  [`neighbour.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/neighbour.js)
   on OJS with the fix in and out (`PROBE_FEATURE=issues-rv1 PROBE_AGENT=rv1 node bin/probe.js ojs shared/playwright/checks/issues/omp-ops-institution-delete-fails/neighbour.js`):
   it creates an institutional subscription for "Campus Library" through
   the screens and deletes that institution and one no subscription
@@ -295,7 +295,7 @@ migration's `up()`, and a test.
   `node bin/try-fix.js revert ojs omp ops`.
 - Way round and second "Remove", on the main install as `walk.js` left
   it (OMP and OPS):
-  [`after.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/after.js)
+  [`after.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-ops-institution-delete-fails/after.js)
   turns off "Enable…" on the leftover press (the save returns 200),
   deletes its `institutions` rows by SQL and clicks "Remove" again. The
   press is removed, OMP keeps one tombstone per format, and the

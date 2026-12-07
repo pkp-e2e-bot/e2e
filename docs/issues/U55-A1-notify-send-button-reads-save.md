@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6374` for `pkp/pkp-lib#4017` · [891eba2020](https://github.com/pkp/pkp-lib/commit/891eba202036ec9d41ff8896949330918c0a4565) · 2020-11-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U55 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a1)
+- **Tracked in** spec U55 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -112,7 +112,7 @@ Reach:
 Declare the form's page with the "Send Email" label in the constructor,
 the way `ReportForm` and `PKPCounterReportForm` declare theirs, and put
 the fields in that page's group
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-send-button-reads-save/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-send-button-reads-save/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/components/forms/context/PKPNotifyUsersForm.php
@@ -151,10 +151,10 @@ form and Settings › Journal › "Masthead" keep "Save".
 
 - Two other reports touch this constructor, and their diffs need
   merging with this one, not choosing between.
-  [No field is marked required](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A2-notify-required-fields-unchecked.md):
+  [No field is marked required](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A2-notify-required-fields-unchecked.md):
   the fields pass `'required' => true`, a key `Field` ignores because
   its property is `isRequired`.
-  [The window counts a person once per ticked role](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md):
+  [The window counts a person once per ticked role](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md):
   its fix drops the per-role counts this constructor gathers.
 - Backport: the same change applies to `stable-3_5_0` and
   `stable-3_4_0` (the same file with the same constructor), and to
@@ -169,9 +169,9 @@ tried on all three apps.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-send-button-reads-save/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-send-button-reads-save/walk.js),
   using the page objects in
-  [NotifyUsersPages.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/pages/NotifyUsersPages.js).
+  [NotifyUsersPages.js](https://github.com/pkp/e2e/blob/main/shared/playwright/pages/NotifyUsersPages.js).
   It takes the Steps on OJS, OMP and OPS on an install loaded from PKP's
   default test dataset, run from the pkp-e2e repo:
   `node bin/probe.js all shared/playwright/checks/issues/notify-send-button-reads-save/walk.js`

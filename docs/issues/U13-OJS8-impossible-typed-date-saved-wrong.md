@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#2030` for `pkp/pkp-lib#1868` · [bc4f102bc7](https://github.com/pkp/pkp-lib/commit/bc4f102bc779d829c316b77ba566b02416d3344c) · 2016-10-20 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-01, again 2026-10-03)
-- **Tracked in** spec U13 [OJS8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs8), spec U27 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a16)
+- **Tracked in** spec U13 [OJS8](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs8), spec U27 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a16)
 - **Checked** 2026-10-01 and 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -247,7 +247,7 @@ own, already translated "Please enter a valid date." beside the box, as
 it does for a required or a URL field. In `submitHandler_`, where the
 emptied box is already handled, the hidden field is set from the box,
 so that the posted value always is what the box shows
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/fix.diff),
 against the app root):
 
 ```diff
@@ -420,7 +420,7 @@ JavaScript file, following the validation the form already runs, tried.
 - Kept script, which takes the Steps through the screens on installs
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps):
-  [`shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js),
+  [`shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js),
   with its helpers in `lib.js` beside it, run with
   `ONLY=ojs,omp PROBE_FEATURE=issues-ir17 PROBE_AGENT=ir17 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk.js`.
   It runs steps 1 to 14 on OJS and steps 11 to 14 on OMP, types each
@@ -499,7 +499,7 @@ JavaScript file, following the validation the form already runs, tried.
   `pkp/pkp-lib#5760`: dates the server formatted for the box were read
   back wrong under some short date formats).
 - Steps 16 to 24 (spec U27 A16): a second kept script,
-  [`walk-a16.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js)
+  [`walk-a16.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js)
   beside the first, with its helpers in the same `lib.js`, run with
   `ONLY=ojs,omp PROBE_FEATURE=issues-k3 PROBE_AGENT=k3 node bin/probe.js all shared/playwright/checks/issues/impossible-typed-date-saved-wrong/walk-a16.js`
   on installs freshly loaded from PKP's default test dataset

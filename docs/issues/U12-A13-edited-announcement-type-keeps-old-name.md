@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code; the journal's tab only, no site tab)
 - **Introduced** `pkp/pkp-lib#6342` for `pkp/pkp-lib#6264` · [5d3d79cae2](https://github.com/pkp/pkp-lib/commit/5d3d79cae2bce90229d8f9b0756560d69ea6309b) · 2020-11-06 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#6798` (closed without a fix for "Edit"): it reported the same 500 after "Remove", which the change for `pkp/pkp-lib#6791` mended by redrawing the whole table before the issue closed; "Edit" kept the row refresh
-- **Tracked in** spec U12 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a13)
+- **Tracked in** spec U12 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -158,9 +158,9 @@ Reach:
   an `ItemIterator` and a `LazyCollection` and asserts false on
   anything else, a generator included.
 - Not this fault, other causes of stale grid rows:
-  [U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md)
+  [U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md)
   and
-  [U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md).
+  [U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md](https://github.com/pkp/e2e/blob/main/docs/issues/U53-A13-A17-users-grid-roles-admin-empty-ended-listed.md).
 - OMP's "Representatives" grid also answers 500 on its row refresh, but
   there `CategoryGridHandler::getRowDataElement()` finds a category
   under the new row's id, a different mechanism.
@@ -176,7 +176,7 @@ the rule the grid kept before 5d3d79cae2, which
 arrays are stored; a `LazyCollection` goes through
 `iterator_to_array()`), and the way `UserGridHandler` keeps its rows
 (`iterator_to_array($iterator, true)`).
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edited-announcement-type-keeps-old-name/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edited-announcement-type-keeps-old-name/fix.diff):
 
 ```diff
 +use Traversable;
@@ -231,7 +231,7 @@ Small: one branch in the shared grid handler, and an e2e check.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edited-announcement-type-keeps-old-name/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edited-announcement-type-keeps-old-name/walk.js),
   with its helpers in `lib.js` beside it; `neighbour` as its argument
   runs the neighbour check (a component renamed and named back, an
   announcement type added and removed). In a pkp-e2e checkout, on an install freshly

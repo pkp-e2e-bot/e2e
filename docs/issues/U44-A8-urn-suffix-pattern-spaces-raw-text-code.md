@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** OJS: `pkp/pkp-lib#1457` · [dba6c9d597](https://github.com/pkp/ojs/commit/dba6c9d5978b12ecd65fae02ab34e0229d3d8272) · 2015-12-06 · Bozana Bokan (bozana); OMP: `pkp/omp#306` for `pkp/pkp-lib#1527` · [825986f471](https://github.com/pkp/omp/commit/825986f471eeb933c5dd3a3dfec0f773efcdecd9) · 2016-07-12 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a8)
+- **Tracked in** spec U44 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a8)
 - **Checked** 2026-10-02, each branch's latest commit (listed in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,9 +138,9 @@ Reach:
 
 Point the form's checks at the keys the locale files define, in
 `URNSettingsForm::__construct()`, one diff per app:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-suffix-pattern-spaces-raw-text-code/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-suffix-pattern-spaces-raw-text-code/fix-ojs.diff)
 and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-suffix-pattern-spaces-raw-text-code/fix-omp.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-suffix-pattern-spaces-raw-text-code/fix-omp.diff).
 
 ```diff
 -        $this->addCheck(new \PKP\form\validation\FormValidatorCustom($this, 'urnPublicationSuffixPattern', 'required', 'plugins.pubIds.urn.manager.settings.form.urnPublicationSuffixPatternRequired', function ($urnPublicationSuffixPattern) use ($form) {
@@ -178,7 +178,7 @@ Small: three or four keys in one file per app, and a check.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-suffix-pattern-spaces-raw-text-code/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-suffix-pattern-spaces-raw-text-code/walk.js),
   run on an install freshly loaded from the default dataset
   (pkp/datasets c657990, 2026-10-01, PostgreSQL), on `main` and
   `stable-3_5_0`, OJS and OMP. It records the messages under each box,

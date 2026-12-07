@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** no PR, for PKP bug 6434 · [8f42c17a3c](https://github.com/pkp/pkp-lib/commit/8f42c17a3c29f9d85f460cd10e5a856027fb8438) · 2012-11-26 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U29 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a21)
+- **Tracked in** spec U29 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a21)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ Reach:
 In `GridHandler.prototype.resequenceRows()`, treat an id the page does
 not hold as a sign that the page is out of date, and redraw the whole
 list instead of throwing
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-stale-list-loses-controls/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-stale-list-loses-controls/fix.diff)):
 
 ```diff
  			if ($row.length == 0) {
@@ -256,7 +256,7 @@ Small: a few lines in one pkp-lib method, and one Cypress test.
   loaded from the default dataset and records, per step, the list's
   rows, the save's and the row request's answers, any whole-list
   request, the page errors and what the arrow shows:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-stale-list-loses-controls/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-stale-list-loses-controls/walk.js)
   (helpers in `lib.js` beside it; the argument `neighbour` takes the
   Control and "Order" then "Cancel ordering"). In pkp-e2e:
   `PROBE_FEATURE=<dataset fleet's feature> PROBE_AGENT=<run folder> node bin/probe.js all shared/playwright/checks/issues/review-form-save-stale-list-loses-controls/walk.js`.
@@ -283,7 +283,7 @@ Small: a few lines in one pkp-lib method, and one Cypress test.
   (representatives not redrawn, fixed by `pkp/pkp-lib#9036`) is another
   cause in a category list.
 - Related report: U74 A20
-  ([U74-A20-first-representative-not-listed.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A20-first-representative-not-listed.md))
+  ([U74-A20-first-representative-not-listed.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A20-first-representative-not-listed.md))
   meets this throw too when a representative is added a second time,
   after a first row request failed on the server. Its cause and fix are
   in `CategoryGridHandler::getRowDataElement()`; with this fix that

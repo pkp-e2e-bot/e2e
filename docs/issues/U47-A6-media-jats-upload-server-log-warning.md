@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Media" or "JATS XML" page)
 - **Introduced** "JATS XML": `pkp/pkp-lib#9536` with `pkp/ui-library#300` for `pkp/pkp-lib#7505` · [af8ad0fe08](https://github.com/pkp/pkp-lib/commit/af8ad0fe08f436034944d324ff5905a7bb65a01c), [fa798c79](https://github.com/pkp/ui-library/commit/fa798c79fb17e2e8271b0ea975fe9c1528d2fd51) · 2023-12-18 · Dimitris Efstathiou (defstat); "Media": `pkp/pkp-lib#12306` for `pkp/pkp-lib#12251` · [f4eccf8b9f](https://github.com/pkp/pkp-lib/commit/f4eccf8b9f18ac68efa44fd7971fedd644c3d001) · 2026-02-13 · Erik Hanson (ewhanson), with `pkp/ui-library#794` for `pkp/pkp-lib#12262` · [3f97137c](https://github.com/pkp/ui-library/commit/3f97137cef11b99042ee8bcc96ff0dfe5dcf84e4) · 2026-05-06 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U47 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U47-media-files.md#a6), spec U48 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a20)
+- **Tracked in** spec U47 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U47-media-files.md#a6), spec U48 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a20)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ Reach:
 In `convertStringsToSchema()`, leave a multilingual value that is not a
 locale map for the validator, the way `_convertStringsToSchema()`
 already leaves an `array` or `object` property that arrives as a scalar
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/media-jats-upload-server-log-warning/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/media-jats-upload-server-log-warning/fix.diff)):
 
 ```diff
              if (!empty($schema->properties->{$paramName}->multilingual)) {
@@ -235,7 +235,7 @@ Small: one guard in one method, and a unit test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/media-jats-upload-server-log-warning/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/media-jats-upload-server-log-warning/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/media-jats-upload-server-log-warning/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

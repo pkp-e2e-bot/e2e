@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks or edit limits)
 - **Introduced** `pkp/pkp-lib#12313` and `pkp/ojs#5328` for `pkp/pkp-lib#12278` · [072b8e9910](https://github.com/pkp/pkp-lib/commit/072b8e9910b2d2ef263e3ece1252750b1559f89f), [05ade99f1e](https://github.com/pkp/ojs/commit/05ade99f1e0e56a51959c36ef3e97e7ffdea89ee) · committed 2026-03-22, merged 2026-03-31 · Hafsa-Naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a7)
+- **Tracked in** spec U37 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -127,7 +127,7 @@ Reach:
   of pkp-lib, OJS, OMP and OPS. These two are the only task keys that
   some apps lack.
 - The same closure is the subject of
-  [U37-A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U37-A6-task-owner-cannot-save-edit.md)
+  [U37-A6](https://github.com/pkp/e2e/blob/main/docs/issues/U37-A6-task-owner-cannot-save-edit.md)
   (a task's owner refused an edit). Its fix changes when the
   own-message refusal fires, not its text.
 
@@ -136,10 +136,10 @@ Reach:
 Move the two texts into pkp-lib, beside the other
 `submission.task.validation.error.*` keys in `locale/en/submission.po`,
 and drop OJS's copies
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/fix-ojs.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/fix-ojs.diff);
 OMP and OPS take the pkp-lib half alone,
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/fix-ops.diff)):
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/fix-ops.diff)):
 
 ```diff
 --- a/lib/pkp/locale/en/submission.po
@@ -184,7 +184,7 @@ code change.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-refusal-raw-key/walk.js)
   takes steps 1–7 and the control on each app. Run it on an install
   freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/edit-refusal-raw-key/walk.js`.

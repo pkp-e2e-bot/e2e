@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** keywords label: not traced; present since at least [271a2052c4](https://github.com/pkp/ops/commit/271a2052c41e141061defd8db68bec848064c1c7) (2020-03-03), which gave it its English text only. PDF tab: `pkp/ops#132` for `pkp/pkp-lib#6759` · [0cc844c694](https://github.com/pkp/ops/commit/0cc844c694f6aba42adbea6e554952222da8f7b6) · 2021-02-14 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#13775` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-01)
-- **Tracked in** spec U13 [OPS7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops7), [OPS8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops8)
+- **Tracked in** spec U13 [OPS7](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops7), [OPS8](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops8)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ Reach, among OPS's 17 languages besides English (code):
 ## Proposed fix
 
 Two changes in OPS
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-preprint-raw-keys/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-preprint-raw-keys/fix.diff)):
 
 1. Label the keywords with pkp-lib's `common.keywords`:
 
@@ -222,14 +222,14 @@ tried, with no data to repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/ops-french-preprint-raw-keys/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-preprint-raw-keys/walk.js)
+  [`shared/playwright/checks/issues/ops-french-preprint-raw-keys/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-preprint-raw-keys/walk.js)
   takes the Steps on OPS, then the English control, and the journal
   control on OJS ("The Signalling Theory Dividends", submission 1). Run
   it on an install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> ONLY=ojs,ops node bin/probe.js all shared/playwright/checks/issues/ops-french-preprint-raw-keys/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). The neighbour
   check is
-  [`neighbour.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-preprint-raw-keys/neighbour.js)
+  [`neighbour.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-preprint-raw-keys/neighbour.js)
   beside it, run with the fix out and in.
 - Walked on `main` and `stable-3_5_0`, on PostgreSQL, from pkp/datasets
   38ab955 (2026-09-30). No request failed and no script error showed. A

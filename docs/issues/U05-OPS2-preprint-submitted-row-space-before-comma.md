@@ -10,7 +10,7 @@
   - 3.3: none (code; fixed there by 0f01b7885c in 2022, never ported to 3.4, 3.5 or main)
 - **Introduced** [4109ca6688](https://github.com/pkp/ops/commit/4109ca6688e2f79a1e919507793d098084061c42) · 2019-06-04 · ajnyga (ajnyga), no PR
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U05 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#ops2)
+- **Tracked in** spec U05 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#ops2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -111,7 +111,7 @@ Where the message shows:
 ## Proposed fix
 
 Drop the space in OPS's English message and keep the comma outside the
-quotes, as `stable-3_3_0` already did in 2022 ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-submitted-row-space-before-comma/fix.diff)):
+quotes, as `stable-3_3_0` already did in 2022 ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-submitted-row-space-before-comma/fix.diff)):
 
 ```diff
  msgid "notification.type.submissionSubmitted"
@@ -151,7 +151,7 @@ Small: one character in one English locale file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-submitted-row-space-before-comma/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-submitted-row-space-before-comma/walk.js)
   (helper in `lib.js` beside it) takes the Steps on OJS, OMP and OPS,
   with OJS and OMP as the control. It runs as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/preprint-submitted-row-space-before-comma/walk.js`
@@ -165,7 +165,7 @@ Small: one character in one English locale file.
   footer link (a discussion with the author `ccorino`). The dataset's
   configuration leaves `api_key_secret` empty, so the link opened "404
   Not Found" (spec U05
-  [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a6)).
+  [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a6)).
   The Unsubscribe page is therefore read in the code only, and the Steps
   leave it out.
 - Fix tried with `node bin/try-fix.js apply …/fix.diff ops` on `main`,

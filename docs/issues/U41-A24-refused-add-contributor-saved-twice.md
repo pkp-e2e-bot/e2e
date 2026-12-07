@@ -10,7 +10,7 @@
   - 3.3: none (code; the affiliation is a text field checked with the contributor)
 - **Introduced** `pkp/pkp-lib#10880` for `pkp/pkp-lib#7135` · [c680b5a27d](https://github.com/pkp/pkp-lib/commit/c680b5a27d86fd9e9f7d6a9603d1ae6a52eb088e) · 2025-02-03 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U41 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a24)
+- **Tracked in** spec U41 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a24)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -175,7 +175,7 @@ Reach:
 
 Run the contributor's insert and its affiliations in one database
 transaction, and roll it back when an affiliation is refused. This is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-add-contributor-saved-twice/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-add-contributor-saved-twice/fix.diff)
 in outline (it also adds `use Illuminate\Support\Facades\DB;`, which
 the controller does not import yet):
 
@@ -234,7 +234,7 @@ fix in and out.
 - Backport: on `stable-3_5_0` the logic is the same, but the `use`
   block and the lines around the insert differ, so `fix.diff` does not
   apply there.
-  [fix-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-add-contributor-saved-twice/fix-3_5.diff)
+  [fix-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-add-contributor-saved-twice/fix-3_5.diff)
   is the same change rebased for 3.5.
 
 Small: about twenty lines in one method, following a transaction
@@ -244,7 +244,7 @@ answers and no stored data to repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-add-contributor-saved-twice/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-add-contributor-saved-twice/walk.js),
   run on an install freshly loaded with the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/refused-add-contributor-saved-twice/walk.js [steps|nb|wizard|language]`.
   It reads the stored contributors from the database after each step.

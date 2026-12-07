@@ -10,7 +10,7 @@
   - 3.3: none (code; no step-by-step pages)
 - **Introduced** `pkp/ui-library#176` for `pkp/pkp-lib#7265` · [d02248dd](https://github.com/pkp/ui-library/commit/d02248ddb40c4fb815c24b820a331d6f056f5284) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U06 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
+- **Tracked in** spec U06 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ Reach: every `<Steps>` that ends up with one step at run time.
   production with no author account (read in the code).
 - The invitation pages' button text "{$current}/{$total} steps" is a
   separate fault: those pages pass the wrong text
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A7-invitation-steps-raw-labels.md)).
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A7-invitation-steps-raw-labels.md)).
 - Left out: on a narrow screen with several steps the collapsed view is
   right, but its button is also inside the `aria-hidden` block, so a
   screen reader reaches it with Tab and hears nothing. How that toggle
@@ -169,7 +169,7 @@ Treat a one-step list as what it is, a label for screen readers: draw
 its step as the plain label the component already uses for steps not
 yet started, and never collapse it. The diff is against the
 application's root
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accept-page-hidden-steps-button/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accept-page-hidden-steps-button/fix.diff)):
 
 ```diff
 -					<template v-if="startedSteps.includes(step.id)">
@@ -208,7 +208,7 @@ steps.
 
 - It does not conflict with the fix that moves the component's first
   width check
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A10-phone-wizard-step-rail-not-collapsed.md));
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A10-phone-wizard-step-rail-not-collapsed.md));
   either can land first.
 - Backport: the diff applies on `stable-3_5_0`, its second part at an
   offset. 3.4's Vue 2 `Steps.vue` has the same template condition and
@@ -225,7 +225,7 @@ one component.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/accept-page-hidden-steps-button/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accept-page-hidden-steps-button/walk.js)
+  [`shared/playwright/checks/issues/accept-page-hidden-steps-button/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accept-page-hidden-steps-button/walk.js)
   takes steps 1 to 6, and with the argument `neighbour` steps 7 to 9
   and the two-step check above:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/accept-page-hidden-steps-button/walk.js [neighbour]`

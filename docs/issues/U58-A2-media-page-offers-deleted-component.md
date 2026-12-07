@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Media" page)
 - **Introduced** `pkp/ui-library#794` for `pkp/pkp-lib#12262` · [3f97137ce](https://github.com/pkp/ui-library/commit/3f97137cef11b99042ee8bcc96ff0dfe5dcf84e4) · 2026-05-06 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** U58 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a2)
+- **Tracked in** U58 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Reach:
 Offer only enabled components in the store's `genreOptions`, keeping
 the unfiltered `genres` list for naming existing files' types, and give
 the Storybook mock the `enabled` flag the filter now reads
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/media-page-offers-deleted-component/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/media-page-offers-deleted-component/fix.diff)):
 
 ```diff
  		const genres = computed(() => genresList.value || []);
@@ -218,7 +218,7 @@ deleted, the window offers every dependent component and an upload as
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/media-page-offers-deleted-component/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/media-page-offers-deleted-component/walk.js),
   run from the pkp-e2e repo root against an install loaded from the
   default dataset (PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/media-page-offers-deleted-component/walk.js`.

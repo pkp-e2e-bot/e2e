@@ -10,7 +10,7 @@
   - 3.3: none (code; one affiliation per contributor)
 - **Introduced** `pkp/ojs#4639`, `pkp/omp#1819` and `pkp/ops#856` for `pkp/pkp-lib#7135` · [8eaab56f56](https://github.com/pkp/ojs/commit/8eaab56f567ad1daa21261deb2bfab4b65576d52), [17f2661a46](https://github.com/pkp/omp/commit/17f2661a46cb67cabe295071223d64a81e8e42b5), [99b51ba3d4](https://github.com/pkp/ops/commit/99b51ba3d4c8e93e73659c898553fbfef51665dc) · 2025-02-06 · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#13775` (open), covering OPS, the team's copy of this issue (2026-11-10). Before it: none found (2026-10-13)
-- **Tracked in** spec U41 [A27](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a27)
+- **Tracked in** spec U41 [A27](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a27)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -33,7 +33,7 @@ tags and the exports list each affiliation on its own.
   each app's default theme, and in any theme that does not ship its own
   copy of the page template. On a press, a book or chapter with five or
   more contributors shows no affiliations in its credits at all,
-  [a separate fault](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A1-book-page-long-credits-dangling-comma.md),
+  [a separate fault](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A1-book-page-long-credits-dangling-comma.md),
   so there only those with fewer show this one.
 - **Way round**: none in the settings. A site can override the page
   template in a child theme, which needs a developer.
@@ -141,10 +141,10 @@ does for its list of five or more contributors (lines 96-97: "strip
 removes excess white-space which creates gaps between separators"), and
 keep the gap between a name and its ROR mark with an explicit space
 before the link. The same two-line change in each app's template,
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ojs.diff)
 (OMP and OPS:
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ops.diff)):
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ops.diff)):
 
 ```diff
 --- a/templates/frontend/objects/article_details.tpl
@@ -197,9 +197,9 @@ roles and keywords included.
 - No data repair and no API change.
 - Backport: 3.5 needs its own diffs, since the line after the loop
   differs there (3.5 has no contributor roles):
-  [fix-ojs-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ojs-3_5.diff),
-  [fix-omp-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-omp-3_5.diff),
-  [fix-ops-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ops-3_5.diff)
+  [fix-ojs-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ojs-3_5.diff),
+  [fix-omp-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-omp-3_5.diff),
+  [fix-ops-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/fix-ops-3_5.diff)
   pass `git apply --check` on the `stable-3_5_0` tips (not walked). 3.4
   and 3.3 need nothing.
 - OPS's contributor-roles loop just below opens `{strip}` twice
@@ -208,7 +208,7 @@ roles and keywords included.
   It does not touch the affiliations loop or this fix; the OPS PR could
   correct it in passing.
 - The ROR link on the same line also lacks an accessible name
-  ([U41 A9's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A9-ror-logo-link-unnamed.md));
+  ([U41 A9's report](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A9-ror-logo-link-unnamed.md));
   a fix for both touches that one line.
 - Guard: a check that a contributor's two affiliations read "First,
   Second" on the article, book, chapter and preprint pages.
@@ -219,7 +219,7 @@ repositories, each its own PR.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-space-before-comma/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps and reads the
   affiliations line as shown and as served; its `neighbour` mode reads
   the one-affiliation pages. Run:

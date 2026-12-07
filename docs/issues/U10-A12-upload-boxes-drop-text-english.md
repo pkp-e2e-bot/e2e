@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ui-library#88` with `pkp/pkp-lib#5866` for `pkp/pkp-lib#5865` · [d0ffc05a](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a12)
+- **Tracked in** spec U10 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ code; only the settings boxes were checked on screen:
 Copy the texts to the names Dropzone reads in one helper beside the
 existing defaults in `FileUploader/dropzoneDefaults.js`, and have the
 three components that start Dropzone pass their options through it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-boxes-drop-text-english/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-boxes-drop-text-english/fix.diff)):
 
 ```diff
 +/**
@@ -213,7 +213,7 @@ of this type can not be uploaded.".
   `SubmissionFilesListPanel.vue`. 3.4 and 3.3 use vue2-dropzone, which
   reads the same `dict*` options.
 - The refusal text the
-  [refused-upload report](https://github.com/jardakotesovec/pkp-e2e/issues/772)
+  [refused-upload report](https://github.com/pkp/e2e/issues/772)
   quotes changes with this fix.
 
 Small: a few lines in one ui-library helper and three call sites, with
@@ -222,14 +222,14 @@ no data or API effect.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-boxes-drop-text-english/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-boxes-drop-text-english/walk.js)
   takes these Steps:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/upload-boxes-drop-text-english/walk.js`.
   `WALK=nb` is the English check (the same in English, then a PNG saved
   as "Logo"). It uses helpers of
-  [refused-upload-locks-box/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-upload-locks-box/lib.js)
+  [refused-upload-locks-box/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-upload-locks-box/lib.js)
   and
-  [custom-block-stuck-with-unusable-name/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/lib.js).
+  [custom-block-stuck-with-unusable-name/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/lib.js).
   The fix was applied with `bin/try-fix.js`, which rebuilds the
   JavaScript.
 - Walks: OJS, OMP and OPS on `main` (Steps, the fix, the English check

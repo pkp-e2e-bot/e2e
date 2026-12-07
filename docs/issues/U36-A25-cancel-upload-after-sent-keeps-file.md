@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/ui-library#118` for `pkp/pkp-lib#6057` · [5cf37c989a](https://github.com/pkp/ui-library/commit/5cf37c989afe79c2a401b09c2d6c97e41ad1f4d5) · 2020-10-19 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a25)
+- **Tracked in** spec U36 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a25)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -158,7 +158,7 @@ file is still on its way, abort as today. Once the whole request has
 been sent (`file.upload.bytesSent >= file.upload.total`), keep the
 request, drop the row, and when the answer comes hand the stored file
 to the parent, which deletes it with the call "Remove" already makes
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancel-upload-after-sent-keeps-file/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancel-upload-after-sent-keeps-file/fix.diff)):
 
 ```diff
  		cancelUpload(id) {
@@ -254,8 +254,8 @@ server's answer back; tried.
 ## Evidence
 
 - The kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancel-upload-after-sent-keeps-file/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancel-upload-after-sent-keeps-file/lib.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancel-upload-after-sent-keeps-file/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancel-upload-after-sent-keeps-file/lib.js).
   Its header names the command. It takes the Steps on OJS and OMP;
   `MODE=plain` is the unthrottled run and `MODE=nb` the four
   neighbouring behaviours.

@@ -16,7 +16,7 @@
   left the Static Pages plugin's page out
 - **Upstream** `pkp/pkp-lib#4273` (closed in 2019 with the change above,
   which did not reach the plugin)
-- **Tracked in** spec U09 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a3)
+- **Tracked in** spec U09 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -132,7 +132,7 @@ Reach:
 Give `content.tpl` the markup of its core twin,
 `navigationMenuItemViewContent.tpl`: the breadcrumbs component with the
 page's title, and the title as `<h1 class="page_title">`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-no-breadcrumbs-or-main-heading/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-no-breadcrumbs-or-main-heading/fix.diff)):
 
 ```diff
  {include file="frontend/components/header.tpl" pageTitleTranslated=$title}
@@ -188,7 +188,7 @@ test, following the core template.
   pages for side effects of the fix (the home page, "About the Journal"
   / "About the Press", and the static page's "Preview" as `dbarnes`),
   with the fix in and out:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-no-breadcrumbs-or-main-heading/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-no-breadcrumbs-or-main-heading/walk.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/static-page-no-breadcrumbs-or-main-heading/walk.js`

@@ -10,7 +10,7 @@
   - 3.3: none (code; the older list reads "Review Due: 2026-10-30")
 - **Introduced** `pkp/ui-library#364` for `pkp/pkp-lib#7495` · [0034beaf](https://github.com/pkp/ui-library/commit/0034beaf8079b3c8ab2df0aba6ee5dac5cb8b28f) · 2024-06-18 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U28 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a5)
+- **Tracked in** spec U28 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach:
 ## Proposed fix
 
 Format the date as the sibling branches do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accepted-review-row-due-date-clock-time/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accepted-review-row-due-date-clock-time/fix.diff)):
 
 ```diff
  						alert: t('dashboard.reviewAssignment.completeReviewByDate', {
@@ -192,9 +192,9 @@ it.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accepted-review-row-due-date-clock-time/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accepted-review-row-due-date-clock-time/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accepted-review-row-due-date-clock-time/lib.js)).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accepted-review-row-due-date-clock-time/lib.js)).
   It takes the steps on the journal and the press:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp
   shared/playwright/checks/issues/accepted-review-row-due-date-clock-time/walk.js`

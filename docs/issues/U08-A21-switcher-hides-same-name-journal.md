@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#987` · [20ee5d454b](https://github.com/pkp/pkp-lib/commit/20ee5d454b35d7108556f2d7b4a71835ca542acc) · 2016-01-06 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a21)
+- **Tracked in** spec U08 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a21)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ returned `id` as a string, the strict `!==` would keep the current
 context in the list. Today the name test would still hide it; without
 the name test and without the cast, the current journal would appear in
 its own switcher. This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/switcher-hides-same-name-journal/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/switcher-hides-same-name-journal/fix.diff),
 three lines changed and five re-indented in pkp-lib, covering the three
 apps.
 
@@ -198,9 +198,9 @@ three apps, with no data or API change.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/switcher-hides-same-name-journal/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/switcher-hides-same-name-journal/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/switcher-hides-same-name-journal/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/switcher-hides-same-name-journal/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/switcher-hides-same-name-journal/walk.js`.
   It records each switcher's entries and links. `SWITCHER_MODE=neighbour`

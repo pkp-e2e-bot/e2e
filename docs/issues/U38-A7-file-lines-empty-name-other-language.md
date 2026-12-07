@@ -10,7 +10,7 @@
   - 3.3: none (code; the file name was stored as plain text)
 - **Introduced** `pkp/pkp-lib#9070` for `pkp/pkp-lib#9067` · [276ba73d4a](https://github.com/pkp/pkp-lib/commit/276ba73d4ae1c5767bb8c1f04d75b3a03c17e1c8) · 2023-06-06 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U38 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a7)
+- **Tracked in** spec U38 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a7)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -171,7 +171,7 @@ Reach:
   in the reader's language (read in the code; the dataset's roles have
   both).
 - A press's publication format lines: the separate report `pkp-e2e#895`
-  (https://github.com/jardakotesovec/pkp-e2e/issues/895) notes that lines
+  (https://github.com/pkp/e2e/issues/895) notes that lines
   upgraded from 3.3 hold the format's name only in the press's primary
   language. This fix's fallback shows that name in the other languages
   too (read in the code).
@@ -182,7 +182,7 @@ Reach:
 
 Read per-language parameters with the fallback the rest of the code
 base uses, in `EventLogEntry::getTranslatedMessage()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-lines-empty-name-other-language/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-lines-empty-name-other-language/fix.diff)):
 
 ```diff
 -            $params[$key] = $eventLog->getData($key, $locale);
@@ -235,7 +235,7 @@ use, with no data to repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-lines-empty-name-other-language/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-lines-empty-name-other-language/walk.js)
   (helpers in `lib.js` beside it), run with pkp-e2e's own probe runner
   on a fresh load of the default dataset: `PROBE_FEATURE=<feature>
   PROBE_AGENT=<id> node bin/probe.js all

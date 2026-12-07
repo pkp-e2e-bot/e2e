@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#364` for `pkp/pkp-lib#7495` · [0034beaf80](https://github.com/pkp/ui-library/commit/0034beaf8079b3c8ab2df0aba6ee5dac5cb8b28f) · 2024-06-18 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-11-19)
-- **Tracked in** spec U24 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops3)
+- **Tracked in** spec U24 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops3)
 - **Checked** 2026-11-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -154,7 +154,7 @@ Reach, all through the same function:
 
 Return `INCOMPLETE` for a draft right after the Declined test, before
 the switch on the stage
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-draft-labelled-production/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-draft-labelled-production/fix.diff)).
 This is the order 3.4 had: an archived submission (scheduled,
 published or declined) first, then a draft, then the stage. The
 dashboard's editorial-activity functions already test for a draft
@@ -202,7 +202,7 @@ Published, Declined).
 - With the fix in, "Post the preprint" on a draft's panel still ends in
   the "Error" window; whether a draft's panel should offer decisions at
   all is a separate open question (U24
-  [OPS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops5)),
+  [OPS5](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops5)),
   not this fault.
 - 3.5: the same change applies to `stable-3_5_0`'s copy of the function
   (line 251 there; the line above reads `pkp.const.STATUS_DECLINED`, so
@@ -217,7 +217,7 @@ Small: one condition moved in one function, with a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-draft-labelled-production/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-draft-labelled-production/walk.js),
   run on a dataset install with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/preprint-draft-labelled-production/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It takes the Steps on
@@ -282,7 +282,7 @@ Small: one condition moved in one function, with a unit test.
   dashboard", "getExtendedStage". No match; `pkp/ops#45` (2020) discusses the
   missing Submission stage in OPS, not this label.
 - The list side is also noted in spec U22
-  [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U22-my-submissions.md#ops1),
+  [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U22-my-submissions.md#ops1),
   a question about the missing "Incomplete submissions" view, which
   this report does not cover.
 - Not driven: 3.4 and 3.3 (code only); the author opening the panel

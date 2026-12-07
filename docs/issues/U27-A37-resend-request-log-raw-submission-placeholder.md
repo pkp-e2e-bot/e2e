@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Resend Review Request")
 - **Introduced** `pkp/pkp-lib#8242` for `pkp/pkp-lib#4789` · [79daa4200a](https://github.com/pkp/pkp-lib/commit/79daa4200a7d8e49ddc9060bb74d771b07b9d580) · 2022-09-08 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A37](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a37)
+- **Tracked in** spec U27 [A37](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a37)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,7 +123,7 @@ Reach:
 
 Write the placeholder as the writer stores it, `{$submissionId}`, in
 the English text and in each translation that copied the typo
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resend-request-log-raw-submission-placeholder/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resend-request-log-raw-submission-placeholder/fix.diff),
 lib/pkp only, the same for OJS and OMP):
 
 ```diff
@@ -181,9 +181,9 @@ Small: one placeholder in each language file, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/resend-request-log-raw-submission-placeholder/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resend-request-log-raw-submission-placeholder/walk.js)
+  [`shared/playwright/checks/issues/resend-request-log-raw-submission-placeholder/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resend-request-log-raw-submission-placeholder/walk.js)
   (helpers in
-  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
+  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
   takes the Steps on a journal and a press loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/resend-request-log-raw-submission-placeholder/walk.js`;

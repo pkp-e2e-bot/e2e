@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ops#1365` for `pkp/pkp-lib#12593` · [cc258a164c](https://github.com/pkp/ops/commit/cc258a164c44d401d4d6c8011ca6216c9b744d36) · merged 2026-08-21 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-06)
-- **Tracked in** spec U35 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#ops2), spec U37 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#ops1)
+- **Tracked in** spec U35 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#ops2), spec U37 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#ops1)
 - **Checked** 2026-10-06 (OPS; the journal and press comparison walks 2026-10-02), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -55,7 +55,7 @@ A server that existed before the upgrade keeps its letter.
   save. This way round was walked in the "Add" window, which then fills
   the saved text; for "Notify" and "Assign" it was read in the code.
   It works on preprint servers today: the fault of templates added in
-  Settings ([pkp-e2e#315](https://github.com/jardakotesovec/pkp-e2e/issues/315)),
+  Settings ([pkp-e2e#315](https://github.com/pkp/e2e/issues/315)),
   still present there, does not reach an edited "Assign Editor".
 
 Low: the empty "Message" is in plain view and the letter can be typed
@@ -262,7 +262,7 @@ Reach:
 - A template added in Settings has no `key`. On OPS and OJS, whose
   pkp-lib (a7f5e3081b) has `getEmailVariableNames(string $emailKey)`,
   it still fails one line after `compileParams()`
-  ([pkp-e2e#315](https://github.com/jardakotesovec/pkp-e2e/issues/315)).
+  ([pkp-e2e#315](https://github.com/pkp/e2e/issues/315)).
   `pkp/pkp-lib#13385` fixed that on pkp-lib `main`, which OMP uses.
 - A text saved for "Assign Editor" in Settings fills "Message"
   afterwards. The Settings form sends `description` as a string,
@@ -281,9 +281,9 @@ Reach:
 
 Give OPS the English text its registry row already names, and let both
 readers of a template treat a missing text as an empty one
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/fix-ops.diff)
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/fix-ops.diff)
 for OPS;
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/fix.diff),
 its pkp-lib and ui-library part, for OJS and OMP):
 
 - OPS, `locale/en/emails.po`: a new `emails.editorAssignProduction.body`,
@@ -343,10 +343,10 @@ request stays silent after the fix.
 
 - Point the registry row at `emails.editorAssign.body`, the text 3.5
   used for this message
-  ([alt-registry-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/alt-registry-ops.diff)):
+  ([alt-registry-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/alt-registry-ops.diff)):
   one line, and the letter comes back, but closing with "This is an
   automated message from…", the fault
-  [U35-A15-assign-editor-email-two-footers.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-A15-assign-editor-email-two-footers.md)
+  [U35-A15-assign-editor-email-two-footers.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-A15-assign-editor-email-two-footers.md)
   describes. Tried, with the pkp-lib line.
 - Require a description in `AddTaskTemplate::rules()`, as the Settings
   form does, instead of the two guards: it changes what the REST API
@@ -383,7 +383,7 @@ and ui-library) and their tests, with no data repair.
 ## Evidence
 
 - Kept script for steps 1 to 11, and the control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/walk.js),
   in pkp-e2e's harness:
   `PROBE_FEATURE=issues-r7 PROBE_AGENT=r7 node bin/probe.js all shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It presses
@@ -391,7 +391,7 @@ and ui-library) and their tests, with no data repair.
   script's `notifyempty` step.
 - Kept script for steps 5 and 12 to 21, the "Add" control and the way
   round:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-template-empty/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-template-empty/walk.js)
   (helpers in its `lib.js`):
   `PROBE_FEATURE=issues-u37r6 PROBE_AGENT=u37r6 node bin/probe.js all shared/playwright/checks/issues/preprint-assign-editor-template-empty/walk.js`.
   `STEPS=` names its steps; `notifyempty` and `neighbour` (a fresh "Add"
@@ -404,7 +404,7 @@ and ui-library) and their tests, with no data repair.
   2. The dataset reloaded; on OPS the second script with
      `STEPS=add,neighbour` and the first with `STEPS=notify`: the guards,
      with the stored text still empty.
-  3. [replay-install.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/replay-install.php),
+  3. [replay-install.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/replay-install.php),
      run from the OPS root with `PKP_CONFIG_FILE` naming the install's
      config. It calls `Repo::editorialTask()->installTaskTemplates()`
      for the site's languages, as `InstallLanguageForm::execute()` does.

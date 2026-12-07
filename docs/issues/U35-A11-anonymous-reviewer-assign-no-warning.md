@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#5406` for `pkp/pkp-lib#4868` · [42dd9f164b](https://github.com/pkp/pkp-lib/commit/42dd9f164b6a611f65ee4ea6dfe68908b2d399db) · 2020-01-15 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a11)
+- **Tracked in** spec U35 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a11)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -185,7 +185,7 @@ Reach:
 ## Proposed fix
 
 Read the chosen id as a number before the lookup
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/fix.diff)):
 
 ```diff
 -		var userId = $(sourceElement).val(),
@@ -236,13 +236,13 @@ is the untried half.
 ## Evidence
 
 - The kept scripts, with their helpers in `lib.js` beside them:
-  - [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/walk.js)
+  - [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/walk.js)
     takes steps 1 to 8 on OJS and OMP.
-  - [access.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/access.js)
+  - [access.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/access.js)
     takes step 9 and the first control on OJS: as `minoue`, her review's
     page and the workflow's address after the review request, after the
     assignment and after "Remove", and her mailbox.
-  - [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/neighbour.js)
+  - [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/anonymous-reviewer-assign-no-warning/neighbour.js)
     takes the second control: Minoti Inoue ticked and assigned on OJS
     submission 7, OMP submission 16 and, as "Moderator", OPS submission
     1. It was run with the fix and without.

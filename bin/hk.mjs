@@ -30,7 +30,7 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const REPO = 'pkp/e2e';
 const SEC = 'pkp/e2e-sec';
 // The repos' address until 2026-12-07, when they moved to the pkp org:
-// links written before then still carry it (GitHub redirects them).
+// copies filed on pkp's trackers before then still carry it (GitHub redirects it).
 const OLD_REPO = 'jardakotesovec/pkp-e2e';
 // What the docs, the footnotes and this tool's output call the two trackers ("pkp-e2e#12").
 const NAME = { [REPO]: 'pkp-e2e', [SEC]: 'pkp-e2e-sec' };

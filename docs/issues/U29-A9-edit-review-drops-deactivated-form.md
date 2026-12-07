@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3649` for `pkp/pkp-lib#3608` · [71ec2683ab](https://github.com/pkp/pkp-lib/commit/71ec2683ab6b18a701baf13f7b78a035385f4b1d) · 2018-04-26 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U29 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a9)
+- **Tracked in** spec U29 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a9)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -204,7 +204,7 @@ In `EditReviewForm::fetch()`, add the form the request carries to the
 list when it is not active, so the window shows it selected and "OK"
 posts it back. The save already accepts any form of the context, so
 nothing else changes. The proposal is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-review-drops-deactivated-form/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-review-drops-deactivated-form/fix.diff):
 
 ```diff
              while ($reviewForm = $reviewFormsIterator->next()) {
@@ -269,9 +269,9 @@ makes, with one test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-review-drops-deactivated-form/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-review-drops-deactivated-form/walk.js)
   (helpers in `lib.js` beside it, and U28 A14's
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js)
   for making a form, attaching it and opening step 3). It takes the
   Steps through the screens on PKP's default test dataset;
   `MODE=delete` takes steps 1 to 7 and then the deletion steps, and

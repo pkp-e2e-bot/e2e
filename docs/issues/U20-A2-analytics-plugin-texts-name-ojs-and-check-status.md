@@ -10,7 +10,7 @@
   - 3.3: OJS (the window's sentence only), OMP, OPS (code)
 - **Introduced** `pkp/googleAnalytics` [a3b3527ee0](https://github.com/pkp/googleAnalytics/commit/a3b3527ee065ea21495b1095a497aaa18c61a93f), committed without a PR, for `pkp/pkp-lib#1525` · 2016-06-29 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U20 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a2)
+- **Tracked in** spec U20 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Scholar."). The window keeps its 24-hour sentence, which tells the
 manager not to expect figures at once, and loses only the clause about
 the missing function. Then bump the submodule in the three apps. This
 is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/fix.diff),
 written against the app root. In a clone of `pkp/googleAnalytics`,
 where the file is `locale/en/locale.po`, it applies with `git apply -p4`.
 
@@ -198,10 +198,10 @@ usual submodule bump in the three apps; tried on all three.
 
 - The Steps as a Playwright script, run on installs loaded from PKP's
   default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/walk.js),
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/walk.js`.
   The control check is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/neighbour.js)
   beside it.
 - The fix, tried 2026-10-03 on the `main` tips below with
   `node bin/try-fix.js apply shared/playwright/checks/issues/analytics-plugin-texts-name-ojs-and-check-status/fix.diff ojs omp ops`.

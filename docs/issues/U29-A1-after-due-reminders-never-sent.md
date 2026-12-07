@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#9612` for `pkp/pkp-lib#5885` · [41b38eb240](https://github.com/pkp/pkp-lib/commit/41b38eb24052a5d7a51e658b3460d42da76e20c5) · 2024-08-30 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U29 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a1)
+- **Tracked in** spec U29 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Take the "After Due Date" checks out of the `else`, so that they run
 whether or not a reminder was sent. Keep the existing "not already
 reminded after the due date" test, extended to an assignment that was
 never reminded
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/after-due-reminders-never-sent/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/after-due-reminders-never-sent/fix.diff),
 lib/pkp only, the same for OJS and OMP). For the unanswered request:
 
 ```diff
@@ -273,11 +273,11 @@ data repair; tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/after-due-reminders-never-sent/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/after-due-reminders-never-sent/walk.js)
+  [`shared/playwright/checks/issues/after-due-reminders-never-sent/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/after-due-reminders-never-sent/walk.js)
   (helpers in
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/after-due-reminders-never-sent/lib.js)
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/after-due-reminders-never-sent/lib.js)
   and in
-  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
+  [`../reviewer-response-erases-reminder-history/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-response-erases-reminder-history/lib.js))
   takes the Steps on a journal and a press loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/after-due-reminders-never-sent/walk.js`

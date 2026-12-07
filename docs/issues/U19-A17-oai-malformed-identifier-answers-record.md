@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced further than the first OAI interface; present since at least [3a83ef9f41](https://github.com/pkp/ojs/commit/3a83ef9f41d30221fca8c3f90561ff29458c5fe9) (2005-01-03)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a17)
+- **Tracked in** spec U19 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a17)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,9 +169,9 @@ Reach, checked in the code unless marked:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix-omp.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-malformed-identifier-answers-record/fix-omp.diff)
+[`fix-omp.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-malformed-identifier-answers-record/fix-omp.diff)
 applied to OMP and
-[`fix-ops.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-malformed-identifier-answers-record/fix-ops.diff)
+[`fix-ops.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-malformed-identifier-answers-record/fix-ops.diff)
 to OPS. With them, the Steps show Expected on both apps. GetRecord and
 ListMetadataFormats of a well-formed identifier, of a number no record
 has, of `foo` and of another repository's identifier, ListRecords and
@@ -257,7 +257,7 @@ on main, following the journal's parser.
   control on main), signed out, each on an install freshly loaded from
   PKP's default test dataset (pkp/datasets 2c84c3c, 2026-10-01, the
   `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/oai-malformed-identifier-answers-record/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-malformed-identifier-answers-record/walk.js),
+  [`shared/playwright/checks/issues/oai-malformed-identifier-answers-record/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-malformed-identifier-answers-record/walk.js),
   run with `PROBE_FEATURE=issues-a17 PROBE_AGENT=a17 node bin/probe.js all shared/playwright/checks/issues/oai-malformed-identifier-answers-record/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It opens each address
   in the browser and reads the raw XML beside it; it takes the start

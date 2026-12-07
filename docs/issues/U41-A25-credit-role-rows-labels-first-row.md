@@ -10,7 +10,7 @@
   - 3.3: none (code; no CRediT roles)
 - **Introduced** `pkp/ui-library#661` (PR by Bozana Bokan, bozana) for `pkp/pkp-lib#857` · [5b237adf](https://github.com/pkp/ui-library/commit/5b237adfb145dfa4ec0991bab83ddca01977d22e), committed by jyhein · 2025-07-07
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U41 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a25)
+- **Tracked in** spec U41 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a25)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,11 +147,11 @@ Reach:
 - The same mistake elsewhere in ui-library, each left out of this fix:
   - `FieldAffiliations.vue` and `FieldFunder.vue`, a hand-entered
     institution's or funder's name boxes: reported on their own
-    ([U41-A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A10-name-boxes-labels-run-together.md)),
+    ([U41-A10](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A10-name-boxes-labels-run-together.md)),
     with the same per-field `formId` fix.
   - `UserInvitationUserGroupsTable.vue`, the role invitation's roles
     table: reported on its own
-    ([U06-A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A8-invitation-role-rows-unnamed.md)).
+    ([U06-A8](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A8-invitation-role-rows-unnamed.md)).
   - `FieldFunderGrants.vue` and `FieldAuthors.vue` (grant rows, data
     citation authors): their boxes repeat per row but have no label, so
     unique ids alone would not name them.
@@ -161,7 +161,7 @@ Reach:
 A proposal: give each row's two drop-downs a `formId` built from the
 field's own `formId`, its name and the row's index, as `FormGroup` does
 for a form's fields, so every id is unique
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/credit-role-rows-labels-first-row/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/credit-role-rows-labels-first-row/fix.diff);
 its paths start at the app checkout, `a/lib/ui-library/src/…`, so in a
 ui-library clone apply it with `git apply -p3`):
 
@@ -209,7 +209,7 @@ plus its test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/credit-role-rows-labels-first-row/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/credit-role-rows-labels-first-row/walk.js)
   (helpers in `lib.js` beside it), run on a freshly loaded dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/credit-role-rows-labels-first-row/walk.js [steps|untouched|more]`.
   `steps` takes the Steps as `dbarnes` on PKP's default dataset

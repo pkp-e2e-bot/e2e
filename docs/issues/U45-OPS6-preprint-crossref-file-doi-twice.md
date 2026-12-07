@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** not traced; present since at least [383acb2e76](https://github.com/pkp/ops/commit/383acb2e76a26dcf90941db437570edd7e9701bd) (2020-02-06)
 - **Upstream** `pkp/pkp-lib#12553` (closed): the "No" case, fixed on `stable-3_4_0` and `stable-3_5_0` only (`pkp/crossref-ops#63`, `#64`); fix in PR `pkp/crossref-ops#67` (for `pkp/pkp-lib#11590`), not yet in main: it covers "No" and "Minor Revision", not two major versions on one DOI
-- **Tracked in** spec U45 [OPS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ops6)
+- **Tracked in** spec U45 [OPS6](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ops6)
 - **Checked** 2026-10-20, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -21,7 +21,7 @@ published major versions on one DOI are both written, the older first.
 The journal's filter picks its versions with pkp-lib's
 `getLatestMinorPublicationsForDoiDeposit()`, where the journal's fix
 goes, so that case is a report of its own
-([pkp-e2e U45 OJS11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md)).
+([pkp-e2e U45 OJS11](https://github.com/pkp/e2e/blob/main/docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md)).
 
 ## Summary
 
@@ -211,7 +211,7 @@ Reach:
   are both written there, the older first; OJS 3.5 has no "DOI
   Versioning" and writes the current version alone. That case has a
   fix of its own:
-  [U45 OJS11's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md).
+  [U45 OJS11's report](https://github.com/pkp/e2e/blob/main/docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md).
   A press has no Crossref plugin.
 
 ## Proposed fix
@@ -219,7 +219,7 @@ Reach:
 Write each DOI once in `PreprintCrossrefXmlFilter::process()`, with the
 newest posted version that carries it. The loop already walks the
 versions newest first, so the first record of a DOI is the one to keep
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/fix.diff),
 here with its path in `pkp/crossref-ops`; then the submodule pointer in
 `pkp/ops`):
 
@@ -276,7 +276,7 @@ first-seen check above.
   `getLatestMinorPublicationsForDoiDeposit()`, which walks the versions
   oldest first, so a first-seen rule there would keep the older one:
   that is the journal's fix
-  ([U45 OJS11's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md)).
+  ([U45 OJS11's report](https://github.com/pkp/e2e/blob/main/docs/issues/U45-OJS11-journal-crossref-file-doi-twice.md)).
   The preprint filter on `main` does not call the helper, and PR
   `pkp/crossref-ops#67` copies it as its filter's
   `getLatestMinorPublications()`. The helper's fix reaches a preprint
@@ -290,7 +290,7 @@ first-seen check above.
   into the "Yes" branch `#64`/`#63` added.
 - PR `pkp/crossref-ops#67` rewrites this loop: whichever lands second
   carries the check. A separate fault, the preprint's subtitle
-  ([U45 OPS7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ops7)),
+  ([U45 OPS7](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ops7)),
   is fixed in `createPostedContentNode()` of the same file; the two
   diffs apply together.
 - The guard: a unit test of `process()` with two posted versions on one
@@ -306,9 +306,9 @@ plugin has a test folder.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/walk.js),
   with
-  [validate.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/validate.php)
+  [validate.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-crossref-file-doi-twice/validate.php)
   (Crossref's 5.4.0 schema, fetched from crossref.org outside the app),
   on an install freshly loaded from the dataset:
   `[WALK=switch|neighbour] PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ops shared/playwright/checks/issues/preprint-crossref-file-doi-twice/walk.js`.

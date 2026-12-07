@@ -10,7 +10,7 @@
   - 3.3: none (code; the list is titled "Revisions", with no description)
 - **Introduced** `pkp/pkp-lib#9931` with `pkp/ui-library#364`, for `pkp/pkp-lib#7495` · [5c392d00](https://github.com/pkp/pkp-lib/commit/5c392d00ef4bd342c253e40a796e0cdbd6be8eaf) · 2024-06-18 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U26 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a10)
+- **Tracked in** spec U26 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -100,7 +100,7 @@ and `workflowConfigAuthorOJS.js`, and on a press also
 `workflowConfigEditorialOMP.js` and `workflowConfigAuthorOMP.js` for the
 internal review. That is intended: editors can file a revision on the
 author's behalf through the list's own "Upload" at any time
-([spec U26, Revisions Uploaded](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#revisions)).
+([spec U26, Revisions Uploaded](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#revisions)).
 
 The fault is the sentence in pkp-lib's `locale/en/submission.po`:
 
@@ -132,7 +132,7 @@ Reach:
 
 Change the English sentence so that it describes the list instead of an
 event:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/revisions-panel-says-revisions-requested/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/revisions-panel-says-revisions-requested/fix.diff).
 
 ```diff
  msgid "fileManager.revisionsUploadedDescription"
@@ -183,9 +183,9 @@ Small: one English string in pkp-lib, with translations to follow.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/revisions-panel-says-revisions-requested/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/revisions-panel-says-revisions-requested/walk.js),
   helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/revisions-panel-says-revisions-requested/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/revisions-panel-says-revisions-requested/lib.js).
   It takes the Steps on PKP's default test dataset (pkp/datasets
   566bb1f, 2026-10-03, `pgsql`) with
   `node bin/probe.js ojs,omp shared/playwright/checks/issues/revisions-panel-says-revisions-requested/walk.js`.

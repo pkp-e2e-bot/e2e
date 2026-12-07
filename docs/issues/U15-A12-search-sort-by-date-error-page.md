@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12199` for `pkp/pkp-lib#8920` · [d6a9c82dbf](https://github.com/pkp/pkp-lib/commit/d6a9c82dbfe10cee6f2126501e2bb4c2616d7783) · 2026-01-13 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U15 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a12)
+- **Tracked in** spec U15 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -35,7 +35,7 @@ query. No release has it: only `main`, the coming 3.6.
   sort. Nothing in the app builds such a link today: the category
   pages, which could ask for the date sort, ignore their "Order of
   articles" setting on `main`
-  ([pkp-e2e#597](https://github.com/jardakotesovec/pkp-e2e/issues/597)),
+  ([pkp-e2e#597](https://github.com/pkp/e2e/issues/597)),
   so no manager can make one sort by date.
 - **Way round**: open the link without its `orderBy` part, or search
   again from the page; the results then come in the page's usual
@@ -125,7 +125,7 @@ Reach:
   preprint server (code). On a press the handler adds the featured order
   as well, and two orders fail earlier, in the engine's "Only a single
   order condition" check (code).
-- [pkp-e2e#597](https://github.com/jardakotesovec/pkp-e2e/issues/597)
+- [pkp-e2e#597](https://github.com/pkp/e2e/issues/597)
   (a category's "Order of articles" ignored) proposes that every
   category page pass its own order to the builder. At the default
   "Publication date (newest first)" that order is `datePublished`, so
@@ -145,7 +145,7 @@ Reach:
 
 Proposed: order by an aggregate of the date, as the title and featured
 orders beside it do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-sort-by-date-error-page/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-sort-by-date-error-page/fix.diff),
 paths from the app root, the same for the three apps):
 
 ```diff
@@ -190,7 +190,7 @@ Small: one line in the shared engine and one test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-sort-by-date-error-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-sort-by-date-error-page/walk.js)
   takes the Steps as a visitor on OJS, OMP and OPS and records each
   address's status, what it lists and the server log's error lines.
   `NB=1` runs the side check alone. Run it from the pkp-e2e repo on an

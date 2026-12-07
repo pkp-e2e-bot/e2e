@@ -10,7 +10,7 @@
   - 3.3: none (code; no History for a discussion)
 - **Introduced** `pkp/pkp-lib#12344` for `pkp/pkp-lib#12248` · [756d7004a1](https://github.com/pkp/pkp-lib/commit/756d7004a11f581e9757740ac2ed3c0a09ebaf1a) · merged 2026-02-15 · Vitaliy Bezsheiko (Vitaliy-1): the first save to log several lines at once; the sort meant to order them, which sorts nothing, followed in `pkp/pkp-lib#12451` · [c69d929b26](https://github.com/pkp/pkp-lib/commit/c69d929b26472e4e810aac9f294742eefe7f9a3e) · merged 2026-03-15
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U37 [A33](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a33)
+- **Tracked in** spec U37 [A33](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a33)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -254,7 +254,7 @@ How it came about, change by change:
 
 Give the event log's query a second order column, and take the sort
 that never sorted out of `TaskResource`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/log/event/Collector.php
@@ -339,14 +339,14 @@ in one repository, with a new test class.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/walk.js)
   takes the Steps as `dbarnes` on each app:
   `PROBE_FEATURE=<dataset fleet> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/history-same-second-order/walk.js`.
   After each "History" it runs the Steps' query, which is how the
   report knows which lines shared a second and in which order they were
   saved.
 - What else the fix reaches:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/neighbour.js),
   run the same way after the walk, with the fix in and out and no reset
   between. `dbarnes` opens the same submission's "Activity Log" and
   every line of "History" is read.
@@ -371,7 +371,7 @@ in one repository, with a new test class.
   `log_id`, then as the diff now stands, with `e.log_id`. Both gave the
   same results.
 - The sort in PHP:
-  [sortcheck.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/sortcheck.php),
+  [sortcheck.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/sortcheck.php),
   run from an app root, builds six `EventLogEntry` objects in a
   `LazyCollection` and prints the ids each `sortBy()` form leaves: the
   form in `TaskResource` and the pair form leave `5, 2, 3, 4, 1, 6` as

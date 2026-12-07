@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#7064` for `pkp/pkp-lib#5328` · [1f48f6e414](https://github.com/pkp/pkp-lib/commit/1f48f6e4148b410d9e5b731e17e54a751f5ca3b4) · 2021-06-03 · Nate Wright (NateWr); for "Export Issues", `pkp/ojs#3162` for `pkp/pkp-lib#7129` · [88aaa6b49f](https://github.com/pkp/ojs/commit/88aaa6b49f818e53145bc0cfa5068542a7b2e1e7) · 2021-07-14 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a12) · spec U74 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a16)
+- **Tracked in** spec U63 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a12) · spec U74 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a16)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -175,9 +175,9 @@ refuses an import with no file this way (`importBounce` returns
 OJS's `exportIssuesBounce` and OMP's ONIX `exportSubmissionsBounce` get
 the same check, returning the message (and a `use PKP\core\JSONMessage;`).
 The diffs, one per app root:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/fix-ops.diff).
 The key `plugins.importexport.common.error.noObjectsSelected` ("No
 objects selected.") is in each app's `locale/en/manager.po`.
 
@@ -239,18 +239,18 @@ would be small.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/lib.js)
   and
-  [the A9 report's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
+  [the A9 report's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/walk.js`
   after `npm run fleet-prep -- --feature <feature> --dataset 1 --reset`.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/fix-<app>.diff <app>`
   for each app, then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-export-nothing-ticked-empty-tab/neighbour.js)
   (each after a reset), then `node bin/try-fix.js revert …` the same
   way. neighbour.js ticks one item and exports, with the fix in and
   out: the same success text and the same files both times (roots

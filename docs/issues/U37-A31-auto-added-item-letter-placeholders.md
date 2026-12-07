@@ -10,7 +10,7 @@
   - 3.3: none (code; no task templates)
 - **Introduced** `pkp/pkp-lib#12630` for `pkp/pkp-lib#12592` · [cf2196a83c](https://github.com/pkp/pkp-lib/commit/cf2196a83cee49b4817be5ce9f8ddf71dcdff053) · 2026-05-13 · Vitaliy-1 (Vitaliy-1); the auto-added case's unset variables: no PR, [d1e56bae71](https://github.com/pkp/pkp-lib/commit/d1e56bae717d228a2a2fc5dac9f0543a84bc7e70) · 2026-05-16 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a31)
+- **Tracked in** spec U37 [A31](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a31)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ In `compileDescription()`, take the writer as sender even when they are
 not a participant, and sign for the context only when the message has
 no writer, the way `SenderEmailVariable` signs for a user without a
 signature (their name):
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/auto-added-item-letter-placeholders/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/auto-added-item-letter-placeholders/fix.diff).
 
 ```php
         // A manager may write a message without taking part: they still sign it
@@ -231,9 +231,9 @@ Small: a few lines in one method, following `SenderEmailVariable`.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/auto-added-item-letter-placeholders/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/auto-added-item-letter-placeholders/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/auto-added-item-letter-placeholders/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/auto-added-item-letter-placeholders/lib.js))
   takes the Steps on each app; its `control` and `nowriter` steps are
   the neighbour checks of the fix, walked with it in and out. On an
   install freshly loaded from the default dataset:

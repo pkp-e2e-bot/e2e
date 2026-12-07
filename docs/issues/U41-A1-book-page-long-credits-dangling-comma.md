@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/omp#1819` for `pkp/pkp-lib#7135` · [17f2661a46](https://github.com/pkp/omp/commit/17f2661a46cb67cabe295071223d64a81e8e42b5) · 2025-02-06 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U41 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a1) (the book page half; the workflow and wizard half is [its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A1-contributor-rows-no-affiliation.md))
+- **Tracked in** spec U41 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a1) (the book page half; the workflow and wizard half is [its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A1-contributor-rows-no-affiliation.md))
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -116,7 +116,7 @@ Reach:
 
 Pass the variable the line above captures, as `monograph_full.tpl` and
 `chapter.tpl` already do for the same text.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-long-credits-dangling-comma/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-long-credits-dangling-comma/fix.diff):
 
 ```diff
 --- a/templates/frontend/components/authors.tpl
@@ -157,7 +157,7 @@ Small: one variable name in one template.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-long-credits-dangling-comma/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-long-credits-dangling-comma/walk.js),
   which takes the Steps and the control and reads the credits block
   (`.item.authors`) as text and markup. `MODE=neighbour` adds the sixth
   contributor without an affiliation first.

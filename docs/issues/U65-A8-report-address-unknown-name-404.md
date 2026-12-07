@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6403` for `pkp/pkp-lib#6145` · [3559550](https://github.com/pkp/pkp-lib/commit/35595503c9c115a2acebe6664d1011395526aae6) · 2020-11-30 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** U65 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a8)
+- **Tracked in** U65 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ Reach:
 ## Proposed fix
 
 Name the page and the op, as the side menu does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/fix.diff)):
 
 ```diff
          if ($pluginName == '' || !isset($reportPlugins[$pluginName])) {
@@ -185,9 +185,9 @@ Small: the redirect is already there; only its target changes.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all

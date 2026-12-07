@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the older users grid, whose refusal gives the reason)
 - **Introduced** not traced; present since at least [9bcd8e73cd](https://github.com/pkp/pkp-lib/commit/9bcd8e73cd254e072a01b2343793fea1c15171d7) (2014-12-04)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a1), [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a2)
+- **Tracked in** spec U53 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a1), [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,11 +167,11 @@ Let the server say, per row, whether the manager may disable and
 remove the user, as it already does for "Login As" and "Merge user",
 and let the menu follow; and have "Remove User" show the server's
 reason when it is refused anyway. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/fix.diff)
 against the app root, or per repository
-[fix-pkp-lib.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/fix-pkp-lib.diff)
+[fix-pkp-lib.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/fix-pkp-lib.diff)
 and
-[fix-ui-library.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/fix-ui-library.diff)
+[fix-ui-library.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/fix-ui-library.diff)
 (`git apply` inside each):
 
 - pkp-lib `schemas/user.json`: two read-only summary properties,
@@ -269,9 +269,9 @@ different rule.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-menu-offers-refused-actions/lib.js))
   takes the Steps and the control on each app; `walk.js nb` checks the
   rows that must keep their actions (above). On an install freshly loaded from
   the default dataset:

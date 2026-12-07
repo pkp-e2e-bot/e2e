@@ -10,7 +10,7 @@
   - 3.3: none (code; ORCID is the ORCID Profile plugin, with no site-wide switch on screen)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2024-06-21 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U04 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a17)
+- **Tracked in** spec U04 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a17)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -184,7 +184,7 @@ Reach:
 
 Mark the box inert while the site-wide switch is on, so it still shows
 ticked and locked but is no longer sent
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-locked-tab-save-switches-journal-on/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-locked-tab-save-switches-journal-on/fix.diff)):
 
 ```diff
              'value' => $isEnabledValue,
@@ -237,7 +237,7 @@ no repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/orcid-locked-tab-save-switches-journal-on/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-locked-tab-save-switches-journal-on/walk.js)
+  [`shared/playwright/checks/issues/orcid-locked-tab-save-switches-journal-on/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-locked-tab-save-switches-journal-on/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on the three apps
   loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-locked-tab-save-switches-journal-on/walk.js`.

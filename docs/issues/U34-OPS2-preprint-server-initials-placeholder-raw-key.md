@@ -10,7 +10,7 @@
   - 3.3: none (code; no placeholder list)
 - **Introduced** `pkp/pkp-lib#12164` for `pkp/pkp-lib#10962` · [9020247d95](https://github.com/pkp/pkp-lib/commit/9020247d95bb40d02799df897e6c92ba1c13e92b) · 2025-12-19 · Hafsa Naeem (Hafsa-Naeem); on 3.5 earlier, `pkp/pkp-lib#11778` with `pkp/ops#1133` · [950fe1fa28](https://github.com/pkp/pkp-lib/commit/950fe1fa289323325005dd42d7319567d3705f87) · 2025-11-10
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U34 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#ops2) · spec U56 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#ops1)
+- **Tracked in** spec U34 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#ops2) · spec U56 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#ops1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ Reach:
   OJS, 91 on OMP and 91 on OPS. This is the only one missing, and only
   on OPS.
 - Neighbour:
-  [U59-OPS1-preprint-server-path-zero-raw-code.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U59-OPS1-preprint-server-path-zero-raw-code.md)
+  [U59-OPS1-preprint-server-path-zero-raw-code.md](https://github.com/pkp/e2e/blob/main/docs/issues/U59-OPS1-preprint-server-path-zero-raw-code.md)
   is the same kind of fault, a lib/pkp key that only OJS and OMP
   define, but with another key, file and change.
 
@@ -161,7 +161,7 @@ Reach:
 
 Give OPS the description in `locale/en/manager.po`, beside its sibling
 keys and worded as they are, as OJS and OMP do:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-initials-placeholder-raw-key/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-initials-placeholder-raw-key/fix.diff).
 
 ```diff
 --- a/locale/en/manager.po
@@ -209,9 +209,9 @@ Small: one message in one locale file, with no data repair, tried.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-initials-placeholder-raw-key/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-initials-placeholder-raw-key/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-initials-placeholder-raw-key/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-initials-placeholder-raw-key/lib.js))
   takes steps 1–10 on OJS, OMP and OPS and records every row of each
   window. Its `neighbour` mode is the check of the fix: it opens the
   decision's window alone and presses "Insert" on the initials row. Each

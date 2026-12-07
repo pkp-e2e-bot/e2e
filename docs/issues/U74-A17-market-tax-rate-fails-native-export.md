@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#1753` for `pkp/pkp-lib#10561` · [dca0635](https://github.com/pkp/omp/commit/dca0635188557f6feb0d1e4092d013ba1618ae73) · 2024-11-08 · Kaitlin Newson (kaitlinnewson); on 3.4 and 3.3 `pkp/omp#1742` and `pkp/omp#1741` for `pkp/pkp-lib#10560` (2024-10-25)
 - **Upstream** `pkp/pkp-lib#10105` (open), asking for the tax percentage and amount fields the market lacks; it does not mention the export failing
-- **Tracked in** spec U74 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a17)
+- **Tracked in** spec U74 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a17)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -174,7 +174,7 @@ Reach:
 - The ONIX 3.0 tool's own export builds the same product with the same
   `Tax`. That was read in the code, not walked, because on a fresh
   install the tool failed for every book until pkp/omp#2372
-  (2026-10-05; [U74 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
+  (2026-10-05; [U74 A1](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
 - "Taxation Rate" offers six codes. Only "Zero-rated (Z)" exports; the
   walk failed with "Standard rate (S)". "Higher rate (H)", "Tax paid at
   source (Italy) (P)", "Lower rate (R)" and "Super-low rate (T)" take
@@ -182,7 +182,7 @@ Reach:
 - A market saved with no tax type can gain "GST (Sales tax) (02)"
   without the user choosing it, on its next edit. With no rate, that
   market then fails the export through this cause
-  ([U74 A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A6-market-edit-fills-in-gst-tax-type.md)).
+  ([U74 A6](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A6-market-edit-fills-in-gst-tax-type.md)).
 - A price type in the filter's tax-inclusive list (02, 04, 07, 09, 12,
   14, 17, 22, 24, 27, 34, 42) writes no `Tax`, so it exports. This was
   walked with "RRP including tax (02)".
@@ -195,7 +195,7 @@ Reach:
 
 Write the `Tax` element only when the filter can complete it, which
 today means a zero-rated market:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/fix.diff).
 
 ```diff
 -            if (!$excludeTaxNode && ($market->getTaxTypeCode() != '' || $market->getTaxRateCode() != '')) {
@@ -256,8 +256,8 @@ to repair.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/lib.js).
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/lib.js).
   It takes the Steps and the control on an install loaded from the
   default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/market-tax-rate-fails-native-export/walk.js`.

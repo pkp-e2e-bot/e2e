@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10324` for `pkp/pkp-lib#10292` · [025a6fc71a](https://github.com/pkp/pkp-lib/commit/025a6fc71ade25af6dfd75ba27a0be82e22db6c9) · 2025-01-04 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U03 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a20)
+- **Tracked in** spec U03 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a20)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -33,7 +33,7 @@ It needs reviewer self-registration with interests typed, which a journal
 and a press offer by default. On 3.5 a preprint server shows it too. On
 `main` a server's Roles tab has no interests box, and its "Save" erases
 the interests instead (*User profile*
-[OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#ops3)).
+[OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#ops3)).
 
 ## Impact
 
@@ -179,7 +179,7 @@ $interests = collect(is_array($interests) ? $interests : explode(',', (string) $
 ```
 
 The full change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/interest-listed-twice-after-roles-save/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/interest-listed-twice-after-roles-save/fix.diff).
 It applies to 3.5 as it stands, at the line offsets above.
 
 The fix was tried on `main` in OJS and OMP:
@@ -227,7 +227,7 @@ migration is optional cleanup.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/interest-listed-twice-after-roles-save/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/interest-listed-twice-after-roles-save/walk.js)
   (helpers in `lib.js` beside it), on an install freshly loaded from
   PKP's default test dataset (pkp/datasets 7912e09, 2026-10-14;
   PostgreSQL). Run:

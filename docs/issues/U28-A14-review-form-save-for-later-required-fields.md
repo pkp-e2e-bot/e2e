@@ -17,7 +17,7 @@
   `main` and deletes the script at fault, which ends this fault on
   `main` when it lands (the rebuilt step itself was not read); 3.5
   keeps the script
-- **Tracked in** spec U28 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a14)
+- **Tracked in** spec U28 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a14)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -117,7 +117,7 @@ notes", and the box and the marks are gone.
 
 On OMP the box's first line is
 `##reviewer.submission.reviewFormResponse.form.responseRequired##`
-(spec U28 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#omp3)),
+(spec U28 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#omp3)),
 and the step has no "Recommendation".
 
 Control: Paul Hudson, given the form on the same submission as in step
@@ -185,7 +185,7 @@ Reach:
 
 Ask the validator without showing anything, and only while the box is
 shown
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/fix.diff)):
 
 ```diff
 -    // Hide warning box when form becomes valid again
@@ -240,9 +240,9 @@ Small: one line in one script.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js).
   It takes the Steps on an install loaded from the default dataset
   (pkp/datasets e8dafbc, 2026-10-02; PostgreSQL) and records, after
   each of steps 5 to 8, the box, the marks, the answers and the

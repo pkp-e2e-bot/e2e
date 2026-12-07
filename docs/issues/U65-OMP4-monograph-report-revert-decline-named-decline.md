@@ -10,7 +10,7 @@
   - 3.3: none (code; one "Revert Decline" decision for both review stages)
 - **Introduced** `pkp/omp#1204` for `pkp/pkp-lib#7635` · [4bcffefa43](https://github.com/pkp/omp/commit/4bcffefa434cf4f47ac7d497508d482505a49f62) · 2022-10-09 · Jonas Raoni Soares da Silva (jonasraoni)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U65 [OMP4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp4)
+- **Tracked in** spec U65 [OMP4](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -112,14 +112,14 @@ Reach:
   download time. OJS has no Internal Review and OPS no report plugins.
 - The decisions the same list leaves unnamed (an empty cell) are a
   separate fault with its own fix, pkp-e2e#656
-  (https://github.com/jardakotesovec/pkp-e2e/issues/656); the two
+  (https://github.com/pkp/e2e/issues/656); the two
   fixes touch different lines of this method and apply together.
 
 ## Proposed fix
 
 Map the internal revert to "Revert Decline", as its two siblings on
 the list are mapped
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monograph-report-revert-decline-named-decline/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monograph-report-revert-decline-named-decline/fix.diff),
 against the OMP root):
 
 ```diff
@@ -158,7 +158,7 @@ Small: one line in one file, and an end-to-end check.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/monograph-report-revert-decline-named-decline/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monograph-report-revert-decline-named-decline/walk.js)
+  [`shared/playwright/checks/issues/monograph-report-revert-decline-named-decline/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monograph-report-revert-decline-named-decline/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–6 on an install
   freshly loaded from the default dataset (3.5: with
   `PKP_E2E_LINE=stable-3_5_0` in front) and records the `label` of the

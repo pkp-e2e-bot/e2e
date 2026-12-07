@@ -10,7 +10,7 @@
   - 3.3: none (code; the Crossref settings have no "Username" help)
 - **Introduced** `pkp/crossref-ops#21` for `pkp/pkp-lib#7513` · [3907c9ac49](https://github.com/pkp/crossref-ops/commit/3907c9ac49afbf9953d98eb8ade9627cc041512d) · 2023-02-05 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ops3)
+- **Tracked in** spec U45 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ops3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -95,7 +95,7 @@ Use the journal plugin's sentence in pkp/crossref-ops
 `locale/en/locale.po`, which corrects "advise" and adds the journal's
 "please".
 
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-crossref-username-help-wording/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-crossref-username-help-wording/fix.diff)
 is rooted at the OPS tree (`plugins/generic/crossref/locale/en/locale.po`),
 so it does not apply as written inside the pkp/crossref-ops repo. There
 the file is `locale/en/locale.po`, and the change is this one line:
@@ -130,7 +130,7 @@ Small: two words in one locale file of the plugin.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-crossref-username-help-wording/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-crossref-username-help-wording/walk.js).
   It takes the steps as `dbarnes` on the default dataset on OJS and OPS
   and reads the "Username" and "Depositor name" helps. OMP has no
   Crossref plugin and is skipped. Run on `main`:

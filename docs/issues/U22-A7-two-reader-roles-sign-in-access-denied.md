@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [41d2c84f7d](https://github.com/pkp/pkp-lib/commit/41d2c84f7d33fffbaebd7a4b97c312e2365a32f6) (2013-06-17)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U22 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U22-my-submissions.md#a7)
+- **Tracked in** spec U22 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U22-my-submissions.md#a7)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,7 +160,7 @@ In pkp-lib, end `getHomeUrl()` at the context's home page instead of
 `submissions`, and drop the group-count test. The fix stays in the
 method that owns the rule, so every app and every caller of
 `redirectHome()` gets it. The patch,
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/fix.diff), against the app root on `main`:
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/fix.diff), against the app root on `main`:
 
 ```diff
 --- a/lib/pkp/classes/core/PKPPageRouter.php
@@ -220,7 +220,7 @@ handler's own role check is untouched.
 - No stored data to repair, and no API or hook changes.
 - 3.5 needs its own diff, since the query above the first hunk differs
   there:
-  [fix-stable-3_5_0.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/fix-stable-3_5_0.diff),
+  [fix-stable-3_5_0.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/fix-stable-3_5_0.diff),
   the same two changes (`git apply --check` passes on the three apps'
   3.5 pkp-lib; not walked with the fix).
 - 3.4 and 3.3 still send editors and authors to `submissions`, so the
@@ -236,9 +236,9 @@ Small: one method in pkp-lib, tried on `main`, plus a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/two-reader-roles-sign-in-access-denied/lib.js).
   It takes the Steps on an install freshly loaded from the default
   dataset (pkp/datasets 7912e09, 2026-10-14, PostgreSQL). From a pkp-e2e
   checkout:

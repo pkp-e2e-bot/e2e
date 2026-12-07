@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR, for Bugzilla 7049 · [b09bf1e0e0](https://github.com/pkp/pkp-lib/commit/b09bf1e0e0a2a59ab090a683e9ff3e64991421f1) · 2012-02-28 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a15)
+- **Tracked in** spec U36 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a15)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -133,7 +133,7 @@ Reach:
 A proposal: the button reads "Continue" on every step but the last. Let
 the base wizard set the label whenever a step becomes the current one,
 by any path. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-wizard-reopened-step-complete-does-not-close/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-wizard-reopened-step-complete-does-not-close/fix.diff):
 
 ```diff
 --- a/lib/pkp/js/controllers/wizard/WizardHandler.js
@@ -225,11 +225,11 @@ would stop being small only if the team chose the second alternative.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-wizard-reopened-step-complete-does-not-close/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-wizard-reopened-step-complete-does-not-close/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-wizard-reopened-step-complete-does-not-close/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-wizard-reopened-step-complete-does-not-close/lib.js)
   and the
-  [A14 walk's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/lib.js))
+  [A14 walk's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/lib.js))
   takes steps 1 to 10 on OJS and OMP and the preprint steps on OPS. At
   each step it records the current step, the button's label and the
   step's text, and the requests the wizard sends. `MODE=nb` takes the

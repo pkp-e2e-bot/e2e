@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#1598` for `pkp/pkp-lib#9926` · [9eabb4a](https://github.com/pkp/omp/commit/9eabb4afb22a5117046199d2b3094e13026d5e23) · 2024-06-18 · Kaitlin Newson (kaitlinnewson); backported to 3.4 by `pkp/omp#1597` and to 3.3 by `pkp/omp#1593`
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a19)
+- **Tracked in** spec U74 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a19)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
   changed by this fix: its home page (`WebsiteRole` 18) still comes back
   as that supplier's website. Whether that supplier should come back at
   all is
-  [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md),
+  [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md),
   whose fix leaves it out.
 
 ## Proposed fix
@@ -157,7 +157,7 @@ Reach:
 Read only the `Website` whose role is 18, the one the export writes
 from the representative's "Website" field, for suppliers and agents
 alike
-([fix-a19-website.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a19-website.diff)):
+([fix-a19-website.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a19-website.diff)):
 
 ```php
 $representative->setUrl($this->_extractWebsiteLink($supplierNode, $onixDeployment, '18'));
@@ -181,7 +181,7 @@ another role can only come from a file OMP did not write, and ONIX list
 site), so storing it as the supplier's own website would be a guess.
 
 Tried on `main` within the combined
-[fix-trial.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
+[fix-trial.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
 which carries this fix and the four sibling ones; only this one reads
 the websites. With it, the copy's "u74ir8 Supply" kept
 `https://supply.example.org/` and "u74ir8 Depot" had no website, and
@@ -218,15 +218,15 @@ Small: a helper and two changed lines in one class, and a test.
 
 The sibling reports, same round trip, other causes:
 
-- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
+- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
   (the same supplier block, the press in place of no supplier)
-- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
-- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
-- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
+- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
+- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
+- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
   run as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/native-import-loses-trade-details/walk.js`.
   It takes these Steps and those of three sibling reports in one run.

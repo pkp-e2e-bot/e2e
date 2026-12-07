@@ -10,7 +10,7 @@
   - 3.3: none (code; no JATS XML per version)
 - **Introduced** `pkp/jatsTemplate#42` for `pkp/pkp-lib#7505` · [0d7993a](https://github.com/pkp/jatsTemplate/commit/0d7993a309d7def0896aac41ad0de52bd7325257) · 2023-12-07 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a6)
+- **Tracked in** spec U48 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -103,7 +103,7 @@ text extractor.
 text was looked for in version 1.0's PDF galley. At step 6, version
 1.0's XML carries version 1.1's HTML galley text (flattened into one
 paragraph by a separate fault,
-[U48-A7-jats-body-html-markup-as-text.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A7-jats-body-html-markup-as-text.md)):
+[U48-A7-jats-body-html-markup-as-text.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A7-jats-body-html-markup-as-text.md)):
 
 ```xml
 <body>
@@ -170,7 +170,7 @@ Reach:
 A proposal; the team decides. Recommended: pass the publication to
 `ArticleBody::create()` as the front and back get it, falling back to
 the current publication when a caller gives none
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-body-from-current-version-galleys/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-body-from-current-version-galleys/fix.diff)):
 
 ```diff
 --- a/plugins/generic/jatsTemplate/classes/Article.php
@@ -226,7 +226,7 @@ test.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets e8dafbc,
   the `main` and `stable-3_5_0` PostgreSQL dumps):
-  [`shared/playwright/checks/issues/jats-body-from-current-version-galleys/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-body-from-current-version-galleys/walk.js),
+  [`shared/playwright/checks/issues/jats-body-from-current-version-galleys/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-body-from-current-version-galleys/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/jats-body-from-current-version-galleys/walk.js`
   (`WALK=nb` for the single-version control). It reads the XML each

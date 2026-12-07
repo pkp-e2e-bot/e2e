@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code; series: OMP only)
 - **Introduced** not traced to a PR; present since [ce508930ea](https://github.com/pkp/omp/commit/ce508930ea632eb329e8fd56ba7ac28eb537f422) · 2012-07-16 · Jason Nugent (jnugent), which gave series and categories their uploaded cover
 - **Upstream** none found (2026-11-03)
-- **Tracked in** spec U17 [OMP10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp10) · spec U16 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a24)
+- **Tracked in** spec U17 [OMP10](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp10) · spec U16 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a24)
 - **Checked** 2026-11-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -55,7 +55,7 @@ category cover is deleted the same way.
   category shows it. Or, to end the broken picture without a new one,
   press its "Delete" and "OK" and reload: the series then has no cover,
   though the message says the delete failed
-  ([a report of its own](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-OMP11-series-cover-delete-raw-code.md)).
+  ([a report of its own](https://github.com/pkp/e2e/blob/main/docs/issues/U17-OMP11-series-cover-delete-raw-code.md)).
   That "Delete" works on `main` and 3.5 (on 3.5 a category's "Delete"
   clears its broken picture the same way, in the code); on 3.4 and 3.3
   neither window has a "Delete" link.
@@ -235,7 +235,7 @@ Reach:
   files `execute()` already deleted, so the handler answers its "files
   could not be found" refusal although the cover is gone. That message
   is a raw key on `main`, a fault of its own with its own fix
-  ([report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-OMP11-series-cover-delete-raw-code.md)).
+  ([report](https://github.com/pkp/e2e/blob/main/docs/issues/U17-OMP11-series-cover-delete-raw-code.md)).
 - **Other picture uploads**: none. No other caller of
   `imagecreatefrom*()` exists in pkp-lib, OJS, OMP or OPS
   (`ContextService` rebuilds stored covers' small copies, and does not
@@ -246,10 +246,10 @@ Reach:
 In both validators, refuse a picture that GD cannot decode, next to the
 `getimagesize()` check, so the form says what is wrong and nothing is
 stored or deleted. The diff for an OMP checkout:
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/fix-omp.diff)
 (for OJS and OPS, the lib/pkp half alone:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/fix-ojs.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/fix-ops.diff)).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/fix-ojs.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/fix-ops.diff)).
 
 ```diff
 --- a/controllers/grid/settings/series/form/SeriesForm.php
@@ -281,7 +281,7 @@ The series half also drops the early `return false`. That line skips
 form-error notice, so with the decode check alone the damaged picture
 would be refused with no message at all. The same early return makes
 the series window drop an SVG cover silently, a related fault filed as
-[pkp-e2e#484](https://github.com/jardakotesovec/pkp-e2e/issues/484);
+[pkp-e2e#484](https://github.com/pkp/e2e/issues/484);
 whichever fix lands first removes it.
 
 Tried on `main` in all three apps. The series window now refuses
@@ -324,7 +324,7 @@ changes in the older `CategoryForm`.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/series-damaged-cover-save-hangs/walk.js)
   with its helpers in `lib.js`, on installs loaded from PKP's default
   test dataset (pkp/datasets 2fd5c320, 2026-11-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/series-damaged-cover-save-hangs/walk.js`.

@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/pkp-lib#5025` for `pkp/pkp-lib#2072` · [718ad72e59](https://github.com/pkp/pkp-lib/commit/718ad72e597285d2899932efbd1d87635b90efe7) · 2019-06-26 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a4)
+- **Tracked in** spec U73 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ A proposal: let the handler empty the input inside the box's own group,
 `#remote`, which the handler already shows and hides and which all
 three forms wrap the address in. It then works whatever the field is
 named, with no template or form change in the apps. The source change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-format-cannot-be-made-local/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-format-cannot-be-made-local/fix.diff):
 
 ```diff
 --- a/lib/pkp/js/controllers/grid/representations/form/RepresentationFormHandler.js
@@ -191,9 +191,9 @@ committed in three apps on each branch, and a test added.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-format-cannot-be-made-local/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-format-cannot-be-made-local/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-format-cannot-be-made-local/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-format-cannot-be-made-local/lib.js),
   on an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/remote-format-cannot-be-made-local/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5; `MODE=nb` for the

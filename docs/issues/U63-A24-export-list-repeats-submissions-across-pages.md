@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#2399` for `pkp/pkp-lib#2163` · [1d7faabe79](https://github.com/pkp/pkp-lib/commit/1d7faabe79a23cd2dd4ef8ef61e83a1f15848e30) · 2017-04-26 (merged 2017-07-26) · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U63 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a24) · spec U17 [OPS7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#ops7) · spec U23 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a16)
+- **Tracked in** spec U63 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a24) · spec U17 [OPS7](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#ops7) · spec U23 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a16)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -41,7 +41,7 @@ submissions out.
   submissions that tie.
 - **Way round**: no screen exports every submission at once: "Select
   All" ticks only the page shown, and ticks on other pages are not
-  exported ([pkp-e2e#257](https://github.com/jardakotesovec/pkp-e2e/issues/257)).
+  exported ([pkp-e2e#257](https://github.com/pkp/e2e/issues/257)).
   A manager can narrow the list with the search box or "Filters" until
   it fits on one page and export each slice; the command-line tool
   exports the submissions whose IDs it is given. On the dashboard,
@@ -180,7 +180,7 @@ Reach:
 
 Give the submission Collector a last sort key, the submission ID, in the
 direction of the main order
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-repeats-submissions-across-pages/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-repeats-submissions-across-pages/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/submission/Collector.php
@@ -230,9 +230,9 @@ with the fix in and out.
 - No stored data to repair, and no API field changes: a client paging
   the API gets every submission once instead of a varying set.
 - The issue Collector has the same gap. The
-  [Export Issues report](https://github.com/jardakotesovec/pkp-e2e/issues/271)
+  [Export Issues report](https://github.com/pkp/e2e/issues/271)
   gives that list an order, and the
-  [Archives report](https://github.com/jardakotesovec/pkp-e2e/issues/412)
+  [Archives report](https://github.com/pkp/e2e/issues/412)
   suggests `i.issue_id` as the last key of `ORDERBY_PUBLISHED_ISSUES`.
 - OMP's series-position order needs the same last key after its
   `reorder()`, in `APP\submission\Collector::getQueryBuilder()`. It is
@@ -255,9 +255,9 @@ Small: one statement in one shared class, plus a test.
 ## Evidence
 
 - Script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-repeats-submissions-across-pages/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-repeats-submissions-across-pages/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-repeats-submissions-across-pages/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-repeats-submissions-across-pages/lib.js).
   It takes the preconditions and Steps 1–5 by default, the
   preconditions and Steps 6–7 with `reader`, and with `neighbour` reads
   the orders on the dataset as it loads. Run from the pkp-e2e repo

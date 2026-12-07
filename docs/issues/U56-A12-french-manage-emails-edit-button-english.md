@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Manage Emails" page, and its email template list translates "Edit")
 - **Introduced** `pkp/pkp-lib#8407` for `pkp/pkp-lib#5716` · [1a7fbb216f](https://github.com/pkp/pkp-lib/commit/1a7fbb216faff64f262d5ac14f263ea70f7ae6f5) · merged 2022-11-30 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U56 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#a12)
+- **Tracked in** spec U56 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#a12)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -94,7 +94,7 @@ Reach:
   earlier one had.
 - The rest of the French page is French, apart from texts tracked
   elsewhere: the ORCID emails listed under code names (OJS and OMP,
-  [pkp-e2e#865](https://github.com/jardakotesovec/pkp-e2e/issues/865))
+  [pkp-e2e#865](https://github.com/pkp/e2e/issues/865))
   and a few emails whose French name and description are not yet
   translated.
 
@@ -102,7 +102,7 @@ Reach:
 
 Print the word through a translation key, as the same template labels
 its "Reset All" button with `{translate key="manager.emails.resetAll"}`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-manage-emails-edit-button-english/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-manage-emails-edit-button-english/fix.diff),
 against an app root):
 
 ```diff
@@ -147,7 +147,7 @@ Small: one line in one template.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-manage-emails-edit-button-english/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-manage-emails-edit-button-english/walk.js)
   (helpers in its `lib.js`), run with
   `node bin/probe.js all shared/playwright/checks/issues/french-manage-emails-edit-button-english/walk.js`
   on PKP's default dataset; with the argument `neighbour` it reads the

@@ -12,7 +12,7 @@
   - the comparison: a `pkp/omp` commit for Bugzilla 9038 · [fa2b6ee18f](https://github.com/pkp/omp/commit/fa2b6ee18f18ced6ce14070d28a563e8d8dedd9a) · 2014-12-02 · Alec Smecher (asmecher)
   - on main, role names in every credit line: `pkp/pkp-lib#11765` for `pkp/pkp-lib#857` · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-11 · jyhein (jyhein)
 - **Upstream** `pkp/pkp-lib#13774` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-01)
-- **Tracked in** spec U69 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a6)
+- **Tracked in** spec U69 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a6)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Reach:
 Compare like with like: give the template the book's authors written the
 way `Chapter::getAuthorNamesAsString()` writes a chapter's (the names
 joined by ", "), and compare the chapter's string with that.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contents-repeat-book-authors/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contents-repeat-book-authors/fix.diff):
 
 ```diff
 --- a/pages/catalog/CatalogBookHandler.php
@@ -215,7 +215,7 @@ test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contents-repeat-book-authors/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contents-repeat-book-authors/walk.js)
   (with `lib.js` beside it), run on an install freshly loaded from the
   default dataset (pkp/datasets 92050d9, 2026-10-01), PostgreSQL:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/contents-repeat-book-authors/walk.js`,

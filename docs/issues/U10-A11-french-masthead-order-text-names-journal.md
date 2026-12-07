@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Editorial Masthead" tab)
 - **Introduced** not traced to a pull request; Weblate commit [56453f06c4](https://github.com/pkp/pkp-lib/commit/56453f06c45dfd6979afa5046ee184328514dc3c) on `stable-3_5_0`, copied to `main` in [25182919bf](https://github.com/pkp/pkp-lib/commit/25182919bf5b3dd45a98ec7c02563317ce02a1fc) · 2026-09-23 · Nicolas Dickner (nicalico)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a11)
+- **Tracked in** spec U10 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a11)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ No code changes. Weblate commits pkp-lib's translations to
 `stable-3_5_0` only, and `main` gets them when someone at PKP copies
 that branch's translations onto `main`, as 25182919bf did. So the fix
 reaches 3.5 with the Weblate edit and `main` with the next such copy.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-masthead-order-text-names-journal/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-masthead-order-text-names-journal/fix.diff)
 is the translated file as Weblate would write it, against an app root,
 for trying the change.
 
@@ -172,7 +172,7 @@ repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/french-masthead-order-text-names-journal/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-masthead-order-text-names-journal/walk.js)
+  [`shared/playwright/checks/issues/french-masthead-order-text-names-journal/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-masthead-order-text-names-journal/walk.js)
   takes the Steps on OJS, OMP and OPS:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/french-masthead-order-text-names-journal/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5; `MODE=nb` reads the
@@ -251,7 +251,7 @@ repair.
   (`##manager.setup.enableEnrollmentMasthead##` and three more), and on
   the preprint server the Moderator role reads
   `##default.groups.name.sectionEditor##`
-  ([U57-A8-french-default-texts-stored-as-codes.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U57-A8-french-default-texts-stored-as-codes.md)).
+  ([U57-A8-french-default-texts-stored-as-codes.md](https://github.com/pkp/e2e/blob/main/docs/issues/U57-A8-french-default-texts-stored-as-codes.md)).
 - Not driven, read in the code only: 3.4 and 3.3; the 36 other texts;
   the public "Entête" page, whose heading is the tab's own
   `common.editorialMasthead`.

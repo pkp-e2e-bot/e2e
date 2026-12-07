@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/omp` commit, no PR · [7446048](https://github.com/pkp/omp/commit/74460485235a67de014608476c308ebe7b33c510) · 2012-07-27 · Alec Smecher (asmecher); moved into pkp-lib for every app by [325e411](https://github.com/pkp/pkp-lib/commit/325e41132c02291fca7a1976bbe073cbfec70252) (2017-03-28, same author)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U60 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a8)
+- **Tracked in** spec U60 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a8)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach:
 
 Read the signed-in user's roles in the target context, instead of the
 roles authorized before the sign-in
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-login-lands-on-journal-home/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-login-lands-on-journal-home/fix.diff)):
 
 ```diff
 --- a/lib/pkp/pages/login/LoginHandler.php
@@ -234,7 +234,7 @@ Small: one condition in one shared method.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-login-lands-on-journal-home/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-login-lands-on-journal-home/walk.js),
   with `lib.js` beside it. Its header gives the command, for an install
   freshly loaded from the default dataset. With `neighbour` as its
   argument, it walks the fix's neighbour checks.

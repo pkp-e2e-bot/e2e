@@ -10,7 +10,7 @@
   - 3.3: none (code; no chapter pages)
 - **Introduced** `pkp/omp#1012` for `pkp/pkp-lib#7132` · [bd5eb048df](https://github.com/pkp/omp/commit/bd5eb048df2bca32ea40e7fec7848b653c99afad) · 2021-11-08 · marsilius (nongenti)
 - **Upstream** `pkp/pkp-lib#13774` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-01)
-- **Tracked in** spec U69 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a20)
+- **Tracked in** spec U69 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a20)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 
 Recommended: on both pages, print the one date when this version's date
 is the first date
-([fix-a20.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/fix-a20.diff)):
+([fix-a20.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/fix-a20.diff)):
 
 ```diff
  templates/frontend/objects/chapter.tpl
@@ -204,7 +204,7 @@ page reads those two dates too.
 - A backport: the diff applies as written to 3.5 and 3.4.
 - Left out: the first date itself on the book's page while a version
   without a date exists, a fault of its own
-  ([register entry](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a6)).
+  ([register entry](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a6)).
 - The guard: an e2e scenario in U69: a chapter with its own date on a
   second published version reads the one date.
 
@@ -213,7 +213,7 @@ Small: one condition in each of two templates, with no data repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/walk.js)
   takes these Steps on OMP on an install freshly loaded from the default
   dataset, beside those of two other reports about the chapter page,
   then the neighbour checks:
@@ -229,7 +229,7 @@ Small: one condition in each of two templates, with no data repair.
   format changed and put back). The older version's chapter page, a
   neighbour check, is read on `main` after "DOI Versioning" is saved as
   "Yes", since with "No" that page fails on the server
-  ([separate report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U69-A19-older-version-chapter-page-server-error.md)).
+  ([separate report](https://github.com/pkp/e2e/blob/main/docs/issues/U69-A19-older-version-chapter-page-server-error.md)).
 - The two further cases, `main` only: for the unpublished first
   version, `dbarnes` presses "Unpublish" on "Version of Record 1.0"
   while 1.1 stays published. A third, unpublished version exists by

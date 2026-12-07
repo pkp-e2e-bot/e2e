@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11765` (for `pkp/pkp-lib#857` by its branch name) · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-11, merged 2025-11-20 · jyhein (jyhein)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [OMP4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#omp4)
+- **Tracked in** spec U63 [OMP4](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#omp4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -142,7 +142,7 @@ Reach:
 Give each imported author the press's "Author" contributor role, as
 `Repo::author()->newAuthorFromUser()` does for a submitting author, and
 look the role up where the plugin looked up the author group. This is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/fix.diff),
 one file in OMP:
 
 ```diff
@@ -216,9 +216,9 @@ Small: a few lines in one OMP file, and a unit test.
 
 - The steps, as a Playwright script on an install loaded from PKP's
   default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/command-line-csv-import-empty-submission/walk.js`.
   It runs step 2 from the OMP directory with `PKP_CONFIG_FILE` set to
@@ -229,7 +229,7 @@ Small: a few lines in one OMP file, and a unit test.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/command-line-csv-import-empty-submission/fix.diff omp`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-csv-import-empty-submission/neighbour.js)
   with the same command, then
   `node bin/try-fix.js revert shared/playwright/checks/issues/command-line-csv-import-empty-submission/fix.diff omp`.
   neighbour.js imports a row naming `nosuchpress` and counts the

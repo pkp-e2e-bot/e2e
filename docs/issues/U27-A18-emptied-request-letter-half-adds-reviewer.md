@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP (code; no error: the add completes and the email holds only the journal's signature)
 - **Introduced** `pkp/pkp-lib#10229` for `pkp/pkp-lib#9991` · [9b0f74a086](https://github.com/pkp/pkp-lib/commit/9b0f74a086a28ac0d1f2d22158fc42e3bc9a5d2c) · 2024-09-26 · Taslan A. Graham (taslangraham); on `stable-3_4_0` `pkp/pkp-lib#10230`, [c5b6af1b57](https://github.com/pkp/pkp-lib/commit/c5b6af1b57d49e647653535793cf3538db3434ca). The blank email is older: `pkp/pkp-lib#7221` for `pkp/pkp-lib#7141` · [875de4a8f3](https://github.com/pkp/pkp-lib/commit/875de4a8f3855882ea2a26506e935ce85282dc3d) · 2021-06-21 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a18)
+- **Tracked in** spec U27 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a18)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,14 +162,14 @@ Reach:
   `logMailable()` (code, not walked). "Email Reviewer" with an empty
   Body fails after sending for another cause (its handler never
   validates the form): spec U27
-  [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a13)
+  [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a13)
   has its own report.
 
 ## Proposed fix
 
 Refuse a letter without text in `ReviewerForm`, unless "Do not send
 email to Reviewer." is ticked, before anything is written
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-request-letter-half-adds-reviewer/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-request-letter-half-adds-reviewer/fix.diff)):
 
 ```diff
 +    public function validate($callHooks = true)
@@ -236,9 +236,9 @@ tried, with one test.
 ## Evidence
 
 - The kept scripts, with their helpers in `lib.js` beside them:
-  - [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-request-letter-half-adds-reviewer/walk.js)
+  - [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-request-letter-half-adds-reviewer/walk.js)
     takes steps 1 to 13 on OJS and OMP.
-  - [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-request-letter-half-adds-reviewer/neighbour.js)
+  - [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-request-letter-half-adds-reviewer/neighbour.js)
     takes the two control adds, a later review due date saved through
     the control reviewer's "Edit", and one more add with a space typed
     into the emptied letter ("Select Stephen Hellier"); it ran with the

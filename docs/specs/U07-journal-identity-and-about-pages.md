@@ -2713,7 +2713,7 @@ theirs at `['access']`, which is still the case at the tips (note b). The
 side menu's `settings` group is built from `permitSettings`, which the
 administrator's group has, so the offer stays. Live-probed 2026-09-23
 (all three apps): note td1.
-Issue report: [pkp-e2e#785](https://github.com/jardakotesovec/pkp-e2e/issues/785) ([docs/issues/U07-A1-admin-without-press-role-settings-refused.md](../issues/U07-A1-admin-without-press-role-settings-refused.md)).
+Issue report: [pkp-e2e#785](https://github.com/pkp/e2e/issues/785) ([docs/issues/U07-A1-admin-without-press-role-settings-refused.md](../issues/U07-A1-admin-without-press-role-settings-refused.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — `editLink.tpl` tests `ROLE_ID_MANAGER` in `$userRoles` and not
@@ -2740,7 +2740,7 @@ Live-probed 2026-09-23 (all three apps): note td14.
 stores the chosen tab's own id in the address; a side tab's id matches no
 top tab when the page loads, so the page opens its first tab;
 `#setup/privacy` names both and is then rewritten to `#privacy`.
-Issue report: [pkp-e2e#784](https://github.com/jardakotesovec/pkp-e2e/issues/784) ([docs/issues/U07-A7-settings-side-tab-reload-opens-first-tab.md](../issues/U07-A7-settings-side-tab-reload-opens-first-tab.md)).
+Issue report: [pkp-e2e#784](https://github.com/pkp/e2e/issues/784) ([docs/issues/U07-A7-settings-side-tab-reload-opens-first-tab.md](../issues/U07-A7-settings-side-tab-reload-opens-first-tab.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Live-probed 2026-09-23 (OJS in two runs, OMP and OPS in one
@@ -2754,7 +2754,7 @@ press, "Information For Readers"'s "Privacy Statement" link points to
 "Submissions" page. The default text is `default.contextSettings.forReaders`
 in each app's `locale/en/default.po`, its links built from
 `{$indexUrl}/{$contextPath}` when the journal is created.
-Issue report: [pkp-e2e#787](https://github.com/jardakotesovec/pkp-e2e/issues/787) ([docs/issues/U07-A9-for-readers-privacy-link-opens-submissions.md](../issues/U07-A9-for-readers-privacy-link-opens-submissions.md)).
+Issue report: [pkp-e2e#787](https://github.com/pkp/e2e/issues/787) ([docs/issues/U07-A9-for-readers-privacy-link-opens-submissions.md](../issues/U07-A9-for-readers-privacy-link-opens-submissions.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Live-probed 2026-09-23 (OJS, OMP, two runs each): a reviewer
@@ -2780,7 +2780,7 @@ has none), and no upgrade migration under `classes/migration/upgrade`
 (lib/pkp or the apps) writes one, so a journal upgraded from 3.3 arrives
 without it; the test installs are never upgraded, so this was not
 driven.
-Issue report: [pkp-e2e#496](https://github.com/jardakotesovec/pkp-e2e/issues/496) ([docs/issues/U59-A1-journal-form-country-unmarked-refused.md](../issues/U59-A1-journal-form-country-unmarked-refused.md)).
+Issue report: [pkp-e2e#496](https://github.com/pkp/e2e/issues/496) ([docs/issues/U59-A1-journal-form-country-unmarked-refused.md](../issues/U59-A1-journal-form-country-unmarked-refused.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note g. Live-probed 2026-09-29 (all three apps, two runs): on
@@ -2901,7 +2901,7 @@ log. Mechanism: OPS `locale/cs/locale.po` `about.aboutOPSSite` and
 (2023-05-02). Read in the code: stable-3_4_0 carries the same text and
 template; OPS stable-3_3_0 ships no Czech interface (only plugin
 `cs_CZ` files).
-Issue report: [pkp-e2e#1048](https://github.com/jardakotesovec/pkp-e2e/issues/1048) ([docs/issues/U07-A14-software-page-version-placeholder-raw.md](../issues/U07-A14-software-page-version-placeholder-raw.md)).
+Issue report: [pkp-e2e#1048](https://github.com/pkp/e2e/issues/1048) ([docs/issues/U07-A14-software-page-version-placeholder-raw.md](../issues/U07-A14-software-page-version-placeholder-raw.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — OMP `locale/en/locale.po` `manager.setup` "Setup" (OJS
@@ -2913,7 +2913,7 @@ Press".
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — Note w. Live-probed 2026-09-23: note td18.
-Issue report: [pkp-e2e#788](https://github.com/jardakotesovec/pkp-e2e/issues/788) ([docs/issues/U07-OMP2-press-site-software-page-says-this-press.md](../issues/U07-OMP2-press-site-software-page-says-this-press.md)).
+Issue report: [pkp-e2e#788](https://github.com/pkp/e2e/issues/788) ([docs/issues/U07-OMP2-press-site-software-page-says-this-press.md](../issues/U07-OMP2-press-site-software-page-says-this-press.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Note i; OPS `SettingsHandler::getInformationForm()` returns
@@ -2949,7 +2949,7 @@ failed the page's script as
 [Languages & locales](U57-languages-and-locales.md#a5) records, and each
 load of Settings › Website answered the Plugin Gallery's server error of
 [Plugins management](U62-plugins-management.md#a1).
-Issue report: [pkp-e2e#360](https://github.com/jardakotesovec/pkp-e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
+Issue report: [pkp-e2e#360](https://github.com/pkp/e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
 
 <a id="fn-f-ops4"></a>
 **f-ops4** — Live-probed 2026-09-28 (Rule 14a; OPS; OJS and OMP the
@@ -2985,7 +2985,7 @@ key shows only in the sent email. The email's role lines come from
 reads the role's saved name in the locale handed to the email. The same
 runs read `publicknowledge`'s French masthead, its "Entête" order list
 and its users list as above again on all three apps.
-Issue report: [pkp-e2e#360](https://github.com/jardakotesovec/pkp-e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
+Issue report: [pkp-e2e#360](https://github.com/pkp/e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
 
 <a id="fn-pr13242"></a>
 **pr13242** — Driven at the PR heads of pkp/pkp-lib#13242 (pkp-lib

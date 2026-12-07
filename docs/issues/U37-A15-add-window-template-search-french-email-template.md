@@ -10,7 +10,7 @@
   - 3.3: none (code; no such text)
 - **Introduced** `pkp/ui-library#655` for `pkp/pkp-lib#11291` · [bc9a03b9](https://github.com/pkp/ui-library/commit/bc9a03b9fc1aaa8bcba51879e10b5d487d2f4c2d) · 2025-07-30 · Blesilda Biazon (blesildaramirez); it reused the email composer's search label for a second kind of template, and the French wording dates from 2023
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U37 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a15)
+- **Tracked in** spec U37 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a15)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Who makes the change, and where:
 
 Either way the new text also shows on 3.5, on the email composers,
 where it is still right.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-window-template-search-french-email-template/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-window-template-search-french-email-template/fix.diff)
 is the two files changed, against an app root, for trying it.
 
 Tried on `main`, all three apps: step 4 then read "Trouver un modèle",
@@ -192,7 +192,7 @@ repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-window-template-search-french-email-template/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-window-template-search-french-email-template/walk.js)
   takes the Steps on OJS, OMP and OPS, then reads the same box in
   English ("Find Template"). With `neighbour` after the path it runs
   the second check alone (a decision's email composer, in English and

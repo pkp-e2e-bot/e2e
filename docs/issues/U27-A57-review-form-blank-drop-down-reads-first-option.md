@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced; present since at least [f73899a0c2](https://github.com/pkp/pkp-lib/commit/f73899a0c253ebc50942610ab10c4c8cbf21be04) (2014-04-08)
 - **Upstream** none found (2026-11-27)
-- **Tracked in** U27 [A57](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a57)
+- **Tracked in** U27 [A57](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a57)
 - **Checked** 2026-11-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -96,7 +96,7 @@ Steps (OJS; OMP in brackets):
    Form" › "Editor Form Shows All Review Sections (PDF)", and close the
    window. On a freshly loaded dataset the XML entries only work after
    a first review PDF has been downloaded (spec U27
-   [A49](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a49)).
+   [A49](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a49)).
 8. Press "Read Review" on Aisla McCrae's [Al Zacharia's] row. The
    "Review Details" window opens [3.5: it is headed "Review: <title>"
    and shows the reviewer's form read-only].
@@ -167,7 +167,7 @@ Reach (every reader takes the stored `0` as the first option):
 - The PDF exports (`reviewDownload.tpl`) print the first option, read
   in the code. On `main` a review on a form cannot be downloaded as a
   PDF at all (issue report
-  [U27-A55](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A55-review-form-pdf-download-error-window.md)).
+  [U27-A55](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A55-review-form-pdf-download-error-window.md)).
 - The reviewer's own read-only form and the author's "Read Review"
   (`AuthorReviewerGridHandler`), which render the same template with
   the stored value selected: read in the code.
@@ -197,7 +197,7 @@ Reach (every reader takes the stored `0` as the first option):
 Treat an empty choice as no answer in
 `Repository::saveReviewFormResponse()`: delete any stored answer for
 the question and return before the `int` cast
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-blank-drop-down-reads-first-option/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-blank-drop-down-reads-first-option/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/submission/reviewAssignment/Repository.php
@@ -272,7 +272,7 @@ test, with no data repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-blank-drop-down-reads-first-option/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-blank-drop-down-reads-first-option/walk.js)
   with its helpers in `lib.js` beside it. It takes steps 1 to 10 on an
   install freshly loaded with the default dataset (OPS has no review
   and is skipped), records the drop-down's options and what step 6

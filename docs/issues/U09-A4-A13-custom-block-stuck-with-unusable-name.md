@@ -13,7 +13,7 @@
 - **Upstream**
   - `pkp/pkp-lib#11863` (open). Its third scenario reports a "." in the name refused under "Sidebar"; it does not cover "Edit" and "Delete" or the language.
   - `pkp/customBlockManager#17` (open). It proposes generated block names, which would cover this too.
-- **Tracked in** spec U09 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a4), [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a13)
+- **Tracked in** spec U09 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a4), [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a13)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -206,7 +206,7 @@ Reach:
 Make the name from the primary language's title, the box the form
 checks, keep only the characters the `sidebar` setting accepts, and
 fall back to a fixed word when nothing is left
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/fix.diff);
 its paths are relative to the app, `plugins/generic/customBlockManager/…`,
 so a PR on pkp/customBlockManager applies it with `git apply -p4`):
 
@@ -259,7 +259,7 @@ page.
   proposes. It also ends clashes with other plugins' names
   (`pkp/pkp-lib#6637`). But the list and "Sidebar" show the name, not
   the title (the companion report
-  [U09-A1-custom-block-listed-by-made-up-name.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A1-custom-block-listed-by-made-up-name.md)),
+  [U09-A1-custom-block-listed-by-made-up-name.md](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A1-custom-block-listed-by-made-up-name.md)),
   so a generated name fits only once that is fixed. The block's element
   id on the public pages, which a journal's stylesheet targets, would
   then be opaque too (`'customblock-' . preg_replace('/\W+/', '-', $name)`
@@ -297,9 +297,9 @@ on existing installations need an upgrade step to be freed.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/walk.js),
   with its helpers in `lib.js` beside it;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/custom-block-stuck-with-unusable-name/neighbour.js)
   walks the two ordinary names, with the fix in and out. On an install
   freshly loaded from the default dataset, from a pkp-e2e checkout
   (`<feature>` names the set of test installs, `<id>` the output

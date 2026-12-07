@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6374` for `pkp/pkp-lib#4017` · [891eba2020](https://github.com/pkp/pkp-lib/commit/891eba202036ec9d41ff8896949330918c0a4565) · 2020-11-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U55 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a5)
+- **Tracked in** spec U55 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a5)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach:
 Read "copy" as a boolean string in `PKPEmailController::create()`,
 the way the announcement controller reads its "sendEmail" box and the
 task template requests read "include"
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-copy-unticked-still-sent/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-copy-unticked-still-sent/fix.diff)):
 
 ```diff
                  case 'copy':
@@ -176,7 +176,7 @@ the three editors, and none to `rvaca`. A send with "Copy" ticked at
 **What goes with it**
 
 - Overlap: the fix proposed in
-  [Notify users: the "Send Email" window counts a person once per ticked role and leaves out the copy](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md)
+  [Notify users: the "Send Email" window counts a person once per ticked role and leaves out the copy](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md)
   moves this cast unchanged into a new `getParams()` method of the same
   controller. Whoever merges the second of the two fixes makes this
   one-line change in `getParams()`; with both in, the window counts the
@@ -199,9 +199,9 @@ Small: one line and an API test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-copy-unticked-still-sent/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-copy-unticked-still-sent/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-copy-unticked-still-sent/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-copy-unticked-still-sent/lib.js).
   It takes the Steps on OJS, OMP and OPS on an install loaded from PKP's
   default test dataset, and is run from the pkp-e2e repo:
   `node bin/probe.js all shared/playwright/checks/issues/notify-copy-unticked-still-sent/walk.js`

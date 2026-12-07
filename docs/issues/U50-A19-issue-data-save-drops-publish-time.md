@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** not traced; present since at least [16ca116f6f](https://github.com/pkp/ojs/commit/16ca116f6fec11654764bdfc1c973777c1544a0a) (2008-06-09)
 - **Upstream** `pkp/pkp-lib#9081` (open), covering more: it asks to align the date types of an issue's and a publication's Date Published, and names this loss of the time of day as one reason
-- **Tracked in** spec U50 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a19)
+- **Tracked in** spec U50 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a19)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -37,7 +37,7 @@ by these dates.
 - **Who.** Editors and Journal Managers reading "Back Issues". Not
   readers today: the reader's "Archives" sorts by a saved order alone,
   and without one lists the issues in no set order
-  ([pkp-e2e#412](https://github.com/jardakotesovec/pkp-e2e/issues/412)).
+  ([pkp-e2e#412](https://github.com/pkp/e2e/issues/412)).
 - **Way round.** "Order" on "Back Issues" puts the issues in the wanted
   order, and a saved order wins over the dates.
 
@@ -182,7 +182,7 @@ The same loss in other date boxes: none found (code).
 
 In `IssueForm::execute()`, keep the stored value when the posted day is
 the stored one's day
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/fix.diff)):
 
 ```diff
 --- a/controllers/grid/issues/form/IssueForm.php
@@ -262,21 +262,21 @@ Small: a few lines in one form, and one e2e check.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/issue-data-save-drops-publish-time/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It also reads each
   issue's stored `date_published` beside steps 5 and 7. The Fallback
   steps:
-  [fallback.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/fallback.js),
+  [fallback.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/fallback.js),
   walked on `main` on 2026-10-15. Before the save the list read 2017,
   2016, 2015, 2014; after it, 2017, 2015, 2016, 2014. The 2016 issue's
   `date_published` went from `2026-10-15 11:21:04` to
   `2026-10-15 00:00:00`, below the 2015 issue's `11:20:59`.
 - The fix, tried 2026-10-15 on the `main` tip below with walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-data-save-drops-publish-time/neighbour.js),
   each on a freshly loaded dataset. neighbour.js takes steps 1 to 4,
   then types the day before the shown one (2026-10-11) into the 2015
   issue's "Date Published" and saves: with the fix in and out,

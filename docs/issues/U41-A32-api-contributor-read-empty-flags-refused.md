@@ -10,7 +10,7 @@
   - 3.3: none (code; no contributor edit in the REST API)
 - **Introduced** `pkp/pkp-lib#10407` for `pkp/pkp-lib#10389` · [0b5bd6977f](https://github.com/pkp/pkp-lib/commit/0b5bd6977f263dec1505b3a5e0fd16a53fb87bb6) · 2024-09-12 · Taslan Graham (taslangraham); on a press the volume-editor flag is older (Evidence)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U41 [A32](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a32)
+- **Tracked in** spec U41 [A32](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a32)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -131,14 +131,14 @@ Reach:
   `nullable` (code).
 - On `main` the record as read fails first, with a server error, on its
   `contributorRoles`
-  ([U41-A32 roles](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A32-api-contributor-roles-as-read-server-error.md));
+  ([U41-A32 roles](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A32-api-contributor-roles-as-read-server-error.md));
   this fault shows once the roles are sent as ids.
 
 ## Proposed fix
 
 Proposed: let the field be `null`, as its neighbour `orcidIsVerified`
 is
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-read-empty-flags-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-read-empty-flags-refused/fix.diff)):
 
 ```diff
  		"orcidVerificationRequested": {
@@ -186,7 +186,7 @@ form's own "Save" still saved, with the fix in and out.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-read-empty-flags-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-read-empty-flags-refused/walk.js)
   with `lib.js` beside it, run on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 5f247d04, 2026-10-20), modes
   `steps` and `neighbour`. It sets `api_key_secret` in the install's

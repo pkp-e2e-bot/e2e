@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the Sidebar boxes only, no masthead list)
 - **Introduced** the Sidebar boxes: `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2c4](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · 2018-10-23 · Nate Wright (NateWr); the masthead list: `pkp/ui-library#331` for `pkp/pkp-lib#9736` · [b2d1d06511](https://github.com/pkp/ui-library/commit/b2d1d065111b268a113134e0196fc3aa84c4ae0f) · 2024-02-15 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a3)
+- **Tracked in** spec U10 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -164,7 +164,7 @@ Reach:
 Recommended (a proposal; the team decides): keep only the box and its
 text in the `<label>`, and put the `Orderer` beside it in a row of its
 own
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/appearance-ordering-arrows-misnamed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/appearance-ordering-arrows-misnamed/fix.diff),
 in `lib/ui-library`). On the masthead list (`allowOnlySorting`) there is
 no box to label, so there the role's name goes in a `<div>` instead of a
 `<label>`. An excerpt; the diff also re-indents the lines between and
@@ -254,7 +254,7 @@ Small: one ui-library component (its template and one style rule).
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/appearance-ordering-arrows-misnamed/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/appearance-ordering-arrows-misnamed/walk.js).
   It takes the Steps as `dbarnes` on PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03) and reads each name from Chromium's accessibility
   tree (CDP `Accessibility.getPartialAXTree`). No screen reader was run.
@@ -294,9 +294,9 @@ Small: one ui-library component (its template and one style rule).
   `Orderer`, `allowOnlySorting`. `pkp/pkp-lib#7046` (open, form group
   legends not read) is another fault. The other ordering arrows already
   reported have other causes:
-  [U46-A5-ordering-arrows-unnamed.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U46-A5-ordering-arrows-unnamed.md)
+  [U46-A5-ordering-arrows-unnamed.md](https://github.com/pkp/e2e/blob/main/docs/issues/U46-A5-ordering-arrows-unnamed.md)
   (no names at all, `TableCellOrder.vue`) and
-  [U70-A14-catalog-ordering-arrows-name-undefined.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U70-A14-catalog-ordering-arrows-name-undefined.md)
+  [U70-A14-catalog-ordering-arrows-name-undefined.md](https://github.com/pkp/e2e/blob/main/docs/issues/U70-A14-catalog-ordering-arrows-name-undefined.md)
   (a missing title, `CatalogListItem.vue`).
 - Not driven: a real screen reader; the site-wide "Sidebar" list (code);
   a click on a masthead row's handle or empty space (code);

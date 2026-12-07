@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/omp#1417` for `pkp/pkp-lib#8933` · [6fa86b62fe](https://github.com/pkp/omp/commit/6fa86b62fef4071f1f2f4201eeaa9bd8cadd3ff4) · 2023-06-01 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U38 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#omp1)
+- **Tracked in** spec U38 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#omp1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ Reach:
 
 Put `{$publicationFormatName}` in the two texts, in every OMP
 `submission.po` that has them
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-created-removed-lines-placeholder/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-created-removed-lines-placeholder/fix.diff),
 OMP only):
 
 ```diff
@@ -215,7 +215,7 @@ data or API change.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/format-created-removed-lines-placeholder/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-created-removed-lines-placeholder/walk.js)
+  [`shared/playwright/checks/issues/format-created-removed-lines-placeholder/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-created-removed-lines-placeholder/walk.js)
   takes the Steps on OMP and reads the format lines as stored. It runs
   through pkp-e2e's own probe runner,
   `node bin/probe.js omp shared/playwright/checks/issues/format-created-removed-lines-placeholder/walk.js`,

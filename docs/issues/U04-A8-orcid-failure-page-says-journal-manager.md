@@ -10,7 +10,7 @@
   - 3.3: OPS (code; the ORCID Profile plugin, when enabled)
 - **Introduced** not traced; in the ORCID Profile plugin since at least [0d4b7a6555](https://github.com/pkp/orcidProfile/commit/0d4b7a65552be2917dc468b61e9dcb7db9811f34) (2019-02-14). Moved into pkp-lib by [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · 2023-10-06 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U04 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a8)
+- **Tracked in** spec U04 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a8)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -96,7 +96,7 @@ Please contact the journal manager with your name, ORCID iD, and details of your
 
 Step 8's page closes with the same sentence (its own failure line was a
 raw code until `pkp/pkp-lib#13862`, spec U04
-[A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a2), retired).
+[A2](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a2), retired).
 On OJS, submission 8 and Elinor Ostrom, the same
 steps close with the same sentence, which fits a journal.
 
@@ -129,13 +129,13 @@ Reach:
   on every app: `invitation.unavailable.description` (the "Invitation
   Unavailable" page) and `emails.userRoleMastheadUpdateNotify.body` (the
   masthead-visibility email). Both have their own report
-  ([U06 A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A7-omp-ops-invitation-journal-wording.md)),
+  ([U06 A7](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A7-omp-ops-invitation-journal-wording.md)),
   whose fix this one follows; they are left out here.
 
 ## Proposed fix
 
 Make the shared sentence neutral
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-failure-page-says-journal-manager/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-failure-page-says-journal-manager/fix.diff),
 lib/pkp only, the same for OJS, OMP and OPS):
 
 ```diff
@@ -184,9 +184,9 @@ Small: one English string in lib/pkp, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/orcid-denied-page-raw-placeholder/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-denied-page-raw-placeholder/walk.js),
+  [`shared/playwright/checks/issues/orcid-denied-page-raw-placeholder/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-denied-page-raw-placeholder/walk.js),
   kept from U04 A2 (retired) and run from this report's folder too
-  ([`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-failure-page-says-journal-manager/walk.js)):
+  ([`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-failure-page-says-journal-manager/walk.js)):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-failure-page-says-journal-manager/walk.js`.
   It takes the Steps on the three apps loaded from the default dataset,
   reading the authorization link from the contributor's email and

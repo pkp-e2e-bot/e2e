@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#13198` for `pkp/pkp-lib#13156` · [4017a024f3](https://github.com/pkp/pkp-lib/commit/4017a024f31cbfccd8e36287a836587f8a7b5fb9) · 2026-08-27 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U27 [OMP6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#omp6)
+- **Tracked in** U27 [OMP6](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#omp6)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -114,7 +114,7 @@ Reach:
 Word the shared English string so that it names no journal, press or
 server, in lib/pkp `locale/en/editor.po`. The line is about the review form, so it
 can say so:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-review-form-line-says-this-journal/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-review-form-line-says-this-journal/fix.diff),
 against the app root:
 
 ```diff
@@ -149,11 +149,11 @@ Small: one English string in lib/pkp.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-review-form-line-says-this-journal/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-review-form-line-says-this-journal/walk.js),
   with the helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-details-guidance-promises-upload/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-details-guidance-promises-upload/lib.js)
   and
-  [the review-form helpers](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js),
+  [the review-form helpers](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-save-for-later-required-fields/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp

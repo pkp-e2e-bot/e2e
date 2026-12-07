@@ -11,7 +11,7 @@
   - 3.3: OJS (code; a server error and no file)
 - **Introduced** a commit to `asmecher/lensGalley` without a PR, for `pkp/pkp-lib#3242` (the Smarty 3 update) · [7d70165](https://github.com/asmecher/lensGalley/commit/7d701650c6ff4efbb6fc5bdc7f2f64933cb4bf76) · 2018-06-07 · Alec Smecher (asmecher); first released in OJS 3.1.2
 - **Upstream** none found (2026-10-07)
-- **Tracked in** spec U13 [OJS15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs15)
+- **Tracked in** spec U13 [OJS15](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs15)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -185,7 +185,7 @@ Reach, each item marked as seen on screen or read in the code:
 A proposal; the team decides. Recommended: make
 `plugins/generic/lensGalley/templates/issueGalley.tpl` include the
 variable its callback assigns, as `articleGalley.tpl` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-xml-galley-downloads-not-lens/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-xml-galley-downloads-not-lens/fix.diff)):
 
 ```diff
  	{capture assign="xmlUrl"}{url op="download" path=$issue->getBestIssueId($currentJournal)|to_array:$galley->getBestGalleyId($currentJournal) escape=false}{/capture}
@@ -208,7 +208,7 @@ handed to the include.
 Once the page renders, it logs the script error an article galley's
 Lens page logs ("Cannot read properties of undefined (reading
 'Queue')"). That is a separate fault with its own report,
-https://github.com/jardakotesovec/pkp-e2e/issues/221.
+https://github.com/pkp/e2e/issues/221.
 
 **Alternatives**
 
@@ -248,7 +248,7 @@ twin, tried on `main`.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets a130b9a,
   2026-10-07, the `main` and `stable-3_5_0` PostgreSQL dumps):
-  [`shared/playwright/checks/issues/issue-xml-galley-downloads-not-lens/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-xml-galley-downloads-not-lens/walk.js),
+  [`shared/playwright/checks/issues/issue-xml-galley-downloads-not-lens/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-xml-galley-downloads-not-lens/walk.js),
   with `lib.js` and `issue.xml` beside it. Run it with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/issue-xml-galley-downloads-not-lens/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).

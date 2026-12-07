@@ -10,7 +10,7 @@
   - 3.3: OMP (code; on unpublished versions only, the only ones that offer the controls there)
 - **Introduced** not traced as one change. For the Series editor present since at least [93b335f8d](https://github.com/pkp/omp/commit/93b335f8d1f0b0c93e680902b364a6a469049ad5) (2012-01-12). For the production assistants: [8c85273d53](https://github.com/pkp/pkp-lib/commit/8c85273d53c622fa503c0c1679bb12247092c908) for `pkp/pkp-lib#1478`, without a pull request · 2016-04-21 · Alec Smecher (asmecher); the "Metadata" tab by `pkp/omp#700` · [ce205d583](https://github.com/pkp/omp/commit/ce205d58362e3bdcfaf1dc59e43c6c068e12415c) · 2019-08-21 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a1), [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a2)
+- **Tracked in** spec U73 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a1), [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -195,7 +195,7 @@ Reach:
   file's "Edit" and "Delete" (code; "Add", "Change File" walked). A
   file's "More Information" › "History" is refused to assistants by
   another handler, reported in
-  [U36 A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A3-assistant-file-history-keeps-loading.md).
+  [U36 A3](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A3-assistant-file-history-keeps-loading.md).
 - A published version (code): on `main` and 3.5 the page offers the
   same controls there. On 3.4 and 3.3 `_canManage` is set only while
   the version is unpublished.
@@ -207,7 +207,7 @@ control to, the way the grid's other operations already do. For the
 production assistants that completes what `pkp/pkp-lib#1478` set out
 to do; for the Series editor it lets the four lists follow the tab that
 holds them. The full diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-controls-offered-then-refused/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-controls-offered-then-refused/fix.diff),
 in three parts:
 
 - OMP `PublicationFormatGridHandler::__construct()` (below).
@@ -297,9 +297,9 @@ alternative needs a decision first.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-controls-offered-then-refused/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-controls-offered-then-refused/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-controls-offered-then-refused/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-controls-offered-then-refused/lib.js).
   It takes the Steps on an install loaded from the default dataset,
   then the Press editor's control, and records every alert and the
   answer of each request named above:

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a4)
+- **Tracked in** spec U36 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -144,7 +144,7 @@ Reach:
   has no "More Information".
 - The assistant roles are named in `getFilterForm()`, but the "History"
   tab does not load for them at all (spec U36
-  [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a3),
+  [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a3),
   a separate fault), so today only editors meet this one.
 - No other grid offers a filter its `loadData()` ignores (searched the
   handlers defining `getFilterForm()` or `getFilterSelectionData()` in
@@ -156,7 +156,7 @@ Give the box its meaning back in `loadData()`: when it is ticked,
 follow `sourceSubmissionFileId` back and list those files' events too,
 but only as far back as the user has an editorial role in the source
 file's stage
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-prior-versions-box-changes-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-prior-versions-box-changes-nothing/fix.diff)):
 
 ```diff
 --- a/lib/pkp/controllers/grid/eventLog/SubmissionFileEventLogGridHandler.php
@@ -269,9 +269,9 @@ data repair and no change to an API, a hook or another screen.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-prior-versions-box-changes-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-prior-versions-box-changes-nothing/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-prior-versions-box-changes-nothing/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-prior-versions-box-changes-nothing/lib.js).
   It takes the Steps as `dbarnes` on an install loaded from the default
   dataset (pkp/datasets c657990, 2026-10-01; PostgreSQL) and records
   what the grid's reload posts and answers:

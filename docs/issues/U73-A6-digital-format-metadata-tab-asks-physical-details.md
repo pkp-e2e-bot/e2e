@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#700` for `pkp/pkp-lib#2072` · [ce205d5](https://github.com/pkp/omp/commit/ce205d58362e3bdcfaf1dc59e43c6c068e12415c) · 2019-08-21 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a6)
+- **Tracked in** spec U73 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a6)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Reach:
 
 Let the form read the format's kind from the format it is given,
 unless a caller passes it, and save only the group it showed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-metadata-tab-always-physical/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-metadata-tab-always-physical/fix.diff),
 OMP `PublicationFormatMetadataForm.php` only):
 
 ```php
@@ -240,8 +240,8 @@ OMP form, tried, with an end-to-end check.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-metadata-tab-always-physical/walk.js)
-  (helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-metadata-tab-always-physical/lib.js)),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-metadata-tab-always-physical/walk.js)
+  (helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-metadata-tab-always-physical/lib.js)),
   run as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/format-metadata-tab-always-physical/walk.js`;
   `MODE=neighbour` runs the paperback check alone. The fix was tried

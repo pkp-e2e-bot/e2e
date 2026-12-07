@@ -10,7 +10,7 @@
   - 3.3: none (code; the tab needs Production access)
 - **Introduced** `pkp/ui-library#428` for `pkp/pkp-lib#7495` · [80daa02d4](https://github.com/pkp/ui-library/commit/80daa02d4ce03c9011b386265d664410190d5b51) · 2024-10-16 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a13)
+- **Tracked in** spec U73 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
   group has Production in its stages, so the list loads (walked:
   `aclark` on book 1);
 - "Media", pushed right after this item, has the same missing gate
-  ([U47 OMP2 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)),
+  ([U47 OMP2 report](https://github.com/pkp/e2e/blob/main/docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)),
   from a later change; no other ungated item of the OMP menu has a
   server rule bound to Production (code);
 - OJS and OPS: no publication formats; their galleys item is already
@@ -177,7 +177,7 @@ Reach:
 Gate the `publicationFormats` item of OMP's editorial menu on
 `permissions.canAccessProduction`, as OJS and OPS gate their galleys
 and as OMP 3.4 gated the tab
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/copyeditor-formats-page-no-list/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/copyeditor-formats-page-no-list/fix.diff)):
 
 ```diff
 -		items.push(
@@ -245,7 +245,7 @@ no server change and no stored data to repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/copyeditor-formats-page-no-list/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/copyeditor-formats-page-no-list/walk.js)
   (helpers in `lib.js` beside it), on an install loaded from PKP's
   default test dataset (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL),
   reset before each walk:

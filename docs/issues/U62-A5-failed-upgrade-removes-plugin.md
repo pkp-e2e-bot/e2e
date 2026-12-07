@@ -10,7 +10,7 @@
   - 3.3: none (code; a failed upgrade leaves the new version's files in place)
 - **Introduced** `pkp/pkp-lib#8746` for `pkp/pkp-lib#8723` · [feac297ecf](https://github.com/pkp/pkp-lib/commit/feac297ecfc22f738f1a7e4f1bba1ff940640b18) · 2023-03-06 · Jonas Raoni Soares da Silva (jonasraoni)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U62 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a5)
+- **Tracked in** spec U62 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -107,7 +107,7 @@ Preconditions:
     }
     ```
 
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/lib.js)
   builds both (`buildPackages()`).
 
 Steps:
@@ -200,7 +200,7 @@ Reach:
 Keep a copy of the installed folder until the upgrade has succeeded,
 and put it back in the `catch`; when the copy back fails, keep the copy
 and log where it is:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/fix.diff).
 
 ```diff
 +use Illuminate\Filesystem\Filesystem;
@@ -314,7 +314,7 @@ test.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/walk.js)
   takes steps 1–7 on OJS, OMP and OPS; with `neighbour` it takes the
   fix's control run (a successful upgrade). Each run starts from an
   install freshly loaded from the default dataset:

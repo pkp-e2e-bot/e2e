@@ -11,7 +11,7 @@
   - 3.3: none (code; no contributor edit in the REST API)
 - **Introduced** `pkp/pkp-lib#11765` for `pkp/pkp-lib#11378` · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-11 · jyhein (jyhein)
 - **Upstream** `pkp/pkp-lib#13877` (open, fix in PR `pkp/pkp-lib#13879`, not yet in main). The issue reports only the refused edit of a person; the PR's change fixes all three types.
-- **Tracked in** spec U41 [A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a31)
+- **Tracked in** spec U41 [A31](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a31)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -61,7 +61,7 @@ three.
 - **Way round**: send `"contributorType"` with its stored value in
   every edit, and send back the affiliations exactly as a `GET`
   returned them, since an edit that leaves them out removes them
-  ([U41-A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
+  ([U41-A30](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
   Nothing in the answer says either is needed, and the edit leaves
   every other field it does not send unchanged.
 
@@ -282,8 +282,8 @@ Reach:
 - A type sent empty (`null`) is refused with 400
   `{"contributorType":["This field is required."]}` and changes nothing
   (walked). A type sent that is not one of the install's types is U41
-  [A33](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a33),
-  in [U41-A29's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md),
+  [A33](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a33),
+  in [U41-A29's report](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md),
   whose fix adds `Rule::in(ContributorType::getTypes())`; the fix below
   does not reach it.
 - Other writers of contributors (`Repo::author()->edit()` from the ORCID
@@ -310,7 +310,7 @@ if ($contributorType === null) {
 ```
 
 The diff tried here
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-without-type-empties-contributor/fix.diff))
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-without-type-empties-contributor/fix.diff))
 puts the stored type into the request instead, in `editContributor()`:
 
 ```diff
@@ -341,9 +341,9 @@ How the two differ, from the code:
   The PR leaves the request alone, so neither check runs on such an
   edit. This was not walked.
 - The PR also carries the fixes for
-  [U41-A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)
+  [U41-A30](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)
   (affiliations kept when not sent) and
-  [U41-A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A20-add-contributor-refused-hidden-fields.md)
+  [U41-A20](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A20-add-contributor-refused-hidden-fields.md)
   (the other types' fields cleared in the publication's languages).
 
 The PR is the better form: it changes only what the method clears, not
@@ -380,7 +380,7 @@ three cases on OJS on 2026-11-25 and fixed them.
 - No data repair: `main` is not released, and an emptied contributor's
   old values survive only in an earlier version, where one exists.
 - With the diff instead of the PR,
-  [U41-A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)
+  [U41-A30](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)
   stays: an edit that leaves out the affiliations still removes them.
 
 Small: a few lines in the shared controller, already written in an
@@ -389,7 +389,7 @@ open PR, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-without-type-empties-contributor/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-contributor-edit-without-type-empties-contributor/walk.js)
   with `lib.js` beside it, on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 45d4a191, 2026-11-30). Modes
   `steps` (steps 1 to 9 with their controls), `published` (steps 10 to
@@ -421,7 +421,7 @@ open PR, and a test.
 - Fix: `node bin/try-fix.js apply <fix.diff> ojs omp ops`, then `steps`,
   and `neighbour` with the diff in and after the revert.
 - The PR: its patch read at head 8f429d1760 (2026-12-01).
-  [edit-without-type.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13879/edit-without-type.js)
+  [edit-without-type.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13879/edit-without-type.js)
   walked that head on OJS on 2026-11-25: the person, organization and
   anonymous edits without the type saved, a type sent `null` was refused.
   The ORCID comparison is a code read of `editContributor()` (the

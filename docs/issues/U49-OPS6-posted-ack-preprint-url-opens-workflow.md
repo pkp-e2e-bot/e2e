@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ops#387` for `pkp/pkp-lib#5716` · [864f177d21](https://github.com/pkp/ops/commit/864f177d21a50c87ee6888365ba82cf4e07508aa) · 2022-11-07 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U49 [OPS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops6)
+- **Tracked in** spec U49 [OPS6](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops6)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -53,7 +53,7 @@ their preprint lives.
 
 The steps are taken on 3.5, where the email is sent. On `main` they
 reach this email only once
-[pkp-e2e#551](https://github.com/jardakotesovec/pkp-e2e/issues/551) is
+[pkp-e2e#551](https://github.com/pkp/e2e/issues/551) is
 fixed.
 
 Preconditions: PKP's default test dataset, OPS `stable-3_5_0`. Nothing
@@ -95,7 +95,7 @@ Step 6 opens "Login | Public Knowledge Preprint Server"
 Step 7 lands on `…/user/authorizationDenied?message=user.authorization.roleBasedAccessDenied`,
 which reads "The current role does not have access to this operation."
 (The raw "{$signature}" is a fault of its own, reported apart in
-[pkp-e2e#552](https://github.com/jardakotesovec/pkp-e2e/issues/552).)
+[pkp-e2e#552](https://github.com/pkp/e2e/issues/552).)
 
 ## Cause
 
@@ -163,7 +163,7 @@ The reach, read in the code unless marked otherwise:
 
 Link `{$submissionPublishedUrl}` in the template, and correct the stored
 texts in the migration that already rewrites this line
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/posted-ack-preprint-url-workflow/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/posted-ack-preprint-url-workflow/fix.diff)):
 
 - `locale/{bg,cs,de,en,es,mk,pt_BR,uk}/emails.po`: in
   `emails.postedAck.body`, `{$submissionUrl}` becomes
@@ -216,7 +216,7 @@ posted afterwards delivered "New Version Posted Acknowledgement" with
 **What goes with it**
 
 - The raw "{$signature}" report
-  ([pkp-e2e#552](https://github.com/jardakotesovec/pkp-e2e/issues/552))
+  ([pkp-e2e#552](https://github.com/pkp/e2e/issues/552))
   proposes a migration over this template too; the team may land it with
   this one and pkp-e2e#551.
 - Backport: the diff applies as written to `stable-3_5_0`, where the
@@ -232,7 +232,7 @@ posted afterwards delivered "New Version Posted Acknowledgement" with
   migration, so a backport there needs its own replacement.
 - Scheduled posts: when a post only schedules the preprint, the email
   goes out at once (spec U49
-  [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops2)).
+  [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops2)).
   With the fix it links `preprint/view/<id>` before that page is public:
   until the posting date it answers with a not-found page to anyone signed out
   (so to a contributor without an account), and shows a preview to a
@@ -252,7 +252,7 @@ registers the migration for 3.4 upgrades.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/posted-ack-preprint-url-workflow/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/posted-ack-preprint-url-workflow/walk.js)
   (helpers in its own `lib.js`) takes steps 1–7; its `nb` mode, the
   control for the fix, posts a minor version of preprint 2 and reads the
   email to `ckwantes@mailinator.com`. On an install freshly loaded from
@@ -290,7 +290,7 @@ registers the migration for 3.4 upgrades.
   `preprint-posted-acknowledgement/fix-first-post.diff`, since on `main`
   the email is otherwise not sent), then the amended migration's `up()`
   run on the loaded dataset by
-  [run-migration.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/posted-ack-preprint-url-workflow/run-migration.php)
+  [run-migration.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/posted-ack-preprint-url-workflow/run-migration.php)
   (the dataset is already at the current version, so
   `tools/upgrade.php` would not run it), steps 1–6, and on a freshly
   loaded install the `nb` mode. The `nb` mode was also walked without

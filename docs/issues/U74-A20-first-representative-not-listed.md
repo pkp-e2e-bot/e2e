@@ -11,7 +11,7 @@
   - 3.3: OMP (code; when it is a supplier)
 - **Introduced** [666c3b0e9f](https://github.com/pkp/pkp-lib/commit/666c3b0e9f1a165349bebe33fbc6df7dadc540be) (pkp-lib) and [7218a8698](https://github.com/pkp/omp/commit/7218a8698eccc03520b8b74f63f0cf699966a6f6) (OMP) · 2012-07-27 and 2012-08-01 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U74 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a20)
+- **Tracked in** spec U74 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a20)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -198,7 +198,7 @@ Reach:
 
 In `CategoryGridHandler::getRowDataElement()`, look among the
 categories only when the request names no category:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/first-representative-not-listed/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/first-representative-not-listed/fix.diff).
 
 ```diff
      protected function getRowDataElement($request, &$rowId)
@@ -273,7 +273,7 @@ Small: two lines in one pkp-lib method, and one Cypress test.
   loaded from the default dataset and records, per step, the notice,
   the table's redraw requests with their answers, the server log's
   error lines and the "Agents" and "Suppliers" lists as shown:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/first-representative-not-listed/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/first-representative-not-listed/walk.js).
   In pkp-e2e: `PROBE_FEATURE=<dataset fleet's feature> PROBE_AGENT=<run folder> node bin/probe.js omp shared/playwright/checks/issues/first-representative-not-listed/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5), the fleet reset
   before each run. The argument `again` takes the "Adding it again"
@@ -343,6 +343,6 @@ Small: two lines in one pkp-lib method, and one Cypress test.
   here); on those an emptied `representatives` table could give id 1
   again after a restart.
 - Neighbouring reports on this page:
-  [U74-A12-representative-window-refuses-supplier.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A12-representative-window-refuses-supplier.md)
+  [U74-A12-representative-window-refuses-supplier.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A12-representative-window-refuses-supplier.md)
   (the two clicks a supplier needs) and
-  [U74-A13-representative-type-change-listed-twice.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A13-representative-type-change-listed-twice.md).
+  [U74-A13-representative-type-change-listed-twice.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A13-representative-type-change-listed-twice.md).

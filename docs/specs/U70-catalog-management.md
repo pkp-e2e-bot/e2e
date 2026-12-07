@@ -1707,20 +1707,20 @@ display. Live-probed 2026-09-27 (note td15): no link in the box or above
 it; the Author's menu has no "Marketing" group and no "Catalog Entry", a
 typed page key lands them on "Title & Abstract", and the Catalog page's
 address gives them the access-denied page.
-Issue report: [pkp-e2e#743](https://github.com/jardakotesovec/pkp-e2e/issues/743) ([docs/issues/U70-A2-catalog-management-notice-links-not-there.md](../issues/U70-A2-catalog-management-notice-links-not-there.md)).
+Issue report: [pkp-e2e#743](https://github.com/pkp/e2e/issues/743) ([docs/issues/U70-A2-catalog-management-notice-links-not-there.md](../issues/U70-A2-catalog-management-notice-links-not-there.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Note i, live-probed 2026-09-27 there. The integer comparison
 fits the older numeric sort options; the stored options read "…-ASC" /
 "…-DESC" today, so the check never matches (decay, not choice).
-Issue report: [pkp-e2e#741](https://github.com/jardakotesovec/pkp-e2e/issues/741) ([docs/issues/U70-A3-catalog-filter-order-reversed.md](../issues/U70-A3-catalog-filter-order-reversed.md)).
-Issue report: [pkp-e2e#742](https://github.com/jardakotesovec/pkp-e2e/issues/742) ([docs/issues/U70-A3-catalog-press-order-lost-after-filter.md](../issues/U70-A3-catalog-press-order-lost-after-filter.md)).
+Issue report: [pkp-e2e#741](https://github.com/pkp/e2e/issues/741) ([docs/issues/U70-A3-catalog-filter-order-reversed.md](../issues/U70-A3-catalog-filter-order-reversed.md)).
+Issue report: [pkp-e2e#742](https://github.com/pkp/e2e/issues/742) ([docs/issues/U70-A3-catalog-press-order-lost-after-filter.md](../issues/U70-A3-catalog-press-order-lost-after-filter.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note j, live-probed 2026-09-27 there (note td9). The type-only
 lookup in `toggleFeatured()` / `toggleNewRelease()` has been there since
 the catalog list panel was added (ui-library `56b809dc`, 2017-09-05).
-Issue report: [pkp-e2e#730](https://github.com/jardakotesovec/pkp-e2e/issues/730) ([docs/issues/U70-A4-catalog-second-category-flag-removes-first.md](../issues/U70-A4-catalog-second-category-flag-removes-first.md)).
+Issue report: [pkp-e2e#730](https://github.com/pkp/e2e/issues/730) ([docs/issues/U70-A4-catalog-second-category-flag-removes-first.md](../issues/U70-A4-catalog-second-category-flag-removes-first.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Note g, live-probed 2026-09-27 there: the empty "Save" and the
@@ -1737,7 +1737,7 @@ added a book whose contributor had an unauthenticated iD, with no notice
 (note g). The refusal with no book chosen was not re-driven that day and
 stands on its 2026-10-03 basis; the report and its kept walk still hold
 the ORCID case until their refresh.
-Issue report: [pkp-e2e#735](https://github.com/jardakotesovec/pkp-e2e/issues/735) ([docs/issues/U70-A5-add-entry-refusal-no-reason.md](../issues/U70-A5-add-entry-refusal-no-reason.md)).
+Issue report: [pkp-e2e#735](https://github.com/pkp/e2e/issues/735) ([docs/issues/U70-A5-add-entry-refusal-no-reason.md](../issues/U70-A5-add-entry-refusal-no-reason.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Note e: the notices key on `datePublished`, which a scheduled
@@ -1748,7 +1748,7 @@ Published" of 2030-01-01 and then "Schedule For Publication" read
 "Catalog Management", which is right for a book that has been approved;
 the report's fix keys the notice on "published or scheduled" and keeps
 it, so only the unpublish half is a defect.
-Issue report: [pkp-e2e#744](https://github.com/jardakotesovec/pkp-e2e/issues/744) ([docs/issues/U70-A6-unpublished-book-notice-still-approved.md](../issues/U70-A6-unpublished-book-notice-still-approved.md)), shared with [Production stage OMP2](U33-production-stage.md#omp2).
+Issue report: [pkp-e2e#744](https://github.com/pkp/e2e/issues/744) ([docs/issues/U70-A6-unpublished-book-notice-still-approved.md](../issues/U70-A6-unpublished-book-notice-still-approved.md)), shared with [Production stage OMP2](U33-production-stage.md#omp2).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note g. Live-probed 2026-09-27, OMP, two runs, as Press
@@ -1756,7 +1756,7 @@ manager: "Lantern" typed, five suggestions, no tag; "Save" posted the
 first suggestion's ID to `addToCatalog` (200), the panel closed, and after
 a reload that book was listed (a different book on each run). Tab out of
 the box turned the first suggestion into a tag.
-Issue report: [pkp-e2e#731](https://github.com/jardakotesovec/pkp-e2e/issues/731) ([docs/issues/U70-A8-add-entry-publishes-book-nobody-chose.md](../issues/U70-A8-add-entry-publishes-book-nobody-chose.md)).
+Issue report: [pkp-e2e#731](https://github.com/pkp/e2e/issues/731) ([docs/issues/U70-A8-add-entry-publishes-book-nobody-chose.md](../issues/U70-A8-add-entry-publishes-book-nobody-chose.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Note g: `addToCatalog()` publishes once per ID posted.
@@ -1766,7 +1766,7 @@ publication, `version_major` 2; the Activity Log read "The submission was
 published.", "…moved this submission to the Done stage.", "The
 submission was published."; the Author's mailbox held two "Publication
 Published".
-Issue report: [pkp-e2e#732](https://github.com/jardakotesovec/pkp-e2e/issues/732) ([docs/issues/U70-A9-add-entry-book-chosen-twice-published-twice.md](../issues/U70-A9-add-entry-book-chosen-twice-published-twice.md)).
+Issue report: [pkp-e2e#732](https://github.com/pkp/e2e/issues/732) ([docs/issues/U70-A9-add-entry-book-chosen-twice-published-twice.md](../issues/U70-A9-add-entry-book-chosen-twice-published-twice.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note j (the category page's code). Live-probed 2026-09-27,
@@ -1775,14 +1775,14 @@ new release in "Science", came second on the "Science" page behind Alpha,
 featured only in "History"; Gamma featured only in the whole catalog
 came first; a book ticked "New release in category" left the page with
 no "New Releases" list.
-Issue report: [pkp-e2e#733](https://github.com/jardakotesovec/pkp-e2e/issues/733) ([docs/issues/U70-A10-category-page-books-featured-elsewhere-first.md](../issues/U70-A10-category-page-books-featured-elsewhere-first.md)).
-Issue report: [pkp-e2e#734](https://github.com/jardakotesovec/pkp-e2e/issues/734) ([docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md](../issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md)), shared with [Catalog browse A7](U68-catalog-browse.md#a7).
+Issue report: [pkp-e2e#733](https://github.com/pkp/e2e/issues/733) ([docs/issues/U70-A10-category-page-books-featured-elsewhere-first.md](../issues/U70-A10-category-page-books-featured-elsewhere-first.md)).
+Issue report: [pkp-e2e#734](https://github.com/pkp/e2e/issues/734) ([docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md](../issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md)), shared with [Catalog browse A7](U68-catalog-browse.md#a7).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Note k. Live-probed 2026-09-27, OMP, two runs: the drag
 handle never visible; a mouse drag of the third row onto the first left
 the order as it was.
-Issue report: [pkp-e2e#745](https://github.com/jardakotesovec/pkp-e2e/issues/745) ([docs/issues/U70-A11-catalog-ordering-notice-offers-drag.md](../issues/U70-A11-catalog-ordering-notice-offers-drag.md)).
+Issue report: [pkp-e2e#745](https://github.com/pkp/e2e/issues/745) ([docs/issues/U70-A11-catalog-ordering-notice-offers-drag.md](../issues/U70-A11-catalog-ordering-notice-offers-drag.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note k. Live-probed 2026-09-27, OMP, as Press manager, three
@@ -1791,7 +1791,7 @@ runs: with "Science" chosen and its column open, "Order Features", then
 on the page; "Science" again brought back the rows, "Save Order" and
 "Cancel", the moves undone. In another run "Save Order" did not come back
 until a reload.
-Issue report: [pkp-e2e#746](https://github.com/jardakotesovec/pkp-e2e/issues/746) ([docs/issues/U70-A12-catalog-filters-column-stays-while-ordering.md](../issues/U70-A12-catalog-filters-column-stays-while-ordering.md)).
+Issue report: [pkp-e2e#746](https://github.com/pkp/e2e/issues/746) ([docs/issues/U70-A12-catalog-filters-column-stays-while-ordering.md](../issues/U70-A12-catalog-filters-column-stays-while-ordering.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Note k. Live-probed 2026-09-27, OMP, three runs, M3, M1, M2
@@ -1809,12 +1809,12 @@ changed nothing once, then moved it to the top. Only one book not
 featured was walked; that each further press of the last down arrow,
 one per book not featured, costs one more later press is read from the
 code (`itemOrderDown()` is bounded only by the ends of `items`).
-Issue report: [pkp-e2e#748](https://github.com/jardakotesovec/pkp-e2e/issues/748) ([docs/issues/U70-A13-catalog-last-featured-down-arrow-extra-press.md](../issues/U70-A13-catalog-last-featured-down-arrow-extra-press.md)).
+Issue report: [pkp-e2e#748](https://github.com/pkp/e2e/issues/748) ([docs/issues/U70-A13-catalog-last-featured-down-arrow-extra-press.md](../issues/U70-A13-catalog-last-featured-down-arrow-extra-press.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note k. Live-probed 2026-09-27, OMP: every arrow of every row,
 with and without a filter.
-Issue report: [pkp-e2e#747](https://github.com/jardakotesovec/pkp-e2e/issues/747) ([docs/issues/U70-A14-catalog-ordering-arrows-name-undefined.md](../issues/U70-A14-catalog-ordering-arrows-name-undefined.md)).
+Issue report: [pkp-e2e#747](https://github.com/pkp/e2e/issues/747) ([docs/issues/U70-A14-catalog-ordering-arrows-name-undefined.md](../issues/U70-A14-catalog-ordering-arrows-name-undefined.md)).
 
 ## Reference — entry points & surfaces
 

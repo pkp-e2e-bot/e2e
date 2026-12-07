@@ -10,7 +10,7 @@
   - 3.3: none (code; the feed is sorted newest first)
 - **Introduced** `pkp/ojs#4433` for `pkp/pkp-lib#10328` · [e9fbcb1](https://github.com/pkp/ojs/commit/e9fbcb14362dded768faab4331ca2f49289b8ec7) · 2024-09-10 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** `pkp/pkp-lib#11551` (closed with a fix for the Announcements page, the home page, the management list and the API; the issue names the feed plugin, which the fix left out)
-- **Tracked in** spec U12 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a7)
+- **Tracked in** spec U12 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -144,7 +144,7 @@ Reach:
   `<pubDate>`, with or without a limit: the oldest current
   announcement's time (walked on RSS 2.0; Atom's dates are unreadable
   for another reason,
-  [U12-A15-announcement-feed-dates-percent-signs.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U12-A15-announcement-feed-dates-percent-signs.md)).
+  [U12-A15-announcement-feed-dates-percent-signs.md](https://github.com/pkp/e2e/blob/main/docs/issues/U12-A15-announcement-feed-dates-percent-signs.md)).
   The plugin also stores that time as its `dateUpdated` setting, which
   the feed shows only when it has no announcement.
 - Every other place that lists announcements sorts them: the
@@ -157,7 +157,7 @@ Reach:
 Sort the feed's query newest first, as the Announcements page and the
 home page do, with the 3.4 Collector's tie-break by id. A proposal; the
 team decides.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-feed-limit-keeps-oldest/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-feed-limit-keeps-oldest/fix.diff)
 (against the OJS root):
 
 ```diff
@@ -206,7 +206,7 @@ announcement lists use, with no data repair.
 - Kept script that takes the Steps on OJS, on installs freshly loaded
   from PKP's default test dataset (pkp/datasets 566bb1f, 2026-10-03, the
   `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/announcement-feed-limit-keeps-oldest/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-feed-limit-keeps-oldest/walk.js),
+  [`shared/playwright/checks/issues/announcement-feed-limit-keeps-oldest/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-feed-limit-keeps-oldest/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/announcement-feed-limit-keeps-oldest/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It reads each feed's
   raw XML in the browser's own session and also reads the three feeds

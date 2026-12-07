@@ -11,7 +11,7 @@
   - 3.3: OMP (code; the export only)
 - **Introduced** for the import, `pkp/pkp-lib#8220` for `pkp/pkp-lib#6610` · [df67f41f77](https://github.com/pkp/pkp-lib/commit/df67f41f770f9ea12bce18973208f16fc21a21c3) · 2022-08-30, merged 2022-09-02 · Dimitris Efstathiou (defstat); the export's half is older, present since at least [abeec5bf8d](https://github.com/pkp/omp/commit/abeec5bf8d45db8c4280835d9470cc188dd57f00) (2013-11-21)
 - **Upstream** `pkp/pkp-lib#12956` (open), covering the import only
-- **Tracked in** spec U63 [OMP6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#omp6)
+- **Tracked in** spec U63 [OMP6](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#omp6)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ elsewhere: `createRepresentationNode()` reads
 `NativeXmlPublicationFilter::parseSeries()` reads
 `$deployment->getContext()` at line 274. In `parsePublicationFormat()`
 the ONIX deployment is never used, so it goes:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-command-line-native-formats-fail/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-command-line-native-formats-fail/fix.diff),
 three files in OMP.
 
 ```diff
@@ -257,9 +257,9 @@ pattern the filters already use.
 
 - The steps, as a Playwright script on an install loaded from PKP's
   default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-command-line-native-formats-fail/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-command-line-native-formats-fail/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/omp-command-line-native-formats-fail/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-command-line-native-formats-fail/lib.js)),
   on a freshly loaded install. It runs the command lines from the OMP
   directory with `PKP_CONFIG_FILE` set to the install's config (the
   team's `config.inc.php`), records their output and exit status, and

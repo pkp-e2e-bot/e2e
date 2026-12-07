@@ -10,7 +10,7 @@
   - 3.3: none (code; paragraphs kept)
 - **Introduced** [3a725b2](https://github.com/pkp/jatsTemplate/commit/3a725b2062095c714282fa49b4f47d9e9912ca1c) (pkp/jatsTemplate, no PR) · 2026-02-18 · Alec Smecher (asmecher); on 3.5 as [41818f1](https://github.com/pkp/jatsTemplate/commit/41818f13e393925069aed8352bf17acf00236ce3), first in OJS 3.5.0-4
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a7)
+- **Tracked in** spec U48 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ biographies and the notes already use (the open peer reviews use the
 same conversion through `htmlToJatsContent()`), and keep the plain-text
 line for the other galley types. Let the purifier keep the inline tags
 the helper maps to JATS, so emphasis and lists survive
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-body-html-markup-as-text/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-body-html-markup-as-text/fix.diff)):
 
 ```diff
 -                    $config->set('HTML.Allowed', 'p');
@@ -230,7 +230,7 @@ uses for its other HTML fields, with a unit test.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets e8dafbc,
   the `main` and `stable-3_5_0` PostgreSQL dumps):
-  [`shared/playwright/checks/issues/jats-body-html-markup-as-text/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-body-html-markup-as-text/walk.js),
+  [`shared/playwright/checks/issues/jats-body-html-markup-as-text/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-body-html-markup-as-text/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/jats-body-html-markup-as-text/walk.js`
   (`WALK=nb` for the plain-text control: a "TXT" galley on submission

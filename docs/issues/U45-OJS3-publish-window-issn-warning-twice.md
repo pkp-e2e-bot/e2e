@@ -10,7 +10,7 @@
   - 3.3: none (code; no Crossref warnings at publishing)
 - **Introduced** `pkp/crossref-ojs#81` for `pkp/pkp-lib#11590` · [6970a0b894](https://github.com/pkp/crossref-ojs/commit/6970a0b89442e405cd984f1b5837d654c3d0dc25) · 2025-11-26 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [OJS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ojs3)
+- **Tracked in** spec U45 [OJS3](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ adds nothing but the second message:
 ```
 
 The diff, against the OJS root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-window-issn-warning-twice/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-window-issn-warning-twice/fix.diff).
 The rule belongs to the plugin's own check. Removing the `printIssn` rule
 is safe this time because `printIssn` stays in `$metadata`, which is what
 `required_without:printIssn` reads: a journal with only a print ISSN, or
@@ -210,7 +210,7 @@ Small: two lines in two methods of one plugin file.
 ## Evidence
 
 - Kept script, which takes the Steps through the screens:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-window-issn-warning-twice/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-window-issn-warning-twice/walk.js).
   Run it on an OJS install loaded from the default dataset with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/publish-window-issn-warning-twice/walk.js`
   (`KEEP=print` or `KEEP=online` empties only the other ISSN box in step

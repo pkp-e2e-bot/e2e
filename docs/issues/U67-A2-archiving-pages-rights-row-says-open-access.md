@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/pkp-lib#1463` and `pkp/ojs#841` for `pkp/pkp-lib#1397` · [96737f1130](https://github.com/pkp/pkp-lib/commit/96737f1130c2f89ba2a61332632ea07d3056bbea) and [6482428c54](https://github.com/pkp/ojs/commit/6482428c54dcb1f4c2cf0929c8a5a9f143d5561b) · 2016-05-12 · Alec Smecher (asmecher), commits by Nate Wright (NateWr); until then the row printed the journal's editable "Open Access Policy"
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U67 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U67-archiving-preservation.md#a2)
+- **Tracked in** spec U67 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U67-archiving-preservation.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,7 +163,7 @@ Reach:
 ## Proposed fix
 
 Remove the "Rights" row from both templates
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archiving-pages-rights-row-says-open-access/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archiving-pages-rights-row-says-open-access/fix.diff)):
 
 ```diff
  	<td class="value">{$journal->getLocalizedData('licenseTerms')|nl2br}</td>
@@ -218,8 +218,8 @@ Small: one block out of each of two templates, and an e2e check.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archiving-pages-rights-row-says-open-access/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archiving-pages-rights-row-says-open-access/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archiving-pages-rights-row-says-open-access/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archiving-pages-rights-row-says-open-access/lib.js),
   on an install freshly loaded from the default dataset:
   `node bin/probe.js ojs shared/playwright/checks/issues/archiving-pages-rights-row-says-open-access/walk.js`;
   `WALK_MODE=nb` runs the neighbour check of the fix. Step 7 searches
@@ -256,8 +256,8 @@ Small: one block out of each of two templates, and an e2e check.
   ([5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) in
   lib/pkp).
 - What the networks read: the report on the "Copyright" row of the same
-  pages (spec U67 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U67-archiving-preservation.md#a1),
-  [pkp-e2e#822](https://github.com/jardakotesovec/pkp-e2e/issues/822))
+  pages (spec U67 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U67-archiving-preservation.md#a1),
+  [pkp-e2e#822](https://github.com/pkp/e2e/issues/822))
   read the LOCKSS software (`lockss/lockss-daemon`): LOCKSS checks the
   permission sentence at the foot of the page before collecting, and
   the OJS 3 plugin crawls from the issue links and reads nothing in the

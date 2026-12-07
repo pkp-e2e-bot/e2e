@@ -11,7 +11,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1624` for `pkp/pkp-lib#1816` · [a0be5199b0](https://github.com/pkp/ojs/commit/a0be5199b0b53ec26faafc7722b97f4eaf6906ae) · 2017-10-23 · Alec Smecher (asmecher); the membership page's crash: no PR, also for `pkp/pkp-lib#1816` · [4ac6daeac9](https://github.com/pkp/ojs/commit/4ac6daeac98ff7920a3a7a87c80ea6b6bea57cfc) · 2017-10-06 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#9033` (open PR, which would not fix this: it turns `PaymentManager::getPaymentForm()`'s `false` into an exception, still a server error, and leaves the pages that call it unchanged) (2026-12-01)
-- **Tracked in** spec U52 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a3), [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a9)
+- **Tracked in** spec U52 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a3), [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a9)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -247,7 +247,7 @@ The recommendation reuses the two answers the code already gives when
 there is nothing to pay: the "Payment" message page for a payment link
 and the home page for a membership or subscription address; a message
 of its own is an alternative below.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-link-blank-page-when-payments-off/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-link-blank-page-when-payments-off/fix.diff):
 
 ```diff
 --- a/pages/payment/PaymentHandler.php
@@ -305,7 +305,7 @@ page.
     0) instead of `isConfigured()` in `payMembership()` would also
     stop a membership page with no fee. Whether the membership should
     be offered at all is an open product question (spec U52
-    [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a7)),
+    [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a7)),
     so it is left to the team.
 - **What goes with it.** Nothing stored changes, and no API or plugin
   hook is touched. The requested payment and the author's task are
@@ -327,7 +327,7 @@ pages.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-link-blank-page-when-payments-off/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-link-blank-page-when-payments-off/walk.js),
   with its helpers in the same folder. Run it on an install freshly
   loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/payment-link-blank-page-when-payments-off/walk.js`

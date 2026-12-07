@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** a direct commit (no PR), for PKP bug 8594 ("Review forms") · [20fda33e22](https://github.com/pkp/pkp-lib/commit/20fda33e229dbea3597f598a4b794e996fc0b92b) · 2014-03-07 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U29 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a5)
+- **Tracked in** spec U29 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a5)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -155,7 +155,7 @@ Bind the type list in the template's own script: keep "Response Options"
 shown only while a choice type is chosen, and ask before a change from a
 choice type to a text type while options are listed, putting the old
 type back on "Cancel". The warning's English text says what happens
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-item-text-type-drops-options/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-item-text-type-drops-options/fix.diff),
 against the app root, the same for OJS and OMP):
 
 ```diff
@@ -272,9 +272,9 @@ in pkp-lib, using values the form already provides, tried on both apps.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-item-text-type-drops-options/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-item-text-type-drops-options/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-item-text-type-drops-options/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-item-text-type-drops-options/lib.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs,omp shared/playwright/checks/issues/review-form-item-text-type-drops-options/walk.js`
   (`MODE=nb` in front runs the four side cases alone). It records every

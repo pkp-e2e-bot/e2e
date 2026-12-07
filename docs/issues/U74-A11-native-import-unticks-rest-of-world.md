@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; present since the import of a format's ONIX data was written, [2c06909](https://github.com/pkp/omp/commit/2c06909d05067deadcd289386a58604bfebd83fa) · 2013-12-03 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a11)
+- **Tracked in** spec U74 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a11)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -146,7 +146,7 @@ Reach:
 Read `ROWSalesRightsType` from the product, and tick the `SalesRights`
 of that type whose territory is `WORLD` alone, the shape the export
 gives the entry
-([fix-a11.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a11.diff)):
+([fix-a11.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a11.diff)):
 
 ```php
 $salesRightsROW = $this->_extractTextFromNode($node, $onixDeployment, 'ROWSalesRightsType');
@@ -178,7 +178,7 @@ ticked entry of that type with no territory when `$salesRightsROW` is
 still set; that was not tried.
 
 Tried on `main` within the combined
-[fix-trial.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
+[fix-trial.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
 which carries this fix and the four sibling ones; only this one touches
 the sales rights. With it, a format with the rest-of-world entry alone
 came back with "Rest of World?" ticked and no territory, and the
@@ -215,14 +215,14 @@ Small: a few lines in one method of the import, and a test.
 
 The sibling reports, same import, other causes:
 
-- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
-- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
-- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
-- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
+- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
+- [U74-A18-native-import-resets-returns-and-availability.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-native-import-resets-returns-and-availability.md)
+- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
+- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
   run as
   `MODE=overlap PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/native-import-loses-trade-details/walk.js`
   for these Steps.

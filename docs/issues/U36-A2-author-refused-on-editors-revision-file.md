@@ -10,7 +10,7 @@
   - 3.3: none (code; the author is allowed there)
 - **Introduced** `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#13048` (open), covering these two refusals and leaving open whether the author should be allowed. This report adds the cause and both ways to settle it. The issue also covers an "Upload" refusal that is not part of this report
-- **Tracked in** spec U36 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a2)
+- **Tracked in** spec U36 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -158,7 +158,7 @@ The decision comes first: should an author be able to change somebody
 else's file on "Revisions Uploaded" while the round asks for revisions?
 The rule as written says yes, so the recommended fix corrects the key,
 in
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-refused-on-editors-revision-file/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-refused-on-editors-revision-file/fix.diff):
 
 ```diff
 --- a/lib/pkp/classes/security/authorization/internal/SubmissionFileRequestedRevisionRequiredPolicy.php
@@ -207,7 +207,7 @@ Tried on `main`, OJS and OMP:
   and the upload wizard were tried; `DependentFilesGridHandler` and the
   REST API were read in the code only.
 - The other A2 report,
-  [U36-A2-author-update-file-details-offered-then-refused](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A2-author-update-file-details-offered-then-refused.md),
+  [U36-A2-author-update-file-details-offered-then-refused](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A2-author-update-file-details-offered-then-refused.md),
   hides "Update File Details" and "Delete" from an author on files they
   did not upload. If this fix lands, land it first, and that menu check
   then also lets the entries through while the round asks for
@@ -227,9 +227,9 @@ and the recommended one was tried.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-refused-on-editors-revision-file/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-refused-on-editors-revision-file/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-update-file-details-offered-then-refused/lib.js))
   takes the press's precondition and steps 1–6 on OJS and OMP, then
   reopens the submission and reads the list. `MODE=nb` takes the same
   steps on a round that asks for no revisions; `MODE=revise` takes

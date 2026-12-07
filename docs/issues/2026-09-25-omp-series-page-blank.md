@@ -10,7 +10,7 @@
   - 3.3: none (code; the older series DAO)
 - **Introduced** a direct commit for `pkp/pkp-lib#13003` · [4c2b5d77b0](https://github.com/pkp/omp/commit/4c2b5d77b07d032331b866c0bf4e3c2371f0b853) · 2026-08-26 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-12-04)
-- **Tracked in** spec U17 [OMP9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp9)
+- **Tracked in** spec U17 [OMP9](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp9)
 - **Checked** 2026-09-25; the Cause's code re-read at `main` on 2026-12-04
 - **Model** claude-opus-5-5
 
@@ -189,7 +189,7 @@ Small: one line in one OMP DAO, and a unit test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/U17/K6/k6.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U17/K6/k6.js),
+  [`shared/playwright/checks/U17/K6/k6.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U17/K6/k6.js),
   run as
   `PROBE_FEATURE=U17 PROBE_AGENT=<agent> PHASES=seed,series,books,page,order,uniq node bin/probe.js omp shared/playwright/checks/U17/K6/k6.js`
   (phase order and state file in its header). The fix holds when the

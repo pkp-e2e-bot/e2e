@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [cca31520cc](https://github.com/pkp/pkp-lib/commit/cca31520cc641d5bae2195734da246c266ec7a1a) (2013-02-14, "port users grid from OMP")
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a7)
+- **Tracked in** spec U53 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 
 Ask for no reason when enabling, clear the stored reason on enabling,
 and open the disabling box empty
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/enabling-reason-kept-as-disabling-reason/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/enabling-reason-kept-as-disabling-reason/fix.diff),
 against the app root; inside pkp-lib apply it with `git apply -p3`):
 
 ```diff
@@ -221,9 +221,9 @@ required.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/enabling-reason-kept-as-disabling-reason/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/enabling-reason-kept-as-disabling-reason/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/disable-window-lists-ended-roles/lib.js))
   takes the Steps on each app, and with the argument `neighbour` the
   second check named under the fix. On an install freshly loaded from
   the default dataset:

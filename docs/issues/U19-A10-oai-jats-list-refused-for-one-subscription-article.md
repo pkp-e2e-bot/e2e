@@ -10,7 +10,7 @@
   - 3.3: OJS (code; the plugin comes from the Plugin Gallery)
 - **Introduced** no PR · [610e4202bf](https://github.com/pkp/oaiJats/commit/610e4202bf0ece5da297fe0957e12f04ab42b397) · 2020-07-30 · Alec Smecher (asmecher), in pkp/oaiJats
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a10)
+- **Tracked in** spec U19 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -177,7 +177,7 @@ harvester may not read. The two answers the protocol allows:
 
 For "leave it out", let `toXml()` say that one record cannot be given,
 and let the caller decide what that means for its verb
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-jats-list-refused-for-one-subscription-article/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-jats-list-refused-for-one-subscription-article/fix.diff)):
 
 - pkp-lib: a new `PKP\oai\OAIFormatUnavailableException`.
   `OAI::getRecord()` catches it and answers `cannotDisseminateFormat`
@@ -269,7 +269,7 @@ one small class and four plugin lines.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/oai-jats-list-refused-for-one-subscription-article/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-jats-list-refused-for-one-subscription-article/walk.js)
+  [`shared/playwright/checks/issues/oai-jats-list-refused-for-one-subscription-article/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-jats-list-refused-for-one-subscription-article/walk.js)
   takes the Steps on OJS and, between them, the controls of the
   paragraph "Tried on OJS `main`". It changes the journal's settings, an issue and
   submission 5, so it runs on an install freshly loaded from the

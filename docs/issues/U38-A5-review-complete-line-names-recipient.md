@@ -10,7 +10,7 @@
   - 3.3: none (code; the email is not logged)
 - **Introduced** `pkp/pkp-lib#10229` for `pkp/pkp-lib#9991` · [9b0f74a086](https://github.com/pkp/pkp-lib/commit/9b0f74a086a28ac0d1f2d22158fc42e3bc9a5d2c) · 2024-09-26 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U38 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a5)
+- **Tracked in** spec U38 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a5)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Reach:
   also seen on screen).
   The opposite fault, emails an editor sends from the workflow logged
   with nobody under "User", is a separate report
-  ([U38 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U38-A1-sent-email-lines-name-no-sender.md)).
+  ([U38 A1](https://github.com/pkp/e2e/blob/main/docs/issues/U38-A1-sent-email-lines-name-no-sender.md)).
 - Stored data: every "Review complete" entry written since the change
   names its recipient. The default OJS dataset already holds 18 such
   lines on submissions 7, 10 and 13 (six completed reviews, three
@@ -143,7 +143,7 @@ Reach:
 ## Proposed fix
 
 Log the email without a sender, like the journal's other automatic
-emails ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-complete-line-names-recipient/fix.diff)):
+emails ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-complete-line-names-recipient/fix.diff)):
 
 ```diff
              Mail::send($mailable);
@@ -205,7 +205,7 @@ a hook.
 
 ## Evidence
 
-- Kept script: [shared/playwright/checks/issues/review-complete-line-names-recipient/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-complete-line-names-recipient/walk.js)
+- Kept script: [shared/playwright/checks/issues/review-complete-line-names-recipient/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-complete-line-names-recipient/walk.js)
   (helpers in `lib.js` beside it), run with pkp-e2e's own probe runner on
   an install loaded from PKP's default test dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL):

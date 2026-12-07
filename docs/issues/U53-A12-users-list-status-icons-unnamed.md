@@ -10,7 +10,7 @@
   - 3.3: none (code; the older users grid shows no icons)
 - **Introduced** `pkp/ui-library#437` for `pkp/pkp-lib#9658` · [e65555cf6](https://github.com/pkp/ui-library/commit/e65555cf63f327dcad705eb6aa3bb43150ef7c38) · 2025-02-04 · Ipula Indeewara (ipula); the disabled icon in `pkp/ui-library#515` ([5f3116c69](https://github.com/pkp/ui-library/commit/5f3116c694c260858d96eee306c7f065efdd5db2), 2025-02-13, same author)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a12)
+- **Tracked in** spec U53 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a12)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Hide each icon from screen readers and put its meaning beside it as
 hidden text, the pattern `FieldAuthorsDisplay.vue` uses, with texts
 pkp-lib already has: `user.orcid` ("ORCID iD") and `common.disabled`
 ("Disabled")
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-list-status-icons-unnamed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-list-status-icons-unnamed/fix.diff)):
 
 ```diff
  # lib/ui-library/src/managers/UserAccessManager/UserAccessManagerCellName.vue
@@ -196,9 +196,9 @@ e2e check.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/users-list-status-icons-unnamed/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-list-status-icons-unnamed/walk.js)
+  [`shared/playwright/checks/issues/users-list-status-icons-unnamed/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-list-status-icons-unnamed/walk.js)
   takes the precondition and the Steps; its
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-list-status-icons-unnamed/lib.js)
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-list-status-icons-unnamed/lib.js)
   `connectOrcid()` inserts the same six rows, finding the user by
   username. Run it on an install freshly loaded from the default
   dataset:

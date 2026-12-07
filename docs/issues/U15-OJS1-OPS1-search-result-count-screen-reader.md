@@ -10,7 +10,7 @@
   - 3.3: none (code; the count was an ordinary text variable)
 - **Introduced** `pkp/pkp-lib#7336` for `pkp/pkp-lib#6328` · [773c41603f](https://github.com/pkp/pkp-lib/commit/773c41603ff4582f82f2142a13a28e1f97f19554) · 2021-10-24 · Jonas Raoni Soares da Silva (jonasraoni)
 - **Upstream** `pkp/pkp-lib#10691` (open), `pkp/pkp-lib#12642` (open, reported on OJS and OPS 3.5); `pkp/pkp-lib#11294` (open) proposes rewriting this text in plural forms
-- **Tracked in** spec U15 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#ojs1), [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#ops1)
+- **Tracked in** spec U15 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#ojs1), [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#ops1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -174,8 +174,8 @@ visible count:
 
 OJS keeps `$count` for its checks on an empty page (`{if $count}`,
 `{if $count == 0}`). The diffs:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-result-count-screen-reader/fix-ojs.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-result-count-screen-reader/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-result-count-screen-reader/fix-ojs.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-result-count-screen-reader/fix-ops.diff).
 Tried on `main`, both apps: the status line then read "Found 2 items."
 and "Found 7 items.", and the French pages "2 résultats ont été
 trouvés." and "7 résultats ont été trouvés.". One hit still read "Found
@@ -218,7 +218,7 @@ other, so each app's fix stands alone.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-result-count-screen-reader/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-result-count-screen-reader/walk.js)
   takes the Steps on OJS and OPS and records the status line's text and
   its accessibility-tree entry, the line under the results, and the
   server log.

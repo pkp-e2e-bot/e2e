@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#182` for bug 7900 of pkp's old Bugzilla tracker · [4fd4dcd9f8](https://github.com/pkp/pkp-lib/commit/4fd4dcd9f8a64a247a31f92170929959fe0335c2) · 2014-09-19 · Michael Thessel (MichaelThessel)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a3)
+- **Tracked in** spec U36 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
 
 A proposal: give the file grid its own role assignment for the assistant
 roles, for the two read operations only
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-file-history-keeps-loading/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-file-history-keeps-loading/fix.diff)).
 
 ```diff
 --- a/lib/pkp/controllers/grid/eventLog/SubmissionFileEventLogGridHandler.php
@@ -259,7 +259,7 @@ choice for the team to make first.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-file-history-keeps-loading/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-file-history-keeps-loading/walk.js)
   with its `lib.js`. On an install of PKP's default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/assistant-file-history-keeps-loading/walk.js`;
   `MODE=neighbour` in front for the two unchanged things the Proposed

@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2686` for `pkp/pkp-lib#5643` · [8280863150](https://github.com/pkp/ojs/commit/82808631503348ab30edc5c62cca2f5cf9da24db) · 2020-03-19 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#3593` (closed, fixed in 2018 by [43bbd2f62e](https://github.com/pkp/ojs/commit/43bbd2f62ef0ca7c32f473c999e1d4145bd1919c); the change under Introduced undid that fix)
-- **Tracked in** spec U50 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a11)
+- **Tracked in** spec U50 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ own languages. Highlights pair the same two sets: `HighlightForm` offers
 `getSupportedFormLocaleNames()`, and `PKP\highlight\Repository::validate()`
 checks against `getSupportedFormLocales()`. The galley list's "Language"
 column then shows whenever galleys can be in more than one language
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-galley-interface-language-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-galley-interface-language-refused/fix.diff)):
 
 ```diff
  use PKP\db\DAORegistry;
@@ -209,7 +209,7 @@ to repair.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-galley-interface-language-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-galley-interface-language-refused/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/issue-galley-interface-language-refused/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets
@@ -222,7 +222,7 @@ to repair.
   both. No request answered 500.
 - Seen during the second walk: re-ticking French "Forms" logs a browser
   `TypeError`, with the fix in and out; reported as
-  [U57 A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U57-A5-forms-language-tick-date-time-script-error.md).
+  [U57 A5](https://github.com/pkp/e2e/blob/main/docs/issues/U57-A5-forms-language-tick-date-time-script-error.md).
 - The `?? []` guards in the grid condition were added after the trial; the
   tried diff passed the two getters to `array_merge()` unguarded.
 - Tips: `main` OJS b84f8e2e44 (pkp-lib ddd8ab243a); `stable-3_5_0` OJS

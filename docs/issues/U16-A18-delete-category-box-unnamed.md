@@ -10,7 +10,7 @@
   - 3.3: none (code; a plain confirmation)
 - **Introduced** `pkp/ui-library#550` for `pkp/pkp-lib#10449` · [b35c06bc8b](https://github.com/pkp/ui-library/commit/b35c06bc8b87fa5aa6845ba52432efacd46c9a4b) · 2025-05-12 · Taslan A. Graham (taslangraham); the contributor-role dialog from `pkp/ui-library#696` · [b628fd2b78](https://github.com/pkp/ui-library/commit/b628fd2b78276df37f218530419a5704e684f78d) · 2025-11-11 · jyhein
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a18)
+- **Tracked in** spec U16 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a18)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -105,7 +105,7 @@ ui-library (a search for the pattern; both walked on the three apps).
 
 Recommended (a proposal; the team decides): give each box a label from
 an existing text, and a `name` so its id is its own
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delete-category-box-unnamed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delete-category-box-unnamed/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -149,7 +149,7 @@ Small: two lines in each of two ui-library files, with existing texts.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/walk.js),
   part C and the contributor-role dialog (it walks the U16 A11 and A12
   reports' steps too). It signs in as `rvaca` on PKP's default dataset
   (pkp/datasets e8dafbc, 2026-10-02), reads the box's name from

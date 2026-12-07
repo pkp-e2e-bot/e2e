@@ -10,7 +10,7 @@
   - 3.3: none (code; a session is not tied to the password)
 - **Introduced** `pkp/pkp-lib#10211` for `pkp/pkp-lib#9892` · [cbf8b01c12](https://github.com/pkp/pkp-lib/commit/cbf8b01c120d1b379f66603b15917b9f6a8eb2db) · 2024-08-13 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U01 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a15)
+- **Tracked in** spec U01 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a15)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,7 +169,7 @@ hash while the stored hash is still the one the rehash wrote. The
 account's other sessions then carry on, and the check stores the new
 hash in each of them on their next request. A later real change writes
 yet another hash, so it still ends every other session. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-sign-in-ends-login-as/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-sign-in-ends-login-as/fix.diff):
 
 ```php
 // PKPUserProvider::rehashPasswordIfRequired()

@@ -10,7 +10,7 @@
   - 3.3: OJS (code; the "DOI:" line is left out too)
 - **Introduced** `pkp/ojs#940` for `pkp/pkp-lib#1390` · [39838858c8](https://github.com/pkp/ojs/commit/39838858c8c42b5ad32e43100319261780c82c6c) · 2016-07-22 · Nate Wright (NateWr)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U50 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a25)
+- **Tracked in** spec U50 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a25)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ Reach:
 Assign the plugin list inside `setupIssueTemplate()`, which promises
 everything `issue_toc.tpl` needs, and drop the copy in `view()` that it
 makes redundant
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/home-current-issue-no-urn-line/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/home-current-issue-no-urn-line/fix.diff)):
 
 ```diff
 --- a/pages/issue/IssueHandler.php
@@ -192,7 +192,7 @@ on.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/home-current-issue-no-urn-line/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/home-current-issue-no-urn-line/walk.js)
+  [`shared/playwright/checks/issues/home-current-issue-no-urn-line/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/home-current-issue-no-urn-line/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded
   from PKP's default test dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/home-current-issue-no-urn-line/walk.js`
@@ -203,7 +203,7 @@ on.
   No. 2 (2014), which holds no URN.
 - The DOI-and-URN control under Observed is the kept script of the
   companion report
-  ([`issue-doi-link-ampersand-opens-other-address/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/walk.js),
+  ([`issue-doi-link-ampersand-opens-other-address/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-doi-link-ampersand-opens-other-address/walk.js),
   U50 A24): its issue has a DOI and a URN; the home page's block showed
   the "DOI:" line alone, the issue's page "URN:" then "DOI:", on main
   and 3.5.

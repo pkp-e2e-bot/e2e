@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; present since [75d161d](https://github.com/pkp/omp/commit/75d161dc1ab6d3f322cafa881f4cd6abcf536d83) · 2012-01-20 · Jason Nugent (jnugent), carried into the market window by [5e0d3c7](https://github.com/pkp/omp/commit/5e0d3c7ff97d3a777956ec3368f72d1694a170b6) (2012-01-29)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a6)
+- **Tracked in** spec U74 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a6)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -112,7 +112,7 @@ Reach:
   `MonographONIX30XmlFilter::createProductNode()`
   (`plugins/importexport/onix30/filter/MonographONIX30XmlFilter.php`,
   lines 916–931) writes a `Tax` with the type alone, and ONIX refuses
-  it ([U74 A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A17-market-tax-rate-fails-native-export.md)).
+  it ([U74 A17](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A17-market-tax-rate-fails-native-export.md)).
 - Other cases, read in the code only:
   - With "Taxation Rate" "Zero-rated (Z)", the file states `TaxType` 02.
   - With a tax-inclusive "Price Type", no `Tax` is written, so nothing
@@ -120,7 +120,7 @@ Reach:
 - The ONIX 3.0 tool's own export, read in the code only. It builds the
   same product and so carries the same GST. Its export works on a fresh
   `main` install since pkp/omp#2372 (2026-10-05;
-  [U74 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
+  [U74 A1](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
 - Other fallbacks, read in the code only. The same method falls back to
   "CAD" for an empty stored currency (line 205). That list has no empty
   choice and "Price" is required, so a saved market always has a
@@ -135,7 +135,7 @@ Reach:
 ## Proposed fix
 
 Show the stored tax type as it is:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-edit-fills-in-gst-tax-type/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-edit-fills-in-gst-tax-type/fix.diff).
 
 ```diff
 -                'taxTypeCode' => $market->getTaxTypeCode() != '' ? $market->getTaxTypeCode() : '02',
@@ -171,8 +171,8 @@ Small: one line in one form, with no data to repair.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-edit-fills-in-gst-tax-type/walk.js),
-  with its helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/lib.js).
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-edit-fills-in-gst-tax-type/walk.js),
+  with its helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/market-tax-rate-fails-native-export/lib.js).
   It takes the Steps on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/market-edit-fills-in-gst-tax-type/walk.js`.
   The stored tax type was empty after step 2 and `02` after step 5.

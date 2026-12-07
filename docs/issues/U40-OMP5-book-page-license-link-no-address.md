@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#1975` for `pkp/pkp-lib#10921` · [b3f1d8bc47](https://github.com/pkp/omp/commit/b3f1d8bc47f3ffdc68a28a12ff020d469762d392) · 2025-05-02 · Kaitlin Newson (kaitlinnewson)
 - **Upstream** `pkp/pkp-lib#13774` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-03)
-- **Tracked in** spec U40 [OMP5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#omp5)
+- **Tracked in** spec U40 [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#omp5)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ every `.tpl` of OMP, its plugins and `lib/pkp/templates`):
 ## Proposed fix
 
 Print the link only when there is a License URL
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-license-link-no-address/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-license-link-no-address/fix.diff),
 against OMP `main`):
 
 ```diff
@@ -164,9 +164,9 @@ Small: one condition in one template, and an e2e check.
 ## Evidence
 
 - Walk script, kept in this repo:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-license-link-no-address/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-license-link-no-address/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-license-link-no-address/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-license-link-no-address/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/book-page-license-link-no-address/walk.js`
   on installs freshly loaded from the default dataset (pkp/datasets

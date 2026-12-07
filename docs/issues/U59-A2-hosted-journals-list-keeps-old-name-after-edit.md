@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` (with `pkp/ojs#2067`) for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · committed 2018-10-23, merged 2019-01-09 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a2)
+- **Tracked in** spec U59 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
 
 In `ModalHandler.prototype.onFormSuccess_`, trigger `dataChanged`
 before closing:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/hosted-journals-list-keeps-old-name-after-edit/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/hosted-journals-list-keeps-old-name-after-edit/fix.diff).
 
 ```diff
 --- a/lib/pkp/js/controllers/modal/ModalHandler.js
@@ -213,9 +213,9 @@ already uses, and one test step.
 - The kept script walks the Steps. Run with `neighbour` after its
   path, it checks the two nearby actions instead ("Close" without
   saving, and "Create Journal"):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/hosted-journals-list-keeps-old-name-after-edit/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/hosted-journals-list-keeps-old-name-after-edit/walk.js),
   helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/hosted-journals-list-keeps-old-name-after-edit/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/hosted-journals-list-keeps-old-name-after-edit/lib.js).
   Run it from a pkp-e2e checkout on an install freshly loaded from the
   default dataset (`<feature>` names the set of test installs, `<id>`
   the output folder):

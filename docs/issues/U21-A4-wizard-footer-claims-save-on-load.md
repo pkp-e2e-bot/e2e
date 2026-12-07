@@ -10,7 +10,7 @@
   - 3.3: none (code; no autosaving wizard)
 - **Introduced** `pkp/ui-library#241` for `pkp/pkp-lib#7191` · [467034aa4](https://github.com/pkp/ui-library/commit/467034aa4171bca0c46fa9e0e4b8b8dcdaa7cee2) · 2022-10-31 · Alec Smecher (asmecher), PR author; commit by Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a4)
+- **Tracked in** spec U21 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -122,7 +122,7 @@ Reach:
 
 Start `lastSavedTimestamp` empty, and give the timer its own starting
 point
-([fix-a4.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/fix-a4.diff),
+([fix-a4.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/fix-a4.diff),
 which applies as pasted here):
 
 ```diff
@@ -186,7 +186,7 @@ after a change still saved at once.
 - No REST API, plugin hook or stored data changes. The diff applies
   unchanged to `stable-3_5_0` and `stable-3_4_0`.
 - The fix for cut saves while typing
-  ([U21 A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A18-wizard-saves-late-typing-cut.md))
+  ([U21 A18](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A18-wizard-saves-late-typing-cut.md))
   edits the same condition. Each diff applies on its own to today's
   code; that report gives the combined line for when both are taken.
 - The guard: the e2e scenario here, a **Planned** item in the spec (the
@@ -202,7 +202,7 @@ Small: a few lines in one ui-library file.
 ## Evidence
 
 - Kept script:
-  [shared/playwright/checks/issues/wizard-autosave-timer/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/walk.js)
+  [shared/playwright/checks/issues/wizard-autosave-timer/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/walk.js)
   (`MODE=footer` for the Steps, `MODE=neighbour` for the typed-Title
   reading), run as
   `MODE=footer PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/wizard-autosave-timer/walk.js`.

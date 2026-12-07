@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5866` for `pkp/pkp-lib#5865` · [4ababcd4c2](https://github.com/pkp/pkp-lib/commit/4ababcd4c2b2abedbbee5752c66e0316c04bda49) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03); a comment on `pkp/pkp-lib#7213` (closed, its fix covers adding only) raised the edit case, and no issue followed
-- **Tracked in** spec U12 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a9)
+- **Tracked in** spec U12 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ as the 3.1–3.2 form did. In lib/pkp
 `PKPAnnouncementController::edit()`, after the update succeeds, call
 the same `notifyUsers()` that `add()` calls, only when `sendEmail` is
 ticked
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-announcement-email-box-sends-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-announcement-email-box-sends-nothing/fix.diff)):
 
 ```diff
          $announcement = Announcement::find($announcement->id);
@@ -219,7 +219,7 @@ already calls, and its test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-announcement-email-box-sends-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-announcement-email-box-sends-nothing/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded with
   the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/edit-announcement-email-box-sends-nothing/walk.js`.

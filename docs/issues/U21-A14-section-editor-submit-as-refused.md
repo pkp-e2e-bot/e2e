@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11435` for `pkp/pkp-lib#10929` · [24e9ca169e](https://github.com/pkp/pkp-lib/commit/24e9ca169e39b8edcabaf8ce80f84ee37f117aac) · 2025-05-28 · Taslan A. Graham (taslangraham); backported to `stable-3_5_0` in `pkp/pkp-lib#11075`
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a14)
+- **Tracked in** spec U21 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a14)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ Reach:
   group gets no "Submit As" choice, so the page sends no role. The API
   finds no Manager or Author group of theirs and silently adds them to
   the Author group. That is a separate known problem (spec U21
-  [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a9)),
+  [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a9)),
   which comes from the same two lists disagreeing.
 
 ## Proposed fix
@@ -165,7 +165,7 @@ Reach:
 Make the page offer only the roles the API accepts, and keep the
 submission-stage filter `pkp/pkp-lib#10929` added. In
 `PKPSubmissionHandler::getSubmitUserGroups()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-submit-as-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-submit-as-refused/fix.diff)):
 
 ```diff
          $userGroups = $isAdmin
@@ -221,11 +221,11 @@ Small: one query in the shared handler, with its test.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-submit-as-refused/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-submit-as-refused/walk.js),
   with its helpers in `lib.js` beside it; the neighbour check (an editor
   with "Journal editor" ["Press editor", "Preprint Server manager"] and
   Author, submitting in the editorial role) is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-submit-as-refused/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-submit-as-refused/neighbour.js).
   On an install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/section-editor-submit-as-refused/walk.js`
 - The fix was tried with `walk.js` and `neighbour.js` on OJS and OMP

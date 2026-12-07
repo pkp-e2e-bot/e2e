@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Body Text" page)
 - **Introduced** `pkp/ui-library#874` for `pkp/pkp-lib#10419` · [29472114](https://github.com/pkp/ui-library/commit/294721140f349e051f3c16386041c9f3556c26e1) · 2026-04-14 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14) (its second symptom; the first is [U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md))
+- **Tracked in** spec U48 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14) (its second symptom; the first is [U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md))
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -30,7 +30,7 @@ leaves loses what was sent; sending the file again brings it back.
 
 - **Lost**: nothing by itself; the text stays in the editor until the
   page is left. Leaving does not warn
-  ([U48-A15-body-text-leaving-loses-text-unasked.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md)), so it is
+  ([U48-A15-body-text-leaving-loses-text-unasked.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md)), so it is
   then lost, but the file stays in its list and "Send to Text Editor"
   can be pressed again.
 - **Who**: editors and production staff using "Send to Text Editor" on
@@ -75,7 +75,7 @@ reload the editor is empty.
 
 **Observed:** "Unsaved Changes" already shows when the page opens (a
 fault of its own,
-[U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)). While the box
+[U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)). While the box
 reads "Uploading images…", the button turns to "Saved" and the badge
 disappears; then the text arrives and
 "Unsaved Changes" shows beside "Saved" until the button turns back to
@@ -138,7 +138,7 @@ Reach:
 Split the store from the confirmation: `storeDocument()` stores and
 updates the saved state, `saveDocument()` (the button) calls it and
 shows "Saved", and `handleFigureUpload()` calls `storeDocument()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-import-reads-saved-while-unsaved/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-import-reads-saved-while-unsaved/fix.diff)).
 
 Tried on OJS `main`: with the fix the same steps keep "Save" on the
 button throughout, the text arrives with "Unsaved Changes", and a reload
@@ -171,11 +171,11 @@ component, no data or API change.
 ## Evidence
 
 - Kept script:
-  [shared/playwright/checks/issues/body-text-import-reads-saved-while-unsaved/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-import-reads-saved-while-unsaved/walk.js)
+  [shared/playwright/checks/issues/body-text-import-reads-saved-while-unsaved/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-import-reads-saved-while-unsaved/walk.js)
   with the file it uploads (`u48r4-figure.docx`, beside it; any Word
   file with an image does) and the
   helpers in
-  [body-text-opens-with-unsaved-changes/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/lib.js),
+  [body-text-opens-with-unsaved-changes/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/lib.js),
   run on a freshly loaded dataset with
   `node bin/probe.js ojs shared/playwright/checks/issues/body-text-import-reads-saved-while-unsaved/walk.js`
   (`MODE=nb` runs the control). The panel states above are read every

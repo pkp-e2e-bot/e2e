@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [325751be21](https://github.com/pkp/pkp-lib/commit/325751be218d1d6fcb53bd929a37f373e07e363b) (2016-02-03)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a3)
+- **Tracked in** spec U08 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -144,21 +144,21 @@ Reach:
 - A separate matter, not part of this fault: an address whose issue or
   book does not exist also gives a signed-in user this page rather than
   a "not found" page; the book side has its own report,
-  [U69-A1-unknown-book-address-asks-sign-in.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U69-A1-unknown-book-address-asks-sign-in.md).
+  [U69-A1-unknown-book-address-asks-sign-in.md](https://github.com/pkp/e2e/blob/main/docs/issues/U69-A1-unknown-book-address-asks-sign-in.md).
 - Other pages that use `message.tpl` without a `pageTitle`, not covered
   here (checked in the code, pkp-lib and the three apps on `main`):
   `RegistrationHandler::activateUser()` for an account already
   activated; the two API-token messages of OJS's
   `ArticleHandler::authorize()`; and the PayPal payment method's error
   page in OJS and OMP, which has its own report,
-  [U52-A10-paypal-error-page-no-heading.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U52-A10-paypal-error-page-no-heading.md).
+  [U52-A10-paypal-error-page-no-heading.md](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A10-paypal-error-page-no-heading.md).
   Each names its page differently, so each is its own fix.
 
 ## Proposed fix
 
 Assign the page's name where the handler assigns its message. This is
 a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/access-denied-page-no-heading/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/access-denied-page-no-heading/fix.diff),
 one change in pkp-lib that covers the three apps.
 
 ```diff
@@ -235,7 +235,7 @@ involved.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/access-denied-page-no-heading/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/access-denied-page-no-heading/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/access-denied-page-no-heading/walk.js`.
   It records each page's answer, tab title, level-one headings,

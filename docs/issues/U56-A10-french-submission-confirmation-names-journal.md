@@ -10,7 +10,7 @@
   - 3.3: none (code; each app had its own French text)
 - **Introduced** `pkp/pkp-lib#7631`, `pkp/omp#1071` and `pkp/ops#240` for `pkp/pkp-lib#7265` · [5932e14acb](https://github.com/pkp/pkp-lib/commit/5932e14acb5bb7c8b532118717db8e4bf5978a41) · merged 2022-02-24 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U56 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#a10)
+- **Tracked in** spec U56 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -198,7 +198,7 @@ Reach:
   name "la revue" reach a press and a server the same way, among them
   the French list's "Demande d'évaluation" descriptions seen on the
   press. They are listed in
-  [U10-A11-french-masthead-order-text-names-journal.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A11-french-masthead-order-text-names-journal.md)
+  [U10-A11-french-masthead-order-text-names-journal.md](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A11-french-masthead-order-text-names-journal.md)
   (Evidence, "The 36 keys"), which leaves them to the translators.
   Read in the files.
 - Other OPS keys that override pkp-lib in English but are empty in
@@ -221,9 +221,9 @@ Two parts, recommended together.
 **1. The translations.** Make the shared French (Canada) texts neutral,
 as their English is, and give OPS its own French for the three keys it
 leaves empty
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-submission-confirmation-names-journal/fix.diff)
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-submission-confirmation-names-journal/fix.diff)
 against the OJS or OMP root,
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-submission-confirmation-names-journal/fix-ops.diff)
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-submission-confirmation-names-journal/fix-ops.diff)
 against the OPS root). In pkp-lib's `locale/fr_CA`:
 
 ```diff
@@ -287,7 +287,7 @@ Repo::emailTemplate()->dao->installEmailTemplateLocaleData(
 It rewrites only the stored defaults, which no manager edits: a
 manager's own text is stored apart and stays. It follows the upgrade
 step the U56 A2 report proposes for stored default names
-([pkp-e2e#865](https://github.com/jardakotesovec/pkp-e2e/issues/865)),
+([pkp-e2e#865](https://github.com/pkp/e2e/issues/865)),
 uses the method an install and `Locale::installLocale()` use, and is
 listed in both upgrade blocks as `I13128_FixEmailUrlLinks` is. It has
 to ship in the same release as the corrected translations, since it
@@ -324,7 +324,7 @@ existing site.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/french-submission-confirmation-names-journal/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-submission-confirmation-names-journal/walk.js)
+  [`shared/playwright/checks/issues/french-submission-confirmation-names-journal/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-submission-confirmation-names-journal/walk.js)
   (helpers in its `lib.js`) takes the Steps on OJS, OMP and OPS:
   `node bin/probe.js all shared/playwright/checks/issues/french-submission-confirmation-names-journal/walk.js`
   in pkp-e2e's harness (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5;

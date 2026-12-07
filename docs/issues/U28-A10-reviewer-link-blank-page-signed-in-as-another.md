@@ -11,7 +11,7 @@
   - 3.3: none (code; the link opens the review page's own refusal)
 - **Introduced** `pkp/pkp-lib#10013` for `pkp/pkp-lib#9887` · [011ebb8c2e](https://github.com/pkp/pkp-lib/commit/011ebb8c2ea29a01729e1420723cb39fd70180b2) · 2024-06-04 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#12807` (open; fix in PR `pkp/pkp-lib#13272` for `stable-3_5_0`, not yet merged, none yet for `main`)
-- **Tracked in** spec U28 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a10)
+- **Tracked in** spec U28 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -158,7 +158,7 @@ bring it to `main` as well. It gives the refusal its own exception class,
 "Invitation Unavailable": the heading "You are signed in as a different
 user", a sentence, and a "Sign out and continue" link that signs the
 browser out and returns to the same invitation link.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-blank-page-signed-in-as-another/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-blank-page-signed-in-as-another/fix.diff)
 is that PR cut against `main`. Nothing differs from the PR but the
 place of its `locale/en/invitation.po` hunk, which is anchored to the
 end of `main`'s file.
@@ -220,7 +220,7 @@ few lines in one place.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-blank-page-signed-in-as-another/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-blank-page-signed-in-as-another/walk.js)
   takes steps 1–6 on OJS and OMP, on an install freshly loaded from the
   default dataset, and reads each pasted link's HTTP status, page text
   and the server log lines written during the request (with

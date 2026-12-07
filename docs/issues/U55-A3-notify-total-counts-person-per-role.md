@@ -10,13 +10,13 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6374` and `pkp/ui-library#129` for `pkp/pkp-lib#4017` · [eda42e5626](https://github.com/pkp/ui-library/commit/eda42e56265399f875ff64353a9a159bee6630a1) · 2020-11-25 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#12548` (open), covering the double count, reported on 3.3; this report adds the left-out copy, steps on today's code and a tried fix
-- **Tracked in** spec U55 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a3)
+- **Tracked in** spec U55 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a3)
 - **Checked** main and 3.5 on 2026-10-14, 3.4 and 3.3 on 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 Update 2026-10-14: ticking "Copy" and then unticking it before "Save"
 still sends the manager a copy; that is a separate fault, spec U55
-[A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a5), with its own report to come. The
+[A5](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a5), with its own report to come. The
 Steps were walked again on `main` and 3.5 with the same result.
 
 ## Summary
@@ -140,7 +140,7 @@ Reach:
 
 Let the server that picks the recipients also give the number. This is
 the first of the options `pkp/pkp-lib#12548` lists.
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/fix.diff)):
 
 - `PKPEmailController`: move the parameter parsing, the allowed-roles
   check and the recipient query of `create()` into three methods
@@ -212,11 +212,11 @@ current role does not have access to this operation.").
 **What goes with it**
 
 - Overlap: [Users & Roles › "Notify": no field is marked required, and
-  an empty form asks to email "0 users"](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A2-notify-required-fields-unchecked.md)
+  an empty form asks to email "0 users"](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A2-notify-required-fields-unchecked.md)
   changes the same `nextPage()` and `PKPNotifyUsersForm`: it adds a
   `validate()` call before the window opens. Merged, `nextPage()`
   validates, then asks for the count, then opens the window.
-- Overlap: spec U55 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a5): "Copy"
+- Overlap: spec U55 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a5): "Copy"
   ticked and then unticked before "Save" still sends the manager a
   copy, because the form posts `copy=false` and the `(bool) $val` cast
   on `copy` in `create()` reads it as true. This fix moves that cast
@@ -254,9 +254,9 @@ Medium: two repositories, pkp-lib and ui-library, and a new API route.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/lib.js).
   It takes the Steps on OJS, OMP and OPS on an install loaded from PKP's
   default test dataset, and is run from the pkp-e2e repo:
   `node bin/probe.js all shared/playwright/checks/issues/notify-total-counts-person-per-role/walk.js`
@@ -277,7 +277,7 @@ Medium: two repositories, pkp-lib and ui-library, and a new API route.
   [17, 19] at step 3, 40 [34, 38] at steps 4 to 6, and 21 [18, 20]
   emails, one to each address. On 3.5, the Site Settings save in step 1
   logs the PHP warning that
-  [U60-A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U60-A3-site-settings-save-logs-redirect-warning.md)
+  [U60-A3](https://github.com/pkp/e2e/blob/main/docs/issues/U60-A3-site-settings-save-logs-redirect-warning.md)
   covers, which has nothing to do with this fault.
 - Branch tips:
   - main (2026-10-14): OJS 9f18cd1d46 (pkp-lib 266505ecd8); OMP
@@ -318,6 +318,6 @@ Medium: two repositories, pkp-lib and ui-library, and a new API route.
   `pkp/pkp-lib#13184` (closed) fixed the per-role counts and left the
   double count to that issue.
 - "Copy" ticked and then unticked: spec U55
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a5), walked on OJS, OMP and OPS on
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a5), walked on OJS, OMP and OPS on
   2026-10-13 (the manager got a copy). Not walked with this report's fix
   applied.

@@ -13,7 +13,7 @@
   - OpenSearch driver: `pkp/ojs#5267`, `pkp/omp#2208`, `pkp/ops#1179` for `pkp/pkp-lib#8920` · [13bd3b2eaa](https://github.com/pkp/ojs/commit/13bd3b2eaa5a942c05f9f0a57b1cdeab4636ce24), [40eb4dcd6d](https://github.com/pkp/omp/commit/40eb4dcd6dcd428d90c56d1e81c55c16abbc7309), [9f920948da](https://github.com/pkp/ops/commit/9f920948da7d3df26012733f7a25d576d51bfdc6) · 2026-01-22 · Alec Smecher (asmecher)
   - OPS on 3.4 and 3.5: `pkp/ops#146` for `pkp/pkp-lib#6091` · [5a4d5f4a61](https://github.com/pkp/ops/commit/5a4d5f4a61ec2b739155872f7e42b295a88b3891) · 2021-04-16 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U15 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#omp1), [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#ops3), [OJS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#ojs4)
+- **Tracked in** spec U15 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#omp1), [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#ops3), [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#ojs4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -203,9 +203,9 @@ copy:
 ```
 
 The full diffs, one per app:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/fix-ops.diff).
 
 The tool's usage line still offers the path, and the filter still reads
 a context, so the per-context rebuild stays; the fix makes it one in
@@ -269,9 +269,9 @@ repair, tried on the database driver.
 
 - Kept script that takes the Steps on an install loaded from PKP's
   default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/walk.js),
   helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/lib.js):
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/lib.js):
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/search-rebuild-by-path-empties-other-contexts/walk.js`
   after `npm run fleet-prep -- --feature issues --dataset 1 --reset`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5; `nb` as the last

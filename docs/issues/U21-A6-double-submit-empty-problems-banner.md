@@ -10,7 +10,7 @@
   - 3.3: none (code; no Review check in the older wizard)
 - **Introduced** `pkp/pkp-lib#8495` for `pkp/pkp-lib#7191` · [e79fc21e20](https://github.com/pkp/pkp-lib/commit/e79fc21e20f7c47c194d87e25b23897bbc036e77) · 2022-10-18 · Nate Wright (NateWr), in a PR opened by Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a6)
+- **Tracked in** spec U21 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a6)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -74,7 +74,7 @@ Submitting twice:
    enabled. On OPS `main` this tab's "Review" also says "No files have
    been uploaded for this submission." although the PDF is there, a
    known fault of a reopened preprint draft
-   ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md));
+   ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md));
    it does not block "Submit".
 7. In the first tab press "Submit", then "Submit" in the confirmation.
    "Submission complete" appears.
@@ -151,7 +151,7 @@ Reach:
 - The wizard's "Cancel": `cancelSubmission()` stores a refusal the same
   way. An author's refused cancel answers `{"error": "You do not have
   permission to delete this submission."}`
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md)),
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md)),
   which raises the empty banner when the author is on "Review". Checked
   in the code.
 - A plugin adding an error on the `Submission::validateSubmit` hook
@@ -163,7 +163,7 @@ Show the errors about the submission as a whole in the Review banner,
 and keep the generic sentence for when something below is flagged.
 Field errors are always arrays or locale-keyed objects; these errors are
 plain strings, so the wizard can tell them apart
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/fix.diff),
 the same diff):
 
 ```diff
@@ -248,13 +248,13 @@ a submodule update in each app.
 ## Evidence
 
 - Kept scripts, run on an install loaded from the default dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/walk.js)
   (submitting twice),
-  [section-closed.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/section-closed.js)
+  [section-closed.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/section-closed.js)
   and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/neighbour.js)
   (a draft without a file), helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/lib.js):
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/double-submit-empty-problems-banner/lib.js):
   `node bin/probe.js all shared/playwright/checks/issues/double-submit-empty-problems-banner/walk.js`.
 - Tips walked: OJS `main` 4408b94def (pkp-lib f5bd392a69, ui-library
   64d67363), OMP `main` 3b0ecf794c and OPS `main` c8af945bb7 (pkp-lib

@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** issues: `pkp/ojs#3162` for `pkp/pkp-lib#7129` · [88aaa6b49f](https://github.com/pkp/ojs/commit/88aaa6b49f818e53145bc0cfa5068542a7b2e1e7) · 2021-07-14 (merged 2021-08-31) · Erik Hanson (ewhanson); files: `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 (merged 2020-11-13) · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [OJS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#ojs3), [OMP5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp5)
+- **Tracked in** spec U44 [OJS3](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#ojs3), [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,9 +160,9 @@ Reach:
 Declare `pub-id::publisher-id` in the two schemas, in the same shape as
 `publication.json` (a nullable string), so the repositories store and
 read it like every other object the tab serves
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/fix-ojs.diff)
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/fix-ojs.diff)
 for an OJS checkout, both files;
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/fix-omp.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/fix-omp.diff),
 the pkp-lib file alone):
 
 ```diff
@@ -232,7 +232,7 @@ adding a REST API property, plus the test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/issue-and-press-file-publisher-id-never-kept/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

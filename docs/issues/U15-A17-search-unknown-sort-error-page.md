@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12199` for `pkp/pkp-lib#8920` · [d6a9c82dbf](https://github.com/pkp/pkp-lib/commit/d6a9c82dbfe10cee6f2126501e2bb4c2616d7783) · 2026-01-13 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-07)
-- **Tracked in** spec U15 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a17)
+- **Tracked in** spec U15 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a17)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
   and the engine accepts only one ("Only a single order condition is
   accepted by DatabaseEngine!") (code). That failure has a cause of its
   own. The fix proposed in
-  [pkp-e2e#597](https://github.com/jardakotesovec/pkp-e2e/issues/597)
+  [pkp-e2e#597](https://github.com/pkp/e2e/issues/597)
   (a category's "Order of articles" ignored) cures it by letting the
   engine take several orders.
 - The OpenSearch driver (`OpenSearchEngine::buildQuery()`) also throws on
@@ -137,7 +137,7 @@ Reach:
   log line only; the page fails either way.
 - The date sort `main` does know, `datePublished`, fails on PostgreSQL
   for a reason of its own:
-  [pkp-e2e#718](https://github.com/jardakotesovec/pkp-e2e/issues/718).
+  [pkp-e2e#718](https://github.com/pkp/e2e/issues/718).
   This fix leaves it alone.
 
 ## Proposed fix
@@ -145,7 +145,7 @@ Reach:
 Proposed: let `builderFromRequest()` pass on only the sorts the search
 engines support, and ignore any other value, as 3.5 did and as the REST
 API's controllers do with their `orderBy` parameter
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-unknown-sort-error-page/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-unknown-sort-error-page/fix.diff),
 paths from the app root, the same for the three apps):
 
 ```diff
@@ -205,7 +205,7 @@ controllers' pattern, with no change to the API or to stored data.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-unknown-sort-error-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-unknown-sort-error-page/walk.js)
   takes the Steps as a visitor on OJS, OMP and OPS and records each
   address's status, what it lists and the server log's error lines.
   `NB=1` runs the side check alone. Run it from the pkp-e2e repo on an

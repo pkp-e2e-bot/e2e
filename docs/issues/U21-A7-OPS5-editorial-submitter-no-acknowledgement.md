@@ -10,7 +10,7 @@
   - 3.3: none (code; the confirmation goes to whoever submits)
 - **Introduced** `pkp/pkp-lib#8495` for `pkp/pkp-lib#7191` · [e79fc21e20](https://github.com/pkp/pkp-lib/commit/e79fc21e20f7c47c194d87e25b23897bbc036e77) · 2022-10-18 · Nate Wright (NateWr), in a PR opened by Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#11723` (open): co-authors' emails show a blank submitter name, another symptom of the same cause
-- **Tracked in** U21 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a7), [OPS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#ops5)
+- **Tracked in** U21 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a7), [OPS5](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -45,7 +45,7 @@ copies are lost as well.
   in "Submit As", which preselects the first role it lists. The code does
   not fix that order; for a section editor who is also an author, the
   editorial role comes first on the default dataset
-  ([U21-A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A14-section-editor-submit-as-refused.md)).
+  ([U21-A14](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A14-section-editor-submit-as-refused.md)).
 - **Way round**: none.
 
 Low: a confirmation is silently not sent, but only to editorial-role
@@ -154,7 +154,7 @@ Add the user who started the submission to the recipients in the shared
 listener. That user holds the submission's first stage assignment, which
 `add()` makes in the group chosen in "Submit As" before any other
 assignment exists
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/fix.diff)):
 
 ```diff
 +        // The user who started the submission holds its first stage assignment, which
@@ -206,7 +206,7 @@ the fix in:
   the OPS choice of version the listener already has.
 - Leave the recipients and correct only the completion screen: that is a
   separate fault, reported in
-  [U21-A7-completion-screen-claims-unsent-confirmation.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A7-completion-screen-claims-unsent-confirmation.md),
+  [U21-A7-completion-screen-claims-unsent-confirmation.md](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A7-completion-screen-claims-unsent-confirmation.md),
   and on its own it leaves the email unsent.
 
 **What goes with it**:
@@ -224,15 +224,15 @@ Small: a few lines in one shared listener, and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/lib.js)),
   run on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/walk.js`.
   The checks of nearby cases are
-  [neighbour-draft.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/neighbour-draft.js)
+  [neighbour-draft.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/neighbour-draft.js)
   (the manager-finished draft) and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/neighbour.js)
   (confirmations off). They were walked with the diff applied to each app
   root and without it.
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, PostgreSQL, PKP

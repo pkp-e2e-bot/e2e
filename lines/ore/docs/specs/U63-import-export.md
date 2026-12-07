@@ -3051,7 +3051,7 @@ page itself loads into its "Import/Export" and "Permissions" tabs
 `application/json` by design; live-probed 2026-10-01, three apps, two
 runs, as the Journal Manager (a Section Editor gets the access-denied
 page at each).
-Issue report: [pkp-e2e#255](https://github.com/jardakotesovec/pkp-e2e/issues/255) ([docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md](../../../../docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md)).
+Issue report: [pkp-e2e#255](https://github.com/pkp/e2e/issues/255) ([docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md](../../../../docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — `UserXmlPKPUserFilter::importUserPasswordValidation()` adds
@@ -3059,7 +3059,7 @@ Issue report: [pkp-e2e#255](https://github.com/jardakotesovec/pkp-e2e/issues/255
 skip the user; `parseUser()` goes on to `Repo::user()->add()` and the
 role rows. Live-probed 2026-09-27, OJS and OMP (notes td13, l): 3
 and 5 characters and an empty `<value>`; a reset was not driven.
-Issue report: [pkp-e2e#263](https://github.com/jardakotesovec/pkp-e2e/issues/263) ([docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md](../../../../docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md)).
+Issue report: [pkp-e2e#263](https://github.com/pkp/e2e/issues/263) ([docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md](../../../../docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — `APP\submission\DAO::getExportable()` with
@@ -3143,7 +3143,7 @@ Issue report: pkp-e2e#264, closed at the merge (the report and its walk deleted;
 **f-a6** — Live-probed 2026-09-27, three apps (note e): the "Upload
 File" button carries `tabindex="-1"`, and Tab from the tab strip lands
 first on "Import".
-Issue report: [pkp-e2e#265](https://github.com/jardakotesovec/pkp-e2e/issues/265) ([docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md](../../../../docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md)).
+Issue report: [pkp-e2e#265](https://github.com/pkp/e2e/issues/265) ([docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md](../../../../docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — The results tab's content is loaded by its tab's own
@@ -3151,7 +3151,7 @@ request, `…/import?temporaryFileId=…`, which runs again whenever the
 tab is chosen (note f). Live-probed 2026-09-27, three apps: two presses
 and one click on each tab left four copies (OJS numbers 802–805, OMP
 662–665).
-Issue report: [pkp-e2e#266](https://github.com/jardakotesovec/pkp-e2e/issues/266) ([docs/issues/U63-A7-returning-to-import-results-imports-again.md](../../../../docs/issues/U63-A7-returning-to-import-results-imports-again.md)).
+Issue report: [pkp-e2e#266](https://github.com/pkp/e2e/issues/266) ([docs/issues/U63-A7-returning-to-import-results-imports-again.md](../../../../docs/issues/U63-A7-returning-to-import-results-imports-again.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Live-probed 2026-09-27, three apps (note f): a submitted
@@ -3162,8 +3162,8 @@ re-imported unchanged. The lines come from the native filters'
 country, so a round trip of seeded submissions shows no country line;
 that line belongs to a contributor without a country (Rule 12, note
 f), not to the round trip.
-Issue report: [pkp-e2e#267](https://github.com/jardakotesovec/pkp-e2e/issues/267) ([docs/issues/U63-A8-native-import-article-without-issue-lists-error.md](../../../../docs/issues/U63-A8-native-import-article-without-issue-lists-error.md)).
-Issue report: [pkp-e2e#268](https://github.com/jardakotesovec/pkp-e2e/issues/268) ([docs/issues/U63-A8-native-import-other-context-resets-contributor-roles.md](../../../../docs/issues/U63-A8-native-import-other-context-resets-contributor-roles.md)).
+Issue report: [pkp-e2e#267](https://github.com/pkp/e2e/issues/267) ([docs/issues/U63-A8-native-import-article-without-issue-lists-error.md](../../../../docs/issues/U63-A8-native-import-article-without-issue-lists-error.md)).
+Issue report: [pkp-e2e#268](https://github.com/pkp/e2e/issues/268) ([docs/issues/U63-A8-native-import-other-context-resets-contributor-roles.md](../../../../docs/issues/U63-A8-native-import-other-context-resets-contributor-roles.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — OJS `NativeXmlPublicationFilter` adds `unknownSection` and
@@ -3176,14 +3176,14 @@ Submission 0 Assign Editor View" (OPS "521 Production 0 View"); its
 "TypeError: Cannot read properties of undefined (reading
 'authorsStringShort')"; the export tab kept only "Select All" and its
 button, with "…(reading 'fullTitle')".
-Issue report: [pkp-e2e#269](https://github.com/jardakotesovec/pkp-e2e/issues/269) ([docs/issues/U63-A9-unknown-section-import-broken-submission.md](../../../../docs/issues/U63-A9-unknown-section-import-broken-submission.md)).
+Issue report: [pkp-e2e#269](https://github.com/pkp/e2e/issues/269) ([docs/issues/U63-A9-unknown-section-import-broken-submission.md](../../../../docs/issues/U63-A9-unknown-section-import-broken-submission.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note g. Live-probed 2026-09-27, three apps: with
 Submission, Review and Production pressed the published submission was
 absent, and present once cleared; on OPS "Production" listed three
 submissions, not the published one.
-Issue report: [pkp-e2e#256](https://github.com/jardakotesovec/pkp-e2e/issues/256) ([docs/issues/U63-A10-export-list-stages-skip-published.md](../../../../docs/issues/U63-A10-export-list-stages-skip-published.md)).
+Issue report: [pkp-e2e#256](https://github.com/pkp/e2e/issues/256) ([docs/issues/U63-A10-export-list-stages-skip-published.md](../../../../docs/issues/U63-A10-export-list-stages-skip-published.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — `ImportExportPage.vue::toggleSelectAll()` selects the
@@ -3191,21 +3191,21 @@ loaded page and compares with `itemsMax` (note g). Live-probed
 2026-09-27, three apps, 101 submissions: 100 ticked, the label "Select
 All" after both presses; "Paged item 100" ticked on page 1 and "Paged
 item 001" on page 2 gave a file holding "Paged item 001" only.
-Issue report: [pkp-e2e#257](https://github.com/jardakotesovec/pkp-e2e/issues/257) ([docs/issues/U63-A11-export-list-selection-stops-at-page.md](../../../../docs/issues/U63-A11-export-list-selection-stops-at-page.md)).
+Issue report: [pkp-e2e#257](https://github.com/pkp/e2e/issues/257) ([docs/issues/U63-A11-export-list-selection-stops-at-page.md](../../../../docs/issues/U63-A11-export-list-selection-stops-at-page.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Live-probed 2026-09-27 (notes h, i): `GET
 …/NativeImportExportPlugin/exportSubmissions?selectedSubmissions=`
 answered 500 on all three apps, `GET …/exportIssues?selectedIssues=`
 on OJS.
-Issue report: [pkp-e2e#258](https://github.com/jardakotesovec/pkp-e2e/issues/258) ([docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md](../../../../docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md)).
+Issue report: [pkp-e2e#258](https://github.com/pkp/e2e/issues/258) ([docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md](../../../../docs/issues/U63-A12-native-export-nothing-ticked-empty-tab.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Live-probed 2026-09-27, OJS and OMP (note k): `GET
 …/UserImportExportPlugin/import?temporaryFileId=…` answered 500 for
 each of the four files (the format check throws instead of reaching the
 `validationErrors` branch); no account was created.
-Issue report: [pkp-e2e#259](https://github.com/jardakotesovec/pkp-e2e/issues/259) ([docs/issues/U63-A13-users-import-unreadable-file-empty-results.md](../../../../docs/issues/U63-A13-users-import-unreadable-file-empty-results.md)).
+Issue report: [pkp-e2e#259](https://github.com/pkp/e2e/issues/259) ([docs/issues/U63-A13-users-import-unreadable-file-empty-results.md](../../../../docs/issues/U63-A13-users-import-unreadable-file-empty-results.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Live-probed 2026-09-27, OJS and OMP, once each (note m):
@@ -3227,7 +3227,7 @@ two runs each (the branch below PHP 8.4, where every exported password
 gets the line, A16): the four accounts of scenario 6's move and two
 seeded accounts of a second move each got the line, no email and no
 must-change flag, and moss signed in to B with its own password.
-Issue report: [pkp-e2e#263](https://github.com/jardakotesovec/pkp-e2e/issues/263) ([docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md](../../../../docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md)).
+Issue report: [pkp-e2e#263](https://github.com/pkp/e2e/issues/263) ([docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md](../../../../docs/issues/U63-A4-A15-users-import-refused-password-creates-account.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — Note l: `password_needs_rehash()` is called without a cost,
@@ -3253,7 +3253,7 @@ row-4 line of 2026-09-27 is the PHP 8.4 branch. Live-probed again
 both hashes; in a move, seeded accounts that had never signed in
 (stored at a lower cost than 12) got the line beside the signed-in
 ones, so every account of the file did (Rule 28).
-Issue report: [pkp-e2e#260](https://github.com/jardakotesovec/pkp-e2e/issues/260) ([docs/issues/U63-A16-users-import-resets-passwords-below-php84.md](../../../../docs/issues/U63-A16-users-import-resets-passwords-below-php84.md)).
+Issue report: [pkp-e2e#260](https://github.com/pkp/e2e/issues/260) ([docs/issues/U63-A16-users-import-resets-passwords-below-php84.md](../../../../docs/issues/U63-A16-users-import-resets-passwords-below-php84.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — `PKPToolsHandler::importexport()` (note w) hands the
@@ -3274,7 +3274,7 @@ with `zend.assertions` on. Under PHP's production default
 would likely answer an empty page with 200 (not driven). The issue
 report's fix answers 404 at both addresses (tried 2026-10-01, three
 apps).
-Issue report: [pkp-e2e#255](https://github.com/jardakotesovec/pkp-e2e/issues/255) ([docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md](../../../../docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md)).
+Issue report: [pkp-e2e#255](https://github.com/pkp/e2e/issues/255) ([docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md](../../../../docs/issues/U63-A1-A19-tool-address-without-tool-raw-text.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — `PKPPublicationNativeXmlFilter::addMetadata()` writes
@@ -3294,7 +3294,7 @@ Literature"" (OJS r1), the copy's workflow header the same, its
 "Prefix" "The" and stored title "The Signalling …". Control: "Okapi
 forest census", no prefix, came back unchanged. Not traced to a
 commit; the same on 3.5.
-Issue report: [pkp-e2e#261](https://github.com/jardakotesovec/pkp-e2e/issues/261) ([docs/issues/U63-A20-native-import-doubles-title-prefix.md](../../../../docs/issues/U63-A20-native-import-doubles-title-prefix.md)).
+Issue report: [pkp-e2e#261](https://github.com/pkp/e2e/issues/261) ([docs/issues/U63-A20-native-import-doubles-title-prefix.md](../../../../docs/issues/U63-A20-native-import-doubles-title-prefix.md)).
 
 <a id="fn-f-a21"></a>
 **f-a21** — Note l. `UserXmlPKPUserFilter::parseUser()` sets the
@@ -3312,7 +3312,7 @@ SQLSTATE[23502]: Not null violation: 7 ERROR: null value in column
 "date_registered" of relation "users" violates not-null constraint".
 Control: the same three users each with `<date_registered>`: 200, the
 success sentence, three accounts.
-Issue report: [pkp-e2e#262](https://github.com/jardakotesovec/pkp-e2e/issues/262) ([docs/issues/U63-A21-users-import-stops-at-user-without-registration-date.md](../../../../docs/issues/U63-A21-users-import-stops-at-user-without-registration-date.md)).
+Issue report: [pkp-e2e#262](https://github.com/pkp/e2e/issues/262) ([docs/issues/U63-A21-users-import-stops-at-user-without-registration-date.md](../../../../docs/issues/U63-A21-users-import-stops-at-user-without-registration-date.md)).
 
 <a id="fn-f-a22"></a>
 **f-a22** — Note m (the users Collector's default status). Live-probed
@@ -3359,7 +3359,7 @@ that writes one. PostgreSQL; MySQL not checked. Kept script:
 `shared/playwright/checks/sync/pkp-lib-13412/legacy-reimport.js`, with
 the fix tried beside it (`fix.diff`), both deleted with the report on
 2026-12-07 (git keeps them). Issue report:
-[pkp-e2e#1141](https://github.com/jardakotesovec/pkp-e2e/issues/1141),
+[pkp-e2e#1141](https://github.com/pkp/e2e/issues/1141),
 closed 2026-12-07, risk accepted. Code read on `main` (lib/pkp `bd4dfe1672`):
 `PKPUserUserXmlFilter` writes each row's `date_start` and `date_end` as
 stored, and `UserXmlPKPUserFilter::parseUser()` refuses a start not
@@ -3383,7 +3383,7 @@ Kept script:
 `shared/playwright/checks/issues/export-list-selection-stops-at-page/many.js`.
 The A11 issue report names this a separate fault and leaves it out
 ([docs/issues/U63-A11-export-list-selection-stops-at-page.md](../../../../docs/issues/U63-A11-export-list-selection-stops-at-page.md), Evidence).
-Issue report: [pkp-e2e#919](https://github.com/jardakotesovec/pkp-e2e/issues/919) ([docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md](../../../../docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md)).
+Issue report: [pkp-e2e#919](https://github.com/pkp/e2e/issues/919) ([docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md](../../../../docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md)).
 
 <a id="fn-f-a25"></a>
 **f-a25** — The page hands PHP's `upload_max_filesize`
@@ -3425,7 +3425,7 @@ and "Status", no "Issue" column, and its rows link only "Author; Title"
 from the "Articles" list only. Set back to "No", the same journal's
 "Articles" list has "Issue" again; on a journal without versioning the
 issue's name opens the window headed "DOI Plugin Settings".
-Issue report: [pkp-e2e#270](https://github.com/jardakotesovec/pkp-e2e/issues/270) ([docs/issues/U63-OJS1-doaj-issue-window-wrong-heading.md](../../../../docs/issues/U63-OJS1-doaj-issue-window-wrong-heading.md)).
+Issue report: [pkp-e2e#270](https://github.com/pkp/e2e/issues/270) ([docs/issues/U63-OJS1-doaj-issue-window-wrong-heading.md](../../../../docs/issues/U63-OJS1-doaj-issue-window-wrong-heading.md)).
 
 <a id="fn-f-ojs2"></a>
 **f-ojs2** — The tool is registered by the enabled generic plugin
@@ -3433,7 +3433,7 @@ Issue report: [pkp-e2e#270](https://github.com/jardakotesovec/pkp-e2e/issues/270
 Live-probed 2026-09-27 (note o): the row in two runs; its
 "Import/Export Data" opened the raw text once, at the same address
 note td2 saw answer it.
-Issue report: [pkp-e2e#272](https://github.com/jardakotesovec/pkp-e2e/issues/272) ([docs/issues/U63-OJS2-doaj-tool-stays-on-plugins-list-when-off.md](../../../../docs/issues/U63-OJS2-doaj-tool-stays-on-plugins-list-when-off.md)).
+Issue report: [pkp-e2e#272](https://github.com/pkp/e2e/issues/272) ([docs/issues/U63-OJS2-doaj-tool-stays-on-plugins-list-when-off.md](../../../../docs/issues/U63-OJS2-doaj-tool-stays-on-plugins-list-when-off.md)).
 
 <a id="fn-f-ojs3"></a>
 **f-ojs3** — Note n (`??` keeps a saved empty string). Live-probed
@@ -3463,11 +3463,11 @@ article ticked, three times each per run, 12 of 12 presses answered
 the log each time "DOMDocument::validate(…PubMed.dtd): Failed to open
 stream: Connection refused", "Filter output validation failed" and
 "Uncaught Exception: Could not convert selected objects.".
-Issue report: [pkp-e2e#274](https://github.com/jardakotesovec/pkp-e2e/issues/274) ([docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md](../../../../docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md)).
+Issue report: [pkp-e2e#274](https://github.com/pkp/e2e/issues/274) ([docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md](../../../../docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md)).
 
 <a id="fn-f-ojs5"></a>
 **f-ojs5** — Note p. Live-probed 2026-09-27 on both Settings tabs.
-Issue report: [pkp-e2e#275](https://github.com/jardakotesovec/pkp-e2e/issues/275) ([docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md](../../../../docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md)).
+Issue report: [pkp-e2e#275](https://github.com/pkp/e2e/issues/275) ([docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md](../../../../docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md)).
 
 <a id="fn-f-ojs6"></a>
 **f-ojs6** — Note q. Live-probed 2026-09-27 on the test installs,
@@ -3481,14 +3481,14 @@ default test dataset), the "Authors" box matches only the whole "Given
 Family" name, in its stored case ("Alan Mwandenga" lists the article,
 "alan mwandenga" answers "No Items"): 3.5's author `LIKE` has no `%`
 wildcards, which main added with pkp/pkp-lib#11589.
-Issue report: [pkp-e2e#276](https://github.com/jardakotesovec/pkp-e2e/issues/276) ([docs/issues/U63-OJS6-doaj-search-matches-letter-case.md](../../../../docs/issues/U63-OJS6-doaj-search-matches-letter-case.md)).
+Issue report: [pkp-e2e#276](https://github.com/pkp/e2e/issues/276) ([docs/issues/U63-OJS6-doaj-search-matches-letter-case.md](../../../../docs/issues/U63-OJS6-doaj-search-matches-letter-case.md)).
 
 <a id="fn-f-ojs7"></a>
 **f-ojs7** — Note r (`doajArticles.xsd` imports its language list from
 www.doaj.org). Live-probed 2026-09-27: `POST
 …/DOAJExportPlugin/exportSubmissions` answered 500 twice, for journals
 with and without an ISSN.
-Issue report: [pkp-e2e#274](https://github.com/jardakotesovec/pkp-e2e/issues/274) ([docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md](../../../../docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md)).
+Issue report: [pkp-e2e#274](https://github.com/pkp/e2e/issues/274) ([docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md](../../../../docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md)).
 
 <a id="fn-f-ojs8"></a>
 **f-ojs8** — Notes r, u. Live-probed 2026-09-27: "Register" posted
@@ -3497,7 +3497,7 @@ with the box ticked returned "Articles submitted successfully" and
 
 <a id="fn-f-ojs9"></a>
 **f-ojs9** — Live-probed 2026-09-27: note u.
-Issue report: [pkp-e2e#277](https://github.com/jardakotesovec/pkp-e2e/issues/277) ([docs/issues/U63-OJS9-doaj-deposit-unreachable-stays-submitted.md](../../../../docs/issues/U63-OJS9-doaj-deposit-unreachable-stays-submitted.md)).
+Issue report: [pkp-e2e#277](https://github.com/pkp/e2e/issues/277) ([docs/issues/U63-OJS9-doaj-deposit-unreachable-stays-submitted.md](../../../../docs/issues/U63-OJS9-doaj-deposit-unreachable-stays-submitted.md)).
 
 <a id="fn-f-ojs10"></a>
 **f-ojs10** — Note i (`ExportableIssuesListGridHandler::loadData()`, no
@@ -3515,7 +3515,7 @@ listed them in the order they were created ("Vol. 8 No. 2 (2006)",
 creation nor any column's order ("Vol. 21 No. 3 (2005)", "Vol. 28 No.
 1 (2016)", "Vol. 5 No. 2 (1997)" …). OJS stable-3_5_0, two runs: the
 same, `loadData()` identical there.
-Issue report: [pkp-e2e#271](https://github.com/jardakotesovec/pkp-e2e/issues/271) ([docs/issues/U63-OJS10-export-issues-list-no-order.md](../../../../docs/issues/U63-OJS10-export-issues-list-no-order.md)).
+Issue report: [pkp-e2e#271](https://github.com/pkp/e2e/issues/271) ([docs/issues/U63-OJS10-export-issues-list-no-order.md](../../../../docs/issues/U63-OJS10-export-issues-list-no-order.md)).
 
 <a id="fn-f-ojs11"></a>
 **f-ojs11** — `DOAJInfoSender` deposits `getAllDepositableArticles()`
@@ -3562,7 +3562,7 @@ the managers where the other rows offer "Import/Export Data".
 Live-probed 2026-09-27 (note td4): `GET
 …/management/importexport/plugin/CSVImportExportPlugin` answered 500
 with a blank page (the missing `templates/index.tpl`).
-Issue report: [pkp-e2e#278](https://github.com/jardakotesovec/pkp-e2e/issues/278) ([docs/issues/U63-OMP1-command-line-tool-link-blank-page.md](../../../../docs/issues/U63-OMP1-command-line-tool-link-blank-page.md)).
+Issue report: [pkp-e2e#278](https://github.com/pkp/e2e/issues/278) ([docs/issues/U63-OMP1-command-line-tool-link-blank-page.md](../../../../docs/issues/U63-OMP1-command-line-tool-link-blank-page.md)).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — Note j (omp `1f666119c`, 2016-04-04, "optional ONIX
@@ -3599,7 +3599,7 @@ without publishing its version ("Status: Unscheduled"), and on main
 "Published" lists only the "Done" stage that publishing a version
 moves a submission to; 3.5 counts it. The report leaves this to the
 same change (its "What goes with it").
-Issue report: [pkp-e2e#279](https://github.com/jardakotesovec/pkp-e2e/issues/279) ([docs/issues/U63-OMP4-command-line-csv-import-empty-submission.md](../../../../docs/issues/U63-OMP4-command-line-csv-import-empty-submission.md)).
+Issue report: [pkp-e2e#279](https://github.com/pkp/e2e/issues/279) ([docs/issues/U63-OMP4-command-line-csv-import-empty-submission.md](../../../../docs/issues/U63-OMP4-command-line-csv-import-empty-submission.md)).
 
 <a id="fn-f-omp5"></a>
 **f-omp5** — OMP's export writes a `<sequence>` element inside each

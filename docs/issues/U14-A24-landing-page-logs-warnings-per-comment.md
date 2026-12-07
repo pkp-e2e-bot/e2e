@@ -10,7 +10,7 @@
   - 3.3: none (code; no reader comments)
 - **Introduced** PR `pkp/pkp-lib#12421` for `pkp/pkp-lib#12420` · [2d0ff65aed](https://github.com/pkp/pkp-lib/commit/2d0ff65aed8d3c2fc4bd5526e45d847056c7d32a) · 2026-03-12 · Taslan A. Graham (taslangraham)
 - **Upstream** `pkp/pkp-lib#12705` (open; fix in PR `pkp/pkp-lib#13586`, not yet in main). The issue covers every query that selects only some columns of a model with settings; this page's comment count is one, and a comment on the PR reports its warning. Merging the PR ends the warnings on this page (its `select()` part, tried here), so no separate fix is needed
-- **Tracked in** spec U14 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a24)
+- **Tracked in** spec U14 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a24)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -90,7 +90,7 @@ Step 3's first load of the page, before any comment exists, adds
 nothing. Opening the page at step 5 writes
 two, for the one approved comment. Step 4 writes two other
 warnings, of another cause (U14
-[A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a25)).
+[A25](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a25)).
 
 ## Cause
 
@@ -168,7 +168,7 @@ list instead of `['*']`, drops the key from the returned rows.
 
 The full diff, with `isColumnProjection()` and the settings query kept
 to the selected settings, is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/landing-page-logs-warnings-per-comment/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/landing-page-logs-warnings-per-comment/fix.diff),
 the PR's `select()` hunks applied to today's `main` without its
 `update()` and `delete()` parts, which they do not depend on. It was
 tried on OJS `main`: with it in, steps 5 to 7 write no line, and the
@@ -208,7 +208,7 @@ PR.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/landing-page-logs-warnings-per-comment/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/landing-page-logs-warnings-per-comment/walk.js)
   (helpers in `lib.js` beside it) takes steps 1–8 on an OJS install
   loaded from the default dataset (pkp/datasets `961a9871`, 2026-11-15,
   the `pgsql` dump; the walks ran on PostgreSQL, PHP 8.3) and reads the

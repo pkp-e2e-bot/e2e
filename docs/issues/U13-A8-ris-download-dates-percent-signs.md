@@ -10,7 +10,7 @@
   - 3.3: none (code; Smarty's own date modifier)
 - **Introduced** made wrong by a `pkp/pkp-lib` commit for `pkp/pkp-lib#9303` (3.4: `pkp/pkp-lib#10352`) · [22c0390](https://github.com/pkp/pkp-lib/commit/22c03902e1404e8c0bf8766d25d069fa6d9151d5) (3.4: [d6b045e](https://github.com/pkp/pkp-lib/commit/d6b045eb39e2a782bfc0150d8f1e8f4addabc879)) · 2024-09-06 · Alec Smecher (asmecher); carried into `main`'s Blade template by `pkp/citationStyleLanguage#155` for `pkp/pkp-lib#9968` · [19f6dc5](https://github.com/pkp/citationStyleLanguage/commit/19f6dc5ea6393cb885c8ddfe3fd85c570956408c) · 2025-09-02 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a8)
+- **Tracked in** spec U13 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a8)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ Reach:
 
 Write the three patterns in the template in `date()` form. A proposal,
 tried on `main`; the team decides.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ris-download-dates-percent-signs/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ris-download-dates-percent-signs/fix.diff)
 (against the app root, the same for the three apps):
 
 ```diff
@@ -249,7 +249,7 @@ submodule bumps are the apps' routine and a backport is not counted.
 - Kept script that takes the Steps on OJS, OPS and OMP, on installs
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/ris-download-dates-percent-signs/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ris-download-dates-percent-signs/walk.js),
+  [`shared/playwright/checks/issues/ris-download-dates-percent-signs/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ris-download-dates-percent-signs/walk.js),
   run with `PROBE_FEATURE=issues-ir24 PROBE_AGENT=ir24 node bin/probe.js all shared/playwright/checks/issues/ris-download-dates-percent-signs/walk.js`.
   It records the RIS file's name, its date lines and its other lines,
   the "BibTeX" file and the citation the page shows first.

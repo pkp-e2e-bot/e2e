@@ -12,7 +12,7 @@
 - **Introduced** `pkp/ops#162` for `pkp/pkp-lib#6963` · [5df1969511](https://github.com/pkp/ops/commit/5df1969511a3003f7a47a1a8979811261a7dc619) · 2021-06-11 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#13903` (open), the team's copy of this
   issue (2026-11-27), which also carries U19 A2 and A20
-- **Tracked in** spec U19 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#ops1)
+- **Tracked in** spec U19 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#ops1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach, checked in the code unless marked:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-oai-until-fails/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-oai-until-fails/fix.diff)
 applied to OPS. With it, the Steps show Expected: steps 2 to 4 and 6
 list the 17 preprints, and step 5 answers "No matching records in this
 repository". The lists without `until`, the section's set and GetRecord
@@ -194,7 +194,7 @@ above it.
   the control), signed out, each on an install freshly loaded from
   PKP's default test dataset (pkp/datasets 2c84c3c, 2026-10-01, the
   `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/preprint-server-oai-until-fails/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-oai-until-fails/walk.js),
+  [`shared/playwright/checks/issues/preprint-server-oai-until-fails/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-oai-until-fails/walk.js),
   run with `PROBE_FEATURE=issues-ops1 PROBE_AGENT=ops1 node bin/probe.js all shared/playwright/checks/issues/preprint-server-oai-until-fails/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It opens each address
   in the browser and reads the raw XML beside it. It also opens

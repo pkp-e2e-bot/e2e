@@ -1209,7 +1209,7 @@ action, where publishing also cleared the Author's `canChangeMetadata`
 scheduled preprint (nor, in one read, to the assigned Moderator with
 the edit permission); it was offered to the Preprint Server Manager and
 the Site Administrator.
-Issue report: [pkp-e2e#678](https://github.com/jardakotesovec/pkp-e2e/issues/678) ([docs/issues/U75-A1-A2-relations-save-refused.md](../issues/U75-A1-A2-relations-save-refused.md)).
+Issue report: [pkp-e2e#678](https://github.com/pkp/e2e/issues/678) ([docs/issues/U75-A1-A2-relations-save-refused.md](../issues/U75-A1-A2-relations-save-refused.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Note c: no read-only switch on the panel; the other
@@ -1218,7 +1218,7 @@ publication forms get `canSubmit` false for a viewer who may not edit
 `Form.vue::error()`'s fallback for a 401. Live-probed 2026-09-27: td1,
 td2, td9 (eight refused saves in six separate runs, the same notice
 each time).
-Issue report: [pkp-e2e#678](https://github.com/jardakotesovec/pkp-e2e/issues/678) ([docs/issues/U75-A1-A2-relations-save-refused.md](../issues/U75-A1-A2-relations-save-refused.md)).
+Issue report: [pkp-e2e#678](https://github.com/pkp/e2e/issues/678) ([docs/issues/U75-A1-A2-relations-save-refused.md](../issues/U75-A1-A2-relations-save-refused.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Notes f and j: the hidden `vorDoi` is sent and stored with
@@ -1229,7 +1229,7 @@ before 2024 saved to the older relation address
 that page now redirects to the dashboard (`PKPWorkflowHandler::index()`),
 and the screens no longer call the address. Live-probed 2026-09-27: td6
 (a save with another status sent and kept the address).
-Issue report: [pkp-e2e#679](https://github.com/jardakotesovec/pkp-e2e/issues/679) ([docs/issues/U75-A3-relation-change-keeps-published-version-doi.md](../issues/U75-A3-relation-change-keeps-published-version-doi.md)).
+Issue report: [pkp-e2e#679](https://github.com/pkp/e2e/issues/679) ([docs/issues/U75-A3-relation-change-keeps-published-version-doi.md](../issues/U75-A3-relation-change-keeps-published-version-doi.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Schema `vorDoi` validation `["nullable", "url"]`; the field
@@ -1262,15 +1262,15 @@ undefined (reading 'url')" at the wizard's `#review` address. After
 "OK" the "Relation status" panel read the earlier answer; back on "For
 Readers" the box held "10.1234/abcd" with no field message. Note d for
 the validation, note g for the panel.
-Issue report: [pkp-e2e#673](https://github.com/jardakotesovec/pkp-e2e/issues/673) ([docs/issues/U75-A7-wizard-refused-doi-no-field-message.md](../issues/U75-A7-wizard-refused-doi-no-field-message.md)).
-Issue report (the hang, shared with the Submission wizard's A19): [pkp-e2e#322](https://github.com/jardakotesovec/pkp-e2e/issues/322) ([docs/issues/U21-A19-wizard-refused-save-hangs-saving.md](../issues/U21-A19-wizard-refused-save-hangs-saving.md)).
+Issue report: [pkp-e2e#673](https://github.com/pkp/e2e/issues/673) ([docs/issues/U75-A7-wizard-refused-doi-no-field-message.md](../issues/U75-A7-wizard-refused-doi-no-field-message.md)).
+Issue report (the hang, shared with the Submission wizard's A19): [pkp-e2e#322](https://github.com/pkp/e2e/issues/322) ([docs/issues/U21-A19-wizard-refused-save-hangs-saving.md](../issues/U21-A19-wizard-refused-save-hangs-saving.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note d (`isRequired` set only for the wizard) and note g.
 Live-probed 2026-09-27 on two drafts: the Review step's check answered
 with no problem for the unanswered question, "Submit" went through and
 `relationStatus` null was stored; td4.
-Issue report: [pkp-e2e#676](https://github.com/jardakotesovec/pkp-e2e/issues/676) ([docs/issues/U75-A8-preprint-submits-without-required-relation-status.md](../issues/U75-A8-preprint-submits-without-required-relation-status.md)).
+Issue report: [pkp-e2e#676](https://github.com/pkp/e2e/issues/676) ([docs/issues/U75-A8-preprint-submits-without-required-relation-status.md](../issues/U75-A8-preprint-submits-without-required-relation-status.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Note g: the panel's `=== 3` and `== 0` branches miss a
@@ -1278,14 +1278,14 @@ stored null, which falls through to `publication.relation.none`, while
 `PublishForm` reads it as unknown (note i). Live-probed 2026-09-27: td4,
 and the "Post the preprint" window of a preprint submitted unanswered
 (td8).
-Issue report: [pkp-e2e#677](https://github.com/jardakotesovec/pkp-e2e/issues/677) ([docs/issues/U75-A9-review-reads-unanswered-relation-as-not-published.md](../issues/U75-A9-review-reads-unanswered-relation-as-not-published.md)).
+Issue report: [pkp-e2e#677](https://github.com/pkp/e2e/issues/677) ([docs/issues/U75-A9-review-reads-unanswered-relation-as-not-published.md](../issues/U75-A9-review-reads-unanswered-relation-as-not-published.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note d: `getEditorsStep()` passes the publication to a
 constructor that does not take it, so the wizard's radio starts empty
 whatever is stored. Live-probed 2026-09-27 with "published elsewhere"
 and the address saved, and with "not entered" saved (td4).
-Issue report: [pkp-e2e#674](https://github.com/jardakotesovec/pkp-e2e/issues/674) ([docs/issues/U75-A10-wizard-relation-answer-unticked-after-reload.md](../issues/U75-A10-wizard-relation-answer-unticked-after-reload.md)).
+Issue report: [pkp-e2e#674](https://github.com/pkp/e2e/issues/674) ([docs/issues/U75-A10-wizard-relation-answer-unticked-after-reload.md](../issues/U75-A10-wizard-relation-answer-unticked-after-reload.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Note g: `openStep('{$step.id}')` is served as `openStep('')`
@@ -1293,7 +1293,7 @@ in both `review-relation.tpl` and `review-license.tpl`, so neither
 "Edit" names a step; the Submission wizard spec's Rule 12a has every
 panel's "Edit" jump back to its step. Live-probed 2026-09-27 on five
 runs over two drafts.
-Issue report: [pkp-e2e#675](https://github.com/jardakotesovec/pkp-e2e/issues/675) ([docs/issues/U75-A11-review-panel-edit-stays-on-review.md](../issues/U75-A11-review-panel-edit-stays-on-review.md)).
+Issue report: [pkp-e2e#675](https://github.com/pkp/e2e/issues/675) ([docs/issues/U75-A11-review-panel-edit-stays-on-review.md](../issues/U75-A11-review-panel-edit-stays-on-review.md)).
 
 ## Reference — entry points & surfaces
 

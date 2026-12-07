@@ -12,7 +12,7 @@
   - the doubled price: commit for `pkp/pkp-lib#5453` · [c31969665](https://github.com/pkp/omp/commit/c31969665439ae7282380d9a6d4c83d34f227bbf) · 2020-01-30 · Alec Smecher (asmecher)
   - the missing price: `pkp/omp#283` for `pkp/pkp-lib#1428` · [25f2ea793](https://github.com/pkp/omp/commit/25f2ea7936832f74df192a01f8fb5c545e7e667e) · 2016-05-06 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U69 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a7), [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a8)
+- **Tracked in** spec U69 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a7), [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a8)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
 Choose the name first, then word the link once for both forms: the
 purchase sentence around the name for a file with a price, the name
 alone otherwise
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/priced-file-link-price-twice-or-missing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/priced-file-link-price-twice-or-missing/fix.diff)):
 
 ```diff
 --- a/templates/frontend/components/downloadLink.tpl
@@ -232,7 +232,7 @@ and without it.
     their file name there. After the fix each would read "Achat (25.00
     USD)" with no name, so they could not be told apart; in the side
     column the name still stands as text before the link.
-    [U69-A15-omp-french-purchase-link-and-availability-title-wrong.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U69-A15-omp-french-purchase-link-and-availability-title-wrong.md)
+    [U69-A15-omp-french-purchase-link-and-availability-title-wrong.md](https://github.com/pkp/e2e/blob/main/docs/issues/U69-A15-omp-french-purchase-link-and-availability-title-wrong.md)
     proposes "Achat {$format} (…)" for the two French files. `ca`,
     `el` and `it` need the same placeholder, and this diff does not
     touch them: whether they are edited with this fix or through the
@@ -247,7 +247,7 @@ Small: one block of one template, no data and no caller to change.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/priced-file-link-price-twice-or-missing/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/priced-file-link-price-twice-or-missing/walk.js),
   with its helpers in `lib.js` beside it. Run it on an install freshly
   loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/priced-file-link-price-twice-or-missing/walk.js`

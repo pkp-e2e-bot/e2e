@@ -10,7 +10,7 @@
   - 3.3: none (code; no Institutions page)
 - **Introduced** `pkp/ojs#3465` for `pkp/pkp-lib#6782` · [11f902f20f](https://github.com/pkp/ojs/commit/11f902f20f45c803d9b42e21032d0bd57608ca10) · 2022-03-16 (merged 2022-07-23) · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U51 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a16)
+- **Tracked in** spec U51 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a16)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Reach:
 - A user who also holds the Journal Manager role can open the page.
 - Journal Manager roles without "Permit changes to Settings" are refused
   the same page for another reason, a separate fault:
-  [An Editor without "Permit changes to Settings" is offered "Institutions" and refused the page](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U66-A1-institutions-menu-without-settings-permission.md).
+  [An Editor without "Permit changes to Settings" is offered "Institutions" and refused the page](https://github.com/pkp/e2e/blob/main/docs/issues/U66-A1-institutions-menu-without-settings-permission.md).
 
 ## Proposed fix
 
@@ -152,7 +152,7 @@ call: should the Subscription Manager maintain institutions?
   and an API that only managers have today. Large.
 - **The other: hide the entry from a Subscription Manager alone.** This
   is small and was tried
-  ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/fix.diff)).
+  ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/fix.diff)).
   It removes the dead entry, but the role still cannot create the first
   institutional subscription alone, so the regression stays as an
   accepted change.
@@ -219,9 +219,9 @@ small: one role check in one OJS method.
 - A Playwright script that takes the Steps through the screens on an
   install loaded from PKP's default test dataset, with `rvaca` as the
   control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/lib.js).
   Run: `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/walk.js`.
 - The other fix, tried 2026-10-02 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/subscription-manager-offered-institutions-refused/fix.diff ojs`,

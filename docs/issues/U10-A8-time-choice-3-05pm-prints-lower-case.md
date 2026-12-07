@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#553` for `pkp/pkp-lib#9733` · [70e4f77b8c](https://github.com/pkp/ui-library/commit/70e4f77b8ca5493295272168ac7c7b09c8ddb5d9) · 2025-03-06 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a8)
+- **Tracked in** spec U10 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a8)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ Reach:
 Print PHP's `a` as Luxon's meridiem lower-cased, written into the
 pattern as a quoted literal, in the one function every browser-side
 date goes through
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/time-choice-3-05pm-prints-lower-case/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/time-choice-3-05pm-prints-lower-case/fix.diff)):
 
 ```diff
 -export function phpToLuxonFormat(phpFormat) {
@@ -227,9 +227,9 @@ Small: a few lines in one ui-library folder.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/time-choice-3-05pm-prints-lower-case/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/time-choice-3-05pm-prints-lower-case/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/time-choice-3-05pm-prints-lower-case/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/time-choice-3-05pm-prints-lower-case/lib.js).
   On an install freshly loaded from the default dataset, from a
   pkp-e2e checkout (`<feature>` names the set of test installs, `<id>`
   the output folder):

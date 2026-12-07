@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [df4a90110c](https://github.com/pkp/pkp-lib/commit/df4a90110c8f3a9fd7191b359a2f48bac5f4a472) (2013-02-14)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a10)
+- **Tracked in** spec U54 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -188,7 +188,7 @@ assigns it in `fetch()`, so its refused redraw is whole (code).
 
 Set in `UserGroupForm::fetch()` the values the window needs on every
 draw, and keep in `initData()` only the role's own editable values
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-name-of-spaces-breaks-window/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-name-of-spaces-breaks-window/fix.diff)).
 The values are the stage list, the forbidden stages JSON, and for an
 existing role its id, its level and `mySettingsAccessUserGroupIds`.
 `assignedStages` defaults to `[]` there: a save with no stage ticked
@@ -250,7 +250,7 @@ saves without leaving Settings, and at step 6 "u54g role" has
   apps. Nothing reads `stages` or `userGroupId` from the form between
   `initData()` and `fetch()`.
 - The fix for the "Permit changes to Settings" lock
-  ([U54-A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A11-own-role-ok-removes-settings-access.md))
+  ([U54-A11](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A11-own-role-ok-removes-settings-access.md))
   moves the `mySettingsAccessUserGroupIds` query into a method,
   `getMySettingsAccessUserGroupIds()`. With both fixes in, `fetch()`
   calls that method.
@@ -271,7 +271,7 @@ scenario.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-name-of-spaces-breaks-window/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-name-of-spaces-breaks-window/walk.js)
   (helpers in `lib.js` beside it) takes both groups of Steps. It records
   each "OK"'s post, its answer, whether the browser left the page, and
   the page's script errors.
@@ -281,7 +281,7 @@ scenario.
     its records go to. `WALK_PART=create` or `WALK_PART=edit` in front
     takes one group only.
   - **Neighbour check:**
-    [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-name-of-spaces-breaks-window/neighbour.js),
+    [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-name-of-spaces-breaks-window/neighbour.js),
     the same way. It read the same with the fix in and out:
     "Copyeditor" opened with its level, its ticked stage and its id; an
     empty "Role Name" was refused in the browser with nothing sent;

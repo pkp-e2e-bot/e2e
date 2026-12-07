@@ -10,7 +10,7 @@
   - 3.3: none (code; the row is always shown)
 - **Introduced** journal path: `pkp/pkp-lib#8407` for `pkp/pkp-lib#5716` · [1a7fbb216f](https://github.com/pkp/pkp-lib/commit/1a7fbb216faff64f262d5ac14f263ea70f7ae6f5) · 2022-11-03 · Nate Wright (NateWr); site-level path: `pkp/pkp-lib#8600` for `pkp/pkp-lib#8592` · [7e687266fd](https://github.com/pkp/pkp-lib/commit/7e687266fd6c2cba56ba9f7c125b8932bcc20a49) · 2023-02-02 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U65 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a14)
+- **Tracked in** U65 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a14)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -218,7 +218,7 @@ Where else the fault shows:
 
 Have `execute()` save only the rows the form showed, and keep the
 stored choices for the others:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/stats-email-optout-after-saving-notifications/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/stats-email-optout-after-saving-notifications/fix.diff).
 The DAO lookup moves up from line 164 so the stored sets can be read
 first:
 
@@ -316,8 +316,8 @@ goes with it (above), so the size holds.
 ## Evidence
 
 - Kept script, which takes the Steps on the three apps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/stats-email-optout-after-saving-notifications/walk.js)
-  (with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/stats-email-optout-after-saving-notifications/lib.js)).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/stats-email-optout-after-saving-notifications/walk.js)
+  (with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/stats-email-optout-after-saving-notifications/lib.js)).
   With no argument it takes the first group of steps, `reach` takes the
   site-level path, and `neighbour` unticks a shown row ("Weekly email of
   outstanding tasks" with the email off, "Statistics report summary."

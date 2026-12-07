@@ -2269,7 +2269,7 @@ and OPS, with a Funding coordinator for the assistant (OJS, OMP): no
 `0a492918f1`). Kept check
 `shared/playwright/checks/sync/pkp-lib-8887/declined-view.js`, fix
 `fix.diff` in the same folder. Tracked in ci-triage "Open regressions".
-Issue report: [pkp-e2e#1149](https://github.com/jardakotesovec/pkp-e2e/issues/1149) ([docs/issues/2026-10-28-pkp-lib-8887.md](../issues/2026-10-28-pkp-lib-8887.md)).
+Issue report: [pkp-e2e#1149](https://github.com/pkp/e2e/issues/1149) ([docs/issues/2026-10-28-pkp-lib-8887.md](../issues/2026-10-28-pkp-lib-8887.md)).
 
 <a id="fn-a2"></a>
 **a2 — A2 evidence.** The `submissionProgress` branch of the editorial
@@ -2366,7 +2366,7 @@ OJS and OMP, with a Funding coordinator: `dbarnes`'s row carried
 `Schema::canSeeAllReviewAssignments()` (`pkp/pkp-lib#10076`); 3.4's grid
 listed every assignment to assistants. Kept check
 `shared/playwright/checks/sync/pkp-lib-10076/walk.js`, fix `fix.diff` in
-the same folder. Tracked in ci-triage "Open regressions". Issue report: [pkp-e2e#1150](https://github.com/jardakotesovec/pkp-e2e/issues/1150) ([docs/issues/2026-11-25-pkp-lib-10076.md](../issues/2026-11-25-pkp-lib-10076.md)).
+the same folder. Tracked in ci-triage "Open regressions". Issue report: [pkp-e2e#1150](https://github.com/pkp/e2e/issues/1150) ([docs/issues/2026-11-25-pkp-lib-10076.md](../issues/2026-11-25-pkp-lib-10076.md)).
 
 <a id="fn-a8"></a>
 **a8 — A8 evidence.** Live-probed 2026-08-26 (OJS seeded, an editor's
@@ -2432,7 +2432,7 @@ held buttons named "Go to Previous", "Go to Page 1", "Go to Page 2"
 (`aria-current` on the page showing) and "Next"; a button named "Go to
 Next" matched nothing. The same component pages the backend's other
 tables.
-Issue report: [pkp-e2e#901](https://github.com/jardakotesovec/pkp-e2e/issues/901) ([docs/issues/U23-A10-pager-next-lacks-spoken-label.md](../issues/U23-A10-pager-next-lacks-spoken-label.md)).
+Issue report: [pkp-e2e#901](https://github.com/pkp/e2e/issues/901) ([docs/issues/U23-A10-pager-next-lacks-spoken-label.md](../issues/U23-A10-pager-next-lacks-spoken-label.md)).
 
 <a id="fn-a15"></a>
 **a15 — A15 evidence.** The shared table's `TableColumn.vue` binds
@@ -2452,7 +2452,7 @@ The sort icon's look in each state was not recorded. Read again
 three apps): no header carried `aria-sort` at any step, this time also
 after a click on "Days", and on the headers of My Submissions and (OJS
 and OMP) of the reviewer's list.
-Issue report: [pkp-e2e#1051](https://github.com/jardakotesovec/pkp-e2e/issues/1051) ([docs/issues/U23-A15-dashboard-sorted-header-not-announced.md](../issues/U23-A15-dashboard-sorted-header-not-announced.md)).
+Issue report: [pkp-e2e#1051](https://github.com/pkp/e2e/issues/1051) ([docs/issues/U23-A15-dashboard-sorted-header-not-announced.md](../issues/U23-A15-dashboard-sorted-header-not-announced.md)).
 
 <a id="fn-a16"></a>
 **a16 — A16 evidence.** The dashboard asks `api/v1/_submissions` for
@@ -2477,7 +2477,7 @@ submission ID added as the Collector's last sort key, the pages showed
 dashboard view, so no view ran past one page; its lists make the same
 request (code). My Submissions makes the same request (code; no dataset
 author has more than 30 submissions). MySQL was not checked.
-Issue report: [pkp-e2e#919](https://github.com/jardakotesovec/pkp-e2e/issues/919) ([docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md](../issues/U63-A24-export-list-repeats-submissions-across-pages.md)), tracked in *[Import & export](U63-import-export.md#a24)* A24.
+Issue report: [pkp-e2e#919](https://github.com/pkp/e2e/issues/919) ([docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md](../issues/U63-A24-export-list-repeats-submissions-across-pages.md)), tracked in *[Import & export](U63-import-export.md#a24)* A24.
 
 <a id="fn-a17"></a>
 **a17 — A17 evidence.** `PKP\submission\Collector::getQueryBuilder()`'s
@@ -2500,7 +2500,7 @@ Walked again 2026-11-18 (drift sweep; the same script with `nb` on a
 dataset fleet reset before each of two runs, OJS, OMP and OPS `main`):
 the list request answered 500 with the same message, and the page read
 "Search Results (0)" and "No Items" on all three apps in both runs.
-Issue report: [pkp-e2e#698](https://github.com/jardakotesovec/pkp-e2e/issues/698) ([docs/issues/U39-A5-library-delete-strict-mode-error.md](../issues/U39-A5-library-delete-strict-mode-error.md)), tracked in *[Submission & Publisher Libraries](U39-submission-and-publisher-libraries.md#a5)* A5.
+Issue report: [pkp-e2e#698](https://github.com/pkp/e2e/issues/698) ([docs/issues/U39-A5-library-delete-strict-mode-error.md](../issues/U39-A5-library-delete-strict-mode-error.md)), tracked in *[Submission & Publisher Libraries](U39-submission-and-publisher-libraries.md#a5)* A5.
 
 <a id="fn-a18"></a>
 **a18 — A18 evidence.** `dashboardPageStore.js`'s `currentViewId`
@@ -2552,7 +2552,7 @@ Manager) held "Loaded" after signing in, at the bare
 and stayed empty in every read (12 to 15 reads over about 2 s) at
 `?currentViewId=active`. OJS was not driven. Scenario 1's leg reads the
 region after the sign-in landing, which announces, and stays green.
-Issue report: [pkp-e2e#1102](https://github.com/jardakotesovec/pkp-e2e/issues/1102) ([docs/issues/U23-A19-dashboard-loaded-announced-before-list.md](../issues/U23-A19-dashboard-loaded-announced-before-list.md)).
+Issue report: [pkp-e2e#1102](https://github.com/pkp/e2e/issues/1102) ([docs/issues/U23-A19-dashboard-loaded-announced-before-list.md](../issues/U23-A19-dashboard-loaded-announced-before-list.md)).
 
 <a id="fn-a20"></a>
 **a20 — A20 evidence.** lib/pkp `ReviewRound::determineStatus()` skips

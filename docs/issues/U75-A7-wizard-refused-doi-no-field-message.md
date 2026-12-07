@@ -10,7 +10,7 @@
   - 3.3: none (code; no autosaving wizard)
 - **Introduced** `pkp/ui-library#241` for `pkp/pkp-lib#7191` · [467034aa4](https://github.com/pkp/ui-library/commit/467034aa4171bca0c46fa9e0e4b8b8dcdaa7cee2) · 2022-10-31 · Alec Smecher (asmecher), PR author; commit by Nate Wright (NateWr)
 - **Upstream** none found (2026-10-22)
-- **Tracked in** spec U75 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a7)
+- **Tracked in** spec U75 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a7)
 - **Checked** 2026-10-22, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -41,7 +41,7 @@ on a wizard step: on preprint servers also an "Other license URL" that
 is not a web address, and on journals and preprint servers a plain
 language summary over the section's word limit. That summary refusal
 has
-[its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A16-plain-summary-over-word-limit-refused.md),
+[its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A16-plain-summary-over-word-limit-refused.md),
 which asks that it not be refused while submitting; this report's fix
 shows its message in the meantime.
 
@@ -66,9 +66,9 @@ though it names nothing, does warn that something failed. It would be
 high if bare DOIs turned out to be what most such authors type, or if
 no window appeared, since the relation would then be lost where nobody
 looks: "Review" says "not published elsewhere"
-([A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a9))
+([A9](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a9))
 and the unanswered question does not stop "Submit"
-([A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a8)).
+([A8](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a8)).
 
 ## Steps to reproduce
 
@@ -134,7 +134,7 @@ under it and the box not marked invalid. The footer reads "Saving" and
 both "Save for Later" buttons are disabled; that hang, and the page error
 "Cannot read properties of undefined (reading 'url')" logged four
 seconds after the refusal, are
-[U21 A19's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md).
+[U21 A19's report](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md).
 
 Submitting after the refusal: the reload asks nothing ("Unsaved
 Changes" does not open). "Review" reads "This preprint has not been
@@ -196,7 +196,7 @@ rest read in the code and in the U21 walks linked):
 - `main`, with the plain language summary on (off by default) and a
   section with an abstract word limit: the "Details" save of a summary
   over that limit (OJS, OPS) gets the same generic window
-  ([U21 A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A16-plain-summary-over-word-limit-refused.md)).
+  ([U21 A16](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A16-plain-summary-over-word-limit-refused.md)).
   The summary is a field of "Details", so the fix below shows the
   message there.
 - No other wizard save is refused naming a field: in pkp-lib's
@@ -232,7 +232,7 @@ Two changes in ui-library's `SubmissionWizardPage.vue`:
 The change needs U21 A19's fix (stay connected after a refusal), since
 without it the wizard still hangs after the message, and it sits on the
 lines that fix rewrites. The linked
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-doi-no-field-message/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-doi-no-field-message/fix.diff)
 therefore holds both, A19's change to `autosave.js` and
 `autosaveErrored()` and this report's part, and applies to today's
 `main` as it stands. The diff below is this report's part only, on top
@@ -380,12 +380,12 @@ reached on today's `main` (Reach above), so it was not walked.
   the refused change unsaved, as the author has been told (read in the
   code, `saveForLater()`; not walked).
 - Whether the box should accept a DOI written on its own is a separate
-  question (spec U75 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a4)).
+  question (spec U75 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a4)).
   This fix tells the author what the box wants either way.
 - No stored data to repair, no REST API or plugin hook change.
 - Backport: on `stable-3_5_0` the diff's import hunk does not apply,
   since 3.5 lacks the two import lines it uses as context;
-  [fix-stable-3_5_0.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-doi-no-field-message/fix-stable-3_5_0.diff)
+  [fix-stable-3_5_0.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-doi-no-field-message/fix-stable-3_5_0.diff)
   is the same change against 3.5 and applies cleanly (not walked). On
   `stable-3_4_0` `autosaveErrored()` differs by a trailing comma, but
   3.4 has no `@/composables/useForm` and no `this.t`: a 3.4 backport
@@ -405,7 +405,7 @@ behave, which the team should agree on, plus unit tests.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-doi-no-field-message/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-doi-no-field-message/walk.js),
   run on an install loaded from the default dataset:
   `node bin/probe.js ops shared/playwright/checks/issues/wizard-refused-doi-no-field-message/walk.js`.
   `MODE=submit` takes the steps "Submitting after the refusal",

@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Counter R5" page)
 - **Introduced** `pkp/pkp-lib#10149` for `pkp/pkp-lib#9666` · [0ab6693b](https://github.com/pkp/pkp-lib/commit/0ab6693bcfa01152097a5ce6b61fd9445ecdd455) · 2024-08-09 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a11)
+- **Tracked in** spec U64 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -186,7 +186,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-report-tsv-comma-separated/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-report-tsv-comma-separated/fix.diff),
 applied to the three apps. With it every report's file is tab-separated
 (`Report_Name<TAB>"Platform Master Report"`) and the answer is
 `text/tab-separated-values` with the file name
@@ -245,7 +245,7 @@ Small: two lines in lib/pkp, following the 3.4 code, plus a test.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/counter-report-tsv-comma-separated/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-report-tsv-comma-separated/walk.js)
+  [`shared/playwright/checks/issues/counter-report-tsv-comma-separated/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-report-tsv-comma-separated/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all <walk.js>`:
   no argument for the Steps, `neighbour` for the fix's control. It ran

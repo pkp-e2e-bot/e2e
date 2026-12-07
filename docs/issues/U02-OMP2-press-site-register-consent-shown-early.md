@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/pkp-lib#3964` and `pkp/ojs#2086` for `pkp/pkp-lib#3836` · [15c1290474](https://github.com/pkp/pkp-lib/commit/15c1290474b5597a0cb0e005d2ee313eaf139181), [e3c0072064](https://github.com/pkp/ojs/commit/e3c0072064d6fbcb68a618d633b17951d91a712f) · committed 2018-08-02, merged 2018-08-28 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U02 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#omp2)
+- **Tracked in** spec U02 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#omp2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -116,7 +116,7 @@ Reach:
   single consent box is meant to show from the start (walked).
 - A press that has closed registration is still listed on the page,
   with no role to tick
-  ([U03-A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U03-A4-closed-journal-listed-on-roles-tab.md),
+  ([U03-A4](https://github.com/pkp/e2e/blob/main/docs/issues/U03-A4-closed-journal-listed-on-roles-tab.md),
   a separate fault). On OMP that press's block shows the consent box
   with no role above it. With the fix the box stays hidden in that
   block, since no role there can be ticked, as on OJS and OPS (code).
@@ -132,7 +132,7 @@ Give OMP's default theme the same two pieces as OJS's and OPS's: the
 `plugins/themes/default/js/main.js`, copied from OJS. OJS's
 `margin-bottom: 0` on `.roles` is left out: it only sets the spacing
 above the line once shown, and is not part of the fault
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-shown-early/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-shown-early/fix.diff)):
 
 ```diff
 --- a/plugins/themes/default/js/main.js
@@ -207,7 +207,7 @@ This is a proposal; the team decides.
   branches.
 - The press's refusal when that box is left unticked prints a raw code
   on OMP, a separate fix in OMP's locale file
-  ([U02-OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U02-OMP1-press-site-register-consent-raw-codes.md)).
+  ([U02-OMP1](https://github.com/pkp/e2e/blob/main/docs/issues/U02-OMP1-press-site-register-consent-raw-codes.md)).
 - Test: an e2e scenario that ticks and unticks a role on a press's
   site-wide Register page and reads where the consent line is.
 
@@ -216,11 +216,11 @@ Small: two blocks copied from OJS into one theme, with an e2e check.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-shown-early/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-shown-early/walk.js)
   (helpers in its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-shown-early/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-shown-early/lib.js)
   and in
-  [press-site-register-consent-raw-codes/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/lib.js))
+  [press-site-register-consent-raw-codes/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/lib.js))
   takes steps 1–4 on OJS, OMP and OPS and reads, at each step, the
   line's classes, computed position and on-screen rectangle. Its
   `neighbour` mode reads the press's own Register page and a site-wide

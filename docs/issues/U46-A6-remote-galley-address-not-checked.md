@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/ojs#819` for `pkp/pkp-lib#1123` · [8a917dd997](https://github.com/pkp/ojs/commit/8a917dd997e8fd16f716bfeca14a90150b0b0643) · 2016-04-12 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U46 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#a6)
+- **Tracked in** spec U46 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -188,9 +188,9 @@ refuses the address before anything is sent. An empty box still passes
 file are not touched.
 
 The diffs, one per app root:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/fix-ojs.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/fix-ops.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/fix-omp.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/fix-ojs.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/fix-ops.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/fix-omp.diff).
 Tried on `main` in all three apps: step 5 was refused in the browser
 on OJS and OPS ("Please enter a valid URL." under the box, nothing sent,
 the list unchanged). With the fix in and
@@ -243,7 +243,7 @@ to the editors.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-galley-address-not-checked/walk.js)
   takes the Steps on OJS and OPS and the control on OMP, and records for
   each "Save" or "OK" the saves sent, the answer, whether the window
   stays open and the messages in it; then the address kept in "Edit"

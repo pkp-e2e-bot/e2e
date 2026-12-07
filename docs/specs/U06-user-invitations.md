@@ -1982,7 +1982,7 @@ Cancellation keeps the row → friendly page. Live-confirmed 2026-07-31
 Claim check 2026-07-31 (OJS deep,
 OMP spot-check): a plain re-send to the same address kills the old accept
 link the same way — same `byNotId` cleanup, not edit-specific.
-Issue report: [pkp-e2e#513](https://github.com/jardakotesovec/pkp-e2e/issues/513) ([docs/issues/U06-A3-replaced-invitation-links-not-found.md](../issues/U06-A3-replaced-invitation-links-not-found.md)).
+Issue report: [pkp-e2e#513](https://github.com/pkp/e2e/issues/513) ([docs/issues/U06-A3-replaced-invitation-links-not-found.md](../issues/U06-A3-replaced-invitation-links-not-found.md)).
 
 <a id="fn-a4"></a>
 **f-a4** — `finalize()` registers no session (note m) while the store then
@@ -1991,7 +1991,7 @@ never materializes either (note l). Live-confirmed 2026-07-31 on OJS, OMP and
 OPS, on both the accept and decline flows. Claim check 2026-09-28, all
 three apps: an existing user who opened the link while signed in as
 themselves stays signed in and reaches the Dashboard (note m).
-Issue report: [pkp-e2e#514](https://github.com/jardakotesovec/pkp-e2e/issues/514) ([docs/issues/U06-A4-newcomer-not-signed-in-after-accepting.md](../issues/U06-A4-newcomer-not-signed-in-after-accepting.md)).
+Issue report: [pkp-e2e#514](https://github.com/pkp/e2e/issues/514) ([docs/issues/U06-A4-newcomer-not-signed-in-after-accepting.md](../issues/U06-A4-newcomer-not-signed-in-after-accepting.md)).
 
 <a id="fn-a6"></a>
 **f-a6** — Users-grid Edit on a disabled member (live probe 2026-07-31): error
@@ -2060,7 +2060,7 @@ steps on both wizards "Complete the steps for this invitation" (the key
 `invitation.wizard.completeSteps` had no text in any file before); the
 collapsed toggle's hidden text "{$current}/{$total} steps" is left
 (pkp-e2e#543). Issue reports, one
-per cause: the wording slips (pkp-e2e#540, closed 2026-10-27); "as a Author" ([pkp-e2e#541](https://github.com/jardakotesovec/pkp-e2e/issues/541), [docs/issues/U06-A7-invitation-email-role-article.md](../issues/U06-A7-invitation-email-role-article.md)); the journal wording on OMP and OPS ([pkp-e2e#542](https://github.com/jardakotesovec/pkp-e2e/issues/542), [docs/issues/U06-A7-omp-ops-invitation-journal-wording.md](../issues/U06-A7-omp-ops-invitation-journal-wording.md)); the toggle's wrong text, once also the steps list's raw name ([pkp-e2e#543](https://github.com/jardakotesovec/pkp-e2e/issues/543), [docs/issues/U06-A7-invitation-steps-raw-labels.md](../issues/U06-A7-invitation-steps-raw-labels.md)); the invisible Tab stops ([pkp-e2e#544](https://github.com/jardakotesovec/pkp-e2e/issues/544), [docs/issues/U06-A7-accept-page-hidden-steps-button.md](../issues/U06-A7-accept-page-hidden-steps-button.md)). The Users & Roles row button's raw name joined pkp-e2e#459 (U53 A5); "##common.help##" was U08 A1's, fixed 2026-11-10 by `pkp/ui-library#1046`.
+per cause: the wording slips (pkp-e2e#540, closed 2026-10-27); "as a Author" ([pkp-e2e#541](https://github.com/pkp/e2e/issues/541), [docs/issues/U06-A7-invitation-email-role-article.md](../issues/U06-A7-invitation-email-role-article.md)); the journal wording on OMP and OPS ([pkp-e2e#542](https://github.com/pkp/e2e/issues/542), [docs/issues/U06-A7-omp-ops-invitation-journal-wording.md](../issues/U06-A7-omp-ops-invitation-journal-wording.md)); the toggle's wrong text, once also the steps list's raw name ([pkp-e2e#543](https://github.com/pkp/e2e/issues/543), [docs/issues/U06-A7-invitation-steps-raw-labels.md](../issues/U06-A7-invitation-steps-raw-labels.md)); the invisible Tab stops ([pkp-e2e#544](https://github.com/pkp/e2e/issues/544), [docs/issues/U06-A7-accept-page-hidden-steps-button.md](../issues/U06-A7-accept-page-hidden-steps-button.md)). The Users & Roles row button's raw name joined pkp-e2e#459 (U53 A5); "##common.help##" was U08 A1's, fixed 2026-11-10 by `pkp/ui-library#1046`.
 
 <a id="fn-a8"></a>
 **f-a8** — Every added row in `UserInvitationUserGroupsTable.vue` renders
@@ -2071,7 +2071,7 @@ every `label[for]` resolves to the first row's control; no
 shows row 2's combobox/textbox without an accessible name. Observed
 2026-07-31 (claim check —
 duplicate-id scan + aria snapshot on OJS; shared component, all three apps).
-Issue report: [pkp-e2e#516](https://github.com/jardakotesovec/pkp-e2e/issues/516) ([docs/issues/U06-A8-invitation-role-rows-unnamed.md](../issues/U06-A8-invitation-role-rows-unnamed.md)).
+Issue report: [pkp-e2e#516](https://github.com/pkp/e2e/issues/516) ([docs/issues/U06-A8-invitation-role-rows-unnamed.md](../issues/U06-A8-invitation-role-rows-unnamed.md)).
 
 <a id="fn-a9"></a>
 **f-a9** — The payload's `disabled` flag (f-a6) gates the banner
@@ -2147,7 +2147,7 @@ Moderator), never Reader, Author or Copyeditor, before and after the drive,
 including after two Authors had accepted Copyeditor with "Appear on the
 masthead" on OJS and OMP. An existing Author's email carried the same
 sentence for the held Author role.
-Issue report: [pkp-e2e#517](https://github.com/jardakotesovec/pkp-e2e/issues/517) ([docs/issues/U06-A11-invitation-promises-masthead-for-unlisted-roles.md](../issues/U06-A11-invitation-promises-masthead-for-unlisted-roles.md)).
+Issue report: [pkp-e2e#517](https://github.com/pkp/e2e/issues/517) ([docs/issues/U06-A11-invitation-promises-masthead-for-unlisted-roles.md](../issues/U06-A11-invitation-promises-masthead-for-unlisted-roles.md)).
 
 <a id="fn-a12"></a>
 **f-a12** — `InitializeInvitationUIHandler::create()` answers not-found when
@@ -2161,7 +2161,7 @@ on `publicknowledge` answered 500 with an empty page, the server log reading
 "Uncaught Exception: Invitation type 'nosuchtype' not found. in
 …/lib/pkp/classes/invitation/core/InvitationFactory.php:42";
 `invitation/create` with no type answered 404 with "404 Not Found".
-Issue report: [pkp-e2e#518](https://github.com/jardakotesovec/pkp-e2e/issues/518) ([docs/issues/U06-A12-invitation-address-made-up-kind-empty-page.md](../issues/U06-A12-invitation-address-made-up-kind-empty-page.md)).
+Issue report: [pkp-e2e#518](https://github.com/pkp/e2e/issues/518) ([docs/issues/U06-A12-invitation-address-made-up-kind-empty-page.md](../issues/U06-A12-invitation-address-made-up-kind-empty-page.md)).
 
 <a id="fn-a13"></a>
 **f-a13** — `UsernameExistsRule` (note o) runs at `PUT
@@ -2187,7 +2187,7 @@ dialog. Control: a username held by a dataset user (`rvaca`) or taken a
 minute earlier by a newcomer was refused at `refine` (422) on "Create
 OJS account" with the message under the field. First seen 2026-10-10 on
 OJS during the review of pkp/pkp-lib#13497.
-Issue report: [pkp-e2e#975](https://github.com/jardakotesovec/pkp-e2e/issues/975) ([docs/issues/U06-A13-accept-taken-username-nothing-happens.md](../issues/U06-A13-accept-taken-username-nothing-happens.md)).
+Issue report: [pkp-e2e#975](https://github.com/pkp/e2e/issues/975) ([docs/issues/U06-A13-accept-taken-username-nothing-happens.md](../issues/U06-A13-accept-taken-username-nothing-happens.md)).
 
 <a id="fn-a14"></a>
 **f-a14** — `PHP Warning: Undefined array key "invitation_id" in
@@ -2212,7 +2212,7 @@ given name each "Edit Invitation" also wrote f-a17's warning.
 Where the warnings are read: the test install's PHP server output,
 `apps/<app>/playwright/.server-logs/server-<port>.log` (harness.md
 "Server output"; a probe server's is `server-<port>-probe.log`).
-Issue report: [pkp-e2e#976](https://github.com/jardakotesovec/pkp-e2e/issues/976) ([docs/issues/U06-A14-invitation-wizard-logs-php-warnings.md](../issues/U06-A14-invitation-wizard-logs-php-warnings.md)).
+Issue report: [pkp-e2e#976](https://github.com/pkp/e2e/issues/976) ([docs/issues/U06-A14-invitation-wizard-logs-php-warnings.md](../issues/U06-A14-invitation-wizard-logs-php-warnings.md)).
 
 <a id="fn-a15"></a>
 **f-a15** — Note g: going back to the search step resets the wizard's
@@ -2241,7 +2241,7 @@ On `main`, the same "Back" with the same address searched again brought back
 already exists in the journal", no name boxes) the role row came back on
 OJS and OPS, and on OMP, where the member held the row's Author, the
 row's role was empty. No response of 500 or more and no page error.
-Issue report: [pkp-e2e#1064](https://github.com/jardakotesovec/pkp-e2e/issues/1064) ([docs/issues/U06-A15-invitation-back-names-shown-not-sent.md](../issues/U06-A15-invitation-back-names-shown-not-sent.md)).
+Issue report: [pkp-e2e#1064](https://github.com/pkp/e2e/issues/1064) ([docs/issues/U06-A15-invitation-back-names-shown-not-sent.md](../issues/U06-A15-invitation-back-names-shown-not-sent.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — `UserRoleAssignmentReceiveController::finalize()` clamps a
@@ -2279,7 +2279,7 @@ four, the page reading "{address}" and "You are viewing {address}'s user
 details"; on the third, A14's four alone, the page reading "Ines Both"
 and "You are viewing Ines's user details". No response of 500 or more
 and no page error.
-Issue report: [pkp-e2e#1072](https://github.com/jardakotesovec/pkp-e2e/issues/1072) ([docs/issues/U06-A17-invitation-edit-nameless-php-warning.md](../issues/U06-A17-invitation-edit-nameless-php-warning.md)).
+Issue report: [pkp-e2e#1072](https://github.com/pkp/e2e/issues/1072) ([docs/issues/U06-A17-invitation-edit-nameless-php-warning.md](../issues/U06-A17-invitation-edit-nameless-php-warning.md)).
 
 <a id="fn-a18"></a>
 **f-a18** — ui-library `AcceptInvitationPageStore`: after each `refine`
@@ -2308,7 +2308,7 @@ control, the same names typed with no "Back", reached the review step
 and the account as "Givtyped Quilltyped". No notice, no dialog, every
 `refine` and `finalize` answered 200, no response of 500 or more and no
 page error.
-Issue report: [pkp-e2e#1080](https://github.com/jardakotesovec/pkp-e2e/issues/1080) ([docs/issues/U06-A18-accept-invitation-back-typed-names-replaced.md](../issues/U06-A18-accept-invitation-back-typed-names-replaced.md)).
+Issue report: [pkp-e2e#1080](https://github.com/pkp/e2e/issues/1080) ([docs/issues/U06-A18-accept-invitation-back-typed-names-replaced.md](../issues/U06-A18-accept-invitation-back-typed-names-replaced.md)).
 
 <a id="fn-a19"></a>
 **f-a19** — ui-library `AcceptInvitationUserDetailsForms.vue` and
@@ -2386,7 +2386,7 @@ Drift sweep 2026-10-22, two runs each: Manage Emails searched for
 with "Edit" on OMP, whose "Edit" opened no editor and left a spinner on
 the page, and on OJS, whose "Edit" opened "Edit Template"; on OPS the
 search answered "No items found.".
-Issue report: [pkp-e2e#447](https://github.com/jardakotesovec/pkp-e2e/issues/447) ([docs/issues/U53-A14-masthead-change-error-no-email.md](../issues/U53-A14-masthead-change-error-no-email.md)).
+Issue report: [pkp-e2e#447](https://github.com/pkp/e2e/issues/447) ([docs/issues/U53-A14-masthead-change-error-no-email.md](../issues/U53-A14-masthead-change-error-no-email.md)).
 
 <a id="fn-ops1"></a>
 **f-ops1** — Evidence in note j (OPS map override vs seeded template).
@@ -2394,7 +2394,7 @@ Live-confirmed 2026-07-31 (live probes, all three apps): "User Invited
 to Role Notification" listed with an Edit button on OJS and OMP; OPS search
 and full list answer "No items found."; the OPS invitation email sent and
 delivered in the same session.
-Issue report: [pkp-e2e#519](https://github.com/jardakotesovec/pkp-e2e/issues/519) ([docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md](../issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md)).
+Issue report: [pkp-e2e#519](https://github.com/pkp/e2e/issues/519) ([docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md](../issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md)).
 
 ## Reference — entry points & surfaces
 

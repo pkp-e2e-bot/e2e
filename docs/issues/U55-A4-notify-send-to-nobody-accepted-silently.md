@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; "Email was successfully sent to all recipients.")
 - **Introduced** `pkp/pkp-lib#6374` for `pkp/pkp-lib#4017` · [891eba2020](https://github.com/pkp/pkp-lib/commit/891eba202036ec9d41ff8896949330918c0a4565) · 2020-11-25 · Nate Wright (NateWr): the send was written with no check for an empty recipient list, and every later rewrite kept that
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U55 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U55-notify-users.md#a4)
+- **Tracked in** spec U55 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a4)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,7 +156,7 @@ Reach:
 Refuse the send in `PKPEmailController::create()` when the ticked roles
 reach nobody, as the same method already refuses a missing role, with a
 field error under "Roles"
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-send-to-nobody-accepted-silently/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-send-to-nobody-accepted-silently/fix.diff)):
 
 ```diff
              ->getIds()
@@ -207,10 +207,10 @@ fix in and out.
 **What goes with it**
 
 - Overlap: the fix proposed in
-  [Notify users: the "Send Email" window counts a person once per ticked role and leaves out the copy](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md)
+  [Notify users: the "Send Email" window counts a person once per ticked role and leaves out the copy](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A3-notify-total-counts-person-per-role.md)
   moves the recipient query of `create()` into a `getRecipientIds()`
   method; this check then follows that call. The fix proposed in
-  [Users & Roles › "Notify": no field is marked required, and an empty form asks to email "0 users"](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U55-A2-notify-required-fields-unchecked.md)
+  [Users & Roles › "Notify": no field is marked required, and an empty form asks to email "0 users"](https://github.com/pkp/e2e/blob/main/docs/issues/U55-A2-notify-required-fields-unchecked.md)
   touches `NotifyUsersForm.vue` only. The diffs need merging, not
   choosing between.
 - The UI's internal `_email` endpoint answers 400 for this case where it
@@ -230,9 +230,9 @@ Small: one check and one string in pkp-lib, following the method's own
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-send-to-nobody-accepted-silently/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-send-to-nobody-accepted-silently/walk.js),
   using the helpers of
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-total-counts-person-per-role/lib.js)
   beside the script of the count report above.
   It takes the Steps on OJS, OMP and OPS on an install loaded from PKP's
   default test dataset, and is run from the pkp-e2e repo:

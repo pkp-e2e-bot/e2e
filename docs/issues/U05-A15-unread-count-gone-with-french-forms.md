@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** a direct commit for `pkp/pkp-lib#11496` · [7c715e2](https://github.com/pkp/pkp-lib/commit/7c715e20fa1752b2d1677f427881afd04ad11a8f) (3.5: [53a0d61](https://github.com/pkp/pkp-lib/commit/53a0d61715a8ebf6a21dec58184ecb14be069a9e), 3.4: [19f8ffb](https://github.com/pkp/pkp-lib/commit/19f8ffbede21b12bf6fc47b84c29938a02fa4087)) · 2025-06-11 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** U05 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a15)
+- **Tracked in** U05 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a15)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -45,7 +45,7 @@ desktop-width window the public pages then show the number nowhere. The
   (Series editors on a press, Moderators on a server) are not affected.
   They never get the number on the public pages, because their role is
   not on the list of roles that get it
-  ([pkp-e2e#634](https://github.com/jardakotesovec/pkp-e2e/issues/634)).
+  ([pkp-e2e#634](https://github.com/pkp/e2e/issues/634)).
 - **Way round**: the "Tasks" button on the editorial pages has the same
   count. In a window narrower than 992 px, the menu under the name shows
   it on its "Dashboard" entry ("Dashboard 2").
@@ -156,12 +156,12 @@ Reach:
   affected in what they show (code).
 - A Section Editor's bare name is a separate fault, the role list in
   `getDisplayStatus()`
-  ([pkp-e2e#634](https://github.com/jardakotesovec/pkp-e2e/issues/634)).
+  ([pkp-e2e#634](https://github.com/pkp/e2e/issues/634)).
 
 ## Proposed fix
 
 Write the key under the language the loop is filling, as the other two
-branches do ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unread-count-gone-with-french-forms/fix.diff)):
+branches do ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unread-count-gone-with-french-forms/fix.diff)):
 
 ```diff
                  } elseif ($nmi->getTitleLocaleKey() === '{$loggedInUsername}') {
@@ -218,7 +218,7 @@ list decides.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/unread-count-gone-with-french-forms/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unread-count-gone-with-french-forms/walk.js)
+  [`shared/playwright/checks/issues/unread-count-gone-with-french-forms/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unread-count-gone-with-french-forms/walk.js)
   (helpers in `lib.js`), on an install freshly reset to the default
   dataset: `node bin/probe.js all <walk.js>`, with `WALK_MODE=nb` for the
   neighbour check alone. Walked 2026-10-21 on OJS, OMP and OPS on `main`

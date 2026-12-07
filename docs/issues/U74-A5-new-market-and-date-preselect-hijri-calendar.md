@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; [a92b2dd](https://github.com/pkp/omp/commit/a92b2dd348398e50fb003125f517a2123c5dd108) · 2012-01-12 · Jason Nugent (jnugent), for the date window; copied into the market window by [5e0d3c7](https://github.com/pkp/omp/commit/5e0d3c7ff97d3a777956ec3368f72d1694a170b6) (2012-01-29)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a5) · spec U73 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a7)
+- **Tracked in** spec U74 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a5) · spec U73 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -132,7 +132,7 @@ stored code at its word:
   the Native XML export. The ONIX 3.0 tool builds the same product
   (read in the code only); its export works on a fresh `main` install
   since pkp/omp#2372 (2026-10-05;
-  [U74 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
+  [U74 A1](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a1), retired).
 - An existing entry's "Edit" and a refused save show the stored or
   posted code, not the default, so only new entries take it (read in
   the code and checked on screen).
@@ -142,7 +142,7 @@ stored code at its word:
 ## Proposed fix
 
 Preselect code `00` in both blank forms:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-market-date-preselects-hijri/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-market-date-preselects-hijri/fix.diff).
 
 ```diff
 -                'dateFormat' => '20', // YYYYMMDD Onix code as a default
@@ -209,8 +209,8 @@ Hijri dates; adding the migration would make it medium.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-market-date-preselects-hijri/walk.js),
-  with its helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-market-date-preselects-hijri/lib.js).
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-market-date-preselects-hijri/walk.js),
+  with its helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-market-date-preselects-hijri/lib.js).
   It takes the Steps on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/new-market-date-preselects-hijri/walk.js`;
   `MODE=neighbour` runs the neighbour check alone. The stored

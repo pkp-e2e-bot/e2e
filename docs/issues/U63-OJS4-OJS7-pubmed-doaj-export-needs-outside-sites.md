@@ -11,7 +11,7 @@
   - 3.3: OJS (code)
 - **Introduced** PubMed: `pkp/pkp-lib#2101` · [e48d991cb6](https://github.com/pkp/ojs/commit/e48d991cb67a3cf3c73ec6846fce89c95b701c7b) · 2017-03-20 · Alec Smecher (asmecher), no PR; DOAJ: `pkp/ojs#1003` for `pkp/pkp-lib#1604` · [b8755d99a2](https://github.com/pkp/ojs/commit/b8755d99a2d6c286df9f057763ff0673e78d6796) · 2016-08-27 · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#8918` (open), the same fault reported for the Crossref export when PHP's `allow_url_fopen` is off; `pkp/pkp-lib#5682` (closed), whose comments from 2023 and 2024 report the DOAJ message below on 3.3
-- **Tracked in** spec U63 [OJS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs4), [OJS7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs7)
+- **Tracked in** spec U63 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs4), [OJS7](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -221,7 +221,7 @@ those copies.
   the import at it by relative path, as OMP's ONIX schema does.
 
 The code part of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/fix.diff)
 (the rest adds the 27 copied files):
 
 ```diff
@@ -329,9 +329,9 @@ before, and a test.
 
 - Kept script, which takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/lib.js),
   run after `npm run fleet-prep -- --feature issues-ir10 --dataset 2 --reset`
   with
   `PROBE_FEATURE=issues-ir10 PROBE_AGENT=ir10 node bin/probe.js ojs shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/walk.js`.
@@ -350,7 +350,7 @@ before, and a test.
   diff's `libxml_set_external_entity_loader(null)` and the restoring
   variant: only the first was tried.
 - Where the websites answer:
-  [online-check.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/online-check.php),
+  [online-check.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/online-check.php),
   run from the OJS root on a machine without a proxy
   (`php online-check.php pubmed <file>`, `php online-check.php doaj <file> [<schema>]`)
   on the file texts the pages showed. Both PubMed files were valid,

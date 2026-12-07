@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; "Other" alone: there "File Views" and "Total" count Word downloads)
 - **Introduced** `pkp/pkp-lib#8109` for `pkp/pkp-lib#6782` · [86acb07066](https://github.com/pkp/pkp-lib/commit/86acb0706615cf3217756418176987e8a599c4ac) · 2021-07-16 · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#13600` (open)
-- **Tracked in** spec U64 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a17)
+- **Tracked in** spec U64 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a17)
 - **Checked** 2026-10-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -288,7 +288,7 @@ comment ("Other (than PDF and HTML)") says. Then sum the matching rows
 in `getTotalsByType()`: its query groups by file type, so Other and
 Word come back as two rows, and `current()` would take only one of
 them. The whole of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/word-downloads-missing-from-article-statistics/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/word-downloads-missing-from-article-statistics/fix.diff):
 
 ```diff
 --- a/lib/pkp/classes/services/PKPStatsPublicationService.php
@@ -380,7 +380,7 @@ Small: two methods in one shared class, and a database test.
   freshly loaded from PKP's default test dataset (pkp/datasets accd72de,
   2026-10-26, the `main` and `stable-3_5_0` PostgreSQL dumps; walked
   2026-10-27, first 2026-10-23 on 300c68e):
-  [`shared/playwright/checks/issues/word-downloads-missing-from-article-statistics/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/word-downloads-missing-from-article-statistics/walk.js),
+  [`shared/playwright/checks/issues/word-downloads-missing-from-article-statistics/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/word-downloads-missing-from-article-statistics/walk.js),
   with `lib.js`, `fix.diff`, `article.docx`, `notes-hkq23j.txt` and
   `data-hkq23j.csv` beside it (the folder stands alone; its header
   gives the command that runs it, and `MODE=nb` the fix trial's control).

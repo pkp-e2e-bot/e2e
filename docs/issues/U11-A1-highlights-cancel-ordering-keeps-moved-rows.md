@@ -10,7 +10,7 @@
   - 3.3: none (code; no highlights)
 - **Introduced** `pkp/ui-library#288` for `pkp/pkp-lib#9262` · [0abe290a](https://github.com/pkp/ui-library/commit/0abe290a00a12a22927ade7c379fb446af3b9ee8) · 2023-10-12 · Nate Wright (NateWr); on 3.4 the same code came with `pkp/ui-library#285`
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U11 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a1)
+- **Tracked in** spec U11 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Reach:
   more journals) is the same component, so its "Cancel" works the same
   way (code). It could not be walked: every request of that panel
   answers a server error (spec U11
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a5)).
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a5)).
 - The other ordering lists keep or restore the saved order (code):
   `ContributorsListPanel.vue` keeps a reference to `items` in
   `itemsBeforeReordering` when ordering starts, gives it back through
@@ -157,7 +157,7 @@ and on a refused save, and drop it when ordering ends. This is a
 stricter form of what `ContributorsListPanel.vue` does: it copies the
 array rather than keeping a reference, and restores without a reload. In
 `HighlightsListPanel.vue`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlights-cancel-ordering-keeps-moved-rows/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlights-cancel-ordering-keeps-moved-rows/fix.diff)):
 
 ```diff
 -								@click="isOrdering = true"
@@ -223,7 +223,7 @@ Small: a few lines in one ui-library component, with an e2e step.
 ## Evidence
 
 - The walk script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlights-cancel-ordering-keeps-moved-rows/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlights-cancel-ordering-keeps-moved-rows/walk.js)
   takes the Steps as `rvaca`; the argument `failed` takes the refused
   save, and `neighbour` the Control. Run it with
   `node bin/probe.js all shared/playwright/checks/issues/highlights-cancel-ordering-keeps-moved-rows/walk.js [failed|neighbour]`.

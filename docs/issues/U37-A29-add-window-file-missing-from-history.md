@@ -10,13 +10,13 @@
   - 3.3: none (code; no History for a discussion)
 - **Introduced** `pkp/pkp-lib#12344` for `pkp/pkp-lib#12248` · [756d7004a1](https://github.com/pkp/pkp-lib/commit/756d7004a11f581e9757740ac2ed3c0a09ebaf1a) · merged 2026-02-15 · Vitaliy Bezsheiko (Vitaliy-1); the reply's "… uploaded by …" line followed in `pkp/pkp-lib#12451` · [c69d929b26](https://github.com/pkp/pkp-lib/commit/c69d929b26472e4e810aac9f294742eefe7f9a3e) · merged 2026-03-15
 - **Upstream** none found (2026-10-12)
-- **Tracked in** spec U37 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a29)
+- **Tracked in** spec U37 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a29)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 Update 2026-10-12: the order of History lines saved within one second
 is a fault of its own, reported as
-[pkp-e2e#948](https://github.com/jardakotesovec/pkp-e2e/issues/948).
+[pkp-e2e#948](https://github.com/pkp/e2e/issues/948).
 The fix proposed here does not depend on it, and the Proposed fix says
 how the two go together. Walked again on each branch's tip, with the
 fix tried again. A sentence of Evidence said the History's sort would
@@ -124,7 +124,7 @@ Discussion created by dbarnes (Journal editor) on 2026-10-12
 
 The reply's two lines can be listed the other way round, depending on
 whether they were saved within one second. That is the fault of
-[pkp-e2e#948](https://github.com/jardakotesovec/pkp-e2e/issues/948),
+[pkp-e2e#948](https://github.com/pkp/e2e/issues/948),
 not this one.
 
 Removing the first message's file:
@@ -189,7 +189,7 @@ Reach:
 In `addTask()`, once the discussion or task is saved and its creation
 logged, log the first message's files with the same `logTaskFiles()`
 call that `addNote()` makes for a reply
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-window-file-missing-from-history/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-window-file-missing-from-history/fix.diff)).
 
 ```diff
 @@ addTask()
@@ -233,9 +233,9 @@ leaves alone:
 
 The History has no order for lines of one second: they are listed as
 the database returns them. That is the fault of
-[pkp-e2e#948](https://github.com/jardakotesovec/pkp-e2e/issues/948).
+[pkp-e2e#948](https://github.com/pkp/e2e/issues/948).
 Its fix
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/fix.diff))
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/fix.diff))
 adds the entry's id as a second order column to the event log's query
 in `Collector.php` and takes a sort that sorts nothing out of
 `TaskResource.php`. With both fixes applied, the walk listed
@@ -277,14 +277,14 @@ Small: one call in one method, following `addNote()`, and a test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-window-file-missing-from-history/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-window-file-missing-from-history/walk.js)
   takes the Steps as `dbarnes` on each app:
   `PROBE_FEATURE=<dataset fleet> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/add-window-file-missing-from-history/walk.js`.
   After each "History" it reads the discussion's rows of `event_log`
   (`log_id`, `date_logged`, `event_type`), which is how the report knows
   which lines shared a second and in which order they were saved.
 - Control:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-window-file-missing-from-history/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-window-file-missing-from-history/neighbour.js),
   run the same way: "Add" without a file, and "Add" with figure.png
   followed by an "Edit" of the name only. Walked with the fix and
   without it; without it, both show the created line only.
@@ -306,7 +306,7 @@ Small: one call in one method, following `addNote()`, and a test.
   03:13:58 on OJS, 03:14:24 on OMP and 03:14:48 on OPS. The control was
   not walked with both fixes.
 - The fix's hunk changes the same lines of `addTask()` as the fix in
-  [U37-A3-writer-told-of-own-message.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U37-A3-writer-told-of-own-message.md).
+  [U37-A3-writer-told-of-own-message.md](https://github.com/pkp/e2e/blob/main/docs/issues/U37-A3-writer-told-of-own-message.md).
   The two changes are independent, but applying both needs a manual
   merge.
 - Walked on OJS, OMP and OPS `main` on 2026-10-12, 03:08–03:16 UTC, on
@@ -344,7 +344,7 @@ Small: one call in one method, following `addNote()`, and a test.
     `date_logged` alone (line 116). The `sortBy()` in
     `TaskResource::toArray()` (lines 62–66) sorts nothing, as it is
     written or with its argument written as pairs: the
-    [sortcheck.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/sortcheck.php)
+    [sortcheck.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/history-same-second-order/sortcheck.php)
     of pkp-e2e#948, run from OJS's root on 2026-10-12.
   - The "Download" link's stage: `TaskResource.php` (line 118) takes it
     from the log entry and falls back to the task's own.

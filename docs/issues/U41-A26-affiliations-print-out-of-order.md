@@ -10,7 +10,7 @@
   - 3.3: none (code; one affiliation per contributor)
 - **Introduced** `pkp/pkp-lib#13003`, pushed to `main` without a PR · [5f62747939](https://github.com/pkp/pkp-lib/commit/5f627479391ae83503b970e4430cf99fd72efe6e) (one query for all contributors) and [a91a65ee20](https://github.com/pkp/pkp-lib/commit/a91a65ee20892ffe6cb109df28f10db8864952ed) (its joins) · 2026-08-27 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-11-23)
-- **Tracked in** spec U41 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a26)
+- **Tracked in** spec U41 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a26)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -129,7 +129,7 @@ the order added ("University of Alberta , Second Institute u41n23e",
 contributors, they read "Second Institute u41n23e , University of
 Alberta" and "Second Institute u41n23e , Indiana University" (the space
 before the comma is
-[a separate fault](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A27-affiliations-space-before-comma.md)).
+[a separate fault](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A27-affiliations-space-before-comma.md)).
 A reload reads the same. Each reversed page's
 `citation_author_institution` tags and that contributor's
 `affiliations` in the publication the workflow page loads
@@ -250,7 +250,7 @@ Reach:
 
 Order the collector's query by the affiliation's id, which is the
 order the affiliations were added in.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-print-out-of-order/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-print-out-of-order/fix.diff):
 
 ```diff
 --- a/lib/pkp/classes/affiliation/Collector.php
@@ -319,7 +319,7 @@ Small: one line in the shared collector, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliations-print-out-of-order/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliations-print-out-of-order/walk.js)
   (helpers in `lib.js` beside it, which holds everything it needs). It
   takes the Steps and reads, beside them, the publication the workflow
   page loads, the page's `citation_author_institution` tags, the stored
@@ -347,7 +347,7 @@ Small: one line in the shared collector, and a test.
   were not read in the analyzed state.
 - The earlier finding that two contributors are enough on items made
   fresh comes from walks on the campaign's own test installs (spec U41
-  [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a26),
+  [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a26),
   its evidence footnote), not from PKP's dataset.
 - 3.5: the Steps walked on OMP and OPS `stable-3_5_0` (the published
   version is editable there too, under the same warning) kept the order

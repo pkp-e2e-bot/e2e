@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced; present since at least [886f4103e8](https://github.com/pkp/pkp-lib/commit/886f4103e82353fe42a914735c6a20f09e5bc0d9) (2013-04-22)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U26 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a14)
+- **Tracked in** spec U26 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a14)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ Reach:
   apps.
 - A press's Internal Review builds no revisions task at all, because
   of that `Decision::PENDING_REVISIONS` argument (pkp-e2e
-  [#555](https://github.com/jardakotesovec/pkp-e2e/issues/555)); once
+  [#555](https://github.com/pkp/e2e/issues/555)); once
   that is fixed, this line limits the internal task to one author too.
 - `PKPManageFileApiHandler::saveMetadata()` holds a clean-up that
   deletes the decision's task for every author once revisions are in,
@@ -159,15 +159,15 @@ Reach:
   upload window posts `reviewRoundId=null`.
 - Deleting the only revised file: the task does not come back for any
   author, a separate fault in `Repository::delete()`, spec U26
-  [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a9)
-  (pkp-e2e [#862](https://github.com/jardakotesovec/pkp-e2e/issues/862)).
+  [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a9)
+  (pkp-e2e [#862](https://github.com/pkp/e2e/issues/862)).
 
 ## Proposed fix
 
 Act for every user the caller passes, as
 `EditorDecisionNotificationManager` does: decide once whether the task
 is due, then build or delete it for each author. Proposed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/co-author-revisions-task-stays-after-upload/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/co-author-revisions-task-stays-after-upload/fix.diff)),
 in `PendingRevisionsNotificationManager::updateNotification()`:
 
 - replace `$userId = current($userIds)` and its check with one filter,
@@ -185,12 +185,12 @@ out.
 
 With the fix for the "Resubmit for review." task that stays after an
 upload (spec U26
-[A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a13),
-[U26-A13-resubmit-task-stays-after-revisions-upload.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U26-A13-resubmit-task-stays-after-revisions-upload.md)),
+[A13](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a13),
+[U26-A13-resubmit-task-stays-after-revisions-upload.md](https://github.com/pkp/e2e/blob/main/docs/issues/U26-A13-resubmit-task-stays-after-revisions-upload.md)),
 the two touch the same method: A13 adds a block before the removal
 branch that deletes the resubmit task once revisions are in, and with
 this fix that block loops over `$userIds` as well. Both as one diff:
-[fix-with-a13.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/co-author-revisions-task-stays-after-upload/fix-with-a13.diff).
+[fix-with-a13.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/co-author-revisions-task-stays-after-upload/fix-with-a13.diff).
 Tried on OJS `main`: with two authors, both lose "Resubmit for review."
 after an upload on a "Resubmit for Review" round (without it both keep
 it) and both lose "Revision required." after the steps above.
@@ -228,7 +228,7 @@ it.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/co-author-revisions-task-stays-after-upload/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/co-author-revisions-task-stays-after-upload/walk.js)
   (`MODE=nb` is the control, `MODE=resubmit` the same steps after
   "Resubmit for Review"):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp shared/playwright/checks/issues/co-author-revisions-task-stays-after-upload/walk.js`.

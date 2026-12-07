@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Counter R5" page)
 - **Introduced** `pkp/pkp-lib#9600` for `pkp/pkp-lib#8248` · [c260d3719e](https://github.com/pkp/pkp-lib/commit/c260d3719e9b3d9dd2a49331d108bfabc1bb3181) · 2023-12-12 (merged 2024-01-24) · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a5)
+- **Tracked in** spec U64 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ that is the one-line first alternative below, and a product decision to
 take before either change is made.
 
 The patch is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-counter-r5-error-while-restricted/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-counter-r5-error-while-restricted/fix.diff),
 four short hunks in `lib/pkp`, as a diff against the app root:
 
 - `Context::isSushiApiPublic(Site $site): bool`, new, holds the rule
@@ -207,9 +207,9 @@ Small: about 30 changed lines in one repository, and a unit test.
 
 - A Playwright script that runs the Steps and the control on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-counter-r5-error-while-restricted/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-counter-r5-error-while-restricted/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editor-counter-r5-error-while-restricted/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editor-counter-r5-error-while-restricted/lib.js).
   Run it with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/section-editor-counter-r5-error-while-restricted/walk.js`.
 - The check of what must not change is the same script with

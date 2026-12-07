@@ -11,7 +11,7 @@
   - 3.3: OJS (code)
 - **Introduced** not traced; present since at least [2744a3fafc](https://github.com/pkp/ojs/commit/2744a3fafcfc67e63f33eb0fadc8e1ff46c0f96a) (2013-10-16)
 - **Upstream** `pkp/pkp-lib#5266` (open), covering the "Volume" box's length only: its open PR `pkp/ojs#3344` narrows that box to 5 characters, which still lets 99999 through, and leaves "Year" as it is
-- **Tracked in** spec U50 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a5), [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a6)
+- **Tracked in** spec U50 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a5), [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
 
 Check "Year" for digits as "Volume" is checked, and refuse either one
 above what a `smallint` holds, in `IssueForm`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-big-volume-or-lettered-year/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-big-volume-or-lettered-year/fix.diff)):
 
 ```diff
 +    /** The largest volume or year the issues table stores (smallint) */
@@ -216,14 +216,14 @@ and an e2e scenario.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-big-volume-or-lettered-year/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-big-volume-or-lettered-year/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/issue-big-volume-or-lettered-year/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets
   c657990, 2026-10-01, PostgreSQL). It also reads the server log lines
   and the stored `issues` rows (`3|3|1|20`). The neighbour checks (the
   Control and the unchanged "Issue Data" save):
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-big-volume-or-lettered-year/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-big-volume-or-lettered-year/neighbour.js).
 - Walked on `main` and `stable-3_5_0`, OJS, with the same observation on
   both; on each, one request answered 500 (step 5) and no script error
   was logged. OMP and OPS have no issues.

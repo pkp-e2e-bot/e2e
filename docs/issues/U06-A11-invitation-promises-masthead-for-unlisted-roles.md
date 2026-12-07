@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Invite to a role")
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-26)
-- **Tracked in** spec U06 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a11)
+- **Tracked in** spec U06 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a11)
 - **Checked** 2026-10-26, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -222,7 +222,7 @@ Let the email promise a listing only for a role the masthead lists. In
 +            if ($roleOnMasthead && !empty($userUserGroup->masthead)) {
 ```
 
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-promises-masthead-for-unlisted-roles/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-promises-masthead-for-unlisted-roles/fix.diff)).
 A role the masthead does not list then gets the existing "Your name will
 not appear in {journal}'s masthead as a {role}." This is true when the
 email is sent and needs no new string. It covers roles held and offered.
@@ -274,9 +274,9 @@ Small: one condition in one pkp-lib method.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-promises-masthead-for-unlisted-roles/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-promises-masthead-for-unlisted-roles/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-promises-masthead-for-unlisted-roles/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-promises-masthead-for-unlisted-roles/lib.js))
   takes steps 1–9 on OJS, OMP and OPS. With `neighbour` as its argument
   it walks only the neighbour check. Each run starts from an install
   freshly loaded from the default dataset:

@@ -11,7 +11,7 @@
   - 3.3: none (code; no registration agency setting)
 - **Introduced** `pkp/pkp-lib#8643` for `pkp/pkp-lib#8310` · [2d1ba43f39](https://github.com/pkp/pkp-lib/commit/2d1ba43f39a4fe418c1574dc2981d21868bb5292) · 2023-02-15 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a19)
+- **Tracked in** spec U45 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a19)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -205,7 +205,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main` as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/agency-choice-unticks-every-doi-kind/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/agency-choice-unticks-every-doi-kind/fix.diff):
 with it, the Steps store `["publication","peerReview"]` on the journal
 and `["publication"]` on the server, step 7 shows the kept kinds
 ticked, and step 8 lists the articles (preprints). The dropped-kind-last
@@ -269,12 +269,12 @@ contexts already affected.
 - Kept script that takes the Steps in the browser on OJS and OPS (OMP
   is skipped: no surface), on an install loaded from PKP's default test
   dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/agency-choice-unticks-every-doi-kind/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/agency-choice-unticks-every-doi-kind/walk.js)
   (steps 1–8), run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/agency-choice-unticks-every-doi-kind/walk.js`;
   `WALK=neighbour` in front takes the dropped-kind-last case.
   Steps 9–10 are
-  [wayround.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/agency-choice-unticks-every-doi-kind/wayround.js),
+  [wayround.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/agency-choice-unticks-every-doi-kind/wayround.js),
   run the same way right after walk.js, without a reset. Both read the
   stored `enabledDoiTypes` from the database beside the screens.
 - The fix, tried 2026-10-01 on the `main` tips below:

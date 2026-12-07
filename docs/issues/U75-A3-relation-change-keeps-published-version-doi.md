@@ -10,7 +10,7 @@
   - 3.3: none (code; the DOI is kept, but nothing reads it without the status)
 - **Introduced** `pkp/ops#411` for `pkp/pkp-lib#7191` · [8fd2c6d834](https://github.com/pkp/ops/commit/8fd2c6d8341aef30ca36115520f399af1e45494e) · 2022-10-19 · Alec Smecher (asmecher), PR author; commit by Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U75 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a3)
+- **Tracked in** spec U75 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -171,7 +171,7 @@ other readers do. That covers versions already stored with a stray DOI
 and the two writers `edit()` does not see: a REST `POST …/publications`
 (`addPublication()`, through `add()`) and `version()`, which copies a
 stray DOI onto a new version through `add()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/relation-change-keeps-published-version-doi/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/relation-change-keeps-published-version-doi/fix.diff),
 one change in `pkp/ops` and one in `pkp/crossref-ops`):
 
 ```diff
@@ -209,7 +209,7 @@ proposal; the team decides.
 **Alternatives:**
 
 - Point the workflow control back at `/relate`: the fix the
-  [U75 A1-A2 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A1-A2-relations-save-refused.md)
+  [U75 A1-A2 report](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A1-A2-relations-save-refused.md)
   proposes, for the route's own access check
   (`requiresProductionStageAccess` in OPS's `SubmissionController`). For
   this fault it covers that control only, not the wizard or API
@@ -232,7 +232,7 @@ proposal; the team decides.
   since 3.4; a 400 from `validate()` would be the stricter choice.
   `Publication::edit` hook listeners see `vorDoi` null in those params.
   `relate()` becomes redundant but can stay.
-- The [U75 A1-A2 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A1-A2-relations-save-refused.md)
+- The [U75 A1-A2 report](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A1-A2-relations-save-refused.md)
   points the workflow's "Relations" back at `/relate`, whose `relate()`
   stores an empty DOI for the other two statuses. That fix alone ends
   steps 1 to 9. The wizard path, API clients (POST and PUT), stored
@@ -257,9 +257,9 @@ see change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/relation-change-keeps-published-version-doi/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/relation-change-keeps-published-version-doi/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/relation-change-keeps-published-version-doi/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/relation-change-keeps-published-version-doi/lib.js),
   run on an install loaded from the default dataset:
   `node bin/probe.js ops shared/playwright/checks/issues/relation-change-keeps-published-version-doi/walk.js`
   takes steps 1 to 9; `MODE=wizard` in front takes steps 10 to 14, and

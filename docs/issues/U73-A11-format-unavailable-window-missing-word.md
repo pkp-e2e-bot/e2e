@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#146` for `pkp/pkp-lib#825` · [461a0e1d58](https://github.com/pkp/omp/commit/461a0e1d5897d48d05752673fa55c98d2e8a6b3a) · 2015-10-21 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a11)
+- **Tracked in** spec U73 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a11)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -94,7 +94,7 @@ Reach:
 
 Add the missing word, keeping the emphasis on the same words as the
 "available" message
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-unavailable-window-missing-word/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-unavailable-window-missing-word/fix.diff)):
 
 ```diff
  msgid "grid.catalogEntry.availableRepresentation.removeMessage"
@@ -122,7 +122,7 @@ Small: one word in one English locale file.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/format-unavailable-window-missing-word/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-unavailable-window-missing-word/walk.js)
+  [`shared/playwright/checks/issues/format-unavailable-window-missing-word/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-unavailable-window-missing-word/walk.js)
   takes steps 1 to 5 (it reuses the helpers of
   `format-controls-offered-then-refused/lib.js`):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js omp shared/playwright/checks/issues/format-unavailable-window-missing-word/walk.js`

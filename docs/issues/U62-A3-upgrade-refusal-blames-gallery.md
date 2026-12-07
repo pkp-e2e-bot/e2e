@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; an older version only, since the same version is upgraded again there)
 - **Introduced** not traced; two changes: [5a5becffa5](https://github.com/pkp/pkp-lib/commit/5a5becffa51b61d75c0507a9d8e44948661502a6) (`pkp/pkp-lib#142`, 2014-07-04, Alec Smecher (asmecher)) gave the refusal the gallery's sentence, and [cc90cbbd87](https://github.com/pkp/pkp-lib/commit/cc90cbbd87d0595709636986ca23575b7c4c7c70) (`pkp/pkp-lib#8723`, 2023-03-12, Jonas Raoni Soares da Silva (jonasraoni)) extended it to the same version
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U62 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a3)
+- **Tracked in** spec U62 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -51,7 +51,7 @@ Preconditions:
   `<class>U62g3testPlugin</class>`), the class file
   `U62g3testPlugin.php` (a `GenericPlugin` named "U62g3 Test Plugin")
   and `index.php`.
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/failed-upgrade-removes-plugin/lib.js)
   builds them (`buildPackages()`); any plugin with two releases does the
   same.
 
@@ -124,7 +124,7 @@ Reach:
   equals the gallery's but the plugin's folder is missing
   (`GalleryPlugin::getCurrentStatus()`), the state a failed upgrade
   leaves (report
-  [U62-A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A5-failed-upgrade-removes-plugin.md)).
+  [U62-A5](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A5-failed-upgrade-removes-plugin.md)).
   There the same version reaches this refusal, and with the fix below
   it would read "Plugin already installed and up-to-date." for a plugin
   whose files are gone, which is still wrong. This case is left open
@@ -140,7 +140,7 @@ Reach:
 
 Refuse with `manager.plugins.installedVersionNewest`, whose text fits
 the case:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upgrade-refusal-blames-gallery/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upgrade-refusal-blames-gallery/fix.diff).
 
 ```diff
 --- a/lib/pkp/classes/plugins/PluginHelper.php
@@ -195,7 +195,7 @@ Small: the key in one line changes, with no test and no data repair.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upgrade-refusal-blames-gallery/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upgrade-refusal-blames-gallery/walk.js)
   takes steps 1–6 on OJS, OMP and OPS; with `neighbour` it takes the
   fix's control runs. Each run starts from an install freshly loaded
   from the default dataset:

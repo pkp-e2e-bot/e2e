@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1591` for `pkp/pkp-lib#1816` · [89680ebc51](https://github.com/pkp/ojs/commit/89680ebc511b20da10de17d90dda76dd75a2541f) · 2017-10-16 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a19)
+- **Tracked in** spec U51 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a19)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ Reach:
 
 Show the price only while that purchase can be made, using the payment
 manager's `purchaseArticleEnabled()` / `purchaseIssueEnabled()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/locked-link-fee-while-payments-off/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/locked-link-fee-while-payments-off/fix.diff)):
 
 - `pages/issue/IssueHandler.php`, `setupIssueTemplate()`: assign
   `purchaseArticleEnabled` and a new `purchaseIssueEnabled`, before the
@@ -219,9 +219,9 @@ handler that already computes the first of them.
 ## Evidence
 
 - The Steps as a Playwright script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/locked-link-fee-while-payments-off/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/locked-link-fee-while-payments-off/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/lib.js)),
   run with `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/locked-link-fee-while-payments-off/walk.js`.
   It records each link's text, icon and screen-reader text and where
   each press lands, with payments off, then on again, then off with the

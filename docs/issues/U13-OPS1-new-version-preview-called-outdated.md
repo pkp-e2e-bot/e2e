@@ -10,7 +10,7 @@
   - 3.3: none (code; no preview of an unpublished version)
 - **Introduced** `pkp/pkp-lib#5299` · [2004cab1d5](https://github.com/pkp/omp/commit/2004cab1d5b55cb524c9236359ef7e1646a4b3c5) (OMP, 2022-11-24) and [fa646e5cf7](https://github.com/pkp/ops/commit/fa646e5cf78a7c66dd4aa7252e70c3e332e915eb) (OPS, 2022-11-25) · ajnyga (ajnyga)
 - **Upstream** `pkp/pkp-lib#13774` (open), covering OMP and `pkp/pkp-lib#13775` (open), covering OPS, the team's copies of this issue (2026-11-10). Before it: none found (2026-10-06)
-- **Tracked in** spec U13 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops1); spec U69 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a4)
+- **Tracked in** spec U13 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops1); spec U69 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a4)
 - **Checked** 2026-10-06, each branch's tip (the commits in Evidence);
   the OJS control on `main` 2026-10-01, at bade233f73
 - **Model** claude-opus-5-5
@@ -170,7 +170,7 @@ Reach:
   outdated version published on 2026-10-06. …" alone (walked). On
   `main` that page answers a server error on the default dataset
   (`ChapterDAO::getCurrentPublicationChapterDoi()`, a separate fault in
-  the [U69 register](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a19)),
+  the [U69 register](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a19)),
   so the notice cannot be seen there; the template is the same (code).
 - The file viewers decide their own outdated banner from
   `isLatestPublication`, also without a preview test: `pdfJsViewer` in
@@ -189,10 +189,10 @@ Reach:
 
 Recommended: chain the two notices as OJS does, in OPS
 `preprint_details.tpl` and OMP `monograph_full.tpl`
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/fix-ops.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/fix-omp.diff);
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/fix-ops.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/fix-omp.diff);
 for OMP 3.4,
-[fix-omp-3_4.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/fix-omp-3_4.diff)):
+[fix-omp-3_4.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/fix-omp-3_4.diff)):
 
 ```diff
  			{translate key="submission.viewingPreview" url=$submissionUrl}
@@ -246,7 +246,7 @@ Small: a two-line change in one template per app, copying OJS.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-preview-outdated-notice/walk.js)
   takes the Steps on OPS and OMP and the OJS control on an install
   freshly loaded from the default dataset (steps 1 to 4, then the
   preview's chapter (OMP) and first file link, then steps 5 and 6); then

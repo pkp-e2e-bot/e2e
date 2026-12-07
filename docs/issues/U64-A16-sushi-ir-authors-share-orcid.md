@@ -10,7 +10,7 @@
   - 3.3: none (code; no COUNTER R5 reports)
 - **Introduced** `pkp/ojs#3465` and `pkp/ops#313` for `pkp/pkp-lib#6782` · [5b00b02642](https://github.com/pkp/ojs/commit/5b00b026428b1c6856b24e7208fe17accc9c1235) · 2021-12-10 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U64 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a16)
+- **Tracked in** spec U64 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a16)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -49,7 +49,7 @@ borrowed iD.
   the authors out of its request or ignore the identifiers. An editor
   can send the downloaded file instead, which has no borrowed iDs but
   names only each work's last author
-  ([U64 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md),
+  ([U64 A15](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md),
   a separate fault).
 
 Medium: in a machine-read report, the author list beside the usage
@@ -191,7 +191,7 @@ Reach:
 - Only the JSON answer of the SUSHI address. The downloaded file's
   "Authors" column is built in `getTSVReportItems()`, a separate loop
   with no borrowed iD; its own fault is
-  [U64 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md)
+  [U64 A15](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md)
   (code, and walked there).
 - OJS "Journal Article Requests (IR_A1)" inherits the method; its
   SUSHI address `ir_a1` always shows the authors, so it has the same
@@ -205,9 +205,9 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main`:
-[`fix-ojs.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sushi-ir-authors-share-orcid/fix-ojs.diff)
+[`fix-ojs.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sushi-ir-authors-share-orcid/fix-ojs.diff)
 and
-[`fix-ops.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sushi-ir-authors-share-orcid/fix-ops.diff),
+[`fix-ops.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sushi-ir-authors-share-orcid/fix-ops.diff),
 the same change in each app's `IR.php`: start each author's entry as a
 new array, as the surrounding code builds `$item`. With it, only Alan
 Mwandenga and Catherine Kwantes carry an `Identifier`. A control run
@@ -242,7 +242,7 @@ are unchanged.
   prefix, rather than the full `https://orcid.org/…` address) was not
   checked; the diff leaves the value as it is, the same address the
   downloaded file writes.
-- [U64 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md)
+- [U64 A15](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md)
   is the downloaded file's fault in the same file, with a fix of its
   own; the two can go in one pull request.
 - Backport: `IR.php` is the same file on 3.5, so the diffs apply there
@@ -257,7 +257,7 @@ Small: one array literal in each app's `IR.php`, no data repair, tried.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/sushi-ir-authors-share-orcid/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sushi-ir-authors-share-orcid/walk.js)
+  [`shared/playwright/checks/issues/sushi-ir-authors-share-orcid/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sushi-ir-authors-share-orcid/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,ops <walk.js>`
   (add `neighbour` for the fix's control). It ran on installs freshly

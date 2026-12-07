@@ -10,7 +10,7 @@
   - 3.3: OJS (on "Use the article's publication date"), OPS (code)
 - **Introduced** `pkp/pkp-lib#4651` for `pkp/pkp-lib#4618` · [4571ea62c4](https://github.com/pkp/pkp-lib/commit/4571ea62c44b4354e6f5c1b8ebb7744bdf78851d) · 2019-04-08 · ajnyga (ajnyga), the reset to the current defaults; with `pkp/ojs#2457` for `pkp/pkp-lib#2072` · [88aba9a0cb](https://github.com/pkp/ojs/commit/88aba9a0cb9a46881fdb0c2b46c3f311d98be7d5) · 2019-09-05 · Nate Wright (NateWr), the unguarded year; both first in 3.2.0. OPS inherited both: `pkp/ops#5` · [5746436953](https://github.com/pkp/ops/commit/57464369535d117c0a286a05ca82ef0c9ea7d4c3) · 2020-04-07 · ajnyga (ajnyga)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U40 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a2)
+- **Tracked in** spec U40 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -164,8 +164,8 @@ Reach:
 
 Guard the date in both apps' `_getContextLicenseFieldValue()` the way
 OMP does
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/fix-ojs.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/fix-ops.diff)):
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/fix-ojs.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/fix-ops.diff)):
 
 ```diff
 --- a/classes/submission/Submission.php   (OJS)
@@ -238,9 +238,9 @@ repair step, if the team takes it, adds an upgrade migration to both.
 
 - Kept script that takes the Steps on the three apps (the press as the
   control), on an install loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reset-permissions-copyright-year-1970/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/reset-permissions-copyright-year-1970/walk.js`.
   It records each "Permissions & Disclosure" box's value and whether it

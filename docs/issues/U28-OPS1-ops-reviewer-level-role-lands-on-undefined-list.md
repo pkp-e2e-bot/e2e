@@ -12,7 +12,7 @@
 - **Introduced** [e9e12edf5d](https://github.com/pkp/ops/commit/e9e12edf5d5c10a1eca202117102769fb5012353)
   for `pkp/pkp-lib#10835` · 2025-03-11 · Taslan Graham (taslangraham)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U28 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#ops1)
+- **Tracked in** spec U28 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#ops1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -180,7 +180,7 @@ Reach, checked in the code on `main` unless marked:
 In pkp-lib, offer the reviewer dashboard only where the application has
 a review stage, in the three places that now key on the role level
 alone. The patch is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-reviewer-level-role-lands-on-undefined-list/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-reviewer-level-role-lands-on-undefined-list/fix.diff),
 against the app root:
 
 ```diff
@@ -246,7 +246,7 @@ address stays refused.
 
 - Stop offering the "Reviewer" level on OPS (an OPS override of
   `getRoleNames()`). That is the open question
-  [U54 OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#ops2),
+  [U54 OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#ops2),
   a product decision. It would stop new roles, but roles already created
   keep sending their holders to the broken page, so it needs this fix or
   a migration beside it. This fix holds whichever way that question is
@@ -280,9 +280,9 @@ for small.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset, on OPS and on OJS and OMP as the controls:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-reviewer-level-role-lands-on-undefined-list/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-reviewer-level-role-lands-on-undefined-list/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-reviewer-level-role-lands-on-undefined-list/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-reviewer-level-role-lands-on-undefined-list/lib.js).
   Run it from a pkp-e2e checkout with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/ops-reviewer-level-role-lands-on-undefined-list/walk.js`.
   `neighbour` as a last argument runs the neighbour check alone. For

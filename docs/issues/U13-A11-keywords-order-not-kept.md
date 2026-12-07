@@ -10,7 +10,7 @@
   - 3.3: none (code; the keywords are read `ORDER BY seq`)
 - **Introduced** `pkp/pkp-lib#10324` for `pkp/pkp-lib#10292` · [025a6fc](https://github.com/pkp/pkp-lib/commit/025a6fc71ade25af6dfd75ba27a0be82e22db6c9) · 2025-01-04 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a11)
+- **Tracked in** spec U13 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a11)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -214,7 +214,7 @@ form, and all of 3.5).
 The scope's second `orderBy`, on the primary key, is needed in ordinary
 data: `seq` restarts at 1 for each language, so "tide" and "marée" both
 hold 1, and the primary key keeps such ties in insertion order.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/keywords-order-not-kept/fix.diff):
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/keywords-order-not-kept/fix.diff):
 
 ```diff
 --- a/lib/pkp/classes/controlledVocab/ControlledVocabEntry.php
@@ -287,7 +287,7 @@ Small: one scope and two one-line calls in pkp-lib, and a unit test.
 - Kept script that takes the Steps on OJS, OMP and OPS, on installs
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/keywords-order-not-kept/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/keywords-order-not-kept/walk.js),
+  [`shared/playwright/checks/issues/keywords-order-not-kept/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/keywords-order-not-kept/walk.js),
   run with `PROBE_FEATURE=issues-ir25 PROBE_AGENT=ir25 node bin/probe.js all shared/playwright/checks/issues/keywords-order-not-kept/walk.js`.
   It runs the precondition's statement and step 7's read through `psql`,
   and records the entries' `seq` and place in the table (`ctid`) after

@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#7508` for `pkp/pkp-lib#5998` · [30fc760610](https://github.com/pkp/pkp-lib/commit/30fc760610e2475b26546d753491c6eb82561f7b) · 2021-11-30 · Henrique Ramos (henriqueramos)
 - **Upstream** `pkp/pkp-lib#10036` (closed). Its fix catches the HTTP client's exception in the gallery's list, which works on 3.3; on 3.4 and later that exception no longer reaches the list, so the fix does nothing there
-- **Tracked in** spec U62 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a1)
+- **Tracked in** spec U62 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -186,7 +186,7 @@ Reach:
 Skip the parse in `PluginGalleryDAO::_getDocument()` when there is no
 document, so an unreachable gallery lists no plugins. The diff, tried as
 written on the three apps:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-gallery-offline-stays-loading/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-gallery-offline-stays-loading/fix.diff).
 
 ```diff
          $doc = new DOMDocument('1.0', 'utf-8');
@@ -243,9 +243,9 @@ API, hook or stored data, and was tried as written on the three apps.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-gallery-offline-stays-loading/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-gallery-offline-stays-loading/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-gallery-offline-stays-loading/lib.js):
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-gallery-offline-stays-loading/lib.js):
   the Steps, both groups; it can also walk one group alone, or read only
   the "Installed Plugins" list for the with-and-without-fix comparison.
   Run:

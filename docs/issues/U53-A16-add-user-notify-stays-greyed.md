@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#143` for PKP bug 8707 (the jQuery 1.11 upgrade) · [37fd452694](https://github.com/pkp/pkp-lib/commit/37fd452694293e32789d862e7075793fca4c40ea) and [ae3a41dc42](https://github.com/pkp/pkp-lib/commit/ae3a41dc42b7001920d23fa850ea4333255058a0) · 2014-08-14 · Bruno Beghelli (beghelli); commits by Michael Thessel
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a16)
+- **Tracked in** spec U53 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a16)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -131,7 +131,7 @@ Reach:
 
 Set "Notify User" with `.prop()`, as line 91 does for the password
 boxes
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-user-notify-stays-greyed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-user-notify-stays-greyed/fix.diff)):
 
 ```diff
  		$(':password', $form).
@@ -170,7 +170,7 @@ committed `pkp.min.js` rebuilt in three app repositories.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-user-notify-stays-greyed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-user-notify-stays-greyed/walk.js)
   takes the Steps, records the password boxes' and "Notify User"'s
   state after each step, and reads the mailbox. Its `nb` mode ticks,
   unticks and ticks "Generate Password" again and creates an account

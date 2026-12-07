@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** `pkp/ops#6` for `pkp/pkp-lib#5622` · [09189ff724](https://github.com/pkp/ops/commit/09189ff7242ebc86113a179372eaa743dea24053), [559c1e475c](https://github.com/pkp/ops/commit/559c1e475cfd7456f0d2ba0a2752e26818e7897a) · 2020-04-09 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#ops3)
+- **Tracked in** spec U54 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#ops3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,7 +156,7 @@ Reach:
     Indonesian and Kyrgyz have no OPS `locale.po` at all. All of these
     print "##user.role.subEditor##": a missing translation, not a stale
     one. The report
-    [U13-OPS7-OPS8-ops-french-preprint-raw-keys.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md)
+    [U13-OPS7-OPS8-ops-french-preprint-raw-keys.md](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OPS7-OPS8-ops-french-preprint-raw-keys.md)
     notes the same gap for its own keys.
   - OJS and OMP name the level with their own French texts (walked).
 
@@ -166,7 +166,7 @@ The French (Canada) and Spanish translators translate the two entries
 again on Weblate and clear their fuzzy flags. No developer change is
 needed on `main` or 3.5: PKP merges Weblate's OPS translations into
 `stable-3_5_0`, and from there into `main`. The result is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-moderator-reads-series-editor/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-moderator-reads-series-editor/fix.diff):
 
 ```diff
 --- a/locale/fr_CA/locale.po
@@ -224,7 +224,7 @@ with no data to repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/ops-french-moderator-reads-series-editor/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-french-moderator-reads-series-editor/walk.js)
+  [`shared/playwright/checks/issues/ops-french-moderator-reads-series-editor/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-moderator-reads-series-editor/walk.js)
   takes the Steps on OPS, with OJS and OMP as controls, on an install
   freshly loaded from the default dataset. It runs from a pkp-e2e
   checkout:
@@ -273,7 +273,7 @@ with no data to repair.
   "Moderator" was first suggested).
 - The Moderator row's name, "##default.groups.name.sectionEditor##", is
   the report
-  [U57-A8-french-default-texts-stored-as-codes.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U57-A8-french-default-texts-stored-as-codes.md):
+  [U57-A8-french-default-texts-stored-as-codes.md](https://github.com/pkp/e2e/blob/main/docs/issues/U57-A8-french-default-texts-stored-as-codes.md):
   a missing French text saved into the server's data, another cause.
 - Not driven: 3.4 and 3.3 (code only); Spanish and the other languages
   (code only; the dataset offers English and French); the statistics

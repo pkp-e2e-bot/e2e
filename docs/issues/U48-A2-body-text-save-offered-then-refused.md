@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Body Text" page)
 - **Introduced** `pkp/ui-library#747` for `pkp/pkp-lib#11994` · [0f007c5e](https://github.com/pkp/ui-library/commit/0f007c5e1d84a51a799499dbd84bcfbd512cc296) · 2025-12-10 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-11-11)
-- **Tracked in** spec U48 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a2)
+- **Tracked in** spec U48 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a2)
 - **Checked** 2026-11-11, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -93,7 +93,7 @@ galley.
 **Observed**: in step 4 the page offers the toolbar, an editable text
 editor, "Save" and "Export", with "Unsaved Changes" beside "Save" (a
 never-saved Body Text shows the badge on opening,
-[U48 A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14)).
+[U48 A14](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14)).
 The typed line appears. "Export to HTML" answers 201: the line "HTML
 galley saved." shows under "Export", and "Unsaved Changes" stays.
 "Save" opens:
@@ -183,7 +183,7 @@ leaves: the page has no `beforeunload` handler, so a reload drops the
 text without asking, and its `navigationGuard` for the workflow's side
 menu is never installed, the workflow store having no
 `setNavigationGuard`
-([U48 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a15)).
+([U48 A15](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a15)).
 
 Reach:
 
@@ -204,10 +204,10 @@ Reach:
   the Author, whose view lists no "Body Text".
 - The same pattern, separate fixes: the "JATS XML" page's "Make
   available with publication"
-  ([U48 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A1-jats-make-available-offered-then-refused.md);
+  ([U48 A1](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A1-jats-make-available-offered-then-refused.md);
   its component has `canEdit` but does not apply it to that box) and
   the "Media" page's actions
-  ([U47 A1](https://github.com/jardakotesovec/pkp-e2e/issues/493),
+  ([U47 A1](https://github.com/pkp/e2e/issues/493),
   `pkp-e2e#493`; fixed by `pkp/ui-library#1030`, 2026-11-06).
 
 ## Proposed fix
@@ -232,7 +232,7 @@ hand it to `BodyTextEditor`. When it is false, `BodyTextEditor`:
   once the side menu's guard is installed (A15), a person who cannot
   save is never asked about changes they cannot clear. On a never-saved
   version the editor marks itself changed on opening
-  ([U48 A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14)),
+  ([U48 A14](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a14)),
   which would otherwise ask exactly that;
 - greys out "Export to HTML" and "Preview: PDF" while the version has
   no saved Body Text, since there is nothing they may export and an
@@ -261,7 +261,7 @@ The prop is `required: true` on the page, as on
 `WorkflowPublicationForm`, so a config that stops passing it is warned
 about in development, as the dropped line was not. On the reusable
 `BodyTextEditor` it defaults to `true`, so its story is unchanged.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-save-offered-then-refused/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-save-offered-then-refused/fix.diff):
 
 ```diff
 --- a/lib/ui-library/src/pages/workflow/composables/useWorkflowConfig/workflowConfigEditorialOJS.js
@@ -357,7 +357,7 @@ and the editor's own read-only feature.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-save-offered-then-refused/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-save-offered-then-refused/walk.js)
   with its helpers in `lib.js` beside it, steps 1–9 on a freshly
   loaded default dataset:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/body-text-save-offered-then-refused/walk.js`.

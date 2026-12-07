@@ -10,7 +10,7 @@
   - 3.3: OMP (code; the same test drops the same filters, the request itself was not run)
 - **Introduced** two changes in pkp/omp: an unknown series ignored since the OAI interface was added, [f22c5e4bc1](https://github.com/pkp/omp/commit/f22c5e4bc1f27e5a47f138271f89e0ca134136d0) · 2012-03-10 · Bruno Beghelli; an unknown press ignored since [980d0b4450](https://github.com/pkp/omp/commit/980d0b445046a939dd44e222079d8d1140d6abe0) for `pkp/pkp-lib#2407` · 2017-03-31 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#omp3)
+- **Tracked in** spec U19 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#omp3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -189,7 +189,7 @@ Reach:
   and, after the fix, "No matching records in this repository", as a
   journal answers for a deleted section's set. Code only, not driven,
   and read without the separate fault of
-  [pkp-e2e#254](https://github.com/jardakotesovec/pkp-e2e/issues/254)
+  [pkp-e2e#254](https://github.com/pkp/e2e/issues/254)
   in the same joins.
 - `from` and `until` still apply to the records listed (code).
 - A press that is not enabled stays out: `p.enabled = 1` is not
@@ -202,7 +202,7 @@ Reach:
 
 Recommended, tried: test the two IDs with `isset()` and take them from
 the enclosing scope, as OJS's and OPS's `OAIDAO` do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-unknown-set-lists-other-records/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-unknown-set-lists-other-records/fix.diff)):
 
 ```diff
 -            ->when($pressId, function ($query, $pressId) {
@@ -250,7 +250,7 @@ site-wide list without a set and with each press's set, a `from` and an
   for the live half and two for the deleted half) and the two `AND`
   clauses of the live half (216, 217). That also makes the deleted
   half bind a value for each placeholder it writes. Not tried there.
-- [pkp-e2e#254](https://github.com/jardakotesovec/pkp-e2e/issues/254)
+- [pkp-e2e#254](https://github.com/pkp/e2e/issues/254)
   proposes a fix in the deleted records' half of the same method. The
   two touch different lines and do not depend on each other.
 - Guard: no test asks a list with a `set`. pkp-lib's
@@ -268,7 +268,7 @@ two apps. This is a proposal; the team decides.
 
 - Kept script that takes the Steps on an install loaded from PKP's
   default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-unknown-set-lists-other-records/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-unknown-set-lists-other-records/walk.js),
   run after `npm run fleet-prep -- --feature issues-omp3 --dataset 2 --reset`
   with
   `PROBE_FEATURE=issues-omp3 PROBE_AGENT=omp3 node bin/probe.js all shared/playwright/checks/issues/oai-unknown-set-lists-other-records/walk.js`.
@@ -277,9 +277,9 @@ two apps. This is a proposal; the team decides.
   also takes the neighbour reads and, on OJS and OPS, the same steps as
   the control (submissions 17 and 19 copied). Its helpers are those of
   two other reports,
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-own-address-loses-deleted-records/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-own-address-loses-deleted-records/lib.js)
   (the press, the OAI reads) and
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)
   (the Native XML Plugin). The script builds nothing outside the
   screens.
 - The fix, tried 2026-10-01 on the OMP `main` tip below:

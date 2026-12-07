@@ -13,7 +13,7 @@
   open issue, `pkp/pkp-lib#13410`, covers another symptom of the same
   change (an author cannot cancel an incomplete submission on a preprint
   server)
-- **Tracked in** spec U35 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#ops3)
+- **Tracked in** spec U35 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#ops3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -191,7 +191,7 @@ Reach:
 
 Ask for the application's first stage, as `pkp/pkp-lib#10883` did in the
 two sibling queries, with the same comment.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/moderator-assigned-email-never-sent/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/moderator-assigned-email-never-sent/fix.diff):
 
 ```diff
          // Send an email to assigned editors
@@ -248,7 +248,7 @@ Small: one query in one method, and no unit test fixture to build.
 - The kept script takes the Steps on all three apps, OJS and OMP as the
   control, and counts the "assigned" emails per mailbox, which shows that
   the people who must get none get none and nobody gets two:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/moderator-assigned-email-never-sent/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/moderator-assigned-email-never-sent/walk.js),
   with its helpers in `lib.js` beside it. It runs from a pkp-e2e checkout
   against installs freshly loaded from the default dataset
   (`PROBE_FEATURE` names the install set, `PROBE_AGENT` the output

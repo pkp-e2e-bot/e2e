@@ -11,7 +11,7 @@
   - 3.3: none (code; no foreign key there)
 - **Introduced** the unchecked save, which 3.3 stores silently: `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 · Nate Wright (NateWr). The server error, from 3.4 on: `pkp/pkp-lib#8296` for `pkp/pkp-lib#6093` · [b9e93cca93](https://github.com/pkp/pkp-lib/commit/b9e93cca930f570ea88d21bfc1a40ca71a4db32b) · 2022-09-27 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a11)
+- **Tracked in** spec U36 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,7 +156,7 @@ is left alone. The legacy upload form already
 makes this check, with the same DAO call and the same message
 (`SubmissionFilesUploadForm::validate()`, `GenreDAO::getById($genreId,
 $context->getId())`, `submission.upload.noGenre`). The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-file-edit-save-no-component-server-error/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-file-edit-save-no-component-server-error/fix.diff):
 
 ```diff
 --- a/lib/pkp/classes/submissionFile/Repository.php
@@ -235,9 +235,9 @@ form, and a unit test.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-file-edit-save-no-component-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-file-edit-save-no-component-server-error/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-file-edit-save-no-component-server-error/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-file-edit-save-no-component-server-error/lib.js))
   takes steps 1–5 on OJS and OMP, then reloads and reads the row and the
   file's stored `genre_id`. With `MODE=neighbour` it takes the four
   saves a fix must leave alone. At step 2 it takes the first choice of

@@ -11,7 +11,7 @@
   - 3.3: OPS (code; on PHP 8)
 - **Introduced** OPS's copy of OJS's commit for `pkp/ojs#2626` (`pkp/pkp-lib#5430`) · [0b4cd8e53a](https://github.com/pkp/ops/commit/0b4cd8e53a4a9ebf8277d8ae7103a76edd849e84) · 2020-02-17 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#8758` (closed with a fix to OMP's copy of the form only, `pkp/omp#1360`; OPS's copy keeps the line)
-- **Tracked in** spec U44 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#ops1)
+- **Tracked in** spec U44 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#ops1)
 - **Checked** 2026-11-05, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -172,7 +172,7 @@ Other places the same fault could be, checked in the code:
 
 Read the setting as a list, as OJS's and OMP's copies of the form and
 OPS's own grid handler do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-galley-identifiers-form-fails-never-saved/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-galley-identifiers-form-fails-never-saved/fix.diff)):
 
 ```diff
 -        $enablePublisherId = $request->getContext()->getData('enablePublisherId');

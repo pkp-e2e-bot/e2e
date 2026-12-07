@@ -10,7 +10,7 @@
   - 3.3: none (code; as 3.4)
 - **Introduced** `pkp/pkp-lib#9469` for `pkp/pkp-lib#8887` · [c075b30b36](https://github.com/pkp/pkp-lib/commit/c075b30b3618627813e8e10102ea9134e661a928) · 2023-10-25 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U28 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a1)
+- **Tracked in** spec U28 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Reach:
 ## Proposed fix
 
 Make the endpoint take what the page sends
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-list-search-sort-pager-inert/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-list-search-sort-pager-inert/fix.diff),
 two files in pkp-lib). In `getReviewAssignments()` the loop gains
 four cases: `searchPhrase`, `orderBy` (`id` only,
 `APP\submission\Collector::ORDERBY_ID`, with `orderDirection`; the
@@ -274,9 +274,9 @@ order the team should agree on.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-list-search-sort-pager-inert/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-list-search-sort-pager-inert/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-list-search-sort-pager-inert/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-list-search-sort-pager-inert/lib.js).
   It takes the Steps on an install loaded from the default dataset
   (pkp/datasets e8dafbc, 2026-10-02; PostgreSQL) and records, per
   step, the list request's query, its `itemsMax` and item IDs, and

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; refused the same way)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a21); the server error the refusal ends in on `main` and 3.5 is [U09-A18-picture-over-request-limit-server-error](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md)
+- **Tracked in** spec U36 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a21); the server error the refusal ends in on `main` and 3.5 is [U09-A18-picture-over-request-limit-server-error](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ Have `PKPApplication` compute the largest file one request can carry,
 the smaller of `upload_max_filesize` and `post_max_size` less a
 margin, and derive `getIntMaxFileMBs()` and `getReadableMaxFileSize()`
 from it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/exact-limit-file-passes-size-check-then-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/exact-limit-file-passes-size-check-then-refused/fix.diff)):
 
 ```diff
 +    public const UPLOAD_REQUEST_MARGIN = 65536;
@@ -225,8 +225,8 @@ Small: one class in pkp-lib and a unit test, tried.
 ## Evidence
 
 - The kept script, shared with U09-A18-picture-over-request-limit-server-error:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/lib.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-over-request-limit-server-error/lib.js).
   Its `MODE=exact` takes these Steps through a second `php -S` of the
   same install with both limits at 8M, and `MODE=nbexact` the control,
   walked with the fix in and out:

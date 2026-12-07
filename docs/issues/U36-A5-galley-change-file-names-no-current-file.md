@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Current file" heading there)
 - **Introduced** `pkp/pkp-lib#12440` with `pkp/ui-library#824` for `pkp/pkp-lib#12349` · [117c353d58](https://github.com/pkp/pkp-lib/commit/117c353d58c6efee7893522371549da3976253ba) · 2026-03-11 · Touhidur Rahman (touhidurabir). That change put the heading on screen; the upload form in pkp-lib has not filled it in since `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a5)
+- **Tracked in** spec U36 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,7 +169,7 @@ A proposal: assign `revisedFileName` again in
 `PKPSubmissionFilesUploadBaseForm::fetch()`, in both places the
 refactor removed it, from the file's `name` as the drop-down's options
 already read it, and escape it in the template. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-change-file-names-no-current-file/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-change-file-names-no-current-file/fix.diff):
 
 ```diff
 --- a/lib/pkp/controllers/wizard/fileUpload/form/PKPSubmissionFilesUploadBaseForm.php
@@ -248,9 +248,9 @@ template; ui-library and the apps are not touched.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-change-file-names-no-current-file/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-change-file-names-no-current-file/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-change-file-names-no-current-file/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-change-file-names-no-current-file/lib.js))
   takes the Steps on OJS and OPS and records the step's lines, the
   "Current file" section's markup and the wizard's requests. `MODE=nb`
   opens "Upload" above "Submission Files" (OJS submission 4, OMP

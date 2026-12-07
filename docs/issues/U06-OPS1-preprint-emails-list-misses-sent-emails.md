@@ -10,7 +10,7 @@
   - 3.3: none (code; the list there is built from the stored templates, with no per-app list of emails)
 - **Introduced** not traced (pkp-lib emails added to the shared list since 3.4 were not added to the preprint server's own list); present since at least [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) (2023-10-06)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U06 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#ops1), spec U03 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#ops2), spec U04 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#ops2)
+- **Tracked in** spec U06 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#ops1), spec U03 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#ops2), spec U04 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#ops2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -179,7 +179,7 @@ The reach, read in the code unless marked otherwise:
 ## Proposed fix
 
 Add the nine pkp-lib mailables to OPS's list in `APP\mail\Repository::map()`
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/fix-ops.diff)),
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/fix-ops.diff)),
 and say in the method's comment that every pkp-lib mailable OPS sends
 belongs there:
 
@@ -258,9 +258,9 @@ and a unit test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/lib.js))
   takes the Steps on each app, with OJS and OMP as the control (OJS
   invites `ccorino` as Copyeditor, OMP `aclark`), and records the search,
   the template's subject when "Edit" opens it, the full list and the

@@ -10,7 +10,7 @@
   - 3.3: none (code; the same)
 - **Introduced** `pkp/ojs#4146` for `pkp/pkp-lib#699` · [2c65b53000](https://github.com/pkp/ojs/commit/2c65b530009ed8876cbc18a6979a21d4930e0949) · 2024-04-16 · jyhein (jyhein)
 - **Upstream** none found (2026-12-04)
-- **Tracked in** spec U20 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ojs1)
+- **Tracked in** spec U20 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ojs1)
 - **Checked** 2026-09-26; the Cause's code re-read at `main` on 2026-12-04
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Small: one line in one OJS plugin, and a test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/U20/reports/rep.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U20/reports/rep.js),
+  [`shared/playwright/checks/U20/reports/rep.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U20/reports/rep.js),
   run as
   `PROBE_FEATURE=U20 PROBE_AGENT=rep node bin/probe.js ojs shared/playwright/checks/U20/reports/rep.js`
   with phases `seed,ojs1`. It builds its own scratch journal "Tide

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/ui-library#43` for `pkp/pkp-lib#4867` · [6b6d7ef9](https://github.com/pkp/ui-library/commit/6b6d7ef9f0d108e4406df83bf839db3b43163018) · 2019-10-09 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a9)
+- **Tracked in** spec U44 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
   a typeable box with "Add Check Number". It stays editable for these
   participants, like every other text box on these pages. That is a
   separate, open question
-  ([U40 A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a8))
+  ([U40 A8](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a8))
   and left out here. Code.
 - DOIs on `main`, 3.5 and 3.4: nothing uses `FieldPubId`. A DOI is
   assigned on the "DOIs" page (`PKPDoisHandler`, managers and site
@@ -144,7 +144,7 @@ already gives its fields `requireWhen` through `provide()` (which
 `FormFieldLabel` injects), so the form can hand out `canSubmit` the same
 way. `FieldPubId` then greys "Assign" and "Clear" when the form cannot
 be saved, and the plugin's `FieldPubIdUrn` inherits this through
-`extends`. The diff, [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-assign-offered-without-edit-rights/fix.diff):
+`extends`. The diff, [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-assign-offered-without-edit-rights/fix.diff):
 
 ```diff
 --- a/lib/ui-library/src/components/Form/Form.vue
@@ -207,7 +207,7 @@ Small: a few lines in two ui-library files and a Storybook `play` test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-assign-offered-without-edit-rights/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-assign-offered-without-edit-rights/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–9 and the control
   on a freshly loaded default dataset:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/urn-assign-offered-without-edit-rights/walk.js`.

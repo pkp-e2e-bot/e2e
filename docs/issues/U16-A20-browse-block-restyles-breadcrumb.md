@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/browse#14` for `pkp/pkp-lib#11443` · [09c47fb8c5](https://github.com/pkp/browse/commit/09c47fb8c58f05c066796e9f4c1ef96228425d69) · 2025-06-02 · Taslan Graham (taslangraham)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a20)
+- **Tracked in** spec U16 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a20)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -113,7 +113,7 @@ Reach:
 ## Proposed fix
 
 In pkp/browse, scope the rule to the block's marked link
-([fix-a20.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-a20.diff),
+([fix-a20.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-a20.diff),
 written against the OJS and OPS app roots, where the plugin sits):
 
 ```diff
@@ -171,9 +171,9 @@ Small: one selector in one template.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js
   all shared/playwright/checks/issues/browse-block-sidebar/walk.js` on an
   install reset to the default dataset (its header gives the reset and

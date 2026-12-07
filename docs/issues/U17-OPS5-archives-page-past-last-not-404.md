@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** a commit with no PR: [273334899e](https://github.com/pkp/ops/commit/273334899e1743f43c58c6e2033eddf70c740b74) · 2019-09-26 · ajnyga (ajnyga)
 - **Upstream** `pkp/pkp-lib#10596` (closed, fixed for OJS's issue archive only in `pkp/ojs#4514`, `pkp/ojs#4515` and `pkp/ojs#4516`; the preprint archive was not covered)
-- **Tracked in** spec U17 [OPS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#ops5)
+- **Tracked in** spec U17 [OPS5](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#ops5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ preprints, before the page's preprints are fetched:
 ```
 
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archives-page-past-last-not-404/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archives-page-past-last-not-404/fix.diff).
 Tried on `main`:
 
 - The typed page 2 answered "404 Not Found".
@@ -160,7 +160,7 @@ nothing posted still gets its "Archives" page.
 
 The fix does not touch `preprints.tpl` or the type of
 `$publishedSubmissions`. The report on the empty server's page
-([U17 OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-OPS1-archives-empty-server-says-nothing.md))
+([U17 OPS1](https://github.com/pkp/e2e/blob/main/docs/issues/U17-OPS1-archives-empty-server-says-nothing.md))
 changes that template's test, and the two fixes do not depend on each
 other.
 
@@ -204,9 +204,9 @@ OJS's 404, and an e2e check.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archives-page-past-last-not-404/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archives-page-past-last-not-404/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archives-page-past-last-not-404/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archives-page-past-last-not-404/lib.js),
   which reads the page with U17 OPS1's helper) takes the Steps signed
   out and records the archive's heading, preprint count and page links,
   then the section page past its last one as the control.

@@ -10,7 +10,7 @@
   - 3.3: none (code; nothing is refused at "Save" there)
 - **Introduced** `pkp/pkp-lib#13512` (direct commits, no PR) · [07bc43fe67](https://github.com/pkp/pkp-lib/commit/07bc43fe6732e0da9d486cea432ac9898d0603ab) · 2026-10-16 · Alec Smecher (asmecher); on `stable-3_5_0` as [092ec34b0f](https://github.com/pkp/pkp-lib/commit/092ec34b0ff6242a3fd9c4c63109f7d45096f259) (written 2026-10-14, committed 2026-10-16)
 - **Upstream** none found (2026-10-20)
-- **Tracked in** spec U10 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a16)
+- **Tracked in** spec U10 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a16)
 - **Checked** 2026-10-20, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -178,12 +178,12 @@ Reach:
   single-language fields, so their refusal shows under the box.
 - Not this fault: a refusal of the upload itself (a file over the
   size limit), which the box drops for another reason:
-  [U10-A16-upload-box-server-refusal-no-message](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A16-upload-box-server-refusal-no-message.md).
+  [U10-A16-upload-box-server-refusal-no-message](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A16-upload-box-server-refusal-no-message.md).
 
 ## Proposed fix
 
 A proposal, in two parts
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/logo-save-refusal-no-message-under-box/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/logo-save-refusal-no-message-under-box/fix.diff)):
 
 1. Check new pictures in `validate()`, before anything moves. A new
    `ValidatorFactory::temporaryFilesAreImages()`, written like
@@ -253,7 +253,7 @@ Tried on `main` on the three apps:
   `ContextService::validateContext()` would cover it. The cover image
   gets the same check in `Publication\Repository::validate()` in the
   fix proposed in
-  [the issue report on a version created with a refused cover](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/2026-10-19-pkp-lib-13512-refused-cover-version-created.md),
+  [the issue report on a version created with a refused cover](https://github.com/pkp/e2e/blob/main/docs/issues/2026-10-19-pkp-lib-13512-refused-cover-version-created.md),
   which uses the same helper.
 - The 400 body of the context, site and publication routes changes
   from a flat list to a list per language, the shape validation
@@ -275,8 +275,8 @@ catches), tried; it changes the 400 body REST clients read.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/logo-save-refusal-no-message-under-box/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/logo-save-refusal-no-message-under-box/lib.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/logo-save-refusal-no-message-under-box/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/logo-save-refusal-no-message-under-box/lib.js)
   takes these Steps:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/logo-save-refusal-no-message-under-box/walk.js`,
   with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5. The default mode

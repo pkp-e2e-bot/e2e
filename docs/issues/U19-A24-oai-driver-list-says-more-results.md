@@ -10,7 +10,7 @@
   - 3.3: OJS (code; both)
 - **Introduced** no PR; the plugin's first commit · [d29ac627a3](https://github.com/pkp/ojs/commit/d29ac627a337fcc0feb759578da1a37606ac2a2e) · 2011-10-13 · Bozana Bokan (bozana). The cut after a hundred records: `pkp/ojs#2905` for `pkp/pkp-lib#6264` · [56fd4a3a3f](https://github.com/pkp/ojs/commit/56fd4a3a3f642d6ce0a965a0d6215843e7878022) · 2020-10-14 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a24)
+- **Tracked in** spec U19 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a24)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -226,9 +226,9 @@ Recommended, tried on `main` and on 3.5: page over the members. The
 method walks the journal's list once, keeps the rows that are in the
 set, and counts the offset, the limit and the total in members, which
 is what `listRecords()` expects
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/fix.diff)
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/fix.diff)
 for `main`,
-[fix-stable-3_5_0.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/fix-stable-3_5_0.diff)
+[fix-stable-3_5_0.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/fix-stable-3_5_0.diff)
 for 3.5):
 
 ```php
@@ -295,10 +295,10 @@ fix.
   `$funcName`; the fix ends that.
 - The three "DRIVER" reports change the same two files. This one stands
   alone (`DRIVERDAO.php`) and should go first or with the fix for
-  [U19 A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A23-oai-driver-set-lists-article-without-galley.md),
+  [U19 A23](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A23-oai-driver-set-lists-article-without-galley.md),
   which puts articles with no galley outside the set and so makes more
   journals show the false "Resume" until this fix is in. The A23 and
-  [U19 A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md)
+  [U19 A11](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md)
   diffs touch the same lines of `DRIVERPlugin.php`; one PR for the
   three is the simplest.
 - Guard: OJS has no test of the plugin. A DAO test with database
@@ -314,10 +314,10 @@ on a large journal has to be timed first, the test needs fixtures, and
 
 - Kept scripts that take the Steps through the screens on an install
   loaded from PKP's default test dataset, with their helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/lib.js):
-  [large.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/large.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/lib.js):
+  [large.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/large.js)
   (steps 1 to 6) and
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-list-says-more-results/walk.js)
   (steps 7 to 12), each run after
   `npm run fleet-prep -- --feature issues-a23 --dataset 3 --reset` with
   `PROBE_FEATURE=issues-a23 PROBE_AGENT=a24 node bin/probe.js ojs shared/playwright/checks/issues/oai-driver-list-says-more-results/walk.js`
@@ -350,7 +350,7 @@ on a large journal has to be timed first, the test needs fixtures, and
   more results.", and its "Resume" answers "The requested
   resumptionToken is invalid or has expired". That is the browser
   view's own fault on every list
-  ([U19 A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A4-oai-browser-last-part-says-more-results.md));
+  ([U19 A4](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A4-oai-browser-last-part-says-more-results.md));
   a harvester sees the list end there.
 - Introduced: `git log -S` on `$total = $result->RecordCount();` and on
   `$count++ && $total++` in `plugins/generic/driver/`; 56fd4a3a3f is on
@@ -366,7 +366,7 @@ on a large journal has to be timed first, the test needs fixtures, and
   first hundred rows; a journal other than the installation's first,
   whose lists also carried the first journal's deleted records until
   `pkp/pkp-lib#13566` (U19 A1,
-  [pkp-e2e#254](https://github.com/jardakotesovec/pkp-e2e/issues/254)).
+  [pkp-e2e#254](https://github.com/pkp/e2e/issues/254)).
 - Unverified: which services harvest by this set today and whether
   they can use the journal's whole list; how a harvester treats a
   repeated record or "noRecordsMatch" as the last answer of a list; the

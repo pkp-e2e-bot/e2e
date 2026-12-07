@@ -10,7 +10,7 @@
   - 3.3: none (code; no data citations)
 - **Introduced** `pkp/pkp-lib#12079` for `pkp/pkp-lib#6278` · [bd6bebd1fa](https://github.com/pkp/pkp-lib/commit/bd6bebd1faa00435910c67ee46fb1d7eb7298f00) · 2026-02-13 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U42 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a9)
+- **Tracked in** spec U42 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a9)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -170,7 +170,7 @@ and keep the text test for everything else:
  
 ```
 
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submits-without-required-data-citations/fix.diff).)
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submits-without-required-data-citations/fix.diff).)
 The fix stays in the one loop every required property goes through, so
 a list-valued property added later is covered too. It follows the
 funders check just above it, which asks the collection `isEmpty()`.
@@ -224,8 +224,8 @@ beside it, guarded by the e2e item.
 ## Evidence
 
 - Script that takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submits-without-required-data-citations/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submits-without-required-data-citations/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submits-without-required-data-citations/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submits-without-required-data-citations/lib.js),
   run on an install loaded from the default dataset:
   `node bin/probe.js <ojs|omp|ops> shared/playwright/checks/issues/submits-without-required-data-citations/walk.js`.
   The check that a submission with a data citation still goes in is
@@ -234,7 +234,7 @@ beside it, guarded by the e2e item.
   Citation" with the title "u42r1 ocean dataset" and the relationship
   "supporting", "Save", a reload (needed on a press or a preprint
   server, U42
-  [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a10)),
+  [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a10)),
   "Continue" from "Upload Files", then the abstract and steps 8–10.
 - Tips walked: `main`: OJS ff004d0973 (pkp-lib 987776cd04, ui-library
   64d6736318), OMP 3b0ecf794c and OPS c8af945bb7 (pkp-lib 3dc90c81a6,

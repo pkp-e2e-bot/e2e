@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#306` for `pkp/pkp-lib#1527` · [825986f471](https://github.com/pkp/omp/commit/825986f471eeb933c5dd3a3dfec0f773efcdecd9) · 2016-07-12 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U44 [OMP8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp8)
+- **Tracked in** spec U44 [OMP8](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp8)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -171,7 +171,7 @@ makes, not wording, so they need no translator. Correct the unused DOI
 example the same way rather than remove it, because OJS and OPS keep
 the same key; removing it from all three apps is a separate clean-up.
 The whole change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-pattern-example-unknown-placeholder/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-pattern-example-unknown-placeholder/fix.diff)
 (47 `.po` files, nothing else).
 
 Tried on `main`: with the fix in, the window's example reads
@@ -203,7 +203,7 @@ Small: text changes in `.po` files only, no code or data change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-pattern-example-unknown-placeholder/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-pattern-example-unknown-placeholder/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js omp
   shared/playwright/checks/issues/urn-pattern-example-unknown-placeholder/walk.js`
   on an install reset to the default dataset (its header gives the reset
@@ -214,7 +214,7 @@ Small: text changes in `.po` files only, no code or data change.
   dataset from pkp/datasets eaf024c5 (2026-10-18): the same text and
   the same URN on both. The page script error that comes with choosing
   the pattern in step 7 is spec U44's
-  [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a11);
+  [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a11);
   no server error came with any step. MySQL not checked (nothing here
   depends on the database).
 - Not driven: publishing a book with such a URN. The meta tag and

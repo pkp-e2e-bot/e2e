@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR (a direct commit for PKP bug 8265, lib/pkp's first theme plugins) · [8898d6a190](https://github.com/pkp/pkp-lib/commit/8898d6a1903963fcbf797b49c5963448cc24c641) · 2013-09-17 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U62 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a16)
+- **Tracked in** spec U62 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a16)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -61,7 +61,7 @@ Preconditions:
   on each page load and the fault does not show).
 - Two packages of a small theme built on "Default Theme", each a
   `.tar.gz` of one folder `ir1201a/`, on the computer.
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/lib.js)
   builds them (`buildPackages(dir)`); by hand, `tar -czf <file> ir1201a`
   in the folder's parent.
   - `ir1201a-1.0.0.0.tar.gz`, folder `ir1201a/` with four files.
@@ -257,7 +257,7 @@ Reach:
 In `PluginHelper::upgradePlugin()`, delete the compiled styles once the
 upgrade has succeeded, the way a theme save does in
 `PKPContextController::editTheme()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/fix.diff)):
 
 ```diff
 +use APP\core\Application;
@@ -338,11 +338,11 @@ pattern, tried on the three apps.
 ## Evidence
 
 - By hand: the Steps above, with the two packages built by
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/lib.js)
   (`buildPackages(dir)` writes `pkg/ir1201a-1.0.0.0.tar.gz` and
   `pkg/ir1201a-1.0.1.0.tar.gz` under `dir`).
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/walk.js),
   run on a dataset fleet reset first, per app:
   `bin/app-lock.sh shared ojs -- env PROBE_FEATURE=issues-ir1201a PROBE_AGENT=ir1201a node bin/probe.js ojs shared/playwright/checks/issues/upgraded-theme-keeps-old-styles/walk.js`
   (`neighbour` as the last argument runs the fix's neighbour check

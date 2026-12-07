@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** no PR, for PKP bug 7730 · [26afc06efd](https://github.com/pkp/pkp-lib/commit/26afc06efd7688f269c8965048afbe083d1628c3) · 2012-08-13 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U72 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a14)
+- **Tracked in** spec U72 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a14)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -170,7 +170,7 @@ Reach:
 - The same chapter row, unhandled, breaks a delete in another category
   grid, the book's "Representatives": `getElementsByType()` counts it
   as a data row
-  ([its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A21-emptied-representative-group-shows-nothing.md),
+  ([its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A21-emptied-representative-group-shows-nothing.md),
   a different method and fix in the same file, which could land
   together).
 
@@ -179,7 +179,7 @@ Reach:
 Recommended: in `CategoryGridHandler.prototype.getEmptyElement()`, give
 a category's own row no placeholder, so re-adding or moving it never
 hides the "No Items" line
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/fix.diff)):
 
 ```diff
  		if ($element.hasClass('category_grid_body')) {
@@ -232,7 +232,7 @@ in their order).
   template change `main` already has from `pkp/pkp-lib#13453`
   ([3a5a039743](https://github.com/pkp/pkp-lib/commit/3a5a0397434174e1c6b2bfcefa7e10be73e2a4f6)):
   the four `is_a()` tests on `PKP\controllers\grid\GridCategoryRow`
-  ([backport-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/backport-3_5.diff);
+  ([backport-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/backport-3_5.diff);
   its last template hunk needs re-cutting for 3.4's `gridRow.tpl`,
   whose neighbouring lines differ). On 3.5 with `strict = On` the
   JavaScript fix alone left the fault as it was. With the template
@@ -247,9 +247,9 @@ Small: four lines in one lib/pkp file, and an e2e check.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/lib.js),
   run on an install freshly loaded from the dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/cancel-ordering-hides-no-items-line/walk.js [neighbour]`.
   Without an argument it takes steps 1–10; `neighbour` drags "Appendix

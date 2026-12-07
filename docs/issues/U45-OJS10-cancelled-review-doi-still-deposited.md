@@ -10,7 +10,7 @@
   - 3.3: none (code; no review DOIs)
 - **Introduced** `pkp/pkp-lib#12257` and `pkp/ojs#5297` for `pkp/pkp-lib#11332` · [231d428cdd](https://github.com/pkp/pkp-lib/commit/231d428cdd4c5074e7b4651e27362d86eaba8878) · 2026-01-27 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U45 [OJS10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ojs10)
+- **Tracked in** spec U45 [OJS10](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs10)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -203,7 +203,7 @@ Apply the public review data's acceptance test in all five methods:
 `filterByIsAccepted(true)` in the two collectors, and its three
 conditions (`date_confirmed` set, not declined, not cancelled) in
 `canHaveDoi()` and the two raw queries
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancelled-review-doi-still-deposited/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancelled-review-doi-still-deposited/fix.diff),
 pkp-lib and OJS):
 
 ```diff
@@ -295,16 +295,16 @@ Medium: five methods in two repositories, pkp-lib and OJS, plus a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancelled-review-doi-still-deposited/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancelled-review-doi-still-deposited/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cancelled-review-doi-still-deposited/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cancelled-review-doi-still-deposited/lib.js),
   run with `node bin/probe.js ojs <walk.js>` (`WALK=nb` for the
   neighbour check) on a fresh load of PKP's default test dataset for OJS
   `main` (pkp/datasets `7912e09`, 2026-10-14, PostgreSQL). Beside each
   DOIs-page read it reads the stored review DOIs and the lists the
   deposit code builds (`getExportableDOIsPeerReviewIds()`,
   `getAllDepositableSubmissionIds()`) with the read-only
-  [xml-read.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U45/H15/xml-read.php),
+  [xml-read.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U45/H15/xml-read.php),
   and the queued jobs from the `jobs` table.
 - Not seen: what Crossref receives. The test install cannot reach
   Crossref, so the `DepositSubmission` of steps 12 and 17 failed at

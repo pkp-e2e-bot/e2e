@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** not traced as one change; present since at least [4e3820b271](https://github.com/pkp/ojs/commit/4e3820b271c810e852467b2b22dcf6b060d2f4a5) (2007-10-01)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a14)
+- **Tracked in** spec U51 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a14)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
 Proposal: move the "only PDFs are restricted" exemption ahead of the
 fee branch in both handlers, so access follows the box exactly as the
 padlock already does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/non-pdf-galley-shown-open-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/non-pdf-galley-shown-open-refused/fix.diff)):
 
 ```diff
                  if (!(!$subscriptionRequired || … || $subscribedUser || $purchasedIssue)) {
@@ -222,7 +222,7 @@ is a ruling the team should make before merging.
 
 ## Evidence
 
-- Script: [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/non-pdf-galley-shown-open-refused/walk.js), after `npm run fleet-prep -- --feature issues-sb4 --dataset 4 --reset`: `PROBE_FEATURE=issues-sb4 PROBE_AGENT=sb4 node bin/probe.js ojs shared/playwright/checks/issues/non-pdf-galley-shown-open-refused/walk.js` (3.5: `PKP_E2E_LINE=stable-3_5_0` in front).
+- Script: [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/non-pdf-galley-shown-open-refused/walk.js), after `npm run fleet-prep -- --feature issues-sb4 --dataset 4 --reset`: `PROBE_FEATURE=issues-sb4 PROBE_AGENT=sb4 node bin/probe.js ojs shared/playwright/checks/issues/non-pdf-galley-shown-open-refused/walk.js` (3.5: `PKP_E2E_LINE=stable-3_5_0` in front).
 - Fix: `node bin/try-fix.js apply shared/playwright/checks/issues/non-pdf-galley-shown-open-refused/fix.diff ojs`, the script again, then `revert`.
 - Tips: OJS `main`
   [b84f8e2e44](https://github.com/pkp/ojs/commit/b84f8e2e4495c7453dc1569fc160ea364a0dae51)

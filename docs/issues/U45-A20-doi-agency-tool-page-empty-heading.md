@@ -10,7 +10,7 @@
   - 3.3: none (code; the page has its heading)
 - **Introduced** `pkp/ojs#3881` and `pkp/ops#517` for `pkp/pkp-lib#8838` · [509fb7f243](https://github.com/pkp/ojs/commit/509fb7f243b223812e04e34c3b97709b4082f036), [95d5e7e8da](https://github.com/pkp/ops/commit/95d5e7e8dab0f5ee12f2d9d17dfab8c1594e4b6a) · 2023-04-20 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a20)
+- **Tracked in** spec U45 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a20)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -148,8 +148,8 @@ Reach:
 In `DOIPubIdExportPlugin::display()`, call
 `ImportExportPlugin::display()` in the index case, before the template
 is rendered. This is a proposal:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/fix-ojs.diff) and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/fix-ops.diff), the same change in each app's class.
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/fix-ojs.diff) and
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/fix-ops.diff), the same change in each app's class.
 
 ```diff
 +use PKP\plugins\ImportExportPlugin;
@@ -218,15 +218,15 @@ Small: one call and one import in each of two apps' classes.
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset; on OMP it opens Tools and stops, since
   the list has neither tool:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/walk.js)
-  (helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/lib.js)), run with
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/walk.js)
+  (helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/lib.js)), run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/walk.js`.
   It records each page's tab title, level-one headings, breadcrumb and
   notice.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/fix-ojs.diff ojs`
   (and `fix-ops.diff ops`), then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/neighbour.js) with the same command, then
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-agency-tool-page-empty-heading/neighbour.js) with the same command, then
   `revert` for each. neighbour.js gave the same results with the fix
   in and out: "DOI management" opens the page headed "DOIs", "DOI
   settings" opens "Distribution Settings" at `#dois`, "Native XML

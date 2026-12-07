@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Not Allowed" page)
 - **Introduced** `pkp/ops#411` (opened by Alec Smecher, asmecher) for `pkp/pkp-lib#7191` · [8fd2c6d834](https://github.com/pkp/ops/commit/8fd2c6d8341aef30ca36115520f399af1e45494e) · 2022-10-19 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [OPS7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#ops7)
+- **Tracked in** spec U21 [OPS7](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Reach:
 
 Add the two texts to OPS's `locale/en/submission.po`, beside
 `submission.wizard.sectionClosed.message`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-not-allowed-page-raw-key/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-not-allowed-page-raw-key/fix.diff),
 OPS only):
 
 ```diff
@@ -204,11 +204,11 @@ Small: two entries in one locale file, tried.
 ## Evidence
 
 - Kept scripts:
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-not-allowed-page-raw-key/walk.js)
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-not-allowed-page-raw-key/walk.js)
   takes both groups of Steps on the preprint server and, as the control,
   on the journal; its first read is `ccorino` opening "New Submission"
   before any change.
-  [`moderator.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-not-allowed-page-raw-key/moderator.js)
+  [`moderator.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-not-allowed-page-raw-key/moderator.js)
   turns off self-registration on "Author" and reads the Moderator's page,
   after a Manager's control read. Each runs with
   `node bin/probe.js all shared/playwright/checks/issues/preprint-not-allowed-page-raw-key/<script>`

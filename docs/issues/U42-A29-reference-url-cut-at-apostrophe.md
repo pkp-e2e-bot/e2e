@@ -10,7 +10,7 @@
   - 3.3: none (code; no reference lookup, no data citations)
 - **Introduced** `pkp/pkp-lib#12268` for `pkp/pkp-lib#11902` · [5d1dbf0126](https://github.com/pkp/pkp-lib/commit/5d1dbf0126e5b88012fdeaaccaaac1d486469e64) · 2026-01-29 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U42 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a29)
+- **Tracked in** spec U42 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a29)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -172,7 +172,7 @@ already removes a trailing ".", ",", ";" or ":" and a ")" that closes a
 bracket opened before the address, and a short override in `Url` adds
 a trailing `'`, `!` and `*` (a closing single quotation mark, an
 exclamation mark, Markdown emphasis). The diff, against an app's root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-url-cut-at-apostrophe/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-url-cut-at-apostrophe/fix.diff).
 
 The `"`, `<` and `>` stay out of the pattern, as `pkp/pkp-lib#11902`
 wanted. The fix stays in the class that owns the pattern, so references,
@@ -212,9 +212,9 @@ unit tests. This is a proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-url-cut-at-apostrophe/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-url-cut-at-apostrophe/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-url-cut-at-apostrophe/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-url-cut-at-apostrophe/lib.js).
   It takes the Steps on a freshly loaded default dataset; with
   `MODE=neighbour` it adds the control references and a plain "URI"
   instead, and with `MODE=wayround` it types the whole address into

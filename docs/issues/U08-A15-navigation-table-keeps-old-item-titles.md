@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3346` for `pkp/pkp-lib#3287` · [02143ba508](https://github.com/pkp/pkp-lib/commit/02143ba5084228924e45be62dae1b4e82b5ef1b2) · 2018-01-31 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a15)
+- **Tracked in** spec U08 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a15)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -190,7 +190,7 @@ the menus grid too. That is accepted rather than guarded: it costs one
 fetch, the cells read the same, and it keeps one code path.
 
 The full diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/navigation-table-keeps-old-item-titles/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/navigation-table-keeps-old-item-titles/fix.diff).
 It was tried on `main`, OJS, OMP and OPS. The Steps then showed the
 Expected: "Reach us" at step 6, and "Current, Archives, Announcements"
 at step 8, each after one fetch of the menus grid. A save the form
@@ -234,7 +234,7 @@ already uses, and an e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/navigation-table-keeps-old-item-titles/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/navigation-table-keeps-old-item-titles/walk.js)
   (helpers in `lib.js` beside it), run from a pkp-e2e checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/navigation-table-keeps-old-item-titles/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). The argument

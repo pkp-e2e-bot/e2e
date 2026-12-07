@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** `pkp/pkp-lib#8688` for `pkp/pkp-lib#7524` · [c0be868701](https://github.com/pkp/pkp-lib/commit/c0be8687012685ddb4c22e523dad31d5f3c339e7) · 2023-02-22 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a14)
+- **Tracked in** spec U45 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a14)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -128,7 +128,7 @@ repeating the first sentence's wording as the two sibling prompts do:
 ```
 
 The diff that applies, against the app root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/needs-sync-question-says-stale/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/needs-sync-question-says-stale/fix.diff).
 
 Tried on `main` on the three apps: step 4's window then ends "Are you
 sure you want to mark these records as needing to be synced?". The
@@ -158,7 +158,7 @@ Small: one line in one locale file.
 
 - Kept script, which takes the Steps through the screens, then reads the
   two sibling windows and confirms the action once:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/needs-sync-question-says-stale/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/needs-sync-question-says-stale/walk.js).
   Run it on an install loaded from the default dataset with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/needs-sync-question-says-stale/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). The walk changes no

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#660` for `pkp/pkp-lib#11556` · [993573b439](https://github.com/pkp/ui-library/commit/993573b4395d23a629532676e3f60206e1631cf9) (3.5), forward-ported to main as [af709efd6d](https://github.com/pkp/ui-library/commit/af709efd6dbda7935b3089a36fc8bf369b6f69c1) · 2025-07-09 · Taslan A. Graham (taslangraham)
 - **Upstream** `pkp/pkp-lib#11556`, closed; its fix is the Introduced change, which mends only part of it
-- **Tracked in** spec U12 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a3)
+- **Tracked in** spec U12 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -172,9 +172,9 @@ Reach:
 Give the box the date as the API takes it: YYYY-MM-DD in the install's
 time zone, whatever the display format, and give the page the zone the
 server actually uses
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-expiry-date-refused-on-edit/fix.diff)
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-expiry-date-refused-on-edit/fix.diff)
 for `main`,
-[fix-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-expiry-date-refused-on-edit/fix-3_5.diff)
+[fix-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-expiry-date-refused-on-edit/fix-3_5.diff)
 for `stable-3_5_0`).
 
 In lib/ui-library, a helper beside `formatShortDate()` in
@@ -276,7 +276,7 @@ safe on installs with an empty or old-style `time_zone`.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-expiry-date-refused-on-edit/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-expiry-date-refused-on-edit/walk.js)
   (helpers in `lib.js` beside it) takes steps 1 to 11 on the dataset
   as `rvaca`, in the order above: steps 3 to 6 in a second browser
   context with `timezoneId: 'America/New_York'`, steps 7 to 11 in the

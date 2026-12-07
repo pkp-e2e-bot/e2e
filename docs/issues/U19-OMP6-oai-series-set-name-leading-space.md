@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#347` for `pkp/pkp-lib#1930` · [965c4ab823](https://github.com/pkp/omp/commit/965c4ab82307cb469f34b8364b99a1acd242c081) · 2016-11-10 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [OMP6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#omp6)
+- **Tracked in** spec U19 [OMP6](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#omp6)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -135,7 +135,7 @@ install in this report's walk; the rest is read in the code.
 ## Proposed fix
 
 Join the prefix only when there is one, in the two methods
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-series-set-name-leading-space/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-series-set-name-leading-space/fix.diff)):
 
 ```diff
 -        $title = $this->getLocalizedData('title');
@@ -200,7 +200,7 @@ names left as they are.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/oai-series-set-name-leading-space/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-series-set-name-leading-space/walk.js)
+  [`shared/playwright/checks/issues/oai-series-set-name-leading-space/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-series-set-name-leading-space/walk.js)
   takes the Steps on OMP, reads the same list at `…/fr_CA/oai`, then
   signs in as `dbarnes` and adds the control series on Settings › Press
   › "Series" › "Add Series" (Prefix "The", Title "Annals u19a13", Path

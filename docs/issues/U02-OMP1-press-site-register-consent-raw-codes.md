@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/pkp-lib#3964` and `pkp/ojs#2086` for `pkp/pkp-lib#3836` · [15c1290474](https://github.com/pkp/pkp-lib/commit/15c1290474b5597a0cb0e005d2ee313eaf139181), [e3c0072064](https://github.com/pkp/ojs/commit/e3c0072064d6fbcb68a618d633b17951d91a712f) · committed 2018-08-02, merged 2018-08-28 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U02 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#omp1)
+- **Tracked in** spec U02 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#omp1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ Add the two texts to OMP's `locale/en/locale.po`, beside the
 `user.register.form.privacyConsentThisContext` text that OMP already
 holds. OJS and OPS hold all three keys in their own `locale.po`, each
 naming its kind of context
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/fix.diff)):
 
 ```diff
 --- a/locale/en/locale.po
@@ -212,9 +212,9 @@ Small: two messages in one locale file.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-site-register-consent-raw-codes/lib.js))
   takes steps 1–9, then ticks every consent and registers, on OJS, OMP
   and OPS. With `neighbour` it presses "Register" on the press's
   (journal's, server's) own Register page with the consent unticked.

@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/ui-library#35` and `pkp/pkp-lib#5025` for `pkp/pkp-lib#2072` · [3706dabcec](https://github.com/pkp/ui-library/commit/3706dabcecfe72107a45dc78e4b3be6f4b3ec675) and [718ad72e59](https://github.com/pkp/pkp-lib/commit/718ad72e597285d2899932efbd1d87635b90efe7) · 2019-09-05 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a14)
+- **Tracked in** spec U70 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a14)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -132,7 +132,7 @@ Reach:
 
 Recommended (a proposal; the team decides): pass the title the row
 already shows
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-arrows-name-undefined/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-arrows-name-undefined/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -183,7 +183,7 @@ Small: one line in one ui-library component.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-arrows-name-undefined/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-arrows-name-undefined/walk.js).
   It takes the Steps as `dbarnes` on PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03) and reads each button's name from Chromium's
   accessibility tree (CDP `Accessibility.getPartialAXTree`). No screen
@@ -219,6 +219,6 @@ Small: one line in one ui-library component.
   accessibility, `CatalogListItem`, `orderer itemTitle`. The other
   ordering arrows with no name at all (Galleys, Funders, Data Citations)
   are a different component and cause, reported in
-  [U46-A5-ordering-arrows-unnamed.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U46-A5-ordering-arrows-unnamed.md).
+  [U46-A5-ordering-arrows-unnamed.md](https://github.com/pkp/e2e/blob/main/docs/issues/U46-A5-ordering-arrows-unnamed.md).
 - Not driven: a real screen reader; the arrows with a category chosen
   under "Filters" (the same component and line, code); 3.4 and 3.3.

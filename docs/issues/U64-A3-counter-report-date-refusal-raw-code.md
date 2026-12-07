@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Counter R5" page)
 - **Introduced** `pkp/pkp-lib#10497` for `pkp/pkp-lib#4787` · [08d4cf9c89](https://github.com/pkp/pkp-lib/commit/08d4cf9c89dbf559f3a3becb5af86f13d48fb849) · merged 2025-02-26 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U64 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a3)
+- **Tracked in** spec U64 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
 
 Teach PKP's `Validator` subclass that a `##key##` answer means "no
 translation", next to the `getMessage()` override that already does so
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-report-date-refusal-raw-code/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-report-date-refusal-raw-code/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/core/ValidationServiceProvider.php
@@ -254,7 +254,7 @@ fix the second shows the plain date as well.
   another layout, so the method is added by hand after its
   `getMessage()` override. Not tried on 3.5.
 - The related report
-  [U37 A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U37-A10-past-due-date-speaks-of-start-date.md)
+  [U37 A10](https://github.com/pkp/e2e/blob/main/docs/issues/U37-A10-past-due-date-speaks-of-start-date.md)
   names this lookup as the second change a general `after_or_equal`
   default would need: tried there, the refusal read "This date must be on
   or after ##validation.values.dateDue.today##.". By the code, with this
@@ -269,7 +269,7 @@ Small: one method in one class and a unit test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/counter-report-date-refusal-raw-code/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/counter-report-date-refusal-raw-code/walk.js)
   takes steps 1–5 on each app. Run it on an install freshly loaded from
   the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/counter-report-date-refusal-raw-code/walk.js`.

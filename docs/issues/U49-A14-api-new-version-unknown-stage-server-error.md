@@ -11,7 +11,7 @@
   - 3.3: none (code; no version stages)
 - **Introduced** `pkp/pkp-lib#10810` for `pkp/pkp-lib#10669` · [958592a159](https://github.com/pkp/pkp-lib/commit/958592a15966ca41ce8b02cfe655b74d7f554241) · 2025-05-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U49 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a14)
+- **Tracked in** spec U49 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a14)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -172,7 +172,7 @@ Reach:
 Add the rule the shared schema cannot carry in `Repository::validate()`,
 beside the schema's own rules, so the add, the edit and the version
 change all apply it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-new-version-unknown-stage-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-new-version-unknown-stage-server-error/fix.diff)):
 
 ```diff
 +use Illuminate\Validation\Rule;
@@ -243,7 +243,7 @@ of `validate()`, OPS's `SubmissionController::relatePublication()`
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-new-version-unknown-stage-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-new-version-unknown-stage-server-error/walk.js)
   with `lib.js` beside it, run on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 300c68e, 2026-10-22):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js <app|all> shared/playwright/checks/issues/api-new-version-unknown-stage-server-error/walk.js [steps|neighbour]`.

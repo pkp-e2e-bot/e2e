@@ -2476,7 +2476,7 @@ showed Copyright Year "1970" on OJS and OPS, "2026" on OMP, with holder
 Override. OJS reset again at "Use the issue's publication date": the
 unpublished item and the scheduled item "2026", the article published
 in the 2025 issue "2025".
-Issue report: [pkp-e2e#807](https://github.com/jardakotesovec/pkp-e2e/issues/807) ([docs/issues/U40-A2-reset-permissions-copyright-year-1970.md](../issues/U40-A2-reset-permissions-copyright-year-1970.md)).
+Issue report: [pkp-e2e#807](https://github.com/pkp/e2e/issues/807) ([docs/issues/U40-A2-reset-permissions-copyright-year-1970.md](../issues/U40-A2-reset-permissions-copyright-year-1970.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3 — A3 evidence.** `resetPermissions()` iterates
@@ -2572,7 +2572,7 @@ click and only re-enabled by the form's response, which a dismissed
 after Cancel (dialog dismissed) no request went to `resetPermissions`,
 no toast appeared, the item's Permissions & Disclosure was unchanged,
 and the button was still greyed two seconds later; a reload restored it.
-Issue report: [pkp-e2e#808](https://github.com/jardakotesovec/pkp-e2e/issues/808) ([docs/issues/U40-A13-reset-permissions-button-greyed-after-cancel.md](../issues/U40-A13-reset-permissions-button-greyed-after-cancel.md)).
+Issue report: [pkp-e2e#808](https://github.com/pkp/e2e/issues/808) ([docs/issues/U40-A13-reset-permissions-button-greyed-after-cancel.md](../issues/U40-A13-reset-permissions-button-greyed-after-cancel.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14 — A14 evidence.** `ChangeSubmissionLanguageMetadataForm` takes
@@ -2632,7 +2632,7 @@ the Title empty and Confirm was refused with "This field is required."
 completed" on Title after the accepted Confirm showed while the
 publication held a title in both languages, so that counter is not a
 sign of an empty title.
-Issue report: [pkp-e2e#810](https://github.com/jardakotesovec/pkp-e2e/issues/810) ([docs/issues/U40-A15-language-panel-early-pick-keeps-old-title.md](../issues/U40-A15-language-panel-early-pick-keeps-old-title.md)).
+Issue report: [pkp-e2e#810](https://github.com/pkp/e2e/issues/810) ([docs/issues/U40-A15-language-panel-early-pick-keeps-old-title.md](../issues/U40-A15-language-panel-early-pick-keeps-old-title.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17 — A17 evidence.** Live-probed 2026-09-09 (OJS, OMP and OPS, the
@@ -2680,7 +2680,7 @@ administrator with the manager role kept: 200, the panel closed, the
 language changed, on all three apps. The assistant half is a code
 reading of the route group; a permitted Copyeditor's Confirm was never
 driven (fn-i's 2026-08-28 Confirm was the manager's).
-Issue report: [pkp-e2e#814](https://github.com/jardakotesovec/pkp-e2e/issues/814) ([docs/issues/U40-A19-change-language-offered-then-refused.md](../issues/U40-A19-change-language-offered-then-refused.md)).
+Issue report: [pkp-e2e#814](https://github.com/pkp/e2e/issues/814) ([docs/issues/U40-A19-change-language-offered-then-refused.md](../issues/U40-A19-change-language-offered-then-refused.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20 — A20 evidence.** fn-g: `PKPPublicationLicenseForm` builds the
@@ -2714,7 +2714,7 @@ holding the English title (A15). First seen in a test run 2026-09-30
 (OMP, the publication fetch and the editor's style sheets held back):
 keys pressed before the editor was initialized were lost. Kept script
 `shared/playwright/checks/U40/I07/i07.js` (`PHASES=type`).
-Issue report: [pkp-e2e#1023](https://github.com/jardakotesovec/pkp-e2e/issues/1023) ([docs/issues/U40-A22-language-panel-title-typed-early-lost.md](../issues/U40-A22-language-panel-title-typed-early-lost.md)).
+Issue report: [pkp-e2e#1023](https://github.com/pkp/e2e/issues/1023) ([docs/issues/U40-A22-language-panel-title-typed-early-lost.md](../issues/U40-A22-language-panel-title-typed-early-lost.md)).
 
 <a id="fn-f-a23"></a>
 **f-a23 — A23 evidence.** lib/ui-library `FieldControlledVocab.vue`
@@ -2755,7 +2755,7 @@ with its empty-field pass (read, not driven). First seen as OJS
 scenario 2 failing on CI three times with one option left under the
 field after its first "clear the field"; the suites now wait for the
 list to take the answer before they empty the field.
-Issue report: [pkp-e2e#1138](https://github.com/jardakotesovec/pkp-e2e/issues/1138) ([docs/issues/U40-A23-term-field-emptied-reopens-suggestions.md](../issues/U40-A23-term-field-emptied-reopens-suggestions.md)).
+Issue report: [pkp-e2e#1138](https://github.com/pkp/e2e/issues/1138) ([docs/issues/U40-A23-term-field-emptied-reopens-suggestions.md](../issues/U40-A23-term-field-emptied-reopens-suggestions.md)).
 
 <a id="fn-f-a24"></a>
 **f-a24 — A24 evidence.** The badge markup is the locale string
@@ -2822,7 +2822,7 @@ from the issue. That override is no longer in OJS
 `classes/submission/Repository.php` (last touched by ojs `4ea46f5f35`,
 pkp/pkp-lib#12922; not traced further). Kept script
 `shared/playwright/checks/U40/I07/i07.js` (`PHASES=ojs1,stage`).
-Issue report: [pkp-e2e#1024](https://github.com/jardakotesovec/pkp-e2e/issues/1024) ([docs/issues/U40-OJS1-published-early-version-language-change-refused.md](../issues/U40-OJS1-published-early-version-language-change-refused.md)).
+Issue report: [pkp-e2e#1024](https://github.com/pkp/e2e/issues/1024) ([docs/issues/U40-OJS1-published-early-version-language-change-refused.md](../issues/U40-OJS1-published-early-version-language-change-refused.md)).
 
 <a id="fn-f-ojs2"></a>
 **f-ojs2 — OJS2 evidence.** Lean: not offered. The suggestions lookup
@@ -2908,7 +2908,7 @@ branch (fn-l). Live-probed 2026-08-28 (control press, License Terms
 "Terms-only paragraph omp." and no license): block `<h2 class="label">
 License </h2> <a href=""> License </a> <p>Terms-only paragraph omp.</p>`;
 the journal and the server rendered heading + paragraph only.
-Issue report: [pkp-e2e#798](https://github.com/jardakotesovec/pkp-e2e/issues/798) ([docs/issues/U40-OMP5-book-page-license-link-no-address.md](../issues/U40-OMP5-book-page-license-link-no-address.md)). The team's copy is `pkp/pkp-lib#13774` (2026-11-10).
+Issue report: [pkp-e2e#798](https://github.com/pkp/e2e/issues/798) ([docs/issues/U40-OMP5-book-page-license-link-no-address.md](../issues/U40-OMP5-book-page-license-link-no-address.md)). The team's copy is `pkp/pkp-lib#13774` (2026-11-10).
 
 <a id="fn-f-ops1"></a>
 **f-ops1 — OPS1 evidence.** fn-b: `ops/registry/userGroups.xml` author
@@ -2962,7 +2962,7 @@ sur le contenu publié." on all three apps. In French, leaving the page
 with an unsaved License URL asked nothing and the change was gone on
 return and after reload, on all three apps (Rule 10). No request
 failed and no script error was logged.
-Issue report: [pkp-e2e#548](https://github.com/jardakotesovec/pkp-e2e/issues/548) ([docs/issues/U49-A10-ops-french-date-posted-raw-key.md](../issues/U49-A10-ops-french-date-posted-raw-key.md)), shared with U49 A10 and U24 A11: the same empty texts in OPS's French file.
+Issue report: [pkp-e2e#548](https://github.com/pkp/e2e/issues/548) ([docs/issues/U49-A10-ops-french-date-posted-raw-key.md](../issues/U49-A10-ops-french-date-posted-raw-key.md)), shared with U49 A10 and U24 A11: the same empty texts in OPS's French file.
 
 ## Reference — entry points & surfaces
 

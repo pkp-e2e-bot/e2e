@@ -17,7 +17,7 @@
   development had made it daily
 - **Upstream** `pkp/pkp-lib#9143` (open), reported on 3.3, covering the
   monthly schedule; the date arithmetic below is not in it
-- **Tracked in** spec U51 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a8)
+- **Tracked in** spec U51 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a8)
 - **Checked** 2026-10-01 and 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -37,7 +37,7 @@ the weeks-before reminder.
 
 This cannot be seen today: the task stops with an error before sending
 anything ([Subscribers get no expiry reminders: the reminder task stops
-with an error and sends nothing](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A27-expiry-reminder-task-stops-with-error.md)).
+with an error and sends nothing](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A27-expiry-reminder-task-stops-with-error.md)).
 The two are best fixed together.
 
 ## Impact
@@ -151,7 +151,7 @@ Reach:
 
 Run the task daily, and compute the end dates with real date
 arithmetic, so that each end date is reached on exactly one day:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/fix.diff).
 
 - `Scheduler.php`: `->daily()` for `SubscriptionExpiryReminder`.
 - `SubscriptionExpiryReminder.php`: a new `getDueEndDates()` gives the
@@ -219,11 +219,11 @@ schedule line, with a year-long test.
 
 - Kept script, which takes the Steps (the steps of the linked report,
   the second subscription and the schedule list):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/walk.js);
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/walk.js);
   the run on moved days with the fix in:
-  [seam.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/seam.js),
+  [seam.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/seam.js),
   which moves the day with
-  [seam.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/seam.php)
+  [seam.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/seam.php)
   (`Carbon::setTestNow()`).
 - Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/walk.js` (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - Fix: `node bin/try-fix.js apply shared/playwright/checks/issues/expiry-reminders-reach-few-subscribers/trial-with-a27.diff ojs`.

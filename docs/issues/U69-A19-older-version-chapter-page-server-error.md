@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/omp#2091` for `pkp/pkp-lib#10553` · [89c20392d7](https://github.com/pkp/omp/commit/89c20392d7c005e5abfdd6a4bb1c79710571a9ca) · 2025-09-16 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-06)
-- **Tracked in** spec U69 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a19)
+- **Tracked in** spec U69 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a19)
 - **Checked** 2026-10-06, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -113,9 +113,9 @@ Preconditions:
 "Chapter 1: Mind Control—Internal or External?" under the preview notice
 "This is a preview and has not been published. View submission", at
 `…/en/catalog/book/14/version/19/chapter/54`. [Once the page opens, it
-carries no preview notice, the separate fault [pkp-e2e#297](https://github.com/jardakotesovec/pkp-e2e/issues/297), and reads
+carries no preview notice, the separate fault [pkp-e2e#297](https://github.com/pkp/e2e/issues/297), and reads
 "This is an outdated version published on {today}" instead, the
-separate fault [pkp-e2e#209](https://github.com/jardakotesovec/pkp-e2e/issues/209); neither is part of this one.] Steps 9 and 10 open the
+separate fault [pkp-e2e#209](https://github.com/pkp/e2e/issues/209); neither is part of this one.] Steps 9 and 10 open the
 older version's chapter page: the same heading under "This is an
 outdated version published on {the older version's own publication
 date}. Read the most recent version.", at
@@ -202,7 +202,7 @@ Reach:
 ## Proposed fix
 
 Recommended: make the method read one DOI ID for one publication
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-chapter-page-server-error/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-chapter-page-server-error/fix.diff)).
 
 ```php
 // omp classes/monograph/ChapterDAO.php, getCurrentPublicationChapterDoi()
@@ -273,7 +273,7 @@ Small: one query in one method, with no data repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-chapter-page-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-chapter-page-server-error/walk.js)
   takes the Steps on OMP, on an install freshly loaded from the default
   dataset, then the typed address and the checks named in the Proposed
   fix (the DOI and "DOI Versioning" "Yes" checks on `main` only):

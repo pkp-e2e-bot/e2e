@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [34f6c72a3a](https://github.com/pkp/pkp-lib/commit/34f6c72a3a6da8f19a4d376a1780f4a59acd4b7d) (2012-10-16)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a8)
+- **Tracked in** spec U54 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,7 +160,7 @@ notifications list, file selection lists; code).
 
 Recommended: let the grid pass the row's name to the two cell templates,
 and name each box and radio button after its row and its column
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-stage-boxes-unnamed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-stage-boxes-unnamed/fix.diff),
 in `lib/pkp`):
 
 - `GridHandler` gets a constant listing the two templates and a
@@ -245,9 +245,9 @@ change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-stage-boxes-unnamed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-stage-boxes-unnamed/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-stage-boxes-unnamed/lib.js)).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-stage-boxes-unnamed/lib.js)).
   It takes the Steps as `rvaca` on PKP's default dataset (pkp/datasets
   c657990, 2026-10-01). It reads each name twice: from Chromium's
   accessibility tree (CDP `Accessibility.getPartialAXTree`, what DevTools

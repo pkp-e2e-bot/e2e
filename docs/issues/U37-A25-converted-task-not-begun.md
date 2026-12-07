@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks)
 - **Introduced** `pkp/ui-library#699` for `pkp/pkp-lib#11291` · [c3bd2bc256](https://github.com/pkp/ui-library/commit/c3bd2bc2561fdc7b9a1e9b9a55d356243a54fd48) · 2025-09-15 (the start sent after a new item only), and `pkp/ui-library#691` for `pkp/pkp-lib#11291` · [652ce6460c](https://github.com/pkp/ui-library/commit/652ce6460c7270bde542da21f32c1c62f1561898) · 2025-08-28 (the drop-down greyed on every existing item) · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a25)
+- **Tracked in** spec U37 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a25)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 Send everything that is not yet a task through `addWorkItem()`, so the
 drop-down applies whenever the save makes a task. Grey the drop-down
 only on a task, and show there whether that task was started
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/fix.diff);
 its paths start `lib/ui-library/`, so inside ui-library apply it with
 `git apply -p3`):
 
@@ -213,9 +213,9 @@ owner left it started.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/walk.js)
   takes the Steps on each app;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/neighbour.js)
   is the second check named in the fix. On an install freshly loaded
   from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/converted-task-not-begun/walk.js`.

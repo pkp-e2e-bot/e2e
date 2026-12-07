@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/pkp-lib#5237` and `pkp/omp#723` for `pkp/pkp-lib#4890` · [a09aa46d19](https://github.com/pkp/pkp-lib/commit/a09aa46d196539078b29ae8426a1384d86147d2a) · 2019-10-31 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U29 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#omp3)
+- **Tracked in** spec U29 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#omp3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -133,7 +133,7 @@ Reach:
 
 Give the internal box the toolbar and plugins its siblings use, in OMP's
 form
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-internal-guidelines-no-list-buttons/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-internal-guidelines-no-list-buttons/fix.diff)):
 
 ```diff
              'label' => __('manager.setup.internalReviewGuidelines'),
@@ -197,7 +197,7 @@ lines.
 
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-internal-guidelines-no-list-buttons/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-internal-guidelines-no-list-buttons/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js omp shared/playwright/checks/issues/press-internal-guidelines-no-list-buttons/walk.js`
   (`MODE=nb` in front runs the neighbour check alone). It reads the

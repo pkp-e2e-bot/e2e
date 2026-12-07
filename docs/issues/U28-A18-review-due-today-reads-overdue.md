@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3995` for `pkp/pkp-lib#3894` · [7e2115fe48](https://github.com/pkp/pkp-lib/commit/7e2115fe485d6ed5d533e29bae4fe2597246646e) · 2018-08-16 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#3500` (closed; its fix, `pkp/pkp-lib#3524`, gave reviewers the whole due date, and the Introduced change took that back for the review date four months later)
-- **Tracked in** spec U28 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a18)
+- **Tracked in** spec U28 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a18)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -23,7 +23,7 @@ reads "Deadline for completing this review has passed. Please complete
 the review at the earliest." for an accepted review; the day before,
 it read "Please complete this review by 2026-10-15 00:00:00." (the
 midnight time is a separate fault,
-[A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a5)).
+[A5](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a5)).
 The editor's row of the assignment reads "Overdue" with "Send
 Reminder", and the editors' "Reviews overdue" view lists the
 submission. A response date, by contrast, is in time on its day.
@@ -200,7 +200,7 @@ not driven):
 ## Proposed fix
 
 Compare the review time with now, as the response time already is
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-due-today-reads-overdue/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-due-today-reads-overdue/fix.diff)):
 
 ```diff
 -                } elseif ($reviewDueTime < strtotime('tomorrow')) { // review overdue but not response
@@ -254,12 +254,12 @@ same with the fix in and out: both reviewers late, both editor's rows
   from that minute for the status and from the next day for the
   filters, as the response date behaves now.
 - The accepted row's midnight time
-  ([U28-A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U28-A5-accepted-review-row-due-date-clock-time.md))
+  ([U28-A5](https://github.com/pkp/e2e/blob/main/docs/issues/U28-A5-accepted-review-row-due-date-clock-time.md))
   would then mislead by a day ("by 2026-10-15 00:00:00" while the
   whole 15th is in time). Its fix drops the time, so the two fit
   together.
 - The fix proposed for a late re-sent request
-  ([U27-A47](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A47-resent-request-never-overdue.md))
+  ([U27-A47](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A47-resent-request-never-overdue.md))
   edits the lines around these comparisons; the two diffs apply
   together with a context adjustment.
 - Backport: 3.5, 3.4 and 3.3 have the same comparisons (3.3 in
@@ -277,7 +277,7 @@ test class.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-due-today-reads-overdue/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-due-today-reads-overdue/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–9 on a dataset
   install, opening the workflow by its address and reloading it before
   each "Edit", and reads each row by the submission's ID:

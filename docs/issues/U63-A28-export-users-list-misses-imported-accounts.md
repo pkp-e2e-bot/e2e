@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** no PR (pkp bug 8463) · [f7a84c2975](https://github.com/pkp/omp/commit/f7a84c297515c4b5bf7b782cb44187cf39669110) · 2013-12-18 · Jason Nugent (jnugent); OJS's copy of the page, no PR (pkp bug 8582) · [9d883aabe6](https://github.com/pkp/ojs/commit/9d883aabe6ca8b6f8f4c812ea1f353d17624886e) · 2014-02-27 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** U63 [A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a28)
+- **Tracked in** U63 [A28](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a28)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -205,9 +205,9 @@ created accounts, and the code cannot tell:
 always empty.
 
 The full diffs are
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-users-list-misses-imported-accounts/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-users-list-misses-imported-accounts/fix-ojs.diff)
 and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-users-list-misses-imported-accounts/fix-omp.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-users-list-misses-imported-accounts/fix-omp.diff).
 They were tried on `main`, OJS and OMP. The Steps then showed the
 Expected: one fetch of the grid after "Import Users", and "1 - 25 of 40
 items" (OJS: 41) at step 6. A row ticked on "Export Users" stayed ticked

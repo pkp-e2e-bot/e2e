@@ -10,7 +10,7 @@
   - 3.3: none (code; no role invitations)
 - **Introduced** `pkp/ui-library#441` · [272bf4aa67](https://github.com/pkp/ui-library/commit/272bf4aa671e8464ad5e0efa2d3672b8ce99260a) · 2024-11-07 · Ipula Indeewara (ipula)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U06 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a15)
+- **Tracked in** spec U06 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a15)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -198,7 +198,7 @@ and restore both. A return to "Enter details" in the edit wizards then
 keeps what was entered, as a new invitation's "Back" from the email
 step already does. The ui-library already keeps such copies with
 `clone-deep` (`useMenuTree.js`: `ref(cloneDeep(initialItems))`). The
-diff ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-back-names-shown-not-sent/fix.diff)):
+diff ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-back-names-shown-not-sent/fix.diff)):
 
 ```diff
 +import cloneDeep from 'clone-deep';
@@ -271,7 +271,7 @@ Small: a few lines in one ui-library store, and an end-to-end test.
 
 ## Evidence
 
-- Kept script: [`shared/playwright/checks/issues/invitation-back-names-shown-not-sent/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-back-names-shown-not-sent/walk.js)
+- Kept script: [`shared/playwright/checks/issues/invitation-back-names-shown-not-sent/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-back-names-shown-not-sent/walk.js)
   (helpers in its `lib.js`), on PKP's default test dataset (pkp/datasets
   300c68e, 2026-10-22, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js <ojs|omp|ops|all> shared/playwright/checks/issues/invitation-back-names-shown-not-sent/walk.js [neighbour|variants]`.

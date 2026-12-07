@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12112` for `pkp/pkp-lib#12100` · [7fb65fc5a1](https://github.com/pkp/pkp-lib/commit/7fb65fc5a1d6bb3d116053e9b52bbef7d57a6eab) · 2025-12-17 · Hafsa Naeem (Hafsa-Naeem)
 - **Upstream** `pkp/pkp-lib#4656` (closed with a fix in 2019; the change above removed that fix from the list the window opens with, not from its search)
-- **Tracked in** spec U27 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#omp2)
+- **Tracked in** spec U27 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#omp2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -135,7 +135,7 @@ Reach:
 ## Proposed fix
 
 Two parts, one diff
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-add-reviewer-list-both-stages/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-add-reviewer-list-both-stages/fix.diff)):
 
 1. Put the stage filter back in the panel's collector, as it was before
    the change above and as the reviewers endpoint applies it:
@@ -192,9 +192,9 @@ that every add mode now passes through, and a new message.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-add-reviewer-list-both-stages/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-add-reviewer-list-both-stages/walk.js),
   with the helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-template-chooser-nothing-to-choose/lib.js),
   run on an install loaded from the default dataset (pkp/datasets
   e8dafbc, 2026-10-02; PostgreSQL):
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<id> ONLY=ojs,omp node bin/probe.js all shared/playwright/checks/issues/press-add-reviewer-list-both-stages/walk.js`

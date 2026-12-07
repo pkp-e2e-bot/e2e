@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Download Report")
 - **Introduced** `pkp/ui-library#217` for `pkp/pkp-lib#7318` · [b76f139c](https://github.com/pkp/ui-library/commit/b76f139cc81ed76d4c472161d9a7e4754c85fc68) · 2022-10-25 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a8)
+- **Tracked in** spec U64 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -177,7 +177,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/statistics-download-quotes-break-parameter-lines/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/statistics-download-quotes-break-parameter-lines/fix.diff),
 applied to the three apps. With it the files of the Steps read
 `"Search Phrase","""Signalling Theory"""`,
 `"Issues","Vol. 3 No. 1 (2026): u64f ""Open"" issue"` and, for the
@@ -232,7 +232,7 @@ Small: one method and five call sites in one component, plus a test.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/statistics-download-quotes-break-parameter-lines/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/statistics-download-quotes-break-parameter-lines/walk.js)
+  [`shared/playwright/checks/issues/statistics-download-quotes-break-parameter-lines/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/statistics-download-quotes-break-parameter-lines/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all <walk.js>`:
   no argument for the Steps, `neighbour` for the fix's control. It ran

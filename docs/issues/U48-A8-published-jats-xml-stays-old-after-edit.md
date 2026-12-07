@@ -10,7 +10,7 @@
   - 3.3: none (code; no "JATS XML" page)
 - **Introduced** `pkp/pkp-lib#12286` for `pkp/pkp-lib#10405` and `pkp/pkp-lib#10436` · [5f5066e1f6](https://github.com/pkp/pkp-lib/commit/5f5066e1f614408977d1e63d707bf4ca1420cb3a) · 2026-02-13 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a8)
+- **Tracked in** spec U48 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -152,7 +152,7 @@ Reach:
   `<self-uri>`: the published copy keeps the old address. Because the
   XML does not change, a returning reader also keeps the file's old
   name (walked; see
-  [U48-A9-published-jats-xml-name-url-path.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A9-published-jats-xml-name-url-path.md)).
+  [U48-A9-published-jats-xml-name-url-path.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A9-published-jats-xml-name-url-path.md)).
 - Publishing after any download of the version's XML, the preview
   included (walked).
 - Unpublishing: afterwards a signed-out reader is refused, so a stale
@@ -172,7 +172,7 @@ public download already holds the publication, so it passes its
 `lastModified` in, and a cache hit costs no extra query; only
 `clearPublicJatsCache(int)`, called on upload and delete, looks the
 publication up
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/fix.diff)):
 
 ```diff
 -        $jatsContent = Repo::jats()->getPublicJatsContent($publication->getId(), $submission->getId());
@@ -237,9 +237,9 @@ A proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/lib.js))
   takes steps 1–11 on an install freshly loaded from the default
   dataset; `WALK=nb` is the control run (an uploaded file, then a title
   edit; the unpublished version's address as a signed-out reader):

@@ -11,7 +11,7 @@
   - 3.3: none (code; the same plugin check)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · committed 2023-10-06, merged 2024-06-21 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U04 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#ojs1)
+- **Tracked in** spec U04 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#ojs1)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -193,7 +193,7 @@ Reach:
   needed both, lands in exactly this state after the upgrade (read in
   the code). A journal created through the REST API without `country`
   is the other way
-  ([U59 A1's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U59-A1-journal-form-country-unmarked-refused.md)).
+  ([U59 A1's report](https://github.com/pkp/e2e/blob/main/docs/issues/U59-A1-journal-form-country-unmarked-refused.md)).
 - A failed entry stays in `failed_jobs` until someone presses "Try
   Again" or "Requeue All Failed Jobs", which re-adds the same job
   (`FailedJob::redispatchToQueue()`); it then reads the journal's
@@ -206,7 +206,7 @@ Reach:
 ## Proposed fix
 
 Give `getCountry()` the fallback `getCity()` already has
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-review-no-country-fails-in-background/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-review-no-country-fails-in-background/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/orcid/OrcidManager.php
@@ -257,7 +257,7 @@ stands to 3.5. Tests to land with it: a pkp-lib unit test of
 `getCountry()` for a context without a country, and an OJS job test of
 `DepositOrcidReview` with a City and no country that expects no
 failure. The fix proposed in
-[pkp-e2e#736](https://github.com/jardakotesovec/pkp-e2e/issues/736)
+[pkp-e2e#736](https://github.com/pkp/e2e/issues/736)
 ("Send Review To ORCID" gives editors no message) carries the same
 line, so whichever lands first covers this one.
 
@@ -266,7 +266,7 @@ Small: one line in the shared class, and a unit test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/orcid-review-no-country-fails-in-background/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-review-no-country-fails-in-background/walk.js).
+  [`shared/playwright/checks/issues/orcid-review-no-country-fails-in-background/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-review-no-country-fails-in-background/walk.js).
   It takes the preconditions, Steps and Control on the upgraded 3.3
   dataset; with `WALK_ROUTE=shortcut`, on the `main` dataset with the
   `country` row deleted; with `WALK_MODE=neighbour`, the check with

@@ -14,7 +14,7 @@
   [c742bfc20f](https://github.com/pkp/omp/commit/c742bfc20f84d7d273f5346e7e067b29a86d168a)
   · 2012-03-19 · Bruno Beghelli, the commit that first wrote the line
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a8)
+- **Tracked in** spec U19 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a8)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,9 +169,9 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix-ojs.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/fix-ojs.diff)
+[`fix-ojs.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/fix-ojs.diff)
 applied to OJS and
-[`fix-omp.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/fix-omp.diff)
+[`fix-omp.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/fix-omp.diff)
 to OMP. The press and the journal's steps 4 and 6 then read as
 Expected. Articles in the issue are unchanged: article 1 still reads
 "Journal of Public Knowledge; Vol. 1 No. 2 (2014); 71-98", and article
@@ -268,7 +268,7 @@ replaced in OJS with a test case, eleven replaced by two in OMP.
 - Kept script that takes the Steps on installs freshly loaded from
   PKP's default test dataset (pkp/datasets 2c84c3c, 2026-10-01, the
   `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/walk.js),
+  [`shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/walk.js),
   run with `PROBE_FEATURE=issues-a7 PROBE_AGENT=a7 node bin/probe.js all shared/playwright/checks/issues/oai-dc-source-keeps-empty-part/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It reads the XML
   itself, where the trailing space shows.

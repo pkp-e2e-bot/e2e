@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 · Nate Wright (NateWr)
 - **Upstream** none found (2026-11-30); history: `pkp/pkp-lib#2794` reported the same symptom in 2017 and was closed with a fix, which the Introduced change undid
-- **Tracked in** spec U36 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a14)
+- **Tracked in** spec U36 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a14)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -256,7 +256,7 @@ Reach:
   what the open regression report on PR `pkp/pkp-lib#13288` (the fix for
   issue `pkp/pkp-lib#13286`) runs into when "Cancel" follows a second
   pick (spec U36
-  [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a23));
+  [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a23));
   this report's fix leaves revisions as they are.
 - Stored data: each such swap of a new file since 3.3 has left the first
   file as a submission file of its own.
@@ -266,7 +266,7 @@ Reach:
 A proposal: send `submissionFileId` with the delete, as "Cancel" already
 does, and send no delete when the replaced upload was a revision. The
 diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/fix.diff):
 
 ```diff
 --- a/lib/pkp/js/controllers/wizard/fileUpload/FileUploadWizardHandler.js
@@ -378,9 +378,9 @@ storage.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/change-file-keeps-first-upload/lib.js))
   takes steps 1 to 8 on OJS and OMP and the preprint steps on OPS
   (`MODE=walk`, the default). `MODE=cancel` takes the "Cancel" steps and
   `MODE=reviewer` the reviewer's (OJS, OMP); `MODE=rev` takes the

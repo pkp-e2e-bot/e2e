@@ -11,13 +11,13 @@
   - 3.3: none (code; no review download)
 - **Introduced** `pkp/pkp-lib#11601` · [1810f38f34](https://github.com/pkp/pkp-lib/commit/1810f38f34c3fc0fb22640ac9fbc4e303fc6b942) · 2025-07-07 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-11-30); `pkp/pkp-lib#13606` (open) is another fault of the same PDF export (wrong checkbox and radio answers)
-- **Tracked in** U27 [A55](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a55)
+- **Tracked in** U27 [A55](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a55)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 Update 2026-11-30: the XML way round fails on one kind of form, a
 separate fault with its own report
-([U27 A58](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md)); the Summary and Impact
+([U27 A58](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md)); the Summary and Impact
 name it, and the Cause says why this fix needs no change for it.
 
 ## Summary
@@ -40,7 +40,7 @@ screen and the two XML entries download. The XML entries fail too,
 through a separate fault, when whoever built the form saved a
 drop-down or radio question with no options, which the form editor
 allows without a warning
-([U27 A58](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md)).
+([U27 A58](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md)).
 No released version has the fault yet.
 
 ## Impact
@@ -175,7 +175,7 @@ When the PDF fails, and when it does not:
   not matter. The text questions (single word, single line, extended)
   save a row even when left blank, and so does a drop-down, which saves
   its first option (spec U27
-  [A57](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a57)).
+  [A57](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a57)).
   Checkboxes and radio buttons save a row only when ticked.
 - The author-only PDF skips a question not "Included in message to
   author" (`{continue}`) before the comparison, so a form whose every
@@ -185,7 +185,7 @@ When the PDF fails, and when it does not:
   and downloads: a free-form review (seen on screen), and, read in the
   code, a review on a form of only checkboxes and radio buttons left
   blank. How such a review's PDF reads is a separate finding (spec U27
-  [A56](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a56)).
+  [A56](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a56)).
 
 Reach:
 
@@ -197,7 +197,7 @@ Reach:
   class through its `use` import. Their failure on a drop-down or radio
   question saved with no options is a separate fault, in
   `generateXML()`'s lookup of the answer among the options
-  ([U27 A58](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md)).
+  ([U27 A58](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md)).
 - This fix needs no change for those forms. There the question's
   options are null. The template's drop-down branch indexes them,
   which gives null and no error; the warning PHP raises for that is
@@ -215,7 +215,7 @@ Reach:
   bundled plugin's template, names a class constant by a bare global
   class name. The Publication Facts plugin's PHP has the same kind of
   leftover from the same change, reported separately
-  ([U13-OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OJS5-publication-facts-panel-never-shown.md)).
+  ([U13-OJS5](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OJS5-publication-facts-panel-never-shown.md)).
 - 3.5, released (3.5.0-6) and its branch, has the same template and
   defines the alias only while strict mode is off, so its PDFs
   download by default (seen on screen). With `strict = On` a 3.5
@@ -226,7 +226,7 @@ Reach:
 Name the constants through the element object, as the reviewer's own
 form template `reviewFormResponse.tpl` already does for the same
 questions
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-pdf-download-error-window/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-pdf-download-error-window/fix.diff)):
 
 ```diff
 --- a/lib/pkp/templates/controllers/grid/users/reviewer/reviewDownload.tpl
@@ -282,7 +282,7 @@ test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-pdf-download-error-window/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-pdf-download-error-window/walk.js)
   with its helpers in `lib.js` beside it. It takes steps 1 to 10 and
   the control on an install freshly loaded with the default dataset,
   records the export requests and the server log at each press, and
@@ -307,9 +307,9 @@ test.
   not checked; the fault is a missing class name, not a query.
 - Not walked by this script: the forms with a drop-down or radio
   question saved with no options. Their XML entries and their 3.5 PDFs
-  are walked in [A58's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md), their `main` PDFs in an earlier
+  are walked in [A58's report](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A58-review-form-choice-no-options-xml-error-window.md), their `main` PDFs in an earlier
   check (spec U27 footnote
-  [f-a58](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#fn-a58)).
+  [f-a58](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#fn-a58)).
   That this fix makes such a drop-down form's PDFs download on `main`
   is read in the code, not tried: the template's drop-down branch,
   `PKPTemplateManager`'s `error_reporting` (line 180 on `main`, 146 on
@@ -322,7 +322,7 @@ test.
   form with text and drop-down questions failed both PDFs, the
   unticked form failed only the full PDF, and the Section editor's
   full PDF failed (spec U27 footnote
-  [f-a55](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#fn-a55)).
+  [f-a55](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#fn-a55)).
 - Tips walked or read on 2026-11-30: OJS `main` 25efce403b and OMP
   `main` 2b48ef97b, both with lib/pkp fb33ebb1b7 and ui-library
   e005c8fa; OJS `stable-3_5_0` 398e14dd45 and OMP `stable-3_5_0`

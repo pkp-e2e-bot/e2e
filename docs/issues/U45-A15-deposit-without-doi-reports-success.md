@@ -11,14 +11,14 @@
   - 3.3: none (code; no DOIs page, and the agencies' export pages list only works with a DOI)
 - **Introduced** [75f5c71339](https://github.com/pkp/pkp-lib/commit/75f5c713391f663bef74c309242ff38d40e10c74) (`pkp/pkp-lib#7014`, 2021-06-08, Erik Hanson, ewhanson) wrote the deposit endpoint's check, which has never asked for a DOI. PR `pkp/pkp-lib#12098` for issue `pkp/pkp-lib#11590` ([c01b8adb80](https://github.com/pkp/pkp-lib/commit/c01b8adb807f6dbafbb92cee025e398afa5d2dfd), 2025-12-02, Bozana Bokan, bozana) made the deposit job refuse a work without a DOI, which is why `main` fails in the job where 3.5 and 3.4 send the record
 - **Upstream** none found (2026-10-12). `pkp/pkp-lib#13252` (open) asks whether peer-review DOIs can be deposited without article DOIs and names the same refusal in the deposit job, for that setup only
-- **Tracked in** spec U45 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a15)
+- **Tracked in** spec U45 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a15)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 **Update 2026-10-12.** Since `pkp/pkp-lib#13460` (for
 `pkp/pkp-lib#13253`, merged 2026-10-09) a work with only a galley's DOI
 is a different fault, now in pkp-e2e#931
-([U45 OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md)).
+([U45 OJS5](https://github.com/pkp/e2e/blob/main/docs/issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md)).
 This report is the work with no DOI at all.
 
 ## Summary
@@ -204,7 +204,7 @@ Reach:
   walked; the fix below does not cover it.
 - A journal work whose galley alone has a DOI is on the list, so this
   check passes it. Its deposit fails later, in the DataCite plugin:
-  [a separate report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md).
+  [a separate report](https://github.com/pkp/e2e/blob/main/docs/issues/U45-OJS5-deposit-all-marks-galley-doi-submitted-unsent.md).
 - OMP: a press has a DOIs page for its chapter and format DOIs, but no
   registration agency plugin, so there is nothing to deposit with and no
   surface.
@@ -233,7 +233,7 @@ work, before anything is queued or marked:
 ```
 
 The diff, against the app root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/fix.diff).
 The rule lives in the endpoint because the endpoint decides what to queue
 and what to mark "Submitted". The job's own check stays as a second guard.
 
@@ -259,8 +259,8 @@ in the code, not driven with this fix). Without it (3.5 and older) the
 window closes, the list reloads and no message says
 the deposit was refused, because the DOIs page drops the reason of every
 refused bulk action (U45
-[A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a13),
-[pkp-e2e#234](https://github.com/jardakotesovec/pkp-e2e/issues/234)).
+[A13](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a13),
+[pkp-e2e#234](https://github.com/pkp/e2e/issues/234)).
 That would trade a false success for silence, so this fix should not
 land on a branch without that one.
 
@@ -310,8 +310,8 @@ case, with no data repair.
 ## Evidence
 
 - Kept script, which takes the Steps through the screens:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/lib.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposit-without-doi-reports-success/lib.js).
   Run it on an install loaded from the default dataset with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/deposit-without-doi-reports-success/walk.js`
   (`NEIGHBOUR=1` gives the work a DOI before depositing;

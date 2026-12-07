@@ -11,7 +11,7 @@
   - 3.3: none (code; the account gets the day of import)
 - **Introduced** `pkp/pkp-lib#7170` for `pkp/pkp-lib#7127` · [20ada04630](https://github.com/pkp/pkp-lib/commit/20ada0463076fa159ef111c84dfda6b5994eb1c2) · 2021-07-14 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a21)
+- **Tracked in** spec U63 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a21)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -189,14 +189,14 @@ Reach:
   it stay (read in the code). OMP has no command-line users import.
 - The blank tab, instead of an error line, comes from the users
   import's missing error handling, reported separately in
-  [the users-file format report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U63-A13-users-import-unreadable-file-empty-results.md).
+  [the users-file format report](https://github.com/pkp/e2e/blob/main/docs/issues/U63-A13-users-import-unreadable-file-empty-results.md).
 
 ## Proposed fix
 
 We propose restoring the default where the old DAO had it, at the layer
 every caller goes through: `PKP\user\Repository::add()` fills in today's
 date when the user has none
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-stops-at-user-without-registration-date/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-stops-at-user-without-registration-date/fix.diff)):
 
 ```diff
      public function add(User $user): int
@@ -246,8 +246,8 @@ Small: three lines in the shared user repository, and a unit test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/lib.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/lib.js)
   (shared with the users-file format report; the files exactly as the
   Steps give them). On a dataset install of `main`:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/users-import-unreadable-file-empty-results/walk.js a21 control neighbour`

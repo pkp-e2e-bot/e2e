@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Select Categories" window)
 - **Introduced** `pkp/ui-library#620` with `pkp/pkp-lib#11388` · [e85a63e477](https://github.com/pkp/ui-library/commit/e85a63e4778a25c451d81459ee2bc8ffbf6e335f) · 2025-06-19 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a12)
+- **Tracked in** spec U16 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a12)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -99,7 +99,7 @@ Reach: `VocabularyModal.vue` is the only use of `common.expand`
 
 Recommended (a proposal; the team decides): use the key pkp-lib added
 with the window for its arrows
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/select-categories-column-raw-code/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/select-categories-column-raw-code/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -140,7 +140,7 @@ Small: one line in ui-library, no new key.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-arrows-keyboard-and-names/walk.js),
   part B (it walks the U16 A11 and A18 reports' steps too). It signs in
   as `rvaca` on PKP's default dataset (pkp/datasets e8dafbc,
   2026-10-02), and reads the headings' names from Chromium's

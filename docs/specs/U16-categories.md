@@ -2308,13 +2308,13 @@ true; `page_info` on an empty paginator prints `navigation.items` with
 `606ad4ef0b` 2026-01-09, `13bd3b2eaa` 2026-01-13).
 Live-probed 2026-09-25: note td7. The "before" was not opened, the
 stable-line servers being down.
-Issue report: [pkp-e2e#586](https://github.com/jardakotesovec/pkp-e2e/issues/586) ([docs/issues/U16-A1-empty-category-no-message.md](../issues/U16-A1-empty-category-no-message.md)).
+Issue report: [pkp-e2e#586](https://github.com/pkp/e2e/issues/586) ([docs/issues/U16-A1-empty-category-no-message.md](../issues/U16-A1-empty-category-no-message.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Note i. Live-probed 2026-09-25: note td9, the order the items
 were published in whatever the choice; whether that is the order Search
 gives its results was not compared.
-Issue report: [pkp-e2e#597](https://github.com/jardakotesovec/pkp-e2e/issues/597) ([docs/issues/U16-A2-category-order-of-articles-ignored.md](../issues/U16-A2-category-order-of-articles-ignored.md)).
+Issue report: [pkp-e2e#597](https://github.com/pkp/e2e/issues/597) ([docs/issues/U16-A2-category-order-of-articles-ignored.md](../issues/U16-A2-category-order-of-articles-ignored.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Note g (`whereIn('categoryIds', [$category->getId()])`, no
@@ -2337,38 +2337,38 @@ Live-probed 2026-09-25: note td10.
 **f-a6** — Note g: a `div` carries the `href`; there is no `<a>`. The
 markup dates from ojs `ea9c1cefd4` (2018-12-17, pkp/pkp-lib#4158).
 Live-probed 2026-09-25: note td11.
-Issue report: [pkp-e2e#599](https://github.com/jardakotesovec/pkp-e2e/issues/599) ([docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md](../issues/U16-A6-A7-category-picture-not-link-alt-null.md)), shared with [A7](#a7).
+Issue report: [pkp-e2e#599](https://github.com/pkp/e2e/issues/599) ([docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md](../issues/U16-A6-A7-category-picture-not-link-alt-null.md)), shared with [A7](#a7).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Note g: OJS and OPS `alt="null"`, OMP
 `alt="{$category->getLocalizedTitle()|escape}"`; `image.altText` is saved
 by `saveCategory()` and read by no template.
 Live-probed 2026-09-25: note td11.
-Issue report: [pkp-e2e#599](https://github.com/jardakotesovec/pkp-e2e/issues/599) ([docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md](../issues/U16-A6-A7-category-picture-not-link-alt-null.md)), shared with [A6](#a6); OJS's and OPS's "null" since ojs caa6c07dc7 (2019), a regression.
+Issue report: [pkp-e2e#599](https://github.com/pkp/e2e/issues/599) ([docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md](../issues/U16-A6-A7-category-picture-not-link-alt-null.md)), shared with [A6](#a6); OJS's and OPS's "null" since ojs caa6c07dc7 (2019), a regression.
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note d (`/` allowed by `CATEGORY_PATH_REGEX`) and note g: the
 link carries "%2F", and `category()` looks up `$args[0]` only, the part
 before the first "/" once the address is split.
 Live-probed 2026-09-25: note td2.
-Issue report: [pkp-e2e#584](https://github.com/jardakotesovec/pkp-e2e/issues/584) ([docs/issues/U16-A8-category-path-slash-wrong-page.md](../issues/U16-A8-category-path-slash-wrong-page.md)).
+Issue report: [pkp-e2e#584](https://github.com/pkp/e2e/issues/584) ([docs/issues/U16-A8-category-path-slash-wrong-page.md](../issues/U16-A8-category-path-slash-wrong-page.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — `grid.category.pathAlphaNumeric` against `CATEGORY_PATH_REGEX`
 (note d).
 Live-probed 2026-09-25: note d ("my path" and "café" refused, "a-b_c.d" and
 "sci/phys" saved).
-Issue report: [pkp-e2e#483](https://github.com/jardakotesovec/pkp-e2e/issues/483) ([docs/issues/U17-OMP2-path-message-only-letters-and-numbers.md](../issues/U17-OMP2-path-message-only-letters-and-numbers.md)).
+Issue report: [pkp-e2e#483](https://github.com/pkp/e2e/issues/483) ([docs/issues/U17-OMP2-path-message-only-letters-and-numbers.md](../issues/U17-OMP2-path-message-only-letters-and-numbers.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note h (`{if $browseCategories}` on a `LazyCollection`).
 Live-probed 2026-09-25: note td12.
-Issue report: [pkp-e2e#603](https://github.com/jardakotesovec/pkp-e2e/issues/603) ([docs/issues/U16-A10-browse-block-empty-categories-line.md](../issues/U16-A10-browse-block-empty-categories-line.md)).
+Issue report: [pkp-e2e#603](https://github.com/pkp/e2e/issues/603) ([docs/issues/U16-A10-browse-block-empty-categories-line.md](../issues/U16-A10-browse-block-empty-categories-line.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Note c. Live-probed 2026-09-25: note td1; the "Select
 Categories" window's arrows: note td4.
-Issue report: [pkp-e2e#588](https://github.com/jardakotesovec/pkp-e2e/issues/588) ([docs/issues/U16-A11-category-arrows-keyboard-and-names.md](../issues/U16-A11-category-arrows-keyboard-and-names.md)).
+Issue report: [pkp-e2e#588](https://github.com/pkp/e2e/issues/588) ([docs/issues/U16-A11-category-arrows-keyboard-and-names.md](../issues/U16-A11-category-arrows-keyboard-and-names.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note f (`common.expand`, a key no locale file defines, is the
@@ -2377,7 +2377,7 @@ three apps, the entry pages' and the Filters' window: the drawn header cell
 empty, the accessibility tree's column header "##common.expand##". The
 "##COMMON.EXPAND##" seen on 2026-09-24 during another feature's check
 (Identifiers) was that hidden text read with the table's upper-case style.
-Issue report: [pkp-e2e#589](https://github.com/jardakotesovec/pkp-e2e/issues/589) ([docs/issues/U16-A12-select-categories-column-raw-code.md](../issues/U16-A12-select-categories-column-raw-code.md)).
+Issue report: [pkp-e2e#589](https://github.com/pkp/e2e/issues/589) ([docs/issues/U16-A12-select-categories-column-raw-code.md](../issues/U16-A12-select-categories-column-raw-code.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — `SubEditorsDAO::assignEditors()` through the `AssignEditors`
@@ -2385,7 +2385,7 @@ listener (note k) serves sections and categories alike, so the category
 path fails where the section's does (the wizard spec's A8: every context
 but the install's first). Live-probed 2026-09-25 (OJS, OMP): note td13. A
 preprint server offers no one to tick (OPS1).
-Re-walked 2026-10-02 on main (OJS and OMP, a second journal and press made on screen: only the author listed, the managers alerted; the dataset's own journal and press assigned the editor) and on stable-3_5_0 (assigned there); the U21 A8 report's fix tried again, the category path included. Issue report: [pkp-e2e#329](https://github.com/jardakotesovec/pkp-e2e/issues/329) ([docs/issues/U21-A8-section-editors-not-assigned-second-journal.md](../issues/U21-A8-section-editors-not-assigned-second-journal.md)).
+Re-walked 2026-10-02 on main (OJS and OMP, a second journal and press made on screen: only the author listed, the managers alerted; the dataset's own journal and press assigned the editor) and on stable-3_5_0 (assigned there); the U21 A8 report's fix tried again, the category path included. Issue report: [pkp-e2e#329](https://github.com/pkp/e2e/issues/329) ([docs/issues/U21-A8-section-editors-not-assigned-second-journal.md](../issues/U21-A8-section-editors-not-assigned-second-journal.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note k: `AssignEditors` runs once, on submission, and nothing
@@ -2429,26 +2429,26 @@ keystroke into it (`field[prop][localeKey] = value`); closing discards
 only the form. The row prints the API's `localizedTitle` string, so it
 keeps the saved name, unlike Institutions A2. The report's severity,
 medium, is the entry's impact.
-Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 Re-walked 2026-10-02 by the issue report's `reach.js` on `main` (all three apps: the reopened "Name" held the abandoned text and an unchanged "Save" stored it) and on stable-3_5_0 (clean: its grid rebuilds "Edit Category" at each opening and asks before closing with a change); the report's "Tracked in" lists A16.
 
 <a id="fn-f-a17"></a>
 **f-a17** — Live-probed 2026-09-25, all three apps: note d (the preview's
 `src` "[object Event]", a GET `…/management/settings/[object%20Event]`
 answering 404, then "Save" refused with `form.invalidImage`).
-Issue report: [pkp-e2e#600](https://github.com/jardakotesovec/pkp-e2e/issues/600) ([docs/issues/U16-A17-not-a-picture-broken-preview.md](../issues/U16-A17-not-a-picture-broken-preview.md)).
+Issue report: [pkp-e2e#600](https://github.com/pkp/e2e/issues/600) ([docs/issues/U16-A17-not-a-picture-broken-preview.md](../issues/U16-A17-not-a-picture-broken-preview.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — `CategoryDeleteDialogBody.vue` (note e): the input has no
 label, `aria-label` or placeholder. Live-probed 2026-09-25, all three apps:
 the accessibility tree lists it as a `textbox` with no name.
-Issue report: [pkp-e2e#590](https://github.com/jardakotesovec/pkp-e2e/issues/590) ([docs/issues/U16-A18-delete-category-box-unnamed.md](../issues/U16-A18-delete-category-box-unnamed.md)).
+Issue report: [pkp-e2e#590](https://github.com/pkp/e2e/issues/590) ([docs/issues/U16-A18-delete-category-box-unnamed.md](../issues/U16-A18-delete-category-box-unnamed.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — Note g: `catalog.browseTitles` "{$numTitles} Items" (OMP
 "{$numTitles} Titles") has one form for every number. Live-probed
 2026-09-25, all three apps: "Physics" and "Quantum", one item each.
-Issue report: [pkp-e2e#587](https://github.com/jardakotesovec/pkp-e2e/issues/587) ([docs/issues/U16-A19-one-item-reads-1-items.md](../issues/U16-A19-one-item-reads-1-items.md)), shared with [Catalog browse A1](U68-catalog-browse.md#a1).
+Issue report: [pkp-e2e#587](https://github.com/pkp/e2e/issues/587) ([docs/issues/U16-A19-one-item-reads-1-items.md](../issues/U16-A19-one-item-reads-1-items.md)), shared with [Catalog browse A1](U68-catalog-browse.md#a1).
 
 <a id="fn-f-a20"></a>
 **f-a20** — Note h: the block's inline style for the class `current` also
@@ -2456,7 +2456,7 @@ matches the breadcrumb's last step, `li.current`. Live-probed 2026-09-25,
 OJS and OPS: "About the Journal" had no bar before the block was placed and
 a 4 px left border in rgb(221, 221, 221) with padding after it, as every
 category page's breadcrumb did; OMP's breadcrumb had no bar.
-Issue report: [pkp-e2e#604](https://github.com/jardakotesovec/pkp-e2e/issues/604) ([docs/issues/U16-A20-browse-block-restyles-breadcrumb.md](../issues/U16-A20-browse-block-restyles-breadcrumb.md)).
+Issue report: [pkp-e2e#604](https://github.com/pkp/e2e/issues/604) ([docs/issues/U16-A20-browse-block-restyles-breadcrumb.md](../issues/U16-A20-browse-block-restyles-breadcrumb.md)).
 
 <a id="fn-f-a21"></a>
 **f-a21** — Note d: `CategoryForm` builds the description
@@ -2478,7 +2478,7 @@ response the browser never completes. A guard that answers
 `NotFoundHttpException` when the category has no picture, in
 `thumbnail()` and `fullSize()`, would give the 404 (the OMP1 report's
 "What goes with it", 2026-10-02).
-Issue report: [pkp-e2e#934](https://github.com/jardakotesovec/pkp-e2e/issues/934) ([docs/issues/U16-A22-category-no-picture-address-never-loads.md](../issues/U16-A22-category-no-picture-address-never-loads.md)).
+Issue report: [pkp-e2e#934](https://github.com/pkp/e2e/issues/934) ([docs/issues/U16-A22-category-no-picture-address-never-loads.md](../issues/U16-A22-category-no-picture-address-never-loads.md)).
 
 <a id="fn-f-a23"></a>
 **f-a23** — Note td16. `PKPCatalogHandler::category()` (note g) takes the
@@ -2505,7 +2505,7 @@ end: OJS `IssueHandler::archive()` (pkp/pkp-lib#10596) and OPS
 does not (U17 OPS5), nor OMP's catalog and series pages (U68 A10, an open
 question there). No issue report covers the category page: U17 OPS5's
 report names it as not read.
-Issue report: [pkp-e2e#1049](https://github.com/jardakotesovec/pkp-e2e/issues/1049) ([docs/issues/U16-A23-category-page-past-last-not-404.md](../issues/U16-A23-category-page-past-last-not-404.md)).
+Issue report: [pkp-e2e#1049](https://github.com/pkp/e2e/issues/1049) ([docs/issues/U16-A23-category-page-past-last-not-404.md](../issues/U16-A23-category-page-past-last-not-404.md)).
 
 <a id="fn-f-a24"></a>
 **f-a24** — Note d. lib/pkp `Category\Repository::validate()` accepts the
@@ -2538,7 +2538,7 @@ the `TypeError` in `CategoryCategoryController.php` (`main`). A damaged
 JPG or GIF passes the same header check and fails the same decode
 (checked outside the app, not walked). Kept script:
 `shared/playwright/checks/issues/series-damaged-cover-save-hangs/walk.js`.
-Issue report: [pkp-e2e#952](https://github.com/jardakotesovec/pkp-e2e/issues/952) ([docs/issues/U17-OMP10-series-damaged-cover-save-hangs.md](../issues/U17-OMP10-series-damaged-cover-save-hangs.md)).
+Issue report: [pkp-e2e#952](https://github.com/pkp/e2e/issues/952) ([docs/issues/U17-OMP10-series-damaged-cover-save-hangs.md](../issues/U17-OMP10-series-damaged-cover-save-hangs.md)).
 
 <a id="fn-f-a25"></a>
 **f-a25** — `CategoryCategoryController::saveCategory()` (lib/pkp
@@ -2581,7 +2581,7 @@ full-size address naming `filename="8-category.png"`. Kept check
 `shared/playwright/checks/sync/pkp-lib-13512/followup.js`, fix
 `fix-followup.diff` in the same folder. Tracked in ci-triage "Open
 regressions".
-Issue report: [pkp-e2e#1167](https://github.com/jardakotesovec/pkp-e2e/issues/1167) ([docs/issues/2026-10-19-pkp-lib-13512-category-picture-no-extension.md](../issues/2026-10-19-pkp-lib-13512-category-picture-no-extension.md)).
+Issue report: [pkp-e2e#1167](https://github.com/pkp/e2e/issues/1167) ([docs/issues/2026-10-19-pkp-lib-13512-category-picture-no-extension.md](../issues/2026-10-19-pkp-lib-13512-category-picture-no-extension.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — OMP `CatalogHandler::thumbnail()` / `fullSize()` read
@@ -2616,32 +2616,32 @@ addresses answer `image/png`; a 3.5.0-6 press given its picture through
 both addresses byte-identical to the moved `1-category.png` and
 `1-category-thumbnail.png`; an unknown id 404; a category with no
 picture still never loads ([A22](#a22)).
-Issue report: [pkp-e2e#598](https://github.com/jardakotesovec/pkp-e2e/issues/598), retired with the fix; the report deleted, its walk (`shared/playwright/checks/issues/category-picture/walk.js`, shared with A6, A7 and A17) kept.
+Issue report: [pkp-e2e#598](https://github.com/pkp/e2e/issues/598), retired with the fix; the report deleted, its walk (`shared/playwright/checks/issues/category-picture/walk.js`, shared with A6, A7 and A17) kept.
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — Note h (OMP flat array, `is_sub` one indent step at any depth;
 order note i). Live-probed 2026-09-25: note td12.
-Issue report: [pkp-e2e#605](https://github.com/jardakotesovec/pkp-e2e/issues/605) ([docs/issues/U16-OMP2-browse-block-flat-category-list.md](../issues/U16-OMP2-browse-block-flat-category-list.md)).
+Issue report: [pkp-e2e#605](https://github.com/pkp/e2e/issues/605) ([docs/issues/U16-OMP2-browse-block-flat-category-list.md](../issues/U16-OMP2-browse-block-flat-category-list.md)).
 
 <a id="fn-f-omp3"></a>
 **f-omp3** — OMP `plugins/blocks/browse/templates/block.tpl` prints
 "Browse" in a `span.title`; OJS and OPS print it in an `h2`. Live-probed
 2026-09-25: the accessibility tree read "Browse" as text on a press and as
 a level-2 heading on a journal and a server.
-Issue report: [pkp-e2e#606](https://github.com/jardakotesovec/pkp-e2e/issues/606) ([docs/issues/U16-OMP3-press-browse-not-a-heading.md](../issues/U16-OMP3-press-browse-not-a-heading.md)).
+Issue report: [pkp-e2e#606](https://github.com/pkp/e2e/issues/606) ([docs/issues/U16-OMP3-press-browse-not-a-heading.md](../issues/U16-OMP3-press-browse-not-a-heading.md)).
 
 <a id="fn-f-omp4"></a>
 **f-omp4** — Note h. Live-probed 2026-09-25: note td12 (the block's text
 "Browse" and no link, in two runs).
-Issue report: [pkp-e2e#607](https://github.com/jardakotesovec/pkp-e2e/issues/607) ([docs/issues/U16-OMP4-press-browse-block-empty-box.md](../issues/U16-OMP4-press-browse-block-empty-box.md)).
+Issue report: [pkp-e2e#607](https://github.com/pkp/e2e/issues/607) ([docs/issues/U16-OMP4-press-browse-block-empty-box.md](../issues/U16-OMP4-press-browse-block-empty-box.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Note k. Live-probed 2026-09-25: note k.
-Issue report: [pkp-e2e#594](https://github.com/jardakotesovec/pkp-e2e/issues/594) ([docs/issues/U16-OPS1-preprint-category-offers-no-moderator.md](../issues/U16-OPS1-preprint-category-offers-no-moderator.md)).
+Issue report: [pkp-e2e#594](https://github.com/pkp/e2e/issues/594) ([docs/issues/U16-OPS1-preprint-category-offers-no-moderator.md](../issues/U16-OPS1-preprint-category-offers-no-moderator.md)).
 
 <a id="fn-f-a26"></a>
-**f-a26** — Live-probed 2026-11-13 on the `mysql` line (MySQL 8.0.46, PHP 8.3; OJS `3c99722dc8`, OPS `c74e5bf190`, pkp-lib `ad75b174f0`) and the `mariadb` line (MariaDB 10.11), each from a reset install, with `shared/playwright/checks/issues/category-without-translation-listed-first-mysql/walk.js` on OJS and OPS: a scratch context with English and French, "Arts"/"Beaux-arts", "Zoology"/"Animaux", "Science"/"Sciences" (under it "Physics"/"Physique", "Botany"/"Botanique", "Topology" in English only) and "Mathematics" in English only; "Browse Block" enabled and placed in the sidebar. In French the block read "Mathematics", "Animaux", "Beaux-arts", "Sciences" and the "Sciences" page's "Subcategories" "Topology", "Botanique", "Physique" (PostgreSQL: "Mathematics" and "Topology" last). The configurations run [43340246182](https://github.com/jardakotesovec/pkp-e2e/actions/runs/43340246182) reds OJS and OPS U16 S7 the same way on PHP 8.2 MySQL, PHP 8.2 MariaDB and PHP 8.3 MySQL. Code: `PKP\category\Collector::getQueryBuilder()` left-joins the `title` setting in `Locale::getLocale()` only and orders by `COALESCE(category_settings.setting_value) ASC`, a COALESCE of one argument (no fallback), so a category with no name in that language sorts as NULL: first on MySQL and MariaDB, last on PostgreSQL (note i). Since `198595800a` (pkp/pkp-lib#10404, 2025-05-12); on `ore` too (pkp-lib `356d223ea0`); 3.5 and 3.4 order by `seq` and the tree (code). OMP by code: its lists use the same Collector. Two fixes tried on the `mysql` line (beside the script): `fix.diff`, a category with no name in the language last, which makes every database list as PostgreSQL does (OJS and OPS U16 S7 pass); `fix-shown-name.diff`, sorted by the name shown (the primary language's where the page's is missing), which places "Mathematics" alphabetically on every database and so changes Rule 2 on PostgreSQL too.
-Issue report: [pkp-e2e#1098](https://github.com/jardakotesovec/pkp-e2e/issues/1098) ([docs/issues/U16-A26-category-without-translation-listed-first-mysql.md](../issues/U16-A26-category-without-translation-listed-first-mysql.md)).
+**f-a26** — Live-probed 2026-11-13 on the `mysql` line (MySQL 8.0.46, PHP 8.3; OJS `3c99722dc8`, OPS `c74e5bf190`, pkp-lib `ad75b174f0`) and the `mariadb` line (MariaDB 10.11), each from a reset install, with `shared/playwright/checks/issues/category-without-translation-listed-first-mysql/walk.js` on OJS and OPS: a scratch context with English and French, "Arts"/"Beaux-arts", "Zoology"/"Animaux", "Science"/"Sciences" (under it "Physics"/"Physique", "Botany"/"Botanique", "Topology" in English only) and "Mathematics" in English only; "Browse Block" enabled and placed in the sidebar. In French the block read "Mathematics", "Animaux", "Beaux-arts", "Sciences" and the "Sciences" page's "Subcategories" "Topology", "Botanique", "Physique" (PostgreSQL: "Mathematics" and "Topology" last). The configurations run [43340246182](https://github.com/pkp/e2e/actions/runs/43340246182) reds OJS and OPS U16 S7 the same way on PHP 8.2 MySQL, PHP 8.2 MariaDB and PHP 8.3 MySQL. Code: `PKP\category\Collector::getQueryBuilder()` left-joins the `title` setting in `Locale::getLocale()` only and orders by `COALESCE(category_settings.setting_value) ASC`, a COALESCE of one argument (no fallback), so a category with no name in that language sorts as NULL: first on MySQL and MariaDB, last on PostgreSQL (note i). Since `198595800a` (pkp/pkp-lib#10404, 2025-05-12); on `ore` too (pkp-lib `356d223ea0`); 3.5 and 3.4 order by `seq` and the tree (code). OMP by code: its lists use the same Collector. Two fixes tried on the `mysql` line (beside the script): `fix.diff`, a category with no name in the language last, which makes every database list as PostgreSQL does (OJS and OPS U16 S7 pass); `fix-shown-name.diff`, sorted by the name shown (the primary language's where the page's is missing), which places "Mathematics" alphabetically on every database and so changes Rule 2 on PostgreSQL too.
+Issue report: [pkp-e2e#1098](https://github.com/pkp/e2e/issues/1098) ([docs/issues/U16-A26-category-without-translation-listed-first-mysql.md](../issues/U16-A26-category-without-translation-listed-first-mysql.md)).
 
 <a id="fn-f-a27"></a>
 **f-a27** — Note l. `PKPCatalogHandler::category()` (lib/pkp, shared by

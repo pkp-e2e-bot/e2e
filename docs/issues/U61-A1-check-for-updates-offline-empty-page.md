@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5978` for `pkp/pkp-lib#5963` · [fd98557035](https://github.com/pkp/pkp-lib/commit/fd985570357049a986aeb8d33652092fbe5b88e2) · 2020-06-09 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#10018` (closed). Its fix, `pkp/pkp-lib#10028`, covers only the newer-release notice, and a comment after the merge names "Check for updates" as still failing on 3.3 and 3.4
-- **Tracked in** spec U61 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U61-system-administration.md#a1)
+- **Tracked in** spec U61 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U61-system-administration.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -142,7 +142,7 @@ Reach:
 Catch the transfer failure in `AdminHandler::systemInfo()`, log it as
 `checkIfNewVersionExists()` does, and show a warning above the "Check
 for updates" link. The diff, tried as written on the three apps:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/fix.diff).
 
 ```diff
 -        if ($request->getUserVar('versionCheck')) {
@@ -216,12 +216,12 @@ following the catch the code already uses for the same call.
 ## Evidence
 
 - Kept scripts:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/walk.js)
   (the Steps, three apps) and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/neighbour.js)
   (System Information without the check, Administration, Hosted
   Journals/Presses/Servers, Site Settings), with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/check-for-updates-offline-empty-page/lib.js).
   Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/check-for-updates-offline-empty-page/walk.js`
   on an install freshly reset to the default dataset, whose config
   carries the dead-port `[proxy]` of the Preconditions. The fix was tried

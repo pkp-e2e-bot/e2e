@@ -10,7 +10,7 @@
   - 3.3: none (code; no job queue)
 - **Introduced** no PR (OPS's development before its first release) · [d527a8e0e5](https://github.com/pkp/ops/commit/d527a8e0e54d720c0a9742a137eda74eeadfd154) · 2020-02-22 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-11-23)
-- **Tracked in** spec U45 [OPS8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ops8)
+- **Tracked in** spec U45 [OPS8](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ops8)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -240,7 +240,7 @@ filter does. In crossref-ops `PreprintCrossrefXmlFilter::createPostedContentNode
 ```
 
 The whole diff, against the OPS root, is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-deposit-job-tool-site-address/fix.diff);
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-deposit-job-tool-site-address/fix.diff);
 inside the crossref-ops repository it applies with `-p4`.
 `$deployment` is already in scope there, and `getContext()` is the
 server the job carries, the same one `createHeadNode()` reads. With an
@@ -302,7 +302,7 @@ sent is the managers' re-deposit, not code.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-deposit-job-tool-site-address/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-deposit-job-tool-site-address/walk.js)
   with its `lib.js`. It sets `job_runner` in the fleet's config as the
   Steps say, takes the Steps through the screens as `dbarnes`, runs
   step 7 as written (`php lib/pkp/tools/jobs.php run` in the app root
@@ -393,7 +393,7 @@ sent is the managers' re-deposit, not code.
 - Not part of this fault: with the closed `[proxy]` port, the job tool
   prints the PHP warnings of the XML schema check, which cannot fetch
   Crossref's `.xsd`, and the file is sent unchecked
-  ([U45 A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a31)
+  ([U45 A31](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a31)
   is the lost error message of such a deposit).
 - Unverified:
   - what Crossref stores from a live deposit (the test installs reach

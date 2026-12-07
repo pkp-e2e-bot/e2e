@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** commit with no pull request or issue · [09a406a0ff](https://github.com/pkp/omp/commit/09a406a0ffec6ac933e6f640360aeb9d927eaebd) · 2015-10-06 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U73 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a12)
+- **Tracked in** spec U73 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ Reach:
 Choose the message by the state just saved, as `setApproved()` and
 `setAvailable()` do, and add two OMP locale keys beside the format
 events
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/proof-approval-revoke-logged-as-sign-off/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/proof-approval-revoke-logged-as-sign-off/fix.diff)):
 
 ```diff
 -                'message' => 'submission.event.signoffSignoff',
@@ -200,7 +200,7 @@ the pattern beside it, plus a test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/proof-approval-revoke-logged-as-sign-off/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/proof-approval-revoke-logged-as-sign-off/walk.js)
+  [`shared/playwright/checks/issues/proof-approval-revoke-logged-as-sign-off/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/proof-approval-revoke-logged-as-sign-off/walk.js)
   takes steps 1 to 10. Run it on an install freshly loaded from the
   default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/proof-approval-revoke-logged-as-sign-off/walk.js`

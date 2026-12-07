@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** no PR, for `pkp/pkp-lib#1825` · [fafaddb4d](https://github.com/pkp/omp/commit/fafaddb4d7ed50004cfd4f0c05ebe56bc0be3a0d) · 2016-10-17 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U69 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a10)
+- **Tracked in** spec U69 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,16 +137,16 @@ Reach:
   defines that text.
 - OPS (code): not affected. It ships no HTML reader plugin, only the
   PDF reader, whose arrow shows a raw code of its own
-  ([U13 OPS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OPS5-preprint-pdf-reader-return-arrow-raw-key.md),
+  ([U13 OPS5](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OPS5-preprint-pdf-reader-return-arrow-raw-key.md),
   a missing `article.return`). On OJS that PDF reader's arrow names the
   wrong page
-  ([U13 OJS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OJS6-pdf-reader-return-arrow-names-issue.md)).
+  ([U13 OJS6](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OJS6-pdf-reader-return-arrow-names-issue.md)).
 
 ## Proposed fix
 
 Have the HTML view page read the text the PDF view page already reads,
 in the plugin's template
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/fix.diff)):
 
 ```diff
  # plugins/generic/htmlMonographFile/templates/display.tpl
@@ -193,7 +193,7 @@ HTML view page's arrow changed.
   fr_CA, vi) hold `catalog.viewableFile.return` with an empty text, so
   there the arrow of both view pages shows
   "##catalog.viewableFile.return##" until that is fixed (spec U69
-  [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15)); the walk saw it in French (Canada), with the fix in on
+  [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15)); the walk saw it in French (Canada), with the fix in on
   the HTML page and either way on the PDF page.
 - Backport. The diff applies as written to `stable-3_5_0`,
   `stable-3_4_0` and `stable-3_3_0`: the plugin assigns
@@ -204,12 +204,12 @@ Small: one line in one template, tried, with an e2e check.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/walk.js)
+  [`shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/walk.js)
   takes the Steps, then steps 7 to 10 on the French pages, then the
   same four steps with "PDF" pressed in both languages (the control and
   the neighbour check); it records every `##` code on each view page.
   It uploads
-  [`u69r7.html`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/u69r7.html)
+  [`u69r7.html`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/u69r7.html)
   beside it. Run it on an install freshly loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js omp shared/playwright/checks/issues/html-view-page-return-arrow-raw-key/walk.js`
@@ -223,8 +223,8 @@ Small: one line in one template, tried, with an e2e check.
   `main` the control's PDF view page did (its file request answered
   500, since fixed by `pkp/pkp-lib#13444`, and "PDFJS is not defined";
   on 3.5 the script error alone):
-  these are `jardakotesovec/pkp-e2e#282` and
-  `jardakotesovec/pkp-e2e#283`, not this fault.
+  these are `pkp/e2e#282` and
+  `pkp/e2e#283`, not this fault.
 - Step 4 sets the file's terms only. The file's own "Awaiting
   Approval" was left as it was, and the book's page offered the file
   all the same.

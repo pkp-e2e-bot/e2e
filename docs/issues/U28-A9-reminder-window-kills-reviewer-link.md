@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
 - **Upstream** `pkp/pkp-lib#11154` (open): it reported the link re-created when a sent reminder was logged, and that case was fixed in 2025-04; opening the window without sending is not covered
-- **Tracked in** spec U28 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a9)
+- **Tracked in** spec U28 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -110,7 +110,7 @@ reminder's data mints an access link, and `Mailable::getData()` calls
 access invitations. So minting a link deletes the one the reviewer
 holds. That is meant for a link that is mailed. Here it runs for a
 preview. The deletion also reaches too far, which is
-[the report on a second request](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U28-A9-reviewer-link-dead-after-second-request.md).
+[the report on a second request](https://github.com/pkp/e2e/blob/main/docs/issues/U28-A9-reviewer-link-dead-after-second-request.md).
 
 The window reads the data to show the email:
 `ReviewReminderForm::initData()` (lib/pkp
@@ -158,7 +158,7 @@ Reach:
 
 Mint the reminder's link where the reminder is sent, as the request
 email does, and not where its data is read
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reminder-window-kills-reviewer-link/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reminder-window-kills-reviewer-link/fix.diff)):
 
 ```diff
  // classes/mail/mailables/ReviewRemind.php
@@ -250,9 +250,9 @@ pattern, and a unit test.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reminder-window-kills-reviewer-link/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reminder-window-kills-reviewer-link/walk.js)
   takes the Steps and the control on OJS and OMP; its helpers are in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-link-dead-after-second-request/lib.js).
   Run it as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/reminder-window-kills-reviewer-link/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). With
@@ -261,7 +261,7 @@ pattern, and a unit test.
 - After the control's reminder is sent, the request email's link
   answers "404 Not Found" with and without the fix: the reminder's
   link replaced it. Which page a replaced link shows is
-  [the report on replaced invitation links](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A3-replaced-invitation-links-not-found.md).
+  [the report on replaced invitation links](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A3-replaced-invitation-links-not-found.md).
 - No request failed on the server and no page script failed in any
   walk. The only console error is the 404 answer itself. The walks ran
   on PostgreSQL; the fault involves no database-specific query.

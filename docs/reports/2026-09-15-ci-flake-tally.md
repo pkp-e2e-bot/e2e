@@ -4,13 +4,13 @@ Model: claude-fable-5-1.
 
 Produced for the 2026-09-15 flake investigation
 (`2026-09-15-flake-investigation.md`) from `gh run list` / `gh run view
---log` over jardakotesovec/pkp-e2e and the pkp/ojs, pkp/omp, pkp/ops thin
+--log` over pkp/e2e and the pkp/ojs, pkp/omp, pkp/ops thin
 hooks. The per-run listings were dropped from this copy; the raw logs
 and the full tables were session scratch.
 
 ## Method
 
-- Sources: `gh run list` / `gh run view --log` on jardakotesovec/pkp-e2e (workflow `e2e`: 3 jobs ojs/omp/ops per run, apps at the pkp/<app> `main` tip at run time) and on pkp/ojs, pkp/omp, pkp/ops (workflow `e2e`, the thin hook calling run-app.yml; 1 job per run). All four repos answered through the authenticated `gh` CLI; no fallback needed. Cancelled runs (superseded pushes) and one still-running run were not inspected; one failed run's log was already gone (pkp-e2e 34827806598, perf-ci-profile).
+- Sources: `gh run list` / `gh run view --log` on pkp/e2e (workflow `e2e`: 3 jobs ojs/omp/ops per run, apps at the pkp/<app> `main` tip at run time) and on pkp/ojs, pkp/omp, pkp/ops (workflow `e2e`, the thin hook calling run-app.yml; 1 job per run). All four repos answered through the authenticated `gh` CLI; no fallback needed. Cancelled runs (superseded pushes) and one still-running run were not inspected; one failed run's log was already gone (pkp-e2e 34827806598, perf-ci-profile).
 - CI runs `npx playwright test --retries=1` with the `list` reporter, so the log shows the first attempt (`✘`) and the retry (`✓ … (retry #1)` or `✘ … (retry #1)`).
 - **flaky** = failed the first attempt, passed the retry; the job stays green. Direct evidence of non-determinism and the primary ranking key.
 - **failed** = both attempts failed (job red). A failed incident counts as **intermittent** only when the job had ≤3 failed tests AND either the same repo re-ran the same head SHA green later, or the same test passed in another completed job of the same repo + branch + app both before and after it within ±36 h. Anything else is treated as a probable regression at that ref (every push is a new SHA, so consecutive reds across SHAs are consistent with a regression; red jobs are bimodal: 61 had 1–3 failed tests, 85 had 4+).
@@ -21,7 +21,7 @@ and the full tables were session scratch.
 
 | repo | listed | inspected (logs read) | success | failure | skipped (cancelled / in progress / log gone) |
 |---|---|---|---|---|---|
-| jardakotesovec/pkp-e2e | 162 | 128 | 95 | 33 | 34 |
+| pkp/e2e | 162 | 128 | 95 | 33 | 34 |
 | pkp/ojs | 172 | 137 | 90 | 47 | 35 |
 | pkp/omp | 60 | 51 | 31 | 20 | 9 |
 | pkp/ops | 51 | 49 | 35 | 14 | 2 |

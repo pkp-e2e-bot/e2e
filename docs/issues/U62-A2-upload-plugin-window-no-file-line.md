@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#142` for PKP bug 8825 · [eea774f965](https://github.com/pkp/pkp-lib/commit/eea774f965ae0cd9f8cb3b12ecc19b1797f5d8ee) · 2014-06-27 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U62 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a2)
+- **Tracked in** spec U62 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -108,7 +108,7 @@ Reach:
 
 Compare with the constants the handler uses, so the template and the
 handler cannot drift apart again
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-plugin-window-no-file-line/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-plugin-window-no-file-line/fix.diff)):
 
 ```diff
 -		{if $function == 'install'}
@@ -146,7 +146,7 @@ Small: two lines in one template, and one check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-plugin-window-no-file-line/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-plugin-window-no-file-line/walk.js),
   takes the Steps (and the "Upgrade Plugin" control) on an install reset
   to the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/upload-plugin-window-no-file-line/walk.js`.

@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Editorial Reminder" email)
 - **Introduced** not traced to a PR: [bba8358991](https://github.com/pkp/pkp-lib/commit/bba8358991f6a5653438ad4aa392cdf53ffbd48a) · 2024-02-02 · Alec Smecher (asmecher), which brought the French (Canada) translation of `stable-3_4_0` (Weblate, [ddddfbf72a](https://github.com/pkp/pkp-lib/commit/ddddfbf72acf4ae8fbfff4fe43e6a70fceecc7e9), Pierre Lasou (pilasou), 2024-01-25) to the branches that became `main` and `stable-3_5_0`
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U56 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#omp3)
+- **Tracked in** spec U56 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#omp3)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,13 +150,13 @@ Reach:
 - No other pkp-lib translation names a `journal*` email variable.
   OMP's own English texts of "Reviewer Unassign" and "Review Cancel"
   name `{$journalName}` on `main`: a separate report,
-  [pkp-e2e#690](https://github.com/jardakotesovec/pkp-e2e/issues/690).
+  [pkp-e2e#690](https://github.com/pkp/e2e/issues/690).
 
 ## Proposed fix
 
 Name the context variables in the translations, and let the upgrade's
 existing variable rename repair what installs already store
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-french-editorial-reminder-journal-placeholder/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-french-editorial-reminder-journal-placeholder/fix.diff),
 against the OMP root; pkp-lib only):
 
 ```diff
@@ -235,7 +235,7 @@ through an upgrade step.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-french-editorial-reminder-journal-placeholder/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-french-editorial-reminder-journal-placeholder/walk.js)
   (helpers in its `lib.js`), run with
   `node bin/probe.js ojs,omp shared/playwright/checks/issues/press-french-editorial-reminder-journal-placeholder/walk.js`
   on PKP's default dataset; with the argument `neighbour` it leaves

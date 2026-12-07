@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1582` for `pkp/pkp-lib#1816` · [3aa66e2d1b](https://github.com/pkp/ojs/commit/3aa66e2d1bc6958f98911d7fe4331ab9cfbf3604) · 2017-10-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a9)
+- **Tracked in** spec U51 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ Reach:
 
 Proposal: include the shared error list in the individual purchase page,
 where the institutional page has it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/individual-purchase-refusal-says-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/individual-purchase-refusal-says-nothing/fix.diff)):
 
 ```diff
  	<form class="cmp_form purchase_subscription" method="post" id="subscriptionForm" action="{url op="payPurchaseSubscription" path="individual"|to_array:$subscriptionId}">
@@ -184,7 +184,7 @@ Small: one include in one template, copied from its twin.
 ## Evidence
 
 - Kept walk:
-  [`shared/playwright/checks/issues/individual-purchase-refusal-says-nothing/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/individual-purchase-refusal-says-nothing/walk.js)
+  [`shared/playwright/checks/issues/individual-purchase-refusal-says-nothing/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/individual-purchase-refusal-says-nothing/walk.js)
   (helpers in `lib.js` beside it), on an install reset to the default
   dataset; run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/individual-purchase-refusal-says-nothing/walk.js`.

@@ -10,7 +10,7 @@
   - 3.3: none (code; the column showed the acting user)
 - **Introduced** `pkp/pkp-lib#8941` for `pkp/pkp-lib#8933` · [13653090ce](https://github.com/pkp/pkp-lib/commit/13653090ce48072081ca249544e3ec468b53ddee) · 2023-05-17 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a14)
+- **Tracked in** spec U35 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a14)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -95,7 +95,7 @@ Date        User          Event
 [On 3.5 the removal line reads ""Minoti Inoue" (minoue) is removed as a
 Section editor."; its "User" is the same.] The second "was assigned"
 line is step 4's edit, a fault of its own:
-[U35-A7-edit-assignment-logged-as-assignment.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-A7-edit-assignment-logged-as-assignment.md).
+[U35-A7-edit-assignment-logged-as-assignment.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-A7-edit-assignment-logged-as-assignment.md).
 
 A line the dataset already holds reads the same way. On the journal's
 submission 3 ("The Facets Of Job Satisfaction: …"), "Maria Fritz
@@ -155,7 +155,7 @@ Reach:
 Store the participant's name under a key of its own, as the reviewer
 entries do with `reviewerName`, and leave `userFullName` unset so the
 column falls back to the entry's `userId`. Four parts, the first three
-in [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activity-log-names-participant-not-editor/fix.diff):
+in [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activity-log-names-participant-not-editor/fix.diff):
 
 ```diff
 --- a/lib/pkp/controllers/grid/users/stageParticipant/StageParticipantGridHandler.php
@@ -264,9 +264,9 @@ schema, the handler and 47 locale files.
 - Kept scripts (pkp-e2e's probe kit, on an install loaded from the
   default dataset; `<feature>` names that install's fleet file, `<id>`
   the output folder):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activity-log-names-participant-not-editor/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activity-log-names-participant-not-editor/walk.js)
   takes the steps;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activity-log-names-participant-not-editor/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activity-log-names-participant-not-editor/neighbour.js)
   is the second check: it reads the whole Activity Log of OJS 3, OMP 1
   and OPS 1 as `dbarnes`, and with `repair` as its argument first runs
   the SQL statement above. Run:
@@ -301,7 +301,7 @@ schema, the handler and 47 locale files.
   6 and 7 have them empty).
 - The French line was read as `dbarnes` at the log grid's own address
   after switching the language, in the walk of
-  [U35-A7-edit-assignment-logged-as-assignment.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-A7-edit-assignment-logged-as-assignment.md).
+  [U35-A7-edit-assignment-logged-as-assignment.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-A7-edit-assignment-logged-as-assignment.md).
 - Upstream search (2026-10-01): pkp/pkp-lib, pkp/ojs, pkp/ui-library and
   the pkp organisation, issues and PRs, by Activity Log, participant,
   assigned, user column, editorial history, and by `participantAdded`,

@@ -11,7 +11,7 @@
   - 3.3: OJS (code)
 - **Introduced** commit pushed without a PR, for `pkp/pkp-lib#1178` · [c7ddcbe9cd](https://github.com/pkp/ojs/commit/c7ddcbe9cd3772461297644a7e6999b5149a9246) · 2016-04-14 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-11-30)
-- **Tracked in** U27 [A60](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a60)
+- **Tracked in** U27 [A60](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a60)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -196,7 +196,7 @@ Reach:
 
 A proposal: on `main`, delete OJS's `ReviewerGridHandler::reviewRead()`
 override, leaving the class empty like OMP's
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-recommendation-logged-then-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-recommendation-logged-then-server-error/fix.diff)):
 
 ```diff
  class ReviewerGridHandler extends PKPReviewerGridHandler
@@ -261,7 +261,7 @@ Small: one method deleted in one OJS file, with one e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-recommendation-logged-then-server-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-recommendation-logged-then-server-error/walk.js),
   helpers in `lib.js` beside it. It signs in as `dbarnes`, reads the
   row, the "Read Review" window and the "Activity Log", runs the Steps'
   console snippet unchanged in the page (99999, then "abc"), and

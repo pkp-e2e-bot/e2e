@@ -10,7 +10,7 @@
   - 3.3: none (code; these messages name their sender, and discussion emails are not logged)
 - **Introduced** `pkp/pkp-lib#8116` for `pkp/pkp-lib#7286` · [640018cfbe](https://github.com/pkp/pkp-lib/commit/640018cfbed748456338f03dfc7c3ded72728cb5) · 2022-08-03 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U38 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a1)
+- **Tracked in** spec U38 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,7 +163,7 @@ Reach:
 
 Pass the sender at the two callers, as every other caller that sends a
 person's email does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sent-email-lines-name-no-sender/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sent-email-lines-name-no-sender/fix.diff)):
 
 ```diff
 --- a/lib/pkp/api/v1/submissions/tasks/EditorialTaskController.php
@@ -225,7 +225,7 @@ is the one the other callers already follow.
 
 ## Evidence
 
-- Kept script: [shared/playwright/checks/issues/sent-email-lines-name-no-sender/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sent-email-lines-name-no-sender/walk.js)
+- Kept script: [shared/playwright/checks/issues/sent-email-lines-name-no-sender/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sent-email-lines-name-no-sender/walk.js)
   (helpers in `lib.js` beside it), run with pkp-e2e's own probe runner on
   an install loaded from PKP's default test dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL):

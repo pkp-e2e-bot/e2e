@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Notify Primary Contact")
 - **Introduced** `pkp/pkp-lib#6933` and `pkp/omp#957` for `pkp/pkp-lib#6272` · [85aa827895](https://github.com/pkp/pkp-lib/commit/85aa827895e2b6ab56f57ae39a8fbcffc5e1cefd) · 2021-04-08 · Henrique Ramos (henriqueramos)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U56 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#omp2)
+- **Tracked in** spec U56 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#omp2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,16 +130,16 @@ Reach:
   entry also drops pkp-lib's empty default, without a visible effect;
   it has a symptom of its own, a press refusing a comma-separated
   "Notify Anyone" list
-  ([U21-OMP2-press-refuses-notify-anyone-list.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-OMP2-press-refuses-notify-anyone-list.md)).
+  ([U21-OMP2-press-refuses-notify-anyone-list.md](https://github.com/pkp/e2e/blob/main/docs/issues/U21-OMP2-press-refuses-notify-anyone-list.md)).
 
 ## Proposed fix
 
 One pkp-lib migration, one line in each app's `upgrade.xml`, and one
 deletion in OMP's schema. This is a proposal; the team decides. The
 diffs, one per app root, each carry the same pkp-lib file:
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/fix-omp.diff),
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/fix-ojs.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/fix-ops.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/fix-omp.diff),
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/fix-ojs.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/fix-ops.diff).
 
 1. **New presses (OMP).** Delete OMP's `copySubmissionAckPrimaryContact`
    entry from `schemas/context.json`, so pkp-lib's definition, with its
@@ -216,15 +216,15 @@ scripts, beside a one-entry deletion in OMP.
 ## Evidence
 
 - The kept script, which takes the Steps on all three apps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/lib.js).
   On an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/press-notify-primary-contact-unselected/walk.js`.
   `MODE=neighbour` checks that a saved "Yes" survives the migration;
   with the fix applied and `PROBE_RUN=nb-in`, it runs the migration's
   `up()` through
-  [inapp.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/inapp.php)
+  [inapp.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-notify-primary-contact-unselected/inapp.php)
   between the save and the reload.
 - The fix was tried on OJS, OMP and OPS `main`, with the three diffs
   applied together. The walk ran on an install loaded from the

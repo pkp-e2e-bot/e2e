@@ -2143,13 +2143,13 @@ seed's arrival day read "Imported Submissions" and "Other Submissions"
 arrival day read "Submissions Received" 0, "Submissions Declined" 1 and
 every rate "0%"; the August email counted a submission of 31 August
 that the page's Custom Range 2026-08-01 — 2026-08-31 left out.
-Issue report: [docs/issues/U65-A1-range-last-day-left-out-of-received.md](../../../../docs/issues/U65-A1-range-last-day-left-out-of-received.md), filed as [pkp-e2e#641](https://github.com/jardakotesovec/pkp-e2e/issues/641).
+Issue report: [docs/issues/U65-A1-range-last-day-left-out-of-received.md](../../../../docs/issues/U65-A1-range-last-day-left-out-of-received.md), filed as [pkp-e2e#641](https://github.com/pkp/e2e/issues/641).
 
 <a id="fn-f-a2"></a>
 **f-a2** — fn g: with the first and last year both this year, `years` is
 −1, which the `if ($years)` guard lets through; the count over the empty
 span is 0. Live-probed 2026-09-28: td3.
-Issue report: [docs/issues/U65-A2-yearly-average-zero-first-year.md](../../../../docs/issues/U65-A2-yearly-average-zero-first-year.md), filed as [pkp-e2e#635](https://github.com/jardakotesovec/pkp-e2e/issues/635).
+Issue report: [docs/issues/U65-A2-yearly-average-zero-first-year.md](../../../../docs/issues/U65-A2-yearly-average-zero-first-year.md), filed as [pkp-e2e#635](https://github.com/pkp/e2e/issues/635).
 
 <a id="fn-f-a3"></a>
 **f-a3** — `PKPStatsEditorialQueryBuilder::countInProgress()` applies the
@@ -2175,12 +2175,12 @@ reader's own activation was not tried.
 **f-a5** — fn c: `Tooltip.vue`, the same component *Statistics — usage*
 probed for its A7 (a `span.tooltipButton` out of the tab order).
 Live-probed 2026-09-28: td4.
-Issue report: [docs/issues/U64-A7-information-icons-out-of-keyboard-reach.md](../../../../docs/issues/U64-A7-information-icons-out-of-keyboard-reach.md), filed as [pkp-e2e#616](https://github.com/jardakotesovec/pkp-e2e/issues/616).
+Issue report: [docs/issues/U64-A7-information-icons-out-of-keyboard-reach.md](../../../../docs/issues/U64-A7-information-icons-out-of-keyboard-reach.md), filed as [pkp-e2e#616](https://github.com/pkp/e2e/issues/616).
 
 <a id="fn-f-a6"></a>
 **f-a6** — fn i. Live-probed 2026-09-28: td7; `publicknowledge` read "Site
 Administrator" 0 as manager.maya and as `admin`.
-Issue report: [docs/issues/U65-A6-users-stats-site-administrator-reads-zero.md](../../../../docs/issues/U65-A6-users-stats-site-administrator-reads-zero.md), filed as [pkp-e2e#636](https://github.com/jardakotesovec/pkp-e2e/issues/636).
+Issue report: [docs/issues/U65-A6-users-stats-site-administrator-reads-zero.md](../../../../docs/issues/U65-A6-users-stats-site-administrator-reads-zero.md), filed as [pkp-e2e#636](https://github.com/pkp/e2e/issues/636).
 
 <a id="fn-f-a7"></a>
 **f-a7** — fn i: `getRoleNames()` is keyed by role ID and
@@ -2193,7 +2193,7 @@ one manager and `admin`).
 `…/stats/reports/report?pluginName=NoSuchReport`, an empty `pluginName`,
 no `pluginName` and the right name in lower case each landed on
 `{context}/stats/stats/reports`, "404 Not Found".
-Issue report: [docs/issues/U65-A8-report-address-unknown-name-404.md](../../../../docs/issues/U65-A8-report-address-unknown-name-404.md), filed as [pkp-e2e#638](https://github.com/jardakotesovec/pkp-e2e/issues/638).
+Issue report: [docs/issues/U65-A8-report-address-unknown-name-404.md](../../../../docs/issues/U65-A8-report-address-unknown-name-404.md), filed as [pkp-e2e#638](https://github.com/pkp/e2e/issues/638).
 
 <a id="fn-f-a9"></a>
 **f-a9** — fn p: `StatisticsReportMail::createCsvAttachment()` calls
@@ -2201,7 +2201,7 @@ Issue report: [docs/issues/U65-A8-report-address-unknown-name-404.md](../../../.
 submission, its chart 0 everywhere, got Submission 34, Review 2,
 Copyediting 12, Production 2 (a press 40/0/3/17/2, a preprint server
 Production 48), the installation's active counts.
-Issue report: docs/issues/U65-A9-monthly-report-counts-other-journals.md, filed as [pkp-e2e#633](https://github.com/jardakotesovec/pkp-e2e/issues/633).
+Issue report: docs/issues/U65-A9-monthly-report-counts-other-journals.md, filed as [pkp-e2e#633](https://github.com/pkp/e2e/issues/633).
 
 <a id="fn-f-a10"></a>
 **f-a10** — fn p (`editorialStatsLink`, `publicationStatsLink`, the
@@ -2216,7 +2216,7 @@ not opened.
 **f-a11** — OMP and OPS `locale/en/emails.po`,
 `emails.statisticsReportNotification.body`; OJS's reads "Login to the
 journal". Live-probed 2026-09-28: the three closings word for word (td14).
-Issue report: [docs/issues/U65-A11-monthly-email-login-to-the-the-press.md](../../../../docs/issues/U65-A11-monthly-email-login-to-the-the-press.md), filed as [pkp-e2e#647](https://github.com/jardakotesovec/pkp-e2e/issues/647).
+Issue report: [docs/issues/U65-A11-monthly-email-login-to-the-the-press.md](../../../../docs/issues/U65-A11-monthly-email-login-to-the-the-press.md), filed as [pkp-e2e#647](https://github.com/pkp/e2e/issues/647).
 
 <a id="fn-f-a12"></a>
 **f-a12** — fn l and fn o: decisions are matched by `editorId` to the
@@ -2231,16 +2231,16 @@ send the email to editors."; switched back on, that account's row read
 "Enable these types of notifications." unticked, the task's run left it
 out and no email came, while a control account that had not saved read
 ticked and got the email.
-Issue report: [docs/issues/U65-A14-stats-email-optout-after-saving-notifications.md](../../../../docs/issues/U65-A14-stats-email-optout-after-saving-notifications.md), filed as [pkp-e2e#646](https://github.com/jardakotesovec/pkp-e2e/issues/646).
+Issue report: [docs/issues/U65-A14-stats-email-optout-after-saving-notifications.md](../../../../docs/issues/U65-A14-stats-email-optout-after-saving-notifications.md), filed as [pkp-e2e#646](https://github.com/pkp/e2e/issues/646).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn l (`$agencies`). Live-probed 2026-09-28: td10, with the item switched off and on.
-Issue report: [docs/issues/U65-OJS1-articles-report-supporting-agencies-empty.md](../../../../docs/issues/U65-OJS1-articles-report-supporting-agencies-empty.md), filed as [pkp-e2e#648](https://github.com/jardakotesovec/pkp-e2e/issues/648).
+Issue report: [docs/issues/U65-OJS1-articles-report-supporting-agencies-empty.md](../../../../docs/issues/U65-OJS1-articles-report-supporting-agencies-empty.md), filed as [pkp-e2e#648](https://github.com/pkp/e2e/issues/648).
 
 <a id="fn-f-ojs2"></a>
 **f-ojs2** — fn l (`htmlspecialchars()` on the title). Live-probed 2026-09-28: "Bread &amp; Butter", "A &lt; B &gt;
 C &amp; D"; the abstract and the press's title plain.
-Issue report: [docs/issues/U65-OJS2-articles-report-title-html-codes.md](../../../../docs/issues/U65-OJS2-articles-report-title-html-codes.md), filed as [pkp-e2e#649](https://github.com/jardakotesovec/pkp-e2e/issues/649).
+Issue report: [docs/issues/U65-OJS2-articles-report-title-html-codes.md](../../../../docs/issues/U65-OJS2-articles-report-title-html-codes.md), filed as [pkp-e2e#649](https://github.com/pkp/e2e/issues/649).
 
 <a id="fn-f-ojs3"></a>
 **f-ojs3** — fn l (`getDecisionMessage()`); OMP's `Report::getDecisionMessage()`
@@ -2251,11 +2251,11 @@ Live-probed 2026-09-28: the cell empty and the date filled for
 Section Editor), "Revert Decline", "New Review Round" and the two moves
 back a stage; the press's file named them. A cancelled round leaves no
 decision to name (Rule 20b).
-Issue report: [docs/issues/U65-OJS3-articles-report-decision-cell-empty.md](../../../../docs/issues/U65-OJS3-articles-report-decision-cell-empty.md), filed as [pkp-e2e#656](https://github.com/jardakotesovec/pkp-e2e/issues/656).
+Issue report: [docs/issues/U65-OJS3-articles-report-decision-cell-empty.md](../../../../docs/issues/U65-OJS3-articles-report-decision-cell-empty.md), filed as [pkp-e2e#656](https://github.com/pkp/e2e/issues/656).
 
 <a id="fn-f-ojs4"></a>
 **f-ojs4** — fn n. Live-probed 2026-09-28: td12, the server error in fn n.
-Issue report: [docs/issues/U65-OJS4-subscriptions-report-contact-no-country.md](../../../../docs/issues/U65-OJS4-subscriptions-report-contact-no-country.md), filed as [pkp-e2e#630](https://github.com/jardakotesovec/pkp-e2e/issues/630).
+Issue report: [docs/issues/U65-OJS4-subscriptions-report-contact-no-country.md](../../../../docs/issues/U65-OJS4-subscriptions-report-contact-no-country.md), filed as [pkp-e2e#630](https://github.com/pkp/e2e/issues/630).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — fn f: OMP adds `DECLINE_INTERNAL` to `getDeclinedDecisions()`
@@ -2263,20 +2263,20 @@ only; `getOverview()` and `getAverages()` count `INITIAL_DECLINE` and
 `DECLINE`, and the monthly email reads `getOverview()`. Live-probed 2026-09-28: td6; the August email read "Declined
 submissions this month: 1" with one Internal Review decline and one
 desk decline that month.
-Issue report: [docs/issues/U65-OMP1-internal-review-decline-not-counted-declined.md](../../../../docs/issues/U65-OMP1-internal-review-decline-not-counted-declined.md), filed as [pkp-e2e#632](https://github.com/jardakotesovec/pkp-e2e/issues/632).
+Issue report: [docs/issues/U65-OMP1-internal-review-decline-not-counted-declined.md](../../../../docs/issues/U65-OMP1-internal-review-decline-not-counted-declined.md), filed as [pkp-e2e#632](https://github.com/pkp/e2e/issues/632).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — `stats.description.daysToDecision` in lib/pkp
 `locale/en/manager.po`; OMP's locale files do not override it. Live-probed 2026-09-28: td4.
-Issue report: docs/issues/U65-OMP2-press-days-to-decision-text-your-journal.md, filed as [pkp-e2e#653](https://github.com/jardakotesovec/pkp-e2e/issues/653).
+Issue report: docs/issues/U65-OMP2-press-days-to-decision-text-your-journal.md, filed as [pkp-e2e#653](https://github.com/pkp/e2e/issues/653).
 
 <a id="fn-f-omp3"></a>
 **f-omp3** — fn o (`retrieveLimits()`). Live-probed 2026-09-28: td13.
-Issue report: [docs/issues/U65-OMP3-monograph-report-columns-sized-by-other-presses.md](../../../../docs/issues/U65-OMP3-monograph-report-columns-sized-by-other-presses.md), filed as [pkp-e2e#657](https://github.com/jardakotesovec/pkp-e2e/issues/657).
+Issue report: [docs/issues/U65-OMP3-monograph-report-columns-sized-by-other-presses.md](../../../../docs/issues/U65-OMP3-monograph-report-columns-sized-by-other-presses.md), filed as [pkp-e2e#657](https://github.com/pkp/e2e/issues/657).
 
 <a id="fn-f-omp4"></a>
 **f-omp4** — fn o (`getDecisionMessage()`). Live-probed 2026-09-28: td13.
-Issue report: [docs/issues/U65-OMP4-monograph-report-revert-decline-named-decline.md](../../../../docs/issues/U65-OMP4-monograph-report-revert-decline-named-decline.md), filed as [pkp-e2e#658](https://github.com/jardakotesovec/pkp-e2e/issues/658).
+Issue report: [docs/issues/U65-OMP4-monograph-report-revert-decline-named-decline.md](../../../../docs/issues/U65-OMP4-monograph-report-revert-decline-named-decline.md), filed as [pkp-e2e#658](https://github.com/pkp/e2e/issues/658).
 
 <a id="fn-f-omp6"></a>
 **f-omp6** — fn o (`getDecisionMessage()`): OMP's list names every
@@ -2293,7 +2293,7 @@ decided 5 (Editor 1)" filled. "Return to Workflow" and "Return to Done"
 were read in the code only. On `stable-3_5_0`, walked the same day, the
 dataset records no "Move to Done" and the press's file names every
 decision it holds.
-Issue report: [docs/issues/U65-OJS3-articles-report-decision-cell-empty.md](../../../../docs/issues/U65-OJS3-articles-report-decision-cell-empty.md) (the press's half), filed as [pkp-e2e#656](https://github.com/jardakotesovec/pkp-e2e/issues/656).
+Issue report: [docs/issues/U65-OJS3-articles-report-decision-cell-empty.md](../../../../docs/issues/U65-OJS3-articles-report-decision-cell-empty.md) (the press's half), filed as [pkp-e2e#656](https://github.com/pkp/e2e/issues/656).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — fn d (`removeEditorialStatsChartView()`). Live-probed 2026-09-28: no
@@ -2316,7 +2316,7 @@ scratch preprint server and `publicknowledge`: the same.
 **f-ops4** — fn p; OPS `locale/en/emails.po`
 `emails.statisticsReportNotification.body` keeps the line. Live-probed 2026-09-28: the line with nothing after it
 in the text and HTML parts.
-Issue report: [docs/issues/U65-OPS4-preprint-monthly-email-accepted-blank.md](../../../../docs/issues/U65-OPS4-preprint-monthly-email-accepted-blank.md), filed as [pkp-e2e#662](https://github.com/jardakotesovec/pkp-e2e/issues/662).
+Issue report: [docs/issues/U65-OPS4-preprint-monthly-email-accepted-blank.md](../../../../docs/issues/U65-OPS4-preprint-monthly-email-accepted-blank.md), filed as [pkp-e2e#662](https://github.com/pkp/e2e/issues/662).
 
 ## Reference — entry points & surfaces
 

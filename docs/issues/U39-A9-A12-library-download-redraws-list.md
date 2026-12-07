@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** [b6e896ab6d](https://github.com/pkp/pkp-lib/commit/b6e896ab6d7f0f5e5b3392292809f236a3920808) for pkp's old tracker's bug 9043, no pull request · 2014-12-08 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U39 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a9), [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a12)
+- **Tracked in** U39 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a9), [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Reach:
 Proposed, for the team to decide: in pkp-lib, let the timer stop when
 its link is gone, and answer the download's post without an event. The
 fix
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-download-redraws-list/fix.diff))
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-download-redraws-list/fix.diff))
 applies to `main` as it stands:
 
 ```diff
@@ -255,9 +255,9 @@ three app repos, and it needs the e2e guard.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-download-redraws-list/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-download-redraws-list/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-download-redraws-list/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-download-redraws-list/lib.js).
   It ran on installs freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL). Each install used the
   dataset's own config, so `enable_minified` was off and the

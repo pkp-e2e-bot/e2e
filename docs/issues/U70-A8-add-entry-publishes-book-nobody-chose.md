@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#286` for `pkp/pkp-lib#8919` · [7f13651e](https://github.com/pkp/ui-library/commit/7f13651e9137170ee513e98c61b2cf8127796168) · 2023-10-02 · Jarda Kotěšovec (jardakotesovec); the click on "Save" picks since the dependency update for `pkp/pkp-lib#10969` (`pkp/omp#1866`, [3245fbeb1a](https://github.com/pkp/omp/commit/3245fbeb1a26837d6fb77df90c9894eb2f61befc); `pkp/ojs#4698`, [fdae123d8e](https://github.com/pkp/ojs/commit/fdae123d8e024c729459bfac967695dc06c50bbf)) · 2025-02-28 · same author
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a8)
+- **Tracked in** spec U70 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a8)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -183,7 +183,7 @@ on the Combobox's root see the blur and the Tab before the
 `ComboboxInput`'s own handlers. They mark the user as leaving when focus
 goes outside the field, or on Tab. `selectSuggestion()` ignores a
 selection while that mark is set, and focusing the input clears it.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/fix.diff):
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/fix.diff):
 
 ```diff
  		as="div"
@@ -294,13 +294,13 @@ so each needs a check, and the component needs a new test.
 
 - Kept scripts (helpers in `lib.js` beside them; the Keywords helpers
   come from
-  [`../keywords-order-not-kept/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/keywords-order-not-kept/lib.js)):
-  - [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/walk.js)
+  [`../keywords-order-not-kept/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/keywords-order-not-kept/lib.js)):
+  - [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/walk.js)
     takes the catalog steps on OMP and reads the five books' publication
     state, the `addToCatalog` request bodies and the authors' mailboxes:
     `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/walk.js`.
     `MODE=neighbour` runs the catalog and Keywords neighbour checks.
-  - [`composer.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/composer.js)
+  - [`composer.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-save-publishes-unchosen-book/composer.js)
     takes the email steps on OJS (Tab first, then the chip removed
     again and the click), records the decision and reads the reviewers'
     mailboxes; `MODE=neighbour` clicks a suggestion. It opens the

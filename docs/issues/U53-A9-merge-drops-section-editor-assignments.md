@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [d3d59e3fdc](https://github.com/pkp/ojs/commit/d3d59e3fdc6d0c7c17f7c83e4a6854318daa001c) (2006-03-07), the OJS commit that added merging users
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a9)
+- **Tracked in** spec U53 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -117,7 +117,7 @@ Reach:
 - `tools/mergeUsers.php` (`MergeUsersTool`) calls the same method
   (code).
 - A merge that fails partway
-  ([U53 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U53-A15-merge-fails-for-discussion-opener.md))
+  ([U53 A15](https://github.com/pkp/e2e/blob/main/docs/issues/U53-A15-merge-fails-for-discussion-opener.md))
   has already deleted the rows when it fails (code).
 
 ## Proposed fix
@@ -154,7 +154,7 @@ public function transfer(int $oldUserId, int $newUserId): void
 ```
 
 The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-drops-section-editor-assignments/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-drops-section-editor-assignments/fix.diff).
 Tried on `main`, OJS, OMP and OPS: after the merge "Assign Minoti
 Inoue as Section editor" (Series editor, Moderator) was ticked beside
 the section's other editors. Merging an editor into one already
@@ -201,9 +201,9 @@ repair, tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-drops-section-editor-assignments/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-drops-section-editor-assignments/walk.js),
   with the helpers of
-  [the U53 A15 walk's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/lib.js),
+  [the U53 A15 walk's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/lib.js),
   run on an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/merge-drops-section-editor-assignments/walk.js [neighbour]`.
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, on PKP's

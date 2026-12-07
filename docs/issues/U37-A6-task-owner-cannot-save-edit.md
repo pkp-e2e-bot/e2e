@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks)
 - **Introduced** `pkp/pkp-lib#12313` for `pkp/pkp-lib#12278` · [dae787f9c2](https://github.com/pkp/pkp-lib/commit/dae787f9c227ac825009bbe928892b7d412641f6) · committed 2026-03-16, merged 2026-03-31 · hafsa-naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a6)
+- **Tracked in** spec U37 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -84,7 +84,7 @@ stays the editor's.
 **Observed:** the window stays open. Under the message box: "You can
 only edit your own discussion message." (a press and a preprint server
 show the raw key `##submission.task.validation.error.headnote.author##`
-instead, [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a7)).
+instead, [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a7)).
 Beside "Save": "Please correct one error.". The page notice reads "The
 form was not saved because 1 error(s) were encountered. Please correct
 these errors and try again.". The row keeps its old date. The request
@@ -129,7 +129,7 @@ Reach:
   item for the same reason: an hour after writing the first message, the
   Author or an assistant cannot rename their own item or add a
   participant
-  ([A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a12),
+  ([A12](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a12),
   an open product question in the spec).
 - A task that `Repository::autoCreateFromTemplates()` adds when a
   submission reaches a stage has a head note with no writer: the task
@@ -150,7 +150,7 @@ When the posted message is the one already stored, skip the check on
 who wrote it and when: in the `description` closure of
 `EditTask::rules()`, return early when the posted text, trimmed, equals
 the head note's stored text, trimmed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-owner-edit-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-owner-edit-refused/fix.diff)):
 
 ```diff
                      if (!$headnote) {
@@ -208,7 +208,7 @@ own-message text.
   user.
 - Left out: the Author's edit of a first message that has an uploaded
   file attached
-  ([A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a8)).
+  ([A8](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a8)).
   It fails for a similar reason: the form sends the message's files back
   with every save. But another rule in the same class refuses it
   (`submissionFileIds`), and it needs its own fix.
@@ -222,7 +222,7 @@ Small: one condition in one pkp-lib class, and a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-owner-edit-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-owner-edit-refused/walk.js)
   takes the Steps on each app. It also has two neighbour checks: the
   owner rewrites the editor's message in a fresh "Edit" (refused with the
   fix in and out), and `dbuskins`, an assigned section editor (preprint

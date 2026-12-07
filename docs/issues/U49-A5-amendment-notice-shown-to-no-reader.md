@@ -10,7 +10,7 @@
   - 3.3: none (code; no Summary of Changes field)
 - **Introduced** `pkp/pkp-lib#12622` for `pkp/pkp-lib#12584` · [de26641811](https://github.com/pkp/pkp-lib/commit/de2664181146787103afbf094a8d6c8105bbe7b6) · 2026-05-28 · Blesilda Biazon (blesildaramirez), with the app sides in [ojs eb14c0b9d3](https://github.com/pkp/ojs/commit/eb14c0b9d3ee07e512423fd87708544ff3e9e752), [omp 187598aa5](https://github.com/pkp/omp/commit/187598aa5b2e15bb0b6a8f2adf1570cc90ec268e) and [ops 84c0e0c06b](https://github.com/pkp/ops/commit/84c0e0c06b5f2e4417871367185bb041c0437d39)
 - **Upstream** `pkp/pkp-lib#12624` (open, the amendment notice's umbrella issue): of its to-do items only "Consider exact placement of Amendment notice for OPS/OMP" concerns the reader page, still open, and none names OJS
-- **Tracked in** spec U49 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a5)
+- **Tracked in** spec U49 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,11 +160,11 @@ template reads the label through `PKP\publication\enums\UpdateType::tryFrom()`,
 which works because PKP's Smarty 4 runs without a security policy (as
 `search.tpl`'s `\APP\core\Application::get()` does); `UpdateType` is
 not among the classes `PKPTemplateManager` registers. The diff for OJS
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/fix-ojs.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/fix-ojs.diff);
 OPS identical in
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/fix-ops.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/fix-ops.diff),
 OMP in its `<div class="item">` markup in
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/fix-omp.diff)):
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/fix-omp.diff)):
 
 ```diff
 --- a/templates/frontend/objects/article_details.tpl
@@ -225,7 +225,7 @@ Language Summary's pattern, with the placement for the team to confirm.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/walk.js),
   run on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02), PostgreSQL:
   `node bin/probe.js all shared/playwright/checks/issues/amendment-notice-shown-to-no-reader/walk.js`

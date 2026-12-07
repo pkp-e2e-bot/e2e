@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Notify Anyone" box)
 - **Introduced** `pkp/pkp-lib#6933` and `pkp/omp#957` for `pkp/pkp-lib#6272` · [85aa827895](https://github.com/pkp/pkp-lib/commit/85aa827895e2b6ab56f57ae39a8fbcffc5e1cefd) · 2021-04-08 · Henrique Ramos (henriqueramos)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#omp2)
+- **Tracked in** spec U21 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#omp2)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -118,7 +118,7 @@ Reach:
   `"default": false`, so "Notify Primary Contact" arrives with neither
   choice selected on a press (code and the dataset's settings rows).
   Reported apart, since existing presses also need an upgrade step:
-  [U56 OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U56-OMP2-press-notify-primary-contact-unselected.md);
+  [U56 OMP2](https://github.com/pkp/e2e/blob/main/docs/issues/U56-OMP2-press-notify-primary-contact-unselected.md);
   the two OMP schema deletions can go in one pull request.
 
 ## Proposed fix
@@ -126,7 +126,7 @@ Reach:
 Delete OMP's `copySubmissionAckAddress` entry from `schemas/context.json`.
 The fix adds no check: it removes the whole-box rule, and the
 per-address check presses already run stays
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-refuses-notify-anyone-list/fix-omp.diff)):
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-refuses-notify-anyone-list/fix-omp.diff)):
 
 ```diff
 -		"copySubmissionAckAddress": {
@@ -167,9 +167,9 @@ Small: one entry deleted from one OMP file.
 
 - The kept script takes the Steps on all three apps, with the
   one-address control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-refuses-notify-anyone-list/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-refuses-notify-anyone-list/walk.js).
   The malformed-list check is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-refuses-notify-anyone-list/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-refuses-notify-anyone-list/neighbour.js).
   On an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/press-refuses-notify-anyone-list/walk.js`
 - The fix was tried with both scripts on OMP `main`; `neighbour.js` was

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#553` for `pkp/pkp-lib#9733` · [70e4f77b8c](https://github.com/pkp/ui-library/commit/70e4f77b8ca5493295272168ac7c7b09c8ddb5d9) · 2025-03-06 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U10 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a18)
+- **Tracked in** spec U10 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a18)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -175,7 +175,7 @@ Hand the converter the English ending as a quoted Luxon literal for `S`,
 through a new `overrides` argument, from `formatDateWithPhpFormat()`,
 the one function every browser-side date goes through and the
 converter's only caller
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ordinal-ending-dropped-on-discussion-messages/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ordinal-ending-dropped-on-discussion-messages/fix.diff);
 its paths start at the app root, so inside a ui-library clone it applies
 with `git apply -p3`):
 
@@ -256,7 +256,7 @@ with the fix.
   `context.datetimeFormatShort` there): the 1st, 2nd, 3rd, 4th, 11th to
   13th, 21st to 23rd and 31st, an escaped `\S`, a French locale and an
   invalid date.
-- The [U10 A8 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A8-time-choice-3-05pm-prints-lower-case.md) (`pkp-e2e#779`) proposes the same
+- The [U10 A8 report](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A8-time-choice-3-05pm-prints-lower-case.md) (`pkp-e2e#779`) proposes the same
   `overrides` argument, spread at the same place in the map, and the
   same `toLuxonLiteral()`, for PHP's `a`. Whichever lands second drops
   its own copy of both and adds its entry to the one `overrides` object:
@@ -272,9 +272,9 @@ Small: a few lines in one ui-library folder, and a unit test.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ordinal-ending-dropped-on-discussion-messages/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ordinal-ending-dropped-on-discussion-messages/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ordinal-ending-dropped-on-discussion-messages/lib.js);
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ordinal-ending-dropped-on-discussion-messages/lib.js);
   its header gives the commands. `walk` takes the first path, `short`
   the second, `neighbour` the first with `j \S M Y H:i`.
 - The walks ran in Chromium on PostgreSQL, on the default dataset from

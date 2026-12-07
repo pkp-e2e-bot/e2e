@@ -10,7 +10,7 @@
   - 3.3: none (code; the relation saves through its own address)
 - **Introduced** `pkp/ui-library#445` for `pkp/pkp-lib#7495` · [e88d2d20](https://github.com/pkp/ui-library/commit/e88d2d20dbf9d28b2f707c8fa062aa6f32167882) · 2024-11-06 · Jarda Kotěšovec (jardakotesovec); the Author meets it since [de140dc6](https://github.com/pkp/ui-library/commit/de140dc663ab8e3266a75d118256aef03ae115ec) for `pkp/pkp-lib#11157` (2025-04-23, the same author), which gave the Author the panel
 - **Upstream** `pkp/pkp-lib#11157` (closed 2025-04-28), which brought "Relations" to the Author's view on 3.5 and `main`; it covered showing the panel, not its save
-- **Tracked in** spec U75 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a1), [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a2)
+- **Tracked in** spec U75 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a1), [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -197,7 +197,7 @@ repair that address on `main`, and offer the panel on the editorial side
 only to those the address accepts. This restores the rule of
 `pkp/pkp-lib#5957`, without opening the rest of a posted version to the
 Author. Tried as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/relations-save-refused/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/relations-save-refused/fix.diff):
 
 ```diff
 --- a/lib/ui-library/src/pages/workflow/components/publication/WorkflowPublicationRelationDropdownOPS.vue
@@ -281,7 +281,7 @@ the notice. Neighbour checks, with the fix in and out:
   recommend-only Moderator no longer sees the panel, where today they
   can save with "Permissions" ticked, as on 3.4.
 - The DOI kept under another status
-  ([U75-A3-relation-change-keeps-published-version-doi.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A3-relation-change-keeps-published-version-doi.md)):
+  ([U75-A3-relation-change-keeps-published-version-doi.md](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A3-relation-change-keeps-published-version-doi.md)):
   once this fix lands, that report's steps on the panel stop
   reproducing, since `relate()` stores an empty DOI for the other two
   statuses. Its own fix (a `Repository::edit()` override, with the
@@ -304,9 +304,9 @@ the team should confirm.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/relations-save-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/relations-save-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/relations-save-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/relations-save-refused/lib.js))
   takes steps 1–8 and the control on an install freshly loaded from the
   default dataset; `MODE=nb` takes the neighbour checks alone:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ops shared/playwright/checks/issues/relations-save-refused/walk.js`

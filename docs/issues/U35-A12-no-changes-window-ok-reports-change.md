@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; a section editor's own row)
 - **Introduced** `pkp/pkp-lib#4753` for `pkp/pkp-lib#3758` · [8484a16affc](https://github.com/pkp/pkp-lib/commit/8484a16affc13b7d0d0830c73522d53f31c542d4) · 2018-10-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a12)
+- **Tracked in** spec U35 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Reach:
   348 to 372), as every save does; nothing on screen came of it.
 - The activity log entry is written by every "Edit Assignment" save, a
   real one included (walked: `rvaca`'s save adds one too). That is spec
-  U35 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a7),
+  U35 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a7),
   a separate fault with its own fix; this report leaves it out.
 - `notification.editStageParticipant` and
   `stageParticipants.noOptionsToHandle` have no other user in pkp-lib,
@@ -171,7 +171,7 @@ A proposal: draw "OK" disabled when the form has nothing to submit, with
 the `submitDisabled` parameter `fbvFormButtons` already has (the
 reviewer's steps use it for a closed review: `submitDisabled=$reviewIsClosed`).
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/no-changes-window-ok-reports-change/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/no-changes-window-ok-reports-change/fix.diff).
 
 ```diff
 --- a/lib/pkp/templates/controllers/grid/users/stageParticipant/addParticipantForm.tpl
@@ -230,7 +230,7 @@ builder already has.
 - Kept script (pkp-e2e's probe kit, on an install loaded from the
   default dataset; `<feature>` names that install's fleet file, `<id>`
   the output folder):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/no-changes-window-ok-reports-change/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/no-changes-window-ok-reports-change/walk.js)
   takes the steps, reads the window's buttons, presses "OK" when it can
   be pressed, and then takes `rvaca`'s control, which is also the
   neighbour check of the fix. Run:

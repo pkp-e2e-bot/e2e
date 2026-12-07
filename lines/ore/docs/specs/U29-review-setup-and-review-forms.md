@@ -1842,7 +1842,7 @@ the code (`ReviewReminderForm` stamps the same `dateReminded`). Since:
 pkp-lib 41b38eb240 (`pkp/pkp-lib#9612`, 2024-08-30), the reminder rewrite
 that introduced the four sliders; 3.4 and 3.3 send their one overdue
 reminder to any assignment not yet reminded (read in the code).
-Issue report: [pkp-e2e#909](https://github.com/jardakotesovec/pkp-e2e/issues/909) ([docs/issues/U29-A1-after-due-reminders-never-sent.md](../../../../docs/issues/U29-A1-after-due-reminders-never-sent.md)).
+Issue report: [pkp-e2e#909](https://github.com/pkp/e2e/issues/909) ([docs/issues/U29-A1-after-due-reminders-never-sent.md](../../../../docs/issues/U29-A1-after-due-reminders-never-sent.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — `ReviewFormGridHandler::deactivateReviewForm()` tests
@@ -1918,7 +1918,7 @@ selected added a row; a saved radio item with "Yes" / "No" switched to
 reopened, "No Items" under "Response Options"; `page.on('dialog')` recorded
 nothing. Since: the elided warning was wired when the listbuilder was
 written; the age of the missing binding was not traced.
-Issue report: [pkp-e2e#910](https://github.com/jardakotesovec/pkp-e2e/issues/910) ([docs/issues/U29-A5-review-form-item-text-type-drops-options.md](../../../../docs/issues/U29-A5-review-form-item-text-type-drops-options.md)).
+Issue report: [pkp-e2e#910](https://github.com/pkp/e2e/issues/910) ([docs/issues/U29-A5-review-form-item-text-type-drops-options.md](../../../../docs/issues/U29-A5-review-form-item-text-type-drops-options.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Footnote g: `Repository::getRecommendationOptions()` returns the
@@ -2009,7 +2009,7 @@ answered 200, the form's "In Review" went 1 → 0, and the reviewer's step 3
 showed "For author and editor" and "For editor" instead of the questions.
 The count still read 1 before the "OK", so the window's save does the
 detaching. First seen 2026-09-05 by the earlier build of this spec.
-Issue report: [pkp-e2e#911](https://github.com/jardakotesovec/pkp-e2e/issues/911) ([docs/issues/U29-A9-edit-review-drops-deactivated-form.md](../../../../docs/issues/U29-A9-edit-review-drops-deactivated-form.md)).
+Issue report: [pkp-e2e#911](https://github.com/pkp/e2e/issues/911) ([docs/issues/U29-A9-edit-review-drops-deactivated-form.md](../../../../docs/issues/U29-A9-edit-review-drops-deactivated-form.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Folded 2026-10-01 from the issue report's walk (Rule 18;
@@ -2029,7 +2029,7 @@ Since: ui-library 1afd40a9 (`pkp/ui-library#853`, 2026-09-24) reloads the
 list on close only after a save; before it every close reloaded the list
 and hid the fault (read in the code, not reproduced). Not on 3.5, which
 has no such manager. A press has no "Reviewer Recommendations" tab
-(OMP1). Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+(OMP1). Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — `ReviewerRecommendationManager.vue` (lib/ui-library
@@ -2103,7 +2103,7 @@ again on a second 2026-09-06: "Internal Review Guidelines" shows five
 toolbar buttons (Bold, Italic, Superscript, Subscript, Insert/edit link);
 "External Review Guidelines" and "Competing Interests" show eight (plus
 Blockquote, Bullet list, Numbered list).
-Issue report: [pkp-e2e#907](https://github.com/jardakotesovec/pkp-e2e/issues/907) ([docs/issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md](../../../../docs/issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md)).
+Issue report: [pkp-e2e#907](https://github.com/pkp/e2e/issues/907) ([docs/issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md](../../../../docs/issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md)).
 
 ## Reference — entry points & surfaces
 

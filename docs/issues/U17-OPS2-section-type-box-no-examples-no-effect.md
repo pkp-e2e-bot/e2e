@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** no PR (before OPS's first release) · [ce9ab889af](https://github.com/pkp/ops/commit/ce9ab889aff298268af1c4f76bc3ce1a465ca921) (2019-08-06), which emptied the help's examples, and [512707bc6d](https://github.com/pkp/ops/commit/512707bc6d26887cac5f82ccf945c89f28326171) (2019-11-21), which stopped OPS from using the box's value · both Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#ops2)
+- **Tracked in** spec U17 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#ops2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ diff:
 `SectionForm` stops loading, reading and saving `identifyType`. It must
 stop saving it, because `setIdentifyType()` takes no null. The two
 English keys go with the box. The whole diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-type-box-no-examples-no-effect/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-type-box-no-examples-no-effect/fix.diff).
 
 This fix was tried on `main`. The window no longer shows the box, "Save"
 still answers "Your changes have been saved.", and the harvested records
@@ -192,7 +192,7 @@ nothing stored to repair.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-type-box-no-examples-no-effect/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-type-box-no-examples-no-effect/walk.js)
   takes the Steps on OPS, and the same steps on OJS's "Articles" for
   comparison. It records the help, the save, the reopened box and each
   record's `dc:type` list.

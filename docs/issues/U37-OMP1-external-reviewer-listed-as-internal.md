@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12010` for `pkp/pkp-lib#12009` · [b05dbf9cb1](https://github.com/pkp/pkp-lib/commit/b05dbf9cb1f33ba09ece568ba8273fdc01487d10) and [adbde238ed](https://github.com/pkp/pkp-lib/commit/adbde238ed7638db5b38718550ba52bca0fdf626) · committed 2025-11-10 and 2025-11-11 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#omp1)
+- **Tracked in** spec U37 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#omp1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -155,7 +155,7 @@ Reach:
 Recommended (proposed; the team decides): let the resource choose each
 reviewer's own group, the one assigned to the stage of their review, and
 let the controller hand it every reviewer group of the context. In
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/fix.diff):
 
 - `EditorialTaskParticipantResource`: a new
   `getReviewerRoleName($userGroups, $reviewAssignments)`. Of the
@@ -215,12 +215,12 @@ Small: one controller and its resource in pkp-lib, tried as written.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/lib.js))
   takes the Steps and the control on OMP and records each participant
   line. The neighbour check
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/external-reviewer-listed-as-internal/neighbour.js)
   reads a journal's "Add" window on OJS. Each runs on an install
   freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/external-reviewer-listed-as-internal/walk.js`.

@@ -10,7 +10,7 @@
   - 3.3: none (code; one free-text References box, no "Add")
 - **Introduced** `pkp/ui-library#716` for `pkp/pkp-lib#10692` · [00fc98d6](https://github.com/pkp/ui-library/commit/00fc98d6327b0c6e46283b916654b46eef86d2db) · 2025-10-01 · pull request by Božana Bokan (bozana), commit by Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U42 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a2)
+- **Tracked in** spec U42 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,7 +161,7 @@ under the box as the field's message, where "The citations above" reads
 right. The form's footer summary is turned off, so "Please correct one
 error." does not stand beside "Saved"; the message goes when the box is
 changed. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pasted-repeat-reference-dropped-saved/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pasted-repeat-reference-dropped-saved/fix.diff):
 
 ```diff
 -	const {form, initEmptyForm, setValue, addPage, addGroup, addFieldTextArea} =
@@ -238,7 +238,7 @@ form errors the code base already has, tried as written.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pasted-repeat-reference-dropped-saved/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pasted-repeat-reference-dropped-saved/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on PKP's default test
   dataset, freshly loaded:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/pasted-repeat-reference-dropped-saved/walk.js`;

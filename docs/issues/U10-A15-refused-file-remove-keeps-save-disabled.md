@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-07)
-- **Tracked in** spec U10 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a15)
+- **Tracked in** spec U10 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a15)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -29,7 +29,7 @@ box shows. "Save" comes back once a picture is chosen for the box, or
 after a reload.
 
 This is a second fault beside
-[pkp-e2e#772](https://github.com/jardakotesovec/pkp-e2e/issues/772),
+[pkp-e2e#772](https://github.com/pkp/e2e/issues/772),
 where the refusal itself disables "Upload File" and "Save". Fixing that
 one removes the refused preview and its link, so this exact path goes,
 but not the cause: the same "Go to Logo: undefined" then shows while
@@ -154,7 +154,7 @@ Reach:
   object while the new file uploads, until the upload's `change` event
   runs `removeError()`. Today a refused box takes a new file only by
   dragging; once
-  [pkp-e2e#772](https://github.com/jardakotesovec/pkp-e2e/issues/772)
+  [pkp-e2e#772](https://github.com/pkp/e2e/issues/772)
   is fixed, a file chosen with "Upload File" after a refusal does the
   same.
 - Read in the code: `FieldBase.vue` `beforeUnmount()`, which clears the
@@ -168,7 +168,7 @@ Reach:
 
 Make a language's clear touch only that language, and delete the field
 once no language is left, as `Form.vue` `removeError()` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-file-remove-keeps-save-disabled/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-file-remove-keeps-save-disabled/fix.diff),
 against an app root):
 
 ```diff
@@ -235,7 +235,7 @@ unit test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-file-remove-keeps-save-disabled/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-file-remove-keeps-save-disabled/walk.js)
   takes these Steps and the control:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/refused-file-remove-keeps-save-disabled/walk.js`.
   `WALK=nb` is the neighbour check: on the same tab, "French" pressed

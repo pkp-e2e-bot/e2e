@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · committed 2018-10-23, merged 2019-01-09 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a4)
+- **Tracked in** spec U59 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,7 +161,7 @@ Vue container, `AdminPage.vue` in ui-library, already listens for
 `form-success`; the saved journal's `_href` is its API address at the
 path it now has, so a form whose `action` no longer starts with it sits
 on a page built for the old path:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-saves-fail-after-path-change/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-saves-fail-after-path-change/fix.diff).
 
 ```diff
 --- a/lib/ui-library/src/components/Container/AdminPage.vue
@@ -240,9 +240,9 @@ Small: a few lines in one ui-library component, following the reload
 - The kept script walks the Steps. Run with `neighbour` after its path,
   it checks the two actions the fix must leave alone instead (the wizard's saves with
   "Path" left alone, and the "Edit" window's path save):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-saves-fail-after-path-change/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-saves-fail-after-path-change/walk.js),
   helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-saves-fail-after-path-change/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-saves-fail-after-path-change/lib.js).
   Run it from a pkp-e2e checkout on an install freshly loaded from the
   default dataset (`<feature>` names the set of test installs, `<id>`
   the output folder):

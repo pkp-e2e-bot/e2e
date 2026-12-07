@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12014` for `pkp/pkp-lib#12013` · [093e000b86](https://github.com/pkp/pkp-lib/commit/093e000b868aac526038d53a22cf916cc66ffc6f) · 2025-11-27 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U03 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#ops3)
+- **Tracked in** spec U03 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#ops3)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -49,7 +49,7 @@ higher if the same save also erased them on a journal or press.
 The fix proposed here stops the erasing. Whether a server should collect
 interests at all is the Register page's question, which is
 *Registration & account validation*
-[OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#ops1).
+[OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#ops1).
 The interests already stored need this fix either way.
 
 ## Steps to reproduce
@@ -150,7 +150,7 @@ if ($this->hasInterestsSection()) {
 ```
 
 The full change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/server-roles-save-erases-interests/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/server-roles-save-erases-interests/fix.diff).
 The check belongs in the form, because `setInterestsForUser()` cannot
 tell "no box" from "every chip removed": tag-it posts nothing in both
 cases.
@@ -184,9 +184,9 @@ Small: one condition in one pkp-lib form, and an e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/server-roles-save-erases-interests/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/server-roles-save-erases-interests/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/interest-listed-twice-after-roles-save/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/interest-listed-twice-after-roles-save/lib.js)),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 7912e09, 2026-10-14; PostgreSQL). Run:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ops shared/playwright/checks/issues/server-roles-save-erases-interests/walk.js`

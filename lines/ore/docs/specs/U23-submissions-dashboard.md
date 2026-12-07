@@ -1945,7 +1945,7 @@ held buttons named "Go to Previous", "Go to Page 1", "Go to Page 2"
 (`aria-current` on the page showing) and "Next"; a button named "Go to
 Next" matched nothing. The same component pages the backend's other
 tables.
-Issue report: [pkp-e2e#901](https://github.com/jardakotesovec/pkp-e2e/issues/901) ([docs/issues/U23-A10-pager-next-lacks-spoken-label.md](../../../../docs/issues/U23-A10-pager-next-lacks-spoken-label.md)).
+Issue report: [pkp-e2e#901](https://github.com/pkp/e2e/issues/901) ([docs/issues/U23-A10-pager-next-lacks-spoken-label.md](../../../../docs/issues/U23-A10-pager-next-lacks-spoken-label.md)).
 
 <a id="fn-a11"></a>
 **a11 — A11 evidence.** `DashboardActiveFilters.vue` renders one chip per
@@ -2004,7 +2004,7 @@ submission ID added as the Collector's last sort key, the pages showed
 dashboard view, so no view ran past one page; its lists make the same
 request (code). My Submissions makes the same request (code; no dataset
 author has more than 30 submissions). MySQL was not checked.
-Issue report: [pkp-e2e#919](https://github.com/jardakotesovec/pkp-e2e/issues/919) ([docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md](../../../../docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md)), tracked in *[Import & export](U63-import-export.md#a24)* A24.
+Issue report: [pkp-e2e#919](https://github.com/pkp/e2e/issues/919) ([docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md](../../../../docs/issues/U63-A24-export-list-repeats-submissions-across-pages.md)), tracked in *[Import & export](U63-import-export.md#a24)* A24.
 
 <a id="fn-a17"></a>
 **a17 — A17 evidence.** `PKP\submission\Collector::getQueryBuilder()`'s
@@ -2023,7 +2023,7 @@ and "Canada" on OMP; the kept script
 with `nb`): "Search Results (0)" and "No Items", no message; with
 `Application::ASSOC_TYPE_PUBLICATION` in that line, the same search
 listed its matches. The in-page search box was not tried.
-Issue report: [pkp-e2e#698](https://github.com/jardakotesovec/pkp-e2e/issues/698) ([docs/issues/U39-A5-library-delete-strict-mode-error.md](../../../../docs/issues/U39-A5-library-delete-strict-mode-error.md)), tracked in *[Submission & Publisher Libraries](U39-submission-and-publisher-libraries.md#a5)* A5.
+Issue report: [pkp-e2e#698](https://github.com/pkp/e2e/issues/698) ([docs/issues/U39-A5-library-delete-strict-mode-error.md](../../../../docs/issues/U39-A5-library-delete-strict-mode-error.md)), tracked in *[Submission & Publisher Libraries](U39-submission-and-publisher-libraries.md#a5)* A5.
 
 <a id="fn-a18"></a>
 **a18 — A18 evidence.** `dashboardPageStore.js`'s `currentViewId`

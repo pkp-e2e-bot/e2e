@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** commit for `pkp/pkp-lib#5120` (no PR) · [3f0fd99fa6](https://github.com/pkp/pkp-lib/commit/3f0fd99fa6006fb1db56f3e9de37013837f8016b) · 2019-10-02 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a10)
+- **Tracked in** spec U13 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -214,7 +214,7 @@ at a time and put it back, whole, after the link:
 ```
 
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-link-takes-closing-parenthesis/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-link-takes-closing-parenthesis/fix.diff).
 Its paths are against an app's root (`lib/pkp/classes/…`); a pkp-lib
 pull request drops the leading `lib/pkp/`.
 
@@ -262,9 +262,9 @@ proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-link-takes-closing-parenthesis/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-link-takes-closing-parenthesis/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-link-takes-closing-parenthesis/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-link-takes-closing-parenthesis/lib.js).
   It takes the Steps on a freshly loaded default dataset and reads the
   five links; its neighbour checks are the second and third
   references. Run:

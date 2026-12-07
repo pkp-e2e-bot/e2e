@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code; raw text for both addresses, no server failure)
 - **Introduced** the raw text: [d5c00b0344](https://github.com/pkp/pkp-lib/commit/d5c00b03443a90420f4090d715305b39e94035ff), a commit for `pkp/pkp-lib#1289` with no PR · 2016-07-11 · Alec Smecher (asmecher); the server error: `pkp/pkp-lib#8172` for `pkp/pkp-lib#8167` · [68105f8a06](https://github.com/pkp/pkp-lib/commit/68105f8a0681298581403d1e24b7dfaca20b40b5) · 2022-09-02 · Jonas Raoni Soares da Silva (jonasraoni)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a1), [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a19)
+- **Tracked in** spec U63 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a1), [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a19)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ Reach:
 Answer "not found" from `PKPToolsHandler` for every address it does not
 serve: a tool name that is missing or not loaded, any segment other than
 `plugin`, and an unknown `tools/` path. This is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/fix.diff),
 one file in pkp-lib, so it covers all three apps:
 
 ```diff
@@ -230,9 +230,9 @@ link the screens build.
 - Kept script that takes the Steps in the browser on the three apps,
   on an install loaded from PKP's default test dataset, and opens the
   `/management/settings/nosuchtab` control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/tool-address-without-tool-raw-text/walk.js`.
   It records each answer's status and content type, and the server log
@@ -240,7 +240,7 @@ link the screens build.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/tool-address-without-tool-raw-text/fix.diff ojs omp ops`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/tool-address-without-tool-raw-text/neighbour.js)
   with the same command, then
   `node bin/try-fix.js revert shared/playwright/checks/issues/tool-address-without-tool-raw-text/fix.diff ojs omp ops`.
   Results of neighbour.js with the fix in and out:

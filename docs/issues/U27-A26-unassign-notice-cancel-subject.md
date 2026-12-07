@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#13035` for `pkp/pkp-lib#12903` · [bba45b682c](https://github.com/pkp/pkp-lib/commit/bba45b682c1ca0a1c5ee6e7c0e5b71ba56d81f97) · merged 2026-08-27 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a26)
+- **Tracked in** spec U27 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a26)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -85,7 +85,7 @@ Your review for "Transformative Impact of AI Tools on Modern Education: Opportun
 ```
 
 The same on the press, whose text also printed "{$journalName}" until
-`pkp/omp#2563` (U27 OMP3, [pkp-e2e#690](https://github.com/jardakotesovec/pkp-e2e/issues/690),
+`pkp/omp#2563` (U27 OMP3, [pkp-e2e#690](https://github.com/pkp/e2e/issues/690),
 fixed for `pkp/pkp-lib#13646`, merged 2026-11-09).
 On 3.5 one notice serves both actions, and the email reads "Request for
 Review Cancelled" over the cancel text, as designed there.
@@ -136,7 +136,7 @@ Reach:
 Fetch the template of the mailable the form gives, as
 `ReviewerNotifyActionForm::initData()` already does for the window's
 text
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unassign-notice-cancel-subject/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unassign-notice-cancel-subject/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/controllers/grid/users/reviewer/PKPReviewerGridHandler.php
@@ -189,7 +189,7 @@ Small: one line in pkp-lib, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unassign-notice-cancel-subject/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unassign-notice-cancel-subject/walk.js)
   (helpers in its `lib.js`), run in pkp-e2e's harness with
   `node bin/probe.js ojs,omp shared/playwright/checks/issues/unassign-notice-cancel-subject/walk.js`.
   It takes steps 1 to 5, then cancels the round for the press report;

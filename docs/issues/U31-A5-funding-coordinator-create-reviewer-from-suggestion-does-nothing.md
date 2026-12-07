@@ -10,7 +10,7 @@
   - 3.3: none (code; no reviewer suggestions)
 - **Introduced** `pkp/ui-library#426` for `pkp/pkp-lib#4787` · [1e0faa4a](https://github.com/pkp/ui-library/commit/1e0faa4a0d5ea1bce3ec41d58a6aa3820da7bc80) · 2025-02-27 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U31 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a5)
+- **Tracked in** spec U31 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a5)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -190,8 +190,8 @@ Let the server say, per suggestion, whether the current user may turn
 it into a reviewer, and have both controls read that. The rule is
 `PKPReviewerGridHandler`'s per-context grant, so the role list is held
 once there and read by both the grant and the flag
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/fix-omp.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/fix-omp.diff);
 the same change, apart from each app's `schemas/submission.json`):
 
 - `PKPReviewerGridHandler` gets
@@ -283,9 +283,9 @@ suggestions API.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/lib.js).
   `ONLY=ojs,omp PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/funding-coordinator-create-reviewer-from-suggestion-does-nothing/walk.js`
   takes the Steps and the editor's control; `MODE=nb` in front takes
   the neighbours alone (the coordinator adds Adela Gallego, `dbarnes`

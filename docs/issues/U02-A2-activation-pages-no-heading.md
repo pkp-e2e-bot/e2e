@@ -12,7 +12,7 @@
   - Confirmation page: `pkp/pkp-lib#11880` (issue `pkp/pkp-lib#11690`) · [87a1270c72](https://github.com/pkp/pkp-lib/commit/87a1270c7273f6e5eb9efc97647b4478c67d67d2) · 2025-09-30 · Touhidur Rahman (touhidurabir), which added the page without one.
   - Thank-you page: no title since at least [ef67dc76c4](https://github.com/pkp/pkp-lib/commit/ef67dc76c41912bed280a098fc643111e4f39a59) (2013-06-27, when the code moved into pkp-lib) · Alec Smecher (asmecher); [325751be21](https://github.com/pkp/pkp-lib/commit/325751be218d1d6fcb53bd929a37f373e07e363b) (2016-02-03) turned that into an empty heading.
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U02 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a2)
+- **Tracked in** spec U02 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,9 +163,9 @@ Reach:
   account at once and shows the thank-you page through the same
   `assign('message', 'user.login.activated')` (checked in the code).
 - Other `message.tpl` pages without a title have reports of their own:
-  [U08-A3-access-denied-page-no-heading.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U08-A3-access-denied-page-no-heading.md)
+  [U08-A3-access-denied-page-no-heading.md](https://github.com/pkp/e2e/blob/main/docs/issues/U08-A3-access-denied-page-no-heading.md)
   and
-  [U52-A10-paypal-error-page-no-heading.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U52-A10-paypal-error-page-no-heading.md).
+  [U52-A10-paypal-error-page-no-heading.md](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A10-paypal-error-page-no-heading.md).
   The two API-token messages of OJS's `ArticleHandler::authorize()`
   also have no title and are not covered here.
 
@@ -174,7 +174,7 @@ Reach:
 Name both pages with the existing key `user.login.activate` ("Activate
 Account"), and give the thank-you page the "Login" link the
 password-reset pages have. This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activation-pages-no-heading/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activation-pages-no-heading/fix.diff),
 two files in pkp-lib that cover the three apps.
 
 ```diff
@@ -248,14 +248,14 @@ data involved.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activation-pages-no-heading/walk.js)
-  (helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/activation-pages-no-heading/lib.js)),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activation-pages-no-heading/walk.js)
+  (helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/activation-pages-no-heading/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/activation-pages-no-heading/walk.js`.
   It serves the install with `require_validation = On` from a copy of
   its configuration file on a port of its own (the helper
   `validationServer()` of
-  [register-no-support-contact-empty-page/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/lib.js)),
+  [register-no-support-contact-empty-page/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/register-no-support-contact-empty-page/lib.js)),
   reads the email's link from the mailbox, and records each page's
   answer, tab title, level-one headings, breadcrumb, text and links.
   `neighbour` as the script's argument runs the neighbour checks alone:

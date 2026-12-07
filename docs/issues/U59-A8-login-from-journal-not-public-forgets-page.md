@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3835` for `pkp/pkp-lib#3834` · [99d717b063](https://github.com/pkp/pkp-lib/commit/99d717b063148553f0669ed638b02ab8eb867eb1) · 2018-06-26 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a8)
+- **Tracked in** spec U59 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach:
 
 Send the visitor to Login the way the rest of the code does, with the
 address they asked for
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/login-from-journal-not-public-forgets-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/login-from-journal-not-public-forgets-page/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/core/PKPPageRouter.php
@@ -181,7 +181,7 @@ The fix changes two more landings, both seen in the trial:
   (`/index.php/publicknowledge/en/index`) and signs in lands on the
   home page, where today a role holder lands on the Dashboard.
 - On that Login page, "Register" loads the Login page again (spec U59
-  [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a9),
+  [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a9),
   an open question). With the fix the reloaded page carries
   `source=…/user/register?source=`, so signing in after pressing
   "Register" lands on "Registration complete" instead of the Dashboard.
@@ -218,7 +218,7 @@ class already makes.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/login-from-journal-not-public-forgets-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/login-from-journal-not-public-forgets-page/walk.js),
   with its helpers in `lib.js` beside it and in sibling folders. Run it
   on an install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/login-from-journal-not-public-forgets-page/walk.js`

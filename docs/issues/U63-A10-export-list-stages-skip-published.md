@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12881` for `pkp/pkp-lib#12799` · [d52aa4c84b](https://github.com/pkp/pkp-lib/commit/d52aa4c84b740ec537b13141f88401e8d2e4cdc4) · 2026-06-09 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a10)
+- **Tracked in** spec U63 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -128,7 +128,7 @@ Add the stages outside the editorial workflow to the "Stages" group in
 `PKPSubmissionsListPanel::getConfig()`, after the app's own stages. The
 labels come from `Application::getWorkflowStageName()`, so the new
 button reads "Done", the name the app already gives stage 6
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-stages-skip-published/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-stages-skip-published/fix.diff)):
 
 ```diff
              [
@@ -195,7 +195,7 @@ pattern, plus a test.
 
 ## Evidence
 
-- Kept walk: [shared/playwright/checks/issues/export-list-stages-skip-published/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/export-list-stages-skip-published/walk.js)
+- Kept walk: [shared/playwright/checks/issues/export-list-stages-skip-published/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/export-list-stages-skip-published/walk.js)
   takes the Steps on PKP's default test dataset, loaded fresh, on all
   three apps, and the neighbour check ("Production" alone against the
   submissions in stage 5). Run:

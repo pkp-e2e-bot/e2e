@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Previous Reviews" box)
 - **Introduced** `pkp/ui-library#341` for `pkp/pkp-lib#9453` · [fe684d60](https://github.com/pkp/ui-library/commit/fe684d60a80a8192ae8e8b3c77f4f8060db4d04d) · 2024-01-17 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U28 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a2)
+- **Tracked in** spec U28 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -124,7 +124,7 @@ Reach:
   (both walked, journal and press).
 - The reviewer's own current round before they submit, when the box
   lists it by the fault of
-  [U28-A12-reviewer-own-round-listed-under-previous-reviews.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U28-A12-reviewer-own-round-listed-under-previous-reviews.md)
+  [U28-A12-reviewer-own-round-listed-under-previous-reviews.md](https://github.com/pkp/e2e/blob/main/docs/issues/U28-A12-reviewer-own-round-listed-under-previous-reviews.md)
   (walked there).
 - A declined round has a date, the day of the decline, because the
   handler sends that one instead (commit 7a72169c, "Fixed a null date
@@ -137,7 +137,7 @@ Reach:
 
 Give the row the branch the window has: when the round has no date,
 print the window's own sentence instead of "Submitted on"
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/previous-reviews-unfinished-round-reads-submitted-on/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/previous-reviews-unfinished-round-reads-submitted-on/fix.diff)):
 
 ```diff
 -			<span>
@@ -197,9 +197,9 @@ Small: three lines, following the window's own branch.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/previous-reviews-unfinished-round-reads-submitted-on/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/previous-reviews-unfinished-round-reads-submitted-on/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-own-round-listed-under-previous-reviews/lib.js)).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-own-round-listed-under-previous-reviews/lib.js)).
   It takes the steps on the journal and the press:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp
   shared/playwright/checks/issues/previous-reviews-unfinished-round-reads-submitted-on/walk.js`

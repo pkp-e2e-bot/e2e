@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Contributor Type")
 - **Introduced** `pkp/pkp-lib#13624` for `pkp/pkp-lib#11972` · [19ca682321](https://github.com/pkp/pkp-lib/commit/19ca6823215ebedddaf56b902473b4e28bc7a32e) · 2026-11-20 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-11-27)
-- **Tracked in** spec U04 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a26)
+- **Tracked in** spec U04 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a26)
 - **Checked** 2026-11-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ Reach:
 Discard the request with the other fields the chosen type does not use,
 in `removeIrrelevantContributorTypeData()`, and drop the refusal this
 makes unreachable
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/fix.diff),
 pkp-lib only):
 
 ```diff
@@ -204,7 +204,7 @@ with the fix in and out.
   A near miss of the same list: `rorId` sits under `PERSON` as well as
   `ORGANIZATION`, though the form shows it for Organization only, so a
   ROR ID typed for an organization survives a change to Person (spec
-  U41's [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a4)
+  U41's [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a4)
   notes it). Removing `rorId` from `PERSON` would cover it, but it is a
   separate fault, not part of this diff.
 - **What the introducing change was for.** Only persons get ORCID
@@ -252,9 +252,9 @@ removed, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/lib.js)
   takes the steps above; `WALK_MODE=neighbour` adds a Person with
   "Request verification" and an organization without one.
 - Walked 2026-11-27 on PKP's default test dataset (pkp/datasets
@@ -264,7 +264,7 @@ removed, and a test.
   the walk stops after step 2. "Anonymous" was not walked; the same
   line refuses it.
 - Fix trial: each app's walk run with
-  [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/fix.diff)
+  [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-request-kept-after-type-change/fix.diff)
   applied, and the neighbour run with it and without it.
 - `main` tips: OJS d37c63cc7c, OMP 39fc76c2be, OPS ae2f3c5026 (pkp-lib
   44b36bf802 in all three; ui-library 0549a357 in OJS, 836c01b5 in OMP

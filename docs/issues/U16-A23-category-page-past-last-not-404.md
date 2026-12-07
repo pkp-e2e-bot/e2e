@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/omp#485` for `pkp/pkp-lib#1922` · [04dfb7774a](https://github.com/pkp/omp/commit/04dfb7774ae4db393d7045b55ddf3cbd21b0c3ef) · 2017-12-08 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U16 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a23)
+- **Tracked in** spec U16 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a23)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,7 +163,7 @@ Reach:
   page does for a word, is a question for the team.
 - A word (`?categoryPage=x`) answers a server error before any check is
   reached (on screen, OPS). That is the fault of the report
-  [U15 A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U15-A13-search-text-page-number-blank-page.md),
+  [U15 A13](https://github.com/pkp/e2e/blob/main/docs/issues/U15-A13-search-text-page-number-blank-page.md),
   whose fix casts the page number in `PKPHandler::getRangeInfo()`.
 
 ## Proposed fix
@@ -189,7 +189,7 @@ past the paginator's last page:
 ```
 
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-past-last-not-404/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-past-last-not-404/fix.diff).
 Tried on `main`, all three apps:
 
 - The typed page 2 of "Anthropology" answered "404 Not Found"; its page
@@ -251,9 +251,9 @@ e2e check.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-past-last-not-404/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-past-last-not-404/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-past-last-not-404/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-past-last-not-404/lib.js))
   takes the Steps as `dbarnes` and signed out, then the controls.
   - **Run:** on an install freshly loaded from the default dataset,
     `PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/category-page-past-last-not-404/walk.js`

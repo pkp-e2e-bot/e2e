@@ -11,7 +11,7 @@
   - 3.3: none (code; the "Review" tab opens on its latest round)
 - **Introduced** `pkp/ui-library#622` for `pkp/pkp-lib#9890` · [bd0d6897](https://github.com/pkp/ui-library/commit/bd0d6897727a4377575fac99ee9b238f9d4a5ae0) · 2025-05-19 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-11-19)
-- **Tracked in** spec U71 [OMP7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp7), spec U24 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a6)
+- **Tracked in** spec U71 [OMP7](https://github.com/pkp/e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp7), spec U24 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a6)
 - **Checked** 2026-11-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -274,7 +274,7 @@ Reach:
 Make a review stage's item a group when it has rounds, and let the
 menu refuse to select a group. Development builds had the first half
 until the change named above; no release has had it. Proposed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-stage-entry-page-of-no-round/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-stage-entry-page-of-no-round/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/composables/useSideMenu.js
@@ -408,7 +408,7 @@ Small: a few lines in two ui-library files, and two short tests.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-stage-entry-page-of-no-round/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-stage-entry-page-of-no-round/walk.js)
   (helpers in `lib.js` beside it). It takes the ten Steps on OJS
   (submission 12) and OMP (submissions 17 and 2); `MODE=nb` takes the
   nearby cases alone. It opens each workflow at the address the

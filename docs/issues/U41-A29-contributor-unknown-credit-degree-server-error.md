@@ -11,7 +11,7 @@
   - 3.3: none (code; no CRediT roles, no contributor types)
 - **Introduced** `pkp/pkp-lib#11639` for `pkp/pkp-lib#857` · [036af20d17](https://github.com/pkp/pkp-lib/commit/036af20d176c3dc32d5b36b59c7b41bf5688bcef) · 2025-07-07 · Bozana Bokan (bozana) for the degree; `pkp/pkp-lib#11765` · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-11 · jyhein for the contributor type
 - **Upstream** none found (2026-10-29)
-- **Tracked in** spec U41 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a29), [A33](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a33)
+- **Tracked in** spec U41 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a29), [A33](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a33)
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -202,9 +202,9 @@ Reach:
   CRediT roles, and a new version copies the stored ones.
 - Neighbouring faults with fixes of their own: an edit that leaves out
   `contributorType` empties the contributor
-  ([U41-A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)),
+  ([U41-A31](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)),
   and one that leaves out the affiliations removes them
-  ([U41-A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
+  ([U41-A30](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
 - An unknown CRediT role (`creditRoles.*.role`) is not part of this
   fault: `addCreditRoles()` skips an identifier it does not know and
   saves the rest, with no error. The fix leaves that as it is; refusing
@@ -214,7 +214,7 @@ Reach:
 
 Add the rules the schema does not carry in `Repository::validate()`,
 beside the checks it already makes there
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contributor-unknown-credit-degree-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contributor-unknown-credit-degree-server-error/fix.diff)):
 
 ```diff
 +        $rules = $schemaService->getValidationRules(PKPSchemaService::SCHEMA_AUTHOR, $allowedLocales);
@@ -258,7 +258,7 @@ alone when the type is not one it knows, so the affiliations do not
 depend on `validate()` running before `setAffiliations()`; a one-line
 guard worth adding with the rule, not a fix on its own, since the
 write would still fail. The fix proposed for
-[U41-A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)
+[U41-A31](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)
 (the stored type when a request sends none) touches other lines and a
 different case, so the two diffs do not collide.
 
@@ -281,7 +281,7 @@ different case, so the two diffs do not collide.
   any later database refusal leaves the contributor as it was. It is
   not needed for this fault once the rule is in, and it also covers the
   partial saves of
-  [U41-A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A14-one-role-journal-contributor-save-fails.md).
+  [U41-A14](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A14-one-role-journal-contributor-save-fails.md).
 - The native import's `contributor_type` attribute as an
   `enumeration` of the three types in `pkp-native.xsd`, a separate
   small change for the import path.
@@ -294,7 +294,7 @@ Small: one method and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contributor-unknown-credit-degree-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contributor-unknown-credit-degree-server-error/walk.js)
   with `lib.js` beside it, run on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 2f0edb08, 2026-10-28):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js <app|all> shared/playwright/checks/issues/contributor-unknown-credit-degree-server-error/walk.js [steps|neighbour]`.
@@ -311,9 +311,9 @@ Small: one method and a unit test.
 - Step 4's body differs from the record the GET returns in two ways,
   both needed for any edit sent back that way, and each filed as a
   report of its own: the GET lists `contributorRoles` as objects
-  ([U41-A32, roles](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A32-api-contributor-roles-as-read-server-error.md)),
+  ([U41-A32, roles](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A32-api-contributor-roles-as-read-server-error.md)),
   and it holds `"orcidVerificationRequested": null`, which the PUT
-  refuses ([U41-A32, empty flags](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A32-api-contributor-read-empty-flags-refused.md)).
+  refuses ([U41-A32, empty flags](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A32-api-contributor-read-empty-flags-refused.md)).
 - Branch tips walked, on PostgreSQL: main OJS 7705b2aeb8, OMP
   3583c1bfd7, OPS 815fbaad1b (pkp-lib df42984b46 in all three). MySQL
   not driven: the columns are built with `$table->enum()`

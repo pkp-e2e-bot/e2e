@@ -11,7 +11,7 @@
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/ojs#2457` for `pkp/pkp-lib#2072` · [88aba9a0cb](https://github.com/pkp/ojs/commit/88aba9a0cb9a46881fdb0c2b46c3f311d98be7d5) · 2019-06-26 (merged 2019-09-05) · Nate Wright (NateWr); OPS carries the same commit
 - **Upstream** `pkp/pkp-lib#11900` (open; fix in PR `pkp/pkp-lib#12846`, not yet in main), covering the failed delete of a whole submission that the shared file causes; the PR stops a galley delete from removing a file another galley still uses, so "Change File" on either version still changes both
-- **Tracked in** spec U46 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#a4), [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#ojs1)
+- **Tracked in** spec U46 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a4), [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#ojs1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -203,9 +203,9 @@ closest precedent is pkp-lib's own `PKP\publication\Repository::version()`
 means nothing is copied on disk until one version's file is changed,
 and it is safe because `Repo::submissionFile()->delete()` keeps a
 stored file that another submission file still uses. The fix is
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-galley-shares-published-file/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-galley-shares-published-file/fix-ojs.diff)
 and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-galley-shares-published-file/fix-ops.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-galley-shares-published-file/fix-ops.diff),
 the same new method in each app's `Repository`, called as
 `$this->versionGalleyFile($galley, Repo::galley()->add($newGalley))`:
 
@@ -230,7 +230,7 @@ protected function versionGalleyFile(Galley $galley, int $newGalleyId): void
 Galley files on a journal or preprint server carry no identifiers on
 today's screens, but a pub-id plugin can store `pub-id::*` settings on
 a submission file; the clone should drop them, as the galley copy
-clears `doiId`, or it repeats the refused copied identifier of spec U44 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a5).
+clears `doiId`, or it repeats the refused copied identifier of spec U44 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a5).
 
 Tried on `main`, OJS and OPS: the Steps then showed the Expected. With
 the fix in and out alike, "Change File" on the published version's
@@ -287,7 +287,7 @@ upgraded journals.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-galley-shares-published-file/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-galley-shares-published-file/walk.js)
   (helpers in `lib.js` beside it and in the walks it names), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/new-version-galley-shares-published-file/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

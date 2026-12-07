@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Issues" statistics page)
 - **Introduced** `pkp/ojs#3465` for `pkp/pkp-lib#6782` · [8a756b6b33](https://github.com/pkp/ojs/commit/8a756b6b33e4bf5b87d053465e09665aa34f5af7) · 2022-03-09 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [OJS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs4)
+- **Tracked in** spec U64 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -191,7 +191,7 @@ only):
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/download-issues-stops-at-30/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/download-issues-stops-at-30/fix.diff),
 applied to OJS. With it the file of the Steps holds 31 issue lines,
 "Vol. 3 No. 30 (2026): u64c 30" the last.
 
@@ -254,7 +254,7 @@ Small: two lines in one OJS method.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/download-issues-stops-at-30/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/download-issues-stops-at-30/walk.js)
+  [`shared/playwright/checks/issues/download-issues-stops-at-30/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/download-issues-stops-at-30/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/download-issues-stops-at-30/walk.js`;
   the argument `neighbour` runs the check of the rest of the page. It ran on installs freshly loaded

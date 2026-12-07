@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2457` for `pkp/pkp-lib#2072` · [88aba9a0cb](https://github.com/pkp/ojs/commit/88aba9a0cb9a46881fdb0c2b46c3f311d98be7d5) · 2019-06-26 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#10015` (open), covering the "Items" count and the article showing in two issues when a newer version is assigned to another issue. This report adds the "Don't Assign To An Issue" path, "Remove" taking the issue's version offline, the root cause and a tried fix.
-- **Tracked in** spec U50 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a17), [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a18)
+- **Tracked in** spec U50 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a17), [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a18)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -209,7 +209,7 @@ this rule as a second filter on the OJS submission collector and points
 the issue's readers at it. `filterByIssueIds()` keeps its meaning ("has
 a version in these issues") for the callers that must act on every
 version. The full diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/fix.diff).
 
 ```php
 // classes/submission/Collector.php
@@ -292,7 +292,7 @@ API's issue `articles` and two issue exports change what they list.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/walk.js),
   with helpers in `lib.js` and the 3.5 steps in `lib35.js` beside it.
   Run it with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/issue-lists-version-published-outside-it/walk.js`
@@ -301,10 +301,10 @@ API's issue `articles` and two issue exports change what they list.
   error was logged.
 - The fix's two neighbouring cases: `walk.js neighbour` publishes
   version 1.1 into the issue, and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/neighbour.js)
   schedules it into the future issue.
 - Way round, publishing again:
-  [republish.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/republish.js)
+  [republish.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-lists-version-published-outside-it/republish.js)
   takes steps 1–10 on main, then the first version's "Publish". The
   window read "This will be published immediately in Vol. 1 No. 2
   (2014)… "Version of Record 1.0"". After it, the version's page answered

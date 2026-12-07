@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** the journal's save: `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · 2018-10-23 · Nate Wright (NateWr); the site's save: `pkp/pkp-lib#5241` for `pkp/pkp-lib#4762` · [c4985f94ae](https://github.com/pkp/pkp-lib/commit/c4985f94aea6577a1e6c513ad07de2ff839367e0) · 2019-11-02 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-27)
-- **Tracked in** spec U10 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a26)
+- **Tracked in** spec U10 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a26)
 - **Checked** 2026-10-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -148,10 +148,10 @@ Reach:
   same state goes wrong in two other ways, each reported apart with its
   own fix, and neither fix reaches this one. The journal's read is
   refused with the theme's name left as a placeholder (U10
-  [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a23)).
+  [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a23)).
   The site's read fails with a server error from a missing `return`
   (U10
-  [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a24)).
+  [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a24)).
 - Every other reader of the enabled themes (`PKPTemplateManager`,
   `PageHandler`, `PKPNavigationMenuService`, `NavigationMenuForm`)
   skips a missing active theme (code).
@@ -160,7 +160,7 @@ Reach:
 
 Validate the path on every save, not only when it changes, in both
 handlers
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/theme-save-server-error-theme-switched-off/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/theme-save-server-error-theme-switched-off/fix.diff)):
 
 ```diff
  // api/v1/contexts/PKPContextController.php, editTheme()
@@ -240,8 +240,8 @@ existing rule, and its test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/theme-save-server-error-theme-switched-off/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/theme-save-server-error-theme-switched-off/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/theme-save-server-error-theme-switched-off/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/theme-save-server-error-theme-switched-off/lib.js),
   run on an install reset to the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/theme-save-server-error-theme-switched-off/walk.js`
   (`MODE=neighbour` for the saves with the theme switched on and a

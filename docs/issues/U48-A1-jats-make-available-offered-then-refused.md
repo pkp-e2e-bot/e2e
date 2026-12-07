@@ -10,7 +10,7 @@
   - 3.3: none (code; no "JATS XML" page)
 - **Introduced** `pkp/ui-library#788` for `pkp/pkp-lib#10405` (the box's own feature issue is `pkp/pkp-lib#10436`) · [02a9e42c](https://github.com/pkp/ui-library/commit/02a9e42c5d792bc260d0457505d894341277f235) · 2026-02-13 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a1)
+- **Tracked in** spec U48 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,7 +123,7 @@ After a refusal, `updateVisibility()`'s error callback sets
 `checked` does not change. `Checkbox` draws its icon from `checked`,
 so the box looks as saved, but Vue leaves the native input as the
 person set it. This is the `Checkbox` fault of
-[U37 A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U37-A26-no-answer-box-screen-reader-opposite-state.md)
+[U37 A26](https://github.com/pkp/e2e/blob/main/docs/issues/U37-A26-no-answer-box-screen-reader-opposite-state.md)
 (`pkp-e2e#431`), whose fix makes the input follow `checked` and covers
 this box too.
 
@@ -143,10 +143,10 @@ Reach:
 - Not affected: "Download" and "More Information", which only read.
 - The same pattern, separate fixes: the "Body Text" page offers the
   text editor and "Save" to the same people
-  ([U48 A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A2-body-text-save-offered-then-refused.md);
+  ([U48 A2](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A2-body-text-save-offered-then-refused.md);
   that component is passed no `canEdit`), and the "Media" page offered
   its write actions
-  ([U47 A1](https://github.com/jardakotesovec/pkp-e2e/issues/493),
+  ([U47 A1](https://github.com/pkp/e2e/issues/493),
   `pkp-e2e#493`; its component dropped the `canEdit` it was given,
   fixed by `pkp/ui-library#1030`, 2026-11-06).
 
@@ -157,7 +157,7 @@ already withholds "Upload" and "Delete" from, using the `canEdit` the
 component already has. The box keeps showing whether the JATS XML is
 published with the article, which is worth seeing, and it can no longer
 be changed by someone the server will refuse.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-make-available-offered-then-refused/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-make-available-offered-then-refused/fix.diff):
 
 ```diff
 --- a/lib/ui-library/src/pages/workflow/components/publication/WorkflowPublicationJats.vue
@@ -206,7 +206,7 @@ Small: one attribute in one component and a test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-make-available-offered-then-refused/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-make-available-offered-then-refused/walk.js)
   (helpers in `lib.js` beside it), steps 1–7 on a freshly loaded
   default dataset:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/jats-make-available-offered-then-refused/walk.js`.

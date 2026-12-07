@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ops#210` for `pkp/pkp-lib#7264` · [bddc79eec5](https://github.com/pkp/ops/commit/bddc79eec58ae4f1f295e9e1cf771adba023e142) · 2021-12-16 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** `pkp/pkp-lib#8348` (closed with a fix), the same fault in other automatic emails, not these two
-- **Tracked in** spec U49 [OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops4)
+- **Tracked in** spec U49 [OPS4](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ The reach, read in the code unless marked otherwise:
 
 Sign both templates with `{$contextSignature}` in OPS's locale files, and
 repair the stored texts with an upgrade migration
-([fix-signature.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/fix-signature.diff)):
+([fix-signature.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/fix-signature.diff)):
 
 - `locale/{bg,cs,de,en,es,mk,pt_BR,uk}/emails.po`: `{$signature}` becomes
   `{$contextSignature}` in `emails.postedAck.body` and
@@ -227,9 +227,9 @@ repair stored and customized templates.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/lib.js))
   takes steps 1–4 and reads the mailbox, keeping only messages that link
   to the install walked; its `nb` mode takes steps 5–8. On an install
   freshly loaded from the default dataset:
@@ -258,7 +258,7 @@ repair stored and customized templates.
   migration) fixed `SUBMISSION_ACK`, `USER_VALIDATE_CONTEXT` and others.
 - The fix trial: `node bin/try-fix.js apply shared/playwright/checks/issues/preprint-posted-acknowledgement/fix-signature.diff ops`,
   the migration's `up()` run by
-  [run-migration.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/run-migration.php)
+  [run-migration.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-posted-acknowledgement/run-migration.php)
   (the dataset is already at the current version, so
   `tools/upgrade.php` would not run it), steps 1–4, and the same on a
   freshly loaded install for steps 5–8; then

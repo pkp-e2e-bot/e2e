@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code; OPS 3.3 has no Native XML plugin)
 - **Introduced** `pkp/pkp-lib#143` for PKP bug 8707 · [748b3723c2](https://github.com/pkp/pkp-lib/commit/748b3723c28e606696911c51f836782f26b30c04) · 2014-04-17 · Bruno Beghelli (beghelli), who opened the PR; the commit is Michael Thessel's (MichaelThessel)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a7)
+- **Tracked in** spec U63 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -182,7 +182,7 @@ Reach of the same cause:
 
 A proposal. Make `TabHandler` load a tab added by `addTab` only once, in
 `lib/pkp/js/controllers/TabHandler.js`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/fix.diff)):
 
 ```diff
  	$.pkp.controllers.TabHandler.prototype.tabsBeforeLoad =
@@ -261,13 +261,13 @@ pattern.
 
 - Kept scripts that run the Steps in the browser on an install loaded
   from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/walk.js)
   ("Importing a submission", three apps) and
-  [issue.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/issue.js)
+  [issue.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/issue.js)
   ("Importing a published issue", OJS), with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/lib.js)
   and
-  [the A9 report's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js).
+  [the A9 report's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js).
   Run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/returning-to-import-results-imports-again/walk.js`
   (`ojs …/issue.js` for the second). walk.js counts the submissions
@@ -279,7 +279,7 @@ pattern.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/returning-to-import-results-imports-again/fix.diff ojs omp ops`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/returning-to-import-results-imports-again/neighbour.js)
   with the same command, then
   `node bin/try-fix.js revert shared/playwright/checks/issues/returning-to-import-results-imports-again/fix.diff ojs omp ops`.
   neighbour.js ran with the fix in and out. On the Tools page,

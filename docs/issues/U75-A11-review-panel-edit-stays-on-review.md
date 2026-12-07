@@ -10,7 +10,7 @@
   - 3.3: none (code; no Review step)
 - **Introduced** `pkp/pkp-lib#12153` for `pkp/pkp-lib#12088` · [f9b442c7cf](https://github.com/pkp/pkp-lib/commit/f9b442c7cf6bcfa8ab39c637cd706aff31f90336) · 2026-01-21 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U75 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a11), U72 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a5)
+- **Tracked in** U75 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a11), U72 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a5)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -164,8 +164,8 @@ Reach:
 Write the step in the three templates. Each closure already knows it
 (`$step === 'editors'` / `'details'`) and fetches the template for that
 step only, so the literal is always right
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/fix-ops.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/fix-omp.diff)):
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/fix-ops.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/fix-omp.diff)):
 
 ```diff
 --- a/templates/submission/review-license.tpl      (OPS; review-relation.tpl the same)
@@ -215,8 +215,8 @@ check.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-panel-edit-stays-on-review/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets `e8dafbc`, 2026-10-02, PostgreSQL):
   `node bin/probe.js ops|omp shared/playwright/checks/issues/review-panel-edit-stays-on-review/walk.js`.

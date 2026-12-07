@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** not traced to a PR; present since [f64ba225b7](https://github.com/pkp/ojs/commit/f64ba225b7a154b08209c33cd2d9a34d12e9b2d1) (2009-06-02, michael), which added the reader's purchase pages
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U51 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a10)
+- **Tracked in** spec U51 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ step 11. ("Renew" is how a running subscription is extended.)
 
 "Renew" on the same row shows the same payment page and leaves the
 subscription "Active" with its dates. Step 11's "Array" is the subject
-of [A reader reopening their institutional subscription's purchase page finds "IP ranges" reading "Array"](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A25-institutional-purchase-ip-ranges-read-array.md).
+of [A reader reopening their institutional subscription's purchase page finds "IP ranges" reading "Array"](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A25-institutional-purchase-ip-ranges-read-array.md).
 
 ## Cause
 
@@ -158,7 +158,7 @@ Reach:
 - **Institutional, manual payment** (seen in a browser, main and 3.5):
   the same. The page also arrives with "IP ranges" reading "Array"
   (the report linked above), and adds a second institution, which
-  [Each institutional subscription a reader buys adds another copy of their institution to the journal's list](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A11-institutional-purchase-adds-institution-each-time.md)
+  [Each institutional subscription a reader buys adds another copy of their institution to the journal's list](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A11-institutional-purchase-adds-institution-each-time.md)
   covers.
 - **Online payment method** (read in the code, not driven): the status
   becomes "Awaiting Online Payment". A completed payment runs
@@ -179,7 +179,7 @@ Reach:
 
 Offer and accept "Purchase" on an `ACTIVE` subscription only once its
 end date has passed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/fix.diff)):
 
 - `UserHandler::purchaseSubscription()` and `payPurchaseSubscription()`,
   after their `$validStatus` check, send the reader to the home page
@@ -242,14 +242,14 @@ Small: the guard follows the status check the handler already makes.
 ## Evidence
 
 - The kept scripts take the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/walk.js)
   (steps 1 to 7; it also presses "Renew" between steps 2 and 3, and
   types the purchase address after step 6),
-  [walk.js of the "Array" report](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/walk.js)
+  [walk.js of the "Array" report](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/walk.js)
   (steps 8 to 12) and
-  [neighbour-expired.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/neighbour-expired.js)
+  [neighbour-expired.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/neighbour-expired.js)
   (a subscription that ended yesterday), with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/lib.js).
 - Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/walk.js`
 - Fix: `node bin/try-fix.js apply shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/fix.diff ojs`
 - Walked on OJS `main` and `stable-3_5_0` (steps 1 to 12), on

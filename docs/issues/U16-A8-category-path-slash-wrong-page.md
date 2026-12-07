@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** OMP [fdc1618f05](https://github.com/pkp/omp/commit/fdc1618f05329957f3d9af4f73e98a93e96b6f0b) (2016-10-13) replaced the category path's letters-and-digits check with a pattern that accepts "/" · Alec Smecher (asmecher). OJS and OPS have it since pkp-lib [e10eb21dfc](https://github.com/pkp/pkp-lib/commit/e10eb21dfc034e42233ef5b050106a7954c0519d) for `pkp/pkp-lib#4158` (2018); OMP's series path has the same pattern since OMP [a746a8c2d1](https://github.com/pkp/omp/commit/a746a8c2d1f08256006a9286e9ab4e95fde89417) for `pkp/pkp-lib#1334` (2017)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a8)
+- **Tracked in** spec U16 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -186,9 +186,9 @@ holds ("applied-science", "comp-sci").
 
 The diffs, one per app root (the pkp-lib hunk is the same in each; OMP's
 adds the series hunk):
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/fix-ops.diff).
 Tried on `main` in all three apps: steps 4 and 5 were refused (the
 window stayed open, "The category path must consist of only letters and
 numbers." under "Path"), and "Subcategories" listed only "Computer
@@ -232,7 +232,7 @@ This is a proposal; the team decides.
 - The refusal message: the refused path reads "The category path must
   consist of only letters and numbers." ("The series path …"), which
   understates what a path may hold. Its rewording is
-  [pkp-e2e#483](https://github.com/jardakotesovec/pkp-e2e/issues/483);
+  [pkp-e2e#483](https://github.com/pkp/e2e/issues/483);
   with this fix in, its proposed sentences drop "forward slashes (/)".
 - The categories API answers 400 with the path message to a client that
   sends "/", as it does today for a space.
@@ -249,7 +249,7 @@ and OMP), with a unit test and no data repair.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-path-slash-wrong-page/walk.js)
   takes the Steps and records, for each "Save", the answer, whether the
   window stays open and the messages under "Path"; for each link, its
   address, the answer's status, the page title, heading and breadcrumb.

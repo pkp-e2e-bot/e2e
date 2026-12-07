@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12199` for `pkp/pkp-lib#8920` · [818aeda367](https://github.com/pkp/pkp-lib/commit/818aeda3679c340db628a98c35654f439ddbc336) · 2026-01-14 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a10) (its wrong order; A10's missing "New Releases" list is [a separate report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md))
+- **Tracked in** spec U70 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a10) (its wrong order; A10's missing "New Releases" list is [a separate report](https://github.com/pkp/e2e/blob/main/docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md))
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ Reach:
 
 Join only the features of the category being browsed, as the collector
 does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/fix.diff);
 its paths run from the OMP root, `a/lib/pkp/…`, so in a pkp-lib checkout
 apply it with `git apply -p3`):
 
@@ -168,7 +168,7 @@ A side check, run with the fix in and out, featured "From Bricks to
 Brains…" in the whole catalog only. Without the fix the category's page
 listed it first. With the fix both books sort as not featured, in an
 order nothing sets (the category's own order is ignored on `main`,
-[pkp-e2e#597](https://github.com/jardakotesovec/pkp-e2e/issues/597)).
+[pkp-e2e#597](https://github.com/pkp/e2e/issues/597)).
 The catalog page and the search page for "Canada" were the same either
 way.
 
@@ -206,9 +206,9 @@ the test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-page-books-featured-elsewhere-first/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets `566bb1f`, 2026-10-03, the PostgreSQL dumps):
   `PROBE_FEATURE=<dataset fleet> PROBE_AGENT=<id> node bin/probe.js omp

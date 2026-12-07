@@ -1160,7 +1160,7 @@ accepted; that member's side menu shows "Institutions" and no "Settings",
 and "Institutions" opens "The current role does not have access to this
 operation.". The same walk on OJS and OMP, with the Editor role's box
 unticked, gave the same refusal.
-Issue report: [pkp-e2e#3](https://github.com/jardakotesovec/pkp-e2e/issues/3) ([docs/issues/U66-A1-institutions-menu-without-settings-permission.md](../../../../docs/issues/U66-A1-institutions-menu-without-settings-permission.md)).
+Issue report: [pkp-e2e#3](https://github.com/pkp/e2e/issues/3) ([docs/issues/U66-A1-institutions-menu-without-settings-permission.md](../../../../docs/issues/U66-A1-institutions-menu-without-settings-permission.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2 — A2 evidence.** `InstitutionsListPanel.vue::openEditModal()`
@@ -1172,7 +1172,7 @@ cloned form only. `ipRanges` is a new string and `ror` a plain value, so
 only the name leaks, into the row and into the next opening of the panel,
 which fills from the same object. The same pattern is on screen in *Highlights* A4 and
 *Announcements* A11. Live-probed 2026-09-28: q4.
-Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3 — A3 evidence.** `PKP\institution\DAO::delete()` asks
@@ -1186,7 +1186,7 @@ callback's `ajaxErrorCallback` opens the "Error" window. The check dates
 from `bed0ee4c3b` "pkp/pkp-lib#6782 Introduce Institutions" (2021-06-15)
 and survives `630730ae13` (2026-08-28). The same method serves a
 journal's deletion (note h; q11). Live-probed 2026-09-28: q5.
-Issue report: [pkp-e2e#1](https://github.com/jardakotesovec/pkp-e2e/issues/1) ([docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md](../../../../docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md)).
+Issue report: [pkp-e2e#1](https://github.com/pkp/e2e/issues/1) ([docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md](../../../../docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4 — A4 evidence.** `DAO::delete()` hard-deletes an institution no
@@ -1248,7 +1248,7 @@ afterwards the press row and its institution remain and its user groups
 and genres are gone (the control context with no institution: all gone);
 as `admin`, the press's Settings › Users & Roles and Institutions pages
 answer the access-denied page, and its public home page opens.
-Issue report: [pkp-e2e#1](https://github.com/jardakotesovec/pkp-e2e/issues/1) ([docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md](../../../../docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md)).
+Issue report: [pkp-e2e#1](https://github.com/pkp/e2e/issues/1) ([docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md](../../../../docs/issues/U66-A3-A8-omp-ops-institution-delete-fails.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9 — A9 evidence.** `institution_ip.ip_string` holds 40 characters
@@ -1273,7 +1273,7 @@ override `PUT`; the server log reads "value too long for type character
 varying(40)"); after a reload "Edit" showed "IP ranges" empty,
 `10.1.0.0/16` gone. The add steps of the same walk repeated the
 "Long Library" result above.
-Issue report: [pkp-e2e#2](https://github.com/jardakotesovec/pkp-e2e/issues/2) ([docs/issues/U66-A9-institution-long-ip-range-save-error.md](../../../../docs/issues/U66-A9-institution-long-ip-range-save-error.md)).
+Issue report: [pkp-e2e#2](https://github.com/pkp/e2e/issues/2) ([docs/issues/U66-A9-institution-long-ip-range-save-error.md](../../../../docs/issues/U66-A9-institution-long-ip-range-save-error.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10 — A10 evidence.** Note e: the collector sets no order, so the

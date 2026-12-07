@@ -10,7 +10,7 @@
   - 3.3: none (code; the old start form does not refuse a closed section)
 - **Introduced** with the new submission wizard, `pkp/pkp-lib#7191`, in two commits by Nate Wright (NateWr): lib/pkp [e79fc21e20](https://github.com/pkp/pkp-lib/commit/e79fc21e20f7c47c194d87e25b23897bbc036e77) (2022-10-18, PR `pkp/pkp-lib#8495`) added the refusals; OPS [8fd2c6d834](https://github.com/pkp/ops/commit/8fd2c6d8341aef30ca36115520f399af1e45494e) (2022-10-19, PR `pkp/ops#411`) left out their texts. Alec Smecher (asmecher) opened both PRs.
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U21 [OPS12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#ops12)
+- **Tracked in** spec U21 [OPS12](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops12)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,7 +162,7 @@ Reach:
 
 Give OPS the three texts, worded as OJS words them, in its own
 `locale/en/api.po` and `locale/en/submission.po`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/start-form-closed-section-raw-key/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/start-form-closed-section-raw-key/fix.diff),
 OPS only):
 
 ```diff
@@ -232,9 +232,9 @@ Small: three entries in two locale files of one repository, tried.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/start-form-closed-section-raw-key/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/start-form-closed-section-raw-key/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/start-form-closed-section-raw-key/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/start-form-closed-section-raw-key/lib.js))
   takes the Steps on OPS and on OJS, the control, on an install freshly
   loaded from the default dataset; the argument `restricted` takes the
   restricted case instead:

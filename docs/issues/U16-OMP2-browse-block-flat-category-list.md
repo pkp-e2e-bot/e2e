@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11243` for `pkp/pkp-lib#10404` · [198595800a](https://github.com/pkp/pkp-lib/commit/198595800a0bd40db5db4d41d1a7b34556894719) · 2025-05-12 · Taslan Graham (taslangraham)
 - **Upstream** none found (2026-10-02); `pkp/pkp-lib#11443` nested the journal's and the server's block after the same change, not the press's
-- **Tracked in** spec U16 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#omp2)
+- **Tracked in** spec U16 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#omp2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -112,7 +112,7 @@ Reach:
 Give OMP's block the nested list pkp/browse gives the journal's: fetch
 the top-level categories, build each one's sub-categories recursively,
 and print them with a recursive template function
-([fix-omp2.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-omp2.diff),
+([fix-omp2.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/fix-omp2.diff),
 against the OMP app root). In `getContents()`:
 
 ```php
@@ -181,9 +181,9 @@ Small: two files of one plugin, copying pkp/browse's code.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/browse-block-sidebar/lib.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js
   all shared/playwright/checks/issues/browse-block-sidebar/walk.js` on an
   install reset to the default dataset (its header gives the reset and

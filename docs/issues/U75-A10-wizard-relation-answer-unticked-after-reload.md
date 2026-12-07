@@ -10,7 +10,7 @@
   - 3.3: none (code; no relation question in the submission wizard)
 - **Introduced** `pkp/ops#804` for `pkp/pkp-lib#7495` · [6d23162966](https://github.com/pkp/ops/commit/6d2316296680561daffc475f88a87b467e3ff056) · 2024-11-06 (merged 2024-11-07) · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U75 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a10)
+- **Tracked in** spec U75 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a10)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -148,7 +148,7 @@ Reach:
 
 A proposal for the team: let `RelationForm` take the publication again,
 as an optional argument, and fill both fields from it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-relation-answer-unticked-after-reload/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-relation-answer-unticked-after-reload/fix.diff)):
 
 ```diff
 -    public function __construct($action)
@@ -206,9 +206,9 @@ Small: about an hour with the test.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-relation-answer-unticked-after-reload/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-relation-answer-unticked-after-reload/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-relation-answer-unticked-after-reload/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-relation-answer-unticked-after-reload/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ops shared/playwright/checks/issues/wizard-relation-answer-unticked-after-reload/walk.js`.
 - Walked 2026-10-03 on PostgreSQL, each install freshly loaded from

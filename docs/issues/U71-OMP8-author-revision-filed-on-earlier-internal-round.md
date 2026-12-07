@@ -10,7 +10,7 @@
   - 3.3: OMP (code; the older "Revisions" grid)
 - **Introduced** not traced; the upload check has counted any earlier decision of the round since it was first written, [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) (2020-10-19, `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057`)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U71 [OMP8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp8)
+- **Tracked in** spec U71 [OMP8](https://github.com/pkp/e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ because OMP's `SendExternalReview` gives the internal round the status
 
 The button is a second, separate matter. The author's "Upload" shows on
 every review round whatever its state, which is the subject of
-[U36-A7-author-revisions-upload-offered-then-refused.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A7-author-revisions-upload-offered-then-refused.md).
+[U36-A7-author-revisions-upload-offered-then-refused.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A7-author-revisions-upload-offered-then-refused.md).
 That report's fix would hide the button on this round as well, and the
 server would still take the upload.
 
@@ -171,7 +171,7 @@ Reach:
 Among the four counted decisions and "Send to External Review", let the
 latest one on the internal round decide: the upload is refused when
 that is "Send to External Review".
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-revision-filed-on-earlier-internal-round/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-revision-filed-on-earlier-internal-round/fix.diff).
 
 ```diff
 -                    $countDecisions = Repo::decision()->getCollector()
@@ -266,9 +266,9 @@ Small: one method in one file.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-revision-filed-on-earlier-internal-round/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-revision-filed-on-earlier-internal-round/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-revision-filed-on-earlier-internal-round/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-revision-filed-on-earlier-internal-round/lib.js))
   takes steps 1 to 8 on OMP, then the author's "Upload revisions" on
   External Review Round 1 and the control on submission 11. `MODE=nb` is the neighbour run of the fix
   trial: "Request Revisions" by `dbarnes` and the author's "Upload" on

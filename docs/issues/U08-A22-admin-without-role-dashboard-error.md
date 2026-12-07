@@ -11,7 +11,7 @@
   - 3.3: none (code; the old "Submissions" page)
 - **Introduced** `pkp/pkp-lib#9469` for `pkp/pkp-lib#8887` · [aafa2d5](https://github.com/pkp/pkp-lib/commit/aafa2d56e5e0402ddf100d04465e3aa77a0279c9) · 2023-09-26 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U08 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a22)
+- **Tracked in** U08 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a22)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -102,7 +102,7 @@ same 401. Tools, Statistics and the journal's Settings › Website open
 behind the window. On a press and a server, Settings › Website gives the
 access-denied page instead, a separate fault: there an administrator
 without a manager role is refused every Settings page
-([Journal identity & about pages, A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a1)).
+([Journal identity & about pages, A1](https://github.com/pkp/e2e/blob/main/docs/specs/U07-journal-identity-and-about-pages.md#a1)).
 
 [3.5: "Editor Dashboard" has no search box and no views. The dashboard's
 heading reads "undefined (20)" (OMP "undefined (18)", OPS
@@ -170,7 +170,7 @@ pkp/pkp-lib#7392 did for the other routes. Add `ROLE_ID_SITE_ADMIN` to the
 `getSearchView()`, add it to the roles read when the user holds it
 site-wide, with the same `hasRole([ROLE_ID_SITE_ADMIN], SITE_CONTEXT_ID)`
 check that `userComment\Repository` and `PKPNavigationMenuService` make
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/submission/Repository.php
@@ -229,8 +229,8 @@ test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/admin-without-role-dashboard-error/lib.js),
   run on an install reset to the default dataset (pkp/datasets `e8dafbc`):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/admin-without-role-dashboard-error/walk.js`
   (`noreader` as its argument walks the steps without step 2, `nb` the

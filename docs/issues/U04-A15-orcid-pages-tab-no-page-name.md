@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code; the bundled ORCID Profile plugin, when enabled; OMP bundles none)
 - **Introduced** not traced; in the ORCID Profile plugin since at least [0d4b7a6555](https://github.com/pkp/orcidProfile/commit/0d4b7a65552be2917dc468b61e9dcb7db9811f34) (2019-02-14). Moved into pkp-lib by [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · 2023-10-06 · Erik Hanson (ewhanson)
 - **Upstream** `pkp/pkp-lib#13656` (fix in PR, not yet in main, covering the "What is ORCID?" page at the journal and the site level, not "ORCID Authorization")
-- **Tracked in** spec U04 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a15)
+- **Tracked in** spec U04 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a15)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -73,7 +73,7 @@ Preconditions:
 - "Enable ORCID functionality site-wide" is unticked in the dataset, and
   step 7 ticks it. Unticked, the site-level "What is ORCID?" address
   fails on the server instead (a separate report,
-  [U04 A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U04-A28-orcid-about-site-level-blank-page.md)).
+  [U04 A28](https://github.com/pkp/e2e/blob/main/docs/issues/U04-A28-orcid-about-site-level-blank-page.md)).
 
 Signed out:
 
@@ -168,7 +168,7 @@ Pages the fault reaches:
   on screen with "Enable ORCID functionality site-wide" ticked. The
   site-level "ORCID Authorization" address fails on the server whether
   or not the box is ticked (spec U04
-  [A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a31)),
+  [A31](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a31)),
   so its title is never reached.
 - "ORCID Authorization" from `orcid/verify`: checked on screen (the
   failure message). Its success message, with the ten-second return to
@@ -180,14 +180,14 @@ Pages the fault reaches:
   `userConfirmActivation.tpl`, whose header include passes no title
   and whose handler assigns none; it gives an unassigned `$pageTitle`
   to its breadcrumb (a separate report,
-  [U02 A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U02-A2-activation-pages-no-heading.md)).
+  [U02 A2](https://github.com/pkp/e2e/blob/main/docs/issues/U02-A2-activation-pages-no-heading.md)).
   The home pages, the site index and OJS's LOCKSS and CLOCKSS pages set
   `pageTitleTranslated` themselves (checked in the code).
 
 ## Proposed fix
 
 Pass each page's heading key as its title in the header include
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-pages-tab-no-page-name/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-pages-tab-no-page-name/fix.diff)):
 
 ```diff
 --- a/lib/pkp/templates/frontend/pages/orcidAbout.tpl
@@ -263,7 +263,7 @@ apps.
 
 - The walk, a Playwright script that takes the Steps on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-pages-tab-no-page-name/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-pages-tab-no-page-name/walk.js)
   with its helpers in `lib.js` beside it, run with
   `PROBE_FEATURE=<dataset fleet feature> PROBE_AGENT=<id> bin/app-lock.sh exclusive ojs,omp,ops -- node bin/probe.js all shared/playwright/checks/issues/orcid-pages-tab-no-page-name/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It records each

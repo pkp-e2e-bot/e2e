@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code; the notice names the class only)
 - **Introduced** not traced to one change; present since plugin migrations arrived, `pkp/pkp-lib#5861` for `pkp/pkp-lib#2493` · [c7e640593a](https://github.com/pkp/pkp-lib/commit/c7e640593a7eb513904949d86e68859f3bcb0e18) · 2020-05-12 · Alec Smecher (asmecher); the database's message joined the notice with `pkp/pkp-lib#6922` for `pkp/pkp-lib#6921` · [d8836e5dc2](https://github.com/pkp/pkp-lib/commit/d8836e5dc2c0f6ed37560c372b8dcd6a40c0702f) · 2021-04-07 · Nate Wright (NateWr)
 - **Upstream** none found (2026-11-05)
-- **Tracked in** spec U62 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a13)
+- **Tracked in** spec U62 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a13)
 - **Checked** 2026-11-05, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -35,7 +35,7 @@ tables.
 Today only a failing theme on a journal or a preprint server is
 reported; every other failed installation, OMP's themes included, is
 reported as a success
-([U62-A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
+([U62-A12](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
 OMP has the same code, so once that report is fixed every failed
 installation on all three apps meets this notice and this dead end.
 The fix proposed here clears the notice's markup and connection
@@ -57,7 +57,7 @@ details, and removes the leftover tables on PostgreSQL, not on MySQL.
 Low: rarely met, and the installation it blocks could not have worked
 without a corrected release. It becomes medium once failed
 installations of every plugin reach this notice (the fix of
-[U62-A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
+[U62-A12](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A12-plugin-install-step-fails-reported-installed.md)).
 
 ## Steps to reproduce
 
@@ -98,7 +98,7 @@ Preconditions:
     installed, since that file's installation resets the failed result
     to success (U62-A12's mechanism).
 
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-install-failure-notice-raw-markup-blocks-retry/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-install-failure-notice-raw-markup-blocks-retry/lib.js)
   builds it.
 
 Steps:
@@ -189,7 +189,7 @@ Reach:
   `Config::getVar('debug', 'show_stacktrace') ? (string) $e : $e->getMessage()`:
   the same connection details, and the whole stack trace when
   `show_stacktrace` is on (seen in
-  [U62-A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A5-failed-upgrade-removes-plugin.md)).
+  [U62-A5](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A5-failed-upgrade-removes-plugin.md)).
   That branch backs out the earlier migrations through their `down()`
   but not the one that failed (code).
 - The application's own installer page shows the same keys as HTML,
@@ -202,7 +202,7 @@ the database supports it, as Laravel's migrator does; give the notice
 the database's own error without the connection and statement, and
 send the whole exception to the server's log; and drop the tags from
 the three English messages
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-install-failure-notice-raw-markup-blocks-retry/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-install-failure-notice-raw-markup-blocks-retry/fix.diff),
 `lib/pkp` only, which also adds the `use` lines for `QueryException`
 and `Schema`):
 

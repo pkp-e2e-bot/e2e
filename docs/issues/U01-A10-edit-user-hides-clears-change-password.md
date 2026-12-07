@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [cca31520cc](https://github.com/pkp/pkp-lib/commit/cca31520cc641d5bae2195734da246c266ec7a1a) (2013-02-14)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U01 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a10)
+- **Tracked in** spec U01 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ Reach:
 
 Load the stored flag in `initData()`, beside the account's other
 fields, as the form already does for every other value it shows
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-user-hides-clears-change-password/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-user-hides-clears-change-password/fix.diff)):
 
 ```diff
                  'locales' => $user->getLocales(),
@@ -183,11 +183,11 @@ Small: one line, tried.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-user-hides-clears-change-password/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-user-hides-clears-change-password/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/edit-user-hides-clears-change-password/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/edit-user-hides-clears-change-password/lib.js)
   (the sign-in that records where it lands comes from
-  [refused-password-form-tab-loses-name/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/lib.js)),
+  [refused-password-form-tab-loses-name/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-password-form-tab-loses-name/lib.js)),
   on an install reset to PKP's default test dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL):
   `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`, then

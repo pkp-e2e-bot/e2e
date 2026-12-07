@@ -11,7 +11,7 @@
   - 3.3: none (code; no Failed Jobs page)
 - **Introduced** `pkp/pkp-lib#8534` for `pkp/pkp-lib#8306` · [8b6efd8ae0](https://github.com/pkp/pkp-lib/commit/8b6efd8ae0ada43d5fb02e4cea4685e6fe2f1cb3) · 2023-02-14 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U61 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U61-system-administration.md#a4)
+- **Tracked in** spec U61 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U61-system-administration.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ The reach:
 The proposal: apply the payload rule inside
 `FailedJob::redispatchToQueue()`, the method every caller goes through,
 and return 0 when nothing is left to requeue
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/fix.diff)):
 
 ```diff
          if (!empty($failedIds)) {
@@ -208,12 +208,12 @@ Small: a few lines in one repository method, and a unit test.
 ## Evidence
 
 - Kept scripts:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/walk.js)
   (the Steps' preconditions and steps, three apps) and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/neighbour.js)
   (one failed job with data and one without, through the button; then
   the command-line `failed --redispatch`), with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/lib.js).
   Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/requeue-all-failed-jobs-database-error/walk.js`
   on an install freshly reset to the default dataset. The fix was tried
   with `node bin/try-fix.js apply …/fix.diff ojs omp ops`, both scripts

@@ -11,7 +11,7 @@
   - 3.3: none (code; no announcement picture)
 - **Introduced** `pkp/pkp-lib#10382` for `pkp/pkp-lib#10328` · [c9cda06979](https://github.com/pkp/pkp-lib/commit/c9cda06979e415401d2b420fcdf86957349d7dba) · 2024-09-30 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-29)
-- **Tracked in** spec U12 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a22)
+- **Tracked in** spec U12 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a22)
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -49,10 +49,10 @@ pictures, so nothing there points to the cause.
   site's home page back, but not the Announcements page. Removing only
   the picture ("Edit", "Remove", "Save") fails with a server error on a
   press or a preprint server
-  ([pkp-e2e#771](https://github.com/jardakotesovec/pkp-e2e/issues/771)).
+  ([pkp-e2e#771](https://github.com/pkp/e2e/issues/771)).
   A press takes the site's block off its home page by turning its own
   announcements on with a number under "Display on Homepage"
-  ([pkp-e2e#764](https://github.com/jardakotesovec/pkp-e2e/issues/764)).
+  ([pkp-e2e#764](https://github.com/pkp/e2e/issues/764)).
   A journal site has no way to show the picture.
 
 High for presses and preprint servers, whose public pages fail for
@@ -157,21 +157,21 @@ Reach:
   assigned for every press, and `_displayPressIndexPage()` replaces them
   only when the press's own announcements are on with a number under
   "Display on Homepage"
-  ([pkp-e2e#764](https://github.com/jardakotesovec/pkp-e2e/issues/764)).
+  ([pkp-e2e#764](https://github.com/pkp/e2e/issues/764)).
   The newest is printed with its picture (on screen, OMP). OPS's and
   OJS's `IndexHandler` pass the `$server` and `$journal` they define, so
   a server's and a journal's home page show only their own and stay up
   (on screen).
 - `Announcement::deleteImage()` makes the same folder test, so the
   site's "Remove" then "Save" fails on OMP and OPS. That is part of
-  [pkp-e2e#771](https://github.com/jardakotesovec/pkp-e2e/issues/771),
+  [pkp-e2e#771](https://github.com/pkp/e2e/issues/771),
   whose fix already changes it (code).
 
 ## Proposed fix
 
 In `Announcement::imageUrl()`, test the values, as
 `storeTemporaryFile()` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-announcement-picture-breaks-site-pages/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-announcement-picture-breaks-site-pages/fix.diff)):
 
 ```diff
 -                if (!$this->hasAttribute('image')) {
@@ -227,7 +227,7 @@ Small: two conditions in one method, tried, plus the test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-announcement-picture-breaks-site-pages/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-announcement-picture-breaks-site-pages/walk.js)
   (helpers in `lib.js` and the picture beside it), run on an install
   freshly loaded with the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/site-announcement-picture-breaks-site-pages/walk.js`.

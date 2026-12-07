@@ -10,7 +10,7 @@
   - 3.3: none (code; no journal-level geographical setting)
 - **Introduced** `pkp/pkp-lib#8278` for `pkp/pkp-lib#8250` · [cf9b85c6ba](https://github.com/pkp/pkp-lib/commit/cf9b85c6bad192ad8af8a2a997eb811883524b65) · 2022-09-19 (merged 2022-09-21) · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a4)
+- **Tracked in** spec U64 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ let the form ask that method instead of repeating the rule, and stop
 storing `disabled` as a new context's default, so that "no value" means
 "follow the site" and `disabled` means the manager chose it. The patch
 is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-geographical-data-opt-out-not-kept/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-geographical-data-opt-out-not-kept/fix.diff).
 
 `Context::getEnableGeoUsageStats()`, before and after:
 
@@ -264,9 +264,9 @@ than a few lines.
 
 - A Playwright script that runs the Steps and the control on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-geographical-data-opt-out-not-kept/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-geographical-data-opt-out-not-kept/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-geographical-data-opt-out-not-kept/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-geographical-data-opt-out-not-kept/lib.js).
   Run it with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/journal-geographical-data-opt-out-not-kept/walk.js`.
   After each save it also reads the stored `enableGeoUsageStats` rows of

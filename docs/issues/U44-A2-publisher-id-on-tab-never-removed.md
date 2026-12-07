@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10826` for `pkp/pkp-lib#10821` · [3fdd61a86a](https://github.com/pkp/pkp-lib/commit/3fdd61a86aa5ba6e72aac38304de38dea4c540b5) · 2025-01-20 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a2)
+- **Tracked in** spec U44 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Reach, where a stale ID goes (code, unless marked):
 Tell "no box posted" (`null`) from "box emptied" (`''`) in
 `PKPPublicIdentifiersForm::execute()`, and remove the stored value on
 the second
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publisher-id-on-tab-never-removed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publisher-id-on-tab-never-removed/fix.diff),
 the same file for the three apps):
 
 ```diff
@@ -228,7 +228,7 @@ remove unset settings, plus the test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publisher-id-on-tab-never-removed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publisher-id-on-tab-never-removed/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/publisher-id-on-tab-never-removed/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

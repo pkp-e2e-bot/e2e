@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** two changes together: [df0ab2a2f5](https://github.com/pkp/ops/commit/df0ab2a2f534b4c3767205d3eda67353d7d8275f) · 2019-09-26 · ajnyga (ajnyga) wrote the empty-list branch with a message key that was never added; `pkp/pkp-lib#5123` for `pkp/pkp-lib#5122` · [cafe5d98cb](https://github.com/pkp/pkp-lib/commit/cafe5d98cb9f3a95492c4bf4512e568499c90ae7) · 2019-10-02 · Alec Smecher (asmecher) made the list an object, so the template's check for an empty list is always false
 - **Upstream** `pkp/pkp-lib#13775` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-02)
-- **Tracked in** spec U17 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#ops1)
+- **Tracked in** spec U17 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#ops1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ the missing English text:
 ```
 
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archives-empty-server-says-nothing/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archives-empty-server-says-nothing/fix.diff).
 Tried on `main`: the new server's "Archives" read "Nothing has been
 posted yet." under the search box. `publicknowledge`'s "Archives"
 still listed its 17 preprints, and its page 2, past the last one,
@@ -193,9 +193,9 @@ Small: one line in one template and one English text.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archives-empty-server-says-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archives-empty-server-says-nothing/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archives-empty-server-says-nothing/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archives-empty-server-says-nothing/lib.js))
   takes the Steps and records what stands under the archive header,
   then the section page as the control.
   - **Run:** on an install freshly loaded from the default dataset,

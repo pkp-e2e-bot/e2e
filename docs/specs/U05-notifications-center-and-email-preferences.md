@@ -2062,7 +2062,7 @@ of note s5 mounted: the Author's reply reached the Manager as a task row
 and an email on all three apps, with "Discussion activity." unticked
 making no difference; the controller is shared and neither app overrides
 it.
-Issue report: [pkp-e2e#848](https://github.com/jardakotesovec/pkp-e2e/issues/848) ([docs/issues/U05-A1-discussion-activity-choice-governs-nothing.md](../issues/U05-A1-discussion-activity-choice-governs-nothing.md)).
+Issue report: [pkp-e2e#848](https://github.com/pkp/e2e/issues/848) ([docs/issues/U05-A1-discussion-activity-choice-governs-nothing.md](../issues/U05-A1-discussion-activity-choice-governs-nothing.md)).
 
 <a id="fn-a2"></a>
 **f-a2** — `PKPNotificationsUnsubscribeForm::execute()` calls
@@ -2072,7 +2072,7 @@ before inserting the ticked boxes; the template checks every box
 (`checked="checked"`). Live-probed 2026-09-04 on OJS, OMP and OPS (note f):
 a row switched off on the tab came back ticked on the page, and
 "Unsubscribe" with it unticked switched it on again on the tab.
-Issue report: [pkp-e2e#850](https://github.com/jardakotesovec/pkp-e2e/issues/850) ([docs/issues/U05-A2-unsubscribe-page-reenables-emails.md](../issues/U05-A2-unsubscribe-page-reenables-emails.md)).
+Issue report: [pkp-e2e#850](https://github.com/pkp/e2e/issues/850) ([docs/issues/U05-A2-unsubscribe-page-reenables-emails.md](../issues/U05-A2-unsubscribe-page-reenables-emails.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — Note c: the role list in `getDisplayStatus()` omits
@@ -2080,7 +2080,7 @@ Issue report: [pkp-e2e#850](https://github.com/jardakotesovec/pkp-e2e/issues/850
 Section Editor (Series Editor, Moderator) with the bell at "Tasks 1" from a
 discussion shows the bare name on the journal's home page; `manager.maya`
 and `author.alex` show "0" there without a task.
-Issue report: [docs/issues/U08-A2-section-editor-dashboard-opens-profile.md](../issues/U08-A2-section-editor-dashboard-opens-profile.md), filed as [pkp-e2e#634](https://github.com/jardakotesovec/pkp-e2e/issues/634).
+Issue report: [docs/issues/U08-A2-section-editor-dashboard-opens-profile.md](../issues/U08-A2-section-editor-dashboard-opens-profile.md), filed as [pkp-e2e#634](https://github.com/pkp/e2e/issues/634).
 Live-probed 2026-10-20 on OJS, OMP and OPS, two runs each (note c): the
 OJS "Guest editor" reads as the Section editor, the bare name at 1280 px
 and a bare "Dashboard" at 800 px; every other role at the Journal
@@ -2184,7 +2184,7 @@ mailbox, subject "A new submission needs an editor to be assigned:
 "{title}"", from "Site Admin <admin@mail.test>"; the same Manager with
 "Enable…" and the email box both ticked got the task and no email (Rule
 5b).
-Issue report: [pkp-e2e#846](https://github.com/jardakotesovec/pkp-e2e/issues/846) ([docs/issues/U05-A10-needs-editor-email-ignores-notification-off.md](../issues/U05-A10-needs-editor-email-ignores-notification-off.md)).
+Issue report: [pkp-e2e#846](https://github.com/pkp/e2e/issues/846) ([docs/issues/U05-A10-needs-editor-email-ignores-notification-off.md](../issues/U05-A10-needs-editor-email-ignores-notification-off.md)).
 
 <a id="fn-a11"></a>
 **f-a11** — `SubEditorsDAO::assignEditors()` assigns the section's
@@ -2286,7 +2286,7 @@ to the count. Not traced: `dashboardMenuItem.tpl`, the
 default theme's `head.less` and `getDisplayStatus()`'s title and role
 code are unchanged from `stable-3_5_0`, which therefore likely behaves
 the same (code read, not driven); a 3.5 drive settles it.
-Issue report: [pkp-e2e#1034](https://github.com/jardakotesovec/pkp-e2e/issues/1034) ([docs/issues/U05-A15-unread-count-gone-with-french-forms.md](../issues/U05-A15-unread-count-gone-with-french-forms.md)).
+Issue report: [pkp-e2e#1034](https://github.com/pkp/e2e/issues/1034) ([docs/issues/U05-A15-unread-count-gone-with-french-forms.md](../issues/U05-A15-unread-count-gone-with-french-forms.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — The discussion footer's "#{number} {authors}" link
@@ -2314,7 +2314,7 @@ boxes on the OPS Unsubscribe page.
 2026-09-03 and 2026-09-04 on the OPS tab (every role driven) and on the OPS
 Unsubscribe page; the second comma sits outside the quotes, unlike the OJS
 and OMP rows.
-Issue report: [pkp-e2e#851](https://github.com/jardakotesovec/pkp-e2e/issues/851) ([docs/issues/U05-OPS2-preprint-submitted-row-space-before-comma.md](../issues/U05-OPS2-preprint-submitted-row-space-before-comma.md)).
+Issue report: [pkp-e2e#851](https://github.com/pkp/e2e/issues/851) ([docs/issues/U05-OPS2-preprint-submitted-row-space-before-comma.md](../issues/U05-OPS2-preprint-submitted-row-space-before-comma.md)).
 
 <a id="fn-ops3"></a>
 **f-ops3** — `TaskNotificationsGridHandler` `markRead` with `redirect=1`
@@ -2332,7 +2332,7 @@ pressing the sentence and the title alike; `dateRead` was set (no badge
 afterwards, the row read). OJS and OMP land on
 `dashboard/editorial?workflowSubmissionId=<id>…` with the workflow panel
 open. Not seen on the discussion or "published" tasks; same redirect.
-Issue report: [pkp-e2e#847](https://github.com/jardakotesovec/pkp-e2e/issues/847) ([docs/issues/U05-OPS3-ops-task-link-workflow-stage-not-specified.md](../issues/U05-OPS3-ops-task-link-workflow-stage-not-specified.md)).
+Issue report: [pkp-e2e#847](https://github.com/pkp/e2e/issues/847) ([docs/issues/U05-OPS3-ops-task-link-workflow-stage-not-specified.md](../issues/U05-OPS3-ops-task-link-workflow-stage-not-specified.md)).
 Live-probed 2026-10-20 on OPS, two runs: the needs-editor email's
 subject reads "A new submission needs an editor to be assigned:
 "{title}"", and its link `…/dashboard/editorial?workflowSubmissionId=<id>`

@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** [2744a3fafc](https://github.com/pkp/ojs/commit/2744a3fafcfc67e63f33eb0fadc8e1ff46c0f96a) (bug 8450 in pkp's former tracker, no PR) · 2013-10-16 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#8510` (closed without a fix), covering the same refusal on "Issue Data" when an issue's title is deleted
-- **Tracked in** spec U50 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a1)
+- **Tracked in** spec U50 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -133,7 +133,7 @@ tests in `IssueForm::validate()`, recording each error with
 `addError()` and `addErrorField()` on the value field (`volume`,
 `number`, `year`, `title`), as the same method already does for "URL
 Path" (and, on `main` and 3.5, "Date Published")
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/create-issue-ticked-title-passing-notice/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/create-issue-ticked-title-passing-notice/fix.diff)):
 
 ```diff
 -        $this->addCheck(new \PKP\form\validation\FormValidatorCustom($this, 'showTitle', 'optional', 'editor.issues.titleRequired', function ($showTitle) use ($form) {
@@ -209,14 +209,14 @@ scenario.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/create-issue-ticked-title-passing-notice/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/create-issue-ticked-title-passing-notice/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/create-issue-ticked-title-passing-notice/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets
   c657990, 2026-10-01, PostgreSQL). It reads the form's marks
   (`label.error`, `.error`, the Title box's sub-label) at once and after
   the notice has gone. The Control and the "Year" case:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/create-issue-ticked-title-passing-notice/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/create-issue-ticked-title-passing-notice/neighbour.js),
   walked with the fix in and out.
 - Walked on `main` and `stable-3_5_0`, OJS, with the same observation
   on both (the notice gone after 4.3 s and 4.8 s); no request failed and

@@ -1331,18 +1331,18 @@ DOMDocument::loadXML(): Argument #1 ($source) must not be empty`, from
 Seen before on the same installs during other features' drives,
 2026-09-04, 2026-09-06, 2026-09-24, 2026-09-25 and 2026-09-27 (system
 administration). Mechanism fn-o.
-Issue report: [pkp-e2e#510](https://github.com/jardakotesovec/pkp-e2e/issues/510) ([docs/issues/U62-A1-plugin-gallery-offline-stays-loading.md](../../../../docs/issues/U62-A1-plugin-gallery-offline-stays-loading.md)).
+Issue report: [pkp-e2e#510](https://github.com/pkp/e2e/issues/510) ([docs/issues/U62-A1-plugin-gallery-offline-stays-loading.md](../../../../docs/issues/U62-A1-plugin-gallery-offline-stays-loading.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — fn-k: the template tests `'install'`, the action is
 `'upload'`. Live-probed 2026-09-27: td10.
-Issue report: [pkp-e2e#505](https://github.com/jardakotesovec/pkp-e2e/issues/505) ([docs/issues/U62-A2-upload-plugin-window-no-file-line.md](../../../../docs/issues/U62-A2-upload-plugin-window-no-file-line.md)).
+Issue report: [pkp-e2e#505](https://github.com/pkp/e2e/issues/505) ([docs/issues/U62-A2-upload-plugin-window-no-file-line.md](../../../../docs/issues/U62-A2-upload-plugin-window-no-file-line.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — fn-m: `upgradePlugin()` reuses
 `manager.plugins.installedVersionNewer`, written for the gallery.
 Live-probed 2026-09-27: td15.
-Issue report: [pkp-e2e#508](https://github.com/jardakotesovec/pkp-e2e/issues/508) ([docs/issues/U62-A3-upgrade-refusal-blames-gallery.md](../../../../docs/issues/U62-A3-upgrade-refusal-blames-gallery.md)).
+Issue report: [pkp-e2e#508](https://github.com/pkp/e2e/issues/508) ([docs/issues/U62-A3-upgrade-refusal-blames-gallery.md](../../../../docs/issues/U62-A3-upgrade-refusal-blames-gallery.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — fn-n: `deletePlugin()` and `PluginGridRow` check the role
@@ -1360,7 +1360,7 @@ folder `plugins/generic/<plugin>` gone while the versions table kept
 1.0.1.0 current. 1.0.0.0 through "Upload A New Plugin" then gave the
 downgrade notice; 1.0.1.0 gave "Successfully installed version
 1.0.1.0", ticked again where it had been ticked.
-Issue report: [pkp-e2e#509](https://github.com/jardakotesovec/pkp-e2e/issues/509) ([docs/issues/U62-A5-failed-upgrade-removes-plugin.md](../../../../docs/issues/U62-A5-failed-upgrade-removes-plugin.md)).
+Issue report: [pkp-e2e#509](https://github.com/pkp/e2e/issues/509) ([docs/issues/U62-A5-failed-upgrade-removes-plugin.md](../../../../docs/issues/U62-A5-failed-upgrade-removes-plugin.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — fn-a: in `ACCESS_MODE_MANAGE` the site admin branch of
@@ -1373,7 +1373,7 @@ an administrator. Live-probed 2026-09-27: td19.
 <a id="fn-f-a7"></a>
 **f-a7** — `lib/pkp/locale/en/manager.po`
 `manager.plugins.deleteSuccess`. Live-probed 2026-09-27: td16.
-Issue report: [pkp-e2e#507](https://github.com/jardakotesovec/pkp-e2e/issues/507) ([docs/issues/U62-A7-plugin-delete-notice-misspelt.md](../../../../docs/issues/U62-A7-plugin-delete-notice-misspelt.md)).
+Issue report: [pkp-e2e#507](https://github.com/pkp/e2e/issues/507) ([docs/issues/U62-A7-plugin-delete-notice-misspelt.md](../../../../docs/issues/U62-A7-plugin-delete-notice-misspelt.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — fn-i. Live-probed 2026-09-27: td7.
@@ -1393,13 +1393,13 @@ default test dataset with `admin`'s manager role exchanged for
 the alert showed at the tick and again at the untick, with those texts;
 the 2026-09-27 probe's tooling had closed the alert without recording
 it.
-Issue report: [pkp-e2e#512](https://github.com/jardakotesovec/pkp-e2e/issues/512) ([docs/issues/U62-A9-plugin-switch-refusal-raw-key.md](../../../../docs/issues/U62-A9-plugin-switch-refusal-raw-key.md)).
-Issue report: [pkp-e2e#511](https://github.com/jardakotesovec/pkp-e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../../../../docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
+Issue report: [pkp-e2e#512](https://github.com/pkp/e2e/issues/512) ([docs/issues/U62-A9-plugin-switch-refusal-raw-key.md](../../../../docs/issues/U62-A9-plugin-switch-refusal-raw-key.md)).
+Issue report: [pkp-e2e#511](https://github.com/pkp/e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../../../../docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — fn-l: `PharData`'s own exception message reaches the
 notice. Live-probed 2026-09-27: td14.
-Issue report: [pkp-e2e#506](https://github.com/jardakotesovec/pkp-e2e/issues/506) ([docs/issues/U62-A10-upload-plugin-not-archive-server-message.md](../../../../docs/issues/U62-A10-upload-plugin-not-archive-server-message.md)).
+Issue report: [pkp-e2e#506](https://github.com/pkp/e2e/issues/506) ([docs/issues/U62-A10-upload-plugin-not-archive-server-message.md](../../../../docs/issues/U62-A10-upload-plugin-not-archive-server-message.md)).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn-i. Live-probed 2026-09-27 (OJS, two runs): with
@@ -1407,7 +1407,7 @@ Issue report: [pkp-e2e#506](https://github.com/jardakotesovec/pkp-e2e/issues/506
 an empty page; server log `Call to a member function getOption() on
 null` in `IndexHandler`. OMP's and OPS's home pages, and OJS's "About
 the Journal" and login pages, showed unstyled.
-Issue report: [pkp-e2e#504](https://github.com/jardakotesovec/pkp-e2e/issues/504) (docs/issues/U62-OJS1-theme-off-journal-home-page-blank.md).
+Issue report: [pkp-e2e#504](https://github.com/pkp/e2e/issues/504) (docs/issues/U62-OJS1-theme-off-journal-home-page-blank.md).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — fn-d. The one-press test predates the 2022 controller

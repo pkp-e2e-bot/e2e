@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code; OPS has no Native XML Plugin)
 - **Introduced** `pkp/pkp-lib#1176` for `pkp/pkp-lib#988` · [f090d86edb](https://github.com/pkp/pkp-lib/commit/f090d86edb7e84101681d6796c25e3715573e50d) · 2016-02-15 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U63 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a25)
+- **Tracked in** spec U63 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a25)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,9 +125,9 @@ both. They are given `form.dropzone.dictFileTooBig` ("File is too big
 ({{filesize}}mb). Files larger than {{maxFilesize}}mb can not be
 uploaded.") but show Dropzone's own English default, "File is too big
 (9MiB). Max filesize: 8MiB."
-([U36-A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md));
+([U36-A21](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md));
 that the key does not reach Dropzone is
-[U10-A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A12-upload-boxes-drop-text-english.md).
+[U10-A12](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A12-upload-boxes-drop-text-english.md).
 
 "Import" then does nothing because no file is up. The form's hidden
 `temporaryFileId` is still empty, and
@@ -160,7 +160,7 @@ filled in. Keep plupload's message for everything else. Register the
 key for the legacy JavaScript in each app's `vite.config.js`
 `extraKeys` list, under "use directly via pkp.localeKeys", where
 `form.dataHasChanged` already is
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/import-over-upload-limit-file-size-error/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/import-over-upload-limit-file-size-error/fix.diff);
 the same diff applies to OJS, OMP and OPS on `main` and
 `stable-3_5_0`):
 
@@ -243,9 +243,9 @@ e2e check.
 
 - Kept script, run on installs loaded from PKP's default test dataset
   (pkp/datasets `5f247d04`, 2026-10-20; PostgreSQL), in Chromium:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/import-over-upload-limit-file-size-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/import-over-upload-limit-file-size-error/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/import-over-upload-limit-file-size-error/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/import-over-upload-limit-file-size-error/lib.js).
   Its header gives the commands; `nb` runs the neighbour check (an
   empty and a 1 MB file) alone, `real` the 36-book export on OMP.
   - The script writes the 3 MB file itself as `truncate` does (zeros),

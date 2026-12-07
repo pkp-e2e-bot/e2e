@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#491` for `pkp/pkp-lib#478` · [90a749ab58](https://github.com/pkp/pkp-lib/commit/90a749ab58dfc4a7d1195b275f641e9b126e6384) · 2015-04-21 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U03 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a11)
+- **Tracked in** spec U03 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a11)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ Reach:
 
 Answer a successful save with the Password tab drawn afresh, as when it
 is opened
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-tab-not-cleared-after-save/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-tab-not-cleared-after-save/fix.diff)):
 
 ```diff
 --- a/lib/pkp/controllers/tab/user/ProfileTabHandler.php
@@ -218,9 +218,9 @@ Small: three lines in one shared handler method, and the e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-tab-not-cleared-after-save/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-tab-not-cleared-after-save/walk.js)
   and
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-tab-not-cleared-after-save/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-tab-not-cleared-after-save/lib.js)
   (steps 1 to 5; `neighbour` as argument runs only the nearby paths the
   fix must leave alone, `again` steps 1 to 4 and a second "Save"), run on an install freshly loaded from PKP's default test
   dataset (pkp/datasets 7912e09, 2026-10-14, PostgreSQL):

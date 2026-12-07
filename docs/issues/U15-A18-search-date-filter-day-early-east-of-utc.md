@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11578` for `pkp/pkp-lib#8920` · [b44cf27793](https://github.com/pkp/pkp-lib/commit/b44cf277933) · 2025-08-01 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U15 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a18)
+- **Tracked in** spec U15 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a18)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -126,8 +126,8 @@ Reach:
   Before"; a site west of UTC loses the chosen day's items under
   "Published After" (code; OpenSearch not driven).
 - Partial dates are ignored on `main` today (spec U15
-  [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a1),
-  [its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U15-A1-partial-date-filter-ignored.md)).
+  [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a1),
+  [its report](https://github.com/pkp/e2e/blob/main/docs/issues/U15-A1-partial-date-filter-ignored.md)).
   Once that is fixed, they get the same shift through the same lines.
 
 ## Proposed fix
@@ -147,7 +147,7 @@ $$field = \Carbon\Carbon::createFromTimestamp($value, date_default_timezone_get(
 ```
 
 (diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-date-filter-day-early-east-of-utc/fix.diff)).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-date-filter-day-early-east-of-utc/fix.diff)).
 The drivers own the step where a timestamp becomes a date, so the fix
 goes there and covers every caller of `builderFromRequest()`. It
 follows `pkp/pkp-lib#10813`, which fixed the same mistake (a timestamp
@@ -180,10 +180,10 @@ PHP only.
   with OJS, OMP or OPS listens to that hook.
 - Whether "Published Before" includes its own day is open, and the two
   drivers disagree (`<` against `lte`; spec U15
-  [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a2)).
+  [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a2)).
   This fix keeps each driver's comparison.
 - Partial dates are a separate fault
-  ([U15 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U15-A1-partial-date-filter-ignored.md));
+  ([U15 A1](https://github.com/pkp/e2e/blob/main/docs/issues/U15-A1-partial-date-filter-ignored.md));
   the two fixes can land in either order.
 - The same mistake elsewhere: `ReviewAssignmentEmailVariable::formatDate()`
   formats review dates in emails through `new \Carbon\Carbon($time)`,
@@ -201,7 +201,7 @@ test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/search-date-filter-day-early-east-of-utc/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/search-date-filter-day-early-east-of-utc/walk.js)
   (it uses the helpers of the U15 A1 script's `lib.js`) takes the Steps
   as a visitor on OJS and OPS, first with `time_zone` set to
   Europe/Prague in the install's config, then to UTC, and puts the

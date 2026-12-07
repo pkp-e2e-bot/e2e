@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ui-library#117` for `pkp/pkp-lib#5540` · [2b4d7bd782](https://github.com/pkp/ui-library/commit/2b4d7bd7821dea838c3f2b6b29d54bd78c2c1fab) · 2020-07-30 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a9)
+- **Tracked in** spec U10 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -154,7 +154,7 @@ Reach:
 
 Give the form the installation's default formats, and have it combine
 an empty date or time as the default it stands for
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/date-short-empty-custom-strips-editorial-dates/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/date-short-empty-custom-strips-editorial-dates/fix.diff)):
 
 - pkp-lib `PKPDateTimeForm::getConfig()` adds `defaultFormats`
   (`date_format_long`, `date_format_short` and `time_format` from the
@@ -225,11 +225,11 @@ config that the Vue form reads; no API or data change.
 ## Evidence
 
 - The kept script walks the Steps and then the way round:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/date-short-empty-custom-strips-editorial-dates/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/date-short-empty-custom-strips-editorial-dates/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/date-short-empty-custom-strips-editorial-dates/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/date-short-empty-custom-strips-editorial-dates/lib.js)
   (the discussion helpers come from
-  [the U53 A15 walk](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/lib.js)).
+  [the U53 A15 walk](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/lib.js)).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout (`<feature>` names the set of test installs, `<id>` the
   output folder):

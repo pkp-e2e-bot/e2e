@@ -10,7 +10,7 @@
   - 3.3: none (code; no sections endpoint)
 - **Introduced** `pkp/pkp-lib#9939` and `pkp/ojs#4268` for `pkp/pkp-lib#9938` · [41fa40ffc8](https://github.com/pkp/pkp-lib/commit/41fa40ffc87754040bb364ec18cd8164a9600f24), [40ef7b6c4b](https://github.com/pkp/ojs/commit/40ef7b6c4b34e41156ba5e441b84d616713d804f) · 2024-05-08 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a9)
+- **Tracked in** spec U17 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -101,7 +101,7 @@ Reach:
   refusal text, but it fails at the site's own address, where line 147
   calls `getContext()->getId()` on a null context; that is reported
   separately (spec U17
-  [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a10)).
+  [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a10)).
 - At the site's own address, `/index.php/index/api/v1/sections/<id>`
   answers the same 400 code, since `getContext()` is null there (code).
 - Only OJS has the route file `api/v1/sections/index.php`. OMP and OPS
@@ -130,7 +130,7 @@ Add the two texts to pkp-lib's `locale/en/api.po`, beside the
 contributor-role entries. That controller uses the same
 `404.…NotFound` / `400.contextsNotMatched` pair and keeps its texts in
 pkp-lib
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sections-interface-refusals-raw-codes/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sections-interface-refusals-raw-codes/fix.diff)):
 
 ```diff
 --- a/lib/pkp/locale/en/api.po
@@ -192,7 +192,7 @@ Small: two entries in one locale file.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sections-interface-refusals-raw-codes/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sections-interface-refusals-raw-codes/walk.js)
   creates the second journal through Administration › Hosted Journals and
   takes the steps and the control as `admin` on OJS; on OMP and OPS it
   opens the address once. `neighbour` as its argument runs only the

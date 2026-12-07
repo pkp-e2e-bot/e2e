@@ -14,7 +14,7 @@
   · 2022-03-16 · Bozana Bokan (bozana); it joined institution names into
   the institutional subscriptions' queries
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A27](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a27)
+- **Tracked in** spec U51 [A27](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a27)
 - **Checked** 2026-10-01 and 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -51,7 +51,7 @@ Preconditions:
 - For the Expected, a run day from the 1st to the 28th of any month but
   November: on other days the task's own date arithmetic misses "the
   same day next month" (see [Expiry reminders reach only subscribers
-  whose subscription ends on the 1st of a month](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A8-expiry-reminders-reach-few-subscribers.md)).
+  whose subscription ends on the 1st of a month](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A8-expiry-reminders-reach-few-subscribers.md)).
   The error of the Observed shows on any day.
 
 1. Sign in as `rvaca` (Journal manager).
@@ -143,7 +143,7 @@ Reach:
 
 Make `getInstitutionNameFetchParameters()` take the journal from its
 caller, and bind the parameters in the order the query reads them:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/fix.diff).
 
 ```diff
 -        $params = array_merge([$dateEnd[0], $dateEnd[1], $dateEnd[2], (int) $journalId], $this->getInstitutionNameFetchParameters());
@@ -198,7 +198,7 @@ reminder's day and one 14 days later: only the first got its reminder
 - 3.5: the diff applies as written. 3.4 also needs the comma of
   `pkp/pkp-lib#11740`, which is not on `stable-3_4_0`.
 - Even fixed, the task runs once a month and reaches few subscribers:
-  [Expiry reminders reach only subscribers whose subscription ends on the 1st of a month](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A8-expiry-reminders-reach-few-subscribers.md),
+  [Expiry reminders reach only subscribers whose subscription ends on the 1st of a month](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A8-expiry-reminders-reach-few-subscribers.md),
   best fixed together with this one.
 
 Small: two changes in one DAO method and its caller, plus a test.
@@ -206,9 +206,9 @@ Small: two changes in one DAO method and its caller, plus a test.
 ## Evidence
 
 - Kept script, which takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/walk.js);
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/walk.js);
   the run with institutional subscriptions:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/neighbour.js).
 - Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/walk.js` (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - Fix: `node bin/try-fix.js apply shared/playwright/checks/issues/expiry-reminder-task-stops-with-error/fix.diff ojs`.
 - Walked on PostgreSQL, datasets pkp/datasets c657990 (2026-10-01): the

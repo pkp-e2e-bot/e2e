@@ -10,7 +10,7 @@
   - 3.3: none (code; no Body Text editor)
 - **Introduced** `pkp/pkp-lib#13545` for `pkp/pkp-lib#13543` · [d830a2a01b](https://github.com/pkp/pkp-lib/commit/d830a2a01b4f51c913803d39a61bfbf6cb62dfc4) · 2026-10-20 · Vitaliy (Vitaliy-1); merged 2026-11-07 as [b793c1688b](https://github.com/pkp/pkp-lib/commit/b793c1688b989cfdd2f75021dd7ada725a7e101d)
 - **Upstream** none found (2026-12-04); `pkp/pkp-lib#13543` (closed 2026-11-07) is the change's own issue
-- **Tracked in** spec U48 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a24); ci-triage row
+- **Tracked in** spec U48 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a24); ci-triage row
 - **Checked** 2026-11-09, the merged tips (earlier walk 2026-11-03 at the reviewed head); the Cause's code re-read at `main` on 2026-12-04
 - **Model** claude-opus-5-5
 
@@ -85,7 +85,7 @@ Reach:
 
 Pass the journal `createGalleyFile()` already resolved into
 `prepareHtmlImages()`, and build the map with it
-([context-fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13545/context-fix.diff)):
+([context-fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13545/context-fix.diff)):
 
 ```php
 $schemaMap = app('maps')->withExtensions(Repo::submissionFile()->schemaMap, [
@@ -122,7 +122,7 @@ Small: one parameter and the map's arguments, in one file.
   register no Body Text API (code). Walked on PostgreSQL; MySQL not
   checked (the failure is a PHP type check, which no database changes).
 - **Kept script**: `cli.php` in
-  https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13545/,
+  https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13545/,
   on an install reset to the default dataset:
   `PKP_CONFIG_FILE=<ojs>/config.test.ds1.inc.php php shared/playwright/checks/sync/pkp-lib-13545/cli.php <ojs root>`.
   A `CommandLineTool` (it signs in the site's first admin; the request

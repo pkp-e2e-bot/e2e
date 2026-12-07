@@ -10,7 +10,7 @@
   - 3.3: OJS (the two notices only), OMP, OPS (code)
 - **Introduced** no single change: the texts went wrong in several (traced in Evidence); present since at least [7f8282b139](https://github.com/pkp/pkp-lib/commit/7f8282b139f3501222a493ea577022fdb70e83d5) (2017-09-28)
 - **Upstream** `pkp/pkp-lib#11346` (open, an enhancement to when the "Privacy Statement" item shows, which notes in passing that its notice names the wrong place); `pkp/pkp-lib#2949` (closed without a fix, asking that pkp-lib texts stop naming a journal, with the "About" notice as its example)
-- **Tracked in** spec U08 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a6), [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a13)
+- **Tracked in** spec U08 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a6), [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -200,10 +200,10 @@ their own English texts for the four keys that name the context, in
 their own `locale/en/manager.po`, as OJS already does for the "My
 Subscriptions" notice. The diffs are against each application's root,
 so the pkp-lib paths start with `lib/pkp/`:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/fix-ojs.diff)
 (pkp-lib alone),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/fix-ops.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/fix-ops.diff).
 
 ```diff
 --- a/lib/pkp/locale/en/manager.po
@@ -274,9 +274,9 @@ the same four new keys in OMP's and in OPS's own English locale file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/menu-notices-wrong-settings-places/lib.js).
   It takes the Steps as `rvaca` on an install freshly loaded from the
   default dataset (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL), on
   `main` and on `stable-3_5_0`, and changes nothing; it opens the

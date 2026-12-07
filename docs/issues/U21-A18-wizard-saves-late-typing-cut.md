@@ -10,7 +10,7 @@
   - 3.3: none (code; no autosaving wizard)
 - **Introduced** `pkp/ui-library#241` for `pkp/pkp-lib#7191` · [467034aa4](https://github.com/pkp/ui-library/commit/467034aa4171bca0c46fa9e0e4b8b8dcdaa7cee2) · 2022-10-31 · Alec Smecher (asmecher), PR author; commit by Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a18)
+- **Tracked in** spec U21 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a18)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -155,7 +155,7 @@ stale forms. The mixin keeps the time of the last change. The page sets
 that time in the one method that marks a form as changed, since only the
 page knows when a form changes. The timer's minute check then also
 requires two seconds without a change
-([fix-a18.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/fix-a18.diff),
+([fix-a18.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/fix-a18.diff),
 which applies as pasted here):
 
 ```diff
@@ -230,7 +230,7 @@ without the fix.
 - No REST API, plugin hook or stored data changes. The diff applies
   unchanged to `stable-3_5_0` and `stable-3_4_0`.
 - The fix for the footer's "Last saved" time on page load
-  ([U21 A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A4-wizard-footer-claims-save-on-load.md))
+  ([U21 A4](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A4-wizard-footer-claims-save-on-load.md))
   edits the same condition. Each diff applies on its own to today's
   code. If both are taken, the condition becomes the line below, where
   `autosaveLoadedTimestamp` is the field the A4 fix adds:
@@ -248,7 +248,7 @@ docs.
 ## Evidence
 
 - Kept script:
-  [shared/playwright/checks/issues/wizard-autosave-timer/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/walk.js)
+  [shared/playwright/checks/issues/wizard-autosave-timer/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-autosave-timer/walk.js)
   (`MODE=late` for the Steps, `MODE=neighbour` for the control), run as
   `MODE=late PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/wizard-autosave-timer/walk.js`.
 - Walked on PostgreSQL, PKP's default test dataset at pkp/datasets

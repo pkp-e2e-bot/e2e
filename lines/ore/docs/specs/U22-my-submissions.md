@@ -1168,7 +1168,7 @@ not have permission to delete this submission. / OK", and the draft is
 still listed after a reload. Reproduced with a draft created live through
 the OPS wizard (not a seeding artifact); the identical flow on OJS deleted
 its drafts (positive control).
-Issue report: [pkp-e2e#331](https://github.com/jardakotesovec/pkp-e2e/issues/331) ([docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md](../../../../docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md)).
+Issue report: [pkp-e2e#331](https://github.com/pkp/e2e/issues/331) ([docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md](../../../../docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md)).
 
 ## Reference — entry points & surfaces
 

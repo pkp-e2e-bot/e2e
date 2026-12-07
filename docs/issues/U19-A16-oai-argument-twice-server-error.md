@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#13028` for `pkp/pkp-lib#12922` · [c8a6694c74](https://github.com/pkp/pkp-lib/commit/c8a6694c7423a4dea5515aa9f6affdc46fd03abb) · 2026-07-27 · Kaitlin Newson (kaitlinnewson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a16)
+- **Tracked in** spec U19 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a16)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,7 +165,7 @@ Reach, checked in the code unless marked:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-argument-twice-server-error/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-argument-twice-server-error/fix.diff)
 applied to OJS, OMP and OPS. With it, the Steps show Expected: steps 2
 to 7 and 9 answer "Multiple values are not allowed for the … parameter"
 naming the repeated argument, and step 8 answers "Illegal OAI verb".
@@ -241,7 +241,7 @@ them, and one test case.
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 2c84c3c, 2026-10-01, the `main` and `stable-3_5_0`
   PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/oai-argument-twice-server-error/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-argument-twice-server-error/walk.js),
+  [`shared/playwright/checks/issues/oai-argument-twice-server-error/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-argument-twice-server-error/walk.js),
   run with `PROBE_FEATURE=issues-a16 PROBE_AGENT=a16 node bin/probe.js all shared/playwright/checks/issues/oai-argument-twice-server-error/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It opens each address
   in the browser and reads the raw XML beside it; the control is its
@@ -273,7 +273,7 @@ them, and one test case.
   Reverted with `node bin/try-fix.js revert` and the same arguments.
 - In the neighbour run, OPS's list with `from` and `until` answered 500
   with the fix in and out. That is another fault, reported as
-  [U19-OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-OPS1-preprint-server-oai-until-fails.md).
+  [U19-OPS1](https://github.com/pkp/e2e/blob/main/docs/issues/U19-OPS1-preprint-server-oai-until-fails.md).
 - Code read on main: lib/pkp `classes/oai/OAI.php` (the constructor,
   `execute()`, `checkParams()`, `getParam()`, `error()`, `response()`)
   and `classes/oai/OAIUtils.php` (`parseStr()`, `prepInput()`); the

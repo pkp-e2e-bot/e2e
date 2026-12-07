@@ -10,7 +10,7 @@
   - 3.3: none (code; no metadata lookup)
 - **Introduced** `pkp/pkp-lib#12000` for `pkp/pkp-lib#11902` · [2516e5a60c](https://github.com/pkp/pkp-lib/commit/2516e5a60cb9c201a35cb7c2af771397aed55ba6) · 2025-10-24 · Bozana Bokan (bozana), commit by GaziYucel
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U42 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a4)
+- **Tracked in** spec U42 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a4)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -102,7 +102,7 @@ Reach:
 
 Word the shared English string so that it names no journal, press or
 server, in lib/pkp `locale/en/submission.po`:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-server-lookup-text-says-journal/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-server-lookup-text-says-journal/fix.diff),
 against the app root:
 
 ```diff
@@ -144,7 +144,7 @@ Small: one English string in lib/pkp.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-server-lookup-text-says-journal/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-server-lookup-text-says-journal/walk.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/press-server-lookup-text-says-journal/walk.js`.

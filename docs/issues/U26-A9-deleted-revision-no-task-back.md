@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code; the copyediting notice only)
 - **Introduced** `pkp/pkp-lib#8685` for `pkp/pkp-lib#8670` · [a68a22461a](https://github.com/pkp/pkp-lib/commit/a68a22461a39b3ac8b6665f357131de6ca2fa662) · 2023-02-22 · Nate Wright (NateWr), the revisions task; the copyediting notice: not traced; present since at least [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) (2020-10-19)
 - **Upstream** none found (2026-10-07)
-- **Tracked in** spec U26 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a9), spec U32 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U32-copyediting-stage.md#a7)
+- **Tracked in** spec U26 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a9), spec U32 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U32-copyediting-stage.md#a7)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -221,7 +221,7 @@ Reach:
   without `Repository::delete()`, so the author ends in the same state
   and the fix below does not reach it (code). Whether that "Cancel"
   should remove the file at all is spec U26
-  [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a11),
+  [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a11),
   an open question.
 - A press's Internal Review: `delete()` handles only
   `SUBMISSION_FILE_REVIEW_REVISION`, so deleting an internal-review
@@ -229,7 +229,7 @@ Reach:
   although `add()` treats both revision stages alike. No internal
   revisions task is built in the first place, for a separate reason in
   `PendingRevisionsNotificationManager` (pkp-e2e
-  [#555](https://github.com/jardakotesovec/pkp-e2e/issues/555),
+  [#555](https://github.com/pkp/e2e/issues/555),
   "After "Request Revisions" on Internal Review, a press author gets no
   task in the Tasks panel"). The two meet there: with only that fix,
   deleting the only internal revised file would still leave no task
@@ -239,7 +239,7 @@ Reach:
 
 Recompute the tasks and notices after the file and its round link are
 gone, and treat both revision stages alike, as `add()` does. Proposed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deleted-revision-no-task-back/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deleted-revision-no-task-back/fix.diff)),
 in `PKP\submissionFile\Repository::delete()`:
 
 - move the "Update tasks" `switch` below the DAO delete, the file
@@ -288,7 +288,7 @@ What the fix touches:
   acts only on `current($userIds)`, so on a submission with several
   author accounts only the first gets the task back (the same limit
   is spec U26
-  [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a14));
+  [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a14));
   and
   `Notification\Repository::build()` looks for an existing
   notification by user, level and submission but not by type, so an
@@ -332,7 +332,7 @@ test steps.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deleted-revision-no-task-back/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deleted-revision-no-task-back/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps on OJS and OMP
   (`MODE=walk`, the default); `MODE=nb` is the two-files check and
   `MODE=ce` the Copyediting steps (OJS and OMP). Run on an install
@@ -369,7 +369,7 @@ test steps.
   first: with no internal revisions request, that delegate's removal
   branch deletes the decision's task, and the external delegate then
   builds its own, "Revisions to consider in External Review." (spec U26
-  [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#omp3)).
+  [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#omp3)).
 - Fix trial on `main`, 2026-10-04 (lib/pkp 987776cd04 on OJS,
   3dc90c81a6 on OMP), the diff applied to OJS and OMP (the file is the
   same in both checkouts' lib/pkp), each check run with the fix in and

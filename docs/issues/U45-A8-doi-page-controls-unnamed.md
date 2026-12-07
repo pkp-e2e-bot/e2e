@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** the tick boxes: `pkp/ui-library#165` for `pkp/pkp-lib#7014` · [6eecffda15](https://github.com/pkp/ui-library/commit/6eecffda159acb76e0278570132cbe6d08e93bc2) · 2021-12-16 · Erik Hanson (ewhanson); the button: `pkp/ui-library#250` for `pkp/pkp-lib#8309` · [b024f1f053](https://github.com/pkp/ui-library/commit/b024f1f053b732a2d5794571c07859d6fe9355dc) · 2023-01-24 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a8)
+- **Tracked in** spec U45 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a8)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Reach:
 
 Recommended: give each control a visually hidden name, the way the
 row's own expand button has one
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-page-controls-unnamed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-page-controls-unnamed/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/components/ListPanel/doi/DoiListItem.vue
@@ -210,7 +210,7 @@ This is a proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doi-page-controls-unnamed/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doi-page-controls-unnamed/walk.js).
   It takes the Steps as `dbarnes` on PKP's default dataset
   (pkp/datasets 38ab955, 2026-09-30) and reads each name twice: from
   Chromium's accessibility tree (CDP `Accessibility.getPartialAXTree`,

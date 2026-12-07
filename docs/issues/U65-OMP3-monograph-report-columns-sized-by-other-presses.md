@@ -10,7 +10,7 @@
   - 3.3: OMP (code; since 3.3.0-14)
 - **Introduced** `pkp/omp#1204` for `pkp/pkp-lib#7635` · [f296f42ea7](https://github.com/pkp/omp/commit/f296f42ea72683fe7a089a3163c43f5063d38ce4) · 2022-10-10 · Jonas Raoni Soares da Silva (jonasraoni); on 3.3 as a28fc13ba in `pkp/omp#1202`, first released in 3.3.0-14
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U65 [OMP3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp3)
+- **Tracked in** spec U65 [OMP3](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,7 +137,7 @@ Reach:
   submission 5's seven decisions by `dbarnes`, who is not assigned to
   it and whose decisions appear nowhere in the file. That belongs with
   the decisions the report leaves out, spec U65
-  [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a12),
+  [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a12),
   an open question. And the editor sub-query uses `COUNT(sa.user_id)`
   without `DISTINCT` while `getEditors()` removes duplicates, so a user
   in two editor groups on one book would add an empty editor group (no
@@ -152,7 +152,7 @@ Reach:
 ## Proposed fix
 
 Limit the query to this press's submissions
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monograph-report-columns-sized-by-other-presses/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monograph-report-columns-sized-by-other-presses/fix.diff),
 against the OMP root):
 
 ```diff
@@ -196,7 +196,7 @@ Small: one condition in one OMP query, and a test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/monograph-report-columns-sized-by-other-presses/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monograph-report-columns-sized-by-other-presses/walk.js)
+  [`shared/playwright/checks/issues/monograph-report-columns-sized-by-other-presses/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monograph-report-columns-sized-by-other-presses/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–10 and the control
   on an install freshly loaded from the default dataset, on OMP (3.5:
   with `PKP_E2E_LINE=stable-3_5_0` in front):

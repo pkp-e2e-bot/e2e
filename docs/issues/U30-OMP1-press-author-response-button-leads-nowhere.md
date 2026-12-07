@@ -10,7 +10,7 @@
   - 3.3: none (read in the code, not walked; the same)
 - **Introduced** `pkp/ui-library#767` and `pkp/pkp-lib#12207` for `pkp/pkp-lib#12048` · [8d29739f](https://github.com/pkp/ui-library/commit/8d29739f60c4f2fd21417a8c68f74e42efed8cbf), [3dff6a7b6e](https://github.com/pkp/pkp-lib/commit/3dff6a7b6e1a51e40849562ee24a5a16b3824be4) · 2026-01-23 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U30 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#omp1)
+- **Tracked in** spec U30 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#omp1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -144,13 +144,13 @@ External Review, and registered them in `WorkflowPageOJS.vue`'s
 OPS has no review stage and no Request Revisions decision, and the
 request page refuses there (spec U30 note a). A journal's card shows;
 its own gap after a revised upload is
-[the A7 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U30-A7-author-response-gone-after-revisions-upload.md).
+[the A7 report](https://github.com/pkp/e2e/blob/main/docs/issues/U30-A7-author-response-gone-after-revisions-upload.md).
 
 ## Proposed fix
 
 If presses are to have author responses, give them the screens their
 emails already link to. In ui-library
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-author-response-button-leads-nowhere/fix-omp.diff)):
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-author-response-button-leads-nowhere/fix-omp.diff)):
 
 - `WorkflowPageOMP.vue`: import `AuthorResponseManager` and
   `AuthorResponseRequestManager` and add them to `Components`, as
@@ -198,7 +198,7 @@ round still shows no card, as without the fix.
 - The team's word that presses get the feature. `pkp/pkp-lib#12048`
   speaks of "the OJS review process", and its follow-up added the OMP
   setup "just for consistency".
-- [The A7 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U30-A7-author-response-gone-after-revisions-upload.md)'s
+- [The A7 report](https://github.com/pkp/e2e/blob/main/docs/issues/U30-A7-author-response-gone-after-revisions-upload.md)'s
   fix, so that a press's card also survives the author's upload.
 - The guard: a ui-library vitest that every component the OMP workflow
   configs name is registered in `WorkflowPageOMP.vue` (the same check
@@ -214,9 +214,9 @@ the team chooses to take the button out instead.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-author-response-button-leads-nowhere/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-author-response-button-leads-nowhere/walk.js),
   with the helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/lib.js),
   on an install reset to PKP's default test dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL):
   `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`, then

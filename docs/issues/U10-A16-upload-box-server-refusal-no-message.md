@@ -11,7 +11,7 @@
   - 3.3: none (code; the refusal's message shows)
 - **Introduced** `pkp/pkp-lib#9176` for `pkp/pkp-lib#7698` · [71e79e31e3](https://github.com/pkp/pkp-lib/commit/71e79e31e3d5c827e4bfa2443bbe81e5ec4c1dba) · 2023-10-13 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-20)
-- **Tracked in** spec U10 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a16)
+- **Tracked in** spec U10 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a16)
 - **Checked** 2026-10-20, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -20,7 +20,7 @@ Update 2026-10-20: pkp-lib `07bc43fe67` (`pkp/pkp-lib#13512`, on
 homepage image the server does not store, such as a BMP. That
 refusal's message does not show under the box either, but for
 another reason and with another fix:
-[U10-A16-logo-save-refusal-no-message-under-box](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A16-logo-save-refusal-no-message-under-box.md).
+[U10-A16-logo-save-refusal-no-message-under-box](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A16-logo-save-refusal-no-message-under-box.md).
 Re-walked on `main` and 3.5 with the same result as before.
 
 ## Summary
@@ -47,7 +47,7 @@ refuses the request.
 
 - **Lost**: nothing; the picture is not stored. "Upload File" and
   "Save" stay disabled afterwards (that part is
-  [U10-A7-refused-upload-locks-box](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A7-refused-upload-locks-box.md)).
+  [U10-A7-refused-upload-locks-box](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A7-refused-upload-locks-box.md)).
 - **Who**: managers, in the boxes above, and editors setting a
   publication's cover image. The refusals that reach these boxes are a
   file over a PHP limit the box does not check, a request from a
@@ -176,16 +176,16 @@ Reach:
   (`isValidImage()`: a PNG named "logo.jpg"). That refusal comes back
   as the save's 400, which the form handles, not `onError()`, and its
   message does not show under these boxes for another reason:
-  [U10-A16-logo-save-refusal-no-message-under-box](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A16-logo-save-refusal-no-message-under-box.md).
+  [U10-A16-logo-save-refusal-no-message-under-box](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A16-logo-save-refusal-no-message-under-box.md).
   An announcement's or highlight's image refused at "Save" shows its
   message under the box; a category's image is stored, not checked.
 - Not covered here: the box keeping the picture and disabling its
   "Upload File" and the tab's "Save" is
-  [U10-A7-refused-upload-locks-box](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A7-refused-upload-locks-box.md);
+  [U10-A7-refused-upload-locks-box](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A7-refused-upload-locks-box.md);
   the request answering a server error rather than a refusal is
-  [U09-A18-picture-over-request-limit-server-error](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md);
+  [U09-A18-picture-over-request-limit-server-error](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md);
   the box's size check letting this picture through is
-  [U36-A21-exact-limit-file-passes-size-check-then-refused](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md).
+  [U36-A21-exact-limit-file-passes-size-check-then-refused](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md).
   Fixing U09-A18 turns the 500 into a 413 that still carries its
   message in `error`, so the box still drops it; fixing U36-A21 moves
   this picture's refusal into the browser, but the other refusals above
@@ -197,7 +197,7 @@ In `FieldUpload.vue`, read the API's message with the helper the other
 uploaders already share, `parseDropzoneError()` in
 `src/composables/useDropzoneDragDrop.js`, which takes a string, an
 `errorMessage`, or any other property of the answer
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-box-server-refusal-no-message/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-box-server-refusal-no-message/fix.diff)):
 
 ```diff
 +import {parseDropzoneError} from '@/composables/useDropzoneDragDrop';
@@ -244,7 +244,7 @@ uploads with no error and "Save" enabled.
   message would cover its three users; the helper's doc comment should
   also name the `{error}` shape, which today works only through its
   "any property" branch. Neither is in the diff.
-- [U10-A7-refused-upload-locks-box](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A7-refused-upload-locks-box.md)'s
+- [U10-A7-refused-upload-locks-box](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A7-refused-upload-locks-box.md)'s
   fix rewrites the same method. It replaces the field's errors with the
   refusal's message rather than adding to them, and still reads
   `message.errorMessage`. Merged with this one, its message line
@@ -262,8 +262,8 @@ Small: one line in one ui-library method, tried.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-box-server-refusal-no-message/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-box-server-refusal-no-message/lib.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-box-server-refusal-no-message/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-box-server-refusal-no-message/lib.js)
   takes these Steps through a second `php -S` of the same install with
   both limits at 8M and `display_errors` Off:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/upload-box-server-refusal-no-message/walk.js`,

@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Upload revisions" button)
 - **Introduced** `pkp/ui-library#480` for `pkp/pkp-lib#10767` · [7a3a2de3](https://github.com/pkp/ui-library/commit/7a3a2de374f36902632dd4ef5e2e20dac1b0b185) · 2025-01-08 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U26 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a1)
+- **Tracked in** spec U26 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U26-review-stage-and-rounds.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -112,7 +112,7 @@ Reach:
 - "Upload" on the "Revisions Uploaded" list has no round condition at
   all, so it stays. That it also shows where the server refuses it is another
   report:
-  [U36-A7-author-revisions-upload-offered-then-refused.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A7-author-revisions-upload-offered-then-refused.md).
+  [U36-A7-author-revisions-upload-offered-then-refused.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A7-author-revisions-upload-offered-then-refused.md).
 - Seen on the same walk and not reported yet: the Author's "Tasks"
   panel still lists "Resubmit for review." after the upload, where the
   task of a request without a new round clears. It is another fault. The
@@ -125,7 +125,7 @@ Reach:
 ## Proposed fix
 
 Replace the duplicate with the missing status in both lists:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-revisions-button-gone-after-resubmit-upload/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-revisions-button-gone-after-resubmit-upload/fix.diff).
 
 ```diff
  					pkp.const.REVIEW_ROUND_STATUS_RESUBMIT_FOR_REVIEW,
@@ -170,9 +170,9 @@ Small: one line in `workflowConfigAuthorOJS.js` and one in
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/upload-revisions-button-gone-after-resubmit-upload/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/upload-revisions-button-gone-after-resubmit-upload/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-revisions-upload-offered-then-refused/lib.js))
   takes the steps on OJS (submission 10) and OMP (submission 16). It
   records the two buttons, each round's `statusId` from the submission
   API's answer and the window "Upload" opens. `MODE=nb` takes the

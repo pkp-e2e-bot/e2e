@@ -10,7 +10,7 @@
   - 3.3: none (code; no copyright-agreement entry)
 - **Introduced** `pkp/pkp-lib#9070` for `pkp/pkp-lib#9067` · [276ba73d4a](https://github.com/pkp/pkp-lib/commit/276ba73d4ae1c5767bb8c1f04d75b3a03c17e1c8) · 2023-06-06 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a5)
+- **Tracked in** spec U21 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -131,7 +131,7 @@ Reach:
 
 Put `{$userFullName}` in the copyright entry's text in every
 `submission.po` that holds `{$filename}` or `{$name}` there
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/copyright-agreed-log-raw-placeholder/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/copyright-agreed-log-raw-placeholder/fix.diff),
 pkp-lib only, the same for the three apps):
 
 ```diff
@@ -196,7 +196,7 @@ Small: one placeholder in each language file, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/copyright-agreed-log-raw-placeholder/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/copyright-agreed-log-raw-placeholder/walk.js)
+  [`shared/playwright/checks/issues/copyright-agreed-log-raw-placeholder/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/copyright-agreed-log-raw-placeholder/walk.js)
   takes the Steps on the three apps and reads the stored entry; it also
   reads the file-upload entry as a control. It runs with
   `node bin/probe.js all shared/playwright/checks/issues/copyright-agreed-log-raw-placeholder/walk.js`

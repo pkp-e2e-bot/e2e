@@ -10,7 +10,7 @@
   - 3.3: OJS (code; "New Review Round" and "Revert Decline" only)
 - **Introduced** older gaps: not traced; present since at least OJS [f3925a3d23](https://github.com/pkp/ojs/commit/f3925a3d234cae8f89d5f157e3bc2a4ef2f865f9) (2020-03-27). Publishing's decisions on `main`: `pkp/pkp-lib#12881` for `pkp/pkp-lib#12799` · [d52aa4c84b](https://github.com/pkp/pkp-lib/commit/d52aa4c84b740ec537b13141f88401e8d2e4cdc4) · 2026-06-09 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U65 [OJS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs3), [OMP6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp6)
+- **Tracked in** spec U65 [OJS3](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs3), [OMP6](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#omp6)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,9 +166,9 @@ Reach:
 Keep the eleven names the report has always written, and name every
 other decision by its type's own label, the way the REST API names a
 decision
-([`fix-ojs.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-decision-cell-empty/fix-ojs.diff)
+([`fix-ojs.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-decision-cell-empty/fix-ojs.diff)
 against the OJS root,
-[`fix-omp.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-decision-cell-empty/fix-omp.diff)
+[`fix-omp.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-decision-cell-empty/fix-omp.diff)
 against the OMP root):
 
 ```diff
@@ -245,7 +245,7 @@ report plugins), with a test for each.
 ## Evidence
 
 - Walk script (in this repository):
-  [`shared/playwright/checks/issues/articles-report-decision-cell-empty/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-decision-cell-empty/walk.js)
+  [`shared/playwright/checks/issues/articles-report-decision-cell-empty/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-decision-cell-empty/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–8 on OJS and reads
   the OMP report, on installs freshly loaded from the default dataset
   (3.5: with `PKP_E2E_LINE=stable-3_5_0` in front):

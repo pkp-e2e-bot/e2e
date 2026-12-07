@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Submission Confirmation" choice)
 - **Introduced** on upgraded installs, `pkp/pkp-lib#8407` for `pkp/pkp-lib#5716` · [1a7fbb216f](https://github.com/pkp/pkp-lib/commit/1a7fbb216faff64f262d5ac14f263ea70f7ae6f5) · 2022-11-03 · Nate Wright (NateWr); on every `main` install, `pkp/pkp-lib#13238` for `pkp/pkp-lib#13237` · [87999c45b5](https://github.com/pkp/pkp-lib/commit/87999c45b5e0463be98eb72528beaa55f40d25d0) · 2026-08-27 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a12)
+- **Tracked in** spec U21 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,9 +156,9 @@ Reach:
 ## Proposed fix
 
 The fix has two parts, one per path, both in pkp-lib
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/fix-ops.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/fix-ops.diff);
 the same pkp-lib changes, each with its app's `upgrade.xml` line).
 
 1. **The stored value.** The writer of the bad value is the 3.4
@@ -225,13 +225,13 @@ Medium: two pkp-lib changes and an upgrade migration that each app's
 ## Evidence
 
 - The kept scripts:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/walk.js)
   takes the first group of Steps, with the "submitting author only"
   control.
-  [upgraded.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/upgraded.js)
+  [upgraded.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/upgraded.js)
   takes the second, writing the SQL row first; with the fix applied,
   `REPAIR=1` runs the repair migration through `inapp.php` beside it.
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/neighbour.js)
   reads every radio group and select on four settings pages. On an
   install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/walk.js`

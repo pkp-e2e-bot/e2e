@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Previous Reviews" box)
 - **Introduced** `pkp/pkp-lib#9920` for `pkp/pkp-lib#9453` · [d6bd991a](https://github.com/pkp/pkp-lib/commit/d6bd991a0c6d47fa33f11820eecaf8766ff5cd9d) · 2024-01-17 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U28 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a12)
+- **Tracked in** spec U28 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a12)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,14 +137,14 @@ Reach:
   only which round counts as the current one.
 - The line without a date is a second fault, in the sentence the page
   prints for a round that was not submitted:
-  [U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md).
+  [U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md](https://github.com/pkp/e2e/blob/main/docs/issues/U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md).
 
 ## Proposed fix
 
 List the reviewer's other rounds, not the rounds before the submission's
 last one: compare each assignment's round with the round of the
 assignment the page shows, and give the loop its own variable
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-own-round-listed-under-previous-reviews/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-own-round-listed-under-previous-reviews/fix.diff)):
 
 ```diff
 -        $lastRoundId = $reviewRoundDao->getLastReviewRoundBySubmissionId($submissionId)->getId();
@@ -197,7 +197,7 @@ Small: a few lines, following the access policy's own pick.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-own-round-listed-under-previous-reviews/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-own-round-listed-under-previous-reviews/walk.js)
   (helpers in `lib.js` beside it). It takes the steps on the journal and
   the press: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js
   ojs,omp shared/playwright/checks/issues/reviewer-own-round-listed-under-previous-reviews/walk.js`

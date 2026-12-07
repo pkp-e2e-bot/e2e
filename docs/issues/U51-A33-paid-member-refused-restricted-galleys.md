@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#7127` · [0c03f30381](https://github.com/pkp/pkp-lib/commit/0c03f3038175075d6fb564447de1007e2c8a9ea7) · 2021-08-31 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-11-23)
-- **Tracked in** spec U51 [A33](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a33)
+- **Tracked in** spec U51 [A33](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a33)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -114,7 +114,7 @@ The payment itself needs PayPal, so the Steps start after it. To see
 what a payment stores today, sign in as another reader, open the
 journal's address followed by `user/payMembership` ("Individual
 Membership Fee", "7.00 (USD)"), and run
-[paypal-return.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/paypal-return.php)
+[paypal-return.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/paypal-return.php)
 in the OJS root with the new queued payment's ID
 (`php paypal-return.php <queued_payment_id>`). It runs the code
 PayPal's return runs once PayPal confirms the payment. On `main` it
@@ -189,7 +189,7 @@ Read the membership from the journal's own completed membership
 payments, as the two sibling checks already read a paid article
 (`hasPaidPurchaseArticle()`) and a paid issue (`hasPaidPurchaseIssue()`)
 from `completed_payments`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/fix.diff)):
 
 - `OJSCompletedPaymentDAO::getMembershipEnd(?int $userId, int $contextId): ?int`,
   new: each of the user's completed `PAYMENT_TYPE_MEMBERSHIP` payments
@@ -254,9 +254,9 @@ but in four files, with a unit test; no data repair.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paid-member-refused-restricted-galleys/lib.js)
   and `paypal-return.php`, run after a reset to the default dataset:
   `npm run fleet-prep -- --feature issues-n23m --dataset 3 --reset`, then
   `PROBE_FEATURE=issues-n23m PROBE_AGENT=n23m node bin/probe.js ojs shared/playwright/checks/issues/paid-member-refused-restricted-galleys/walk.js`

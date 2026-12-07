@@ -4,13 +4,13 @@
 - **Effort** small
 - **Kind** intention gap
 - **Affects**
-  - main: OJS (a press's authors never see the "Author Response" card, a separate fault, [pkp-e2e#817](https://github.com/jardakotesovec/pkp-e2e/issues/817))
+  - main: OJS (a press's authors never see the "Author Response" card, a separate fault, [pkp-e2e#817](https://github.com/pkp/e2e/issues/817))
   - 3.5: none (read in the code, not walked; no author response feature)
   - 3.4: none (read in the code, not walked; the same)
   - 3.3: none (read in the code, not walked; the same)
 - **Introduced** `pkp/pkp-lib#12207` and `pkp/ui-library#767` for `pkp/pkp-lib#12048` · [3dff6a7b6e](https://github.com/pkp/pkp-lib/commit/3dff6a7b6e1a51e40849562ee24a5a16b3824be4), [8d29739f](https://github.com/pkp/ui-library/commit/8d29739f60c4f2fd21417a8c68f74e42efed8cbf) · 2026-01-23 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-11-12)
-- **Tracked in** spec U30 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a7)
+- **Tracked in** spec U30 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a7)
 - **Checked** 2026-11-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach:
 - A press's Request Revisions emails, External and Internal Review
   (`RequestRevisionsInternal` extends `RequestRevisions`), carry the same
   button. A press's authors see no card at all today
-  ([pkp-e2e#817](https://github.com/jardakotesovec/pkp-e2e/issues/817));
+  ([pkp-e2e#817](https://github.com/pkp/e2e/issues/817));
   once they do, they meet this fault too (read in the code, not walked).
 - "Resubmit for Review" sends `DecisionResubmitNotifyAuthor`, which
   carries no button and shows no card, so it is not affected (walked).
@@ -159,7 +159,7 @@ Record the invitation where the email is sent. In
 gone, set `isAuthorResponseRequested` on the decision's round, the way
 `PKPReviewController::requestAuthorResponse()` does after its own email.
 An excerpt of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/fix.diff),
 which also adds the `use PKP\db\DAORegistry;` and
 `use PKP\submission\reviewRound\ReviewRoundDAO;` imports:
 
@@ -205,7 +205,7 @@ button, still leaves its round without a card, with the fix in and out.
 - No data repair: the feature is new on `main`, and 3.5 decision emails
   carry no button.
 - With a status cell that reads the flag (proposed in
-  [pkp-e2e#811](https://github.com/jardakotesovec/pkp-e2e/issues/811)), the
+  [pkp-e2e#811](https://github.com/pkp/e2e/issues/811)), the
   editors' "Author Response" table would read "Response requested"
   after "Request Revisions", which is accurate, since the email asked.
 - `pkp/ui-library#1023` (open) disables "Request Response" once a
@@ -226,9 +226,9 @@ Small: one write in one shared class, and a test.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-gone-after-revisions-upload/lib.js),
   on an install reset to PKP's default test dataset (pkp/datasets
   cfd54311, 2026-11-09, PostgreSQL):
   `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`, then

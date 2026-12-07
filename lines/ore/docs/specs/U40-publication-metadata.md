@@ -2385,7 +2385,7 @@ Continue answered 400 and the dialog "Error An unexpected error has
 occurred. Please reload the page and try again." appeared while the
 rail moved to Contributors; with the summary filled, Details saved and
 the Review step flagged the lost Title "This field is required."
-Issue report: [pkp-e2e#323](https://github.com/jardakotesovec/pkp-e2e/issues/323) (docs/issues/U21-A20-plain-summary-required-refuses-other-saves.md).
+Issue report: [pkp-e2e#323](https://github.com/pkp/e2e/issues/323) (docs/issues/U21-A20-plain-summary-required-refuses-other-saves.md).
 
 <a id="fn-f-a2"></a>
 **f-a2 — A2 evidence.** `Repo::submission()->resetPermissions()` calls
@@ -2402,7 +2402,7 @@ showed Copyright Year "1970" on OJS and OPS, "2026" on OMP, with holder
 Override. OJS reset again at "Use the issue's publication date": the
 unpublished item and the scheduled item "2026", the article published
 in the 2025 issue "2025".
-Issue report: [pkp-e2e#807](https://github.com/jardakotesovec/pkp-e2e/issues/807) ([docs/issues/U40-A2-reset-permissions-copyright-year-1970.md](../../../../docs/issues/U40-A2-reset-permissions-copyright-year-1970.md)).
+Issue report: [pkp-e2e#807](https://github.com/pkp/e2e/issues/807) ([docs/issues/U40-A2-reset-permissions-copyright-year-1970.md](../../../../docs/issues/U40-A2-reset-permissions-copyright-year-1970.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3 — A3 evidence.** `resetPermissions()` iterates
@@ -2498,7 +2498,7 @@ click and only re-enabled by the form's response, which a dismissed
 after Cancel (dialog dismissed) no request went to `resetPermissions`,
 no toast appeared, the item's Permissions & Disclosure was unchanged,
 and the button was still greyed two seconds later; a reload restored it.
-Issue report: [pkp-e2e#808](https://github.com/jardakotesovec/pkp-e2e/issues/808) ([docs/issues/U40-A13-reset-permissions-button-greyed-after-cancel.md](../../../../docs/issues/U40-A13-reset-permissions-button-greyed-after-cancel.md)).
+Issue report: [pkp-e2e#808](https://github.com/pkp/e2e/issues/808) ([docs/issues/U40-A13-reset-permissions-button-greyed-after-cancel.md](../../../../docs/issues/U40-A13-reset-permissions-button-greyed-after-cancel.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14 — A14 evidence.** `ChangeSubmissionLanguageMetadataForm` takes
@@ -2558,7 +2558,7 @@ the Title empty and Confirm was refused with "This field is required."
 completed" on Title after the accepted Confirm showed while the
 publication held a title in both languages, so that counter is not a
 sign of an empty title.
-Issue report: [pkp-e2e#810](https://github.com/jardakotesovec/pkp-e2e/issues/810) ([docs/issues/U40-A15-language-panel-early-pick-keeps-old-title.md](../../../../docs/issues/U40-A15-language-panel-early-pick-keeps-old-title.md)).
+Issue report: [pkp-e2e#810](https://github.com/pkp/e2e/issues/810) ([docs/issues/U40-A15-language-panel-early-pick-keeps-old-title.md](../../../../docs/issues/U40-A15-language-panel-early-pick-keeps-old-title.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17 — A17 evidence.** Live-probed 2026-09-09 (OJS, OMP and OPS, the
@@ -2606,7 +2606,7 @@ administrator with the manager role kept: 200, the panel closed, the
 language changed, on all three apps. The assistant half is a code
 reading of the route group; a permitted Copyeditor's Confirm was never
 driven (fn-i's 2026-08-28 Confirm was the manager's).
-Issue report: [pkp-e2e#814](https://github.com/jardakotesovec/pkp-e2e/issues/814) ([docs/issues/U40-A19-change-language-offered-then-refused.md](../../../../docs/issues/U40-A19-change-language-offered-then-refused.md)).
+Issue report: [pkp-e2e#814](https://github.com/pkp/e2e/issues/814) ([docs/issues/U40-A19-change-language-offered-then-refused.md](../../../../docs/issues/U40-A19-change-language-offered-then-refused.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20 — A20 evidence.** fn-g: `PKPPublicationLicenseForm` builds the
@@ -2767,7 +2767,7 @@ branch (fn-l). Live-probed 2026-08-28 (control press, License Terms
 "Terms-only paragraph omp." and no license): block `<h2 class="label">
 License </h2> <a href=""> License </a> <p>Terms-only paragraph omp.</p>`;
 the journal and the server rendered heading + paragraph only.
-Issue report: [pkp-e2e#798](https://github.com/jardakotesovec/pkp-e2e/issues/798) ([docs/issues/U40-OMP5-book-page-license-link-no-address.md](../../../../docs/issues/U40-OMP5-book-page-license-link-no-address.md)).
+Issue report: [pkp-e2e#798](https://github.com/pkp/e2e/issues/798) ([docs/issues/U40-OMP5-book-page-license-link-no-address.md](../../../../docs/issues/U40-OMP5-book-page-license-link-no-address.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1 — OPS1 evidence.** fn-b: `ops/registry/userGroups.xml` author
@@ -2821,7 +2821,7 @@ sur le contenu publié." on all three apps. In French, leaving the page
 with an unsaved License URL asked nothing and the change was gone on
 return and after reload, on all three apps (Rule 10). No request
 failed and no script error was logged.
-Issue report: [pkp-e2e#548](https://github.com/jardakotesovec/pkp-e2e/issues/548) ([docs/issues/U49-A10-ops-french-date-posted-raw-key.md](../../../../docs/issues/U49-A10-ops-french-date-posted-raw-key.md)), shared with U49 A10 and U24 A11: the same empty texts in OPS's French file.
+Issue report: [pkp-e2e#548](https://github.com/pkp/e2e/issues/548) ([docs/issues/U49-A10-ops-french-date-posted-raw-key.md](../../../../docs/issues/U49-A10-ops-french-date-posted-raw-key.md)), shared with U49 A10 and U24 A11: the same empty texts in OPS's French file.
 
 ## Reference — entry points & surfaces
 

@@ -10,7 +10,7 @@
   - 3.3: none (code; the reason is filled in)
 - **Introduced** `pkp/pkp-lib#9176` for `pkp/pkp-lib#7698` · [71e79e31e3](https://github.com/pkp/pkp-lib/commit/71e79e31e3d5c827e4bfa2443bbe81e5ec4c1dba) · 2023-10-13 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U03 [A27](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a27)
+- **Tracked in** spec U03 [A27](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a27)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,7 +123,7 @@ Reach:
 
 Pass the decoder's message, as 3.4 did, in
 `DecodeApiTokenWithValidation::handle()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-token-undecodable-error-unfilled/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-token-undecodable-error-unfilled/fix.diff)):
 
 ```diff
                  return response()->json([
@@ -155,7 +155,7 @@ signature, a deleted key) were the same with the fix in and out.
   `locale/{da,nb_NO}/api.po` (fixed through PKP's translation platform).
 - Backport: the same one-line change on `stable-3_5_0`, as its own
   patch
-  ([fix-3_5.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-token-undecodable-error-unfilled/fix-3_5.diff)).
+  ([fix-3_5.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-token-undecodable-error-unfilled/fix-3_5.diff)).
   `fix.diff` does not apply there: on `main` the branch also writes an
   `AuditLog::log()` line
   ([8a586abc5a](https://github.com/pkp/pkp-lib/commit/8a586abc5a76e9b29d14312deb6ce535fbb526cf),
@@ -171,7 +171,7 @@ Small: one argument in one middleware, with a test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/api-token-undecodable-error-unfilled/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-token-undecodable-error-unfilled/walk.js)
+  [`shared/playwright/checks/issues/api-token-undecodable-error-unfilled/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-token-undecodable-error-unfilled/walk.js)
   (helpers in `lib.js` beside it). On a dataset fleet freshly reset to
   the default dataset: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node
   bin/probe.js <ojs|omp|ops|all> shared/playwright/checks/issues/api-token-undecodable-error-unfilled/walk.js

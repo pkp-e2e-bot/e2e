@@ -10,7 +10,7 @@
   - 3.3: none (code; DOIs still come from the DOI plugin there)
 - **Introduced** `pkp/ops` branch `i7014_dois` (no PR) for `pkp/pkp-lib#7014` · [baf9653198](https://github.com/pkp/ops/commit/baf9653198b503cb3c53346443e9ae4f90da8cff) · 2022-01-10 · Erik Hanson (ewhanson)
 - **Upstream** `pkp/pkp-lib#13775` (open), the team's copy of this issue (2026-11-10). Before it: none found (2026-10-01)
-- **Tracked in** spec U13 [OPS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops6)
+- **Tracked in** spec U13 [OPS6](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops6)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Read the current version's `doiObject` in the summary. The preprint
 page made the same change in baf9653198, and OJS's `issue_toc.tpl` reads
 an issue's DOI the same way. The replacement block, in full (the version
 to apply is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-summary-doi-never-shown/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-summary-doi-never-shown/fix.diff),
 which also re-indents the `div.doi` block one level):
 
 ```diff
@@ -223,7 +223,7 @@ Small: one block in one OPS template, tried, with no data to repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/preprint-summary-doi-never-shown/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-summary-doi-never-shown/walk.js)
+  [`shared/playwright/checks/issues/preprint-summary-doi-never-shown/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-summary-doi-never-shown/walk.js)
   takes the Steps on OPS. It also reads the neighbour preprint 15 on
   "Archives" and the home page's "Latest preprints". Run it on an
   install freshly loaded from the default dataset:

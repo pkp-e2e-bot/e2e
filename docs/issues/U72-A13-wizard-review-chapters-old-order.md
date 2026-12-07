@@ -10,7 +10,7 @@
   - 3.3: none (code; no Review step)
 - **Introduced** `pkp/omp#1259`, `pkp/ops#411` and `pkp/ui-library#241` for `pkp/pkp-lib#7191` · [a46e881a3a](https://github.com/pkp/omp/commit/a46e881a3a94b8c663d67af9227d27b73e178347), [8fd2c6d834](https://github.com/pkp/ops/commit/8fd2c6d8341aef30ca36115520f399af1e45494e), [467034aa](https://github.com/pkp/ui-library/commit/467034aa4171bca0c46fa9e0e4b8b8dcdaa7cee2) · 2022-10-19 (ui-library 2022-10-31) · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U72 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a13) · spec U21 [OPS11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#ops11)
+- **Tracked in** spec U72 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a13) · spec U21 [OPS11](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops11)
 - **Checked** 2026-10-19 (OMP), 2026-10-21 (OPS), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -57,7 +57,7 @@ posted with it.
   order; the reload loses nothing already saved. On a preprint server
   on `main` there is none: the reloaded "Files" panel lists no galleys
   at all, a separate fault
-  ([U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md)).
+  ([U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md](https://github.com/pkp/e2e/blob/main/docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md)).
   An author who trusts the panel may order the list again, or ask the
   press or server to fix an order that is already right.
 
@@ -206,7 +206,7 @@ Have the chapter grid announce the new order when it saves one, and
 have the wizard page take it. In OMP's `ChapterGridHandler`, override
 `saveSequence()` to send the chapters in stored order with a global
 event; in ui-library's `SubmissionWizardPageOMP.vue`, replace `chapters`
-with them ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/fix.diff)):
+with them ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/fix.diff)):
 
 ```diff
 +    public function saveSequence($args, $request)
@@ -240,7 +240,7 @@ way.
 
 The galleys take the same change, in OPS's `PreprintGalleyGridHandler`
 and ui-library's `SubmissionWizardPageOPS.vue`
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/fix-ops.diff)):
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/fix-ops.diff)):
 
 ```diff
 +    public function saveSequence($args, $request)
@@ -310,8 +310,8 @@ ui-library submodule bump in each app, plus the end-to-end checks.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-review-chapters-old-order/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets `eaf024c5`, 2026-10-18, PostgreSQL):
   `node bin/probe.js omp shared/playwright/checks/issues/wizard-review-chapters-old-order/walk.js`.
@@ -334,8 +334,8 @@ ui-library submodule bump in each app, plus the end-to-end checks.
   Barrow are the book's third and second contributors). Some other
   author drags meet a separate fault, where "Done" leaves an author's
   place in the chapter unsaved
-  ([U72 A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a7),
-  [its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U72-A7-chapter-author-order-change-lost.md)).
+  ([U72 A7](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a7),
+  [its report](https://github.com/pkp/e2e/blob/main/docs/issues/U72-A7-chapter-author-order-change-lost.md)).
 - Way round: what a reload keeps was read in ui-library's
   `SubmissionWizardPage.vue` (`currentStepIndex` watcher calling
   `addAutosaves()`) and `mixins/autosave.js`; the walk's reload had no

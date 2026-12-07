@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the list opens, nothing is added)
 - **Introduced** `pkp/ui-library#88` for `pkp/pkp-lib#5865` · [d0ffc05ab4](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U40 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a23)
+- **Tracked in** spec U40 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a23)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -214,7 +214,7 @@ field when they run, in `FieldControlledVocab.vue`.
 empty, and its filter drops the `!this.inputValue ||` condition;
 `loadSuggestions()` sends no lookup when the field is empty by the time
 it fires.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/term-field-emptied-reopens-suggestions/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/term-field-emptied-reopens-suggestions/fix.diff)
 is written against the app root (`lib/ui-library/src/…`); in a
 pkp/ui-library checkout apply it with `patch -p3`.
 
@@ -301,7 +301,7 @@ Small: a few lines in one component, and one test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/term-field-emptied-reopens-suggestions/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/term-field-emptied-reopens-suggestions/walk.js)
   with its `lib.js`, run on an install freshly reset to the default
   dataset (pkp/datasets f1926a14, 2026-12-02, PostgreSQL):
   `[MODE=walk|leave|nb] node bin/probe.js all shared/playwright/checks/issues/term-field-emptied-reopens-suggestions/walk.js`.

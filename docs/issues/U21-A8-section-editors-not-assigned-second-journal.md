@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12221` for `pkp/pkp-lib#12197` · [8a9c145806](https://github.com/pkp/pkp-lib/commit/8a9c14580699690fc2ba5b23e9fd5bcf02fb2b32) · 2026-01-26 · Hafsa-Naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a8), spec U16 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a13)
+- **Tracked in** spec U21 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a8), spec U16 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a13)
 - **Checked** 2026-10-01 (sections) and 2026-10-02 (categories), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -43,7 +43,7 @@ the same setup works, which hides the fault from a quick check.
   journal or press, and of a section on a preprint server, on every one
   of them but the first created on the install. (A preprint server's
   category offers no one to tick at all:
-  [U16 OPS1's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U16-OPS1-preprint-category-offers-no-moderator.md).)
+  [U16 OPS1's report](https://github.com/pkp/e2e/blob/main/docs/issues/U16-OPS1-preprint-category-offers-no-moderator.md).)
 - **Way round**: the managers get "A new submission needs an editor to be
   assigned" (an email and a task), and one of them assigns the editor from
   the submission's "Participants" › "Assign".
@@ -227,7 +227,7 @@ Reach:
 
 Key the collection by id where it is built, as the masthead fix did
 (`Repository::getSortedMastheadUserGroups()` ends in `->keyBy('id')`).
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editors-not-assigned-second-journal/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editors-not-assigned-second-journal/fix.diff):
 
 ```diff
          $userGroups = UserGroup::query()
@@ -286,13 +286,13 @@ Medium: one line of code, and a new test fixture.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editors-not-assigned-second-journal/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editors-not-assigned-second-journal/walk.js),
   with its helpers in `lib.js` beside it; the negative control is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-editors-not-assigned-second-journal/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-editors-not-assigned-second-journal/neighbour.js).
   On an install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/section-editors-not-assigned-second-journal/walk.js`
 - The "Category" group (steps 11 to 16) is taken by
-  [category-editors-not-assigned/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-editors-not-assigned/walk.js)
+  [category-editors-not-assigned/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-editors-not-assigned/walk.js)
   (`WALK=a13`, the default on OJS and OMP), on OJS and OMP `main` and
   `stable-3_5_0`, 2026-10-02, datasets pkp/datasets e8dafbc: OJS `main`
   b84f8e2e44 (lib/pkp ddd8ab243a), OMP `main` 3b0ecf794c (lib/pkp

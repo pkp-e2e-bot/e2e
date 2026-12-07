@@ -10,7 +10,7 @@
   - 3.3: OJS (code; every issue, published or not, is renumbered at each save)
 - **Introduced** no PR (the commit that added issue ordering) · [ce506bccbe](https://github.com/pkp/ojs/commit/ce506bccbe6e1a2161131d82b205ae433922d5f1) · 2006-12-22 · Alec Smecher (asmecher); with no PR · [1ec7e15456](https://github.com/pkp/ojs/commit/1ec7e154563dcad0f95524f6514b464dbae8b524) · 2016-11-02 · committed as "PKP" (the OJS 3 "Order" grid, `pkp/pkp-lib#1951`)
 - **Upstream** none found (2026-11-17)
-- **Tracked in** U50 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a23) · ci-triage row C-U50-1
+- **Tracked in** U50 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a23) · ci-triage row C-U50-1
 - **Checked** 2026-11-17, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ current issue came with `1ec7e15456` (2016), the OJS 3 "Order" grid
 ## Proposed fix
 
 A proposal for the team, in two OJS files
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/back-issues-new-issue-on-top-mysql/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/back-issues-new-issue-on-top-mysql/fix.diff)):
 
 - `BackIssueGridHandler::saveSequence()`: after the grid's own save,
   call `resequenceCustomIssueOrders()`, so "Done" leaves every published
@@ -263,7 +263,7 @@ install of one database or the other, which the team must choose.
   all three modes; MariaDB 10.11.19 the new issue unfixed, and every
   mode with the fix. PHP 8.2 and PostgreSQL 16 not walked. The daily CI
   run over PHP and database combinations,
-  [43340246182](https://github.com/jardakotesovec/pkp-e2e/actions/runs/43340246182)
+  [43340246182](https://github.com/pkp/e2e/actions/runs/43340246182)
   (OJS `3c99722dc8`), fails the suite's issues S5 the same way on PHP
   8.2 with MySQL 8.0, PHP 8.2 with MariaDB 10.11 and PHP 8.3 with MySQL
   8.0.

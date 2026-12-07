@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Resend Review Request")
 - **Introduced** `pkp/pkp-lib#8242` for `pkp/pkp-lib#4789` · [79daa420](https://github.com/pkp/pkp-lib/commit/79daa4200a7d8e49ddc9060bb74d771b07b9d580) · 2022-09-08 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a2)
+- **Tracked in** spec U27 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ Reach:
 ## Proposed fix
 
 Read the response deadline
-([fix-a2.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/fix-a2.diff)):
+([fix-a2.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/fix-a2.diff)):
 
 ```diff
  						title: t('editor.review.ReviewerResendRequest'),
@@ -149,7 +149,7 @@ Read the response deadline
 This copies the "Request Sent" branch's date, `dateResponseDue`. That
 branch prints no date on screen itself today, because it passes the
 line as `message`, which is not a prop the cell component takes
-([its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A7-request-sent-row-no-response-due.md)).
+([its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A7-request-sent-row-no-response-due.md)).
 The two one-line fixes sit in the same switch and are best landed
 together.
 
@@ -182,9 +182,9 @@ Small: one property name in one ui-library line.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/lib.js)),
   shared with the "Request Sent" report:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp
   shared/playwright/checks/issues/unanswered-reviewer-row-response-due-line/walk.js`.

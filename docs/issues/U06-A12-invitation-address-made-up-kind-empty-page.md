@@ -11,7 +11,7 @@
   - 3.3: none (code; no invitation pages)
 - **Introduced** `pkp/pkp-lib#11266` for `pkp/pkp-lib#11118` · [92c8eb3bdd](https://github.com/pkp/pkp-lib/commit/92c8eb3bdd0feedc0a84d7c4cdfebcf585e875ee) (3.5), [8b428c8dee](https://github.com/pkp/pkp-lib/commit/8b428c8deed3d59cb58a908e2091a62e7c7e4d71) (main) · 2025-04-11 · Ipula Indeewara (ipula)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U06 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a12)
+- **Tracked in** spec U06 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a12)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,11 +149,11 @@ unknown type and for a type with no wizard, in `create()` and in `edit()`.
 The handler already answers not-found for its other bad addresses. Give
 `InvitationFactory` a small `hasType()` so the handler can ask, rather
 than catch a plain `Exception`
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/fix-ojs.diff)).
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/fix-ojs.diff)).
 OMP and OPS `main` pin an older pkp-lib whose `edit()` lacks the
 journal check, so their copies of the same change
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/fix-ops.diff))
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/fix-ops.diff))
 are cut against that file:
 
 ```diff
@@ -221,7 +221,7 @@ change.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-address-made-up-kind-empty-page/walk.js)
   takes steps 1–5 on OJS, OMP and OPS, on an install freshly loaded from
   the default dataset, and reads each typed address's HTTP status, page
   text and the server log lines written during the request (with

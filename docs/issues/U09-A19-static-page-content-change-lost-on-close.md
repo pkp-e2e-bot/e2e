@@ -10,11 +10,11 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [3f5f8361f0](https://github.com/pkp/pkp-lib/commit/3f5f8361f0f23efdc8137696d98fb2fef8e2a92e) (2014-12-10)
 - **Upstream** none found (2026-10-12)
-- **Tracked in** spec U09 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a19),
-  spec U50 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a16),
-  spec U28 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a15),
-  spec U03 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a19),
-  spec U27 [A43](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a43)
+- **Tracked in** spec U09 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a19),
+  spec U50 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a16),
+  spec U28 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a15),
+  spec U03 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a19),
+  spec U27 [A43](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a43)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -437,7 +437,7 @@ reviewer is picked, make that text the editor's starting point:
 ```
 
 The diff against the app root is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/fix.diff).
 The first change sits in the shared handler that owns change tracking,
 so all four places in the Cause see the change.
 
@@ -535,22 +535,22 @@ Small: a few lines in two scripts of one repo, and a test.
   `node bin/try-fix.js apply shared/playwright/checks/issues/static-page-content-change-lost-on-close/fix.diff ojs omp ops`.
   A mode named `neighbour` holds the script's checks that untouched and
   saved forms ask nothing.
-  - Steps 1–12: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/walk.js); the helpers of this folder are
-    in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/lib.js).
-  - Steps 13–18 and their control: [block.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/block.js), with a
+  - Steps 1–12: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/walk.js); the helpers of this folder are
+    in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/lib.js).
+  - Steps 13–18 and their control: [block.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/block.js), with a
     `neighbour` mode.
   - Steps 19–20, with the untouched and saved static page windows:
-    [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/neighbour.js) (OJS, OMP).
-  - Steps 21–26: [review.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/review.js) (OJS, OMP); its `escape`
+    [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/neighbour.js) (OJS, OMP).
+  - Steps 21–26: [review.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/review.js) (OJS, OMP); its `escape`
     mode is Escape on "Unassign Reviewer" (OJS). The untouched reviewer
-    windows: [untouched.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/untouched.js) (OJS).
-  - Steps 27–33: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-description-tab-switch-no-question/walk.js) in its own folder, with a
+    windows: [untouched.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-content-change-lost-on-close/untouched.js) (OJS).
+  - Steps 27–33: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-description-tab-switch-no-question/walk.js) in its own folder, with a
     `neighbour` mode (OJS).
-  - Steps 34–46: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/free-form-review-leaving-loses-text-unasked/walk.js) in its own folder, with a
+  - Steps 34–46: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/free-form-review-leaving-loses-text-unasked/walk.js) in its own folder, with a
     `neighbour` mode; the review on OJS and OMP, the Profile page on
     all three apps.
   - "Add Reviewer" and "Notify", and Escape and a click beside the
-    static page window: [reach.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/free-form-review-leaving-loses-text-unasked/reach.js) (OJS); its part `a3`
+    static page window: [reach.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/free-form-review-leaving-loses-text-unasked/reach.js) (OJS); its part `a3`
     is the arrow keys in the "Add Reviewer" message.
 - How the scripts differ from a person. They press each panel's
   "Close" by its name, which is the back arrow. Before a step leaves

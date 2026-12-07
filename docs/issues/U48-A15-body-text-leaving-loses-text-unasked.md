@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Body Text" page)
 - **Introduced** `pkp/ui-library#799` · [1e9b0896](https://github.com/pkp/ui-library/commit/1e9b089664eb22bd4572cef20705488ed598a782) · 2026-02-11 · Frederik Eichler (frederik)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a15)
+- **Tracked in** spec U48 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a15)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -50,7 +50,7 @@ the page.
 Preconditions: PKP's default test dataset for OJS `main`, freshly
 loaded. The version of submission 5 has never had its Body Text saved,
 so "Unsaved Changes" already shows when the page opens (a fault of its
-own, [U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)).
+own, [U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)).
 
 1. Sign in as `dbarnes`.
 2. Open submission 5, "Genetic transformation of forest trees" (in
@@ -120,7 +120,7 @@ Reach:
 Give the workflow store the guard the page already calls, ask it before
 a side-menu click is followed, and add the shared leave and close
 question to the page
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-leaving-loses-text-unasked/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-leaving-loses-text-unasked/fix.diff)):
 
 - `useSideMenu()` takes an optional `canNavigate(item)` and returns
   early from an item's `command` when it answers false;
@@ -173,7 +173,7 @@ wrongly on (first point below).
 **What goes with it:**
 
 - A never-saved Body Text opens with `isDirty` already true
-  ([U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)), so with
+  ([U48-A14-body-text-opens-with-unsaved-changes.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)), so with
   this fix alone, leaving an untouched never-saved page would ask too.
   That fix should land first or together.
 - `pkp/ui-library#979` (open) moves the editor into a `BodyTextEditor`
@@ -196,9 +196,9 @@ ui-library.
 ## Evidence
 
 - Kept script:
-  [shared/playwright/checks/issues/body-text-leaving-loses-text-unasked/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-leaving-loses-text-unasked/walk.js)
+  [shared/playwright/checks/issues/body-text-leaving-loses-text-unasked/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-leaving-loses-text-unasked/walk.js)
   (helpers in
-  [body-text-opens-with-unsaved-changes/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/lib.js)),
+  [body-text-opens-with-unsaved-changes/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/body-text-opens-with-unsaved-changes/lib.js)),
   run on a freshly loaded dataset with
   `node bin/probe.js ojs shared/playwright/checks/issues/body-text-leaving-loses-text-unasked/walk.js`
   (`MODE=nb` runs the control, `MODE=cv` the "Create New Version"

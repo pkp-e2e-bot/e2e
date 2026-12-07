@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#5669` for `pkp/pkp-lib#3698` · [cb97145b09](https://github.com/pkp/pkp-lib/commit/cb97145b09ac2b91ca342ddfa39a93b874f59be7) · 2020-03-31 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U28 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U28-reviewers-review.md#a4)
+- **Tracked in** spec U28 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -183,7 +183,7 @@ Reach:
 ## Proposed fix
 
 When a box arrives empty, remove the text saved for it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-review-text-kept-after-save/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-review-text-kept-after-save/fix.diff),
 two files in pkp-lib). `saveReviewForm()` becomes:
 
 ```php
@@ -272,9 +272,9 @@ Small: one form method and one short repository method in pkp-lib.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-review-text-kept-after-save/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-review-text-kept-after-save/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-review-text-kept-after-save/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-review-text-kept-after-save/lib.js).
   It takes the Steps on an install loaded from the default dataset
   (pkp/datasets e8dafbc, 2026-10-02; PostgreSQL) and records, per
   step, what each box shows, what the form posted, the answer, the

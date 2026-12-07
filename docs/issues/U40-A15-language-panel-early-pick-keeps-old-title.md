@@ -10,7 +10,7 @@
   - 3.3: none (code; no Change Submission Language panel)
 - **Introduced** `pkp/ui-library#280` for `pkp/pkp-lib#5502` · [7bd6e9d60e](https://github.com/pkp/ui-library/commit/7bd6e9d60e46992a1fa84e42cce0bf5aa77ee696) · 2024-09-25 · jyhein (jyhein)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U40 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a15)
+- **Tracked in** spec U40 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a15)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ Reach:
 Show the form only once the publication has arrived, with a spinner
 while either request is pending, and keep it hidden when the publication
 request fails
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-panel-early-pick-keeps-old-title/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-panel-early-pick-keeps-old-title/fix.diff),
 against each app's `lib/ui-library` on `main`). In the store:
 
 ```diff
@@ -260,9 +260,9 @@ spinner, with a unit test.
 ## Evidence
 
 - Walk script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-panel-early-pick-keeps-old-title/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-panel-early-pick-keeps-old-title/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-panel-early-pick-keeps-old-title/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-panel-early-pick-keeps-old-title/lib.js)),
   run with
   `node bin/probe.js all shared/playwright/checks/issues/language-panel-early-pick-keeps-old-title/walk.js`
   on installs freshly loaded from the default dataset (pkp/datasets
@@ -294,7 +294,7 @@ spinner, with a unit test.
 - Keys typed into the Title box right after a pick are lost while its
   rich-text editor starts: the editor's own start-up, not this cause;
   walked on 2026-10-07 on a slow link and registered as its own entry,
-  spec U40 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a22).
+  spec U40 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a22).
 - Tips: `main` OJS ff004d0973 (lib/pkp 987776cd04, lib/ui-library
   64d67363), OMP 3b0ecf794 and OPS c8af945bb7 (lib/pkp 3dc90c81a6,
   lib/ui-library 280f98c5); `stable-3_5_0` OJS c1cee76b95 (lib/pkp

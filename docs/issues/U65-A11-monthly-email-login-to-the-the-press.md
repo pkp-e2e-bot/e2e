@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** OMP: `pkp/omp#732` for `pkp/pkp-lib#4844` · [3935ac1](https://github.com/pkp/omp/commit/3935ac1c7743d1d96521d780522bc0e2adcc5da4) · 2019-12-11 · Nate Wright (NateWr). OPS: the same text from OJS's `pkp/ojs#2546` (same issue) · [abc9d89](https://github.com/pkp/ops/commit/abc9d8930f5448551cc544558c845efa2c39d341) · 2019-12-05 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U65 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a11)
+- **Tracked in** U65 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a11)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,9 +136,9 @@ Reach:
 ## Proposed fix
 
 Correct the sentence in the two English locale strings.
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/fix-omp.diff)
 and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/fix-ops.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/fix-ops.diff),
 against each app's root. OMP:
 
 ```diff
@@ -172,9 +172,9 @@ Expected in the template and in the received email.
 **What goes with it**
 
 - Optional, a repair of the stored copies on upgrade:
-  [stored-copy-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/stored-copy-omp.diff)
+  [stored-copy-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/stored-copy-omp.diff)
   and
-  [stored-copy-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/stored-copy-ops.diff)
+  [stored-copy-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/stored-copy-ops.diff)
   add one `replace()` line to each app's
   `APP\migration\upgrade\v3_5_0\I13128_FixEmailUrlLinks::up()`, which
   already corrects mistakes in the shipped email texts:
@@ -209,9 +209,9 @@ would make it medium.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/monthly-email-login-to-the-the-press/walk.js)
   (it opens "Manage Emails" with the `openManageEmails()` of
-  [the U06 OPS1 report's lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/lib.js)),
+  [the U06 OPS1 report's lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-emails-list-misses-sent-emails/lib.js)),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all

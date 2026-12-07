@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks, no task and discussion templates)
 - **Introduced** `pkp/ui-library#723` for `pkp/pkp-lib#11826` · [7632260c](https://github.com/pkp/ui-library/commit/7632260c3d213451e73c322dc5aef3cd7ef9ab7b) · 2025-10-27 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U37 [A32](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a32)
+- **Tracked in** spec U37 [A32](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a32)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -189,7 +189,7 @@ Reach:
 
 Name each box for its row and its column through `aria-labelledby`, as
 the task rows' cells already try to
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-boxes-screen-reader-shared-names/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-boxes-screen-reader-shared-names/fix.diff),
 four ui-library files):
 
 ```diff
@@ -291,7 +291,7 @@ choice.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-boxes-screen-reader-shared-names/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-boxes-screen-reader-shared-names/walk.js)
   takes the Steps. It reads each box's name in Chromium's accessibility
   tree (Playwright's aria snapshot of the cell) and, per id of its
   `aria-labelledby`, the text of the element the id points at. With

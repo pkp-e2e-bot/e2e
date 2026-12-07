@@ -2958,7 +2958,7 @@ submissions", …); "Assigned to me" opened
 `dashboard/editorial?currentViewId=assigned-to-me`. The name carried no
 number in a wide window, and "Dashboard" none in the narrow "Open Menu"
 list, where the Journal Manager and the Author showed theirs (Rule 19b).
-Issue report: [docs/issues/U08-A2-section-editor-dashboard-opens-profile.md](../issues/U08-A2-section-editor-dashboard-opens-profile.md), filed as [pkp-e2e#634](https://github.com/jardakotesovec/pkp-e2e/issues/634).
+Issue report: [docs/issues/U08-A2-section-editor-dashboard-opens-profile.md](../issues/U08-A2-section-editor-dashboard-opens-profile.md), filed as [pkp-e2e#634](https://github.com/pkp/e2e/issues/634).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Note w. The heading is `{translate key=$pageTitle}` with no
@@ -2967,7 +2967,7 @@ Issue report: [docs/issues/U08-A2-section-editor-dashboard-opens-profile.md](../
 Knowledge Press", "| Public Knowledge Preprint Server"), and was empty
 at the site's address; the page body's only link was the breadcrumb's
 "Home".
-Issue report: [docs/issues/U08-A3-access-denied-page-no-heading.md](../issues/U08-A3-access-denied-page-no-heading.md), filed as [pkp-e2e#631](https://github.com/jardakotesovec/pkp-e2e/issues/631).
+Issue report: [docs/issues/U08-A3-access-denied-page-no-heading.md](../issues/U08-A3-access-denied-page-no-heading.md), filed as [pkp-e2e#631](https://github.com/pkp/e2e/issues/631).
 
 <a id="fn-f-a5"></a>
 **f-a5** — `getMenuItemTypes()` gives `NMI_TYPE_ABOUT` a
@@ -2991,7 +2991,7 @@ Live-probed 2026-09-23 (all three apps): both notices as quoted;
 Settings › Workflow › "Submission" holds "Disable Submissions", "Author
 Guidance", "Metadata", "Components", "Contributor Roles" and no privacy
 statement, and the side menu's "Settings" has no "Contact".
-Issue report: [docs/issues/U08-A6-A13-menu-notices-wrong-settings-places.md](../issues/U08-A6-A13-menu-notices-wrong-settings-places.md), filed as [pkp-e2e#637](https://github.com/jardakotesovec/pkp-e2e/issues/637).
+Issue report: [docs/issues/U08-A6-A13-menu-notices-wrong-settings-places.md](../issues/U08-A6-A13-menu-notices-wrong-settings-places.md), filed as [pkp-e2e#637](https://github.com/pkp/e2e/issues/637).
 
 <a id="fn-f-a7"></a>
 **f-a7** — `header.tpl` `<button class="pkp_site_nav_toggle"><span>Open
@@ -3001,7 +3001,7 @@ the template's current layout. Live-probed 2026-09-23 (all three apps):
 journals, one given French on the Languages tab on screen; "Search",
 the skip links and the footer logo's text in French there; the site's
 French home page read "S'inscrire", "Se connecter".
-Issue report: [docs/issues/U08-A7-open-menu-button-always-english.md](../issues/U08-A7-open-menu-button-always-english.md), filed as [pkp-e2e#642](https://github.com/jardakotesovec/pkp-e2e/issues/642).
+Issue report: [docs/issues/U08-A7-open-menu-button-always-english.md](../issues/U08-A7-open-menu-button-always-english.md), filed as [pkp-e2e#642](https://github.com/pkp/e2e/issues/642).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note k. The legacy menu form it replaced
@@ -3023,12 +3023,12 @@ listed "primary navigation menu" and "Primary Navigation Menu".
 **f-a12** — `NavigationMenuItemsFormHandler.js::setType()` replaces the
 line only when the chosen value has a description, and "Choose a
 type..." has none, so the last text stays. Live-probed 2026-09-23 (td2), all three apps.
-Issue report: [docs/issues/U08-A12-item-type-description-kept.md](../issues/U08-A12-item-type-description-kept.md), filed as [pkp-e2e#643](https://github.com/jardakotesovec/pkp-e2e/issues/643).
+Issue report: [docs/issues/U08-A12-item-type-description-kept.md](../issues/U08-A12-item-type-description-kept.md), filed as [pkp-e2e#643](https://github.com/pkp/e2e/issues/643).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Note m. Live-probed 2026-09-23 (td8 and the item types
 drive), OMP and OPS, OJS the control.
-Issue report: [docs/issues/U08-A6-A13-menu-notices-wrong-settings-places.md](../issues/U08-A6-A13-menu-notices-wrong-settings-places.md), filed as [pkp-e2e#637](https://github.com/jardakotesovec/pkp-e2e/issues/637).
+Issue report: [docs/issues/U08-A6-A13-menu-notices-wrong-settings-places.md](../issues/U08-A6-A13-menu-notices-wrong-settings-places.md), filed as [pkp-e2e#637](https://github.com/pkp/e2e/issues/637).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Live-probed 2026-09-23 (td9), all three apps: the site's
@@ -3037,13 +3037,13 @@ Issue report: [docs/issues/U08-A6-A13-menu-notices-wrong-settings-places.md](../
 <a id="fn-f-a15"></a>
 **f-a15** — Live-probed 2026-09-23 (note i), all three apps; a reload
 brought the cells in line.
-Issue report: [docs/issues/U08-A15-navigation-table-keeps-old-item-titles.md](../issues/U08-A15-navigation-table-keeps-old-item-titles.md), filed as [pkp-e2e#644](https://github.com/jardakotesovec/pkp-e2e/issues/644).
+Issue report: [docs/issues/U08-A15-navigation-table-keeps-old-item-titles.md](../issues/U08-A15-navigation-table-keeps-old-item-titles.md), filed as [pkp-e2e#644](https://github.com/pkp/e2e/issues/644).
 
 <a id="fn-f-a16"></a>
 **f-a16** — `manager.navigationMenu.noAssignedItems` and
 `…noUnassignedItems` (note k). Live-probed 2026-09-23 (note j), all
 three apps, on a scratch journal after every item was removed.
-Issue report: [docs/issues/U08-A16-menu-window-without-items-says-all-assigned.md](../issues/U08-A16-menu-window-without-items-says-all-assigned.md), filed as [pkp-e2e#645](https://github.com/jardakotesovec/pkp-e2e/issues/645).
+Issue report: [docs/issues/U08-A16-menu-window-without-items-says-all-assigned.md](../issues/U08-A16-menu-window-without-items-says-all-assigned.md), filed as [pkp-e2e#645](https://github.com/pkp/e2e/issues/645).
 
 <a id="fn-f-a18"></a>
 **f-a18** — The item window is the legacy form in a legacy side window
@@ -3057,14 +3057,14 @@ and `containerCloseHandler()` confirms `form.dataHasChanged` only while
 `formChangesTracked` is set, which the next `formChange()` sets again.
 Test run 2026-09-24 on OJS and OPS, and by hand on OPS (note l): no box
 after a refused "Save", the box again after a changed "Title".
-Issue report: [docs/issues/U08-A18-item-window-asks-with-nothing-typed.md](../issues/U08-A18-item-window-asks-with-nothing-typed.md), filed as [pkp-e2e#650](https://github.com/jardakotesovec/pkp-e2e/issues/650).
-Issue report: [docs/issues/U08-A18-item-window-refused-save-closes-unasked.md](../issues/U08-A18-item-window-refused-save-closes-unasked.md), filed as [pkp-e2e#651](https://github.com/jardakotesovec/pkp-e2e/issues/651).
+Issue report: [docs/issues/U08-A18-item-window-asks-with-nothing-typed.md](../issues/U08-A18-item-window-asks-with-nothing-typed.md), filed as [pkp-e2e#650](https://github.com/pkp/e2e/issues/650).
+Issue report: [docs/issues/U08-A18-item-window-refused-save-closes-unasked.md](../issues/U08-A18-item-window-refused-save-closes-unasked.md), filed as [pkp-e2e#651](https://github.com/pkp/e2e/issues/651).
 
 <a id="fn-f-a21"></a>
 **f-a21** — Note g (the switcher drops every context whose name equals
 the current one's). Live-probed 2026-09-23 (td16), all three apps, with
 two scratch journals given the same name.
-Issue report: [docs/issues/U08-A21-switcher-hides-same-name-journal.md](../issues/U08-A21-switcher-hides-same-name-journal.md), filed as [pkp-e2e#652](https://github.com/jardakotesovec/pkp-e2e/issues/652).
+Issue report: [docs/issues/U08-A21-switcher-hides-same-name-journal.md](../issues/U08-A21-switcher-hides-same-name-journal.md), filed as [pkp-e2e#652](https://github.com/pkp/e2e/issues/652).
 
 <a id="fn-f-a22"></a>
 **f-a22** — Note h. Live-probed 2026-09-23, all three apps: the
@@ -3082,7 +3082,7 @@ line the box "Search submissions", shown once the group was pressed),
 "Start A New Submission", "DOIs", "Settings", "Content" (OJS, OMP; none
 on OPS, the scratch server's public comments being off by default),
 "Statistics", "Tools", "Administration".
-Issue report: [docs/issues/U08-A22-admin-without-role-dashboard-error.md](../issues/U08-A22-admin-without-role-dashboard-error.md), filed as [pkp-e2e#639](https://github.com/jardakotesovec/pkp-e2e/issues/639).
+Issue report: [docs/issues/U08-A22-admin-without-role-dashboard-error.md](../issues/U08-A22-admin-without-role-dashboard-error.md), filed as [pkp-e2e#639](https://github.com/pkp/e2e/issues/639).
 
 <a id="fn-f-a25"></a>
 **f-a25** — Note td19: `Dropdown.vue` has no Escape handler and closes
@@ -3171,7 +3171,7 @@ menu window (note k); why the two items still arrive without it was not
 traced. Live-probed
 2026-09-23 (the item types drive, note m), OJS: both items in the
 primary menu, neither with an icon; both conditions held at both ends.
-Issue report: [docs/issues/U08-OJS1-subscription-menu-items-no-eye.md](../issues/U08-OJS1-subscription-menu-items-no-eye.md), filed as [pkp-e2e#655](https://github.com/jardakotesovec/pkp-e2e/issues/655).
+Issue report: [docs/issues/U08-OJS1-subscription-menu-items-no-eye.md](../issues/U08-OJS1-subscription-menu-items-no-eye.md), filed as [pkp-e2e#655](https://github.com/pkp/e2e/issues/655).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — OPS `classes/template/TemplateManager.php::setupBackendPage()`,
@@ -3185,14 +3185,14 @@ stayed with "Issues" or "Catalog".
 carried no `publishingMode`, nothing was stored, the radios were
 unmarked on the next load and the header read "Announcements Archives
 About".
-Issue report: [pkp-e2e#380](https://github.com/jardakotesovec/pkp-e2e/issues/380) ([docs/issues/U51-OPS1-posting-mode-says-saved-keeps-nothing.md](../issues/U51-OPS1-posting-mode-says-saved-keeps-nothing.md)).
+Issue report: [pkp-e2e#380](https://github.com/pkp/e2e/issues/380) ([docs/issues/U51-OPS1-posting-mode-says-saved-keeps-nothing.md](../issues/U51-OPS1-posting-mode-says-saved-keeps-nothing.md)).
 
 <a id="fn-f-ops4"></a>
 **f-ops4** — Note td21. OPS `locale/en/locale.po`
 `user.authorization.noContext` reads "No server in context!"; it is the
 locale's own text, not a missing key. Live-probed 2026-09-29, two runs,
 OPS, with OJS and OMP the control.
-Issue report: [docs/issues/U08-OPS4-server-site-level-refusal-wording.md](../issues/U08-OPS4-server-site-level-refusal-wording.md), filed as [pkp-e2e#661](https://github.com/jardakotesovec/pkp-e2e/issues/661).
+Issue report: [docs/issues/U08-OPS4-server-site-level-refusal-wording.md](../issues/U08-OPS4-server-site-level-refusal-wording.md), filed as [pkp-e2e#661](https://github.com/pkp/e2e/issues/661).
 
 ## Reference — entry points & surfaces
 

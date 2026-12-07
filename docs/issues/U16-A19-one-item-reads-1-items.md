@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [fa16697d1f](https://github.com/pkp/ojs/commit/fa16697d1f5e77562f349df98e32c376d0dca28b) (2019-02-07, OJS and OPS's "{$numTitles} Items") and [52df855c59](https://github.com/pkp/omp/commit/52df855c59a26832353324486789159f965d5605) (2015-09-04, OMP's "{$numTitles} Titles")
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a19), spec U68 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U68-catalog-browse.md#a1)
+- **Tracked in** spec U16 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a19), spec U68 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U68-catalog-browse.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,9 +160,9 @@ one, as OMP's search results already do with `catalog.foundTitleSearch`
 
 OMP's text is "1 Title", and its five templates take the same `{if}`.
 The diffs, one per app:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/fix-ops.diff).
 Tried on `main`, all three apps: the pages then matched the Expected.
 An empty category still read "0 Items" ("0 Titles"), and the press's
 catalog "2 Titles", with the fix in and out.
@@ -209,9 +209,9 @@ templates, in three repos, with a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-item-reads-1-items/lib.js))
   takes the Steps and records each page's count line and list.
   - **Run:** on an install freshly loaded from the default dataset,
     `PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/one-item-reads-1-items/walk.js`.

@@ -10,7 +10,7 @@
   - 3.3: none (code; no autosaving wizard)
 - **Introduced** `pkp/ui-library#241` for `pkp/pkp-lib#7191` · [467034aa4](https://github.com/pkp/ui-library/commit/467034aa4171bca0c46fa9e0e4b8b8dcdaa7cee2) · 2022-10-31 · Alec Smecher (asmecher), PR author; commit by Nate Wright (NateWr)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U21 [A27](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a27)
+- **Tracked in** spec U21 [A27](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a27)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -48,7 +48,7 @@ it, so nothing is lost.
 Low: the reload the dialog asks for saves the change. It would be
 medium if a reload could lose it. One unconfirmed sighting of that, a
 reload made just as a resend went out, is a separate register entry
-([U21 A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a28)).
+([U21 A28](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a28)).
 
 ## Steps to reproduce
 
@@ -180,14 +180,14 @@ Reach:
 - 3.4 answers a refused authorization policy with 403 as well
   (`APIRouter::handleAuthorizationFailure()`). The Chapter Author's
   refused save, which on `main` leaves the wizard on "Saving"
-  ([U21 A19's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md)),
+  ([U21 A19's report](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md)),
   is resent in this loop on 3.4 instead (code).
 
 ## Proposed fix
 
 Stop resending on a 403, show the server's message, and keep the save
 for after the reload. Both changes are in ui-library
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-signed-in-again-resends-refused-save/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-signed-in-again-resends-refused-save/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/mixins/autosave.js
@@ -306,7 +306,7 @@ enabled.
   nothing (Cause). Passing the response to `ajaxErrorCallback()` there
   when it has an `error` key would show the server's reason; left out
   here.
-- [U21 A19's fix](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md)
+- [U21 A19's fix](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md)
   rewrites the same method. On `main` they combine: this diff decides
   the 403, A19's decides the 400 and 401 answers. On 3.4, where a
   refused policy answers 403, the Chapter Author's refusal takes this
@@ -331,9 +331,9 @@ in ui-library, plus a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-signed-in-again-resends-refused-save/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-signed-in-again-resends-refused-save/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-signed-in-again-resends-refused-save/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-signed-in-again-resends-refused-save/lib.js),
   run with
   `node bin/probe.js all shared/playwright/checks/issues/wizard-signed-in-again-resends-refused-save/walk.js`
   (`MODE=neighbour` in front for the lost-connection check).

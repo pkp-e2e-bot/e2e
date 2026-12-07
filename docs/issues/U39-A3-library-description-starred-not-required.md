@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#10710` for `pkp/pkp-lib#10680` · [53e4857dfc](https://github.com/pkp/pkp-lib/commit/53e4857dfc912ab1ad3ffcc8d9952da48c8713c7) · 2025-01-14 · Nate Wright (NateWr); backported the same day to `stable-3_4_0` by `pkp/pkp-lib#10709` ([67f41b553a](https://github.com/pkp/pkp-lib/commit/67f41b553a3d962c6e560631af3d770c6e58064a)) and to `stable-3_3_0` by `pkp/pkp-lib#10708` ([45d3f11089](https://github.com/pkp/pkp-lib/commit/45d3f11089cd359f3651090764909135670caab7))
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U39 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a3)
+- **Tracked in** spec U39 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
 The proposal: drop the star from the four description sections, so that
 the field is optional, as it has been on every install since it was
 added
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-description-starred-not-required/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-description-starred-not-required/fix.diff)),
 in each of the four templates:
 
 ```diff
@@ -211,10 +211,10 @@ the optional fields beside it; no code, data or API change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-description-starred-not-required/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-description-starred-not-required/walk.js)
   (steps 1 to 10 and the control; `nb` as its argument runs the
   neighbour check alone; helpers in its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-description-starred-not-required/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-description-starred-not-required/lib.js)
   and `library-add-file-refused-closes-unasked/lib.js`), run on installs
   freshly loaded from PKP's default test dataset (pkp/datasets e8dafbc,
   2026-10-02, PostgreSQL):

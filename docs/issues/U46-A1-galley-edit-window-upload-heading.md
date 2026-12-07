@@ -10,7 +10,7 @@
   - 3.3: none (code; the older galley list)
 - **Introduced** `pkp/ui-library#412` (no issue linked) · [f77229c3b](https://github.com/pkp/ui-library/commit/f77229c3bf383292c840fe98c77dba66cac6402b) · 2024-09-19 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U46 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#a1)
+- **Tracked in** spec U46 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -105,7 +105,7 @@ Reach:
 
 A proposal: give `galleyEdit()` the title the older list gives the same
 window. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-edit-window-upload-heading/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-edit-window-upload-heading/fix.diff):
 
 ```diff
 --- a/lib/ui-library/src/managers/GalleyManager/useGalleyManagerActions.js
@@ -135,7 +135,7 @@ Out of scope here: a preprint server's Moderator whose assignment does
 not allow changes would, before posting, see "Edit a Layout Galley" over
 greyed-out fields where the older list says "View Galley"; that page is
 the subject of
-[pkp-e2e#613](https://github.com/jardakotesovec/pkp-e2e/issues/613),
+[pkp-e2e#613](https://github.com/pkp/e2e/issues/613),
 which recommends letting that Moderator edit.
 
 **Alternatives**
@@ -157,9 +157,9 @@ other code reads the title.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-edit-window-upload-heading/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-edit-window-upload-heading/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/remote-galley-asked-for-file/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/remote-galley-asked-for-file/lib.js))
   takes the Steps on OJS and OPS and records the window's heading, tabs
   and fields; `MODE=nb` records the headings of "Add galley" and
   "Change File". Each run starts from an install freshly loaded from the

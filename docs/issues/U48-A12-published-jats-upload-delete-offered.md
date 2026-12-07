@@ -10,7 +10,7 @@
   - 3.3: none (code; no "JATS XML" page)
 - **Introduced** `pkp/pkp-lib#11695` with `pkp/ui-library#683` for `pkp/pkp-lib#9295` · [5818b3084f](https://github.com/pkp/pkp-lib/commit/5818b3084f1dab6ac87c160054b03ea0cbc03222) · 2025-09-12 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a12)
+- **Tracked in** spec U48 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a12)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,7 +156,7 @@ Reach:
 
 Give the JATS panel one computed condition that reads the publication
 constant, and use it for both buttons and the uploader
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-upload-delete-offered/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-upload-delete-offered/fix.diff)):
 
 ```diff
  							<PkpButton
@@ -224,7 +224,7 @@ one component test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-upload-delete-offered/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-upload-delete-offered/walk.js),
   steps 1–6 on a freshly loaded default dataset:
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/published-jats-upload-delete-offered/walk.js`.
   `WALK=nb` is the neighbour check: the same steps on unpublished

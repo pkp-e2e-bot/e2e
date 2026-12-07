@@ -10,7 +10,7 @@
   - 3.3: none (code; no invitation wizard)
 - **Introduced** `pkp/pkp-lib#10558` for `pkp/pkp-lib#9658` · [e8bdca4673](https://github.com/pkp/pkp-lib/commit/e8bdca46737fb77d39a7a041cec5f7526dd07835) · 2024-10-24 · Ipula Indeewara (ipula)
 - **Upstream** none found as an issue (2026-10-23); a reviewer of the open PR `pkp/pkp-lib#12518` (2026-04-06) noted the same missing check as an older bug, and the PR does not fix it
-- **Tracked in** spec U06 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a17)
+- **Tracked in** spec U06 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a17)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -31,7 +31,7 @@ the log gains three warnings.
 The cause is a missing null check where the page reads the name for its
 heading. The four warnings every opening of the wizard writes,
 whatever the name, have another cause and their own
-[report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A14-invitation-wizard-logs-php-warnings.md)
+[report](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A14-invitation-wizard-logs-php-warnings.md)
 (U06 A14).
 
 ## Impact
@@ -186,7 +186,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main` as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-edit-nameless-php-warning/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-edit-nameless-php-warning/fix.diff):
 with it, steps 8, 10 and 11 write A14's four lines alone on every app.
 The nameless and Family-Name-only invitations are headed by the address
 as before, and "Ines Both" still reads "Ines Both" and "You are viewing
@@ -252,7 +252,7 @@ Small: two default reads in one method, with a test.
   beside them; `MODE=nb` runs steps 9 to 11) and records for each "Edit
   Invitation" opening the page's heading and the PHP lines the server
   log gained:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-edit-nameless-php-warning/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-edit-nameless-php-warning/walk.js),
   run as `node bin/probe.js <ojs|omp|ops|all> shared/playwright/checks/issues/invitation-edit-nameless-php-warning/walk.js`.
 - Branch tips: OJS `main` 3cf9aa91a8, OMP 178e8b34b, OPS 5091e916d9
   (lib/pkp 1f415a07ca, ui-library e47a4887); OJS `stable-3_5_0`

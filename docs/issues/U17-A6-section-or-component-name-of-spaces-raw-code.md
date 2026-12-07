@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** each form's key was wrong from the start: OJS section form [a941bd9ff6](https://github.com/pkp/ojs/commit/a941bd9ff614d4ad49fe9bd301fa9f6bc57784b4) (2013), OPS taken from OJS; OMP series form [debe50d659](https://github.com/pkp/omp/commit/debe50d659cafbcf8fb8593704521a16f8ca22fd) (2010); component key OMP [5ec0812770](https://github.com/pkp/omp/commit/5ec0812770669d19fe3b36b6a9eb2b30cd4cbd12) (2010), moved to pkp-lib [891551701b](https://github.com/pkp/pkp-lib/commit/891551701b580f62314d10a1501f3327a18b3ecb) (2013)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a6) · spec U58 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a10)
+- **Tracked in** spec U17 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a6) · spec U58 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
   pkp-lib, so no translation can show a sentence either.
 - The same mistake in other forms, tracked separately and not fixed
   here: the URN plugin's suffix-pattern checks (its own report,
-  [U44 A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A8-urn-suffix-pattern-spaces-raw-text-code.md));
+  [U44 A8](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A8-urn-suffix-pattern-spaces-raw-text-code.md));
   the Static Pages plugin's title check
   (`plugins.generic.staticPages.nameRequired`, OJS and OMP); OMP's
   catalog entry checks `grid.catalogEntry.typeRequired` (sales rights)
@@ -173,9 +173,9 @@ form:
 
 The diffs, one per app root; each carries the same pkp-lib hunks
 (`GenreForm` and its message), which pkp-lib takes once:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/fix-ops.diff).
 
 ```diff
 --- a/controllers/grid/settings/sections/form/SectionForm.php
@@ -234,7 +234,7 @@ line or two following the forms' own pattern, with no data repair.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-or-component-name-of-spaces-raw-code/walk.js)
   takes the Steps and records, for each "Save", the answer, whether the
   window stays open, the messages under its boxes, the notices at the
   top right, and the lists afterwards.

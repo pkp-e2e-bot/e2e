@@ -10,7 +10,7 @@
   - 3.3: none (code; the same)
 - **Introduced** `pkp/ui-library#767` for `pkp/pkp-lib#12048` · [8d29739f](https://github.com/pkp/ui-library/commit/8d29739f60c4f2fd21417a8c68f74e42efed8cbf) · 2026-01-23 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U30 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a1)
+- **Tracked in** spec U30 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ Give the cell the state the server already stores: the store exposes
 the flag, and the cell shows "Response requested" / "The author was
 asked to respond and has not responded yet." once a request went out
 and no response exists. An excerpt of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/fix.diff),
 which also adds `isAuthorResponseRequested` to the store's `return`:
 
 ```diff
@@ -214,9 +214,9 @@ store and status cell, pkp-lib's English strings), with an e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/lib.js)):
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-response-request-leaves-no-trace/lib.js)):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs
   shared/playwright/checks/issues/author-response-request-leaves-no-trace/walk.js`.
   Its default mode takes the Steps and then reads the "Activity Log" as

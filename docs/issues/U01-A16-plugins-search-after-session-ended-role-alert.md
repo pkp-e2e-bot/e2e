@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** [31106b7537](https://github.com/pkp/pkp-lib/commit/31106b7537751974abf937a3a8996fd9132046c8) · 2010-09-07 · jerico.dev, a commit with no PR
 - **Upstream** `pkp/pkp-lib#1576` (closed without a fix in 2021, for a settings tab); its PR `pkp/pkp-lib#4531` (open since 2019) would change the alert's words, not lead to the Login page
-- **Tracked in** U01 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a16)
+- **Tracked in** U01 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a16)
 - **Checked** 2026-11-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -45,7 +45,7 @@ every refusal of these screens passes through.
   too; the alert at least leaves them on screen to copy. A search loses
   nothing.
 - **Who**: the Login page shows "Keep me logged in" ticked
-  ([U01 A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a2)),
+  ([U01 A2](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a2)),
   and since `pkp/pkp-lib#12780`
   ([442148e14e](https://github.com/pkp/pkp-lib/commit/442148e14ef5cf836724423cf425102c2a0de480),
   2026-10-31) a ticked sign-in that comes back after the idle limit
@@ -144,7 +144,7 @@ Saving a form:
 ```
 
 (the Profile page's own sentence, missing from the language files:
-[U03 A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a26));
+[U03 A26](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a26));
 `555 0119` stays in "Phone". The reload asks nothing before leaving and
 shows the Login page; after signing in "Phone" is empty. The same
 happens after the idle-limit statement or with all of B's cookies
@@ -227,7 +227,7 @@ sentence:
   Sessions", all of the site's cookies cleared. After a password change
   made in another browser, the first request is answered with the Login
   page's HTML instead
-  ([U03 A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a25)),
+  ([U03 A25](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a25)),
   and the requests after it get the alert, as here.
 - Not this fault: with a ticked sign-in signed in again, an older
   form's "Save" fails the form's CSRF check (`FormValidatorCSRF`, key
@@ -235,7 +235,7 @@ sentence:
   the new session's. Its notice asks the user to reload.
 - The newer lists on the REST API show an "Error" window instead, a
   fault of its own
-  ([U01 A16, Users & Roles](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U01-A16-users-search-after-session-ended-error-window.md)).
+  ([U01 A16, Users & Roles](https://github.com/pkp/e2e/blob/main/docs/issues/U01-A16-users-search-after-session-ended-error-window.md)).
 
 ## Proposed fix
 
@@ -246,7 +246,7 @@ page's script reads as JSON gets the JSON redirect that components
 already send (`PKPRequest::redirectUrlJson()`), and the page loads the
 Login page. A browser navigation, such as a file link, gets an HTTP
 redirect to the Login page (`Validation::redirectLogin()`)
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugins-search-session-ended-role-alert/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugins-search-session-ended-role-alert/fix.diff),
 applied at the app root, with a `use PKP\security\Validation;` line):
 
 ```php
@@ -309,7 +309,7 @@ in and out.
   the Login page in a new window; that is the team's call.
 - With the fix, the Profile page's alert
   "##user.authorization.userRequired##"
-  ([U03 A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a26))
+  ([U03 A26](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a26))
   no longer shows after a session ends; that report's missing locale key
   stays a fault of its own.
 - Not checked: how a side window (a modal) or a link action, such as a
@@ -332,7 +332,7 @@ passes through, as the page router already does it.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugins-search-session-ended-role-alert/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugins-search-session-ended-role-alert/walk.js)
   (helpers in `lib.js` beside it; its header names the modes for each
   group of Steps and the neighbour check), on an install freshly loaded
   from the default dataset:

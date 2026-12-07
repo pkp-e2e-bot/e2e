@@ -1109,19 +1109,19 @@ manual page's layout to a journal (note td16).
 
 <a id="fn-f-a1"></a>
 **f-a1** — `paymentTypesForm.tpl` prints `manager.payment.readerFeesDescription` and `manager.payment.generalFeesDescription`; no page reads the fees (note e). The About listing of fees belonged to OJS 2 (its locale keys remain, unused). Live-probed 2026-09-27 (note td4): no page lists a fee, and the only amounts are the locked galley links'.
-Issue report: [pkp-e2e#355](https://github.com/jardakotesovec/pkp-e2e/issues/355) ([docs/issues/U52-A1-payment-types-promise-fees-on-about.md](../../../../docs/issues/U52-A1-payment-types-promise-fees-on-about.md)).
+Issue report: [pkp-e2e#355](https://github.com/pkp/e2e/issues/355) ([docs/issues/U52-A1-payment-types-promise-fees-on-about.md](../../../../docs/issues/U52-A1-payment-types-promise-fees-on-about.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — The menu's save fulfils a queued payment it creates itself, so the requested one and its task stay (note i). Live-probed 2026-09-27 (note td10): after "Paid" and after "Waived" the task opened the manual page with the request's "50.00 (USD)", and its notification reached the principal contact.
-Issue report: [pkp-e2e#353](https://github.com/jardakotesovec/pkp-e2e/issues/353) ([docs/issues/U52-A2-fee-task-stays-after-fee-recorded.md](../../../../docs/issues/U52-A2-fee-task-stays-after-fee-recorded.md)).
+Issue report: [pkp-e2e#353](https://github.com/pkp/e2e/issues/353) ([docs/issues/U52-A2-fee-task-stays-after-fee-recorded.md](../../../../docs/issues/U52-A2-fee-task-stays-after-fee-recorded.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — `PaymentManager::getPaymentForm()` returns `false` when the chosen plugin is not configured, and `PaymentHandler::pay()` calls `display()` on the result. `ManualPaymentPlugin::isConfigured()` reads only `manualInstructions` (note d); neither `pay()` nor `plugin()` reads `paymentsEnabled`, so with "Enable" off the page and its notification still work. Live-probed 2026-09-27 (note td8): with the instructions emptied, `GET {journal}/payment/pay/{id}` answered 500 with an empty page, logged "Uncaught Error: Call to a member function display() on false in pages/payment/PaymentHandler.php:77".
-Issue report: [pkp-e2e#357](https://github.com/jardakotesovec/pkp-e2e/issues/357) ([docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md](../../../../docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)).
+Issue report: [pkp-e2e#357](https://github.com/pkp/e2e/issues/357) ([docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md](../../../../docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — `paymentTypesForm.tpl` ends with `common.requiredField` though no element carries `required`. Live-probed 2026-09-27 (note td3): the line's asterisk is the only one in the form, and the empty tab saves.
-Issue report: [pkp-e2e#356](https://github.com/jardakotesovec/pkp-e2e/issues/356) ([docs/issues/U52-A4-payment-types-required-note-no-required-field.md](../../../../docs/issues/U52-A4-payment-types-required-note-no-required-field.md)).
+Issue report: [pkp-e2e#356](https://github.com/pkp/e2e/issues/356) ([docs/issues/U52-A4-payment-types-required-note-no-required-field.md](../../../../docs/issues/U52-A4-payment-types-required-note-no-required-field.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — `PKPBackendPaymentsSettingsController::edit()` validates `currency` only when sent and the rule skips an empty value; no set-up check reads it; `RequestPaymentDecisionForm` builds `publicationFee . ' ' . currency`; `paymentForm.tpl` drops the code `{if $itemCurrencyCode}`. A new journal has no `currency` row, and the `FieldSelect` offers no empty option. Live-probed 2026-09-27 (notes td1, td2): "Request publication fee (50 )", the manual page's "Fee 50.00" and the list's "50" on a journal set up with no currency; the list's first choice "UAE Dirham" and no blank one.
@@ -1137,20 +1137,20 @@ Issue report: [pkp-e2e#356](https://github.com/jardakotesovec/pkp-e2e/issues/356
 
 <a id="fn-f-a9"></a>
 **f-a9** — `UserHandler::payMembership()` (note m) reads `$user->getId()` with no sign-in check, and with payments not set up queues the membership payment and then calls `display()` on the `false` that `getPaymentForm()` returns. Live-probed 2026-09-27 (note td13), two runs: `GET {journal}/user/payMembership` answered 500 with an empty page for a signed-out visitor on a scratch journal and on `publicknowledge` (logged "Uncaught Error: Call to a member function getId() on null in pages/user/UserHandler.php:434"), and for a signed-in Reader on a journal with payments off (logged "Call to a member function display() on false in pages/user/UserHandler.php:438", after the queued payment was written).
-Issue report: [pkp-e2e#357](https://github.com/jardakotesovec/pkp-e2e/issues/357) ([docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md](../../../../docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)).
-Issue report: [pkp-e2e#358](https://github.com/jardakotesovec/pkp-e2e/issues/358) ([docs/issues/U52-A9-membership-address-signed-out-blank-page.md](../../../../docs/issues/U52-A9-membership-address-signed-out-blank-page.md)).
+Issue report: [pkp-e2e#357](https://github.com/pkp/e2e/issues/357) ([docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md](../../../../docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)).
+Issue report: [pkp-e2e#358](https://github.com/pkp/e2e/issues/358) ([docs/issues/U52-A9-membership-address-signed-out-blank-page.md](../../../../docs/issues/U52-A9-membership-address-signed-out-blank-page.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — `PaypalPaymentForm::display()` shows `plugins.paymethod.paypal.error` through `frontend/pages/message.tpl` with no `pageTitle` (note l). Live-probed 2026-09-27 (note td9): the page's `h1` empty, the breadcrumb "Home /", the browser title "| {journal}".
-Issue report: [pkp-e2e#352](https://github.com/jardakotesovec/pkp-e2e/issues/352) ([docs/issues/U52-A10-paypal-error-page-no-heading.md](../../../../docs/issues/U52-A10-paypal-error-page-no-heading.md)).
+Issue report: [pkp-e2e#352](https://github.com/pkp/e2e/issues/352) ([docs/issues/U52-A10-paypal-error-page-no-heading.md](../../../../docs/issues/U52-A10-paypal-error-page-no-heading.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — `completed_payments.user_id` references `users` with `onDelete('set null')` (OJS `OJSMigration`), and neither lib/pkp nor OJS `Repository::mergeUsers()` moves completed payments, so the merge leaves the record with no user; `OJSCompletedPaymentDAO::_fromRow()` then passes `null` to `Payment::setUserId(int)`. Every read of the journal's completed payments fails: the list's `PaymentsGridHandler::loadData()`, the menu's `SubmissionPaymentsForm` and `Repository::validatePublish()` (notes f, g, j). The grid's "[Nonexistent user]" is never reached. Live-probed 2026-09-27 (note td15), two journals, five runs: server 500 on `GET {journal}/$$$call$$$/grid/subscriptions/payments-grid/fetch-grid` and on `GET {journal}/$$$call$$$/modals/publish/publish/publish?submissionId={id}&publicationId={id}` (logged "Uncaught TypeError: PKP\payment\Payment::setUserId(): Argument #1 ($userId) must be of type int, null given, called in classes/payment/ojs/OJSCompletedPaymentDAO.php"), and on `GET {journal}/api/v1/submissions/{id}/publications/{id}/_components/submissionPayment`; another submission's waiver still read "Waived".
-Issue report: [pkp-e2e#359](https://github.com/jardakotesovec/pkp-e2e/issues/359) ([docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md](../../../../docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md)).
+Issue report: [pkp-e2e#359](https://github.com/pkp/e2e/issues/359) ([docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md](../../../../docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — ui-library `src/components/Container/SettingsPage.vue`: on the `form-success` of `FORM_PAYMENT_SETTINGS` with `paymentsEnabled` off it deletes only `menu.payments`; `menu.institutions`, which the same handler adds with `payments` when `paymentsEnabled` is on, is removed only by the `FORM_CONTEXT_STATISTICS` branch (note d). The server builds the menu afresh on every page load, so a reload drops the entry. OJS suite's test run of 2026-09-27 (Rule 1; scenario 1): after "Save" with "Enable" unticked the side menu held "Institutions" and no "Payments" for the whole 10-second wait on the suite's scratch journal, and the same after each of two unticked saves on another scratch journal driven by hand; after a reload it held neither; a ticked save added both on the same page.
-Issue report: [pkp-e2e#354](https://github.com/jardakotesovec/pkp-e2e/issues/354) ([docs/issues/U52-A12-institutions-menu-entry-stays-after-payments-off.md](../../../../docs/issues/U52-A12-institutions-menu-entry-stays-after-payments-off.md)).
+Issue report: [pkp-e2e#354](https://github.com/pkp/e2e/issues/354) ([docs/issues/U52-A12-institutions-menu-entry-stays-after-payments-off.md](../../../../docs/issues/U52-A12-institutions-menu-entry-stays-after-payments-off.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — OMP `schemas/context.json` `paymentPluginName` default `ManualPayment`, applied when a press is created; OJS gives no default (note b). Live-probed 2026-09-27 (note td1): the press arrived with "Manual Fee Payment" chosen and "Enable" unticked, the journal with none chosen.

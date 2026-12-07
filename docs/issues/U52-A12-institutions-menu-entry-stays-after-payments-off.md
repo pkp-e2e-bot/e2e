@@ -10,7 +10,7 @@
   - 3.3: none (code; no Institutions page)
 - **Introduced** `pkp/ui-library#213` for `pkp/pkp-lib#6782` · [adb7cd9d47](https://github.com/pkp/ui-library/commit/adb7cd9d478b4378819aedb3265ad42ab1646938) · 2021-06-25 (merged 2022-07-23) · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U52 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a12)
+- **Tracked in** spec U52 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a12)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -117,7 +117,7 @@ Reach:
 Have `SettingsPage.vue` track whether institutional statistics are on,
 and let the payments branch delete `institutions` when they are off.
 This is a proposal. The patch is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/fix.diff),
 against the app root (inside `lib/ui-library`, `git apply -p3`); an
 excerpt:
 
@@ -188,9 +188,9 @@ involved.
 
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/lib.js).
   Run it with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/walk.js`.
   It records the side menu's entries after each save, five seconds
@@ -198,7 +198,7 @@ involved.
   script error. It also presses the stray "Institutions" entry, which
   opens the Institutions page.
 - The second check (institutional statistics on):
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutions-menu-entry-stays-after-payments-off/neighbour.js),
   run the same way. As `admin`, it ticks "Enable institutional
   statistics" under Administration › Site Settings › "Statistics" and
   under the journal's Settings › Distribution › "Statistics". It then

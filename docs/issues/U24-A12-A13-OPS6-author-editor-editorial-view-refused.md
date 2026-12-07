@@ -10,7 +10,7 @@
   - 3.3: none (code; as 3.4)
 - **Introduced** `pkp/ui-library#418` for `pkp/pkp-lib#7495` · [619f90a9a3](https://github.com/pkp/ui-library/commit/619f90a9a38cf0e88aab74bd0b081ea4b7ed9f70) · 2024-10-03 (the dashboard opens the workflow from its address for anyone) and `pkp/ui-library#547` for `pkp/pkp-lib#10768` · [2805cd9d46](https://github.com/pkp/ui-library/commit/2805cd9d46194ed6e180412ed706201ca8850666) · 2025-03-06 (the "cannot access" rule, applied to the list only) · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U24 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a12), [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a13), [OPS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops6)
+- **Tracked in** spec U24 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a12), [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#a13), [OPS6](https://github.com/pkp/e2e/blob/main/docs/specs/U24-workflow-screen-and-stage-access.md#ops6)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -232,7 +232,7 @@ When the editorial dashboard is loaded with a submission on which the
 user holds the Author role and no editorial role, send them on to where
 `getWorkflowUrlByUserRoles()` sends an author, in
 `PKPDashboardHandler::editorial()`, keeping the address's query values
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/fix.diff)):
 
 ```diff
      public function editorial($args, $request)
@@ -320,7 +320,7 @@ and out.
     manager group only for a user with no assignment): three changes in
     two repositories that leave the user in an empty editorial view.
   - Give the discussion email a per-recipient link (spec U05
-    [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a16),
+    [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a16),
     a separate fix for plain authors): it closes the email path for this
     user too, but not the typed or bookmarked address nor the other
     `{$submissionUrl}` emails.
@@ -342,7 +342,7 @@ Small: one method in one shared handler, reusing two existing rules.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-editor-editorial-view-refused/walk.js)
   (helpers in its `lib.js`), on an install loaded from PKP's default test
   dataset and reset before each run, run as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/author-editor-editorial-view-refused/walk.js`.

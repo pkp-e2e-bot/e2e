@@ -10,7 +10,7 @@
   - 3.3: OJS (code read)
 - **Introduced** a direct commit to pkp/ojs, without a pull request, for `pkp/pkp-lib#383` · [800f075fd7](https://github.com/pkp/ojs/commit/800f075fd722d51f86253f3a0df52873965cecde) · 2016-06-28 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** U63 [OJS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs6)
+- **Tracked in** U63 [OJS6](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs6)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ queries, the pattern pkp-lib's list searches already use
 submissions and user lists, whose searches now work this way. The same
 change goes in
 `classes/submission/DAO.php` and `classes/publication/DAO.php`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/fix.diff)):
 
 ```diff
 -            ->when($title != null, fn (Builder $q) => $q->where('pst.setting_name', '=', 'title')->where('pst.setting_value', 'LIKE', "%{$title}%"))
@@ -177,16 +177,16 @@ Small: two lines in each of two sibling DAOs, and a test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/walk.js),
   with its helper
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/lib.js),
   takes the Steps on an install freshly loaded from PKP's default test
   dataset (pkp/datasets `38ab955`, 2026-09-30), PostgreSQL 15:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/doaj-search-matches-letter-case/walk.js`,
   with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5. No request failed
   and no page script failed on either version.
 - Control searches, to show the fix reaches no further than it should:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/neighbour.js),
   same command. On "Articles" it searches "Article Title" for
   `mwandenga`, `zzz` and `ANTIMICROBIAL`, and "Authors" for `SIGNALLING`.
   It then turns "DOI Versioning" on and, on "Publications", searches
@@ -194,7 +194,7 @@ Small: two lines in each of two sibling DAOs, and a test.
   `karbasizaed`. Without the fix, every search shows "No Items" except
   `Signalling`.
 - Fix trial: `node bin/try-fix.js apply shared/playwright/checks/issues/doaj-search-matches-letter-case/fix.diff ojs`
-  ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/fix.diff)),
+  ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/doaj-search-matches-letter-case/fix.diff)),
   then both scripts on OJS `main`, then `revert` with the same arguments.
   With the fix, walk.js lists article 1 at steps 4 to 7. In the control
   searches, `mwandenga` and `zzz` in "Article Title" and `SIGNALLING` in

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#491` for `pkp/pkp-lib#478` · [90a749ab58](https://github.com/pkp/pkp-lib/commit/90a749ab58dfc4a7d1195b275f641e9b126e6384) · 2015-04-21 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03); `pkp/pkp-lib#6654` (closed, fixed) removed the same dead "Cancel" from the forced "Change Password" page only
-- **Tracked in** spec U03 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a12)
+- **Tracked in** spec U03 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -133,7 +133,7 @@ Reach:
 ## Proposed fix
 
 Hide "Cancel" on the Password tab
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-tab-cancel-does-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-tab-cancel-does-nothing/fix.diff)):
 
 ```diff
 --- a/lib/pkp/templates/user/changePassword.tpl
@@ -181,7 +181,7 @@ saved.").
   for `fbvFormButtons` without `hideCancel`, `cancelAction` or
   `cancelUrl` finds, outside modals, this form and the two OJS tool
   "Settings" tabs (PubMed and DOAJ) of
-  [U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md),
+  [U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md](https://github.com/pkp/e2e/blob/main/docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md),
   which proposes the same one-word fix in OJS's plugin templates. The
   other hits are forms opened in a modal from a grid, where "Cancel"
   closes the modal (code; not each driven).
@@ -197,9 +197,9 @@ Small: one word in one shared template.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-tab-cancel-does-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-tab-cancel-does-nothing/walk.js)
   and
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-tab-cancel-does-nothing/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-tab-cancel-does-nothing/lib.js)
   (steps 1 to 8; `neighbour` as argument runs the neighbour check
   instead, walked with the fix in and out), run on an install freshly loaded from PKP's
   default test dataset (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL):

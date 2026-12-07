@@ -10,7 +10,7 @@
   - 3.3: none (code; no Data Citations table)
 - **Introduced** `pkp/pkp-lib#12079` for `pkp/pkp-lib#6278` · [bd6bebd1fa](https://github.com/pkp/pkp-lib/commit/bd6bebd1faa00435910c67ee46fb1d7eb7298f00) · 2026-02-13 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U42 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a8)
+- **Tracked in** spec U42 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a8)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ Reach (everything that reads `orderBySeq()`):
 - The Funders table has the same add without a place:
   `PKPFunderController::add()` sets `'seq' => 0` (line 180), so a funder
   added after a saved order also appears first (spec U43's question
-  [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U43-funding.md#a7));
+  [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U43-funding.md#a7));
   its query already breaks ties by id (code).
 
 ## Proposed fix
@@ -145,7 +145,7 @@ Recommended (a proposal; the team decides): give a new data citation the
 publication's next place when it is created and break ties by id when
 reading, both in the model, and number a new version's copies in the
 order they are read
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/fix.diff),
 `lib/pkp/classes/dataCitation/DataCitation.php` and
 `lib/pkp/classes/publication/Repository.php`):
 
@@ -225,9 +225,9 @@ no API or schema change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/data-citation-added-after-order-goes-first/lib.js).
   It takes the Steps as `dbarnes` on PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03) and reads each row's text after each step, and
   the stored `seq` of each row for reference. Run:
@@ -258,7 +258,7 @@ no API or schema change.
   touch the order.
 - The Galleys and publication formats lists have the same untied
   `seq` in their own classes, with a fix of their own:
-  [U46-A7-galley-format-moves-in-list-when-saved.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md).
+  [U46-A7-galley-format-moves-in-list-when-saved.md](https://github.com/pkp/e2e/blob/main/docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md).
 - Several data citations added after one saved order were walked on
   OMP alone (without and with the fix); OJS and OPS run the same code.
 - Unverified: whether data citations added before any order is saved

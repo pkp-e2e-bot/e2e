@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; OPS as above)
 - **Introduced** `pkp/pkp-lib#4753` for `pkp/pkp-lib#3758` · [8484a16aff](https://github.com/pkp/pkp-lib/commit/8484a16affc13b7d0d0830c73522d53f31c542d4) · 2018-10-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found for this box (2026-10-01); `pkp/pkp-lib#11236` (closed, fixed) covers the same fault on the "Assignment privileges" box only
-- **Tracked in** spec U35 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a9)
+- **Tracked in** spec U35 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -157,7 +157,7 @@ Reach:
 
 Untick the box through its property when the role changes, as the
 neighbouring method does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/permissions-tick-carries-to-other-role/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/permissions-tick-carries-to-other-role/fix.diff)):
 
 ```diff
  		if ($(sourceElement).prop('name') == 'userGroupId') {
@@ -219,7 +219,7 @@ is the untried half.
 ## Evidence
 
 - The kept script takes the Steps, the control and the neighbour check:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/permissions-tick-carries-to-other-role/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/permissions-tick-carries-to-other-role/walk.js),
   with its helpers in `lib.js` beside it. On an install freshly loaded
   from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/permissions-tick-carries-to-other-role/walk.js`

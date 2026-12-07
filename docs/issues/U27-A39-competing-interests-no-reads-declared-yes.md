@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#13369` for `pkp/pkp-lib#13291` · [5af3b39336](https://github.com/pkp/pkp-lib/commit/5af3b393360bdc307dea5e2a9a2d455b0452ae5b) · 2026-09-22 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** U27 [A39](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a39)
+- **Tracked in** U27 [A39](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a39)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 
 Choose the text by the statement, as the screens do, in one helper the
 controller calls for both sides:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/competing-interests-no-reads-declared-yes/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/competing-interests-no-reads-declared-yes/fix.diff),
 against the app root:
 
 ```diff
@@ -192,9 +192,9 @@ Small: one method in one pkp-lib controller, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/competing-interests-no-reads-declared-yes/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/competing-interests-no-reads-declared-yes/walk.js),
   with the helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-details-guidance-promises-upload/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-details-guidance-promises-upload/lib.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets e8dafbc, 2026-10-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp

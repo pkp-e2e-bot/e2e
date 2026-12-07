@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3682` for `pkp/pkp-lib#3575` · [8235a21f27](https://github.com/pkp/pkp-lib/commit/8235a21f27b1299a0234aee6c761d6f491b0c68a) · 2018-05-10 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U03 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a14)
+- **Tracked in** spec U03 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a14)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -195,7 +195,7 @@ and prints the paragraph only with a link:
 {/if}
 ```
 
-The whole change is [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-profile-privacy-link-not-found/fix.diff)
+The whole change is [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-profile-privacy-link-not-found/fix.diff)
 (pkp-lib only). Its paths start at the app root (`lib/pkp/…`): it was
 applied with `patch -p1` from the app root, and inside `lib/pkp` it
 applies with `git apply -p3`. It was tried on the three apps: while the site had no statement, the
@@ -250,9 +250,9 @@ handler method.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-profile-privacy-link-not-found/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-profile-privacy-link-not-found/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-profile-privacy-link-not-found/lib.js)):
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-profile-privacy-link-not-found/lib.js)):
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/site-profile-privacy-link-not-found/walk.js [walk|neighbour|reach]`,
   where `neighbour` reads `dbarnes`'s Profile page in `publicknowledge`
   and `reach` does so after `rvaca` empties its English statement.

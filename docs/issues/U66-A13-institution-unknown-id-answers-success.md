@@ -10,7 +10,7 @@
   - 3.3: none (code; no Institutions page, no ROR read)
 - **Introduced** the institution read: `pkp/pkp-lib#9176` for `pkp/pkp-lib#7698` · [71e79e31e3](https://github.com/pkp/pkp-lib/commit/71e79e31e3d5c827e4bfa2443bbe81e5ec4c1dba) · 2023-10-13 · Touhidur Rahman (touhidurabir); the ROR read, new in 3.5 with this fault: `pkp/pkp-lib#10880` for `pkp/pkp-lib#7135` · [d7c67a46fe](https://github.com/pkp/pkp-lib/commit/d7c67a46fee724dfc003eb4b650021b5edb8e915) · 2025-01-31 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U66 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#a13)
+- **Tracked in** spec U66 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#a13)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 ## Proposed fix
 
 Answer the miss with `Response::HTTP_NOT_FOUND` in both controllers
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institution-unknown-id-answers-success/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institution-unknown-id-answers-success/fix.diff)):
 
 ```diff
 --- a/lib/pkp/api/v1/institutions/PKPInstitutionController.php
@@ -207,9 +207,9 @@ Cypress check.
 
 - The script saved in pkp-e2e walks the Steps, the control and the ROR
   read:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institution-unknown-id-answers-success/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institution-unknown-id-answers-success/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institution-unknown-id-answers-success/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institution-unknown-id-answers-success/lib.js).
   From a pkp-e2e checkout, on an install freshly loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/institution-unknown-id-answers-success/walk.js`

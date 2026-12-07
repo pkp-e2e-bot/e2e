@@ -11,7 +11,7 @@
   - 3.3: none (code; no plain language summary setting)
 - **Introduced** [cf6117cfe4](https://github.com/pkp/ojs/commit/cf6117cfe4daa01c53fd17d09226153c08b6713b) (OJS) and [6158ab4407](https://github.com/pkp/ops/commit/6158ab440790204cae78964b574880f834578d66) (OPS), the app side of `pkp/pkp-lib#11741`, for `pkp/pkp-lib#11540` · 2025-08-26 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-22)
-- **Tracked in** spec U21 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a16)
+- **Tracked in** spec U21 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a16)
 - **Checked** 2026-10-22, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,13 +169,13 @@ Reach:
   The timer save sends the same form, so it is refused the same way
   (code).
 - The hang after the refusal has its own report,
-  [U21-A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md).
+  [U21-A19](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A19-wizard-refused-save-hangs-saving.md).
   Fixing it stops the hang, but this refusal and its unexplained dialog
   remain.
 - Whether the summary is optional or required makes no difference: the
   word count refuses an over-limit summary either way (code). A
   required summary's own check was a separate fault on the same save
-  ([pkp-e2e#323](https://github.com/jardakotesovec/pkp-e2e/issues/323)),
+  ([pkp-e2e#323](https://github.com/pkp/e2e/issues/323)),
   fixed by pkp/pkp-lib#13585.
 - Editors' "Title & Abstract" on a submitted submission: a long summary
   is refused with "Go to Plain Language Summary: The plain language
@@ -199,10 +199,10 @@ same move for a required summary in `PKP\publication\Repository::validate()`
 the submission is in progress"); this applies that rule to the word
 count. OJS's diff is below; OPS
 needs the same move, in
-[`fix-ops.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/fix-ops.diff)
+[`fix-ops.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/fix-ops.diff)
 (its hunk starts at line 94).
 
-[`fix-ojs.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/fix-ojs.diff):
+[`fix-ojs.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/fix-ojs.diff):
 
 ```diff
 --- a/classes/publication/Repository.php
@@ -285,9 +285,9 @@ e2e scenario.
 ## Evidence
 
 - Kept script:
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/walk.js)
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/walk.js)
   with its
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/lib.js),
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plain-summary-over-word-limit-refused/lib.js),
   on an install freshly loaded from PKP's default test dataset:
   `ONLY=ojs,ops PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/plain-summary-over-word-limit-refused/walk.js`.
   The fix was tried on 2026-10-01 by applying the two diffs to the app

@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Media" page)
 - **Introduced** `pkp/ui-library#794` for `pkp/pkp-lib#12262` · [3f97137ce](https://github.com/pkp/ui-library/commit/3f97137cef11b99042ee8bcc96ff0dfe5dcf84e4) · 2026-05-06 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U47 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U47-media-files.md#omp2)
+- **Tracked in** spec U47 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U47-media-files.md#omp2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,7 +156,7 @@ Reach:
 
 Gate the `media` item of OMP's editorial menu on
 `permissions.canAccessProduction`, as OJS and OPS do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-media-download-refused-outside-production/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-media-download-refused-outside-production/fix.diff)):
 
 ```diff
 -		items.push(
@@ -212,7 +212,7 @@ with the fix in and out.
 - "Publication Formats", pushed beside "Media", has had no gate since
   2024 (80daa02d); for the same Copyeditor it shows only "You don't
   currently have access to that stage of the workflow."
-  ([U73 A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a13)).
+  ([U73 A13](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a13)).
   The team may want to decide both together; it is left out of this fix.
 - The guard: an e2e check that a press Copyeditor on a monograph in
   Copyediting gets no "Media" page, while a Layout Editor in Production
@@ -224,7 +224,7 @@ change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-media-download-refused-outside-production/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-media-download-refused-outside-production/walk.js),
   on an install loaded from PKP's default test dataset (pkp/datasets
   c657990, 2026-10-01, PostgreSQL), reset before each walk:
   `node bin/probe.js all shared/playwright/checks/issues/press-media-download-refused-outside-production/walk.js`

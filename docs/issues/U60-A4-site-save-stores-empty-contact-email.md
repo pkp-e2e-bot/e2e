@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5501` for `pkp/pkp-lib#5487` · [e7385784e5](https://github.com/pkp/pkp-lib/commit/e7385784e5de7ee996fd02630dfbe7157390e017) · 2020-02-11 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U60 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a4)
+- **Tracked in** spec U60 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a4)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -42,7 +42,7 @@ the tab.
 
 - **Lost**: the password-reset email for every user, with an empty
   page instead of the confirmation. An empty Site Name costs what spec
-  U60 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U60-site-settings.md#a1)
+  U60 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a1)
   describes for a fresh installation (an empty title on the site's
   home page, the application's name or logo in its place elsewhere);
   the default test dataset already has no Site Name.
@@ -204,7 +204,7 @@ Reach:
 ## Proposed fix
 
 Validate against the site's own schema
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-save-stores-empty-contact-email/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-save-stores-empty-contact-email/fix.diff)):
 
 ```diff
          ValidatorFactory::required(
@@ -268,9 +268,9 @@ Small: two lines in one shared class.
 
 - Kept script, taking the Steps through the screens on an install loaded
   from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-save-stores-empty-contact-email/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-save-stores-empty-contact-email/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-save-stores-empty-contact-email/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-save-stores-empty-contact-email/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/site-save-stores-empty-contact-email/walk.js [neighbour]`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). `neighbour` takes the

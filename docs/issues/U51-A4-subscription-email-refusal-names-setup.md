@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** not traced to a pull request; [f6af5e90bf](https://github.com/pkp/ojs/commit/f6af5e90bf060629f46a12dd7a664f7a9ef1d73f) · 2006-06-08 · michaelf (commit author; no GitHub handle known)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a4)
+- **Tracked in** spec U51 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -121,7 +121,7 @@ Reach:
 
 Change the English text to name the tab and every field the tab
 requires
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-email-refusal-names-setup/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-email-refusal-names-setup/fix.diff),
 against the OJS root):
 
 ```diff
@@ -156,8 +156,8 @@ with the contact saved the subscription saves.
 
 ## Evidence
 
-- Script: [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-email-refusal-names-setup/walk.js)
-  (helpers in [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/lib.js)),
+- Script: [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-email-refusal-names-setup/walk.js)
+  (helpers in [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-form-date-box-shows-today/lib.js)),
   steps 1 to 7 and then the contact saved and steps 3 to 7 again, on an
   install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/subscription-email-refusal-names-setup/walk.js`.

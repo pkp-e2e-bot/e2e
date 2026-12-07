@@ -10,7 +10,7 @@
   - 3.3: none (code; no contributor list or wizard of this kind)
 - **Introduced** `pkp/pkp-lib#10880` (with `pkp/ui-library#507`) for `pkp/pkp-lib#7135` · [d7c67a46fe](https://github.com/pkp/pkp-lib/commit/d7c67a46fee724dfc003eb4b650021b5edb8e915) · 2025-02-06 · Bozana Bokan (bozana), commit by GaziYucel
 - **Upstream** none found (2026-11-23)
-- **Tracked in** spec U41 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a1) (the workflow and wizard half; the press book page half is [its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A1-book-page-long-credits-dangling-comma.md))
+- **Tracked in** spec U41 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a1) (the workflow and wizard half; the press book page half is [its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A1-book-page-long-credits-dangling-comma.md))
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ Read `affiliations` in both places and join the localized names.
   `pkp.localeKeys['common.commaListSeparator']` read becomes `this.t()`
   as well.
 
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contributor-rows-no-affiliation/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contributor-rows-no-affiliation/fix.diff):
 
 ```diff
 --- a/lib/ui-library/src/components/ListPanel/contributors/ContributorsListPanel.vue
@@ -247,7 +247,7 @@ Small: two short joins in two ui-library components.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/contributor-rows-no-affiliation/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/contributor-rows-no-affiliation/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/contributor-rows-no-affiliation/walk.js`
   on an install freshly reset to the default dataset. It takes the

@@ -10,7 +10,7 @@
   - 3.3: none (code; Smarty's own date modifier)
 - **Introduced** the templates' date patterns never changed; replacing Smarty's `date_format` modifier broke them: `pkp/pkp-lib#9303`, on 3.4 [d6b045e](https://github.com/pkp/pkp-lib/commit/d6b045eb39e2a782bfc0150d8f1e8f4addabc879) (PR `pkp/pkp-lib#10352`, first in 3.4.0-8), on `main` [22c0390](https://github.com/pkp/pkp-lib/commit/22c03902e1404e8c0bf8766d25d069fa6d9151d5) (first in 3.5.0 rc2) · 2024-09-06 · Alec Smecher (asmecher). A later OJS change, `pkp/ojs#4433` for `pkp/pkp-lib#10328` ([5d5b768](https://github.com/pkp/ojs/commit/5d5b768be96decc4233765b0b56029a98c5e88d0), 2024-10-01, Vitalii Bezsheiko, Vitaliy-1), moved three of the four lines to `->format()` with the same patterns.
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U12 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a15)
+- **Tracked in** spec U12 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a15)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -48,7 +48,7 @@ and the RSS 2.0 feed is a way round. Atom's `<updated>` is required, so
 the Atom feed is not valid Atom; the reader library tried still shows
 the announcements, without dates, so the feed keeps its purpose. That
 matches the MARC field 008 report's medium
-([U19-A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)).
+([U19-A15](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)).
 It would be high if common readers refused the feed.
 
 ## Steps to reproduce
@@ -144,9 +144,9 @@ Reach:
 - The same mistake, a `strftime()` pattern handed to Carbon, is in other
   templates, each reported or tracked apart: the "Endnote/Zotero/Mendeley
   (RIS)" citation download
-  ([U13-A8-ris-download-dates-percent-signs.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-A8-ris-download-dates-percent-signs.md)),
+  ([U13-A8-ris-download-dates-percent-signs.md](https://github.com/pkp/e2e/blob/main/docs/issues/U13-A8-ris-download-dates-percent-signs.md)),
   MARC field 008 in OAI-PMH
-  ([U19-A15-oai-marc-008-date-percent-signs.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)),
+  ([U19-A15-oai-marc-008-date-percent-signs.md](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A15-oai-marc-008-date-percent-signs.md)),
   and the COUNTER report's `Created` attribute
   (`plugins/reports/counter/templates/reportxml.tpl` and `sushixml.tpl`,
   in the code). The RIS report's fix changes the three date patterns
@@ -161,7 +161,7 @@ templates already do (`date_format:"Y-m-d\TH:i:sP"` in its `atom.tpl`,
 `date_format:"Y-m-d"` in its `rss.tpl`), and drop the `regex_replace`,
 since "P" already prints the offset with a colon. A proposal; the team
 decides.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-feed-dates-percent-signs/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-feed-dates-percent-signs/fix.diff)
 (against the OJS root):
 
 ```diff
@@ -218,7 +218,7 @@ web feed plugin uses, with no data repair.
 - Kept script that takes the Steps on OJS, on installs freshly loaded
   from PKP's default test dataset (pkp/datasets 566bb1f, 2026-10-03, the
   `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/announcement-feed-dates-percent-signs/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/announcement-feed-dates-percent-signs/walk.js),
+  [`shared/playwright/checks/issues/announcement-feed-dates-percent-signs/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/announcement-feed-dates-percent-signs/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/announcement-feed-dates-percent-signs/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It opens each feed in
   the browser and reads its raw XML in the same session. With `NB=1` in

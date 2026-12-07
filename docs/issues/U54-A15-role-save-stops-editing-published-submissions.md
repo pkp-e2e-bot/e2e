@@ -10,7 +10,7 @@
   - 3.3: none (code; no Done stage)
 - **Introduced** `pkp/pkp-lib#13312` with `pkp/ojs#5816`, `pkp/omp#2459` and `pkp/ops#1398`, for `pkp/pkp-lib#13109` · [65901c4f7a](https://github.com/pkp/pkp-lib/commit/65901c4f7ab46daeeb4767571245177722e35bec), [0dbb274a45](https://github.com/pkp/ojs/commit/0dbb274a45da3ca3f1b90a8220cb465aef7f623d) · 2026-09-10 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-11-13); `pkp/pkp-lib#13109` (closed) gave the roles the Done stage this save takes away
-- **Tracked in** spec U54 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a15)
+- **Tracked in** spec U54 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a15)
 - **Checked** 2026-11-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -216,7 +216,7 @@ Reach:
 ## Proposed fix
 
 Let the window replace only the stages it offers
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-save-drops-done-stage/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-save-drops-done-stage/fix.diff)):
 
 ```diff
 -        // Remove all existing stage assignments for this user group
@@ -298,7 +298,7 @@ unreleased branch, and it is the SQL above rather than a migration.
 ## Evidence
 
 - Kept script, with its helpers in `lib.js` beside it:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-save-drops-done-stage/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-save-drops-done-stage/walk.js).
   It walks parts A and B; `MODE=nb` walks the two saves the fix must
   leave alone. Command:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/role-save-drops-done-stage/walk.js`

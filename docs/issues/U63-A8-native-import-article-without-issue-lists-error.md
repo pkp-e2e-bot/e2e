@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2646` (the Native Import/Export Plugin rework for 3.2) · [5dcbc94c2a](https://github.com/pkp/ojs/commit/5dcbc94c2af4eda1a1ca9f970f0a36a9691780dc) · 2020-02-26 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a8) (the issue-identification line)
+- **Tracked in** spec U63 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a8) (the issue-identification line)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -180,7 +180,7 @@ It was tried on OJS `main` with the Steps: step 6 then read only the
 success text. Submission 17, exported and imported the same way, read
 only the success text and was placed in Vol. 1 No. 2 (2014) with the fix
 in and with it out. The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-article-without-issue-lists-error/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-article-without-issue-lists-error/fix.diff).
 
 **Alternatives**
 
@@ -220,9 +220,9 @@ with no data repair.
 
 - Kept script that runs the Steps (and the submission 17 control) in the
   browser on OJS, on an install loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-article-without-issue-lists-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-article-without-issue-lists-error/walk.js)
   (the Native XML page helpers in
-  [unknown-section-import-broken-submission/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
+  [unknown-section-import-broken-submission/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/native-import-article-without-issue-lists-error/walk.js`.
 - The fix, tried 2026-10-01 on the `main` tips below:
@@ -237,7 +237,7 @@ with no data repair.
   - main: OJS bade233f73 (lib/pkp 2e377d27fc). OMP 3b0ecf794 and OPS
     c8af945bb7 (lib/pkp 3dc90c81a6) were walked through the same round
     trip into `publicknowledge` (OMP submission 2, OPS submission 1, by
-    [native-import-other-context-resets-contributor-roles/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/walk.js)
+    [native-import-other-context-resets-contributor-roles/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/walk.js)
     with `SAME_CONTEXT=1`): success text only.
   - stable-3_5_0: OJS 92b9a16b48 (lib/pkp a9c76aed62). The walk showed
     the same as on `main`, and lines 83 and 170–172 read the same there.

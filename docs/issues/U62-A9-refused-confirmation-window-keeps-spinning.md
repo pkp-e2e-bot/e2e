@@ -10,7 +10,7 @@
   - 3.3: none (code; the same)
 - **Introduced** `pkp/pkp-lib#9871` for `pkp/pkp-lib#9870` · [047c7598f1](https://github.com/pkp/pkp-lib/commit/047c7598f1f2e83c93687566bc9bc2fd5b374f02) · 2024-04-10 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U62 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a9), spec U58 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a12), spec U74 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a14)
+- **Tracked in** spec U62 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a9), spec U58 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a12), spec U74 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a14)
 - **Checked** 2026-10-02 (components, plugins) and 2026-10-03 (OMP representatives), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -117,7 +117,7 @@ in Production with the format "PDF" and no representatives):
 component can be deleted, you must associate all related submission
 files with a different component." At step 12 it shows a refusal alert
 too: on OJS and OPS a raw key, a fault of its own
-([U62-A9-plugin-switch-refusal-raw-key.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U62-A9-plugin-switch-refusal-raw-key.md)),
+([U62-A9-plugin-switch-refusal-raw-key.md](https://github.com/pkp/e2e/blob/main/docs/issues/U62-A9-plugin-switch-refusal-raw-key.md)),
 on OMP "You do not have sufficient privileges to manage this plugin."
 At step 17 it shows "You can not delete this representative because
 they are assigned to the market metadata for one or more publication
@@ -199,7 +199,7 @@ Reach:
 
 Close the window after any answer `handleJson()` can read, in
 `RemoteActionConfirmationModalHandler.remoteResponse()`:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/fix.diff).
 
 ```diff
 --- a/lib/pkp/js/controllers/modal/RemoteActionConfirmationModalHandler.js
@@ -260,8 +260,8 @@ handler's own success path.
 ## Evidence
 
 - The kept script for steps 1 to 13 (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/lib.js)):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/walk.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/lib.js)):
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/walk.js).
   It takes steps 6 to 13 (with a refused tick of "Google Analytics
   Plugin" before step 12), then "Cancel"; run with an argument it takes
   the control and steps 1 to 5 instead, closing the window with
@@ -269,7 +269,7 @@ handler's own success path.
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/plugin-disable-refused-window-keeps-spinning/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - The kept script for steps 14 to 18:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js)
   of the representatives reports, which also presses "OK" again and
   then "Cancel":
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js`.

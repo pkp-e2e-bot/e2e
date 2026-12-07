@@ -10,7 +10,7 @@
   - 3.3: none (code; no reviewer suggestions)
 - **Introduced** `pkp/pkp-lib#10497` for `pkp/pkp-lib#4787` · [08d4cf9c89](https://github.com/pkp/pkp-lib/commit/08d4cf9c89dbf559f3a3becb5af86f13d48fb849) · 2025-02-26 · Touhidur Rahman (touhidurabir)
 - **Upstream** `pkp/pkp-lib#13420` (open, 3.6 milestone, no PR), which reports this misspelling and a missing "the" in the "Reviewer Suggestion at Submission" setting's description; the fix here covers both
-- **Tracked in** spec U31 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a7)
+- **Tracked in** spec U31 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a7)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ Reach:
 Correct the English default text, and in the same change the
 setting's description that `pkp/pkp-lib#13420` also names, so the fix
 closes that issue
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/fix.diff);
 its paths start at the app root, so `git apply -p3` in a pkp-lib clone):
 
 ```diff
@@ -204,7 +204,7 @@ counted.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/walk.js) with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/walk.js) with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/lib.js),
   on an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/walk.js`
   (steps 1-10, with the A11 report's window read on the way).

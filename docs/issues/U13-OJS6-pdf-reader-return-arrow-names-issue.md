@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pdfJsViewer#73` for `pkp/pkp-lib#10208` · [8e0a905](https://github.com/pkp/pdfJsViewer/commit/8e0a90541a1ed2ea56e189dc3626cb84d16815a6) · 2024-08-19 · Hafsa Naeem (Hafsa-Naeem)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs6)
+- **Tracked in** spec U13 [OJS6](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs6)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
 
 Name the issue only when the page is an issue galley's, in the plugin's
 template
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/fix.diff)):
 
 ```diff
 -				{if $issue}
@@ -199,18 +199,18 @@ Small: one line in one template, tried, with an e2e check.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/walk.js)
+  [`shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/walk.js)
   takes the Steps in English and in French. Run it on an install freshly
   loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
-  [`neighbour.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/neighbour.js)
+  [`neighbour.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pdf-reader-return-arrow-names-issue/neighbour.js)
   beside it takes the control's steps; it was run with the fix out and
   in.
 - Walked on `main` and `stable-3_5_0`, on PostgreSQL, from
   pkp/datasets 38ab955 (2026-09-30). On `main` without the fix the
   Steps were taken by the journal control of
-  [`preprint-pdf-reader-return-arrow-raw-key/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js),
+  [`preprint-pdf-reader-return-arrow-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-pdf-reader-return-arrow-raw-key/walk.js),
   which takes the same five steps on article 17; `walk.js` itself ran
   on `main` with the fix in and on 3.5. No request failed and no script
   error showed. A database plays no part (a template).

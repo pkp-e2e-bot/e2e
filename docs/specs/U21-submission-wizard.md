@@ -2167,7 +2167,7 @@ Reader and a Moderator with no other role ("Author, Reader", "Author,
 Moderator"), and their second visit got the start form, in both runs:
 the override assigns the author group before it looks for a
 self-registering one, and returns none (Rules 3, 3a; OPS2).
-OPS7 issue report: [pkp-e2e#332](https://github.com/jardakotesovec/pkp-e2e/issues/332) ([docs/issues/U21-OPS7-preprint-not-allowed-page-raw-key.md](../issues/U21-OPS7-preprint-not-allowed-page-raw-key.md)).
+OPS7 issue report: [pkp-e2e#332](https://github.com/pkp/e2e/issues/332) ([docs/issues/U21-OPS7-preprint-not-allowed-page-raw-key.md](../issues/U21-OPS7-preprint-not-allowed-page-raw-key.md)).
 
 <a id="fn-d"></a>
 **d** — Start form. Shared `PKP\components\forms\submission\StartSubmission`
@@ -2415,7 +2415,7 @@ before the child steps render, so it measures an empty row; only a later
 size change (OPS's "Upload Files" filling in after "Loading") makes it
 check again. On `stable-3_5_0` the same day OJS stayed uncollapsed at
 1024 and 1050px on every load and OPS at 1024px on three loads of four.
-A10 issue report: [pkp-e2e#316](https://github.com/jardakotesovec/pkp-e2e/issues/316) ([docs/issues/U21-A10-phone-wizard-step-rail-not-collapsed.md](../issues/U21-A10-phone-wizard-step-rail-not-collapsed.md)).
+A10 issue report: [pkp-e2e#316](https://github.com/pkp/e2e/issues/316) ([docs/issues/U21-A10-phone-wizard-step-rail-not-collapsed.md](../issues/U21-A10-phone-wizard-step-rail-not-collapsed.md)).
 
 <a id="fn-i"></a>
 **i** — Autosave. `autosave` mixin: a 500 ms job timer
@@ -2475,7 +2475,7 @@ followed. The rail back to "Upload Files" saved the same way. The
 2026-08-25 observation in note f (no write on "Continue") was a step with
 nothing changed. An untouched step sent its timer save 58.7–59.7 s after
 typing stopped. Leaving: note fn-a15.
-A4 issue report: [pkp-e2e#324](https://github.com/jardakotesovec/pkp-e2e/issues/324) ([docs/issues/U21-A4-wizard-footer-claims-save-on-load.md](../issues/U21-A4-wizard-footer-claims-save-on-load.md)).
+A4 issue report: [pkp-e2e#324](https://github.com/pkp/e2e/issues/324) ([docs/issues/U21-A4-wizard-footer-claims-save-on-load.md](../issues/U21-A4-wizard-footer-claims-save-on-load.md)).
 
 <a id="fn-j"></a>
 **j** — Save for later. `SubmissionWizardPage.saveForLater()` flushes
@@ -2647,8 +2647,8 @@ submitted" beside the copyright entry rendered verbatim "{$filename}
 ({username}) agreed to the copyright terms for submission." — the
 `{$filename}` token literal (A5). The copyright box must be re-ticked on
 every fresh visit to Review (test-authoring note).
-A6 issue report: [pkp-e2e#326](https://github.com/jardakotesovec/pkp-e2e/issues/326) ([docs/issues/U21-A6-double-submit-empty-problems-banner.md](../issues/U21-A6-double-submit-empty-problems-banner.md)).
-A5 issue report: [pkp-e2e#325](https://github.com/jardakotesovec/pkp-e2e/issues/325) ([docs/issues/U21-A5-copyright-agreed-log-raw-placeholder.md](../issues/U21-A5-copyright-agreed-log-raw-placeholder.md)).
+A6 issue report: [pkp-e2e#326](https://github.com/pkp/e2e/issues/326) ([docs/issues/U21-A6-double-submit-empty-problems-banner.md](../issues/U21-A6-double-submit-empty-problems-banner.md)).
+A5 issue report: [pkp-e2e#325](https://github.com/pkp/e2e/issues/325) ([docs/issues/U21-A5-copyright-agreed-log-raw-placeholder.md](../issues/U21-A5-copyright-agreed-log-raw-placeholder.md)).
 
 <a id="fn-n"></a>
 **n** — Complete/terminal screens. `complete.tpl` (OJS/OMP, AFFW-129):
@@ -2704,7 +2704,7 @@ another draft succeeded through the same flow. Mechanism: OPS drafts sit
 on the Production stage, so the author never holds the *submission-stage*
 author assignment `canCurrentUserDelete()` demands — the footer's
 `$canCancelSubmission` check does not mirror it.
-OPS3 issue report: [pkp-e2e#331](https://github.com/jardakotesovec/pkp-e2e/issues/331) ([docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md](../issues/U21-OPS3-author-cancel-draft-does-nothing.md)).
+OPS3 issue report: [pkp-e2e#331](https://github.com/pkp/e2e/issues/331) ([docs/issues/U21-OPS3-author-cancel-draft-does-nothing.md](../issues/U21-OPS3-author-cancel-draft-does-nothing.md)).
 
 <a id="fn-p"></a>
 **p** — Section closed mid-draft. `PKPSubmissionHandler::showWizard()`
@@ -2845,9 +2845,9 @@ confirmation for your records." (A7); the same user type submitting as
 "Author" got "Thank you for your submission to {journal}". On OPS the
 "Preprint Server manager" submitter got only the needs-an-editor email
 (the can-post case, OPS5).
-A7 issue reports: [pkp-e2e#328](https://github.com/jardakotesovec/pkp-e2e/issues/328) ([docs/issues/U21-A7-completion-screen-claims-unsent-confirmation.md](../issues/U21-A7-completion-screen-claims-unsent-confirmation.md)) (the screen's claim) and [pkp-e2e#327](https://github.com/jardakotesovec/pkp-e2e/issues/327) ([docs/issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md](../issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md)) (the editorial-role submitter, with OPS5).
-OPS5 issue report: [pkp-e2e#327](https://github.com/jardakotesovec/pkp-e2e/issues/327) ([docs/issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md](../issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md)).
-A8 issue report: [pkp-e2e#329](https://github.com/jardakotesovec/pkp-e2e/issues/329) ([docs/issues/U21-A8-section-editors-not-assigned-second-journal.md](../issues/U21-A8-section-editors-not-assigned-second-journal.md)).
+A7 issue reports: [pkp-e2e#328](https://github.com/pkp/e2e/issues/328) ([docs/issues/U21-A7-completion-screen-claims-unsent-confirmation.md](../issues/U21-A7-completion-screen-claims-unsent-confirmation.md)) (the screen's claim) and [pkp-e2e#327](https://github.com/pkp/e2e/issues/327) ([docs/issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md](../issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md)) (the editorial-role submitter, with OPS5).
+OPS5 issue report: [pkp-e2e#327](https://github.com/pkp/e2e/issues/327) ([docs/issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md](../issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md)).
+A8 issue report: [pkp-e2e#329](https://github.com/pkp/e2e/issues/329) ([docs/issues/U21-A8-section-editors-not-assigned-second-journal.md](../issues/U21-A8-section-editors-not-assigned-second-journal.md)).
 
 <a id="fn-r"></a>
 **r** — Schema. The submission record itself is defined in the shared
@@ -2897,7 +2897,7 @@ Workflow → Emails reopened after saving "Do not send an email." listed
 only." and "Do not send an email." all unchecked, and the acknowledgement
 stayed off. The form is the shared lib/pkp Emails settings form, so OMP
 and OPS are expected to match; not reopened there.
-Issue report: [pkp-e2e#318](https://github.com/jardakotesovec/pkp-e2e/issues/318) ([docs/issues/U21-A12-emails-confirmation-off-shows-unselected.md](../issues/U21-A12-emails-confirmation-off-shows-unselected.md)).
+Issue report: [pkp-e2e#318](https://github.com/pkp/e2e/issues/318) ([docs/issues/U21-A12-emails-confirmation-off-shows-unselected.md](../issues/U21-A12-emails-confirmation-off-shows-unselected.md)).
 
 <a id="fn-a13"></a>
 **fn-a13** — Language change and the copied contributor. The wizard's
@@ -2974,7 +2974,7 @@ Submission" left the start form in place with the error under "Submit
 As", and no draft was created; "Author" picked, the same user submitted
 normally. OPS control: a Moderator + Author got no "Submit As" and
 submitted as Author.
-Issue report: [pkp-e2e#319](https://github.com/jardakotesovec/pkp-e2e/issues/319) ([docs/issues/U21-A14-section-editor-submit-as-refused.md](../issues/U21-A14-section-editor-submit-as-refused.md)).
+Issue report: [pkp-e2e#319](https://github.com/pkp/e2e/issues/319) ([docs/issues/U21-A14-section-editor-submit-as-refused.md](../issues/U21-A14-section-editor-submit-as-refused.md)).
 
 <a id="fn-a15"></a>
 **fn-a15** — A15. Live-probed 2026-09-28, two runs per app on all three:
@@ -3016,7 +3016,7 @@ Crash: the page error "Cannot read properties of undefined (reading
 'url')" about 4 s after the 400, in every over-limit drive (OJS 6 of 6,
 OPS 4 of 4). Control: a 10-word summary saved (200, "Last saved…"),
 showed on "Review" and survived a reload.
-Issue report: [pkp-e2e#320](https://github.com/jardakotesovec/pkp-e2e/issues/320) ([docs/issues/U21-A16-plain-summary-over-word-limit-refused.md](../issues/U21-A16-plain-summary-over-word-limit-refused.md)).
+Issue report: [pkp-e2e#320](https://github.com/pkp/e2e/issues/320) ([docs/issues/U21-A16-plain-summary-over-word-limit-refused.md](../issues/U21-A16-plain-summary-over-word-limit-refused.md)).
 
 <a id="fn-a17"></a>
 **fn-a17** — A17. `AssignEditors` sends the needs-an-editor mail and task
@@ -3049,7 +3049,7 @@ reload "Details" read "Autosave check leavelate" and a longer cut (OMP),
 OMP typed as fast in one run and was cut, so whole or cut follows where
 the typing falls against the 500 ms tick, not the app. No response of
 400 or more, no page error, no browser dialog.
-Issue report: [pkp-e2e#321](https://github.com/jardakotesovec/pkp-e2e/issues/321) ([docs/issues/U21-A18-wizard-saves-late-typing-cut.md](../issues/U21-A18-wizard-saves-late-typing-cut.md)).
+Issue report: [pkp-e2e#321](https://github.com/pkp/e2e/issues/321) ([docs/issues/U21-A18-wizard-saves-late-typing-cut.md](../issues/U21-A18-wizard-saves-late-typing-cut.md)).
 
 <a id="fn-a19"></a>
 **fn-a19** — Rules 9b and 9c, A19. ui-library `SubmissionWizardPage.vue`
@@ -3082,7 +3082,7 @@ the Title read as before. Controls the same runs (Rule 9a): a 500 from
 the route and an aborted request on the same save gave "Reconnecting",
 a retry 4.1–4.7 s later answering 200, "Last saved 4 seconds ago", the
 buttons enabled, and the Title kept after a reload.
-Issue report: [pkp-e2e#322](https://github.com/jardakotesovec/pkp-e2e/issues/322) ([docs/issues/U21-A19-wizard-refused-save-hangs-saving.md](../issues/U21-A19-wizard-refused-save-hangs-saving.md)).
+Issue report: [pkp-e2e#322](https://github.com/pkp/e2e/issues/322) ([docs/issues/U21-A19-wizard-refused-save-hangs-saving.md](../issues/U21-A19-wizard-refused-save-hangs-saving.md)).
 
 <a id="fn-a21"></a>
 **fn-a21** — A21. `PKPSubmissionHandler::getSubmitUserGroups()` (and
@@ -3100,7 +3100,7 @@ fn-omp3 (a Series editor + Author and a Press editor + Author, four
 visits each) kept one order on every visit. Scratch contexts on
 2026-09-28 listed "Author" first on OJS (six visits) and OPS (four):
 note fn-omp3.
-Issue report: [pkp-e2e#986](https://github.com/jardakotesovec/pkp-e2e/issues/986) ([docs/issues/U21-A21-submit-as-role-order-not-fixed.md](../issues/U21-A21-submit-as-role-order-not-fixed.md)).
+Issue report: [pkp-e2e#986](https://github.com/pkp/e2e/issues/986) ([docs/issues/U21-A21-submit-as-role-order-not-fixed.md](../issues/U21-A21-submit-as-role-order-not-fixed.md)).
 
 <a id="fn-a22"></a>
 **fn-a22** — A22. First seen 2026-10-01 while walking A10, whose issue
@@ -3127,7 +3127,7 @@ and 0px box showed on the first load. `stable-3_5_0`, the same roles:
 side menu 336px and `#app-main` 39px, but the box 153px wide, typing
 landed, and "Begin Submission" at 375px opened the wizard (POST
 `/api/v1/submissions` 200). No crashes, dialogs or notices in any run.
-Issue report: [pkp-e2e#992](https://github.com/jardakotesovec/pkp-e2e/issues/992) ([docs/issues/U21-A22-phone-start-screen-title-box-no-width.md](../issues/U21-A22-phone-start-screen-title-box-no-width.md)).
+Issue report: [pkp-e2e#992](https://github.com/pkp/e2e/issues/992) ([docs/issues/U21-A22-phone-start-screen-title-box-no-width.md](../issues/U21-A22-phone-start-screen-title-box-no-width.md)).
 
 <a id="fn-a23"></a>
 **fn-a23** — Rule 3a, A23. A user with no submission-stage group gets
@@ -3198,7 +3198,7 @@ on "Upload Files", the later rail entries plain text. Before that,
 "Complete submission", the Saved for Later screen's link and the mail's
 link each opened the bare address and reopened on "Contributors". No
 response of 500 or more and no page error in any run.
-Issue report: [pkp-e2e#1101](https://github.com/jardakotesovec/pkp-e2e/issues/1101) ([docs/issues/U21-A24-wizard-reload-opens-first-step.md](../issues/U21-A24-wizard-reload-opens-first-step.md)).
+Issue report: [pkp-e2e#1101](https://github.com/pkp/e2e/issues/1101) ([docs/issues/U21-A24-wizard-reload-opens-first-step.md](../issues/U21-A24-wizard-reload-opens-first-step.md)).
 
 <a id="fn-a25"></a>
 **fn-a25** — A25. Mechanism: note c (the page's Submission-stage roster
@@ -3226,7 +3226,7 @@ offered "Start A New Submission", which landed on the same page, its
 links "Contact" and the contact's mail address. The Preprint Server
 manager got the form at both ends. No response of 500 or more and no
 page error in any run.
-Issue report: [pkp-e2e#1109](https://github.com/jardakotesovec/pkp-e2e/issues/1109) ([docs/issues/U21-A25-manager-turned-away-from-make-submission.md](../issues/U21-A25-manager-turned-away-from-make-submission.md)).
+Issue report: [pkp-e2e#1109](https://github.com/pkp/e2e/issues/1109) ([docs/issues/U21-A25-manager-turned-away-from-make-submission.md](../issues/U21-A25-manager-turned-away-from-make-submission.md)).
 
 <a id="fn-a26"></a>
 **fn-a26** — A26. Mechanism: note e (`Repo::submission()->add()`'s
@@ -3283,7 +3283,7 @@ closed with "OK" at about 3 s, was open again at 36 s. A reload opened
 "Yes" sent the save, 200, and a second reload showed the comment and
 "Category A" kept (but one OMP run: A28). No server error and no page
 error in any run.
-Issue report: [pkp-e2e#1127](https://github.com/jardakotesovec/pkp-e2e/issues/1127) ([docs/issues/U21-A27-wizard-signed-in-again-resends-refused-save.md](../issues/U21-A27-wizard-signed-in-again-resends-refused-save.md)).
+Issue report: [pkp-e2e#1127](https://github.com/pkp/e2e/issues/1127) ([docs/issues/U21-A27-wizard-signed-in-again-resends-refused-save.md](../issues/U21-A27-wizard-signed-in-again-resends-refused-save.md)).
 
 <a id="fn-a28"></a>
 **fn-a28** — A28. The autosave mixin's `_getNextAutosave()` removes the
@@ -3316,7 +3316,7 @@ and 3 s after the press, no dialog and no browser dialog, the step rail
 still shown; a wait of 30 s for the start form timed out. OPS not driven;
 its suite, like the other two, reaches the start form through My
 Submissions. The run logs record no server error and no page error.
-Issue report: [pkp-e2e#1128](https://github.com/jardakotesovec/pkp-e2e/issues/1128) ([docs/issues/U21-A29-wizard-sidebar-start-does-nothing.md](../issues/U21-A29-wizard-sidebar-start-does-nothing.md)).
+Issue report: [pkp-e2e#1128](https://github.com/pkp/e2e/issues/1128) ([docs/issues/U21-A29-wizard-sidebar-start-does-nothing.md](../issues/U21-A29-wizard-sidebar-start-does-nothing.md)).
 
 <a id="fn-omp1"></a>
 **fn-omp1** — OMP divergence points: `StartSubmission` (OMP) adds
@@ -3345,7 +3345,7 @@ building the scenario tooling, through the settings form's own validation:
 address." and accepted on OJS and OPS; the box's help text read "Separate
 multiple email addresses with a comma. Example:
 one@example.com,two@example.com" on all three apps.
-Issue report: [pkp-e2e#330](https://github.com/jardakotesovec/pkp-e2e/issues/330) ([docs/issues/U21-OMP2-press-refuses-notify-anyone-list.md](../issues/U21-OMP2-press-refuses-notify-anyone-list.md)).
+Issue report: [pkp-e2e#330](https://github.com/pkp/e2e/issues/330) ([docs/issues/U21-OMP2-press-refuses-notify-anyone-list.md](../issues/U21-OMP2-press-refuses-notify-anyone-list.md)).
 
 <a id="fn-omp3"></a>
 **fn-omp3** — OMP3. `getSubmitUserGroups()` (note c) reads the user's
@@ -3451,7 +3451,7 @@ file link; after a reload "HTML" linked to "preprint.html", so the
 galley, its label and its file were all stored, and "Review" still read
 "No files have been uploaded for this submission.". The "also after a
 reload" seen on 2026-09-28 did not hold.
-Issue report: [pkp-e2e#333](https://github.com/jardakotesovec/pkp-e2e/issues/333) ([docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md](../issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md)).
+Issue report: [pkp-e2e#333](https://github.com/pkp/e2e/issues/333) ([docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md](../issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md)).
 
 <a id="fn-ops9"></a>
 **fn-ops9** — OPS9. Review panel `review-galleys.tpl` (note l).
@@ -3467,7 +3467,7 @@ after a reload, with "Upload Files" listing the two galleys "Poster"
 and "PDF", "Review" read "No files have been uploaded for this
 submission." on `main` and "Poster Preprint Text", "PDF Preprint Text"
 on 3.5, so the report's "3.5: none" holds.
-Issue report: [pkp-e2e#333](https://github.com/jardakotesovec/pkp-e2e/issues/333) ([docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md](../issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md)).
+Issue report: [pkp-e2e#333](https://github.com/pkp/e2e/issues/333) ([docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md](../issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md)).
 
 <a id="fn-ops10"></a>
 **fn-ops10** — OPS10. Mechanism and the 2026-09-28 drive: note q (the
@@ -3499,7 +3499,7 @@ lines. After a reload and "Continue" to "Review": `main` "No files have
 been uploaded for this submission." (OPS9), 3.5 "Poster Preprint
 Text", "PDF Preprint Text". "Order", "Cancel ordering" with no drag left
 "Poster", "PDF". No page error and no server error in any run.
-Issue report: [pkp-e2e#1019](https://github.com/jardakotesovec/pkp-e2e/issues/1019) ([docs/issues/U72-A13-wizard-review-chapters-old-order.md](../issues/U72-A13-wizard-review-chapters-old-order.md)), joined 2026-10-21.
+Issue report: [pkp-e2e#1019](https://github.com/pkp/e2e/issues/1019) ([docs/issues/U72-A13-wizard-review-chapters-old-order.md](../issues/U72-A13-wizard-review-chapters-old-order.md)), joined 2026-10-21.
 
 <a id="fn-ops12"></a>
 **fn-ops12** — OPS12. lib/pkp's `PKPSubmissionController::add()`
@@ -3516,7 +3516,7 @@ drive): the 400 body read
 start form showed the raw key under "Section" and as "Go to Section:
 ##api.submission.400.inactiveSection##" at its foot; OJS's runs read
 "This section is no longer receiving submissions." in both places.
-Issue report: [pkp-e2e#1129](https://github.com/jardakotesovec/pkp-e2e/issues/1129) ([docs/issues/U21-OPS12-start-form-closed-section-raw-key.md](../issues/U21-OPS12-start-form-closed-section-raw-key.md)).
+Issue report: [pkp-e2e#1129](https://github.com/pkp/e2e/issues/1129) ([docs/issues/U21-OPS12-start-form-closed-section-raw-key.md](../issues/U21-OPS12-start-form-closed-section-raw-key.md)).
 
 <a id="fn-s"></a>
 **s** — Scenario seeding. Use the seeded context (`publicknowledge`) and

@@ -15,14 +15,14 @@
     (the Kind rests on the two cases above, which showed right in OJS
     2.x)
 - **Upstream** `pkp/pkp-lib#8175` (open), covering the editorial roles only
-- **Tracked in** spec U51 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a7)
+- **Tracked in** spec U51 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a7)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 Update 2026-12-01: readers with a paid "Association Membership" are no
 longer listed among the users this page misleads. On `main`, 3.5 and
 3.4 a separate fault refuses members every galley
-([pkp-e2e#1111](https://github.com/jardakotesovec/pkp-e2e/issues/1111)),
+([pkp-e2e#1111](https://github.com/pkp/e2e/issues/1111)),
 so this page's padlock does not mislead them; the Cause keeps members
 for 3.3 only. The proposed fix now skips the per-article checks for
 users who can open every galley, and keeps articles from other issues
@@ -199,7 +199,7 @@ Reach:
   `dateEndMembership` is in the future, both download handlers open the
   galleys, and neither this page nor the article page checks it
   (code). Later versions refuse members whatever this page shows
-  ([pkp-e2e#1111](https://github.com/jardakotesovec/pkp-e2e/issues/1111)):
+  ([pkp-e2e#1111](https://github.com/pkp/e2e/issues/1111)):
   on `main` and 3.5 both handlers read a date the user no longer
   loads; on 3.4 the article handler does the same, and the issue
   handler calls `User::getSetting()`, which 3.4's `User` no longer has,
@@ -211,7 +211,7 @@ Reach:
 
 Decide the table of contents' links with the checks the galleys
 themselves use
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/fix.diff)).
 In `IssueHandler::setupIssueTemplate()`, the "Full Issue" flag follows
 `IssueHandler::userCanViewGalley()`, and for a user who cannot open
 every galley a per-article map follows `ArticleHandler::view()`; the
@@ -313,9 +313,9 @@ team must weigh the per-article queries on a public page.
 ## Evidence
 
 - The Steps as a Playwright script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/lib.js)),
   run with `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/walk.js`.
   For each user it records every link's text, computed icon and
   screen-reader text on the issue's page, and where the presses land.

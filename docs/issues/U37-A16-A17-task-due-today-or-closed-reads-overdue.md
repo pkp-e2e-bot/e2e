@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks)
 - **Introduced** the overdue line: [b641a430ff](https://github.com/pkp/pkp-lib/commit/b641a430ff56ad33ef89351e3f0ce5baf06cb5d3), PR `pkp/pkp-lib#12244` for `pkp/pkp-lib#12243`, 2026-01-26, Vitaliy Bezsheiko (Vitaliy-1). The badge: [c3bd2bc256](https://github.com/pkp/ui-library/commit/c3bd2bc2561fdc7b9a1e9b9a55d356243a54fd48), PR `pkp/ui-library#699` for `pkp/pkp-lib#11291`, 2025-09-15, Blesilda Biazon (blesildaramirez)
 - **Upstream** `pkp/pkp-lib#12570` (open), covering the closed task only, not the due date
-- **Tracked in** spec U37 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a16), [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a17)
+- **Tracked in** spec U37 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a16), [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a17)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -154,7 +154,7 @@ server's answer. In `TaskResource`, beside `determineStatus()`, a task
 is overdue while it is open and its due date is before today. The
 resource uses that for the line and returns it as `isOverdue`, and the
 badge reads that field instead of comparing dates itself
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-due-today-reads-overdue/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-due-today-reads-overdue/fix.diff)):
 
 ```php
 // lib/pkp/api/v1/submissions/tasks/resources/TaskResource.php
@@ -218,12 +218,12 @@ and the ui-library badge reads its answer.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-due-today-reads-overdue/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-due-today-reads-overdue/walk.js)
   takes steps 1–9 on each app. On an install freshly loaded from the
   default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/task-due-today-reads-overdue/walk.js`.
   Steps 10–12, and the control, are in
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-due-today-reads-overdue/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-due-today-reads-overdue/neighbour.js).
   It does not wait a day. Instead it moves the task's stored due date
   back one day (`UPDATE edit_tasks SET date_due = date_due - INTERVAL '1 day'`),
   which is the value the screen would have saved the day before.

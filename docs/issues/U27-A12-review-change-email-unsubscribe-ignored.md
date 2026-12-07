@@ -10,7 +10,7 @@
   - 3.3: none (code; the email has no unsubscribe link)
 - **Introduced** `pkp/pkp-lib#8452` for `pkp/pkp-lib#7874` · [6ce041ca01](https://github.com/pkp/pkp-lib/commit/6ce041ca016af92e5072b28455ed615ef2cb2105) · committed 2022-11-07, merged 2022-12-12 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U27 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a12)
+- **Tracked in** spec U27 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,7 +165,7 @@ notice under "Reviewing Events" and the new-version email under
 "Submission Events". The unsubscribe page and the tab then offer them,
 and the existing checks in `EditReviewForm::execute()` and
 `createNewPublicationVersionAndNotify()` take effect
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-change-email-unsubscribe-omits-type/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-change-email-unsubscribe-omits-type/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/notification/PKPNotificationManager.php
@@ -236,7 +236,7 @@ the walk, with the fix or without.
 - The new rows show on every profile's tab, a preprint server's too,
   where "A reviewer has commented on "Title"." already shows though the
   server has no reviews (spec U05
-  [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#ops1));
+  [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#ops1));
   a fix for that would hide the "Reviewing Events" rows there.
 - Unticking "Enable these types of notifications." on a new row also
   stops that in-app notification, as on every other row.
@@ -253,7 +253,7 @@ Small: four entries in pkp-lib's notification settings, and a test.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-change-email-unsubscribe-omits-type/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-change-email-unsubscribe-omits-type/walk.js)
   (helpers in `lib.js` beside it). Its `neighbour` mode checks that a
   reviewer who saves the "Notifications" tab unchanged still gets the
   email after an edit. From a pkp-e2e checkout, on an install freshly

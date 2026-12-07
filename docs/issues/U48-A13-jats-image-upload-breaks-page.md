@@ -11,7 +11,7 @@
   - 3.3: none (code; no "JATS XML" page)
 - **Introduced** `pkp/pkp-lib#9536` with `pkp/ui-library#300` for `pkp/pkp-lib#7505` · [af8ad0fe08](https://github.com/pkp/pkp-lib/commit/af8ad0fe08f436034944d324ff5905a7bb65a01c), [fa798c79](https://github.com/pkp/ui-library/commit/fa798c79fb17e2e8271b0ea975fe9c1528d2fd51) · 2023-12-18 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a13)
+- **Tracked in** spec U48 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a13)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -50,7 +50,7 @@ download the image as its JATS XML.
   copy. On `main` this works on a published version too, and the link
   then serves the generated XML. That is only because `main` offers
   "Delete" on published versions, which is itself
-  [pkp-e2e#554](https://github.com/jardakotesovec/pkp-e2e/issues/554).
+  [pkp-e2e#554](https://github.com/pkp/e2e/issues/554).
   3.5 offers no "Delete" there, and neither would `main` with A12
   fixed, so the version must be unpublished first (code).
 
@@ -161,7 +161,7 @@ submission metadata". The same holds on the published article, after
 which the link serves the generated XML. The plain-text upload at step
 11 is taken with "Your file has been uploaded.". Whether a non-XML file
 should be taken is a separate question, spec U48
-[A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a10).
+[A10](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a10).
 
 ## Cause
 
@@ -233,7 +233,7 @@ crash. Three places:
   'warning')` and stop, so a refusal (or any failed upload) is shown.
 
 The diff, against the `main` app root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-image-upload-breaks-page/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-image-upload-breaks-page/fix.diff).
 
 Tried on `main` (OJS):
 - Steps 4, 12 and 15 now answer 400. The page shows "This file cannot be
@@ -296,7 +296,7 @@ refusal (ui-library).
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-image-upload-breaks-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-image-upload-breaks-page/walk.js),
   `node bin/probe.js ojs shared/playwright/checks/issues/jats-image-upload-breaks-page/walk.js`,
   on an install freshly loaded from the default dataset (pkp/datasets
   e8dafbc, 2026-10-02, PostgreSQL, PHP 8.3's built-in server). It takes

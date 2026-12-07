@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; only when the confirmation email template is disabled)
 - **Introduced** not traced; present since at least [e79fc21e20](https://github.com/pkp/pkp-lib/commit/e79fc21e20f7c47c194d87e25b23897bbc036e77) (2022-10-18)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** U21 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a7)
+- **Tracked in** U21 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -32,7 +32,7 @@ email finds nothing and may wonder whether it did.
   (it is on by default, set to all authors). On a journal or press, also
   editors who submit under their editorial role; whether they should get
   the email is its own report
-  ([U21-A7-OPS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md)).
+  ([U21-A7-OPS5](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A7-OPS5-editorial-submitter-no-acknowledgement.md)).
   On a preprint server, only submitters whose preprint a moderator must
   review read the claim, so editors there are not misled.
 - **Way round**: none needed; the submission is on the submitter's
@@ -158,9 +158,9 @@ the editor has reviewed the submission, they will contact you."), and
 `submission.submit.complete.canNotPostNoEmail` in OPS, which its own
 template uses the same way. The three diffs, one per app root, each carry
 the pkp-lib part beside the app's own lines:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/fix-ops.diff).
 
 The listener logs the confirmation under `AUTHOR_SUBMISSION_ACK` during
 the submit request, so the entry exists before the screen loads.
@@ -203,13 +203,13 @@ a new sentence for when they were not.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/editorial-submitter-no-acknowledgement/lib.js)),
   run on an install loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/walk.js`.
   The check with the default setting is
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/completion-screen-claims-unsent-confirmation/neighbour.js),
   walked with each app's diff applied to its root and without it.
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, PostgreSQL, PKP
   datasets commit 27f1204 (2026-10-01). Tips: `main` OJS 4408b94def

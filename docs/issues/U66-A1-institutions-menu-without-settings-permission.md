@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10380` for `pkp/pkp-lib#5504` · [1330ac1283](https://github.com/pkp/pkp-lib/commit/1330ac128326a8ee735549bb33f22ee7c9f019e6) · 2024-11-18 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-09-30)
-- **Tracked in** spec U66 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#a1)
+- **Tracked in** spec U66 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#a1)
 - **Checked** 2026-09-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,11 +153,11 @@ Reach:
   the entry to the Subscription Manager, whom OJS's `SettingsHandler`
   does not admit to the page at all: a separate fault this fix does not
   cover, tracked as U51
-  [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a16).
+  [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a16).
 
 ## Proposed fix
 
-A proposal, tried on `main` ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutions-menu-without-settings-permission/fix.diff)).
+A proposal, tried on `main` ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutions-menu-without-settings-permission/fix.diff)).
 
 Recommended: exempt `institutions` in `ManagementHandler::authorize()`,
 as Announcements and the Comments page already are:
@@ -211,7 +211,7 @@ Small: one condition in one shared handler, and an e2e scenario.
 - Kept script that runs the Steps (journal and press) and the preprint
   server steps in the browser, on a fresh load of the default dataset,
   with `rvaca` as control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutions-menu-without-settings-permission/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutions-menu-without-settings-permission/walk.js),
   run with
   `PROBE_FEATURE=issues-rv3 PROBE_AGENT=rv3 node bin/probe.js all shared/playwright/checks/issues/institutions-menu-without-settings-permission/walk.js`
   (on 3.5 with `PKP_E2E_LINE=stable-3_5_0` in front). Where the page
@@ -241,7 +241,7 @@ Small: one condition in one shared handler, and an e2e scenario.
   `TemplateManager::setupBackendPage()` adds the entry with "Payments"
   whenever payments are enabled; not in this walk, seen on screen for
   the Editor in the spec's probe of 2026-09-28
-  ([q1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U66-institutions.md#fn-q1)).
+  ([q1](https://github.com/pkp/e2e/blob/main/docs/specs/U66-institutions.md#fn-q1)).
 - 3.4, by code: pkp-lib `stable-3_4_0` at df13621c2d
   (`ManagementHandler::authorize()` adds `ContextAccessPolicy` only; no
   `CanAccessSettingsPolicy`, no `permitSettings` anywhere), OJS

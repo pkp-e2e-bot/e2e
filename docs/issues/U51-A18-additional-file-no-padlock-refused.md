@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1499` for `pkp/pkp-lib#2577` · [4cb03fea7e](https://github.com/pkp/ojs/commit/4cb03fea7ee4b0b8c738152660eca41517d021ab) · 2017-08-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a18)
+- **Tracked in** spec U51 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a18)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -132,7 +132,7 @@ Reach:
 
 Give the additional file's link the padlock when it is restricted, in
 the Default Theme's stylesheet
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/additional-file-no-padlock-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/additional-file-no-padlock-refused/fix.diff)):
 
 ```diff
  .obj_galley_link_supplementary {
@@ -179,9 +179,9 @@ Small: one rule in one stylesheet, copied from the main link.
 ## Evidence
 
 - The Steps as a Playwright script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/additional-file-no-padlock-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/additional-file-no-padlock-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-contents-lock-galleys-reader-can-open/lib.js)),
   run with `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/additional-file-no-padlock-refused/walk.js`.
   It records each link's class, its computed icon (`::before` on a main
   link, `::after` on an additional file) and where each press lands.

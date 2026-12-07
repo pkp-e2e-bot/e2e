@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** `pkp/pkp-lib#6678` for `pkp/pkp-lib#6633` · [118d293e75](https://github.com/pkp/pkp-lib/commit/118d293e751413ad0e072cacd3d61a3f90d2ae42) · 2021-01-28 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#ops1)
+- **Tracked in** spec U59 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#ops1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -129,7 +129,7 @@ Reach:
 
 Give OPS the key back in `locale/en/admin.po`, with OJS's and OMP's
 sentence, so the three apps say the same:
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-path-zero-raw-code/fix-ops.diff).
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-path-zero-raw-code/fix-ops.diff).
 
 ```diff
 --- a/locale/en/admin.po
@@ -189,9 +189,9 @@ Small: one message in one locale file.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-path-zero-raw-code/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-path-zero-raw-code/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-server-path-zero-raw-code/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-server-path-zero-raw-code/lib.js))
   takes steps 1–7 on OJS, OMP and OPS by default. With `neighbour` it
   takes the two other path refusals, and with `reach` the empty path
   and the path "00". Each run starts from

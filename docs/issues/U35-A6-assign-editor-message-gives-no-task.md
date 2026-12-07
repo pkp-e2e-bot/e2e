@@ -10,7 +10,7 @@
   - 3.3: none (code; the message raises the task there)
 - **Introduced** `pkp/ojs#3609` and `pkp/omp#1242` for `pkp/pkp-lib#5716` · [8ff2353b4e](https://github.com/pkp/ojs/commit/8ff2353b4e1479db9ec658068265e76e0179657e) (OJS), [807511e244](https://github.com/pkp/omp/commit/807511e2441b7f13dadd588773c41b8f0f972566) (OMP) · 2022-11-03 and 2022-11-07; `pkp/ops#446` for `pkp/pkp-lib#8423` · [bd2534e095](https://github.com/pkp/ops/commit/bd2534e09565f50d8d858566d235dff6fc33c37d) (OPS) · 2023-01-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a6)
+- **Tracked in** spec U35 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a6)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -187,7 +187,7 @@ Reach:
 
 Name the three keys in the `switch`, the way `getEmailVariableNames()`
 in the same class does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-editor-message-gives-no-task/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-editor-message-gives-no-task/fix.diff)):
 
 ```diff
          switch ($templateKey) {
@@ -250,7 +250,7 @@ or plugin relies on.
 
 - The kept script takes the Steps, the control, and the "Notify" check
   named under the fix (the script's `neighbour` step):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-editor-message-gives-no-task/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-editor-message-gives-no-task/walk.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/assign-editor-message-gives-no-task/walk.js`,
@@ -267,7 +267,7 @@ or plugin relies on.
   after it, is left out.
 - OPS `main`: choosing "Assign Editor" left "Message" empty (the request
   answered 500), the fault reported in
-  [U35-OPS2-preprint-assign-editor-message-not-filled.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-OPS2-preprint-assign-editor-message-not-filled.md);
+  [U35-OPS2-preprint-assign-editor-message-not-filled.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-OPS2-preprint-assign-editor-message-not-filled.md);
   the walk typed a line there, as the Steps say.
 - Code reads. `main`: `sendMessage()`, `getEmailVariableNames()` and
   `_addAssignmentTaskNotification()`; each app's

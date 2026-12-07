@@ -1411,7 +1411,7 @@ Author; an HTML galley's window carried the "Dependent Files" list with
 its own "Upload File". A preprint server's submission wizard, which
 still shows the legacy grid, headed its "Edit" "Edit a Layout Galley"
 and its add window "Add File".
-Issue report: [pkp-e2e#622](https://github.com/jardakotesovec/pkp-e2e/issues/622) ([docs/issues/U46-A1-galley-edit-window-upload-heading.md](../../../../docs/issues/U46-A1-galley-edit-window-upload-heading.md)).
+Issue report: [pkp-e2e#622](https://github.com/pkp/e2e/issues/622) ([docs/issues/U46-A1-galley-edit-window-upload-heading.md](../../../../docs/issues/U46-A1-galley-edit-window-upload-heading.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — `galleyAdd()` chains `galleyChangeFile()` on any
@@ -1423,12 +1423,12 @@ file; `ArticleGalleyGridRow` adding its upload action only when
 (note p) wins over any file. Live-probed 2026-09-24 (note q8); the
 submission wizard's legacy grid on OPS opened no upload wizard for a
 remote galley and gave its row "Edit" and "Delete" only.
-Issue report: [pkp-e2e#623](https://github.com/jardakotesovec/pkp-e2e/issues/623) ([docs/issues/U46-A3-remote-galley-asked-for-file.md](../../../../docs/issues/U46-A3-remote-galley-asked-for-file.md)).
+Issue report: [pkp-e2e#623](https://github.com/pkp/e2e/issues/623) ([docs/issues/U46-A3-remote-galley-asked-for-file.md](../../../../docs/issues/U46-A3-remote-galley-asked-for-file.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note m. The earlier version's galley file keeps
 `assocId` = the earlier galley. Live-probed 2026-09-24 (note q15).
-Issue report: [pkp-e2e#618](https://github.com/jardakotesovec/pkp-e2e/issues/618) ([docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md](../../../../docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md)).
+Issue report: [pkp-e2e#618](https://github.com/pkp/e2e/issues/618) ([docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md](../../../../docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — `TableCellOrder.vue` (note j). The Contributors list's
@@ -1437,20 +1437,20 @@ arrows carry screen-reader text (*Contributors & affiliations*, Rule
 `button: img` in the accessibility tree; the Contributors arrows as
 "Increase position of Ava Author" / "Decrease position of Ava
 Author".
-Issue report: [pkp-e2e#619](https://github.com/jardakotesovec/pkp-e2e/issues/619) ([docs/issues/U46-A5-ordering-arrows-unnamed.md](../../../../docs/issues/U46-A5-ordering-arrows-unnamed.md)).
+Issue report: [pkp-e2e#619](https://github.com/pkp/e2e/issues/619) ([docs/issues/U46-A5-ordering-arrows-unnamed.md](../../../../docs/issues/U46-A5-ordering-arrows-unnamed.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — `ArticleGalleyForm` / `PreprintGalleyForm` add no check for
 `urlRemote`; `schemas/galley.json` gives it `validation: ["url"]`, used
 by `Repo::galley()->validate()`, which the grid never calls.
 Live-probed 2026-09-24 (note q9).
-Issue report: [pkp-e2e#624](https://github.com/jardakotesovec/pkp-e2e/issues/624) ([docs/issues/U46-A6-remote-galley-address-not-checked.md](../../../../docs/issues/U46-A6-remote-galley-address-not-checked.md)).
+Issue report: [pkp-e2e#624](https://github.com/pkp/e2e/issues/624) ([docs/issues/U46-A6-remote-galley-address-not-checked.md](../../../../docs/issues/U46-A6-remote-galley-address-not-checked.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Note j: every galley shares position 0 until an order is
 saved, so the database's own order decides the list. Live-probed
 2026-09-24 (note q12) on OJS and OPS, the same on both.
-Issue report: [pkp-e2e#617](https://github.com/jardakotesovec/pkp-e2e/issues/617) ([docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md](../../../../docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md)).
+Issue report: [pkp-e2e#617](https://github.com/pkp/e2e/issues/617) ([docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md](../../../../docs/issues/U46-A7-galley-format-moves-in-list-when-saved.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note g: `ArticleGalleyGridHandler::updateGalley()` /
@@ -1482,7 +1482,7 @@ shows its text alone). No request failed. OMP control: a monograph's
 Publication menu listed "Publication Formats" and no "Galleys".
 Not driven: whether "Save Order" or a confirmed "Delete" after a
 refusal and "Cancel" also shows the waiting notice; `stable-3_5_0`.
-Issue report: [pkp-e2e#367](https://github.com/jardakotesovec/pkp-e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../../../../docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)).
+Issue report: [pkp-e2e#367](https://github.com/pkp/e2e/issues/367) ([docs/issues/U09-A11-static-page-refusal-repeated-after-save.md](../../../../docs/issues/U09-A11-static-page-refusal-repeated-after-save.md)).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — Live-probed 2026-09-24 (note q15), twice on OJS: the
@@ -1496,7 +1496,7 @@ The copy's label link, `…/api/file/file-api/download-file`, answered
 and its menu still offered "More Information". OPS ran the same steps
 with no error. Controls on both apps: a published galley no version
 copied, and the copy itself, deleted cleanly.
-Issue report: [pkp-e2e#618](https://github.com/jardakotesovec/pkp-e2e/issues/618) ([docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md](../../../../docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md)).
+Issue report: [pkp-e2e#618](https://github.com/pkp/e2e/issues/618) ([docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md](../../../../docs/issues/U46-A4-OJS1-new-version-galley-shares-published-file.md)).
 
 <a id="fn-f-ojs2"></a>
 **f-ojs2** — `HtmlArticleGalleyPlugin::articleDownloadCallback()` serves
@@ -1559,7 +1559,7 @@ pkp/pkp-lib#13039 states "Editorial roles can edit galleys anytime
 pkp/pkp-lib#5750 (2020), when the legacy grid offered such a Moderator
 "View" alone. The issue report recommends that the server follow the
 page.
-Issue report: [pkp-e2e#613](https://github.com/jardakotesovec/pkp-e2e/issues/613) ([docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md](../../../../docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md)).
+Issue report: [pkp-e2e#613](https://github.com/pkp/e2e/issues/613) ([docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md](../../../../docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md)).
 
 <a id="fn-f-ops2"></a>
 **f-ops2** — Note c: the client offers a sub-editor every action
@@ -1571,7 +1571,7 @@ disables the form, refuses `updateGalley` for a new galley with
 Live-probed 2026-09-24 (note q3): the refused new galley's window
 showed no message, neither the `galley.cantEditPublished` text nor any
 other.
-Issue report: [pkp-e2e#613](https://github.com/jardakotesovec/pkp-e2e/issues/613) ([docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md](../../../../docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md)).
+Issue report: [pkp-e2e#613](https://github.com/pkp/e2e/issues/613) ([docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md](../../../../docs/issues/U46-OPS2-moderator-galleys-offered-then-refused.md)).
 
 <a id="fn-f-ops3"></a>
 **f-ops3** — Note c: the Author's row menu offers "Change File" from
@@ -1583,7 +1583,7 @@ current role does not have access to this operation.", and the galley
 still served `preprint.pdf`. Control: on a galley the Author added,
 "Change File" with `replacement.pdf` › "Complete" served the new
 file.
-Issue report: [pkp-e2e#614](https://github.com/jardakotesovec/pkp-e2e/issues/614) ([docs/issues/U46-OPS3-author-galley-change-file-refused.md](../../../../docs/issues/U46-OPS3-author-galley-change-file-refused.md)).
+Issue report: [pkp-e2e#614](https://github.com/pkp/e2e/issues/614) ([docs/issues/U46-OPS3-author-galley-change-file-refused.md](../../../../docs/issues/U46-OPS3-author-galley-change-file-refused.md)).
 
 ## Reference — entry points & surfaces
 

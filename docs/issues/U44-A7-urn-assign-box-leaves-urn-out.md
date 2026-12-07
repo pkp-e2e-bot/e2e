@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; OPS through its DOI plugin)
 - **Introduced** OJS [dba6c9d597](https://github.com/pkp/ojs/commit/dba6c9d5978b12ecd65fae02ab34e0229d3d8272) for `pkp/pkp-lib#1457` (no PR linked to the commit) · 2015-12-06 · Bozana Bokan (bozana); OMP `pkp/omp#306` for `pkp/pkp-lib#1527` · [825986f47](https://github.com/pkp/omp/commit/825986f471eeb933c5dd3a3dfec0f773efcdecd9) · 2016-07-12 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a7)
+- **Tracked in** spec U44 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,9 +125,9 @@ Reach:
 Pass the URN to the label in both includes of `urnSuffixEdit.tpl`,
 escaped the way the preview line just above prints the same value
 (`{$pubIdPlugin->getPubId($pubObject)|escape}`). OJS
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-assign-box-leaves-urn-out/fix-ojs.diff)),
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-assign-box-leaves-urn-out/fix-ojs.diff)),
 and the same two lines in OMP
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-assign-box-leaves-urn-out/fix-omp.diff)):
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-assign-box-leaves-urn-out/fix-omp.diff)):
 
 ```diff
 -					{include file=$templatePath pubId="" pubObjectType=$pubObjectType}
@@ -165,7 +165,7 @@ Small: two lines in one template per app.
 ## Evidence
 
 - Walk script, kept in this repo:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-assign-box-leaves-urn-out/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-assign-box-leaves-urn-out/walk.js)
   (helpers in `lib.js` beside it and in
   `../urn-check-digit-from-suffix-only/lib.js`), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/urn-assign-box-leaves-urn-out/walk.js`

@@ -4,13 +4,13 @@
 - **Effort** small
 - **Kind** defect
 - **Affects**
-  - main: OJS (hidden behind [pkp-e2e#211](https://github.com/jardakotesovec/pkp-e2e/issues/211))
+  - main: OJS (hidden behind [pkp-e2e#211](https://github.com/pkp/e2e/issues/211))
   - 3.5: OJS
   - 3.4: none (code; the plugin is not bundled)
   - 3.3: none (code; the plugin is not bundled)
 - **Introduced** `pkp/pflPlugin#58` · [fb289dd811](https://github.com/pkp/pflPlugin/commit/fb289dd8114c64931e96abea740bc43f9c0c9882) · 2025-07-07 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** `pkp/pflPlugin#41` (open), asking for English labels where a language has no translation; written before the labels moved to files, when such a page showed the panel with raw keys
-- **Tracked in** spec U13 [OJS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs3)
+- **Tracked in** spec U13 [OJS3](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,7 +165,7 @@ English built in.
 
 The change goes in pkp/pflPlugin's `PflPlugin.php`, followed by a
 submodule bump in OJS
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-missing-without-label-file/fix.diff)).
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-missing-without-label-file/fix.diff)).
 The diff's paths are against the OJS root; in a pkp/pflPlugin checkout
 it applies with `patch -p4`.
 
@@ -251,7 +251,7 @@ file, and a submodule bump, tried.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/publication-facts-panel-missing-without-label-file/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-missing-without-label-file/walk.js),
+  [`shared/playwright/checks/issues/publication-facts-panel-missing-without-label-file/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-missing-without-label-file/walk.js),
   with its helper in `lib.js` beside it. On 3.5:
   `PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 PROBE_FEATURE=issues-ir20-3_5 PROBE_AGENT=ir20 node bin/probe.js ojs shared/playwright/checks/issues/publication-facts-panel-missing-without-label-file/walk.js`.
   On `main`: the same without the first two variables, with
@@ -268,7 +268,7 @@ file, and a submodule bump, tried.
   through a second PHP server on the same code and database, whose file
   cache holds a `pflStats-<journal id>` entry with the answer pkp.sfu.ca
   gave on 2026-10-01 (`startStatsStandIn()` in
-  [`publication-facts-panel-never-shown/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-never-shown/lib.js)).
+  [`publication-facts-panel-never-shown/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-never-shown/lib.js)).
   What an install without that entry shows (the Preconditions' second
   item) is from that report's 3.5 walk and the code, not from this
   script.

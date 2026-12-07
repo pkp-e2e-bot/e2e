@@ -12,7 +12,7 @@
   [1dbbf23b9f](https://github.com/pkp/pkp-lib/commit/1dbbf23b9fcbd6349fcd09b76bd33fc401c56b09)
   (2008-09-19)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a3)
+- **Tracked in** spec U19 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -54,7 +54,7 @@ Preconditions:
   and a browser's address bar sends what a harvester sends.
 - On OPS leave steps 5 and 6 out: a preprint server's lists answer a
   server error on any `until`
-  ([pkp-e2e#252](https://github.com/jardakotesovec/pkp-e2e/issues/252)).
+  ([pkp-e2e#252](https://github.com/pkp/e2e/issues/252)).
 
 Steps:
 
@@ -156,7 +156,7 @@ Reach, checked in the code unless marked:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-impossible-date-accepted/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-impossible-date-accepted/fix.diff)
 applied to the three apps. With it, steps 2 to 4, 7 and 8 answer
 "Illegal from parameter" and steps 5 and 6 "Illegal until parameter".
 Dates that exist (the day form and the long form, a leap day, the last
@@ -225,7 +225,7 @@ Small: two lines in one function of pkp-lib, and a unit test.
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 2c84c3c, 2026-10-01, the `main` and `stable-3_5_0`
   PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/oai-impossible-date-accepted/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-impossible-date-accepted/walk.js),
+  [`shared/playwright/checks/issues/oai-impossible-date-accepted/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-impossible-date-accepted/walk.js),
   run with `PROBE_FEATURE=issues-a2 PROBE_AGENT=a2 node bin/probe.js all shared/playwright/checks/issues/oai-impossible-date-accepted/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It opens each address
   in the browser and reads the raw XML beside it. On 3.5 every step
@@ -269,7 +269,7 @@ Small: two lines in one function of pkp-lib, and a unit test.
   validation", "OAI strtotime" and "UTCtoTimestamp": nothing on this
   fault. `pkp/pkp-lib#13161` (open) is about the time of day in `from`
   and `until`, another fault
-  ([pkp-e2e's report of it](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A2-oai-from-until-ignore-time-of-day.md)).
+  ([pkp-e2e's report of it](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A2-oai-from-until-ignore-time-of-day.md)).
 - The walks ran on PostgreSQL; the fault is in PHP and does not depend
   on the database.
 - Not driven: hour 25 as `until` (by the code it adds no filter, unlike

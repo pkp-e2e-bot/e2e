@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** a commit for `pkp/pkp-lib#6206`, made without a pull request · [e7697a8626](https://github.com/pkp/pkp-lib/commit/e7697a8626422d66ce889edf07a7ca8eac492613) · 2020-08-25 · Alec Smecher (asmecher), for manager-level roles; `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 · Nate Wright (NateWr), for Section Editors and assistants
 - **Upstream** `pkp/pkp-lib#11320` (open), covering "More Information" in the "Files for Review" window; this report adds "Edit", "Delete" and the file name, the two Copyediting windows, the cause and a tried fix
-- **Tracked in** spec U36 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a19)
+- **Tracked in** spec U36 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a19)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -202,7 +202,7 @@ Reach:
 Recommended: give each row the stage of the category it is listed
 under, and let the name column take the stage from the row, so that all
 four actions work on every row as they did before 2020
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/select-files-other-stage-row-actions-refused/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/select-files-other-stage-row-actions-refused/fix.diff)).
 It settles "More Information" and the name outright. For "Edit" and
 "Delete" it is one of two answers, and the team decides which; the
 other is the first alternative below.
@@ -308,9 +308,9 @@ alternative is the same size. The choice between them is a yes or no on
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/select-files-other-stage-row-actions-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/select-files-other-stage-row-actions-refused/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/select-files-other-stage-row-actions-refused/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/select-files-other-stage-row-actions-refused/lib.js).
   It takes the Steps as `dbarnes` on an install loaded from the default
   dataset (pkp/datasets c657990, 2026-10-01; PostgreSQL), records each
   request's `stageId` and answer, and reads `submission_files` before

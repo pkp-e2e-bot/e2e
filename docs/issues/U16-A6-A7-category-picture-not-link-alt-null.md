@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ojs#2361` for `pkp/pkp-lib#4557` · [caa6c07dc7](https://github.com/pkp/ojs/commit/caa6c07dc7cb6f85dae1e309244e3e536274aeb5), [e4e5a42fda](https://github.com/pkp/ojs/commit/e4e5a42fdaadf25ab02ef5d8e534c19abf89f3cd) · 2019-04-16 · commits by thinkbulecount2, PR by mylonelycomputer (these brought in the "null" name; the missing link is older, see the Cause)
 - **Upstream** none found (2026-11-10)
-- **Tracked in** spec U16 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a6), [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a7); spec U68 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U68-catalog-browse.md#a4)
+- **Tracked in** spec U16 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a6), [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a7); spec U68 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U68-catalog-browse.md#a4)
 - **Checked** 2026-11-10, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ Step 6 changes nothing: the browser stays on the series' page. Typed
 into the browser, the address in the `div`'s `href` opens the full-size
 picture (`image/png`, 400 × 400). [3.5: the same markup with
 `alt=" History"`. On `main` the `alt` and the page's heading are blank,
-a separate fault of the series page, spec U17 [OMP9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp9).]
+a separate fault of the series page, spec U17 [OMP9](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp9).]
 
 ## Cause
 
@@ -232,9 +232,9 @@ on `main` hands a category to `PKPCatalogHandler::fullSize()` (OMP
 series page changes can each ship on their own.
 
 The diffs, one per app root:
-[a6a7-fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-picture/a6a7-fix-ojs.diff),
-[a6a7-fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-picture/a6a7-fix-omp.diff),
-[a6a7-fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-picture/a6a7-fix-ops.diff).
+[a6a7-fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-picture/a6a7-fix-ojs.diff),
+[a6a7-fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-picture/a6a7-fix-omp.diff),
+[a6a7-fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-picture/a6a7-fix-ops.diff).
 Tried on `main` on all three apps (on a press again on 2026-11-10).
 With the fix, the category page's picture is a link named "u16c3
 picture" in the accessibility tree, and pressing it (step 7 of "The
@@ -288,7 +288,7 @@ repositories (three pull requests), plus OMP's series template.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-picture/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-picture/walk.js)
   takes these Steps (and, with `PART=upload`, those of the sibling report
   U16-A17), creating the context's public folder first:
   `PART=picture PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/category-picture/walk.js`.
@@ -310,7 +310,7 @@ repositories (three pull requests), plus OMP's series template.
   that category covers open full screen in that theme; it does not cover
   the default theme's markup.
 - The kept script
-  [series.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-picture/series.js)
+  [series.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-picture/series.js)
   takes the series steps (OMP only):
   `PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js omp shared/playwright/checks/issues/category-picture/series.js`;
   `WALK=nb` is the check that the fix reaches no further ("Psychology",

@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5237` for `pkp/pkp-lib#4890` · [a09aa46d19](https://github.com/pkp/pkp-lib/commit/a09aa46d196539078b29ae8426a1384d86147d2a) · 2019-10-31 · Nate Wright (NateWr)
 - **Upstream** none found (2026-11-02)
-- **Tracked in** spec U09 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a18); pictures over the request limit (8 MB by default) are [U09-A18-picture-over-request-limit-server-error](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md)
+- **Tracked in** spec U09 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a18); pictures over the request limit (8 MB by default) are [U09-A18-picture-over-request-limit-server-error](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md)
 - **Checked** 2026-11-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -171,7 +171,7 @@ Check the upload's error code right after the check that a file was
 sent, with the helper the base controller already has, as
 `PKPSubmissionFileController::add()` and `edit()` and
 `PKPJatsController::add()` do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/picture-over-upload-limit-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/picture-over-upload-limit-server-error/fix.diff)):
 
 ```diff
 +        // A file over upload_max_filesize arrives with an error code and no temporary file
@@ -235,7 +235,7 @@ Small: one check in one pkp-lib file, guarded by an e2e scenario.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/picture-over-upload-limit-server-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/picture-over-upload-limit-server-error/walk.js),
   with its helpers in `lib.js` beside it; the control (a 1 KB PNG and a
   text file named ".png") is in the same script, walked with the fix in
   and out. On an install freshly loaded from the default dataset, from

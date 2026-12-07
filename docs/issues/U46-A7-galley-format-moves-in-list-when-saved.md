@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** galleys: `pkp/ojs#2457` for `pkp/pkp-lib#2072` · [88aba9a0cb](https://github.com/pkp/ojs/commit/88aba9a0cb9a46881fdb0c2b46c3f311d98be7d5) · 2019-06-26 (merged 2019-09-05) · Nate Wright (NateWr); publication formats: not traced; sorted by position with no tie-break since at least [f221f13264](https://github.com/pkp/omp/commit/f221f132644a3ba3b3c2cf94a5d32aaabf028832) (2017-02-20)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U46 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#a7) · spec U73 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a14)
+- **Tracked in** spec U46 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a7) · spec U73 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a14)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -211,7 +211,7 @@ Reach:
 - Data citations have the same pattern, which needs a separate fix:
   `DataCitation::scopeOrderBySeq()` sorts by `seq` alone, and
   `PKPDataCitationController::add()` sets no position
-  ([register entry](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a8);
+  ([register entry](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a8);
   code).
 - OJS's issue galleys (`IssueGalleyDAO::getNextGalleySequence()`) and
   OMP's chapters (`ChapterForm` › `resequenceChapters()`) do give new
@@ -224,7 +224,7 @@ Reach:
 
 Give each new galley and format the next position, and break ties by
 ID, as pkp-lib's author list does. For galleys the change is in lib/pkp
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/fix.diff)),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/fix.diff)),
 and it applies to OJS and OPS as it stands:
 
 ```diff
@@ -244,7 +244,7 @@ and it applies to OJS and OPS as it stands:
 
 `galley\DAO` gets a `getNextSeq(int $publicationId)` that returns
 `MAX(seq) + 1` for the publication, or 0 when it has no galley. Formats
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/fix-omp.diff))
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/fix-omp.diff))
 get the same change in `PublicationFormatDAO`. `insertObject()` gives a
 format with no `seq` the next position. `getByPublicationId()`,
 `getByContextId()` and `getApprovedByPublicationId()` add
@@ -296,9 +296,9 @@ the author list's existing pattern.
 
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/lib.js).
   Run it with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/galley-format-moves-in-list-when-saved/walk.js`.
   `W5_MODE=nb` runs the neighbour check alone.

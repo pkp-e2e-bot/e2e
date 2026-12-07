@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Latest Publications")
 - **Introduced** `pkp/ojs#4875` for `pkp/pkp-lib#9295` · [9486d8e182](https://github.com/pkp/ojs/commit/9486d8e182356a101a018450ea2073c747addbaa) · authored 2025-05-27, merged 2025-06-26 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U10 [OJS6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#ojs6)
+- **Tracked in** spec U10 [OJS6](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#ojs6)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -146,7 +146,7 @@ Reach (checked in the code on `main`):
 
 Compute the article level in `latest_article.tpl` the way
 `issue_toc.tpl` does, from the `heading` its caller passes
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/latest-publications-titles-same-heading-level/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/latest-publications-titles-same-heading-level/fix.diff)):
 
 ```diff
 +{if !$heading}
@@ -195,7 +195,7 @@ Small: one block in one template, copied from its sibling, and a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/latest-publications-titles-same-heading-level/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/latest-publications-titles-same-heading-level/walk.js)
   takes the Steps on OJS and records the home page's heading outline
   (the `h1`–`h6` in the page and the accessibility tree's headings).
   Run with pkp-e2e's tooling on an install freshly loaded from the

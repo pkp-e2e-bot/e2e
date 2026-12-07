@@ -10,7 +10,7 @@
   - 3.3: none (code; its "Email Templates" list titles the window "Add Template")
 - **Introduced** `pkp/pkp-lib#8407` and `pkp/ui-library#227` for `pkp/pkp-lib#5716` · [1a7fbb216f](https://github.com/pkp/pkp-lib/commit/1a7fbb216faff64f262d5ac14f263ea70f7ae6f5) and [20c3930eda](https://github.com/pkp/ui-library/commit/20c3930eda3e6731f5c91a359d545c931dc1f451) · 2022-11-03 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U56 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U56-emails-management.md#a4)
+- **Tracked in** spec U56 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#a4)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
 
 In `openTemplate()`, decide the title by whether the template has any
 properties, as `setCurrentTemplateForm()` does for the form's method
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-template-window-titled-edit-template/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-template-window-titled-edit-template/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/components/Container/ManageEmailsPage.vue
@@ -195,7 +195,7 @@ Small: one line in one file, tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-template-window-titled-edit-template/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-template-window-titled-edit-template/walk.js),
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all

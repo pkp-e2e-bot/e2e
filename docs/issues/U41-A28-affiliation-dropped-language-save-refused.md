@@ -10,7 +10,7 @@
   - 3.3: none (code; the institution is one of the contributor's own language fields)
 - **Introduced** `pkp/pkp-lib#10880` for `pkp/pkp-lib#7135` · [d7c67a46fe](https://github.com/pkp/pkp-lib/commit/d7c67a46fee724dfc003eb4b650021b5edb8e915) · 2025-01-31 · GaziYucel (GaziYucel)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U41 [A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a28)
+- **Tracked in** spec U41 [A28](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a28)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -170,12 +170,12 @@ Where else it does and does not happen:
   languages only, so it is not refused (walked).
 - The screen-reader list at the foot reads "Go to Affiliations: [object
   Object]" for this refusal, a separate fault: spec U41
-  [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a7).
+  [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a7).
 
 ## Proposed fix
 
 Count the authors' affiliation names in `PKPPublication::getLanguages()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliation-dropped-language-save-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliation-dropped-language-save-refused/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/publication/PKPPublication.php
@@ -266,7 +266,7 @@ shape, and a test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliation-dropped-language-save-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliation-dropped-language-save-refused/walk.js)
   takes the Steps (`steps`); `way` adds the remove-and-save way round
   after them; `ror` takes them with an institution picked from the
   registry; `control` unticks French on a submission with no French

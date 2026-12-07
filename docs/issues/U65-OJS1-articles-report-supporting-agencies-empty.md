@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ojs#5266` for `pkp/pkp-lib#11557` · [07a47a4117](https://github.com/pkp/ojs/commit/07a47a41178a34431c49fce1422165249f1cf0e0) · 2026-01-12 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U65 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs1)
+- **Tracked in** spec U65 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -113,7 +113,7 @@ Reach:
 ## Proposed fix
 
 Read the variable that the method actually fills
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-supporting-agencies-empty/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-supporting-agencies-empty/fix.diff),
 against the OJS root):
 
 ```diff
@@ -154,7 +154,7 @@ Small: one line in one OJS file.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/articles-report-supporting-agencies-empty/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-supporting-agencies-empty/walk.js)
+  [`shared/playwright/checks/issues/articles-report-supporting-agencies-empty/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-supporting-agencies-empty/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1–6 on an install
   freshly loaded from the default dataset, on OJS only (3.5: with
   `PKP_E2E_LINE=stable-3_5_0` in front):

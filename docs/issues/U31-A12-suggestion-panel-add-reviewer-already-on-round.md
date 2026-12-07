@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10497` and `pkp/ui-library#426` for `pkp/pkp-lib#4787` · [08d4cf9c89](https://github.com/pkp/pkp-lib/commit/08d4cf9c89dbf559f3a3becb5af86f13d48fb849), [1e0faa4a0d](https://github.com/pkp/ui-library/commit/1e0faa4a0d5ea1bce3ec41d58a6aa3820da7bc80) · 2025-02-27 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-07)
-- **Tracked in** spec U31 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a12)
+- **Tracked in** spec U31 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a12)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -29,7 +29,7 @@ two browser tabs) open the same suggestion's "Add Reviewer", and the
 second one to press it after the first has added the person gets the
 error. On PostgreSQL only, the row itself is left behind for good when
 the suggested address differs in letter case from the reviewer's
-account ([pkp-e2e#856](https://github.com/jardakotesovec/pkp-e2e/issues/856)):
+account ([pkp-e2e#856](https://github.com/pkp/e2e/issues/856)):
 the panel keeps offering "Add Reviewer" on a person already reviewing,
 and every press fails. No screen lets the editor remove the row.
 
@@ -204,7 +204,7 @@ Reach:
 
 Mirror the window list's guard in the panel, and make the server
 refuse with a message instead of throwing
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/suggestion-panel-add-reviewer-already-on-round/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/suggestion-panel-add-reviewer-already-on-round/fix.diff),
 against the app root):
 
 - ui-library, `reviewerSuggestionManagerStore.js`: read the round's
@@ -281,9 +281,9 @@ tests.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/suggestion-panel-add-reviewer-already-on-round/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/suggestion-panel-add-reviewer-already-on-round/walk.js)
   (helpers from
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-same-address-other-case/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-same-address-other-case/lib.js)
   of pkp-e2e#856's script), on an install freshly loaded from the
   default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs,omp shared/playwright/checks/issues/suggestion-panel-add-reviewer-already-on-round/walk.js`

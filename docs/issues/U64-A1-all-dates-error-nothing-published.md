@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; readable message)
 - **Introduced** `pkp/pkp-lib#5497` for `pkp/pkp-lib#5469` · [60d23a612d](https://github.com/pkp/pkp-lib/commit/60d23a612d7b7a2876900e2bee00e11bade0b221) · 2020-02-10 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a1)
+- **Tracked in** spec U64 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -203,7 +203,7 @@ Reach, checked in the code unless marked:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/all-dates-error-nothing-published/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/all-dates-error-nothing-published/fix.diff),
 applied to OJS, OMP and OPS. With it, both paths of the Steps show
 Expected: no window, the range "All dates", a monthly chart from
 January 2001 and the empty table line.
@@ -268,7 +268,7 @@ Small: one expression in one shared pkp-lib method, plus a test.
 ## Evidence
 
 - Kept script that takes the Steps:
-  [`shared/playwright/checks/issues/all-dates-error-nothing-published/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/all-dates-error-nothing-published/walk.js)
+  [`shared/playwright/checks/issues/all-dates-error-nothing-published/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/all-dates-error-nothing-published/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all <walk.js>`:
   no argument for the first path, `old` for the second (OJS),

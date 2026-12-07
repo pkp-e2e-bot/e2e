@@ -10,7 +10,7 @@
   - 3.3: none (code; no role invitations)
 - **Introduced** `pkp/ui-library#358` · [6940ab2b96](https://github.com/pkp/ui-library/commit/6940ab2b96774c406178b25c94961091d86d506d) · 2024-06-27 · Ipula Indeewara (ipula)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U06 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a13)
+- **Tracked in** spec U06 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a13)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -181,7 +181,7 @@ Reach:
 
 Read `validationError` in `submit()` and show the errors on the step that
 holds the refused field, since the review step has none
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accept-taken-username-nothing-happens/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accept-taken-username-nothing-happens/fix.diff),
 against the app root):
 
 ```diff
@@ -270,7 +270,7 @@ Small: a few lines in one ui-library store, and a test.
 
 ## Evidence
 
-- Kept script: [`shared/playwright/checks/issues/accept-taken-username-nothing-happens/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accept-taken-username-nothing-happens/walk.js)
+- Kept script: [`shared/playwright/checks/issues/accept-taken-username-nothing-happens/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accept-taken-username-nothing-happens/walk.js)
   (helpers in its `lib.js` and the U06 A4 walk's `lib.js`). It takes the
   Steps on PKP's default test dataset (pkp/datasets 7912e09, 2026-10-14,
   PostgreSQL) and records, at each press, the step heading, notices,

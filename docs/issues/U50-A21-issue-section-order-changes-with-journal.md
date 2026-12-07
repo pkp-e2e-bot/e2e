@@ -10,7 +10,7 @@
   - 3.3: none (code; every section's place stored at the first move)
 - **Introduced** `pkp/ojs#5097` for `pkp/pkp-lib#11752` · [ac032b9760](https://github.com/pkp/ojs/commit/ac032b9760b1f3f8fa72810887d7b9d1639f3f72) · 2025-08-29 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U50 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a21)
+- **Tracked in** spec U50 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a21)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -191,7 +191,7 @@ place is saved, in `TocGridHandler::setDataElementSequence()` (OJS
 place gets the journal's place, which is the value the save compared it
 with, so the order shown at the save does not change and the issue no
 longer depends on the journal's section order
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-section-order-changes-with-journal/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-section-order-changes-with-journal/fix.diff)):
 
 ```diff
      public function setDataElementSequence($request, $sectionId, $gridDataElement, $newSequence)
@@ -252,7 +252,7 @@ repair.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-section-order-changes-with-journal/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-section-order-changes-with-journal/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/issue-section-order-changes-with-journal/walk.js`
   (`MODE=nb` for the control case below). It also reads `sections.seq`
   and the issue's `custom_section_orders` rows after each stage: after
@@ -260,7 +260,7 @@ repair.
   and Reviews 2 and no row for Articles; after step 8 the journal held
   Reviews 0, Essays hkk20 1, Articles 2.
 - The fix trial, OJS `main` with
-  [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/issue-section-order-changes-with-journal/fix.diff)
+  [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/issue-section-order-changes-with-journal/fix.diff)
   applied: step 7 stored Articles 0, Essays hkk20 1, Reviews 2, and the
   Expected was read twice on the tab and twice on the page. The control
   case (`MODE=nb`: the same setup, then "Order" and "Done" with nothing

@@ -10,7 +10,7 @@
   - 3.3: none (code; the export wrote the title without the prefix)
 - **Introduced** `pkp/pkp-lib#8584` for `pkp/pkp-lib#2564` · [b391330955](https://github.com/pkp/pkp-lib/commit/b391330955658e22ae29e1e48656ab2fde56008a) · 2023-02-12 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a20)
+- **Tracked in** spec U63 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a20)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -180,7 +180,7 @@ Reach:
 
 Export the stored title, as the method's other lines export their
 fields
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/fix.diff)):
 
 ```diff
 --- a/lib/pkp/plugins/importexport/native/filter/PKPPublicationNativeXmlFilter.php
@@ -258,11 +258,11 @@ filters first.
 
 - Kept script that runs the Steps in the browser on all three apps, on
   an install loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/walk.js)
   (helpers in its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/lib.js)
   and the Native XML page helpers in
-  [unknown-section-import-broken-submission/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
+  [unknown-section-import-broken-submission/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/native-import-doubles-title-prefix/walk.js`.
   Besides the screens it reads the downloaded file's `<title>` and
@@ -271,7 +271,7 @@ filters first.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/native-import-doubles-title-prefix/fix.diff ojs omp ops`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-doubles-title-prefix/neighbour.js)
   with the same command, then
   `node bin/try-fix.js revert shared/playwright/checks/issues/native-import-doubles-title-prefix/fix.diff ojs omp ops`.
   neighbour.js is the no-prefix control: the same export and import of

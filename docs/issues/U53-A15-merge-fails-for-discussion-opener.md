@@ -11,7 +11,7 @@
   - 3.3: none (code; discussions record no creator)
 - **Introduced** PR `pkp/pkp-lib#11587` for `pkp/pkp-lib#10406` · [134f6f077b](https://github.com/pkp/pkp-lib/commit/134f6f077b893e139675ed3fedc2cb4645df4c3a) · 2025-04-01 (merged 2025-08-05) · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02); `pkp/pkp-lib#4073` (closed 2023) listed discussion participants among the records a merge leaves behind, and its fix covered other tables
-- **Tracked in** spec U53 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a15)
+- **Tracked in** spec U53 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a15)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -42,7 +42,7 @@ are not affected.
   submissions, its review assignments, uploaded files, messages,
   decisions, log entries and notifications. Deleted for good: its
   section and series editor assignments (a fault of its own,
-  [U53 A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U53-A9-merge-drops-section-editor-assignments.md)).
+  [U53 A9](https://github.com/pkp/e2e/blob/main/docs/issues/U53-A9-merge-drops-section-editor-assignments.md)).
   Left with the old account: the discussions and tasks it opened or
   started, and its entries as a discussion participant. The old account
   then reaches only the public pages and its own profile, since the
@@ -224,7 +224,7 @@ public function transfer(int $oldUserId, int $newUserId): void
 ```
 
 The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/fix.diff).
 Tried on `main`, OJS, OMP and OPS: the merge answered 200, the window
 closed, the merged account was refused at sign-in and the discussion
 read "Created by: dbuskins" (OPS: "Created by: minoue", with Minoti
@@ -251,7 +251,7 @@ because MySQL refuses an update whose subquery reads the same table.
 - A transaction around `mergeUsers()`: a failed merge would then change
   nothing, which is better than a half-merge, but the merge would still
   fail. Worth doing on its own, in the shared method, as
-  [U52 A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md)
+  [U52 A11](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md)
   also notes.
 - An error message in the "Merge user" window: the manager learns of
   the failure but still cannot merge.
@@ -275,16 +275,16 @@ repair, tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merge-fails-for-discussion-opener/lib.js),
   run on an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/merge-fails-for-discussion-opener/walk.js [neighbour]`.
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, on PKP's
   default test dataset (pkp/datasets c657990, 2026-10-01), PostgreSQL.
   MySQL not checked; its foreign keys refuse the delete in the same
   way (unverified). The participant read in the Cause comes from the
-  walk of [U53 A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U53-A9-merge-drops-section-editor-assignments.md),
+  walk of [U53 A9](https://github.com/pkp/e2e/blob/main/docs/issues/U53-A9-merge-drops-section-editor-assignments.md),
   which merges `dbuskins` into `minoue` on the same dataset.
 - 3.5 (walked, the Control): `queries` has no user column, and
   `mergeUsers()` moves the notes, from which the grid reads the

@@ -10,7 +10,7 @@
   - 3.3: OMP (code; suppliers only)
 - **Introduced** [26afc06efd](https://github.com/pkp/pkp-lib/commit/26afc06efd7688f269c8965048afbe083d1628c3) (pkp-lib) · 2012-08-13 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U74 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a21)
+- **Tracked in** spec U74 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a21)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -44,7 +44,7 @@ Preconditions:
 - On an install where no representative was ever added, the first one
   added is not listed until a reload, and its delete is not shown
   either
-  ([U74 A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a20)).
+  ([U74 A20](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a20)).
   So add that first one to another book and leave it there: open
   submission 5, "Bomb Canada and Other Unkind Remarks in the American
   Media", side menu "Marketing" › "Representatives", press "Add
@@ -69,7 +69,7 @@ precondition):
 5. Open submission 4's "Representatives" as in step 1 and press "Add
    Representative". The window shows both "Role" lists; it saves a
    supplier only after "Agent" and then "Supplier" are clicked
-   ([U74 A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a12)).
+   ([U74 A12](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a12)).
    So click "Agent", then "Supplier", choose Role "Distributor to
    end-customers (12)", type "Alpha Books h21k" in "Name" and press
    "OK". The supplier is listed under "Suppliers".
@@ -165,7 +165,7 @@ Reach:
 Count data rows only in a category grid: in
 `CategoryGridHandler.prototype.getElementsByType()`, answer a row with
 `getRowsInCategory()` of its category's `tbody`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-representative-group-shows-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-representative-group-shows-nothing/fix.diff)):
 
 ```diff
  	$.pkp.controllers.grid.CategoryGridHandler.prototype.getElementsByType =
@@ -223,9 +223,9 @@ fix and without it.
 
 - Kept script, run on installs loaded from PKP's default test dataset
   (pkp/datasets `5f247d04`, 2026-10-20; PostgreSQL), in Chromium:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-representative-group-shows-nothing/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-representative-group-shows-nothing/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/emptied-representative-group-shows-nothing/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/emptied-representative-group-shows-nothing/lib.js).
   With no argument it takes steps 1 to 4, with `supplier` steps 5 to 7
   (each after the precondition), and with `neighbour` the cases the fix
   must leave alone: two agents added, one deleted, the other deleted,

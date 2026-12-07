@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6211` for `pkp/pkp-lib#5540` · [84c4cc47bf](https://github.com/pkp/pkp-lib/commit/84c4cc47bf04c5f457722592d6316bc871c4bd0a) · 2020-08-05 · Vitaliy Bezsheiko (Vitaliy-1), in a PR by Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#8814` (closed without a fix): the same empty boxes, reported on OPS 3.4 with no steps that add a language, and closed as not reproduced
-- **Tracked in** spec U57 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U57-languages-and-locales.md#a5)
+- **Tracked in** spec U57 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ Send the choices and values for every language a "Forms" tick can add,
 which are the site's languages (the rows of "Website Languages",
 `ManageLanguageGridHandler::loadData()`), and have the client format the
 sample dates for all of them
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/forms-language-tick-date-time-script-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/forms-language-tick-date-time-script-error/fix.diff)):
 
 - `PKPDateTimeForm`: an `$optionLocales` list, the form languages plus
   `Application::get()->getRequest()->getSite()->getSupportedLocales()`
@@ -215,9 +215,9 @@ patterns the code already has, tried; no API or data change.
 ## Evidence
 
 - The kept script walks the Steps, then the control and the neighbour:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/forms-language-tick-date-time-script-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/forms-language-tick-date-time-script-error/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/forms-language-tick-date-time-script-error/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/forms-language-tick-date-time-script-error/lib.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout (`<feature>` names the set of test installs, `<id>` the
   output folder):

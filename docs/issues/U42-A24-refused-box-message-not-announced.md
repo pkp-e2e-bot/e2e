@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** PR `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** fix in PR `pkp/ui-library#934` (open, not yet in main), for `pkp/pkp-lib#12599` (open), covering more: it also moves the focus to the error list and leaves `aria-invalid` off valid fields instead of writing `"false"`
-- **Tracked in** spec U42 [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a24)
+- **Tracked in** spec U42 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a24)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,7 +161,7 @@ Reach:
 - The creator rows' fields all carry the message id `-orcid-error`
   (no per-row `formId`): with two rows rejected, both fields would point
   at the first row's message. The per-row `formId` of
-  [U42-A14's fix](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U42-A14-citation-author-boxes-unnamed.md)
+  [U42-A14's fix](https://github.com/pkp/e2e/blob/main/docs/issues/U42-A14-citation-author-boxes-unnamed.md)
   makes the ids unique.
 - The unused `error` prop also hides `FieldArchivingPn`'s own `error()`
   method, which it hands to `$.ajax` as the failure callback: a prop
@@ -172,7 +172,7 @@ Reach:
 
 A proposal: read the messages the field draws, in
 `FieldBase.describedByIds()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-box-message-not-announced/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-box-message-not-announced/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -238,7 +238,7 @@ check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-box-message-not-announced/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-box-message-not-announced/walk.js)
   with its helpers in `lib.js` beside it. It takes the Steps as
   `dbarnes` on PKP's default dataset (pkp/datasets eaf024c5,
   2026-10-18), puts the cursor in each rejected field and reads its

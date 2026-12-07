@@ -10,7 +10,7 @@
   - 3.3: none (code; the older tabbed wizard does not react to the press)
 - **Introduced** no PR, for PKP bug 6434 · [7e1e5c5fa5](https://github.com/pkp/pkp-lib/commit/7e1e5c5fa5fbe7586c400eb5ea6147063244b95b) · 2012-04-02 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U72 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a11)
+- **Tracked in** spec U72 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a11)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,7 +162,7 @@ Reach:
 Recommended: keep the three links from following `#` whenever the
 ordering feature takes their handlers off, the way
 `LinkActionHandler.disableLink()` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-order-pressed-again-opens-upload-files/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-order-pressed-again-opens-upload-files/fix.diff),
 paths from the app root; inside a pkp-lib clone apply it with `-p3`):
 
 ```diff
@@ -224,9 +224,9 @@ is saved.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-order-pressed-again-opens-upload-files/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-order-pressed-again-opens-upload-files/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-order-pressed-again-opens-upload-files/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-order-pressed-again-opens-upload-files/lib.js),
   run on an install freshly loaded from the dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js <omp|ops> shared/playwright/checks/issues/wizard-order-pressed-again-opens-upload-files/walk.js [neighbour]`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). Without an argument it

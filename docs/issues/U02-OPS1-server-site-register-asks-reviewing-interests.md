@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** not traced; present since at least [c8998de57c](https://github.com/pkp/ops/commit/c8998de57c0d739bc69f3b33786a5b56d360f465) (2016-05-18)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U02 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#ops1)
+- **Tracked in** spec U02 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#ops1)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -34,7 +34,7 @@ interests" in Users & Roles › "Edit" › "View more details". The server
 stores and shows reviewer interests it never asked of a reviewer, so the
 manager reads them as if they meant something. On main the newcomer's
 next "Save" on that Roles tab removes them (the *User profile* finding
-[OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#ops3));
+[OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#ops3));
 3.5 keeps them. Nothing else breaks, but the newcomer answers a
 question that does not apply to them and may wonder whether they signed
 up to review.
@@ -144,7 +144,7 @@ Reach:
   check). Left out of the fix: it shows what is stored, and after the
   fix nothing new is stored on a server.
 - A separate fault, outside this report and its fix (*User profile*
-  [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#ops3)):
+  [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#ops3)):
   on OPS `main`, saving the "Roles" tab erases the user's stored
   interests.
 - On an OJS or OMP site where no journal or press lets visitors register
@@ -175,7 +175,7 @@ read across all contexts:
 ```
 
 The full change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/server-site-register-asks-reviewing-interests/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/server-site-register-asks-reviewing-interests/fix.diff).
 It reads the reviewer groups rather than the app's name, so it also
 covers a site whose journals or presses all keep reviewers from
 self-registering. `RegistrationForm` need not also drop posted
@@ -221,7 +221,7 @@ Small: a few lines in one pkp-lib template, and an e2e check.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/server-site-register-asks-reviewing-interests/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/server-site-register-asks-reviewing-interests/walk.js)
   (helpers in `lib.js` beside it) takes steps 1–8 through the screens
   on OJS, OMP and OPS, on an install freshly loaded from the default
   dataset; on OJS and OMP `rvaca` is the Journal or Press manager. Run it with

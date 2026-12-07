@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** a direct commit (no PR), for PKP bug 8705 · [45e983c0dd](https://github.com/pkp/pkp-lib/commit/45e983c0dd4d906c23235349a0df29a59e90b566) · 2014-05-07 · Jason Nugent (jnugent); on top of [c6c54d1d74](https://github.com/pkp/pkp-lib/commit/c6c54d1d74f322bcbfda9e32b3cd1b9405faf2aa) (2014-03-24, Alec Smecher, asmecher)
 - **Upstream** none found (2026-12-01); `pkp/pkp-lib#12822` (open, "Remove ListBuilder code") would replace the options list but does not mention this fault
-- **Tracked in** spec U29 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a17)
+- **Tracked in** spec U29 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a17)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ changed row's `rowId` box is disabled too, so its change arrives as one
 more empty insertion and the stored text stays. The server then
 accepts a choice question with no options, which is a separate defect,
 the missing server-side check
-([U29 A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a16)).
+([U29 A16](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a16)).
 
 How it came in: on 2014-03-24 c6c54d1d74 made the item form read its
 options from this listbuilder's posted field, in a form refused with
@@ -175,7 +175,7 @@ Tell the nested form widgets when a save is refused, as
 `AjaxFormHandler` already tells them when it is accepted, and let the
 listbuilder take its rows' `disabled` off on either answer. The whole
 of
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-options-lost-after-refused-save/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-options-lost-after-refused-save/fix.diff),
 against the app root, the same for OJS and OMP:
 
 ```diff
@@ -261,9 +261,9 @@ no data repair.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-options-lost-after-refused-save/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-options-lost-after-refused-save/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-options-lost-after-refused-save/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-options-lost-after-refused-save/lib.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs,omp shared/playwright/checks/issues/review-form-options-lost-after-refused-save/walk.js`;
   `MODE=nb` and `MODE=edit` in front run the neighbour cases and the

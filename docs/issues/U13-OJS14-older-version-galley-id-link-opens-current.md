@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** for `pkp/pkp-lib#7138` · [e6cee7d19d](https://github.com/pkp/ojs/commit/e6cee7d19d6c902415ac335acdeef7e098caf3b0) (no PR on `main`; `pkp/ojs#3156` is the 3.3 change) · 2021-07-14 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U13 [OJS14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs14)
+- **Tracked in** spec U13 [OJS14](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs14)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -122,7 +122,7 @@ The link, while the galley has no URL Path:
    this address, as a reader who bookmarks or cites it would. (Before
    `pkp/pdfJsViewer#83`, merged 2026-11-04, the viewer under the notice
    was empty; that was another fault,
-   [pkp-e2e#219](https://github.com/jardakotesovec/pkp-e2e/issues/219).)
+   [pkp-e2e#219](https://github.com/pkp/e2e/issues/219).)
 
 A galley that had its URL Path from the start:
 
@@ -313,7 +313,7 @@ Reach:
 
 Keep the version part whenever the address had one, and keep what
 follows the galley, in `ArticleHandler::initialize()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-galley-id-link-opens-current/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-galley-id-link-opens-current/fix.diff)):
 
 ```diff
 --- a/pages/article/ArticleHandler.php
@@ -373,7 +373,7 @@ Tried on OJS `main`:
     takes the version part off a current version's address, for the
     reason above. The fix proposed for the
     preprint server's handler in
-    [pkp-e2e's OPS2 and OPS3 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md)
+    [pkp-e2e's OPS2 and OPS3 report](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OPS2-OPS3-ops-number-address-url-path.md)
     tests `$subPath` as well, so the two handlers end up alike.
   - Taking the redirect out would bring back the "404 Not Found" that
     `pkp/pkp-lib#7138` was filed for.
@@ -401,9 +401,9 @@ Small: a few lines in one handler.
 ## Evidence
 
 - The kept script,
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-galley-id-link-opens-current/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-galley-id-link-opens-current/walk.js),
   takes steps 1 to 13, the file ID addresses and the controls on OJS;
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/older-version-galley-id-link-opens-current/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/older-version-galley-id-link-opens-current/lib.js)
   holds its helpers. Run it on an install freshly loaded from the
   default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/older-version-galley-id-link-opens-current/walk.js`.
@@ -415,7 +415,7 @@ Small: a few lines in one handler.
   `WALK=neighbour` mode again after the fix was reverted. The current
   version by its version ID before 1.2 is published (the Cause's
   reach) was walked without the fix by
-  [i23f.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U49/I23F/i23f.js)
+  [i23f.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U49/I23F/i23f.js)
   on `main` and 3.5 the same day, after it published 1.1:
   `…/view/1/version/2/2` was forwarded to `…/view/mwandenga/pdf`.
 - Walked on OJS `main` and `stable-3_5_0`, on PostgreSQL; nothing here

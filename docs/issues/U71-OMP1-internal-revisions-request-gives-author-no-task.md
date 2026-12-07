@@ -10,7 +10,7 @@
   - 3.3: none (code; the author gets the task)
 - **Introduced** `pkp/pkp-lib#7631` with `pkp/omp#1071` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U71 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp1)
+- **Tracked in** spec U71 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -126,7 +126,7 @@ Reach:
 
 Ask for the stage's own decision, as `ReviewRound::determineStatus()`
 does. Proposed
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-revisions-request-gives-author-no-task/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-revisions-request-gives-author-no-task/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/notification/managerDelegate/PendingRevisionsNotificationManager.php
@@ -198,7 +198,7 @@ lookup's other caller, and one test step.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-revisions-request-gives-author-no-task/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-revisions-request-gives-author-no-task/walk.js).
   It takes the Steps and the control on OMP; `MODE=nb` runs alone the
   checks of what the fix must leave alone. Run on a dataset fleet:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/internal-revisions-request-gives-author-no-task/walk.js`

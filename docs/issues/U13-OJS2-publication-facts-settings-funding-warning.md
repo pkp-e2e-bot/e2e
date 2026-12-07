@@ -10,7 +10,7 @@
   - 3.3: none (code; the plugin is not bundled)
 - **Introduced** `pkp/pflPlugin#65` for `pkp/pkp-lib#12392` · [9d80acd05b](https://github.com/pkp/pflPlugin/commit/9d80acd05b5438ac7fdc7bfa98cd982ee45ae90f) · 2026-04-26 (commit date) · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs2)
+- **Tracked in** spec U13 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs2)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
   it.
 - The panel is not affected: its funding row reads `funders` (code).
   The panel does not show on `main` today for another reason,
-  [pkp-e2e#211](https://github.com/jardakotesovec/pkp-e2e/issues/211).
+  [pkp-e2e#211](https://github.com/pkp/e2e/issues/211).
 - No other code in OJS, OMP or OPS on `main` asks for the Funding
   plugin (code).
 
@@ -136,7 +136,7 @@ at it. `fetch()` assigns `(bool) $context->getData('funders')`, the
 same test `displayArticlePfl()` makes, and the template warns, with new
 keys, only when it is false. The change goes in pkp/pflPlugin, followed
 by a submodule bump in OJS
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-funding-warning/fix.diff)):
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-funding-warning/fix.diff)):
 
 ```diff
 --- a/plugins/generic/pflPlugin/PflSettingsForm.php
@@ -213,7 +213,7 @@ English strings, and a submodule bump, tried.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/publication-facts-settings-funding-warning/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-funding-warning/walk.js),
+  [`shared/playwright/checks/issues/publication-facts-settings-funding-warning/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-settings-funding-warning/walk.js),
   with its helpers in `lib.js` beside it, run with
   `PROBE_FEATURE=issues-ir14 PROBE_AGENT=ir14 node bin/probe.js ojs shared/playwright/checks/issues/publication-facts-settings-funding-warning/walk.js [ok] [funders-off]`.
   Without arguments it takes steps 1–3. `ok` presses the window's "OK"

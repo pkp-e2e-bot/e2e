@@ -10,7 +10,7 @@
   - 3.3: none (code; an article is published only in an issue)
 - **Introduced** no PR found, for `pkp/pkp-lib#9295` · [ada320fd81](https://github.com/pkp/ojs/commit/ada320fd81d1f78c9bad0f80c58b502a29498a55), then [d4aa47f268](https://github.com/pkp/ojs/commit/d4aa47f2689e9872dd31de9927a88a3138800f55) · 2025-05-12, 2025-05-29 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a11)
+- **Tracked in** spec U19 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a11)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -145,7 +145,7 @@ Reach:
 - Which journals show it: the setting is missing on every journal.
   Until `pkp/pkp-lib#13566` (2026-10-22) a journal other than the
   installation's first listed none of its own deleted records at its
-  address (U19 A1, `jardakotesovec/pkp-e2e#254`, closed at that fix),
+  address (U19 A1, `pkp/e2e#254`, closed at that fix),
   which hid the gap there (code).
 - Other callers of `Repo::issue()->get()` with a publication's issue
   ID: eleven test the ID first. One does not,
@@ -160,7 +160,7 @@ Reach:
 Recommended, tried: keep the rule once. `isDRIVERArticle()` takes the
 body `isDRIVERRecord()` already has for an article in no issue, and
 `isDRIVERRecord()` calls it for a live record
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-misses-deleted-record-of-article-in-no-issue/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-misses-deleted-record-of-article-in-no-issue/fix.diff)):
 
 ```diff
          // if the article is alive
@@ -201,11 +201,11 @@ leaves a deleted record in the set, as before.
   was unpublished is stored nowhere else. The way round above repairs
   one article.
 - Order: this diff and the one for
-  [U19 A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A23-oai-driver-set-lists-article-without-galley.md)
+  [U19 A23](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A23-oai-driver-set-lists-article-without-galley.md)
   touch the same lines of `DRIVERPlugin.php` and do not apply together
   as written. This one first makes A23's change one line (the galley
   condition then exists once). The fix for
-  [U19 A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A24-oai-driver-list-says-more-results.md)
+  [U19 A24](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A24-oai-driver-list-says-more-results.md)
   is in another file. One PR for the three is the simplest.
 - Guard: OJS has no test of the plugin. pkp-e2e's OAI-PMH scenario 10
   can cover it end to end on the installation's first journal (an
@@ -220,9 +220,9 @@ with no data repair.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-misses-deleted-record-of-article-in-no-issue/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-misses-deleted-record-of-article-in-no-issue/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/lib.js),
   run after `npm run fleet-prep -- --feature issues-a23 --dataset 3 --reset` with
   `PROBE_FEATURE=issues-a23 PROBE_AGENT=a11 node bin/probe.js ojs shared/playwright/checks/issues/oai-driver-set-misses-deleted-record-of-article-in-no-issue/walk.js`.
   It reads each OAI address as a harvester does, without a session,

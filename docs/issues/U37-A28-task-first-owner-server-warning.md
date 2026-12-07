@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks)
 - **Introduced** `pkp/pkp-lib#12344` for `pkp/pkp-lib#12248` · [756d7004a1](https://github.com/pkp/pkp-lib/commit/756d7004a11f581e9757740ac2ed3c0a09ebaf1a) · 2026-02-15 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a28)
+- **Tracked in** spec U37 [A28](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a28)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -121,7 +121,7 @@ Reach:
 
 Read the old owner null-safely, as the method's first line already
 does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/task-first-owner-server-warning/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/task-first-owner-server-warning/fix.diff)):
 
 ```diff
 -            'taskOwnerOldUserId' => $oldOwner->userId,
@@ -152,10 +152,10 @@ dbarnes on …" and logged nothing.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/walk.js)
   takes the Steps on each app and reads the PHP log lines each "Save"
   adds;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/neighbour.js)
   is the second check named in the fix. On an install freshly loaded
   from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/converted-task-not-begun/walk.js`.

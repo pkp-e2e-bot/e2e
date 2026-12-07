@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** `pkp/ui-library#240` for `pkp/pkp-lib#7521` · [c475c5cf76](https://github.com/pkp/ui-library/commit/c475c5cf7627a48cb9279299767f9a6842d858f3) · 2023-02-02 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-11-30)
-- **Tracked in** spec U45 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a4)
+- **Tracked in** spec U45 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a4)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -225,7 +225,7 @@ with two computed properties: `isManuallyRegistered` (the status is
 and `depositedAgencyName` (`registrationAgencyInfo['displayName']` while
 the status is `pkp.const.DOI_STATUS_SUBMITTED`, otherwise
 `itemRegistrationAgencyName`). The full diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposited-item-reads-manually-registered/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposited-item-reads-manually-registered/fix.diff).
 
 The rule belongs in the component, which alone gives the null its
 meaning. The "not submitted" sentence beside it already names the
@@ -283,7 +283,7 @@ Small: one component, no data repair, no API change.
 ## Evidence
 
 - Kept script, which takes the Steps through the screens:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/deposited-item-reads-manually-registered/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/deposited-item-reads-manually-registered/walk.js)
   with its helpers in `lib.js` beside it. Run it on an install loaded
   from the default dataset with
   `RUNNER=jobtool PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/deposited-item-reads-manually-registered/walk.js`

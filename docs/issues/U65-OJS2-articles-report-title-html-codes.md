@@ -10,7 +10,7 @@
   - 3.3: none (code; titles are plain text)
 - **Introduced** `pkp/ojs#3731` for `pkp/pkp-lib#2564` · [ea10661a46](https://github.com/pkp/ojs/commit/ea10661a46496957d1c395f8b377b6fe5eff7a84) · 2023-02-07 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U65 [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs2)
+- **Tracked in** spec U65 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ Reach:
 
 A proposal: ask the publication for its plain-text title, as OMP's
 "Monograph Report" does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-title-html-codes/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-title-html-codes/fix.diff)):
 
 ```diff
 --- a/plugins/reports/articles/ArticleReportPlugin.php
@@ -197,10 +197,10 @@ Small: one line in the plugin, following OMP's report.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/articles-report-title-html-codes/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-title-html-codes/walk.js)
+  [`shared/playwright/checks/issues/articles-report-title-html-codes/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-title-html-codes/walk.js)
   (helpers in `lib.js` beside it; the report download and CSV reading
   from
-  [`articles-report-supporting-agencies-empty/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/articles-report-supporting-agencies-empty/lib.js)).
+  [`articles-report-supporting-agencies-empty/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/articles-report-supporting-agencies-empty/lib.js)).
   It takes steps 1–7 on an install freshly loaded from the default
   dataset, OJS only (3.5: with `PKP_E2E_LINE=stable-3_5_0` in front):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/articles-report-title-html-codes/walk.js`.

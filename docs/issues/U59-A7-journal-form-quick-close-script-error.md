@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2c4](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a7)
+- **Tracked in** spec U59 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -152,7 +152,7 @@ Reach:
 ## Proposed fix
 
 Keep the timer's id and cancel it when the field is unmounted:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-form-quick-close-script-error/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-form-quick-close-script-error/fix.diff)
 (paths from the app root; `git apply -p3` from a ui-library checkout).
 
 ```diff
@@ -233,9 +233,9 @@ Small: one component, and a unit test.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-form-quick-close-script-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-form-quick-close-script-error/walk.js),
   helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/journal-form-quick-close-script-error/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/journal-form-quick-close-script-error/lib.js).
   Run it from a pkp-e2e checkout on an install freshly loaded from the
   default dataset (`<feature>` names the set of test installs, `<id>`
   the output folder):

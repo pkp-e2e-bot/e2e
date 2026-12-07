@@ -10,7 +10,7 @@
   - 3.3: none (code; the older user grids hide "Login As" during a Login As)
 - **Introduced** `pkp/pkp-lib#10477` for `pkp/pkp-lib#10290` · [67ffa3ee0f](https://github.com/pkp/pkp-lib/commit/67ffa3ee0f341f2118f0c4f7a78617698916473e) · 2025-02-03 · Hafsa Naeem (Hafsa-Naeem)
 - **Upstream** `pkp/pkp-lib#10731` (closed without a fix for this part, covering the Participants panel only)
-- **Tracked in** spec U01 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a4)
+- **Tracked in** spec U01 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a4)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,7 +165,7 @@ A proposal; the team decides. Apply the old rule where the flag is
 computed, so every screen and API client inherits it. Then make the
 session keep the original account, so "Logout as" returns to it however
 a second Login As is reached.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/second-login-as-strands-operator/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/second-login-as-strands-operator/fix.diff)
 (lib/pkp only):
 
 ```diff
@@ -239,9 +239,9 @@ is one or two lines, but they sit in separate places.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/second-login-as-strands-operator/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/second-login-as-strands-operator/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/second-login-as-strands-operator/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/second-login-as-strands-operator/lib.js),
   run on an install reset to PKP's default test dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL):
   `npm run fleet-prep -- --feature <feature> --dataset <n> --reset`, then

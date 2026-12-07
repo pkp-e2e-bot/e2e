@@ -14,7 +14,7 @@
   OJS in `pkp/ojs#3821` for `pkp/pkp-lib#8731` · [b9d9cdb8c4](https://github.com/pkp/ojs/commit/b9d9cdb8c46a1a8e346e69a12e12b0f87396e5c0) · 2023-03-08;
   OMP when the three apps moved to the shared plugin, `pkp/webFeed#1` for `pkp/pkp-lib#8770`
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U18 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U18-web-feeds.md#a2)
+- **Tracked in** spec U18 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U18-web-feeds.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,7 +137,7 @@ answers an unknown plugin name. In pkp/webFeed,
 ```
 
 The full diff, relative to the app root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-feed-name-blank-page/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-feed-name-blank-page/fix.diff)
 (in a pkp/webFeed checkout, `git apply -p4`).
 
 Tried on `main` on the three apps. With the fix, steps 2 to 5 showed
@@ -181,7 +181,7 @@ handler's own pattern.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-feed-name-blank-page/walk.js);
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-feed-name-blank-page/walk.js);
   with `neighbour` as its argument it walks what the fix must leave
   alone. On an install freshly loaded from the default dataset, from a
   pkp-e2e checkout:

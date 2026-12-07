@@ -10,7 +10,7 @@
   - 3.3: none (code; the letter has no signature and the email no discussion footer)
 - **Introduced** `pkp/ojs#3725`, `pkp/omp#1310` and `pkp/ops#446` for `pkp/pkp-lib#8423` · [6ec32f8f89](https://github.com/pkp/ojs/commit/6ec32f8f8926642727ef4b22fbf69e88a3760be6) (OJS), [c86942f8de](https://github.com/pkp/omp/commit/c86942f8de3f18a495111601d4e80761155ad978) (OMP), [bd2534e095](https://github.com/pkp/ops/commit/bd2534e09565f50d8d858566d235dff6fc33c37d) (OPS) · 2023-01-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a15)
+- **Tracked in** spec U35 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a15)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -171,7 +171,7 @@ Reach:
 - OPS `main`: the row names `emails.editorAssignProduction.body`, which
   OPS does not define, so a preprint server installed on `main` has no
   letter at all
-  ([U35-OPS2-preprint-assign-editor-message-not-filled.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-OPS2-preprint-assign-editor-message-not-filled.md)).
+  ([U35-OPS2-preprint-assign-editor-message-not-filled.md](https://github.com/pkp/e2e/blob/main/docs/issues/U35-OPS2-preprint-assign-editor-message-not-filled.md)).
 - An install upgraded from 3.5 to `main` keeps the 3.5 text:
   `I12593_EmailToTaskTemplates` copies the email template's text, the
   default as installed or the manager's edited one, into the new
@@ -186,9 +186,9 @@ Give the Submission message a text of its own that closes with
 `{$signature}`, as `pkp/pkp-lib#8423` did for Review and Production,
 leave `emails.editorAssign.body` to the automated email, and add the new
 text to every locale file in the same change. Per app:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/fix-ops.diff).
 
 OJS and OMP, `registry/taskTemplates.xml`:
 
@@ -273,7 +273,7 @@ Medium: a change in each of three app repos, with a generated text in
 ## Evidence
 
 - The kept script takes the Steps and the control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assign-editor-email-two-footers/walk.js).
   On an install freshly loaded from the default dataset, from a pkp-e2e
   checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/assign-editor-email-two-footers/walk.js`,
@@ -281,7 +281,7 @@ Medium: a change in each of three app repos, with a generated text in
 - The fix: `node bin/try-fix.js apply shared/playwright/checks/issues/assign-editor-email-two-footers/fix-ojs.diff ojs`
   (and `fix-omp.diff omp`, `fix-ops.diff ops`), then, in each app root,
   `PKP_CONFIG_FILE=<the install's config> php`
-  [replay-install.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/replay-install.php),
+  [replay-install.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-assign-editor-message-not-filled/replay-install.php),
   which calls `installTaskTemplates()`. The neighbour check is the
   script's control (the Review stage's letter), walked with the fix in
   and out. The stored texts were read in `edit_task_template_settings`
@@ -300,7 +300,7 @@ Medium: a change in each of three app repos, with a generated text in
   to `http://localhost/…`, the address the dataset was built on.
 - The discussion the Steps leave reads "Created by: minoue", the
   recipient: a separate known fault (spec U35
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a5)).
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a5)).
 - Code reads. `main`: each app's `registry/taskTemplates.xml` and the
   English text of every row; `ContextEmailVariable` (`contextSignature`
   is the context's `emailSignature`); `sendMessage()`,

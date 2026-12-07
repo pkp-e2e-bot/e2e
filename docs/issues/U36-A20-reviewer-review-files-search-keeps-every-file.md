@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#635` for `pkp/pkp-lib#628` · [84399ad880](https://github.com/pkp/pkp-lib/commit/84399ad880598d822e38f269b2d84fb86dde448a) · 2015-07-29 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U36 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a20)
+- **Tracked in** spec U36 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a20)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -153,7 +153,7 @@ Reach:
 ## Proposed fix
 
 Pass the filter on, as the parent and the sibling providers do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-review-files-search-keeps-every-file/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-review-files-search-keeps-every-file/fix.diff)):
 
 ```diff
 --- a/lib/pkp/controllers/grid/files/review/ReviewerReviewFilesGridDataProvider.php
@@ -219,9 +219,9 @@ Small: one argument in one method of one shared class.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-review-files-search-keeps-every-file/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-review-files-search-keeps-every-file/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-review-files-search-keeps-every-file/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-review-files-search-keeps-every-file/lib.js).
   It takes the Steps on an install loaded from the default dataset
   (pkp/datasets c657990, 2026-10-01; PostgreSQL) and records what each
   search posts and how many rows the answer holds:

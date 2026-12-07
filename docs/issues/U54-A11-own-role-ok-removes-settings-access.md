@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Permit changes to Settings")
 - **Introduced** `pkp/pkp-lib#10380` for `pkp/pkp-lib#5504` · [1330ac1283](https://github.com/pkp/pkp-lib/commit/1330ac128326a8ee735549bb33f22ee7c9f019e6) · 2024-11-18 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a11)
+- **Tracked in** spec U54 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -77,7 +77,7 @@ Preconditions:
 
 Preprint server, a role created at the manager level (the dataset's only
 manager-level role, "Preprint Server manager", is the first row of the
-list, and [each page's first row of the Roles list has no "Edit"](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md)):
+list, and [each page's first row of the Roles list has no "Edit"](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md)):
 
 Preconditions (the invitation needs the email to reach `dbuskins`, so the
 install must send mail to a mailbox you can read, or to any mail catcher):
@@ -164,7 +164,7 @@ Reach, read in the code:
 - Holders of "Journal manager" usually hold no other role with Settings
   access, so its window would lock the box the same way. It cannot be
   opened today, because its row is normally the first of the list, and
-  [each page's first row of the Roles list has no "Edit"](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md).
+  [each page's first row of the Roles list has no "Edit"](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md).
   Once that is fixed, the same save would take the Settings pages from
   every journal manager.
 - The window's other greyed boxes agree with the save. "Allow user
@@ -181,7 +181,7 @@ Make `execute()` keep the lock the window shows. Move the query that
 builds `mySettingsAccessUserGroupIds` into a method of the form, so that
 `initData()` and `execute()` use the same rule, and keep `permitSettings`
 on when the group being saved is the user's only settings group
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/own-role-ok-removes-settings-access/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/own-role-ok-removes-settings-access/fix.diff)).
 This is the part of the diff in `execute()`:
 
 ```diff
@@ -236,7 +236,7 @@ window leaves it open.
   posted `roleId`. No effect on screen was found, because the window
   posts no forbidden stage. The stages of manager-level roles are a
   separate report:
-  ["OK" in a manager-level role's window, such as "Production editor", gives the role every workflow stage](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md).
+  ["OK" in a manager-level role's window, such as "Production editor", gives the role every workflow stage](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A3-manager-level-role-save-ticks-every-stage.md).
 - Backport: on `stable-3_5_0` the save line is line 258, and the diff
   needs new context lines there, because 3.5 has no audit-log block
   around it.
@@ -248,7 +248,7 @@ Small: a few lines in one form, following a lock the form already has.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/own-role-ok-removes-settings-access/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/own-role-ok-removes-settings-access/walk.js)
   (helpers in `lib.js` beside it) takes both groups of Steps, recording
   the browser's dialogs and the Roles list's redraw around "OK". Its
   neighbour checks: a Journal Manager unticks the open box on "Production
@@ -268,7 +268,7 @@ Small: a few lines in one form, following a lock the form already has.
 - Not driven: a second holder of the role (the dataset has one per
   role); "Production editor" held as an Editor's only Settings role (the
   dataset gives it no holder); 3.4 and 3.3. An email-free way to give
-  `dbuskins` the role exists by [the Users management spec](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md)
+  `dbuskins` the role exists by [the Users management spec](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md)
   (the site administrator's Settings Wizard › "Users" › "Edit User" › "User
   Roles"), but was not walked.
 - Tips: OJS `main` b84f8e2e44 (lib/pkp ddd8ab243a), OMP `main` 3b0ecf794

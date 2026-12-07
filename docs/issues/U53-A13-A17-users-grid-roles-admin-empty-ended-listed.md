@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Roles" column)
 - **Introduced** `pkp/pkp-lib#11274` (main; `pkp/pkp-lib#11216` on 3.5) for `pkp/pkp-lib#11014`, `pkp/pkp-lib#11016`, `pkp/pkp-lib#11026` · [73b84cf02f](https://github.com/pkp/pkp-lib/commit/73b84cf02f91b9e639e289c9031da8214aa5ed6d) · 2025-04-02 · ipula (ipula)
 - **Upstream** none found (2026-11-17)
-- **Tracked in** spec U53 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a17)
+- **Tracked in** spec U53 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a17)
 - **Checked** 2026-11-17, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -83,7 +83,7 @@ Steps:
 
 The screen steps depend on timing. A reproduction that does not is
 lib/pkp's unit test with the case the
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/fix.diff)
 adds: apply only its `UserUserGroupTest.php` hunk and run
 `lib/pkp/lib/vendor/bin/phpunit -c lib/pkp/tests/phpunit.xml --filter UserUserGroupTest lib/pkp/tests/classes/userGroup/UserUserGroupTest.php`
 from the root of an installed test site. It fails on today's code, because the role ended
@@ -153,7 +153,7 @@ Reach:
 Build the scope from the two scopes that already define the rule, so
 that "active or starting later" means `withActive()` or
 `withActiveInFuture()` and cannot drift a third time
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/fix.diff)):
 
 ```diff
      public function scopeWithActiveAndActiveInFuture(Builder $query): Builder
@@ -212,9 +212,9 @@ it, plus one more case in the existing test.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-grid-roles-admin-empty-ended-listed/lib.js))
   takes the Steps and records the response `Date` headers and the
   stored role dates. Its `redrive` mode takes steps 2–8 alone; its `nb`
   mode reads the roles of rows the fix must leave alone. On an install

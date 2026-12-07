@@ -11,7 +11,7 @@
   - 3.3: none (code; the same)
 - **Introduced** `pkp/ojs#5266` (`main`) and `pkp/ojs#5073` (`stable-3_5_0`) for `pkp/pkp-lib#11557` · [07a47a4117](https://github.com/pkp/ojs/commit/07a47a41178a34431c49fce1422165249f1cf0e0) and [e4c2e79cca](https://github.com/pkp/ojs/commit/e4c2e79cca5e7c4b0bb2e9342794a2cf01edf354) · 2026-01-12 · Antti-Jussi Nygård (ajnyga); the OJS half of the change, adapting the plugins to lib/pkp's new keyword format
 - **Upstream** `pkp/pkp-lib#13680` (open; fix in PR `pkp/ojs#5867`, not yet in main), covering `main` only: that PR adds multilingual DataCite records for `pkp/pkp-lib#9170` and rewrites these lines on the way; no PR for `stable-3_5_0`
-- **Tracked in** spec U45 [OJS13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ojs13)
+- **Tracked in** spec U45 [OJS13](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs13)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -263,7 +263,7 @@ Take the names inside the keyword branch, where the entries are, and use
 the file's subject as it is. This is what bozana proposed on
 `pkp/pkp-lib#13680`. The same diff applies to `main` and to
 `stable-3_5_0`:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/fix.diff).
 
 ```diff
          } elseif (!empty($article) && !empty($publication)) {
@@ -321,14 +321,14 @@ follows the file's existing pattern.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/walk.js)
   (its step ids 1–15 are the Steps, 16–17 the control; `WALK=nb` runs
   the check on submission 1, which has keywords and no supplementary
   file, with the fix in and out), with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/lib.js)
   (`holdQueue()` writes step 12's `job_runner = Off` into the install's
   config, `runJobTool()` runs step 14's command) and
-  [read.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/read.php),
+  [read.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/datacite-file-subject-export-fails/read.php),
   which builds the same DataCite records with the plugin's `exportXML()`
   (validation off) after each export and prints each record's subjects or
   the exception. On an install loaded from the default dataset:

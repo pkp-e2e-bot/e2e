@@ -10,7 +10,7 @@
   - 3.3: none (code; no tasks)
 - **Introduced** `pkp/pkp-lib#12244` for `pkp/pkp-lib#12243` · [b641a430ff](https://github.com/pkp/pkp-lib/commit/b641a430ff56ad33ef89351e3f0ce5baf06cb5d3) · 2026-01-26 · Vitaliy Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U37 [A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a28)
+- **Tracked in** spec U37 [A28](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a28)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
 ## Proposed fix
 
 Word each line with the type its event stored
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-history-says-task-created/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-history-says-task-created/fix.diff)):
 
 ```diff
              $activityMessage = __($activity->getMessage(), [
@@ -170,10 +170,10 @@ to gcox by dbarnes on …".
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/walk.js)
   takes the Steps on each app and reads the History before and after
   each change;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/converted-task-not-begun/neighbour.js)
   is the second check named in the fix. On an install freshly loaded
   from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/converted-task-not-begun/walk.js`.

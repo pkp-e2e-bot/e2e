@@ -908,19 +908,19 @@ Basis: probe. <sup>[f-omp1](#fn-omp1)</sup>
 
 <a id="fn-a1"></a>
 **f-a1** — The window's audience is note b's and its edit rights note c's, while the download is note d's check on the Submission stage. The check is older than the 2022 rename of the page handler (`df90557bf`, pkp/pkp-lib#6091); the grids came to lib/pkp in 2013 (`c81abf340`). Age would read the Submission-stage audience as intent, but the window offers the same files, and the rights to add and delete them, to people the download refuses, and on a preprint server it refuses the submission's own Author, hence a defect. Live-probed 2026-09-24: notes d and td3.
-Issue report: [docs/issues/U39-A1-submission-library-file-403-for-participants.md](../issues/U39-A1-submission-library-file-403-for-participants.md), filed as [pkp-e2e#691](https://github.com/jardakotesovec/pkp-e2e/issues/691).
+Issue report: [docs/issues/U39-A1-submission-library-file-403-for-participants.md](../issues/U39-A1-submission-library-file-403-for-participants.md), filed as [pkp-e2e#691](https://github.com/pkp/e2e/issues/691).
 
 <a id="fn-a3"></a>
 **f-a3** — Both libraries' `newFileForm.tpl` and `editFileForm.tpl` wrap the textarea in `{fbvFormSection title="common.description" required=true}` (the star), while `LibraryFileForm` registers no validator for `description` and the textarea has no `required` attribute. Live-probed 2026-09-24: note td5.
-Issue report: [docs/issues/U39-A3-library-description-starred-not-required.md](../issues/U39-A3-library-description-starred-not-required.md), filed as [pkp-e2e#693](https://github.com/jardakotesovec/pkp-e2e/issues/693).
+Issue report: [docs/issues/U39-A3-library-description-starred-not-required.md](../issues/U39-A3-library-description-starred-not-required.md), filed as [pkp-e2e#693](https://github.com/pkp/e2e/issues/693).
 
 <a id="fn-a4"></a>
 **f-a4** — `PKPLibraryFileManager::generateFileName()`: `$baseName = Str::substr($truncated, 0, Str::position($originalFileName, $ext) - 1)`, where `Str::position()` returns the first occurrence of the extension text anywhere in the name: 0 for "pdf-guide.pdf", so `Str::substr(…, 0, -1)` keeps all but the last character ("pdf-guide.pd"); 6 for "notes-pdf-draft.pdf", so "notes". Live-probed 2026-09-24: note td6.
-Issue report: [docs/issues/U39-A4-library-download-name-cut.md](../issues/U39-A4-library-download-name-cut.md), filed as [pkp-e2e#694](https://github.com/jardakotesovec/pkp-e2e/issues/694).
+Issue report: [docs/issues/U39-A4-library-download-name-cut.md](../issues/U39-A4-library-download-name-cut.md), filed as [pkp-e2e#694](https://github.com/pkp/e2e/issues/694).
 
 <a id="fn-a5"></a>
 **f-a5** — Note p. Live-probed 2026-09-24: the strict-off end only (note p); the strict-on end was not driven.
-Issue report: [docs/issues/U39-A5-library-delete-strict-mode-error.md](../issues/U39-A5-library-delete-strict-mode-error.md), filed as [pkp-e2e#698](https://github.com/jardakotesovec/pkp-e2e/issues/698).
+Issue report: [docs/issues/U39-A5-library-delete-strict-mode-error.md](../issues/U39-A5-library-delete-strict-mode-error.md), filed as [pkp-e2e#698](https://github.com/pkp/e2e/issues/698).
 
 <a id="fn-a6"></a>
 **f-a6** — Note c. Live-probed 2026-09-24: note td10.
@@ -930,18 +930,18 @@ Issue report: [docs/issues/U39-A5-library-delete-strict-mode-error.md](../issues
 
 <a id="fn-a9"></a>
 **f-a9** — `lib/pkp/js/classes/linkAction/PostAndRedirectRequest.js` (identical in the three checkouts): after the post it points `window.location` at the download and schedules `finishCallback_` with `setTimeout(…, 2000)`; a list reload inside that time removes the link element, and the callback throws "There is no handler bound to this element!". Live-probed 2026-09-24 on OJS, four runs (8, 2, 2 and 2 page errors); closing the window right after a download raised nothing, and a wait of 2.1 s after each download removed every occurrence, so a test waits past the two seconds after a download before changing a list.
-Issue report: [docs/issues/U39-A9-A12-library-download-redraws-list.md](../issues/U39-A9-A12-library-download-redraws-list.md), filed as [pkp-e2e#692](https://github.com/jardakotesovec/pkp-e2e/issues/692).
+Issue report: [docs/issues/U39-A9-A12-library-download-redraws-list.md](../issues/U39-A9-A12-library-download-redraws-list.md), filed as [pkp-e2e#692](https://github.com/pkp/e2e/issues/692).
 
 <a id="fn-a10"></a>
 **f-a10** — Notes d and g: both handlers send `HTTP/1.0 403 Forbidden` before the text. Live-probed 2026-09-24 (Rules 8b, 10b; all three apps, every run): the public address of an unticked, a Submission Library, a deleted, an unknown (999999) and another journal's file, and a refused Submission Library download, each answered status 200, `text/html; charset=utf-8`, with the body "403 Forbidden", on the test installs' PHP servers. Other web servers were not checked. Live-probed 2026-10-07 (Rules 5, 8b, 10b; all three apps, two runs): the same 200 `text/html; charset=utf-8` for every refused public address and refused Submission Library download, for a deleted file's download address in both libraries and the address with a number no file has, and for the OPS Moderator's composer "Download" tab.
 
 <a id="fn-a11"></a>
 **f-a11** — Note q. Live-probed 2026-09-24 (all three apps, twice each): "No file" typed, "Other" chosen, "OK" with no upload, then the window's "Close": no question, the window gone, no row added.
-Issue report: [docs/issues/U08-A18-item-window-refused-save-closes-unasked.md](../issues/U08-A18-item-window-refused-save-closes-unasked.md), filed as [pkp-e2e#651](https://github.com/jardakotesovec/pkp-e2e/issues/651).
+Issue report: [docs/issues/U08-A18-item-window-refused-save-closes-unasked.md](../issues/U08-A18-item-window-refused-save-closes-unasked.md), filed as [pkp-e2e#651](https://github.com/pkp/e2e/issues/651).
 
 <a id="fn-a12"></a>
 **f-a12** — `lib/pkp/js/classes/linkAction/PostAndRedirectRequest.js`: the two-second `setTimeout` of note f-a9 calls `finishCallback_`, which in one task re-enables the link (`LinkActionHandler.enableLink()`) and then hands the `enable-link-action` answer to `handleJson()`; `FileApiHandler::enableLinkAction()` answers `DAO::getDataChangedEvent()` with no element id, so the event bubbles to the grid and `GridHandler.refreshGridHandler()` fetches the whole grid (`fetch-grid`); `replaceGridResponseHandler_()` replaces the grid element with the server's markup, in which every row's strip (`tr.row_controls`) is rendered hidden and every name link reads `href="#"` until its own script runs. Live-probed 2026-09-30 (Rule 8a; all three apps, the Settings tab, one run each, `.reports/flake-0930/u39s2/person-strip-{ojs,omp,ops}.json`): a throwaway manager on a scratch journal pressed "Journal guide", waited one second and pressed its arrow: "Edit" showed; about 2.1 s after the press on the name the page asked for the list again (`library-file-admin-grid/fetch-grid`), and three seconds after the arrow "Edit" was hidden and the arrow read closed (`show_extras`); no page error. Test run 2026-09-30 (the U39 files five times each, OJS 25/25, OMP 25/25, OPS 20/20, green): after every download the page object waited for the list it pressed in to be replaced, and each was, in the "Submission Library" window, in "View Document Library" and on the tab. No request failed on the path.
-Issue report: [docs/issues/U39-A9-A12-library-download-redraws-list.md](../issues/U39-A9-A12-library-download-redraws-list.md), filed as [pkp-e2e#692](https://github.com/jardakotesovec/pkp-e2e/issues/692). The proposed fix drops the list's redraw after a download, which the suite's `LibraryList.download()` (`shared/playwright/pages/LibraryPages.js`) waits for.
+Issue report: [docs/issues/U39-A9-A12-library-download-redraws-list.md](../issues/U39-A9-A12-library-download-redraws-list.md), filed as [pkp-e2e#692](https://github.com/pkp/e2e/issues/692). The proposed fix drops the list's redraw after a download, which the suite's `LibraryList.download()` (`shared/playwright/pages/LibraryPages.js`) waits for.
 
 <a id="fn-omp1"></a>
 **f-omp1** — `omp/classes/file/LibraryFileManager.php` overrides `getTypeSuffixMap()`, `getTypeTitleKeyMap()` and `getTypeNameMap()` to put `LibraryFile::LIBRARY_FILE_TYPE_CONTRACT` ("CON", `settings.libraryFiles.category.contracts` "Contracts") before the lib/pkp set; OJS's and OPS's `LibraryFileManager` are empty subclasses of `PKPLibraryFileManager` (positive chain evidence, RUNBOOK rule 8). The overrides use `array_merge()`, which renumbers integer keys, so a press stores its types as 0–4 (Contracts 0 … Other 4) instead of lib/pkp's 1–5; the numbering is consistent within OMP and nothing on screen shows it. Each override also merges into its own `static $map`, so a second call in the same request returns the four shared types again under 5–8; the lists read the first five numbers, which do not change. Live-probed 2026-09-24: note td8; the composer's "Library Files" labels a press's "Contracts" file right.

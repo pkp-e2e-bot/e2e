@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the users export and the report files, no statistics downloads)
 - **Introduced** not traced; present since at least [aafe6ac7](https://github.com/pkp/ojs/commit/aafe6ac72c22e347dda7c3784913e4bd05a3246d) (2008-06-12)
 - **Upstream** none found (2026-12-02)
-- **Tracked in** spec U64 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a20) · spec U65 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a16)
+- **Tracked in** spec U64 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a20) · spec U65 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a16)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -183,7 +183,7 @@ There is no shared CSV routine: each of these writers calls
 - OJS `plugins/reports/articles/ArticleReportPlugin.php`, lines 279 and
   325: "Articles Report". Its "Title" does not split today only
   because it writes the quote as `&quot;`, a separate fault (spec U65
-  [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs2));
+  [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs2));
   its contributors' names split (code; an earlier check on 2026-11-27
   saw it).
 - OJS `plugins/reports/subscriptions/SubscriptionReportPlugin.php`,
@@ -201,7 +201,7 @@ The three apps, lib/pkp and pkp/reviewReport hold no other `fputcsv`
 call; OPS has no writer of its own. The lines at the top of the
 statistics downloads ("Date Range", the filters, the search phrase)
 are written in the browser, a different fault (spec U64
-[A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a8)).
+[A8](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a8)).
 
 ## Proposed fix
 
@@ -222,16 +222,16 @@ repository, each against that repository's root, so each maps onto one
 pull request (plus the submodule bumps in OJS and OMP):
 
 - pkp-lib:
-  [`fix-pkp-lib.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-pkp-lib.diff)
+  [`fix-pkp-lib.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-pkp-lib.diff)
   (`PKPRoutingProvider`, `user\Report`, `StatisticsReportMail`);
 - OJS:
-  [`fix-ojs.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-ojs.diff)
+  [`fix-ojs.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-ojs.diff)
   (Articles and Subscriptions reports);
 - OMP:
-  [`fix-omp.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-omp.diff)
+  [`fix-omp.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-omp.diff)
   (Monograph Report);
 - pkp/reviewReport:
-  [`fix-reviewReport.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-reviewReport.diff).
+  [`fix-reviewReport.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/fix-reviewReport.diff).
 
 OPS needs only the pkp-lib change. Tried on `main` in the three apps:
 with the changes applied, the Steps give every line at the width of
@@ -291,7 +291,7 @@ pkp/reviewReport, four pull requests, with no data repair.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/csv-backslash-quote-splits-cell/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/walk.js)
+  [`shared/playwright/checks/issues/csv-backslash-quote-splits-cell/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/csv-backslash-quote-splits-cell/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded
   from PKP's default test dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/csv-backslash-quote-splits-cell/walk.js`

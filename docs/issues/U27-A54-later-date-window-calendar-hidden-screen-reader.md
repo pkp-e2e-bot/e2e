@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#671` (main) and `pkp/ui-library#668` (3.5) for `pkp/pkp-lib#11258` · [39ebe864f9](https://github.com/pkp/ui-library/commit/39ebe864f98f11b81e9baddfc50cd11032eed723) · merged 2025-07-22 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-11-19)
-- **Tracked in** spec U27 [A54](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a54)
+- **Tracked in** spec U27 [A54](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a54)
 - **Checked** 2026-11-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -44,7 +44,7 @@ every window.
 - **Lost**: the date a screen-reader user meant, when they type it in
   another format than YYYY-MM-DD: the earlier date is saved instead and
   nothing says so (a separate fault,
-  [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a16)).
+  [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a16)).
   Typed in that format, nothing is lost.
 - **Who**: editors and managers who use a screen reader, whenever they
   open a second date window on a page: setting reviewer dates on the
@@ -179,7 +179,7 @@ Reach:
 
 Show the calendar inside the window that holds the date box, with the
 `beforeShow` option jQuery UI calls before it draws the calendar
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/later-date-window-calendar-hidden-screen-reader/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/later-date-window-calendar-hidden-screen-reader/fix.diff)):
 
 ```diff
  				dateFormat: $('#' + $this.prop('id') + '-altField')
@@ -263,7 +263,7 @@ Small: one option on one call in pkp-lib, tried, and an end-to-end check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/later-date-window-calendar-hidden-screen-reader/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/later-date-window-calendar-hidden-screen-reader/walk.js)
   (helpers in its `lib.js`), run in pkp-e2e's harness on a fresh load of
   the dataset with
   `node bin/probe.js ojs,omp shared/playwright/checks/issues/later-date-window-calendar-hidden-screen-reader/walk.js`.

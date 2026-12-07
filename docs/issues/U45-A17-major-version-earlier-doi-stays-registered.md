@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOI statuses)
 - **Introduced** `pkp/pkp-lib#11625` for `pkp/pkp-lib#10553` · [9070e1f3c4](https://github.com/pkp/pkp-lib/commit/9070e1f3c4c3855976e7e4c90ddf6fd0e3637133) · 2025-07-02 (merged 2025-09-16) · Bozana Bokan (bozana)
 - **Upstream** `pkp/pkp-lib#11853` (open), which is not a report of this fault. It asks whether earlier versions should be marked "Needs Sync" at all, and its author believes `main` marks them. Recommendation: raise this finding there and fix it with that decision, not ahead of it
-- **Tracked in** spec U45 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a17)
+- **Tracked in** spec U45 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a17)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -235,7 +235,7 @@ so the one line covers them:
 ```
 
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/major-version-earlier-doi-stays-registered/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/major-version-earlier-doi-stays-registered/fix.diff).
 
 Tried on `main`. With the fix applied, step 7 reads "Needs Sync" for
 version 1.0 on OJS, OMP and OPS. The Steps' control gave the same
@@ -288,7 +288,7 @@ make it medium; it is not counted.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/major-version-earlier-doi-stays-registered/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/major-version-earlier-doi-stays-registered/walk.js).
   It takes steps 1-7 on the three apps and, with `WALK=neighbour`, the
   control after them:
   `WALK=neighbour PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/major-version-earlier-doi-stays-registered/walk.js`;
@@ -347,6 +347,6 @@ make it medium; it is not counted.
   sentence on what a deposit takes, sends or marks is a code read, the
   DataCite item of "What goes with it" included; the same state from
   "Deposit DOIs" is spec U45
-  [OJS8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#ojs8).
+  [OJS8](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs8).
 - Unverified: what Crossref and DataCite do with an earlier version's
   record that is not sent again.

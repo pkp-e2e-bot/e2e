@@ -11,7 +11,7 @@
   - 3.3: none (code; the tab lists the validation errors)
 - **Introduced** `pkp/pkp-lib#6960` for `pkp/pkp-lib#6490` · [049f5f85f3](https://github.com/pkp/pkp-lib/commit/049f5f85f34c602d0feeabd7e5de72ad00a095a5) · 2021-04-19 · Dimitris Efstathiou (defstat)
 - **Upstream** `pkp/pkp-lib#11628` (open)
-- **Tracked in** spec U63 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a13)
+- **Tracked in** spec U63 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a13)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -187,7 +187,7 @@ Reach:
 - Exceptions thrown inside the filter after the schema check also end in
   the empty tab, and by then whatever the file added before the failing
   element (groups, users) is stored. Checked on screen: a user with no registration date
-  ([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U63-A21-users-import-stops-at-user-without-registration-date.md)).
+  ([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U63-A21-users-import-stops-at-user-without-registration-date.md)).
   Read in the code: the filter's own `throw` for a user whose given
   names are all empty, and the group filter's for an unacceptable
   `role_id` or a group with no `<name>`.
@@ -211,7 +211,7 @@ kinds of failure apart. `Filter::execute()` stores the input
   that.
 
 The change, with two new strings in lib/pkp `locale/en/manager.po`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/fix.diff)):
 
 ```diff
                  $filter = $this->getUserImportExportFilter($context, $user);
@@ -287,8 +287,8 @@ with one e2e scenario.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-unreadable-file-empty-results/lib.js),
   which holds the files exactly as the Steps give them. On a dataset
   install of `main`:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/users-import-unreadable-file-empty-results/walk.js a13 control neighbour`

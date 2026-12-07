@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** no PR, for `pkp/pkp-lib#1816` · [73d57c244a](https://github.com/pkp/ojs/commit/73d57c244a3cb0af2e5d4f83709bff6a7cd2c225) · 2017-08-23 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a13), [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a26)
+- **Tracked in** spec U51 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a13), [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a26)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -186,7 +186,7 @@ Reach:
 
 Proposal: give the block the status lines "My Subscriptions" already
 has, in `block.tpl` alone
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-block-status-wrong/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-block-status-wrong/fix.diff)):
 
 ```diff
 -			{if $paymentsEnabled && $acceptSubscriptionPayments && $subscriptionStatus == \APP\subscription\Subscription::SUBSCRIPTION_STATUS_AWAITING_ONLINE_PAYMENT}
@@ -246,7 +246,7 @@ Small: four lines in one template (two edited, two added), following
 ## Evidence
 
 - Kept walk:
-  [`shared/playwright/checks/issues/subscription-block-status-wrong/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/subscription-block-status-wrong/walk.js)
+  [`shared/playwright/checks/issues/subscription-block-status-wrong/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/subscription-block-status-wrong/walk.js)
   (helpers in `lib.js` beside it), the steps for all three inactive
   statuses, the control and the neighbour check (Active, ended
   yesterday); 3.5 with `PKP_E2E_LINE=stable-3_5_0` in front:

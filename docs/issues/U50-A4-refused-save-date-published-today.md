@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** for `pkp/pkp-lib#9303`: on `main` [22c0390](https://github.com/pkp/pkp-lib/commit/22c03902e1404e8c0bf8766d25d069fa6d9151d5), pushed without a pull request; on `stable-3_4_0` [d6b045e](https://github.com/pkp/pkp-lib/commit/d6b045eb39e2a782bfc0150d8f1e8f4addabc879), the merge of pull request `pkp/pkp-lib#10352` · 2024-09-06 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U50 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a4) · spec U72 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a4)
+- **Tracked in** spec U50 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a4) · spec U72 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a4)
 - **Checked** 2026-10-02 (OJS) and 2026-10-04 (OMP), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -232,7 +232,7 @@ Reach:
 Make `smartyDateFormat()` do with an empty value what Smarty's own
 modifier, the one it replaces, does: print the `$default_date` when one
 is given, otherwise nothing
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-save-date-published-today/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-save-date-published-today/fix.diff),
 against the app root):
 
 ```diff
@@ -302,7 +302,7 @@ replaces.
 - Kept scripts, which take the Steps through the screens on installs
   freshly loaded from PKP's default test dataset (pkp/datasets c657990,
   PostgreSQL):
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-save-date-published-today/walk.js)
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-save-date-published-today/walk.js)
   (steps 1 to 11, OJS), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/refused-save-date-published-today/walk.js`,
   with its helpers in `lib.js` beside it. It records the visible box,
@@ -314,7 +314,7 @@ replaces.
     submission 12 and OMP submission 17, Julie Janssen's row), run with
     `ojs,omp` in place of `ojs`.
 - The chapter steps (12 to 18, OMP):
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-date-published-shows-today/walk.js)
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-date-published-shows-today/walk.js)
   in `chapter-date-published-shows-today/`, run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/chapter-date-published-shows-today/walk.js`
   on an install loaded from pkp/datasets 566bb1f (2026-10-03),

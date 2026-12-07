@@ -10,7 +10,7 @@
   - 3.3: none (code; passwords stored at PHP's default cost)
 - **Introduced** `pkp/pkp-lib#11953` for `pkp/pkp-lib#11933` · [8d8a37010b](https://github.com/pkp/pkp-lib/commit/8d8a37010b8b1bf2b542e546af96237f2cb6c941) · 2025-10-19 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a16)
+- **Tracked in** spec U63 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a16)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -184,7 +184,7 @@ Reach:
 Keep any bcrypt hash, whatever its cost, and give a new password only to
 a hash in another scheme. Sign-in brings a kept hash up to cost 12 the
 first time the user signs in:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-resets-passwords-below-php84/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-resets-passwords-below-php84/fix.diff).
 
 ```diff
 -            if (password_needs_rehash($passwordHash, PASSWORD_BCRYPT)) {
@@ -235,9 +235,9 @@ relies on, and a test.
 
 - Kept script that runs the Steps in the browser on OJS and OMP, on an
   install loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/walk.js)
   part `r2` (the files in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-import-refused-password-creates-account/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/users-import-refused-password-creates-account/walk.js r2`.
   It imports `u63ir5-new.xml` (steps 1–5) and `u63ir5-ten.xml`, a new

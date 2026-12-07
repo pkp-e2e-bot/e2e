@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; "Drop an image here" only)
 - **Introduced** not traced: no single change. "Drop an image here" has been silent since [a09aa46d19](https://github.com/pkp/pkp-lib/commit/a09aa46d196539078b29ae8426a1384d86147d2a) (2019-10-31), and "Browse for an image" since [b0f4b908d2](https://github.com/pkp/pkp-lib/commit/b0f4b908d240aa24d2b977a9e62f170b4d97a7aa) (2021-03-04, the move to TinyMCE 5)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U09 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a16)
+- **Tracked in** spec U09 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a16)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,7 +162,7 @@ In both configurations, set `images_file_types` to TinyMCE's list plus
 the picture types a browser's picture dialog offers that TinyMCE leaves
 out. Every picture a user can choose then reaches the site, which owns
 the list of types and already explains its refusal
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/picture-window-ignores-svg-pdf/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/picture-window-ignores-svg-pdf/fix.diff)):
 
 ```diff
 --- a/lib/pkp/js/controllers/SiteHandler.js
@@ -229,7 +229,7 @@ the trial; the code is unchanged, so the trial stands.
   png, webp." (walked with the fix), where today it gets "Dropped file
   type is not supported". The refused picture is then kept in the text,
   written into it as data, as a refused BMP already is
-  ([U09-A17-refused-pasted-picture-kept-embedded](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A17-refused-pasted-picture-kept-embedded.md)).
+  ([U09-A17-refused-pasted-picture-kept-embedded](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A17-refused-pasted-picture-kept-embedded.md)).
   So this fix should land with or after that report's fix, which takes
   a refused picture out. The two were not tried together.
 - To decide: whether a pasted web address ending in ".svg", ".avif",
@@ -257,7 +257,7 @@ with the fix for A17.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/picture-window-ignores-svg-pdf/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/picture-window-ignores-svg-pdf/walk.js),
   with its helpers in `lib.js` beside it. The same script holds the
   neighbour checks (a PNG stored through "Browse for an image"; an SVG
   and a PDF dropped into the "Content" box itself; "Appearance" ›

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-23)
-- **Tracked in** spec U10 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a23)
+- **Tracked in** spec U10 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a23)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -95,7 +95,7 @@ Reach:
   line 134) builds the same refusal for the site's theme without the
   parameter. On `main` and 3.5 that refusal never reaches the program,
   because the method goes on past it and fails with a server error (U10
-  [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a24),
+  [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a24),
   reported apart); once that is fixed, it shows the same placeholder.
   On 3.4 and 3.3 `PKPSiteHandler::getTheme()` returns its refusal, so
   the site's read already answers there with the placeholder in
@@ -112,7 +112,7 @@ Reach:
 
 Pass the stored theme name to the message in both themes read
 handlers
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/theme-api-refusal-raw-placeholder/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/theme-api-refusal-raw-placeholder/fix.diff)):
 
 ```diff
  // api/v1/contexts/PKPContextController.php, getTheme()
@@ -159,7 +159,7 @@ Small: one argument in each of two handlers, no data or contract change.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/theme-api-refusal-raw-placeholder/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/theme-api-refusal-raw-placeholder/walk.js),
   run on an install reset to the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/theme-api-refusal-raw-placeholder/walk.js`
   (`MODE=neighbour` for the read with the theme switched on;

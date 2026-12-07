@@ -10,7 +10,7 @@
   - 3.3: none (code; the submissions list announces no "Loaded")
 - **Introduced** pushed to `main` without a PR, for `pkp/pkp-lib#11136` · [04240fe0](https://github.com/pkp/ui-library/commit/04240fe03dfe087da2ada99ca745ceafb9a085cb) · 2025-03-20 · Jarda Kotěšovec (jardakotesovec); the silent reload, also without a PR, for `pkp/pkp-lib#11182` · [9efb84c0](https://github.com/pkp/ui-library/commit/9efb84c02fce11488ece5bfe5b2648f3d29954dd) · 2025-03-27 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** spec U23 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a19)
+- **Tracked in** spec U23 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a19)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -178,7 +178,7 @@ The reach:
 In `dashboardPageStore.js`, let `fetchSubmissions()` return the fetch's
 promise. Then announce from one function that both the watch and the
 first fetch call, and that says "Loaded" only for the latest load
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/dashboard-loaded-announced-before-list/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/dashboard-loaded-announced-before-list/fix.diff),
 paths from the app root: `git apply -p3` in a ui-library clone):
 
 ```diff

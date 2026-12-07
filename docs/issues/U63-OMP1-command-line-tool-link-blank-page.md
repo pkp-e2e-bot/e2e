@@ -11,7 +11,7 @@
   - 3.3: OMP (code)
 - **Introduced** a commit for `pkp/pkp-lib#1264`, with no PR · [c5a5e1a93](https://github.com/pkp/omp/commit/c5a5e1a93ddaa47c38820acc42df97e3231e0378) · 2016-03-16 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#8785` (open; the same blank page, reported on OMP 3.4.0rc1)
-- **Tracked in** spec U63 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#omp1)
+- **Tracked in** spec U63 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#omp1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
 
 Add the missing template, `plugins/importexport/csv/templates/index.tpl`,
 which shows the message c5a5e1a93 wrote. This is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/fix.diff),
 one new file in OMP:
 
 ```smarty
@@ -179,9 +179,9 @@ Small: one new template file in OMP, tried.
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset; it opens Tools on OJS and OPS too and
   stops there, since their lists have no such tool:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/command-line-tool-link-blank-page/walk.js`.
   It records the answer's status, size and content type, and the server
@@ -189,7 +189,7 @@ Small: one new template file in OMP, tried.
 - The fix, tried 2026-10-01 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/command-line-tool-link-blank-page/fix.diff omp`,
   then walk.js and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-tool-link-blank-page/neighbour.js)
   with the same command, then
   `node bin/try-fix.js revert shared/playwright/checks/issues/command-line-tool-link-blank-page/fix.diff omp`.
   neighbour.js gave the same results with the fix in and out: the

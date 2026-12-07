@@ -10,7 +10,7 @@
   - 3.3: none (code; the feeds sort otherwise, and publishing moves the submission's last-change date)
 - **Introduced** `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr), which stopped publishing from moving the submission's date; the feeds began to sort by that date with `pkp/ops#351` for `pkp/pkp-lib#7623` and `pkp/ojs#3821` for `pkp/pkp-lib#8731` (Jonas Raoni Soares da Silva, jonasraoni)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U18 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U18-web-feeds.md#a8)
+- **Tracked in** spec U18 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U18-web-feeds.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ Reach:
   list is sorted by the table of contents (code).
 - The OAI datestamp of a press and a preprint server reads the same
   column and stays put after "Unpublish" and "Publish":
-  [U19-A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A18-oai-datestamp-stays-after-edit-republish.md),
+  [U19-A18](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A18-oai-datestamp-stays-after-edit-republish.md),
   which proposes a fix in the OAI queries.
 - The REST API's `orderBy=lastModified` on submissions sorts on the
   same column (code).
@@ -211,7 +211,7 @@ to the shared class:
 ```
 
 The full diff, relative to the app root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-item-not-moved-up-feeds/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-item-not-moved-up-feeds/fix.diff).
 It keeps the sort the plugin chose. A publication that is only
 scheduled is stamped when it goes live: the `PublishSubmissions` task (a
 future date) and OJS's issue grid (an issue being published) call
@@ -272,9 +272,9 @@ preprint server.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-item-not-moved-up-feeds/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-item-not-moved-up-feeds/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-item-not-moved-up-feeds/lib.js);
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-item-not-moved-up-feeds/lib.js);
   with `neighbour` as its argument it walks what the fix must leave
   alone, and with `first` the first publication on OPS. On an install freshly loaded from the default dataset, from a
   pkp-e2e checkout:

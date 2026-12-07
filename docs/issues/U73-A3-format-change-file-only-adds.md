@@ -10,7 +10,7 @@
   - 3.3: none (code; the window lists the format's files to replace)
 - **Introduced** `pkp/pkp-lib#12351` for `pkp/pkp-lib#12349` · [3ea21e5071](https://github.com/pkp/pkp-lib/commit/3ea21e50719c4a8409f78bf68160b0d9366e929d) · 2026-02-18 (UTC) · Touhidur Rahman (touhidurabir)
 - **Upstream** `pkp/pkp-lib#13416` (open; fix in PR `pkp/pkp-lib#13419` with `pkp/omp#2485` for `stable-3_5_0`, open and not yet reviewed; no PR for main)
-- **Tracked in** spec U73 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a3)
+- **Tracked in** spec U73 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,9 +156,9 @@ returns true, so a format's upload lists the format's files, as before
 for its series.
 
 The diffs tried here take the same approach with the same method name:
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/fix-omp.diff)
 (pkp-lib and OMP) and
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/fix-ojs.diff)
 (pkp-lib alone; `fix-ops.diff` is the same). They differ from the PR in
 one case. In the PR, an upload that passes `revisedFileId` keeps the
 single-file branch in every app. In the diff, OMP skips the branch, and
@@ -229,9 +229,9 @@ and a port to main.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-change-file-only-adds/lib.js)),
   run as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/format-change-file-only-adds/walk.js`.
   The fix was tried with

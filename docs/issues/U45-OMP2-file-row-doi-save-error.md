@@ -11,7 +11,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** `pkp/omp#2095` (main) and `pkp/omp#2094` (3.5) for `pkp/pkp-lib#11682` · [4f3ca0fd10](https://github.com/pkp/omp/commit/4f3ca0fd10ed933d71424d2ac81ac1e8b4e1614a) · 2025-08-20 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#omp2)
+- **Tracked in** spec U45 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#omp2)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -192,7 +192,7 @@ Reach:
 In `BackendDoiController::editSubmissionFile()`, line 172, call
 `toAssociativeArray()` instead of `toArrayAssociative()`, the method
 the rest of the change uses; the whole change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-row-doi-save-error/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-row-doi-save-error/fix.diff).
 It was tried on `main`: the Steps then show "DOI(s) successfully
 updated" and the row reads `10.1234/u45ir9-file`, "Unregistered"
 without a reload. Assigning DOIs, then changing the book's DOI and
@@ -228,7 +228,7 @@ Small: one method name, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-row-doi-save-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-row-doi-save-error/walk.js)
   takes steps 1-6 and the control through the screens on PKP's default
   test dataset, `pgsql`, pkp/datasets 38ab955 (2026-09-30), on
   PostgreSQL; `WALK=retry` takes steps 1-5 and 7-10 and reads the

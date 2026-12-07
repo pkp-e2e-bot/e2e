@@ -1806,7 +1806,7 @@ one journal put the two components in different orders.
 store fetches `genres` through the programming interface, which returns
 disabled rows too, and filters on `dependent` only. Live-probed
 2026-09-27, all three apps (note td8).
-Issue report: [pkp-e2e#818](https://github.com/jardakotesovec/pkp-e2e/issues/818) ([docs/issues/U58-A2-media-page-offers-deleted-component.md](../issues/U58-A2-media-page-offers-deleted-component.md)).
+Issue report: [pkp-e2e#818](https://github.com/pkp/e2e/issues/818) ([docs/issues/U58-A2-media-page-offers-deleted-component.md](../issues/U58-A2-media-page-offers-deleted-component.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Notes f, g and h: `deleteById()` keeps the row, `keyExists()`
@@ -1836,12 +1836,12 @@ Statement" page (live-probed 2026-09-27, all three apps).
 **f-a7** — `manager.setup.workflow.reviewerSuggestionsHelp.description`
 (lib/pkp `manager.po`): its second sentence repeats
 `manager.setup.workflow.contributorsHelp.description` word for word.
-Issue report: [pkp-e2e#827](https://github.com/jardakotesovec/pkp-e2e/issues/827) ([docs/issues/U58-A7-reviewer-suggestion-help-describes-contributors.md](../issues/U58-A7-reviewer-suggestion-help-describes-contributors.md)).
+Issue report: [pkp-e2e#827](https://github.com/pkp/e2e/issues/827) ([docs/issues/U58-A7-reviewer-suggestion-help-describes-contributors.md](../issues/U58-A7-reviewer-suggestion-help-describes-contributors.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — `manager.setup.genres.key.description` (lib/pkp `manager.po`),
 "An optional short symbolic identifer for this genre.", in the three apps.
-Issue report: [pkp-e2e#830](https://github.com/jardakotesovec/pkp-e2e/issues/830) ([docs/issues/U58-A8-component-key-help-misspelled-genre.md](../issues/U58-A8-component-key-help-misspelled-genre.md)).
+Issue report: [pkp-e2e#830](https://github.com/pkp/e2e/issues/830) ([docs/issues/U58-A8-component-key-help-misspelled-genre.md](../issues/U58-A8-component-key-help-misspelled-genre.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — OPS `locale/fr_CA/default.po` leaves
@@ -1851,13 +1851,13 @@ untranslated key as the French name. Live-probed 2026-09-27, two runs
 per app, OJS the control: the list in French, and on a preprint server
 with English and French form languages the seven names in the list, in
 each "Edit" window and after "Restore Defaults".
-Issue report: [pkp-e2e#360](https://github.com/jardakotesovec/pkp-e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
+Issue report: [pkp-e2e#360](https://github.com/pkp/e2e/issues/360) ([docs/issues/U57-A8-french-default-texts-stored-as-codes.md](../issues/U57-A8-french-default-texts-stored-as-codes.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note f: the box's own check accepts spaces, and the server's
 `FormValidatorLocale` answers with `manager.setup.form.genre.nameRequired`,
 which no locale file defines. Live-probed 2026-09-27, two runs per app.
-Issue report: [pkp-e2e#480](https://github.com/jardakotesovec/pkp-e2e/issues/480) ([docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md](../issues/U17-A6-section-or-component-name-of-spaces-raw-code.md)).
+Issue report: [pkp-e2e#480](https://github.com/pkp/e2e/issues/480) ([docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md](../issues/U17-A6-section-or-component-name-of-spaces-raw-code.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Note d: the default texts carry `submissionGuidelinesUrl`,
@@ -1869,7 +1869,7 @@ filled once at context creation with the absolute address. Live-probed
 `manager.genres.alertDelete`, shown as a browser alert; the confirmation
 window does not close on it. Live-probed 2026-09-27, two runs per
 app (note td6).
-Issue report: [pkp-e2e#511](https://github.com/jardakotesovec/pkp-e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
+Issue report: [pkp-e2e#511](https://github.com/pkp/e2e/issues/511) ([docs/issues/U62-A9-refused-confirmation-window-keeps-spinning.md](../issues/U62-A9-refused-confirmation-window-keeps-spinning.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Live-probed 2026-10-06, all three apps, one run each (note
@@ -1890,7 +1890,7 @@ the close with nothing left to clear it: no question at the press, one
 `f8285b0b8f` and ui-library `7503fab4`; the order of the two events was
 read, not traced in the browser, and the same read says the press asks
 once the box has been left.
-Issue report: [pkp-e2e#1056](https://github.com/jardakotesovec/pkp-e2e/issues/1056) ([docs/issues/U58-A15-component-window-outside-press-loses-name.md](../issues/U58-A15-component-window-outside-press-loses-name.md)).
+Issue report: [pkp-e2e#1056](https://github.com/pkp/e2e/issues/1056) ([docs/issues/U58-A15-component-window-outside-press-loses-name.md](../issues/U58-A15-component-window-outside-press-loses-name.md)).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — OJS `templates/gateway/lockss.tpl` and `clockss.tpl` test
@@ -1901,7 +1901,7 @@ home page; a press and a preprint server answer "404 Not Found" there.
 Live-probed 2026-09-27, OJS, two journals: no "Copyright" row without a
 copyright notice; an empty row once one was saved; the License Terms in
 it once those were saved on Settings › Distribution › "License".
-Issue report: [pkp-e2e#822](https://github.com/jardakotesovec/pkp-e2e/issues/822) ([docs/issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md](../issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md)).
+Issue report: [pkp-e2e#822](https://github.com/pkp/e2e/issues/822) ([docs/issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md](../issues/U58-OJS1-archiving-pages-copyright-row-license-terms.md)).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — OMP `templates/frontend/pages/submissions.tpl`: the
@@ -1915,7 +1915,7 @@ default dataset that day: signed in as `rvaca`, with a copyright notice
 saved, "Edit" beside "Copyright Notice" linked to
 `…/management/settings/workflow#submission/instructions` and opened
 "Author Guidance" on OJS, OMP and OPS, `main` and `stable-3_5_0`.
-Issue report: [pkp-e2e#823](https://github.com/jardakotesovec/pkp-e2e/issues/823), closed 2026-10-15 at the fix; the team's copy is `pkp/pkp-lib#13516`.
+Issue report: [pkp-e2e#823](https://github.com/pkp/e2e/issues/823), closed 2026-10-15 at the fix; the team's copy is `pkp/pkp-lib#13516`.
 
 <a id="fn-f-omp3"></a>
 **f-omp3** — OMP `registry/genres.xml` (note f); OMP `schemas/context.json`

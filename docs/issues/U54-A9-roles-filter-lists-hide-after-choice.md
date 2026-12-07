@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#4175` for `pkp/pkp-lib#3404` · [5ff57ad155](https://github.com/pkp/pkp-lib/commit/5ff57ad1557a123d285e87cfcf7802bb7452e342) · 2018-10-22 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a9)
+- **Tracked in** spec U54 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ A proposal for the team. Reopen the form when the new grid's handler
 announces itself. `GridHandler.initialize()` already ends with
 `this.trigger('gridInitialized')`, which fires on the grid element
 through `triggerHandler()`, so one listener on the new element waits
-for it ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/fix.diff)):
+for it ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/fix.diff)):
 
 ```diff
  			if (isFilterVisible) {
@@ -199,7 +199,7 @@ check.
 
 - The kept script walks steps 1–5, and between steps 4 and 5 switches to
   the "Users" tab and back:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/walk.js),
   with its helpers in `lib.js` beside it. Run it from a pkp-e2e checkout,
   on an install freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/walk.js`
@@ -209,7 +209,7 @@ check.
   folder). The fix was tried with
   `node bin/try-fix.js apply shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/fix.diff ojs omp ops`,
   `walk.js` and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/roles-filter-lists-hide-after-choice/neighbour.js)
   each on a freshly loaded install, then `revert`. `neighbour.js`, run
   with the fix in and out, checks that the fix reaches no further than
   it should: filter lists closed stay closed after "Items per page:"

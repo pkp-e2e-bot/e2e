@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code; "Disable Submissions" only)
 - **Introduced** `pkp/pkp-lib#5966` and `pkp/ojs#2793` for `pkp/pkp-lib#5702` · [c7870a4b9e](https://github.com/pkp/pkp-lib/commit/c7870a4b9ebbca6d0b5ad0531af47585a8c3810f), [1fcb31f89f](https://github.com/pkp/ojs/commit/1fcb31f89f0dc13a1f00f500e43f4ac419212318) · 2020-05-22 and 2020-06-22, merged 2020-08-27 · Salman Murad (salmanm2003)
 - **Upstream** `pkp/pkp-lib#10941` (closed; fixed on 3.3 only, by `pkp/pkp-lib#11440`), covering the inactive section's policy. The issue says 3.4 and `main` are not affected; they are, for the editorial roles its own steps sign in as, from whom the section list does not hide inactive sections.
-- **Tracked in** spec U17 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a7), [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a8)
+- **Tracked in** spec U17 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a7), [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a8)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -148,7 +148,7 @@ which prints their policy and the sentence. The start form takes its sections
 from `PKPSubmissionHandler::getSubmitSections()`, which calls
 `excludeInactive()` for everyone. The start form also ignores which
 section a link asks for, active or not; that is a separate report,
-[U17 A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-A1-section-link-chooses-no-section.md). On 3.3 the template filtered inactive
+[U17 A1](https://github.com/pkp/e2e/blob/main/docs/issues/U17-A1-section-link-chooses-no-section.md). On 3.3 the template filtered inactive
 sections out (`pkp/pkp-lib#10941`); that check was never carried to the
 apps' templates on 3.4 and `main`, where the collector hides inactive
 sections from authors but not from the editorial roles.
@@ -165,8 +165,8 @@ Reach:
 ## Proposed fix
 
 In OJS and OPS `templates/frontend/pages/submissions.tpl`
-([fix-a7a8-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a7a8-ojs.diff),
-[fix-a7a8-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a7a8-ops.diff)):
+([fix-a7a8-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a7a8-ojs.diff),
+[fix-a7a8-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/fix-a7a8-ops.diff)):
 
 ```diff
 -        {if $section->getLocalizedPolicy()}
@@ -184,7 +184,7 @@ asks the same question the top notice and the start page already ask.
 Both sit in the loop that prints the sentence, which the two apps own since
 `pkp/pkp-lib#8786` moved it out of pkp-lib. The policies themselves stay
 on the page while submissions are disabled: only the invitation goes.
-The [A1 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-A1-section-link-chooses-no-section.md)'s fix preselects a section only when it is one the
+The [A1 report](https://github.com/pkp/e2e/blob/main/docs/issues/U17-A1-section-link-chooses-no-section.md)'s fix preselects a section only when it is one the
 start form offers, so with both fixes in, no link preselects an inactive
 section.
 
@@ -225,12 +225,12 @@ OJS and OPS; in one repository it would be small.
 ## Evidence
 
 - The kept script,
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/walk.js)
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/walk.js)
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-link-chooses-no-section/lib.js),
   takes these steps on an install freshly loaded from the default
   dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/section-link-chooses-no-section/walk.js`
-  (the full run takes the [A1 report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-A1-section-link-chooses-no-section.md)'s steps first; `… walk.js
+  (the full run takes the [A1 report](https://github.com/pkp/e2e/blob/main/docs/issues/U17-A1-section-link-chooses-no-section.md)'s steps first; `… walk.js
   a8,a7` takes these steps alone; `… walk.js nb-a8,nb-a7` the two
   neighbouring cases of the Proposed fix: the page with submissions open
   as `ccorino` and `rvaca`, then "Articles" ("Preprints") restricted to

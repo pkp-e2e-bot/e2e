@@ -10,7 +10,7 @@
   - 3.3: none (code; editorial roles listed first by rule)
 - **Introduced** `pkp/pkp-lib#8495` for `pkp/pkp-lib#7191` · [e79fc21e20](https://github.com/pkp/pkp-lib/commit/e79fc21e20f7c47c194d87e25b23897bbc036e77) · 2022-10-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U21 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a21)
+- **Tracked in** spec U21 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a21)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -57,7 +57,7 @@ medium if the role selected could not be used. That happens to a
 section editor who is also an author, whose "Section editor" is listed
 and selected first on a freshly loaded dataset and refused by "Begin
 Submission"; that refusal is its own report
-([U21-A14-section-editor-submit-as-refused.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A14-section-editor-submit-as-refused.md)),
+([U21-A14-section-editor-submit-as-refused.md](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A14-section-editor-submit-as-refused.md)),
 and the fix below selects "Author" for that user too.
 
 ## Steps to reproduce
@@ -85,12 +85,12 @@ Preconditions:
 
 Steps 5 and 6 [OPS: on 3.5 only. On `main` the "Preprint Server
 manager" row is the first of the list and has no "Settings" arrow,
-([U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md))]:
+([U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A1-A5-roles-list-first-row-no-edit-stale-rows.md))]:
 
 5. Sign in as `rvaca` [OPS: `admin`. "Preprint Server manager" is
    `rvaca`'s only role, and "OK" in the window of a manager's only role
    takes their Settings pages away
-   ([U54-A11-own-role-ok-removes-settings-access.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A11-own-role-ok-removes-settings-access.md));
+   ([U54-A11-own-role-ok-removes-settings-access.md](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A11-own-role-ok-removes-settings-access.md));
    `admin` keeps them as Site Administrator]. Settings › Users & Roles,
    tab "Roles". On the "Journal editor" ["Press editor", "Preprint Server
    manager"] row: "Settings" › "Edit". Untick "Consider role in masthead
@@ -181,7 +181,7 @@ Reach:
   leaves alone.
 - The "Roles" tab's own order has the same missing `ORDER BY` in another
   method
-  ([U54-A13-roles-list-order-moves-and-pages-repeat.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U54-A13-roles-list-order-moves-and-pages-repeat.md)).
+  ([U54-A13-roles-list-order-moves-and-pages-repeat.md](https://github.com/pkp/e2e/blob/main/docs/issues/U54-A13-roles-list-order-moves-and-pages-repeat.md)).
 
 ## Proposed fix
 
@@ -189,7 +189,7 @@ Give the radio one fixed order where it is built, in
 `StartSubmission::addUserGroups()`, after the stage filter: the author
 roles first, then the others by their `role_id` number, each in the
 order they were created (`user_group_id`).
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submit-as-role-order-not-fixed/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submit-as-role-order-not-fixed/fix.diff):
 
 ```diff
          if ($userGroups->count() < 2) {
@@ -259,12 +259,12 @@ Small: one sort in the shared form, and its test.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submit-as-role-order-not-fixed/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submit-as-role-order-not-fixed/walk.js).
   It also reads the roles' storage positions (`ctid`) before and after
   steps 5 and 6: "Journal editor" moved from `(0,3)` to `(0,21)` on OJS
   `main` and 3.5, "Preprint Server manager" from `(0,2)` to `(0,8)` on
   OPS 3.5; "Author" stayed at `(0,14)` and `(0,4)`.
-- [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/submit-as-role-order-not-fixed/neighbour.js)
+- [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/submit-as-role-order-not-fixed/neighbour.js)
   checks what the fix must leave working: Daniel Barnes (given "Author")
   and David Buskins (`dbuskins`, a section editor given "Author") press
   "Begin Submission" with the selection as it is, and an author-only

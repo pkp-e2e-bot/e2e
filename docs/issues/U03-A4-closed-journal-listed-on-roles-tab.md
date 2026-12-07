@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#2225` for `pkp/pkp-lib#2039` · [638c16d79e](https://github.com/pkp/pkp-lib/commit/638c16d79eb300cab28d0738a9deaab5f5a60dd2) · 2017-01-24 · Nate Wright (NateWr); it replaced the site-level pages' list of journals open to registration, which had left closed journals out. A journal open to registration with no self-registering role was listed from the templates' first versions; present since at least [8dbadce9ac](https://github.com/pkp/pkp-lib/commit/8dbadce9ac39cfb186aa209a3a673ba1e1ecd2a0) (2016-05-18)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U03 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a4) · spec U02 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a4)
+- **Tracked in** spec U03 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a4) · spec U02 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a4)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -353,7 +353,7 @@ offer at least one self-registering role, with only those roles; let
 the Register page, which offers a subset of the roles, skip a context
 left with none; and show the current journal's section only when that
 journal is on this list, and the fold only when another journal is
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/closed-journal-listed-on-roles-tab/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/closed-journal-listed-on-roles-tab/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/user/form/UserFormHelper.php
@@ -550,9 +550,9 @@ filters the code base already has.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/closed-journal-listed-on-roles-tab/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/closed-journal-listed-on-roles-tab/walk.js)
   and
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/closed-journal-listed-on-roles-tab/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/closed-journal-listed-on-roles-tab/lib.js),
   run on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 566bb1f, 2026-10-03; 384e28b, 2026-10-12, for the
   walks of 2026-10-13; PostgreSQL):
@@ -568,9 +568,9 @@ filters the code base already has.
   `lossnoroles` takes steps 16, 17 and 21's untick, then 24 to 26 with
   u03rfopen. Reset the install before each run.
 - Kept script for the site-wide Register page (spec U02 A4):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-register-closed-journal-listed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-register-closed-journal-listed/walk.js)
   and
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-register-closed-journal-listed/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-register-closed-journal-listed/lib.js),
   on the same dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/site-register-closed-journal-listed/walk.js`
   as `admin` creates "u02e Closed Journal" (public, then closed as in

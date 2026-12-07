@@ -11,7 +11,7 @@
   - 3.3: none (code; no autosaving wizard)
 - **Introduced** `pkp/ui-library#241` for `pkp/pkp-lib#7191` · [467034aa4](https://github.com/pkp/ui-library/commit/467034aa4171bca0c46fa9e0e4b8b8dcdaa7cee2) · 2022-10-31 · Alec Smecher (asmecher), PR author; commit by Nate Wright (NateWr)
 - **Upstream** none found (2026-10-22)
-- **Tracked in** spec U21 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a19), [OMP4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#omp4) (the hang after a Chapter Author's refused save); spec U75 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a7) (the hang after the refused DOI)
+- **Tracked in** spec U21 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a19), [OMP4](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#omp4) (the hang after a Chapter Author's refused save); spec U75 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a7) (the hang after the refused DOI)
 - **Checked** 2026-10-22, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -71,7 +71,7 @@ instance, are checked only once the submission is sent:
   - a Chapter Author: none, since every save is refused. This report's
     fix ends the hang but does not let them submit: the refusal itself
     is a separate fault, not reported to pkp
-    ([U21 OMP4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#omp4)).
+    ([U21 OMP4](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#omp4)).
 
 Medium: the error dialog tells the author to reload, and the reload,
 with the field corrected, gets them going. It would be high if a
@@ -290,7 +290,7 @@ leads here:
 Treat a refusal as what it is: the server answered, so the wizard stays
 connected. And stop the reconnect loop when it has nothing to send,
 instead of sending nothing. Both changes are in ui-library
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-save-hangs-saving/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-save-hangs-saving/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/mixins/autosave.js
@@ -392,7 +392,7 @@ the same way with the fix in and out.
   (the forms already take an `errors` prop) would close that gap. It is
   left out here because it changes what every refusal shows, not only
   the hang;
-  [U75 A7's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A7-wizard-refused-doi-no-field-message.md)
+  [U75 A7's report](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A7-wizard-refused-doi-no-field-message.md)
   proposes it, on top of this fix.
 - No stored data to repair, no REST API or plugin hook change.
 - Backport: the two methods are the same on `stable-3_5_0` and
@@ -411,9 +411,9 @@ handling `autosaveErrored()` already has, plus one unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-save-hangs-saving/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-save-hangs-saving/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-save-hangs-saving/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-save-hangs-saving/lib.js),
   run on an install loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/wizard-refused-save-hangs-saving/walk.js`.
   Each app takes its own steps (`REFUSAL=wordlimit` on OJS, `vordoi` on

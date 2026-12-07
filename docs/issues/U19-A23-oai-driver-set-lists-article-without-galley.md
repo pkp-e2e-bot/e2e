@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ojs#4561` for `pkp/pkp-lib#10653` · [00d315a20a](https://github.com/pkp/ojs/commit/00d315a20abad5553ced56867333f2e75f7e18d7) · 2024-12-16 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a23)
+- **Tracked in** spec U19 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a23)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -152,7 +152,7 @@ Reach:
 Recommended, tried: ask the collection, as the code around it does
 (`$funders->isNotEmpty()`, `$citations->isNotEmpty()` in the JATS
 template plugin). In both methods
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/fix.diff)):
 
 ```diff
 -            $galleys = $publication->getData('galleys');
@@ -181,14 +181,14 @@ behave as before: 1 and 17 stay in the set, and the deleted record of
   harvester that took it needs the deleted record in the set to drop
   it.
 - The set's paging
-  ([U19 A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A24-oai-driver-list-says-more-results.md)):
+  ([U19 A24](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A24-oai-driver-list-says-more-results.md)):
   the set's list says "There are more results." whenever the journal
   has a record outside the set, and this fix puts articles with no
   galley outside it. With this fix alone, step 5 lists the two members
   and offers "Resume".
 - Order: the A24 fix first or together with this one. This diff and
   the one for
-  [U19 A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md)
+  [U19 A11](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A11-oai-driver-set-misses-deleted-record-of-article-in-no-issue.md)
   touch the same lines of `DRIVERPlugin.php` and do not apply together
   as written: A11's makes one method call the other, after which this
   change is one line. One PR for the three is the simplest.
@@ -208,9 +208,9 @@ test would need the mocks described above and is not counted.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/lib.js),
   run after `npm run fleet-prep -- --feature issues-a23 --dataset 3 --reset` with
   `PROBE_FEATURE=issues-a23 PROBE_AGENT=a23 node bin/probe.js ojs shared/playwright/checks/issues/oai-driver-set-lists-article-without-galley/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front of both for 3.5). It reads each

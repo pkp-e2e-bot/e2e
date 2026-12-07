@@ -10,7 +10,7 @@
   - 3.3: none (code; no reviewer recommendations settings)
 - **Introduced** `pkp/pkp-lib#10583` and `pkp/ojs#4505` for `pkp/pkp-lib#1660` · [d4f7d18e50](https://github.com/pkp/pkp-lib/commit/d4f7d18e50126adfccf6fb1a89cecc3585543597), moved into OJS by [b14943ce19](https://github.com/pkp/ojs/commit/b14943ce19af5ff72bf1b65a85109fb76c63bd83) · merged 2025-04-29 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** spec U29 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a15)
+- **Tracked in** spec U29 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a15)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ in its "Error" window, so ui-library is untouched.
 and a real message, which works because only a dialog shows it; here
 the edit form shows the refusal too, and it prints no 406 message, hence
 403. The full diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommendation-in-use-edit-delete-unexplained/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommendation-in-use-edit-delete-unexplained/fix.diff):
 
 ```diff
 --- a/api/v1/reviewers/recommendations/ReviewerRecommendationController.php
@@ -231,7 +231,7 @@ change; the table's reload is not part of it.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommendation-in-use-edit-delete-unexplained/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommendation-in-use-edit-delete-unexplained/walk.js).
   It takes the Steps on PKP's default dataset (pkp/datasets 961a9871,
   2026-11-15), the manager in one browser with two tabs, the reviewer in
   a second; the reviewer's steps go through the suite's page object

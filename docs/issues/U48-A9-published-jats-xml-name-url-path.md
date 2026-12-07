@@ -10,7 +10,7 @@
   - 3.3: none (code; no "JATS XML" page)
 - **Introduced** `pkp/pkp-lib#12286` for `pkp/pkp-lib#10405` and `pkp/pkp-lib#10436` · [5f5066e1f6](https://github.com/pkp/pkp-lib/commit/5f5066e1f614408977d1e63d707bf4ca1420cb3a) (the name) and [1aab069980](https://github.com/pkp/pkp-lib/commit/1aab069980d6058fc6bc0e13b43e080d0c0e218b) (the ETag) · 2026-02-13 and 2026-03-19 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a9)
+- **Tracked in** spec U48 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -110,7 +110,7 @@ Reach:
   address in `<self-uri>`, so a path change should change the XML and
   its ETag. But the server keeps the first XML it served for up to 24
   hours
-  ([U48-A8-published-jats-xml-stays-old-after-edit.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A8-published-jats-xml-stays-old-after-edit.md)),
+  ([U48-A8-published-jats-xml-stays-old-after-edit.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A8-published-jats-xml-stays-old-after-edit.md)),
   so today the XML stays the same and the old name stays too: walked.
 - No other controller in OJS or pkp-lib answers 304 or sets an ETag,
   and the other `urlPath ?? id` expressions build address segments, not
@@ -121,7 +121,7 @@ Reach:
 In `publicDownload()`, put the hyphen after whichever prefix is used,
 and include the name in the ETag, so that a changed name is never
 answered "not modified"
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-name-url-path/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-name-url-path/fix.diff)):
 
 ```diff
 -        $urlPath = ($publication->getData('urlPath') ?? ("submission-{$submission->getBestId()}-")) . "publication-{$publication->getId()}";
@@ -168,9 +168,9 @@ Small: two lines in one method, tried. A proposal; the team decides.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-name-url-path/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-name-url-path/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/published-jats-xml-stays-old-after-edit/lib.js))
   takes steps 1–7 on an install freshly loaded from the default dataset
   and reads the server's own status line for each download (a 304 shows
   in the browser as the cached 200); `WALK=nb` is the control run (no

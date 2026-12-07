@@ -10,7 +10,7 @@
   - 3.3: none (code; no Institutions list)
 - **Introduced** `pkp/ojs#3465` for `pkp/pkp-lib#6782` · [11f902f20f](https://github.com/pkp/ojs/commit/11f902f20f45c803d9b42e21032d0bd57608ca10) · 2022-03-16 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U51 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a11)
+- **Tracked in** spec U51 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -120,7 +120,7 @@ Reach:
 
 Reuse the journal's institution when one has exactly the typed name and
 IP ranges, and add a new one only when none does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-adds-institution-each-time/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-adds-institution-each-time/fix.diff)).
 In `UserInstitutionalSubscriptionForm`, a helper reads the journal's
 institutions with `Repo::institution()->getCollector()->filterByContextIds([$journalId])`
 and returns the id of one whose name and ranges equal the typed ones;
@@ -176,12 +176,12 @@ the collector the manager's window already uses.
 ## Evidence
 
 - The kept scripts take the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-adds-institution-each-time/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-adds-institution-each-time/walk.js)
   (steps 1 to 4, then the "Harbour College" purchase) and
-  [walk.js of the "Array" report](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/walk.js)
+  [walk.js of the "Array" report](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/institutional-purchase-ip-ranges-read-array/walk.js)
   (steps 5 to 8; it presses "Continue" once before retyping the range,
   which the page refuses), with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-on-active-subscription-removes-access/lib.js).
   Which subscription uses which entry was read in the database.
 - Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/institutional-purchase-adds-institution-each-time/walk.js`
 - Fix: `node bin/try-fix.js apply shared/playwright/checks/issues/institutional-purchase-adds-institution-each-time/fix.diff ojs`

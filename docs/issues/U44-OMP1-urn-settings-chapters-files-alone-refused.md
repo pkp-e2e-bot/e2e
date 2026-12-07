@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#306` for `pkp/pkp-lib#1527` (files) · [825986f471](https://github.com/pkp/omp/commit/825986f471eeb933c5dd3a3dfec0f773efcdecd9) · 2016-07-12 · Bozana Bokan (bozana); `pkp/omp#498` for `pkp/pkp-lib#1692` (chapters) · [83dd274bc1](https://github.com/pkp/omp/commit/83dd274bc17a7313d396d4b02962248fa742bcc4) · 2018-02-07 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp1)
+- **Tracked in** spec U44 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -122,7 +122,7 @@ Reach:
 ## Proposed fix
 
 Name OMP's four kinds in the check
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-settings-chapters-files-alone-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-settings-chapters-files-alone-refused/fix.diff)):
 
 ```diff
 -            return $form->getData('enableIssueURN') || $form->getData('enablePublicationURN') || $form->getData('enableRepresentationURN');
@@ -160,7 +160,7 @@ Small: one line in OMP's plugin form, and an e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-settings-chapters-files-alone-refused/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-settings-chapters-files-alone-refused/walk.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all
   shared/playwright/checks/issues/urn-settings-chapters-files-alone-refused/walk.js`
   on an install reset to the default dataset (its header gives the reset

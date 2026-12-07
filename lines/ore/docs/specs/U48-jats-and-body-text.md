@@ -1237,11 +1237,11 @@ d6, d20, d28).
 
 <a id="fn-f-a1"></a>
 **f-a1** — Note c: the tick box's only guard is `loadingContentError == null`; `updateVisibility()` hits `PublicationWritePolicy`, which refuses a user whose assignment lacks `canChangeMetadata` (`api.submissions.403.userCantEdit`, answered 401); the box is not reset (note l). Probe: d2.
-Issue report: [pkp-e2e#567](https://github.com/jardakotesovec/pkp-e2e/issues/567) ([docs/issues/U48-A1-jats-make-available-offered-then-refused.md](../../../../docs/issues/U48-A1-jats-make-available-offered-then-refused.md)).
+Issue report: [pkp-e2e#567](https://github.com/pkp/e2e/issues/567) ([docs/issues/U48-A1-jats-make-available-offered-then-refused.md](../../../../docs/issues/U48-A1-jats-make-available-offered-then-refused.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Note c: `workflowConfigEditorialOJS.js` passes no `canEdit` to `WorkflowPublicationBodyText`, which renders "Save" unconditionally; the save goes through `PublicationWritePolicy` (401). Probe: d3.
-Issue report: [pkp-e2e#568](https://github.com/jardakotesovec/pkp-e2e/issues/568) ([docs/issues/U48-A2-body-text-save-offered-then-refused.md](../../../../docs/issues/U48-A2-body-text-save-offered-then-refused.md)).
+Issue report: [pkp-e2e#568](https://github.com/pkp/e2e/issues/568) ([docs/issues/U48-A2-body-text-save-offered-then-refused.md](../../../../docs/issues/U48-A2-body-text-save-offered-then-refused.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — Notes c and g: the Body Text page has no status check, and `canEditPublication()` lets editorial roles write to published versions; the JATS page's published-status test never matches (A12). Probe: d21, d30.
@@ -1254,19 +1254,19 @@ Issue report: [pkp-e2e#568](https://github.com/jardakotesovec/pkp-e2e/issues/568
 
 <a id="fn-f-a6"></a>
 **f-a6** — Note j: `$submission->getCurrentPublication()` inside `ArticleBody::create()`, while `ArticleFront` and `ArticleBack` use the publication passed in. Probe: d9.
-Issue report: [pkp-e2e#563](https://github.com/jardakotesovec/pkp-e2e/issues/563) ([docs/issues/U48-A6-jats-body-from-current-version-galleys.md](../../../../docs/issues/U48-A6-jats-body-from-current-version-galleys.md)).
+Issue report: [pkp-e2e#563](https://github.com/pkp/e2e/issues/563) ([docs/issues/U48-A6-jats-body-from-current-version-galleys.md](../../../../docs/issues/U48-A6-jats-body-from-current-version-galleys.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Note j: purify to `<p>` only, then `htmlspecialchars()` into a single `createElement('p', …)`. Probe: d8.
-Issue report: [pkp-e2e#564](https://github.com/jardakotesovec/pkp-e2e/issues/564) ([docs/issues/U48-A7-jats-body-html-markup-as-text.md](../../../../docs/issues/U48-A7-jats-body-html-markup-as-text.md)).
+Issue report: [pkp-e2e#564](https://github.com/pkp/e2e/issues/564) ([docs/issues/U48-A7-jats-body-html-markup-as-text.md](../../../../docs/issues/U48-A7-jats-body-html-markup-as-text.md)).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Note e: the 24-hour `Cache::remember()` is cleared only by upload, delete and the visibility change; neither `Repo::publication()->edit()` nor publishing clears it, so a copy cached from "Preview" (whose download goes through the same `getPublicJatsContent()`) outlives publication. Probe: d14.
-Issue report: [pkp-e2e#569](https://github.com/jardakotesovec/pkp-e2e/issues/569) ([docs/issues/U48-A8-published-jats-xml-stays-old-after-edit.md](../../../../docs/issues/U48-A8-published-jats-xml-stays-old-after-edit.md)).
+Issue report: [pkp-e2e#569](https://github.com/pkp/e2e/issues/569) ([docs/issues/U48-A8-published-jats-xml-stays-old-after-edit.md](../../../../docs/issues/U48-A8-published-jats-xml-stays-old-after-edit.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Note e: the `urlPath` branch appends no hyphen before "publication-". The returning reader's old name: the response's ETag hashes the XML alone, so an unchanged XML answers "not modified" and the browser reuses the earlier `Content-Disposition`. Probe: d27.
-Issue report: [pkp-e2e#570](https://github.com/jardakotesovec/pkp-e2e/issues/570) ([docs/issues/U48-A9-published-jats-xml-name-url-path.md](../../../../docs/issues/U48-A9-published-jats-xml-name-url-path.md)).
+Issue report: [pkp-e2e#570](https://github.com/pkp/e2e/issues/570) ([docs/issues/U48-A9-published-jats-xml-name-url-path.md](../../../../docs/issues/U48-A9-published-jats-xml-name-url-path.md)).
 
 <a id="fn-d27"></a>
 **d27** — Live-probed 2026-09-25 (Rule 10; A9), OJS, two runs: "URL Path" "my-article" saved on the published version's "Publication Settings" gave "my-articlepublication-57-jats.xml", and "k2-second" gave "k2-secondpublication-54-jats.xml" to a first-time visitor. Clearing the path gave a first-time visitor "submission-55-publication-57-jats.xml", while the browser that had downloaded before got "my-articlepublication-57-jats.xml" again; after "k2-second" was set, the returning browser got "submission-52-publication-54-jats.xml".
@@ -1276,43 +1276,43 @@ Issue report: [pkp-e2e#570](https://github.com/jardakotesovec/pkp-e2e/issues/570
 
 <a id="fn-f-a11"></a>
 **f-a11** — Note c: the uploaded file's "Download" is an anchor on the file's own `url` (`FileApiHandler`, stage Production); for a role without Production in its stage set the handler answers its JSON refusal, which the browser saves as "download-file.json". Probe: d1.
-Issue report: [pkp-e2e#561](https://github.com/jardakotesovec/pkp-e2e/issues/561) ([docs/issues/U48-A11-jats-download-saves-refusal-json.md](../../../../docs/issues/U48-A11-jats-download-saves-refusal-json.md)).
+Issue report: [pkp-e2e#561](https://github.com/pkp/e2e/issues/561) ([docs/issues/U48-A11-jats-download-saves-refusal-json.md](../../../../docs/issues/U48-A11-jats-download-saves-refusal-json.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note c: `WorkflowPublicationJats.vue` withdraws "Upload" and "Delete" on `STATUS_PUBLISHED`, a constant undefined on the workflow page, so the test never matches; the server's `PublicationCanBeEditedPolicy` lets editorial roles write to a published version. Probe: d30.
-Issue report: [pkp-e2e#554](https://github.com/jardakotesovec/pkp-e2e/issues/554) ([docs/issues/U48-A12-published-jats-upload-delete-offered.md](../../../../docs/issues/U48-A12-published-jats-upload-delete-offered.md)).
+Issue report: [pkp-e2e#554](https://github.com/pkp/e2e/issues/554) ([docs/issues/U48-A12-published-jats-upload-delete-offered.md](../../../../docs/issues/U48-A12-published-jats-upload-delete-offered.md)).
 
 <a id="fn-f-a13"></a>
 **f-a13** — Live-probed 2026-09-25 (Rule 3), OJS, as a first upload and over a text file: the upload of "figure.png" answered 500 on `POST …/api/v1/submissions/{id}/publications/{pid}/jats`, yet the file was stored ("More Information" and "Delete" offered on reopening); every reopening answered 500 on `GET …/jats`, and "More Information" 500 on `GET $$$call$$$/information-center/file-information-center/view-information-center?submissionFileId=undefined…`. No type check on upload (note k). Probe: d4.
-Issue report: [pkp-e2e#562](https://github.com/jardakotesovec/pkp-e2e/issues/562) ([docs/issues/U48-A13-jats-image-upload-breaks-page.md](../../../../docs/issues/U48-A13-jats-image-upload-breaks-page.md)).
+Issue report: [pkp-e2e#562](https://github.com/pkp/e2e/issues/562) ([docs/issues/U48-A13-jats-image-upload-breaks-page.md](../../../../docs/issues/U48-A13-jats-image-upload-breaks-page.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note g: the badge is `v-show="isDirty"`, true on arrival at a never-saved version (the console then warns "TextSelection endpoint not pointing into a node with inline content (doc)"). The "Saved" during an import: `handleFigureUpload()` saves the document first when no Body Text record exists (note q), and the import uploads its images before it places the text (note p). Probe: d16, d20.
-Issue report: [pkp-e2e#571](https://github.com/jardakotesovec/pkp-e2e/issues/571) ([docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md](../../../../docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)).
-Issue report: [pkp-e2e#572](https://github.com/jardakotesovec/pkp-e2e/issues/572) ([docs/issues/U48-A14-body-text-import-reads-saved-while-unsaved.md](../../../../docs/issues/U48-A14-body-text-import-reads-saved-while-unsaved.md)).
+Issue report: [pkp-e2e#571](https://github.com/pkp/e2e/issues/571) ([docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md](../../../../docs/issues/U48-A14-body-text-opens-with-unsaved-changes.md)).
+Issue report: [pkp-e2e#572](https://github.com/pkp/e2e/issues/572) ([docs/issues/U48-A14-body-text-import-reads-saved-while-unsaved.md](../../../../docs/issues/U48-A14-body-text-import-reads-saved-while-unsaved.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — Note g: `navigationGuard` would ask `form.dataHasChanged`, yet no drive saw it or any browser dialog; there is no `beforeunload` handler. Probe: d17.
-Issue report: [pkp-e2e#573](https://github.com/jardakotesovec/pkp-e2e/issues/573) ([docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md](../../../../docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md)).
+Issue report: [pkp-e2e#573](https://github.com/pkp/e2e/issues/573) ([docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md](../../../../docs/issues/U48-A15-body-text-leaving-loses-text-unasked.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — `referenceList.insertCitation` "Cite" in `sciflow-reference-list` (note g) stayed disabled in every state tried. Probe: d18.
-Issue report: [pkp-e2e#565](https://github.com/jardakotesovec/pkp-e2e/issues/565) ([docs/issues/U48-A16-body-text-cite-never-enabled.md](../../../../docs/issues/U48-A16-body-text-cite-never-enabled.md)).
+Issue report: [pkp-e2e#565](https://github.com/pkp/e2e/issues/565) ([docs/issues/U48-A16-body-text-cite-never-enabled.md](../../../../docs/issues/U48-A16-body-text-cite-never-enabled.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — Note g: `openAccordionSection` holds one key; `handleSelectionChange()` opens `selected-element` on a range or node selection. Probe: d19.
-Issue report: [pkp-e2e#566](https://github.com/jardakotesovec/pkp-e2e/issues/566) ([docs/issues/U48-A17-body-text-side-section-needs-two-presses.md](../../../../docs/issues/U48-A17-body-text-side-section-needs-two-presses.md)).
+Issue report: [pkp-e2e#566](https://github.com/pkp/e2e/issues/566) ([docs/issues/U48-A17-body-text-side-section-needs-two-presses.md](../../../../docs/issues/U48-A17-body-text-side-section-needs-two-presses.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — Note e: `RedirectGuestToLogin` sends the visitor to `login?source=…/jats/download`; after `login/signIn` the browser follows to the download, whose attachment response leaves the tab on the Login page. Probe: d26.
 
 <a id="fn-f-a20"></a>
 **f-a20** — Test run 2026-09-25, OJS, scenario 1 in the green run and a rerun of scenarios 1, 3 and 6: the screen showed the upload as Rule 3 says (the toast, the uploaded XML, the line), and the worker servers' logs (`apps/ojs/playwright/.server-logs/server-<port>.log`, one per worker port; `docs/process/harness.md` "Server output") held "PHP Warning: foreach() argument must be of type array|object, string given in …/lib/pkp/classes/core/PKPBaseController.php on line 428" right before the upload's `POST …/submissions/{n}/publications/{m}/jats` (200), once per run and on no other request; no 5xx. A seeded `jats.file` (scenarios 3 and 6) logged none. Code: `PKPJatsController::add()` runs `convertStringsToSchema(SCHEMA_SUBMISSION_FILE, …)` on the upload's form fields, and a field the submission-file schema declares multilingual arrives as a plain string, which `convertStringsToSchema()` walks as a locale map. The same class as U47 A6 (note f-a6 there).
-Issue report: [pkp-e2e#494](https://github.com/jardakotesovec/pkp-e2e/issues/494) ([docs/issues/U47-A6-media-jats-upload-server-log-warning.md](../../../../docs/issues/U47-A6-media-jats-upload-server-log-warning.md)).
+Issue report: [pkp-e2e#494](https://github.com/pkp/e2e/issues/494) ([docs/issues/U47-A6-media-jats-upload-server-log-warning.md](../../../../docs/issues/U47-A6-media-jats-upload-server-log-warning.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — Note b and note p: before the fix, OMP's navigation config had no `bodyText` item, so `navigateToMenu('publication_{id}_bodyText')` found no entry after the version form's POST/PUT had run; the address kept `importFileUrl` and `importFileName` (live-probed 2026-10-02). At the PR head `e28a1de30d` (ui-library#979), before its merge, 2026-10-12, `useFileManagerConfig.js` `getManagerConfig()` drops `Actions.FILE_SEND_TO_EDITOR` from every file list's available actions unless `useApp().isOJS()` (`pkp.context.app === 'ojs2'`), so OMP and OPS offer it on no row, for any role; the author ruled (@jarda.kotesovec, 2026-10-12, in the review thread) that a press should not have the action at all. Probe: d28.
-Merged 2026-10-12 as ui-library `c9889f00` (pkp/ui-library#979, with pkp-lib `f4c2578c94` and ojs `22d0136df7`), each the squash of its reviewed head. The report's walk (`checks/issues/press-send-to-text-editor-leads-nowhere/walk.js`, `DOCX=1`) on the default dataset at the merged tips: a press's Word row offers no "Send to Text Editor", a journal's still sends and imports; the report deleted, [pkp-e2e#553](https://github.com/jardakotesovec/pkp-e2e/issues/553) closed.
+Merged 2026-10-12 as ui-library `c9889f00` (pkp/ui-library#979, with pkp-lib `f4c2578c94` and ojs `22d0136df7`), each the squash of its reviewed head. The report's walk (`checks/issues/press-send-to-text-editor-leads-nowhere/walk.js`, `DOCX=1`) on the default dataset at the merged tips: a press's Word row offers no "Send to Text Editor", a journal's still sends and imports; the report deleted, [pkp-e2e#553](https://github.com/pkp/e2e/issues/553) closed.
 
 <a id="fn-d28"></a>
 **d28** — Live-probed 2026-09-25 (Purpose, absence; OMP1), OMP and OPS: a monograph's and a preprint's publication lists carry no "JATS XML" and no "Body Text"; the typed menu keys land on the stage page; the published book and preprint pages carry no "JATS" link; no installed plugin row mentions JATS. On OMP, "Send to Text Editor" on "notes.md" was offered to the Press Manager and the Press Editor, not to the Series Editor or the Author; its window asks "To which version would you like to send this file?". "Confirm" with the existing version closed the window and stayed on "Workflow: Submission" with nothing imported; with "Create New Version" the side menu gained a second "Unassigned version" entry. At the PR head `85384f34ca` (ui-library#979), before its merge, 2026-09-28 (Purpose; OMP1), OMP, the Press Manager on a scratch press: the seeded "notes.md" on "Submission Files" offered "Update File Details", "More Information" and "Delete"; a Word file uploaded into that list offered "Send to Text Editor" first. The PR's author (@jarda.kotesovec, 2026-09-28, in the review thread) ruled the Word-only offer intended for now: "scope is focused intentionally to docx - with others possibly coming later". At the PR head `e28a1de30d` (ui-library#979), before its merge, 2026-10-12 (Purpose; OMP1), OMP, the Press Manager: a Word file "article.docx" on "Submission Files" and on "Production Ready Files" offered "Update File Details", "More Information" and "Delete", and no "Send to Text Editor"; the Series Editor's menus on "Submission Files" the same.

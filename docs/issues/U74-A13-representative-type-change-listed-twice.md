@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** [7218a8698](https://github.com/pkp/omp/commit/7218a8698eccc03520b8b74f63f0cf699966a6f6) · 2012-08-01 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U74 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a13)
+- **Tracked in** spec U74 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -139,7 +139,7 @@ Reach:
 When an existing representative's type changes, answer with a redraw
 of the whole table, as before `7218a8698`; keep the single-row refresh
 otherwise:
-[fix-type-change.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/fix-type-change.diff).
+[fix-type-change.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/fix-type-change.diff).
 
 ```diff
          $representative = $representativeDao->getById($representativeId, $monograph->getId());
@@ -192,7 +192,7 @@ full-redraw event.
 - The kept script, which takes steps 1 to 8 on an install freshly
   loaded from the default dataset (after the steps of the A12 report,
   linked below) and records each save's answer and both groups:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js).
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/representative-window-refuses-supplier/walk.js`
   (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5). Its step 7
   answers `{"name":"dataChanged","data":{"0":"2","parentElementId":"0"}}`.
@@ -215,5 +215,5 @@ full-redraw event.
   commit has no pull request; its message names the old tracker's bug
   7394.
 - The supplier's way round in step 5:
-  [U74-A12-representative-window-refuses-supplier.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A12-representative-window-refuses-supplier.md).
+  [U74-A12-representative-window-refuses-supplier.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A12-representative-window-refuses-supplier.md).
 - MySQL not checked (nothing here depends on the database).

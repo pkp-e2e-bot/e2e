@@ -1019,7 +1019,7 @@ mode restores the saved order on cancel. Code read 2026-09-16.
 Live-probed 2026-09-16, OJS (twice), OMP and OPS: after "Cancel" the rows
 stay moved with "Edit" and "Delete" back and no message, while the home
 page and a reload of the tab show the saved order.
-Issue report: [pkp-e2e#898](https://github.com/jardakotesovec/pkp-e2e/issues/898) ([docs/issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md](../../../../docs/issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md)).
+Issue report: [pkp-e2e#898](https://github.com/pkp/e2e/issues/898) ([docs/issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md](../../../../docs/issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2 — A2 evidence.** `lib/pkp/schemas/highlight.json` `url`:
@@ -1039,7 +1039,7 @@ interpolation that escapes the stored HTML, while the delete dialog's
 message and `highlights.tpl` render it. Live-probed 2026-09-16, OJS, OMP
 and OPS: a title saved as `<b>Bold title one</b>` reads that way in the
 row and bold on the slide and in the "Delete Highlight" sentence.
-Issue report: [pkp-e2e#897](https://github.com/jardakotesovec/pkp-e2e/issues/897) ([docs/issues/U11-A3-highlights-list-title-html-codes.md](../../../../docs/issues/U11-A3-highlights-list-title-html-codes.md)).
+Issue report: [pkp-e2e#897](https://github.com/pkp/e2e/issues/897) ([docs/issues/U11-A3-highlights-list-title-html-codes.md](../../../../docs/issues/U11-A3-highlights-list-title-html-codes.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4 — A4 evidence.** Live-probed 2026-09-16, OJS (twice), OMP and OPS:
@@ -1054,7 +1054,7 @@ its close control; the row read "Open call Draft", "Edit" reopened with
 it, and a "Save" that changed only "URL" stored it: after a reload the
 row and "Title" read "Open call Draft". Checked against that evidence
 2026-10-01.
-Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5 — A5 evidence.** At the 2026-09-16 tips (pkp-lib b262d27b81) every
@@ -1067,7 +1067,7 @@ status and no error text; "Save Order" shows "Error / Call to a member
 function getId() on null / OK"; the site's list reads "No items found."
 and the database holds no highlight without a context. The journals'
 panels, whose requests carry the journal, are unaffected.
-Issue report: [pkp-e2e#899](https://github.com/jardakotesovec/pkp-e2e/issues/899) ([docs/issues/U11-A5-site-highlights-cannot-be-saved.md](../../../../docs/issues/U11-A5-site-highlights-cannot-be-saved.md)).
+Issue report: [pkp-e2e#899](https://github.com/pkp/e2e/issues/899) ([docs/issues/U11-A5-site-highlights-cannot-be-saved.md](../../../../docs/issues/U11-A5-site-highlights-cannot-be-saved.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6 — A6 evidence.** The default theme's `js/main.js` initialises

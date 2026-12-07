@@ -11,7 +11,7 @@
 - **Introduced** `pkp/ojs#3134` and `pkp/ops#162` for `pkp/pkp-lib#6963` · [1c4b19b9c8](https://github.com/pkp/ojs/commit/1c4b19b9c8780ec2238b42fa78202763ea5f0793) (OJS), [5df1969511](https://github.com/pkp/ops/commit/5df1969511a3003f7a47a1a8979811261a7dc619) (OPS) · 2021-05-21, 2021-06-11 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#13903` (open), the team's copy of this
   issue (2026-11-27), which also carries U19 A2 and OPS1
-- **Tracked in** spec U19 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a20)
+- **Tracked in** spec U19 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a20)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -69,7 +69,7 @@ Steps:
 4. Open both addresses of step 3 with `until=2020-01-01` in place of
    `from=2030-01-01`. [OPS: skip steps 4 and 5; every list with `until`
    fails there for another reason,
-   [pkp-e2e#252](https://github.com/jardakotesovec/pkp-e2e/issues/252).]
+   [pkp-e2e#252](https://github.com/pkp/e2e/issues/252).]
 5. Open the journal's address of step 3 with `until=` yesterday's date
    in place of `from=2030-01-01`.
 
@@ -145,9 +145,9 @@ Reach:
 
 Recommended, tried: put the two set conditions in one group, as the SQL
 had them. In OJS, `classes/oai/ojs/OAIDAO.php`
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-section-set-deleted-records-ignore-dates/fix-ojs.diff)),
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-section-set-deleted-records-ignore-dates/fix-ojs.diff)),
 and the same lines in OPS, `classes/oai/ops/OAIDAO.php`
-([fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-section-set-deleted-records-ignore-dates/fix-ops.diff)):
+([fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-section-set-deleted-records-ignore-dates/fix-ops.diff)):
 
 ```diff
              ->when(isset($set), function ($query) use ($set) {
@@ -170,7 +170,7 @@ section's set with no date, with `from` today and with `until` today
 still lists the deleted record.
 
 It was also tried together with the fix of
-[pkp-e2e's report on A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A19-oai-deleted-section-set-lists-nothing.md),
+[pkp-e2e's report on A19](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A19-oai-deleted-section-set-lists-nothing.md),
 which changes the section join of the same query and relies on this
 filter: both walks show their Expected with the two in.
 
@@ -184,9 +184,9 @@ filter: both walks show their Expected with the two in.
 
 - No data repair.
 - The A19 report's fix, in one change:
-  [fix-ojs-with-a20.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ojs-with-a20.diff)
+  [fix-ojs-with-a20.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ojs-with-a20.diff)
   and
-  [fix-ops-with-a20.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ops-with-a20.diff)
+  [fix-ops-with-a20.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/fix-ops-with-a20.diff)
   hold the two together, as tried.
 - Backport: not tried on a stable branch. The OPS diff applies as it is
   to `stable-3_5_0` and `stable-3_4_0` (dry run). OJS has the same two
@@ -208,9 +208,9 @@ proposal.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-section-set-deleted-records-ignore-dates/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-section-set-deleted-records-ignore-dates/walk.js)
   (its helpers are those of
-  [oai-deleted-section-set-lists-nothing/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/lib.js)),
+  [oai-deleted-section-set-lists-nothing/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-deleted-section-set-lists-nothing/lib.js)),
   run after `npm run fleet-prep -- --feature issues --dataset 1 --reset` with
   `PROBE_FEATURE=issues PROBE_AGENT=walk ONLY=ojs,ops node bin/probe.js all shared/playwright/checks/issues/oai-section-set-deleted-records-ignore-dates/walk.js`.
   It reads each OAI address as a harvester does, without a session, and

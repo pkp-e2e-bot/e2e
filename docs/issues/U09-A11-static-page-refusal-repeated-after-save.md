@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** pkp bug 5762 (before GitHub, no PR) · [ece4902464](https://github.com/pkp/pkp-lib/commit/ece4902464726f7e6f438981ec7a3e0f1a5db96a) with [27875999c8](https://github.com/pkp/pkp-lib/commit/27875999c8948ff381eac020f9fd95d89a141b64) · 2011-08-20 · Bruno Beghelli (beghelli)
 - **Upstream** none found (2026-10-12)
-- **Tracked in** spec U09 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a11) · spec U74 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a15) · spec U73 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a23), [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a24) · spec U46 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#a8)
+- **Tracked in** spec U09 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a11) · spec U74 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a15) · spec U73 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a23), [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a24) · spec U46 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a8)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -227,7 +227,7 @@ Market added.
 The second "OK" of step 17 shows "A date is required and the date value
 must match the chosen date format." beside "Publication Date added.".
 The raw price code is a missing message key, a separate defect named in
-[U17 A6's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md).
+[U17 A6's report](https://github.com/pkp/e2e/blob/main/docs/issues/U17-A6-section-or-component-name-of-spaces-raw-code.md).
 
 After step 22 the window closes and "PDF" is saved with the path
 `print-edition`. Two red notices stand at the top right, one for each
@@ -366,7 +366,7 @@ Reach:
 - "Assign Participant" (`StageParticipantGridHandler::saveParticipant()`)
   redraws its form the same way, but today its refusal stores no message
   at all (the report on
-  [U35 A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U35-A4-assign-participant-ok-assigns-nobody-no-reason.md)),
+  [U35 A4](https://github.com/pkp/e2e/blob/main/docs/issues/U35-A4-assign-participant-ok-assigns-nobody-no-reason.md)),
   so this fault shows there only once that is repaired.
 - `CustomBlockGridHandler::updateCustomBlock()` answers the same way.
   But the browser refuses its only checked field, an empty block name,
@@ -385,7 +385,7 @@ It skips this when the
 redrawn form contains an in-place message box (`.pkp_notification`),
 which fetches the notification itself. All the changes are in that one
 method, which every form of this kind uses:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/fix.diff).
 Its paths are relative to the app: apply it with `git apply` from the
 app's root, or with `git apply -p3` inside pkp-lib.
 
@@ -538,29 +538,29 @@ Small: a few lines in one shared pkp-lib file, tried.
   They run in pkp-e2e's harness as
   `PROBE_FEATURE=<the dataset install's feature name> PROBE_AGENT=<any short id> node bin/probe.js <app|all> <script>`:
   - Steps 1–8 (OJS, OMP):
-    [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/walk.js)
+    [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/walk.js)
     with
-    [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/lib.js).
+    [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/lib.js).
     Its record shows that at steps 4 and 6 no request is sent. The
     request after step 5 (or after the page load of step 8) returns
     the notification: its title is "Errors occurred processing this
     form", which the red notice does not show, and its text, which the
     notice shows, is the refusal.
   - Steps 9–17 (OMP):
-    [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-windows-refuse-without-message/walk.js)
+    [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-windows-refuse-without-message/walk.js)
     with
-    [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-windows-refuse-without-message/lib.js)
+    [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-windows-refuse-without-message/lib.js)
     takes steps 9–16; `MODE=reach` in front takes step 17 and "Add
     Code" (a "Value" of one space, then a good one: walked, not a step
     above; it behaves like step 14).
   - Steps 18–22 (OMP):
-    [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/format-url-path-refusal-repeated-after-save/walk.js);
+    [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/format-url-path-refusal-repeated-after-save/walk.js);
     `MODE=neighbour` in front takes its two neighbour checks. Its
     record shows no notification request at steps 20 and 21, and the
     request after step 22 returning two "Errors occurred processing
     this form" notifications with the refusal's text.
   - Steps 23–30 (OJS, OPS):
-    [galley.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/galley.js);
+    [galley.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/galley.js);
     `MODE=nb` in front takes its two neighbour checks. `MODE=reach`
     takes "Add galley" with "Galley Label" `u46rf7 new` and "URL Path"
     `123`, then `u46rf7-new` (walked, not a step above: the refusal
@@ -571,7 +571,7 @@ Small: a few lines in one shared pkp-lib file, tried.
     processing this form" notifications, and the request of step 30's
     page load returns one.
   - The navigation item window and Profile › "Password" (three apps):
-    [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/neighbour.js).
+    [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/static-page-refusal-repeated-after-save/neighbour.js).
 - Walks, 2026-10-12, on PostgreSQL, pkp/datasets fac2371 (2026-10-11):
   - Steps 1–8 on OJS and OMP, steps 9–22 on OMP ("Add Code" too) and
     steps 23–30 on OJS and OPS, each on `main` and `stable-3_5_0`,
@@ -592,7 +592,7 @@ Small: a few lines in one shared pkp-lib file, tried.
     script failed, once, on OJS 3.5 with the static page window open:
     "Cannot read properties of undefined (reading 'serialize')", the
     fault of
-    U09 A20 ([pkp-e2e#376](https://github.com/jardakotesovec/pkp-e2e/issues/376)).
+    U09 A20 ([pkp-e2e#376](https://github.com/pkp/e2e/issues/376)).
     The steps went on unchanged.
 - The fix was tried on `main` only, with `enable_minified = Off`, so the
   sources were served without a build, each walk on a freshly loaded
@@ -665,7 +665,7 @@ Small: a few lines in one shared pkp-lib file, tried.
   in the Reach list, and the file metadata window (on 3.5 its template
   still starts `AjaxFormHandler`).
 - Not driven by this report's scripts, but by an earlier check
-  ([i09.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U46/I09/i09.js),
+  ([i09.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U46/I09/i09.js),
   2026-10-09, `main`, a scratch journal and server), with the same late
   notice: in the galley window, the header "Close" after a refusal, the
   third refusal (a path another galley of the version has) and roles

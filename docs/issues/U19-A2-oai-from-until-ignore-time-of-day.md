@@ -14,7 +14,7 @@
   `pkp/pkp-lib#13161` (open), covering this fault as the third of its
   three points; its other two (the toolkit's schema address, the Dublin
   Core validation) are other faults
-- **Tracked in** spec U19 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a2)
+- **Tracked in** spec U19 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a2)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -67,7 +67,7 @@ Preconditions:
   steps 3 to 7.
 - On OPS leave step 5 out: a preprint server's lists answer a server
   error on any `until`
-  ([pkp-e2e#252](https://github.com/jardakotesovec/pkp-e2e/issues/252)).
+  ([pkp-e2e#252](https://github.com/pkp/e2e/issues/252)).
 
 Steps:
 
@@ -182,10 +182,10 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main: one diff per app,
-[`fix-ojs.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/fix-ojs.diff),
-[`fix-omp.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/fix-omp.diff)
+[`fix-ojs.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/fix-ojs.diff),
+[`fix-omp.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/fix-omp.diff)
 and
-[`fix-ops.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/fix-ops.diff).
+[`fix-ops.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/fix-ops.diff).
 With them, steps 3 to 7 answer "No matching records in this repository"
 on the three apps. The lists by whole days, the exact second at both
 ends, the section's set, GetRecord and Identify answer as before, and a
@@ -222,7 +222,7 @@ missing record near midnight on an install outside UTC.
 `fix-ops.diff` carries a second fix. Its `until` line also changes the
 column name from `a.last-modified` to `a.last_modified`, the one-word
 correction that
-[the report of the preprint server's failing `until`](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-OPS1-preprint-server-oai-until-fails.md)
+[the report of the preprint server's failing `until`](https://github.com/pkp/e2e/blob/main/docs/issues/U19-OPS1-preprint-server-oai-until-fails.md)
 (pkp-e2e#252) proposes. The line cannot be changed without it, so
 whichever of the two lands first takes the other's change on that
 line.
@@ -271,7 +271,7 @@ and OJS's stable branches need it ported by hand.
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 2c84c3c, 2026-10-01, the `main` and `stable-3_5_0`
   PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/walk.js),
+  [`shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/walk.js),
   run with `PROBE_FEATURE=issues-a2 PROBE_AGENT=a2 node bin/probe.js all shared/playwright/checks/issues/oai-from-until-ignore-time-of-day/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It reads NEWEST and
   OLDEST from step 2's list, opens each address in the browser and

@@ -12,7 +12,7 @@
   · 2006-04-18 · michaelf (the commit's author; no PR), the first
   version of the open-access email
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a29)
+- **Tracked in** spec U51 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a29)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Reach:
 
 Take the two blocks of extra days out of
 `OpenAccessNotification::executeActions()`, so the task matches only
-today: [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/open-access-email-sent-twice/fix.diff)
+today: [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/open-access-email-sent-twice/fix.diff)
 (47 lines removed).
 
 ```diff
@@ -186,9 +186,9 @@ Small: two blocks removed, a three-line date seam, and one test.
 ## Evidence
 
 - Kept script, which takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/open-access-email-sent-twice/walk.js);
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/open-access-email-sent-twice/walk.js);
   the run with "Open access date" the day after:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/open-access-email-sent-twice/neighbour.js).
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/open-access-email-sent-twice/neighbour.js).
 - Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/open-access-email-sent-twice/walk.js` (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - Fix: `node bin/try-fix.js apply shared/playwright/checks/issues/open-access-email-sent-twice/fix.diff ojs`.
 - Walked on 1 October 2026 on PostgreSQL, datasets pkp/datasets c657990

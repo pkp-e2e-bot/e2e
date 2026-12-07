@@ -10,7 +10,7 @@
   - 3.3: none (code; the change is not on `stable-3_3_0`)
 - **Introduced** `pkp/pkp-lib#13512` (direct commit, no PR) · [07bc43fe67](https://github.com/pkp/pkp-lib/commit/07bc43fe6732e0da9d486cea432ac9898d0603ab) · 2026-10-16 · Alec Smecher (asmecher); on `stable-3_5_0` as [092ec34b0f](https://github.com/pkp/pkp-lib/commit/092ec34b0ff6242a3fd9c4c63109f7d45096f259) (2026-10-14)
 - **Upstream** none found (2026-12-04); `pkp/pkp-lib#13512` (closed) is the change's own issue
-- **Tracked in** spec U49 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a12) · [ci-triage](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/tracking/ci-triage.md) "Open regressions" row
+- **Tracked in** spec U49 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a12) · [ci-triage](https://github.com/pkp/e2e/blob/main/docs/tracking/ci-triage.md) "Open regressions" row
 - **Checked** 2026-10-19, each branch's tip, and again on OJS `main` on 2026-10-21; the Cause's code re-read at `main` on 2026-12-04 (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,7 +163,7 @@ ValidatorFactory::temporaryFilesAreImages($validator, ['coverImage'], ['coverIma
 A refused cover then answers 400 from validation before anything is
 inserted, for adding and for editing alike. The helper and the call
 are in
-[fix-followup.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13512/fix-followup.diff),
+[fix-followup.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13512/fix-followup.diff),
 which also carries the fixes for two neighbouring faults of the same
 change (a highlight's picture deleted by a refused replacement, which
 uses the same helper; a category picture stored without its
@@ -197,14 +197,14 @@ to it, with a unit test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/sync/pkp-lib-13512/followup.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13512/followup.js),
+  [`shared/playwright/checks/sync/pkp-lib-13512/followup.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13512/followup.js),
   part `version` (the snippet above, adapted per app and line, and its
   neighbours). Its header says how to run it and when it reads fixed:
   `npm run fleet-prep -- --feature <f> --dataset 1 --reset`, then
   `PROBE_FEATURE=<f> PROBE_AGENT=<id> FOLLOWUP=version node bin/probe.js <ojs|omp|ops|all> shared/playwright/checks/sync/pkp-lib-13512/followup.js`,
   with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5. It records what
   each step shows and asserts nothing. The fix is
-  [`fix-followup.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13512/fix-followup.diff).
+  [`fix-followup.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13512/fix-followup.diff).
 - Walks, 2026-10-19, PostgreSQL, PKP's default dataset
   (pkp/datasets `eaf024c`), each on a freshly loaded install:
   - `main` at the tips (OJS `6b4323ced7`, OMP `5777025bec`, OPS

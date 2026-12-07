@@ -10,7 +10,7 @@
   - 3.3: OMP, OPS (code)
 - **Introduced** `pkp/omp#676` and `pkp/ojs#2376` (the journal template OPS was later copied from) for `pkp/pkp-lib#4683` · [d9ffc0c1ec](https://github.com/pkp/omp/commit/d9ffc0c1ecb112d9def47c1ee69002025709ba1f), [e7c66ecb3c](https://github.com/pkp/ojs/commit/e7c66ecb3c58be1e2e9eed80313c470ace2fabc5) (also in OPS's history, forked from OJS) · 2019-05-14 · E.L. Guerrero (mylonelycomputer)
 - **Upstream** `pkp/pkp-lib#13775` (open), covering OPS, the team's copy of this issue (2026-11-10). Earlier: `pkp/pkp-lib#5778` (closed with a fix for OJS only, `pkp/ojs#2715`; OMP and OPS never received it)
-- **Tracked in** spec U10 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a1)
+- **Tracked in** spec U10 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -83,7 +83,7 @@ Reach:
 
 ## Proposed fix
 
-Read the description where the field stores it, in both templates, and drop the dead assignment from OPS's handler ([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/homepage-image-alt-text-dropped/fix-omp.diff), [fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/homepage-image-alt-text-dropped/fix-ops.diff)):
+Read the description where the field stores it, in both templates, and drop the dead assignment from OPS's handler ([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/homepage-image-alt-text-dropped/fix-omp.diff), [fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/homepage-image-alt-text-dropped/fix-ops.diff)):
 
 ```diff
 --- a/templates/frontend/pages/index.tpl            (OMP; OPS: indexServer.tpl, the same line)
@@ -115,7 +115,7 @@ Small: one line in each app's home page template, following the pattern the cove
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/homepage-image-alt-text-dropped/walk.js) takes the Steps on all three apps (OJS as the control); `WALK=nb` is the neighbour check. On a fleet loaded from the default dataset: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/homepage-image-alt-text-dropped/walk.js`, with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5. The fix was tried with `node bin/try-fix.js apply …/fix-omp.diff omp` and `…/fix-ops.diff ops`, then reverted.
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/homepage-image-alt-text-dropped/walk.js) takes the Steps on all three apps (OJS as the control); `WALK=nb` is the neighbour check. On a fleet loaded from the default dataset: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/homepage-image-alt-text-dropped/walk.js`, with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5. The fix was tried with `node bin/try-fix.js apply …/fix-omp.diff omp` and `…/fix-ops.diff ops`, then reverted.
 - Walked on `main` and `stable-3_5_0`, OJS, OMP and OPS, on PostgreSQL, from pkp/datasets 566bb1f (2026-10-03): OMP and OPS gave `alt=""` on both lines, OJS `alt="Our building"`; the settings tab held "Our building" after a reload on every app. No request failed and no page script failed.
 - Tips: `main` OJS ff004d0973 (lib/pkp 987776cd04), OMP 3b0ecf794c (lib/pkp 3dc90c81a6), OPS c8af945bb7 (lib/pkp 3dc90c81a6); `stable-3_5_0` OJS c1cee76b95 (lib/pkp 771474347e), OMP 9c5e24246c, OPS 38b61882d3 (lib/pkp cf3f984335); `stable-3_4_0` OJS d68934d0d1, OMP 0aec65441f, OPS acd8ae704b; `stable-3_3_0` OJS ac77c9fb35, OMP 8e72fc8836, OPS c5532e2161.
 - Code reads: on `main` and 3.5 the three apps' home page templates and `pages/index/IndexHandler.php`. On 3.4 and 3.3: OMP `templates/frontend/pages/index.tpl`, OPS `indexServer.tpl` (3.4) and `indexJournal.tpl` (3.3), all with `alt="{$homepageImageAltText|escape}"`; OJS `indexJournal.tpl` with `$homepageImage.altText`; pkp-lib's `schemas/context.json` (the `homepageImage` object carries `altText`, no `homepageImageAltText` setting) and `PKPAppearanceSetupForm` (the field is a `FieldUploadImage`, with its alternate text box) on both branches.

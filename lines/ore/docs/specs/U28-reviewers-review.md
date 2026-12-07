@@ -2336,7 +2336,7 @@ same 34 rows under "Showing 31 to 34 of 34"; "Sort" on "ID" put
 times; the editorial dashboard's pager showed 30 of 38 and its search cut
 30 rows to 1. Cosmetic, both apps: "Clear search phrase" leaves an empty
 `searchPhrase=` in the address.
-Issue report: [docs/issues/U28-A1-reviewer-list-search-sort-pager-inert.md](../../../../docs/issues/U28-A1-reviewer-list-search-sort-pager-inert.md), filed as [pkp-e2e#581](https://github.com/jardakotesovec/pkp-e2e/issues/581).
+Issue report: [docs/issues/U28-A1-reviewer-list-search-sort-pager-inert.md](../../../../docs/issues/U28-A1-reviewer-list-search-sort-pager-inert.md), filed as [pkp-e2e#581](https://github.com/pkp/e2e/issues/581).
 
 <a id="fn-a2"></a>
 **f-a2** — `PKPReviewerHandler::submission()` sets `submittedOn` to
@@ -2351,7 +2351,7 @@ was not completed." and its "General Information" stopped at "Review Due
 Date". Live-probed 2026-09-05 on OJS and OMP: the same dateless line on
 the reviewer's own round-1 wizard once round 2 opened without them
 (finding A12), and on a press before the internal reviewer submitted.
-Issue report: [docs/issues/U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md](../../../../docs/issues/U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md), filed as [pkp-e2e#578](https://github.com/jardakotesovec/pkp-e2e/issues/578).
+Issue report: [docs/issues/U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md](../../../../docs/issues/U28-A2-previous-reviews-unfinished-round-reads-submitted-on.md), filed as [pkp-e2e#578](https://github.com/pkp/e2e/issues/578).
 
 <a id="fn-a3"></a>
 **f-a3** — `PKPReviewerHandler::saveDeclineReview()` ends with
@@ -2376,7 +2376,7 @@ times, the save request answering `status: true`), reload → both boxes
 showed the first-save texts; new text in one box only → that box updated,
 the other still the first-save text; no email left, the editor's row still
 "Request Accepted".
-Issue report: [docs/issues/U28-A4-emptied-review-text-kept-after-save.md](../../../../docs/issues/U28-A4-emptied-review-text-kept-after-save.md), filed as [pkp-e2e#580](https://github.com/jardakotesovec/pkp-e2e/issues/580).
+Issue report: [docs/issues/U28-A4-emptied-review-text-kept-after-save.md](../../../../docs/issues/U28-A4-emptied-review-text-kept-after-save.md), filed as [pkp-e2e#580](https://github.com/pkp/e2e/issues/580).
 
 <a id="fn-a5"></a>
 **f-a5** — `useDashboardConfigEditorialActivity.js::getEditorialActivityForMyReviewAssignments`
@@ -2386,7 +2386,7 @@ review by {$date}."), while the unanswered branch formats `dateResponseDue`
 and the declined branch `dateConfirmed`. Live-probed 2026-09-04 on OJS and
 OMP: "Please complete this review by 2026-10-02 00:00:00." on every
 accepted row, step 1's "Review Due Date" "2026-10-02".
-Issue report: [docs/issues/U28-A5-accepted-review-row-due-date-clock-time.md](../../../../docs/issues/U28-A5-accepted-review-row-due-date-clock-time.md), filed as [pkp-e2e#582](https://github.com/jardakotesovec/pkp-e2e/issues/582).
+Issue report: [docs/issues/U28-A5-accepted-review-row-due-date-clock-time.md](../../../../docs/issues/U28-A5-accepted-review-row-due-date-clock-time.md), filed as [pkp-e2e#582](https://github.com/pkp/e2e/issues/582).
 
 <a id="fn-a6"></a>
 **f-a6** — The file link is the legacy JSON endpoint
@@ -2402,7 +2402,7 @@ OMP: the assigned Section Editor and the Journal Manager downloaded the
 same link (`SubmissionFileAssignedReviewerAccessPolicy` is one of several
 policies the file endpoint accepts; the editors pass on their stage
 assignment); a reviewer with no assignment got the JSON refusal.
-Issue report: [docs/issues/U28-A6-file-link-refusal-bare-machine-text.md](../../../../docs/issues/U28-A6-file-link-refusal-bare-machine-text.md), filed as [pkp-e2e#585](https://github.com/jardakotesovec/pkp-e2e/issues/585).
+Issue report: [docs/issues/U28-A6-file-link-refusal-bare-machine-text.md](../../../../docs/issues/U28-A6-file-link-refusal-bare-machine-text.md), filed as [pkp-e2e#585](https://github.com/pkp/e2e/issues/585).
 
 <a id="fn-a7"></a>
 **f-a7** — The hidden textareas behind the two editors carry the browser's
@@ -2431,7 +2431,7 @@ no reviewer file. `pkp/pkp-lib#11418` (open, milestone 3.6) keeps an
 empty review allowed and asks for "must" to become "should", so the
 empty submit is stated as intended and only the journal's sentence is
 the finding; OMP's locale has no such sentence.
-Issue report: [docs/issues/U28-A7-empty-review-can-be-submitted.md](../../../../docs/issues/U28-A7-empty-review-can-be-submitted.md), filed as [pkp-e2e#583](https://github.com/jardakotesovec/pkp-e2e/issues/583).
+Issue report: [docs/issues/U28-A7-empty-review-can-be-submitted.md](../../../../docs/issues/U28-A7-empty-review-can-be-submitted.md), filed as [pkp-e2e#583](https://github.com/pkp/e2e/issues/583).
 
 <a id="fn-a9"></a>
 **f-a9** — `Invitation::invite()` (`lib/pkp/classes/invitation/core/Invitation.php`)
@@ -2448,9 +2448,9 @@ a request on another submission had gone to them, both answered HTTP 404
 with the plain body "404 Not Found" on every open (three opens on OMP);
 a request link opened with no later email in between landed on the
 wizard. The code reading is the explanation, not a driven fact.
-Issue report: [docs/issues/U28-A9-reviewer-link-dead-after-second-request.md](../../../../docs/issues/U28-A9-reviewer-link-dead-after-second-request.md), filed as [pkp-e2e#593](https://github.com/jardakotesovec/pkp-e2e/issues/593).
-Issue report: [docs/issues/U28-A9-reminder-window-kills-reviewer-link.md](../../../../docs/issues/U28-A9-reminder-window-kills-reviewer-link.md), filed as [pkp-e2e#592](https://github.com/jardakotesovec/pkp-e2e/issues/592).
-Issue report (the bare "404 Not Found" page, joined): [docs/issues/U06-A3-replaced-invitation-links-not-found.md](../../../../docs/issues/U06-A3-replaced-invitation-links-not-found.md), filed as [pkp-e2e#513](https://github.com/jardakotesovec/pkp-e2e/issues/513).
+Issue report: [docs/issues/U28-A9-reviewer-link-dead-after-second-request.md](../../../../docs/issues/U28-A9-reviewer-link-dead-after-second-request.md), filed as [pkp-e2e#593](https://github.com/pkp/e2e/issues/593).
+Issue report: [docs/issues/U28-A9-reminder-window-kills-reviewer-link.md](../../../../docs/issues/U28-A9-reminder-window-kills-reviewer-link.md), filed as [pkp-e2e#592](https://github.com/pkp/e2e/issues/592).
+Issue report (the bare "404 Not Found" page, joined): [docs/issues/U06-A3-replaced-invitation-links-not-found.md](../../../../docs/issues/U06-A3-replaced-invitation-links-not-found.md), filed as [pkp-e2e#513](https://github.com/pkp/e2e/issues/513).
 
 <a id="fn-a10"></a>
 **f-a10** — `ReviewerAccessInvite::handleAccess()` (or its redirect
@@ -2464,7 +2464,7 @@ HTTP 500 with a zero-length body, and the app's server log recorded
 out and try the invitation link again. in
 …/lib/pkp/classes/invitation/invitations/reviewerAccess/ReviewerAccessInvite.php`.
 Not security-shaped: the link denies the wrong user, only without a page.
-Issue report: [docs/issues/U28-A10-reviewer-link-blank-page-signed-in-as-another.md](../../../../docs/issues/U28-A10-reviewer-link-blank-page-signed-in-as-another.md), filed as [pkp-e2e#595](https://github.com/jardakotesovec/pkp-e2e/issues/595).
+Issue report: [docs/issues/U28-A10-reviewer-link-blank-page-signed-in-as-another.md](../../../../docs/issues/U28-A10-reviewer-link-blank-page-signed-in-as-another.md), filed as [pkp-e2e#595](https://github.com/pkp/e2e/issues/595).
 
 <a id="fn-a11"></a>
 **f-a11** — `ReviewerReviewForm::fetch()` sets `reviewIsClosed` from
@@ -2501,7 +2501,7 @@ wizard showed the dateless line before she submitted and on the in-page
 step 4 after "Submit Review", and "Round 1 Review Submitted on
 2026-09-04" after a reload. The press half was first seen 2026-09-04
 (footnote f-omp4).
-Issue report: [docs/issues/U28-A12-reviewer-own-round-listed-under-previous-reviews.md](../../../../docs/issues/U28-A12-reviewer-own-round-listed-under-previous-reviews.md), filed as [pkp-e2e#579](https://github.com/jardakotesovec/pkp-e2e/issues/579).
+Issue report: [docs/issues/U28-A12-reviewer-own-round-listed-under-previous-reviews.md](../../../../docs/issues/U28-A12-reviewer-own-round-listed-under-previous-reviews.md), filed as [pkp-e2e#579](https://github.com/pkp/e2e/issues/579).
 
 <a id="fn-a13"></a>
 **f-a13** — `PKPReviewController::getHistory()` fills `.files` (the round's
@@ -2542,7 +2542,7 @@ apps: an empty free-form review saved (OJS: at "Choose One") showed the
 toast alone. With a form whose only required question is a radio group
 (footnote i), the 2026-09-05 saves recorded the toast and not the box;
 the retired A8 sighting of 2026-09-04 saw neither.
-Issue report: [docs/issues/U28-A14-review-form-save-for-later-required-fields.md](../../../../docs/issues/U28-A14-review-form-save-for-later-required-fields.md), filed as [pkp-e2e#596](https://github.com/jardakotesovec/pkp-e2e/issues/596).
+Issue report: [docs/issues/U28-A14-review-form-save-for-later-required-fields.md](../../../../docs/issues/U28-A14-review-form-save-for-later-required-fields.md), filed as [pkp-e2e#596](https://github.com/pkp/e2e/issues/596).
 
 <a id="fn-a15"></a>
 **f-a15** — The legacy form handler tracks unsaved changes only through
@@ -2557,7 +2557,7 @@ through the address bar raised the browser's leave-page prompt, and the
 change was gone after it. Text typed into "For author and editor" with
 nothing saved before, then the tab or the address bar: no question
 either way, and back on step 3 the box was empty.
-Issue report: [pkp-e2e#375](https://github.com/jardakotesovec/pkp-e2e/issues/375) ([docs/issues/U09-A19-static-page-content-change-lost-on-close.md](../../../../docs/issues/U09-A19-static-page-content-change-lost-on-close.md)).
+Issue report: [pkp-e2e#375](https://github.com/pkp/e2e/issues/375) ([docs/issues/U09-A19-static-page-content-change-lost-on-close.md](../../../../docs/issues/U09-A19-static-page-content-change-lost-on-close.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — `reviewStep3Required.js` adds one `required` rule to the first
@@ -2597,7 +2597,7 @@ the list loaded with "Upload File". The test installs run with
 File" (scenario 7). 3.5 and 3.4 read in the code only.
 Kept walk: `shared/playwright/checks/issues/library-delete-strict-mode-error/walk.js`
 (`nb` runs the reviewer's step 3).
-Issue report: [docs/issues/U39-A5-library-delete-strict-mode-error.md](../../../../docs/issues/U39-A5-library-delete-strict-mode-error.md), filed as [pkp-e2e#698](https://github.com/jardakotesovec/pkp-e2e/issues/698).
+Issue report: [docs/issues/U39-A5-library-delete-strict-mode-error.md](../../../../docs/issues/U39-A5-library-delete-strict-mode-error.md), filed as [pkp-e2e#698](https://github.com/pkp/e2e/issues/698).
 
 <a id="fn-a18"></a>
 **f-a18** — `ReviewAssignment::getStatus()` moves a due date stored with
@@ -2649,7 +2649,7 @@ Live-probed 2026-09-04 on the press, External Review (seeded journal) and
 Internal Review (scratch press): subject "Review complete: {reviewer}
 recommends None for #{id} …" and the body line "*Recommendation:* None";
 first seen the same day in the notifications feature's claim check.
-Issue report: docs/issues/U28-OMP2-press-review-complete-email-recommends-none.md, filed as [pkp-e2e#602](https://github.com/jardakotesovec/pkp-e2e/issues/602).
+Issue report: docs/issues/U28-OMP2-press-review-complete-email-recommends-none.md, filed as [pkp-e2e#602](https://github.com/pkp/e2e/issues/602).
 
 <a id="fn-omp3"></a>
 **f-omp3** — The key `reviewer.submission.reviewFormResponse.form.responseRequired`
@@ -2661,7 +2661,7 @@ OMP with a one-question form: the box read
 "Some required fields are not filled in. Please complete them before
 submitting your review."; on OJS the same box read "Please fill in
 required fields." over the same second line.
-Issue report: [docs/issues/U28-OMP3-press-review-form-refusal-raw-key.md](../../../../docs/issues/U28-OMP3-press-review-form-refusal-raw-key.md), filed as [pkp-e2e#601](https://github.com/jardakotesovec/pkp-e2e/issues/601).
+Issue report: [docs/issues/U28-OMP3-press-review-form-refusal-raw-key.md](../../../../docs/issues/U28-OMP3-press-review-form-refusal-raw-key.md), filed as [pkp-e2e#601](https://github.com/pkp/e2e/issues/601).
 
 <a id="fn-omp4"></a>
 **f-omp4** — `PKPReviewerHandler::submission()` lists every round the
@@ -2720,7 +2720,7 @@ shapes of account, and an installed External Reviewer, land on
 the sidebar listing the six views, "Apply Filters" refetching with 200,
 and no window and no console error. Not security-shaped: the page shows
 nothing and the request is refused.
-Issue report: [docs/issues/U28-OPS1-ops-reviewer-level-role-lands-on-undefined-list.md](../../../../docs/issues/U28-OPS1-ops-reviewer-level-role-lands-on-undefined-list.md), filed as [pkp-e2e#608](https://github.com/jardakotesovec/pkp-e2e/issues/608).
+Issue report: [docs/issues/U28-OPS1-ops-reviewer-level-role-lands-on-undefined-list.md](../../../../docs/issues/U28-OPS1-ops-reviewer-level-role-lands-on-undefined-list.md), filed as [pkp-e2e#608](https://github.com/pkp/e2e/issues/608).
 
 ## Reference — entry points & surfaces
 

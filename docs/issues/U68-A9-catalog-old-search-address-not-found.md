@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/omp#2208` for `pkp/pkp-lib#8920` · [4d4f2c519](https://github.com/pkp/omp/commit/4d4f2c51989eb18533e563efcdfb9939b4f7e4f8) · 2026-01-14 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U68 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U68-catalog-browse.md#a9)
+- **Tracked in** spec U68 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U68-catalog-browse.md#a9)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,7 +123,7 @@ Reach:
 
 Bring back the forwarding in `CatalogHandler`, and this time carry the
 reader's search words to the Search page. The new method, from
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-old-search-address-not-found/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-old-search-address-not-found/fix.diff)
 (which adds it after `series()` in `pages/catalog/CatalogHandler.php`):
 
 ```diff
@@ -186,9 +186,9 @@ Small: one method in one handler, following an existing pattern.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-old-search-address-not-found/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-old-search-address-not-found/walk.js)
   (it uses the helpers of
-  [report-address-unknown-name-404/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/lib.js)).
+  [report-address-unknown-name-404/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/report-address-unknown-name-404/lib.js)).
   It runs on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 566bb1f, 2026-10-03, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp

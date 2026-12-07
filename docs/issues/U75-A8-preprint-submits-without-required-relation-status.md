@@ -10,7 +10,7 @@
   - 3.3: none (code; no relation question in the submission form)
 - **Introduced** `pkp/ops#411` for `pkp/pkp-lib#7191` · [8fd2c6d834](https://github.com/pkp/ops/commit/8fd2c6d8341aef30ca36115520f399af1e45494e) · 2022-10-19 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#9441` (open; labelled Bug:1:Minor, assigned to pkp-dev-distribution)
-- **Tracked in** spec U75 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U75-preprint-relations.md#a8)
+- **Tracked in** spec U75 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a8)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
   submits a preprint is not asked for a status either (code).
 - The "Review" panel's own line for an unanswered question is a separate
   fault with its own fix:
-  [U75-A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A9-review-reads-unanswered-relation-as-not-published.md).
+  [U75-A9](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A9-review-reads-unanswered-relation-as-not-published.md).
 
 ## Proposed fix
 
@@ -169,7 +169,7 @@ are checked, in OPS's `validateSubmit()`, and show the error in the
                  <template v-if="publication.vorDoi">
 ```
 
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/fix.diff).)
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/fix.diff).)
 Only a never-answered status (`null`) is refused. "This preprint's
 relations have not been entered." (0) is an answer the author chose, so
 it passes.
@@ -177,7 +177,7 @@ it passes.
 Tried on `main`: with the fix, step 7's "Review" shows the problems
 banner and "This field is required." in the "Relation status" panel,
 "Submit" is disabled, and the draft stays unsubmitted. Without the
-[U75-A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U75-A9-review-reads-unanswered-relation-as-not-published.md)
+[U75-A9](https://github.com/pkp/e2e/blob/main/docs/issues/U75-A9-review-reads-unanswered-relation-as-not-published.md)
 fix, the panel still reads "This preprint has not been published
 elsewhere." under the new error, so the two fixes belong together. A
 draft whose author ticks "This preprint's relations have not been
@@ -233,8 +233,8 @@ API's submit endpoint changes for API clients that submit preprints.
 ## Evidence
 
 - Script that takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/lib.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-submits-without-required-relation-status/lib.js),
   run on an install loaded from the default dataset:
   `node bin/probe.js ops shared/playwright/checks/issues/preprint-submits-without-required-relation-status/walk.js`.
   The check that a draft answered "not entered" still submits is the

@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Review Publishing Details" panel)
 - **Introduced** `pkp/ui-library#621` for `pkp/pkp-lib#11296`, `pkp/pkp-lib#11366`, `pkp/pkp-lib#11387` · [68972cca81](https://github.com/pkp/ui-library/commit/68972cca811525acfde402dfb675ed2053fd0a9c) · 2025-06-10 · Blesilda Ramirez (blesildaramirez)
 - **Upstream** none found (2026-12-02); `pkp/pkp-lib#13584`, about the plain language summary refusal, names the reopening in passing and was closed with only that refusal fixed
-- **Tracked in** spec U49 [OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs5)
+- **Tracked in** spec U49 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs5)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -215,7 +215,7 @@ Where else the same fault shows:
 
 Call `onSubmitFn` only after a successful save, beside `closeDialog`,
 in `useWorkflowVersionForm()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-publish-confirm-opens-blank-panel/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-publish-confirm-opens-blank-panel/fix.diff)):
 
 ```diff
  					goToPublicationPage(store, {publicationId: targetPublicationId});
@@ -277,9 +277,9 @@ Small: one call moved in one composable, and its first unit test.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-publish-confirm-opens-blank-panel/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-publish-confirm-opens-blank-panel/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-publish-confirm-opens-blank-panel/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-publish-confirm-opens-blank-panel/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/refused-publish-confirm-opens-blank-panel/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). Step 5 runs in a

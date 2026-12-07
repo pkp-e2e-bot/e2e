@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code, not walked)
 - **Introduced** a direct commit, without a PR or an issue · [43e3855022](https://github.com/pkp/pkp-lib/commit/43e3855022dab1f60a48e062640a7d008e540de3) · 2023-09-15 · Alec Smecher (asmecher); on 3.4 as [85b35c1052](https://github.com/pkp/pkp-lib/commit/85b35c10527dd15f3d1f1dea45a8d80da1c3a1b8) (3.4.0-4), on 3.3 as [f88b5d13e6](https://github.com/pkp/pkp-lib/commit/f88b5d13e6c7bdb581913cdd8d3fc397ae0499e5) (3.3.0-16)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U10 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a17)
+- **Tracked in** spec U10 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a17)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -100,7 +100,7 @@ U10 A3; those names then show the quote too).
   `"Developed By" Block Increase position of &quot;Developed By&quot;
   Block Decrease position of &quot;Developed By&quot; Block` (that it
   holds the arrows' names at all is
-  [U10 A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A3-appearance-ordering-arrows-misnamed.md)).
+  [U10 A3](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A3-appearance-ordering-arrows-misnamed.md)).
 - Step 7, OJS: the row reads "Bloc d'abonnement"; its arrows are named
   `Avancer la position de Bloc d&#039;abonnement` and `Reculer la
   position de Bloc d&#039;abonnement`. OMP: the row reads "Bloc
@@ -149,7 +149,7 @@ Reach:
   (`PKPAnnouncementForm`) and file types (`PKPSubmissionFileForm`), are
   not orderable and print only as HTML: not hit (read in the code).
 - A related fault of the same commit, already reported as
-  [U60 A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U60-A12-site-redirect-list-name-html-codes.md):
+  [U60 A12](https://github.com/pkp/e2e/blob/main/docs/issues/U60-A12-site-redirect-list-name-html-codes.md):
   43e3855022 also escaped the theme, payment method and currency names,
   which feed `FieldSelect` lists. `SelectInput.vue` (line 20) prints a
   label as text, so those names show `&quot;`, `&#039;` or `&amp;` on
@@ -158,7 +158,7 @@ Reach:
   the escape from those lists and leaves this one's.
 - The same mistake in the Highlights list (`HighlightsListPanel.vue`
   passes a rich-text title to its `Orderer`) is reported on its own:
-  [U11 A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U11-A3-highlights-list-title-html-codes.md).
+  [U11 A3](https://github.com/pkp/e2e/blob/main/docs/issues/U11-A3-highlights-list-title-html-codes.md).
   The Contributors and Catalog lists pass plain-text names (read in the
   code).
 
@@ -167,7 +167,7 @@ Reach:
 Recommended (a proposal; the team decides): give the `Orderer` the
 label as plain text, in `FieldOptions.vue`, the component that knows its
 labels are HTML
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sidebar-arrows-read-html-codes/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sidebar-arrows-read-html-codes/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -225,7 +225,7 @@ Small: one method and one binding in one ui-library component.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sidebar-arrows-read-html-codes/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sidebar-arrows-read-html-codes/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps as `dbarnes` on
   PKP's default dataset (pkp/datasets eaf024c5, 2026-10-18, for `main`
   and `stable-3_5_0`) and reads each name from Chromium's accessibility

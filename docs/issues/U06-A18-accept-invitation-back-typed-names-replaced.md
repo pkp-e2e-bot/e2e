@@ -10,7 +10,7 @@
   - 3.3: none (code; no role invitations)
 - **Introduced** `pkp/ui-library#923` for `pkp/pkp-lib#12513` · [7a8c786698](https://github.com/pkp/ui-library/commit/7a8c78669865e7065986c2231a3e1751b75620f1) · 2026-06-30 · Jarda Kotěšovec (jardakotesovec); on 3.5 `pkp/ui-library#920` · [ac2dabbc72](https://github.com/pkp/ui-library/commit/ac2dabbc72c9f5d04e5da82ff5345f37b66389ea), first released in 3.5.0-5
 - **Upstream** none found (2026-11-03)
-- **Tracked in** spec U06 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a18)
+- **Tracked in** spec U06 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a18)
 - **Checked** 2026-11-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -201,13 +201,13 @@ Reach:
   answer to its `PUT …/populate` request back into its payload; its
   trouble after "Back"
   has another cause
-  ([A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a15)).
+  ([A15](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a15)).
 
 ## Proposed fix
 
 Copy a name back from the answer only when the request carried it, which
 is when the server's fallback can have changed it. The diff
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accept-invitation-back-typed-names-replaced/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accept-invitation-back-typed-names-replaced/fix.diff)):
 
 ```diff
  		async function updateInvitationPayload() {
@@ -273,7 +273,7 @@ Small: one condition in one ui-library store, and an end-to-end test.
 
 ## Evidence
 
-- Kept script: [`shared/playwright/checks/issues/accept-invitation-back-typed-names-replaced/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/accept-invitation-back-typed-names-replaced/walk.js)
+- Kept script: [`shared/playwright/checks/issues/accept-invitation-back-typed-names-replaced/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/accept-invitation-back-typed-names-replaced/walk.js)
   (helpers in its `lib.js`), on PKP's default test dataset (pkp/datasets
   2fd5c320, 2026-11-02, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js <ojs|omp|ops|all> shared/playwright/checks/issues/accept-invitation-back-typed-names-replaced/walk.js [neighbour|variants]`.

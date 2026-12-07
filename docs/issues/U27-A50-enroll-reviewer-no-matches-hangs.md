@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#143` for PKP bug 8707 · [1782215d77](https://github.com/pkp/pkp-lib/commit/1782215d77bd2999a6dba02d50cd3a00e3b86038) · 2014-08-07 · Michael Thessel (MichaelThessel): the jQuery UI 1.11.0 upgrade, from which on "No Matches" can be picked; the server-side check that throws came later (Evidence)
 - **Upstream** `pkp/pkp-lib#11521` (closed: the same server error, reached on a 3.5 pre-release by picking an existing reviewer the search then listed; its fix put reviewers back out of the search, and left the pickable "No Matches" and the throwing check)
-- **Tracked in** spec U27 [A50](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a50)
+- **Tracked in** spec U27 [A50](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a50)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -161,7 +161,7 @@ Reach:
 
 Refuse a bad user, and a bad group, as form errors, and make the browser
 guard work again. The diff,
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/enroll-reviewer-no-matches-hangs/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/enroll-reviewer-no-matches-hangs/fix.diff),
 applies to the app root:
 
 1. In `EnrollExistingReviewerForm`, split `isValidUserAndGroup()` into
@@ -237,7 +237,7 @@ lines in the shared autocomplete handler, tried on OJS and OMP.
 
 ## Evidence
 
-- Kept script: [`shared/playwright/checks/issues/enroll-reviewer-no-matches-hangs/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/enroll-reviewer-no-matches-hangs/walk.js)
+- Kept script: [`shared/playwright/checks/issues/enroll-reviewer-no-matches-hangs/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/enroll-reviewer-no-matches-hangs/walk.js)
   (helpers in its `lib.js`), on PKP's default test dataset (pkp/datasets
   300c68e, 2026-10-22, PostgreSQL):
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js <ojs|omp> shared/playwright/checks/issues/enroll-reviewer-no-matches-hangs/walk.js`.

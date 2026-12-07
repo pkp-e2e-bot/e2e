@@ -11,7 +11,7 @@
   - 3.3: none (code; a password change leaves the other browsers signed in)
 - **Introduced** `pkp/pkp-lib#9596` for `pkp/pkp-lib#9566` · [5b34729cfd](https://github.com/pkp/pkp-lib/commit/5b34729cfd6d19c78f6d6dd834c152a3a77d6110) · 2024-04-17 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** U03 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a25)
+- **Tracked in** U03 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a25)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -38,8 +38,8 @@ or saves without a reload, and nothing says that the session has ended:
 
 What was typed in that first save is not stored; a reload shows the
 Login page. Later presses get alerts that do not say the session has
-ended either ([U03 A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a26),
-[U01 A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a16)).
+ended either ([U03 A26](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a26),
+[U01 A16](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a16)).
 
 By the code, the longer forms do the same: the submission wizard's
 first autosave and a decision's "Record Decision" are taken as done, and
@@ -286,7 +286,7 @@ so the page itself goes to the Login page. A REST API request gets the
 the API has no way to send the page elsewhere, so a newer form shows an
 error instead of "Saved", keeps the typed values, and the reload it asks
 for reaches the Login page
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/stale-session-tab-press-script-error/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/stale-session-tab-press-script-error/fix.diff),
 applied at the app root, with its `use` lines):
 
 ```php
@@ -374,7 +374,7 @@ in one and a tab press in the other.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/stale-session-tab-press-script-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/stale-session-tab-press-script-error/walk.js)
   (helpers in `lib.js` beside it), on an install freshly loaded from the
   default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js <app|all>

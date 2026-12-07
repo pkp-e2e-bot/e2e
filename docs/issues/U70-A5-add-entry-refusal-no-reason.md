@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#812` for `pkp/pkp-lib#5865` · [6a4168a7b](https://github.com/pkp/omp/commit/6a4168a7b46230ff556f495553e9d127d8473b39) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U70 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a5)
+- **Tracked in** spec U70 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a5)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -133,7 +133,7 @@ Reach:
 
 Answer the refusal under the form's field, and let the panel's form
 receive it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-refusal-no-reason/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-refusal-no-reason/fix.diff)):
 
 ```diff
 --- a/api/v1/_submissions/BackendSubmissionsController.php
@@ -241,9 +241,9 @@ lines each, with a test.
 ## Evidence
 
 - Kept script:
-  [shared/playwright/checks/issues/add-entry-refusal-no-reason/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-refusal-no-reason/walk.js)
+  [shared/playwright/checks/issues/add-entry-refusal-no-reason/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-refusal-no-reason/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-entry-refusal-no-reason/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-entry-refusal-no-reason/lib.js).
   It takes Steps 1–4 as `dbarnes` on an install freshly loaded from the
   default dataset. `MODE=neighbour` runs the two checks of the fix's
   trial, `MODE=recover` the choose-after-refusal check. Run:

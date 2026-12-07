@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/omp#773` for `pkp/pkp-lib#5561` · [7115fe83ac](https://github.com/pkp/omp/commit/7115fe83ac26caf391f42be88373986e0b7893c8) · 2020-02-28 · Nate Wright (NateWr) (book lists); `pkp/ojs#2361` for `pkp/pkp-lib#4557` · [c3ecd6583e](https://github.com/pkp/ojs/commit/c3ecd6583e210a8959d8f8632d334ec1c1688ae4) · 2019-04-29 · commit by thinkbulecount2, PR by E.L. Guerrero (mylonelycomputer) (article lists; OPS copied them)
 - **Upstream** `pkp/pkp-lib#13774` (open), covering OMP and `pkp/pkp-lib#13775` (open), covering OPS, the team's copies of this issue (2026-11-10). Earlier: `pkp/pkp-lib#12668` (open, OJS's article lists), `pkp/pkp-lib#12665` (open, OMP's book lists, filed as the cover and title being two links to one page; its discussion proposes the hiding fix this report tries); this report adds OPS, journal issue lists, the detail pages' cover links and the default picture that cannot be named
-- **Tracked in** spec U68 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U68-catalog-browse.md#a2)
+- **Tracked in** spec U68 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U68-catalog-browse.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -217,9 +217,9 @@ Reach:
   was typed. It is shown only on a site that hosts several contexts;
   not walked.
 - Not the same fault: a click on the middle of an OPS or OJS cover that
-  opens nothing ([U13-OPS9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-OPS9-preprint-summary-cover-middle-dead.md)),
+  opens nothing ([U13-OPS9](https://github.com/pkp/e2e/blob/main/docs/issues/U13-OPS9-preprint-summary-cover-middle-dead.md)),
   and a category's picture that is not a link
-  ([U16-A6-A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md)).
+  ([U16-A6-A7](https://github.com/pkp/e2e/blob/main/docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md)).
 
 ## Proposed fix
 
@@ -251,9 +251,9 @@ the fallback OJS's `issue_toc.tpl` already uses for the same picture:
  				>
 ```
 
-The diffs: [fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/fix-omp.diff),
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/fix-ojs.diff)
-and [fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/fix-ops.diff).
+The diffs: [fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/fix-omp.diff),
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/fix-ojs.diff)
+and [fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/fix-ops.diff).
 
 Hiding is the pattern proposed in the discussion of `pkp/pkp-lib#12665`
 for the list links. It removes both the unnamed stop and the duplicate
@@ -304,7 +304,7 @@ repositories.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/cover-link-no-name/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps on all three apps
   and reads each cover and title link's role and name from Chrome's own
   accessibility tree (DevTools Protocol `Accessibility.getPartialAXTree`,

@@ -1181,7 +1181,7 @@ mode restores the saved order on cancel. Code read 2026-09-16.
 Live-probed 2026-09-16, OJS (twice), OMP and OPS: after "Cancel" the rows
 stay moved with "Edit" and "Delete" back and no message, while the home
 page and a reload of the tab show the saved order.
-Issue report: [pkp-e2e#898](https://github.com/jardakotesovec/pkp-e2e/issues/898) ([docs/issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md](../issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md)).
+Issue report: [pkp-e2e#898](https://github.com/pkp/e2e/issues/898) ([docs/issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md](../issues/U11-A1-highlights-cancel-ordering-keeps-moved-rows.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2 — A2 evidence.** `lib/pkp/schemas/highlight.json` `url`:
@@ -1201,7 +1201,7 @@ interpolation that escapes the stored HTML, while the delete dialog's
 message and `highlights.tpl` render it. Live-probed 2026-09-16, OJS, OMP
 and OPS: a title saved as `<b>Bold title one</b>` reads that way in the
 row and bold on the slide and in the "Delete Highlight" sentence.
-Issue report: [pkp-e2e#897](https://github.com/jardakotesovec/pkp-e2e/issues/897) ([docs/issues/U11-A3-highlights-list-title-html-codes.md](../issues/U11-A3-highlights-list-title-html-codes.md)).
+Issue report: [pkp-e2e#897](https://github.com/pkp/e2e/issues/897) ([docs/issues/U11-A3-highlights-list-title-html-codes.md](../issues/U11-A3-highlights-list-title-html-codes.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4 — A4 evidence.** Live-probed 2026-09-16, OJS (twice), OMP and OPS:
@@ -1228,7 +1228,7 @@ click outside each leave the unsaved title on the row, and the next
 "Save" stores it; on `main` the site's Highlights tab (A5 fixed there)
 shows the same; on 3.5 its "Save" still fails (A5). The fix (the
 report's Proposed fix) tried again on `main`, all three apps.
-Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5 — A5 evidence.** At the 2026-09-16 tips (pkp-lib b262d27b81) every
@@ -1245,7 +1245,7 @@ Re-walked 2026-11-05 at each line's tip on fresh datasets: `main`
 (OJS `1e12158722`, OMP `828150a8fe`, OPS `0acd73102d`, every
 `lib/pkp` containing `58c2998847`) shows the Expected in all three;
 `stable-3_5_0` (pkp-lib `40990d1523`) still answers 500 in all three.
-Issue report: [pkp-e2e#899](https://github.com/jardakotesovec/pkp-e2e/issues/899) ([docs/issues/U11-A5-site-highlights-cannot-be-saved.md](../issues/U11-A5-site-highlights-cannot-be-saved.md)).
+Issue report: [pkp-e2e#899](https://github.com/pkp/e2e/issues/899) ([docs/issues/U11-A5-site-highlights-cannot-be-saved.md](../issues/U11-A5-site-highlights-cannot-be-saved.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6 — A6 evidence.** The default theme's `js/main.js` initialises
@@ -1327,7 +1327,7 @@ reporter (`checks/issues/highlight-read-on-its-own-fails/walk.js`) on
 the journal's address reads the highlight too (since 3.5.0-6), while the
 site's address fails earlier, in A5's role check; the fix (the map's
 default and the `get()` line) tried on `main` with the Expected.
-Issue report: [pkp-e2e#974](https://github.com/jardakotesovec/pkp-e2e/issues/974) ([docs/issues/U11-A10-highlight-read-on-its-own-fails.md](../issues/U11-A10-highlight-read-on-its-own-fails.md)).
+Issue report: [pkp-e2e#974](https://github.com/pkp/e2e/issues/974) ([docs/issues/U11-A10-highlight-read-on-its-own-fails.md](../issues/U11-A10-highlight-read-on-its-own-fails.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11 — A11 evidence.** pkp-lib `07bc43fe67` ("Port image upload
@@ -1385,7 +1385,7 @@ after a reload no preview, an empty "Alternate text" box, "Remove",
 headline and button pushed out of the slide's box; each view logs the
 deprecation line above; a real PNG saved afterwards puts the slide
 right. Tracked in ci-triage "Open regressions".
-Issue report: [pkp-e2e#1166](https://github.com/jardakotesovec/pkp-e2e/issues/1166) ([docs/issues/2026-10-19-pkp-lib-13512.md](../issues/2026-10-19-pkp-lib-13512.md)).
+Issue report: [pkp-e2e#1166](https://github.com/pkp/e2e/issues/1166) ([docs/issues/2026-10-19-pkp-lib-13512.md](../issues/2026-10-19-pkp-lib-13512.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12 — A12 evidence.** The tab opens with the list
@@ -1410,7 +1410,7 @@ answering 100 items with `itemsMax` 100; "Save Order" on 102 drops the
 list to 100 too, the order of all 102 saved; Edit and Delete fetch
 nothing (code). The fix (the cap dropped in `getMany()` and `order()`)
 tried on `main`.
-Issue report: [pkp-e2e#1088](https://github.com/jardakotesovec/pkp-e2e/issues/1088) ([docs/issues/U11-A12-highlights-list-drops-past-100.md](../issues/U11-A12-highlights-list-drops-past-100.md)).
+Issue report: [pkp-e2e#1088](https://github.com/pkp/e2e/issues/1088) ([docs/issues/U11-A12-highlights-list-drops-past-100.md](../issues/U11-A12-highlights-list-drops-past-100.md)).
 
 ## Reference — entry points & surfaces
 

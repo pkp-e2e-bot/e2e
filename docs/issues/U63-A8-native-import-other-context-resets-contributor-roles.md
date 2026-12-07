@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11765` for `pkp/pkp-lib#857` · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-20 · jyhein (jyhein)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#a8) (the contributor-role line)
+- **Tracked in** spec U63 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a8) (the contributor-role line)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -113,7 +113,7 @@ because every contributor in the OJS and OPS datasets is an "Author"; a
 "Translator" would lose it the same way (read in the code). The journal's tab also
 lists "The issue identification element is missing …" for submission 8,
 a separate finding:
-[U63-A8-native-import-article-without-issue-lists-error.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U63-A8-native-import-article-without-issue-lists-error.md).
+[U63-A8-native-import-article-without-issue-lists-error.md](https://github.com/pkp/e2e/blob/main/docs/issues/U63-A8-native-import-article-without-issue-lists-error.md).
 
 Control: importing the same file back into `publicknowledge` lists no
 such line and keeps every role.
@@ -208,7 +208,7 @@ contributor lands on "Author", which a new press creates before
 `pkp-native.xsd` replaces `contributor_role_id` by a `contributor_role`
 element with a required `identifier` attribute and optional localized
 `name` children. The full diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/fix.diff).
 
 It was tried on `main` in OJS, OMP and OPS with the Steps, and the
 Expected held: no role line, and in step 7 the two "Volume editor" and
@@ -250,11 +250,11 @@ other tools producing import files follow, and the dataset samples.
 - Kept script that runs the Steps in the browser on OJS, OMP and OPS, on
   an install loaded from PKP's default test dataset, creating the second
   context through "Create Journal", "Create Press" or "Create Server":
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/walk.js)
   (helpers in its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/lib.js)
   and the Native XML page helpers in
-  [unknown-section-import-broken-submission/lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
+  [unknown-section-import-broken-submission/lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-section-import-broken-submission/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/native-import-other-context-resets-contributor-roles/walk.js`.
   With `SAME_CONTEXT=1` it imports into `publicknowledge` instead (the

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11578` for `pkp/pkp-lib#8920` · [b44cf27793](https://github.com/pkp/pkp-lib/commit/b44cf2779332947932c22bc3e3131d2c1ab09f1e) · 2025-08-01 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U15 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a11)
+- **Tracked in** spec U15 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a11)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -64,7 +64,7 @@ Preconditions:
 - A file `u15a-galley.html`: a short HTML page whose text holds the
   made-up word "zanthorpe", which no title, abstract or name on the site
   holds
-  ([the one the walk used](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/u15a-galley.html)).
+  ([the one the walk used](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/u15a-galley.html)).
 
 On a journal (OJS):
 
@@ -183,7 +183,7 @@ already walks a publication's galleys and their files
 Take the language from the galley's `locale` data, falling back to the
 submission's language for a press's format, which has none. The same
 change goes into both drivers
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/fix.diff)
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/fix.diff)
 has both files). In the job:
 
 ```diff
@@ -248,9 +248,9 @@ code base already uses, with a unit test; tried on the three apps.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-text-never-searched/lib.js),
   run after `npm run fleet-prep -- --feature issues --dataset 1 --reset`
   with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/galley-text-never-searched/walk.js`.

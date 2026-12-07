@@ -10,7 +10,7 @@
   - 3.3: none (code; the same free-text box)
 - **Introduced** PR `pkp/ui-library#629`, with the companion PR `pkp/pkp-lib#11427` (no issue linked) · [01208ab2](https://github.com/pkp/ui-library/commit/01208ab2d902a5275913f4f527e33017a174e661) · 2025-06-25 · GaziYucel (GaziYucel); the grant rows from `pkp/ui-library#813` for `pkp/pkp-lib#12392` · [32636ed8c](https://github.com/pkp/ui-library/commit/32636ed8c21c4a8e066579e9dda6185b3ff960bc) · 2026-05-09 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U42 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a13) · spec U43 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U43-funding.md#a15)
+- **Tracked in** spec U42 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a13) · spec U43 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U43-funding.md#a15)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -20,7 +20,7 @@ grant row the same way. Two readings are corrected: the JATS output,
 which since 2026-10-20 leaves a nameless author out (Impact, Cause);
 and the fix, which on a press or a preprint server has to land with the
 wizard refresh fix of
-[pkp-e2e#873](https://github.com/jardakotesovec/pkp-e2e/issues/873),
+[pkp-e2e#873](https://github.com/pkp/e2e/issues/873),
 or a grant deleted and saved in the wizard comes back on the next save
 (Proposed fix).
 
@@ -252,7 +252,7 @@ reprocess or add on the page; and every seven seconds while metadata
 lookup is on and any reference's requested lookup has not finished
 (`citationManagerStore.js`). The wizard of a press or a preprint server
 does not fetch after a save
-([pkp-e2e#873](https://github.com/jardakotesovec/pkp-e2e/issues/873)),
+([pkp-e2e#873](https://github.com/pkp/e2e/issues/873)),
 so there only a reload replaces it. An "Edit" of the same item before
 the copy is replaced shows the change, and its "Save" sends it.
 
@@ -317,7 +317,7 @@ array, as `updateRow()` in the same files already does and as
 `FieldAffiliations.vue` deletes a row. The change then goes through
 `change` into the form's own value, and the page's copy is never
 touched
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/citation-author-row-kept-after-close/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/citation-author-row-kept-after-close/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -338,13 +338,13 @@ so that the change event is emitted.
 
 One place relies on the in-place change today: the wizard of a press or
 a preprint server, whose funders list is not fetched after a save
-([pkp-e2e#873](https://github.com/jardakotesovec/pkp-e2e/issues/873)).
+([pkp-e2e#873](https://github.com/pkp/e2e/issues/873)).
 There the in-place delete keeps the stale list in step with a saved
 delete. With this fix alone, a grant deleted and saved in that wizard is
 back in the next "Edit", and that panel's "Save" stores it again. So on
 OMP and OPS this fix lands with or after #873's (the wizard subclasses
 running the parent's `setup()`); the two together are
-[fix-with-wizard-refresh.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/citation-author-row-kept-after-close/fix-with-wizard-refresh.diff).
+[fix-with-wizard-refresh.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/citation-author-row-kept-after-close/fix-with-wizard-refresh.diff).
 
 Tried on `main`. With this fix, steps 5 to 8 leave the reference
 without an author and unstructured, with "Reprocess" in its menu; step
@@ -392,7 +392,7 @@ fix, whose effort is that report's.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/citation-author-row-kept-after-close/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/citation-author-row-kept-after-close/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps as `dbarnes` (and
   the wizard's steps as the authors they name) on PKP's default dataset
   (pkp/datasets 45d4a191, 2026-11-30) and reads the stored values from

@@ -10,7 +10,7 @@
   - 3.3: none (code; 3.3 stores the direction as `1`, which the check matches until an upgrade to 3.5 or `main` rewrites it)
 - **Introduced** `pkp/omp#979` for `pkp/pkp-lib#5328` · [928796ee85](https://github.com/pkp/omp/commit/928796ee85006797b535312e07e7792f7c5ca740) · 2021-06-08 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#11743` (closed with a fix, `pkp/omp#2109` and `pkp/pkp-lib#11746`, covering the readers' catalog, series and category pages; the Catalog page's filters were left out)
-- **Tracked in** spec U70 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a3), together with [U70-A3-catalog-press-order-lost-after-filter.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U70-A3-catalog-press-order-lost-after-filter.md): both faults sit in OMP `CatalogListPanel::getConfig()` and can be fixed in one change, though each has its own cause and diff
+- **Tracked in** spec U70 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a3), together with [U70-A3-catalog-press-order-lost-after-filter.md](https://github.com/pkp/e2e/blob/main/docs/issues/U70-A3-catalog-press-order-lost-after-filter.md): both faults sit in OMP `CatalogListPanel::getConfig()` and can be fixed in one change, though each has its own cause and diff
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,7 +162,7 @@ Reach:
 - The readers' pages: the series page follows the setting on `main` and
   3.5, and the category page on 3.5. On `main` the category page
   follows no order at all
-  ([pkp-e2e#597](https://github.com/jardakotesovec/pkp-e2e/issues/597)).
+  ([pkp-e2e#597](https://github.com/pkp/e2e/issues/597)).
 - No other `SORT_DIRECTION_*` comparison with a stored sort option is
   left in OMP, pkp-lib or ui-library (a search: the remaining uses order
   notes, and ui-library's are comments).
@@ -171,7 +171,7 @@ Reach:
 
 Pass the stored direction through, as the press's own line in this
 method and the readers' handlers since `pkp/pkp-lib#11743` do
-([fix-filter-order.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/fix-filter-order.diff),
+([fix-filter-order.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/fix-filter-order.diff),
 OMP only):
 
 ```diff
@@ -221,7 +221,7 @@ Small: two lines in one OMP class.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js)
+  [`shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-page-order-with-filter/walk.js)
   (helpers in its `lib.js`), one walk for both A3 reports, on OMP loaded
   from the default dataset. These Steps are its steps 1 to 4, 7, 9 and
   10; in between it gives submission 4 a "Date Published" and sets the

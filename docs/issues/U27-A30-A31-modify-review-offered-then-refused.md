@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Modify Review")
 - **Introduced** `pkp/ui-library#960` for `pkp/pkp-lib#13156` · [30beb5e3](https://github.com/pkp/ui-library/commit/30beb5e3ed17f98407654d5850e9b682a4005755) · 2026-08-27 · Blesilda Biazon (blesildaramirez)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** spec U27 [A30](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a30), [A31](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a31)
+- **Tracked in** spec U27 [A30](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a30), [A31](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a31)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -211,7 +211,7 @@ Reach:
 - The Add Reviewer window's search, filters and further pages are also
   offered to a Funding coordinator and refused, a separate fault with
   its own report,
-  [U27-A51-assistant-add-reviewer-search-refused.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U27-A51-assistant-add-reviewer-search-refused.md).
+  [U27-A51-assistant-add-reviewer-search-refused.md](https://github.com/pkp/e2e/blob/main/docs/issues/U27-A51-assistant-add-reviewer-search-refused.md).
 
 ## Proposed fix
 
@@ -248,7 +248,7 @@ the rule goes into a repository method, so the controller can share it:
   `canEditReview: true`, so the Review Details stories keep the button.
 
 The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/fix.diff)
 (pkp-lib and ui-library, 56 lines added and 2 removed). An excerpt; the
 file has every line:
 
@@ -327,7 +327,7 @@ Tried on `main`, OJS and OMP:
 **Alternatives**
 
 - The same check in ui-library alone
-  ([fix-client-side.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/fix-client-side.diff),
+  ([fix-client-side.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/fix-client-side.diff),
   tried on `main` on 2026-10-03, OJS and OMP: the declined row's button
   disabled, the Funding coordinator's gone, the editor's and an assigned
   Section editor's kept). It reads `stages[].currentUserAssignedRoles`
@@ -385,9 +385,9 @@ a new test home.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/modify-review-offered-then-refused/lib.js))
   takes both groups of steps on OJS and OMP, then opens the Funding
   coordinator's window again from the dashboard; with `MODE=nb` it
   takes the cases the fix must leave alone (`dbarnes` from the workflow

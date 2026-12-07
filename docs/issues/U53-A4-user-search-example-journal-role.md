@@ -10,7 +10,7 @@
   - 3.3: none (code; the older users list, whose search names no role)
 - **Introduced** `pkp/pkp-lib#11535` for `pkp/pkp-lib#11474` · [09fc790b46](https://github.com/pkp/pkp-lib/commit/09fc790b46b5213ce2b5af5f5f42fb8ab6fdc442) · 2025-06-18 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U53 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a4)
+- **Tracked in** spec U53 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,8 +125,8 @@ Reach:
 Give OMP and OPS their own `userAccess.search`, in a new
 `locale/en/userAccess.po` in each application, naming the role the
 application installs
-([fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-search-example-journal-role/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-search-example-journal-role/fix-ops.diff)):
+([fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-search-example-journal-role/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-search-example-journal-role/fix-ops.diff)):
 
 ```diff
  # omp: locale/en/userAccess.po (new)
@@ -187,9 +187,9 @@ and a Weblate component for each.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/user-search-example-journal-role/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/user-search-example-journal-role/walk.js)
+  [`shared/playwright/checks/issues/user-search-example-journal-role/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/user-search-example-journal-role/walk.js)
   with the helpers of
-  [`users-tab-french-raw-keys/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-tab-french-raw-keys/lib.js).
+  [`users-tab-french-raw-keys/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-tab-french-raw-keys/lib.js).
   It takes the Steps on all three applications (OJS the control) and
   changes nothing:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/user-search-example-journal-role/walk.js`

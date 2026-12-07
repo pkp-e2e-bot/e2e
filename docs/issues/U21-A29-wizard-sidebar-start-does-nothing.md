@@ -10,7 +10,7 @@
   - 3.3: none (code; the side menu is plain links)
 - **Introduced** `pkp/ui-library#418` for `pkp/pkp-lib#7495` · [619f90a9a3](https://github.com/pkp/ui-library/commit/619f90a9a38cf0e88aab74bd0b081ea4b7ed9f70) · 2024-10-03 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** `pkp/pkp-lib#11579` (open), the same dead entry on the "Submission complete" page that follows "Submit": the same cause, which the fix below also resolves, so this report can go there as a comment
-- **Tracked in** spec U21 [A29](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a29)
+- **Tracked in** spec U21 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a29)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -131,7 +131,7 @@ Reach:
 Keep the in-place update for links that name a view in their query, and
 let a link without a query stay in place only when the page on screen
 has no query either. In ui-library `src/composables/useSideMenu.js`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-sidebar-start-does-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-sidebar-start-does-nothing/fix.diff)):
 
 ```diff
 +export function isSamePage(currentUrl, link) {
@@ -188,7 +188,7 @@ and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-sidebar-start-does-nothing/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-sidebar-start-does-nothing/walk.js),
   helpers in `lib.js` beside it. `MODE=walk` (default) takes the Steps;
   `MODE=nb` is the neighbour check of the fix trial. A page marker set
   before each click tells a reload from an in-place change. On an

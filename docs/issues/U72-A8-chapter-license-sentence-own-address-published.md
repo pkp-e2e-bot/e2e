@@ -10,7 +10,7 @@
   - 3.3: none (code; no chapter licenses)
 - **Introduced** `pkp/omp#1166` for `pkp/pkp-lib#5338` · [8a5e685aca](https://github.com/pkp/omp/commit/8a5e685acad165979960a31c1667d6bbd20695c8) · 2022-08-08 · Christian Marsilius (nongenti)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U72 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a8)
+- **Tracked in** spec U72 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a8)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ Reach:
 - A chapter added to a published version keeps an empty box under the
   sentence, and no publish runs again to fill it. Whether such a chapter
   should take the default is a separate product question (tracked as
-  [U72 A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a9)).
+  [U72 A9](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a9)).
   The fix below removes the sentence there too and leaves that question
   alone.
 - The same sentence is built in two more places:
@@ -136,9 +136,9 @@ Reach:
   holds a value (an editor's override, or on a preprint server the
   license the author chose when submitting), the sentence stays beside
   it. Whether it should is a product question (tracked as [U40
-  A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a20)
+  A20](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a20)
   and
-  [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#ops2)).
+  [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#ops2)).
   The chapter's box is different: it has no lock and shows the chapter's
   own license URL openly. On a published book its sentence is wrong
   however that question is settled. This report covers only the chapter
@@ -150,7 +150,7 @@ Build the sentence in `ChapterForm::initData()` only under the conditions
 `addChapterLicense()` itself checks: the version is not published, and
 the chapter has no license URL of its own. "Add Chapter" has no chapter
 yet, so it keeps the sentence on an unpublished version. The whole diff
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-license-sentence-own-address-published/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-license-sentence-own-address-published/fix.diff)):
 
 ```diff
 --- a/controllers/grid/users/chapter/form/ChapterForm.php
@@ -228,8 +228,8 @@ Small: one condition in one method, already tried.
 
 - Kept script, run on the default dataset after loading it (OMP alone has
   chapters):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-license-sentence-own-address-published/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-license-sentence-own-address-published/lib.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-license-sentence-own-address-published/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-license-sentence-own-address-published/lib.js).
   With no argument it takes the Steps. `neighbour` takes step 1, then
   reads two chapter windows: "Critical History in Western Canada
   1900–2000" on submission 2 (an unpublished Edited Volume, its box

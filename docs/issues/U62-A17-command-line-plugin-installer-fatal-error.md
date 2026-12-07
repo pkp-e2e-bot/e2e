@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#2595` for `pkp/pkp-lib#2503` · [f87590eb0d](https://github.com/pkp/pkp-lib/commit/f87590eb0d5b0185c2cb76b10e7a43c2cbc2773a) · 2017-06-19 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-12-01)
-- **Tracked in** spec U62 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U62-plugins-management.md#a17)
+- **Tracked in** spec U62 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a17)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -165,7 +165,7 @@ Reach:
 Load the plugin through the registry instead of building its class
 name. Install it only when it registered, and let a failed load end
 with a message and a non-zero exit status
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-plugin-installer-fatal-error/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-plugin-installer-fatal-error/fix.diff),
 for `main` and `stable-3_5_0`):
 
 ```diff
@@ -247,7 +247,7 @@ fails with the message. Before, it included that folder's
   `stable-3_4_0` the same change works (its `PluginRegistry::loadPlugin()`
   does the same lookup), but that file's include line differs, so it
   has its own patch,
-  [fix-3_4.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/command-line-plugin-installer-fatal-error/fix-3_4.diff)
+  [fix-3_4.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/command-line-plugin-installer-fatal-error/fix-3_4.diff)
   (checked to apply, not tried). 3.3's loader includes only
   `index.php` and would need the change written for it.
 

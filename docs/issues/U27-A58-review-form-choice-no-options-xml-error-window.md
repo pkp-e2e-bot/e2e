@@ -11,7 +11,7 @@
   - 3.3: none (code; 3.3 has no review download)
 - **Introduced** `pkp/pkp-lib#10226` for `pkp/pkp-lib#9873` · [d5d08a789a](https://github.com/pkp/pkp-lib/commit/d5d08a789a7d2a1b0defe13e643c500b828409b8) · 2024-07-01 · RobA (MrRob100)
 - **Upstream** none found (2026-11-30); `pkp/pkp-lib#13606` (open) is another fault of the same lines (wrong radio and checkbox answers when the option keys have gaps)
-- **Tracked in** U27 [A58](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a58)
+- **Tracked in** U27 [A58](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a58)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -81,7 +81,7 @@ Preconditions:
   the entry leads to a page reading "You are not authorized to access
   the requested resource." instead of a file (a separate fault, spec
   U27
-  [A49](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a49)).
+  [A49](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a49)).
   The first review PDF download creates the folder, so step 9
   downloads one; an install that already has the folder can skip step
   9. The fault reported here shows the same "Error" window with or
@@ -195,7 +195,7 @@ How it reaches the screens:
 
 - Drop-down question: the empty choice posts an empty value, stored as
   the integer 0 (spec U27
-  [A57](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a57)),
+  [A57](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a57)),
   and the lookup in a null fails (seen on screen).
 - Radio question: there is no button, so nothing is posted or stored;
   reading the missing answer warns (`Undefined array key`) and the same
@@ -230,7 +230,7 @@ Reach, on `main` (read in the code unless marked):
   answer (seen). On `main` the template fails earlier, at its first
   comparison with a class constant named by the class's removed global
   name (spec U27
-  [A55](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a55),
+  [A55](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a55),
   its own report), whenever the review has any stored answer. So the
   PDF needs no guard in this fix; A55's fix makes it download.
 - `ReviewerComments::getAllReviewerComments()` (the reviews added to a
@@ -252,7 +252,7 @@ Read a missing answer as null and missing options as an empty list in
 same data (`?? null`, `?? []`), so an unanswered or option-less
 question exports an empty `meta-value`. The diff below is abridged
 (the `elseif` line is shortened); the linked
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-choice-no-options-xml-error-window/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-choice-no-options-xml-error-window/fix.diff)
 is complete:
 
 ```diff
@@ -319,7 +319,7 @@ A proposal. Small: a few lines in one method, tried, plus the test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/review-form-choice-no-options-xml-error-window/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/review-form-choice-no-options-xml-error-window/walk.js)
   with its helpers in `lib.js` beside it. It takes steps 1 to 12 on an
   install freshly loaded with the default dataset, records each screen,
   the export requests and their answers, the "Error" window's text and
@@ -354,7 +354,7 @@ A proposal. Small: a few lines in one method, tried, plus the test.
   check walked on a scratch journal and press on 2026-11-27 (the
   drop-down form's failed, the radio form's downloaded laid out as a
   free-form review's; spec U27 footnote
-  [f-a58](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#fn-a58)).
+  [f-a58](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#fn-a58)).
   The copy-and-deactivate way round is read in the code
   (`ReviewFormGridRow` offers "Copy" on a form in use;
   `deactivateReviewForm()` has no in-use check) and in the spec's U29

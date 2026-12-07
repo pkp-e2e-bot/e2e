@@ -10,7 +10,7 @@
   - 3.3: none (code; no re-authorization email)
 - **Introduced** `pkp/pkp-lib#10872` for `pkp/pkp-lib#10819` · [5fafc6ffbb](https://github.com/pkp/pkp-lib/commit/5fafc6ffbb5412b47dfeda38706faedb468e76ca) · 2025-01-23 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U04 [A21](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a21)
+- **Tracked in** spec U04 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a21)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -176,7 +176,7 @@ Reach:
 ## Proposed fix
 
 Correct the word in the two locale files of pkp-lib
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-update-scope-email-updateded/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-update-scope-email-updateded/fix.diff)):
 
 ```diff
 --- a/lib/pkp/locale/en/emails.po
@@ -243,8 +243,8 @@ Small: one word in two locale files, no code.
 ## Evidence
 
 - Kept script:
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-update-scope-email-updateded/walk.js)
-  with [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-update-scope-email-updateded/lib.js)
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-update-scope-email-updateded/walk.js)
+  with [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-update-scope-email-updateded/lib.js)
   beside it:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/orcid-update-scope-email-updateded/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). `STEPS=wayround`

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ojs#3279` for `pkp/pkp-lib#7265` · [db30d9df0a](https://github.com/pkp/ojs/commit/db30d9df0a5534f9ce5277283242f29265be792d) · 2022-02-21 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#13171` (open; fix in PR `pkp/ojs#5740`, not yet in main)
-- **Tracked in** spec U34 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#ojs1)
+- **Tracked in** spec U34 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#ojs1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -46,7 +46,7 @@ It happens on every journal that charges a publication fee.
   presses "Save". That lets publishing go ahead. The editor still has to
   tell the Author to ignore the request, and the Author's task stays
   until the Author deletes it
-  ([pkp-e2e#353](https://github.com/jardakotesovec/pkp-e2e/issues/353)).
+  ([pkp-e2e#353](https://github.com/pkp/e2e/issues/353)).
 
 High: the Author is asked to pay a fee the Editor waived, can pay it,
 and nothing warns the Editor. A refusal shown to the Editor in place of
@@ -186,7 +186,7 @@ payment, queued and fulfilled at once, as the "Payments" menu's "Waived"
 does. `filter_var` is how the code base reads posted booleans
 (`PKPAnnouncementController` `sendEmail`, `ReviewerSuggestionController`
 `approved`).
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/waive-still-requests-publication-fee/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/waive-still-requests-publication-fee/fix.diff)
 is the PR's change with the two additions:
 
 1. **No second fee record.** `waivePayment()` does nothing when the
@@ -265,8 +265,8 @@ with a unit test.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/waive-still-requests-publication-fee/walk.js)
-  (helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/waive-still-requests-publication-fee/lib.js)),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/waive-still-requests-publication-fee/walk.js)
+  (helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/waive-still-requests-publication-fee/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js ojs shared/playwright/checks/issues/waive-still-requests-publication-fee/walk.js`.
   It reads the decision's request body from the browser's traffic and

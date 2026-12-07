@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U40 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a13)
+- **Tracked in** spec U40 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -81,7 +81,7 @@ Reach:
 
 Ask before greying the button, and return without greying it when the
 answer is Cancel
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reset-permissions-button-greyed-after-cancel/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reset-permissions-button-greyed-after-cancel/fix.diff)):
 
 ```diff
 --- a/lib/pkp/js/controllers/form/AjaxFormHandler.js
@@ -148,9 +148,9 @@ committed in the three apps, with no change to any API.
 
 - Kept script that takes the Steps on the three apps, on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reset-permissions-button-greyed-after-cancel/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reset-permissions-button-greyed-after-cancel/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reset-permissions-button-greyed-after-cancel/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reset-permissions-button-greyed-after-cancel/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/reset-permissions-button-greyed-after-cancel/walk.js`.
   It answers the browser's box itself, records each box's text, every

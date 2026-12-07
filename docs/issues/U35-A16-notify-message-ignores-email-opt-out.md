@@ -10,7 +10,7 @@
   - 3.3: none (code; the message is a plain email, not a "Discussion added." notification)
 - **Introduced** `pkp/pkp-lib#8407` for `pkp/pkp-lib#5716` · [1a7fbb216f](https://github.com/pkp/pkp-lib/commit/1a7fbb216faff64f262d5ac14f263ea70f7ae6f5) · committed 2022-11-03, merged 2022-11-30 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a16)
+- **Tracked in** spec U35 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a16)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ Reach:
   link works only on an install with `api_key_secret` set; without it
   the link's token is empty and the page answers not found, which is
   tracked separately (spec U05
-  [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a6)).
+  [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a6)).
 - A discussion started from the stage's discussions panel is not
   affected on any of the three versions (in the code): on `main`
   `EditorialTaskController::notifyParticipants()` reads the setting
@@ -165,7 +165,7 @@ Reach:
 Read the recipient's `blocked_emailed_notification` setting in
 `sendMessage()` and skip the email when it lists
 `NOTIFICATION_TYPE_NEW_QUERY`, as the sibling senders do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-message-ignores-email-opt-out/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-message-ignores-email-opt-out/fix.diff)):
 
 ```diff
 +        /** @var NotificationSubscriptionSettingsDAO $notificationSubscriptionSettingsDao */
@@ -231,10 +231,10 @@ team decides.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-message-ignores-email-opt-out/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-message-ignores-email-opt-out/walk.js).
   Its `lib.js` needs `typed-participant-message-not-sent/lib.js` from
   the same folder tree.
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/notify-message-ignores-email-opt-out/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/notify-message-ignores-email-opt-out/neighbour.js)
   takes the two adjacent cases (nothing ticked; "Enable these types of
   notifications." unticked), the second being the Steps' control. On an install freshly loaded
   from the default dataset, from a pkp-e2e checkout (`<feature>` names
@@ -252,7 +252,7 @@ team decides.
   two.
 - The discussion the Steps leave reads "Created by: dbuskins", the
   recipient: a separate known fault (spec U35
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#a5)).
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a5)).
 - Code reads. `main` and 3.5: `sendMessage()` as quoted, the same block
   on both. 3.4 (`origin/stable-3_4_0`): the same
   `if ($notification)` block, and

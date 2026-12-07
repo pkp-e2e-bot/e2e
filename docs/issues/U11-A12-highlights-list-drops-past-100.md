@@ -10,7 +10,7 @@
   - 3.3: none (code; no highlights)
 - **Introduced** `pkp/pkp-lib#9321` for `pkp/pkp-lib#9262` · [9984fe44](https://github.com/pkp/pkp-lib/commit/9984fe447071d461189e58904f47308e7b2920c4) · 2023-10-12 · Nate Wright (NateWr); on 3.4 the same code came with `pkp/pkp-lib#9270`
 - **Upstream** none found (2026-11-09)
-- **Tracked in** spec U11 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a12)
+- **Tracked in** spec U11 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a12)
 - **Checked** 2026-11-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
   be saved at all, because `HasRoles::handle()` calls `getId()` on the
   site's missing context and every save there answers a server error
   (spec U11
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a5);
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a5);
   `main` has the fix, `pkp/pkp-lib#13521`).
 - A "Save Order" on the cut list (after step 4, before a reload) sends
   the 100 rows it shows, numbered 0 to 99. The hidden highlights keep
@@ -184,7 +184,7 @@ Let the highlights list endpoint answer every highlight of the context
 (or the site), as the settings page and the home page already read
 them: drop the limit from `getMany()` and from `order()`, and the now
 unused `MAX_COUNT` with it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlights-list-drops-past-100/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlights-list-drops-past-100/fix.diff);
 its paths start at the app root, so in a pkp-lib checkout apply it with
 `git apply -p3`):
 
@@ -261,7 +261,7 @@ page.
 ## Evidence
 
 - The walk script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/highlights-list-drops-past-100/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/highlights-list-drops-past-100/walk.js)
   takes the Steps as `rvaca`, adding every highlight through the "Add
   Highlight" form, and records the list answers the page receives. The
   argument `api` takes the console route of step 3 and then steps 4 and

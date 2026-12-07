@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** PR `pkp/pkp-lib#10877` for `pkp/pkp-lib#10834` · [9ad8c699ea](https://github.com/pkp/pkp-lib/commit/9ad8c699ea2e9fec240a1321655914440474e0c1) · 2025-02-12 · Touhidur Rahman (touhidurabir); the redirect that fails once that is fixed: no PR · [bee9547b49](https://github.com/pkp/pkp-lib/commit/bee9547b491353e92e53e5ed2da2d197a24be972) · 2024-06-26 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-11-27)
-- **Tracked in** spec U52 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a13)
+- **Tracked in** spec U52 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a13)
 - **Checked** 2026-11-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,18 +163,18 @@ Reach:
   is not written. Nothing is stored wrong.
 - The end date is not stored and not read either: a separate fault,
   with its own report,
-  [U51 A33](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md).
+  [U51 A33](https://github.com/pkp/e2e/blob/main/docs/issues/U51-A33-paid-member-refused-restricted-galleys.md).
 - The same typing mismatch on `Payment::getUserId(): int` breaks a
   payment record whose payer was deleted. That is covered by
-  [U52 A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md).
+  [U52 A11](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md).
 
 ## Proposed fix
 
 Make the assoc id's getter and setter nullable, as the property and the
 constructor already are. Then give the membership a branch of its own,
 with a request URL, in `OJSPaymentManager::createQueuedPayment()`
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/fix-ojs.diff);
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/fix-omp.diff)
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/fix-ojs.diff);
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/fix-omp.diff)
 is the pkp-lib half alone):
 
 ```diff
@@ -248,11 +248,11 @@ Medium: a few lines, but in pkp-lib and in OJS, with a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/lib.js)
   and
-  [paypal-return.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/paypal-return.php),
+  [paypal-return.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-membership-payment-never-recorded/paypal-return.php),
   after a reset to the default dataset:
   `npm run fleet-prep -- --feature issues-hk52a --dataset 6 --reset`, then
   `PROBE_FEATURE=issues-hk52a PROBE_AGENT=hk52a node bin/probe.js ojs shared/playwright/checks/issues/paypal-membership-payment-never-recorded/walk.js`

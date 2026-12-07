@@ -11,7 +11,7 @@
   - 3.3: none (code; publishing needs an issue)
 - **Introduced** `pkp/ojs#4875` for `pkp/pkp-lib#9295` · [ada320fd81](https://github.com/pkp/ojs/commit/ada320fd81d1f78c9bad0f80c58b502a29498a55) · 2025-05-12 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** U49 [OJS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs4) · U04 [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#ojs2)
+- **Tracked in** U49 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs4) · U04 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#ojs2)
 - **Checked** 2026-10-19 (verifying after publication), 2026-10-02 (publishing), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,7 +137,7 @@ Reach:
 
 ## Proposed fix
 
-Read the issue's DOI null-safely in `APP\orcid\OrcidWork::getAppDoiExternalIds()`, as `getAppPubIdExternalIds()` beside it already does ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/fix.diff)):
+Read the issue's DOI null-safely in `APP\orcid\OrcidWork::getAppDoiExternalIds()`, as `getAppPubIdExternalIds()` beside it already does ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/fix.diff)):
 
 ```diff
 -        $issueDoiObject = $this->issue->getData('doiObject');
@@ -160,8 +160,8 @@ Small: one line in OJS, and a test.
 
 ## Evidence
 
-- Kept scripts: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/walk.js) (steps 1 to 11) and [verify-walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/verify-walk.js) ("Verifying after publication"), with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/lib.js). Each takes its steps, and with `MODE=nb` the back-issue control, on an install loaded from the default dataset; each script's header gives the command that runs it.
-- "Verifying after publication" was walked on 2026-10-19 (dataset pkp/datasets eaf024c5). ORCID's own sign-in (step 17) and its token answer cannot be reached from the test install, so the walk opened the email link's `redirect_uri` with `&code=…` added, and a local stand-in for ORCID's token endpoint ([orcid-token-stub.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13493/orcid-token-stub.js), the install's `[proxy]` pointed at it) answered `POST https://api.sandbox.orcid.org/oauth/token` with ORCID's documented success body. That body carries the public scope `/authenticate`, not the member scope. So in the control and fix runs the deposit job, finding no member scope, emailed "Requesting updated ORCID record access" instead of calling ORCID (`DepositOrcidSubmission::handle()`). That email showed the job had been queued and run. The failing run sent none, and its `jobs` and `failed_jobs` stayed empty. The scope plays no part before the throw.
+- Kept scripts: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/walk.js) (steps 1 to 11) and [verify-walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/verify-walk.js) ("Verifying after publication"), with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/lib.js). Each takes its steps, and with `MODE=nb` the back-issue control, on an install loaded from the default dataset; each script's header gives the command that runs it.
+- "Verifying after publication" was walked on 2026-10-19 (dataset pkp/datasets eaf024c5). ORCID's own sign-in (step 17) and its token answer cannot be reached from the test install, so the walk opened the email link's `redirect_uri` with `&code=…` added, and a local stand-in for ORCID's token endpoint ([orcid-token-stub.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/sync/pkp-lib-13493/orcid-token-stub.js), the install's `[proxy]` pointed at it) answered `POST https://api.sandbox.orcid.org/oauth/token` with ORCID's documented success body. That body carries the public scope `/authenticate`, not the member scope. So in the control and fix runs the deposit job, finding no member scope, emailed "Requesting updated ORCID record access" instead of calling ORCID (`DepositOrcidSubmission::handle()`). That email showed the job had been queued and run. The failing run sent none, and its `jobs` and `failed_jobs` stayed empty. The scope plays no part before the throw.
 - The SQL copies what `PKP\orcid\actions\VerifyIdentityWithOrcid::setIdentityData()` and `saveIdentityData()` (`Repo::author()->dao->update()`) write:
   - `author_settings` rows with locale `''`;
   - the iD as `OrcidManager::getOrcidUrl()` plus the iD (the sandbox host under "Member Sandbox");

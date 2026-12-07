@@ -11,7 +11,7 @@
   - 3.3: none (code; galleys in a legacy grid)
 - **Introduced** `pkp/ui-library#412` · [f77229c3bf](https://github.com/pkp/ui-library/commit/f77229c3bf383292c840fe98c77dba66cac6402b) · 2024-09-19 · Jarda Kotěšovec (jardakotesovec); the "Assign to Issue" read: `pkp/ui-library#418` for `pkp/pkp-lib#7495` · [619f90a9a3](https://github.com/pkp/ui-library/commit/619f90a9a38cf0e88aab74bd0b081ea4b7ed9f70) · 2024-10-03 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-29); `main` lost the fault as a side effect of `pkp/ui-library#853`, which `stable-3_5_0` does not have
-- **Tracked in** spec U46 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U46-galleys.md#a9)
+- **Tracked in** spec U46 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a9)
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -184,7 +184,7 @@ no issue chosen has no `data` key.
  		setTimeout(() => {
 ```
 
-The [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-window-close-script-error/fix.diff)
+The [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-window-close-script-error/fix.diff)
 paths start at the app root; inside the ui-library repository apply it
 with `patch -p3`.
 
@@ -213,7 +213,7 @@ Small: two lines in the 3.5 ui-library and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/galley-window-close-script-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/galley-window-close-script-error/walk.js),
   run on an install freshly loaded with the default dataset. Its default
   mode takes Steps 1–6 and the Control; `MODE=issue` Steps 7–10 (OJS);
   `MODE=save` the "Save" check of the fix trial, which adds a galley.

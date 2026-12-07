@@ -10,7 +10,7 @@
   - 3.3: none (code; the earlier "ABNT" file)
 - **Introduced** `pkp/citationStyleLanguage#165` (3.5: `pkp/citationStyleLanguage#164`) for `pkp/pkp-lib#5629` · [24cd009](https://github.com/pkp/citationStyleLanguage/commit/24cd009e556cd8cee99c5c6938930cb794ec697b) (3.5: [c3a1bb8](https://github.com/pkp/citationStyleLanguage/commit/c3a1bb8fc448e6109133cb4d31734f5dcc3115e5)) · 2026-05-29 · Kaitlin Newson (kaitlinnewson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a7)
+- **Tracked in** spec U13 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -202,7 +202,7 @@ Reach:
 Correct the three places in the plugin's own copy of the style, as
 `pkp/citationStyleLanguage#94` did for the first of them. A proposal,
 tried; the team decides.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/abnt-citation-runs-text-together/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/abnt-citation-runs-text-together/fix.diff)
 (against the app root, the same for the three apps):
 
 ```diff
@@ -289,7 +289,7 @@ plugin made before, tried on the three apps.
   OMP, on installs freshly loaded from PKP's default test dataset
   (pkp/datasets 38ab955, the `main` and `stable-3_5_0` PostgreSQL dumps,
   no upgrade needed):
-  [`shared/playwright/checks/issues/abnt-citation-runs-text-together/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/abnt-citation-runs-text-together/walk.js),
+  [`shared/playwright/checks/issues/abnt-citation-runs-text-together/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/abnt-citation-runs-text-together/walk.js),
   run with `PROBE_FEATURE=issues-ir22 PROBE_AGENT=ir22 node bin/probe.js all shared/playwright/checks/issues/abnt-citation-runs-text-together/walk.js`.
   It records the text and markup of "ABNT" and then of every other
   format in the list. With `place` as its argument it takes steps 5 and

@@ -10,7 +10,7 @@
   - 3.3: none (code; no reviewer suggestions)
 - **Introduced** `pkp/ui-library#426` for `pkp/pkp-lib#4787` · [1e0faa4a0d](https://github.com/pkp/ui-library/commit/1e0faa4a0d5ea1bce3ec41d58a6aa3820da7bc80) · 2025-02-27 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U31 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a9)
+- **Tracked in** spec U31 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a9)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -150,7 +150,7 @@ Reach:
 
 Recommended (a proposal; the team decides): give the list only the
 pending suggestions, and show it only while there is one
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/suggestion-added-reviewer-leaves-blank-row/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/suggestion-added-reviewer-leaves-blank-row/fix.diff),
 paths from the app root, `a/lib/ui-library/…`; `-p3` in a ui-library
 clone):
 
@@ -202,8 +202,8 @@ round." and no button, and the Reviewers panel lists her.
 - 3.5's file is the same, so the diff applies there as written. 3.4 and
   3.3 have no reviewer suggestions.
 - Overlap with the spec's
-  [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a10)
-  (`jardakotesovec/pkp-e2e#841`), whose proposed fix loads the Create
+  [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a10)
+  (`pkp/e2e#841`), whose proposed fix loads the Create
   or Enroll form in the same window instead of a second one. With that
   fix in, the whole window closes after "Add Reviewer", so the blank
   row cannot appear. This fix's filter then repeats what the server
@@ -221,9 +221,9 @@ Small: a computed list and two attributes in one ui-library component.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/suggestion-added-reviewer-leaves-blank-row/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/suggestion-added-reviewer-leaves-blank-row/walk.js),
   with the helpers of the A8 walk,
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/suggestion-select-reviewer-named-undefined/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/suggestion-select-reviewer-named-undefined/lib.js).
   It takes the Steps on PKP's default dataset (pkp/datasets 566bb1f,
   2026-10-03; PostgreSQL), opening the workflow at step 8 by its
   address (`dashboard/editorial?workflowSubmissionId=…`) rather than

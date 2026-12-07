@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3411` and `pkp/ojs#1848` for `pkp/pkp-lib#2894` · [825ec249](https://github.com/pkp/pkp-lib/commit/825ec2493d98887251cd295a390a10899559f1d0) · 2018-01-26 · Nate Wright (NateWr); PRs opened by Bozana Bokan (bozana)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** spec U27 [A51](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a51)
+- **Tracked in** spec U27 [A51](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a51)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -137,7 +137,7 @@ Control: `dbarnes` on the same submission gets 200 for the same
 requests. "Julie" lists Julie Janssen alone, and "Next" shows "Pat21
 Pagerly" and "Pat22 Pagerly". On the press "Next" shows "Pat22 Pagerly"
 alone: the first page holds the three Internal Reviewers too, the API's
-pages do not ([pkp-e2e#723](https://github.com/jardakotesovec/pkp-e2e/issues/723)).
+pages do not ([pkp-e2e#723](https://github.com/pkp/e2e/issues/723)).
 
 ## Cause
 
@@ -198,7 +198,7 @@ them. In `PKPUserController` (pkp-lib, shared by OJS and OMP):
   the context, and the user assigned in a group that covers that stage.
 
 The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-add-reviewer-search-refused/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-add-reviewer-search-refused/fix.diff)
 (one file, 37 lines added). Its core:
 
 ```diff
@@ -251,7 +251,7 @@ Tried on `main`, OJS and OMP:
   assistant cannot open the round, so no screen sends the request.
 - The press's first page and API pages still differ by stage. That is
   U27 OMP2,
-  [pkp-e2e#723](https://github.com/jardakotesovec/pkp-e2e/issues/723),
+  [pkp-e2e#723](https://github.com/pkp/e2e/issues/723),
   whose fix adds the stage filter to the panel's collector; this fix
   leaves it to that one.
 
@@ -289,9 +289,9 @@ which needs its own review and a test with stage assignments.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-add-reviewer-search-refused/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-add-reviewer-search-refused/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assistant-add-reviewer-search-refused/lib.js))
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assistant-add-reviewer-search-refused/lib.js))
   takes the steps on OJS and OMP, then the control as `dbarnes`
   (`PART=pages`: steps 12 and 13 alone, on an install where 1 to 11 ran;
   `MODE=nb`: the other editorial roles' search and filter, `rvaca` and on

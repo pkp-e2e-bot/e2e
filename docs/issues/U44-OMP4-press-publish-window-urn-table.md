@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#1396` for `pkp/pkp-lib#8940` · [87e5cd62b3](https://github.com/pkp/omp/commit/87e5cd62b39ed1156eb10a88f04877d31ba585d0) · 2023-04-26 · Bozana Bokan (bozana); on 3.3 its backport `pkp/omp#1398` · [a6305abd76](https://github.com/pkp/omp/commit/a6305abd7613d044e317299b40a14929b9a0055d) · 2023-05-10
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [OMP4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#omp4)
+- **Tracked in** spec U44 [OMP4](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#omp4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -120,7 +120,7 @@ Reach:
 
 Take the one-line branch when chapters, formats and files are all off,
 as OJS's method takes it when galleys are off
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-publish-window-urn-table/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-publish-window-urn-table/fix.diff)):
 
 ```diff
 -        } elseif ($publicationFormatUrnEnabled && !$chapterUrnEnabled && !$publicationFormatUrnEnabled && !$submissionFileUrnEnabled) {
@@ -156,9 +156,9 @@ Small: one condition in OMP's URN plugin, and an e2e check.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-publish-window-urn-table/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-publish-window-urn-table/walk.js)
   with its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/press-publish-window-urn-table/lib.js),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/press-publish-window-urn-table/lib.js),
   run with `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all
   shared/playwright/checks/issues/press-publish-window-urn-table/walk.js`
   on an install reset to the default dataset (its header gives the

@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/pkp-lib#1816`, no PR · [6d3fa52e52](https://github.com/pkp/ojs/commit/6d3fa52e5264a2e45e5b51453c1a93d8813a6076) · 2017-09-28 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U52 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a4)
+- **Tracked in** spec U52 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -102,12 +102,12 @@ Reach:
     fields: the user details form and the registration page; the
     reviewer's step 3 has the note commented out;
   - the PubMed and DOAJ settings forms, in
-    [U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md).
+    [U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md](https://github.com/pkp/e2e/blob/main/docs/issues/U63-OJS5-pubmed-doaj-settings-cancel-does-nothing.md).
 
 ## Proposed fix
 
 Drop the note from the template
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-types-required-note-no-required-field/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-types-required-note-no-required-field/fix.diff)):
 
 ```diff
  	{fbvFormButtons hideCancel=true submitText="common.save"}
@@ -148,7 +148,7 @@ already leave the note out; no code or data changes.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-types-required-note-no-required-field/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-types-required-note-no-required-field/walk.js)
   (steps 1 to 4 and the control; helpers in
   `payment-types-promise-fees-on-about/lib.js`), run on an install
   freshly loaded from PKP's default test dataset (pkp/datasets c657990,
@@ -157,7 +157,7 @@ already leave the note out; no code or data changes.
   Walked on `main` and on `stable-3_5_0`, with the same result on both.
 - The fix: `node bin/try-fix.js apply …/fix.diff ojs`, then `walk.js`
   and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/payment-types-required-note-no-required-field/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/payment-types-required-note-no-required-field/neighbour.js),
   which read the same with the fix in and out (the note and marked
   fields of "Subscription Policies" and "Create New Subscription Type",
   the refusal of "abc", a valid save).

@@ -11,7 +11,7 @@
   - 3.3: none (code; no public comments)
 - **Introduced** `pkp/pkp-lib#11647` for `pkp/pkp-lib#11576` · [1869f217fd](https://github.com/pkp/pkp-lib/commit/1869f217fda0b6f3ce5c86445b181516ce89e552) · 2025-08-28 · Taslan A. Graham (taslangraham)
 - **Upstream** none found (2026-11-16)
-- **Tracked in** spec U14 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a25)
+- **Tracked in** spec U14 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a25)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -142,7 +142,7 @@ Reach:
 Declare the two settings' types in `UserComment::casts()`, as the
 model already does for its own `createdAt` and as the other
 schema-less models do for their settings
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/approve-hide-comment-logs-warnings/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/approve-hide-comment-logs-warnings/fix.diff)):
 
 ```diff
              'isApproved' => 'boolean',
@@ -187,7 +187,7 @@ Small: two lines and a unit test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/approve-hide-comment-logs-warnings/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/approve-hide-comment-logs-warnings/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on the three apps of
   PKP's default dataset and reads the server's log around each step:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/approve-hide-comment-logs-warnings/walk.js`;

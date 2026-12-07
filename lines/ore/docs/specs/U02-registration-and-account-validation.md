@@ -1849,7 +1849,7 @@ scopes `notExpired()`. Pre-invitation releases used an access key with
 `validation_timeout` as its lifetime; the key stayed in the template after
 the flow moved (basis: code reading 2026-09-02, upstream archaeology not
 done).
-Issue report: [pkp-e2e#840](https://github.com/jardakotesovec/pkp-e2e/issues/840) ([docs/issues/U02-A1-activation-link-expires-before-validation-timeout.md](../../../../docs/issues/U02-A1-activation-link-expires-before-validation-timeout.md)).
+Issue report: [pkp-e2e#840](https://github.com/pkp/e2e/issues/840) ([docs/issues/U02-A1-activation-link-expires-before-validation-timeout.md](../../../../docs/issues/U02-A1-activation-link-expires-before-validation-timeout.md)).
 
 <a id="fn-a2"></a>
 **f-a2** — `RegistrationHandler::activateUser()` assigns only `message`
@@ -1869,7 +1869,7 @@ title, an `h1` present but empty, breadcrumb "Home /", the thank-you
 sentence and "Home" as the only link in `main`, the header still reading
 "Register Login"; by contrast the pending page carried its "Registration
 awaiting verification" title and crumb.
-Issue report: [pkp-e2e#836](https://github.com/jardakotesovec/pkp-e2e/issues/836) ([docs/issues/U02-A2-activation-pages-no-heading.md](../../../../docs/issues/U02-A2-activation-pages-no-heading.md)).
+Issue report: [pkp-e2e#836](https://github.com/pkp/e2e/issues/836) ([docs/issues/U02-A2-activation-pages-no-heading.md](../../../../docs/issues/U02-A2-activation-pages-no-heading.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — Note e: the `blocked_emailed_notification` write is inside
@@ -1879,7 +1879,7 @@ site-level account registered with the box unticked has the same
 Notifications tab as the journal-level control registered with it ticked,
 while the journal-level account registered with it unticked has every
 "Do not send me an email…" box under "Public Announcements" ticked.
-Issue report: [pkp-e2e#837](https://github.com/jardakotesovec/pkp-e2e/issues/837) ([docs/issues/U02-A3-site-register-email-optout-not-kept.md](../../../../docs/issues/U02-A3-site-register-email-optout-not-kept.md)).
+Issue report: [pkp-e2e#837](https://github.com/pkp/e2e/issues/837) ([docs/issues/U02-A3-site-register-email-optout-not-kept.md](../../../../docs/issues/U02-A3-site-register-email-optout-not-kept.md)).
 
 <a id="fn-a4"></a>
 **f-a4** — Note c: `assignRoleContent()` assigns `contexts` =
@@ -1909,7 +1909,7 @@ context with registration open and "Allow user self-registration" unticked
 on Reader and on Reviewer (OMP: External Reviewer) was listed the same
 way, name and no box, where the same block had offered "Reader" and the
 reviewer box before the two unticks.
-Issue report: [pkp-e2e#794](https://github.com/jardakotesovec/pkp-e2e/issues/794) ([docs/issues/U03-A4-closed-journal-listed-on-roles-tab.md](../../../../docs/issues/U03-A4-closed-journal-listed-on-roles-tab.md)), shared with spec U03 A4.
+Issue report: [pkp-e2e#794](https://github.com/pkp/e2e/issues/794) ([docs/issues/U03-A4-closed-journal-listed-on-roles-tab.md](../../../../docs/issues/U03-A4-closed-journal-listed-on-roles-tab.md)), shared with spec U03 A4.
 
 <a id="fn-a5"></a>
 **f-a5** — Note h: `{url page="login" source=$rolesProfileUrl}` with
@@ -1961,7 +1961,7 @@ from the new contact, while the two stranded accounts stayed refused until
 "Enable User" (note i), which answers the question left open above. A
 site-level registration with "Reader" under the seeded context, which has
 no support contact, sent its mail from the site's contact.
-Issue reports: [pkp-e2e#833](https://github.com/jardakotesovec/pkp-e2e/issues/833) ([docs/issues/U02-A6-register-no-support-contact-empty-page.md](../../../../docs/issues/U02-A6-register-no-support-contact-empty-page.md)), the missing sender; [pkp-e2e#834](https://github.com/jardakotesovec/pkp-e2e/issues/834) ([docs/issues/U02-A6-register-mail-down-says-email-sent.md](../../../../docs/issues/U02-A6-register-mail-down-says-email-sent.md)), the mail failure.
+Issue reports: [pkp-e2e#833](https://github.com/pkp/e2e/issues/833) ([docs/issues/U02-A6-register-no-support-contact-empty-page.md](../../../../docs/issues/U02-A6-register-no-support-contact-empty-page.md)), the missing sender; [pkp-e2e#834](https://github.com/pkp/e2e/issues/834) ([docs/issues/U02-A6-register-mail-down-says-email-sent.md](../../../../docs/issues/U02-A6-register-mail-down-says-email-sent.md)), the mail failure.
 
 <a id="fn-a7"></a>
 **f-a7** — Note c: `RegistrationForm::execute()` assigns
@@ -2006,7 +2006,7 @@ statement set and the box unticked, and
 `##user.register.form.missingContextConsent##` with "Reader" ticked under a
 press and its line unticked; OJS and OPS printed the sentences of note d in
 the same runs.
-Issue report: [pkp-e2e#835](https://github.com/jardakotesovec/pkp-e2e/issues/835) ([docs/issues/U02-OMP1-press-site-register-consent-raw-codes.md](../../../../docs/issues/U02-OMP1-press-site-register-consent-raw-codes.md)).
+Issue report: [pkp-e2e#835](https://github.com/pkp/e2e/issues/835) ([docs/issues/U02-OMP1-press-site-register-consent-raw-codes.md](../../../../docs/issues/U02-OMP1-press-site-register-consent-raw-codes.md)).
 
 <a id="fn-omp2"></a>
 **f-omp2** — `registrationFormContexts.tpl` renders a `.context_privacy`
@@ -2025,7 +2025,7 @@ Traced 2026-10-12 (files read at the tips): OMP's
 (OJS, OMP, OPS `main`, two runs each): as above, the OJS and OPS line
 going off-screen again when the role is unticked, and no line under a
 press whose statement was emptied.
-Issue report: [pkp-e2e#838](https://github.com/jardakotesovec/pkp-e2e/issues/838) ([docs/issues/U02-OMP2-press-site-register-consent-shown-early.md](../../../../docs/issues/U02-OMP2-press-site-register-consent-shown-early.md)).
+Issue report: [pkp-e2e#838](https://github.com/pkp/e2e/issues/838) ([docs/issues/U02-OMP2-press-site-register-consent-shown-early.md](../../../../docs/issues/U02-OMP2-press-site-register-consent-shown-early.md)).
 
 <a id="fn-ops1"></a>
 **f-ops1** — Note k: `userRegister.tpl` renders the
@@ -2053,7 +2053,7 @@ the manager's page reading "Reviewing interests --", the account's stored
 interests gone (*User profile*'s finding OPS3). The server's own Register
 page, seeded and scratch, showed no such question and no interests box,
 and every server's block offered "Reader" alone.
-Issue report: [pkp-e2e#839](https://github.com/jardakotesovec/pkp-e2e/issues/839) ([docs/issues/U02-OPS1-server-site-register-asks-reviewing-interests.md](../../../../docs/issues/U02-OPS1-server-site-register-asks-reviewing-interests.md)).
+Issue report: [pkp-e2e#839](https://github.com/pkp/e2e/issues/839) ([docs/issues/U02-OPS1-server-site-register-asks-reviewing-interests.md](../../../../docs/issues/U02-OPS1-server-site-register-asks-reviewing-interests.md)).
 
 ## Reference — entry points & surfaces
 

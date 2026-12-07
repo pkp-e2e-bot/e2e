@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced; the button has acted on an empty box since the URN plugin's first commit, [1b7d1d6262](https://github.com/pkp/ojs/commit/1b7d1d6262c87b6bf049ef4e04cac1d21b321a78) (2012-01-12), and writes "NaN" there since PRs `pkp/ojs#2519` and `pkp/omp#721` for issue `pkp/pkp-lib#5208` · [ce8a2617a0](https://github.com/pkp/ojs/commit/ce8a2617a0ba9f02b8129c431e2870ec75ce0e4e) · 2019-10-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a13)
+- **Tracked in** spec U44 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a13)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -37,7 +37,7 @@ plugin.
 - **Way round**: delete "NaN", type the suffix, then press the button.
   With a suffix typed the button works: "g1" becomes "g16", though that
   digit is itself wrong, because the button works it out from the suffix
-  alone ([the check-digit report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)).
+  alone ([the check-digit report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)).
 
 Low: the wrong value is in plain sight before it can be saved. Once the
 check-digit report's fix lands, the empty box would get one ordinary
@@ -102,7 +102,7 @@ suffix, so an empty box got the check digit of the prefix alone. "NaN"
 came with ce8a2617a0 (PRs `pkp/ojs#2519` and `pkp/omp#721`, for issue
 `pkp/pkp-lib#5208`), which moved the calculation into `getCheckNumber()`
 and made it drop the prefix. That change also brought the wrong check
-digit of [the check-digit report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md).
+digit of [the check-digit report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md).
 
 When the tab is saved, the plugin checks only that no other item uses
 the suffix (`PKPPubIdPlugin::verifyData()`), and `URNPubIdPlugin::constructPubId()` adds no digit
@@ -127,7 +127,7 @@ Reach:
 Grey the tab's "Add Check Number" while "URN Suffix" is empty, the rule
 the page's `FieldTextUrn` already follows, in both apps'
 `plugins/pubIds/urn/js/checkNumber.js`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/check-number-empty-urn-suffix-nan/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/check-number-empty-urn-suffix-nan/fix.diff),
 the same diff for each app root):
 
 ```diff
@@ -165,7 +165,7 @@ greyed the button only with the fix in.
   would stop firing.
 
 **What goes with it**:
-- [The check-digit report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)'s
+- [The check-digit report](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A6-urn-check-digit-from-suffix-only.md)'s
   fix changes this fault's symptom without fixing it: the empty box
   would get one ordinary-looking digit instead of "NaN". The two diffs
   touch different lines of the same file and apply together.
@@ -197,7 +197,7 @@ so the change and its review go to two repositories (OJS and OMP).
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/check-number-empty-urn-suffix-nan/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/check-number-empty-urn-suffix-nan/walk.js)
   (helpers from `urn-check-digit-from-suffix-only/lib.js`), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/check-number-empty-urn-suffix-nan/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

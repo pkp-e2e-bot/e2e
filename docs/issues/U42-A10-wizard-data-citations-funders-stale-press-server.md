@@ -10,7 +10,7 @@
   - 3.3: none (code; older form-by-form wizard)
 - **Introduced** `pkp/ui-library#746` for `pkp/pkp-lib#6278` · [1437a3de](https://github.com/pkp/ui-library/commit/1437a3decb02cc644b49c17b73ca36e210d95d6d) · 2026-02-12 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U42 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a10), spec U43 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U43-funding.md#a4)
+- **Tracked in** spec U42 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a10), spec U43 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U43-funding.md#a4)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -208,7 +208,7 @@ Reach:
 ## Proposed fix
 
 Give both subclasses the parent's `setup()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-tables-stale-press-server/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-tables-stale-press-server/fix.diff)):
 
 ```diff
  export default {
@@ -260,7 +260,7 @@ in two app repos, plus a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-tables-stale-press-server/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-tables-stale-press-server/walk.js)
   (helpers in `lib.js` beside it), on PKP's default test dataset freshly
   loaded:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/wizard-tables-stale-press-server/walk.js <mode>`.

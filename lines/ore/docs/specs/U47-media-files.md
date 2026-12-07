@@ -1695,7 +1695,7 @@ here to upload"`, with no visible element; the button is gone once a
 card is on the window. The text is that of Dropzone's default message
 (lib/pkp `form.dropzone.dictDefaultMessage`); the source of the hidden
 button was not traced further.
-Issue report: [pkp-e2e#491](https://github.com/jardakotesovec/pkp-e2e/issues/491) ([docs/issues/U47-A3-media-upload-window-hidden-drop-button.md](../../../../docs/issues/U47-A3-media-upload-window-hidden-drop-button.md)).
+Issue report: [pkp-e2e#491](https://github.com/pkp/e2e/issues/491) ([docs/issues/U47-A3-media-upload-window-hidden-drop-button.md](../../../../docs/issues/U47-A3-media-upload-window-hidden-drop-button.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note q28. The 101 MB request failed with a server error on
@@ -1705,7 +1705,7 @@ reading "POST Content-Length of 105906466 bytes exceeds the limit of
 `upload_max_filesize` (100 MB on the probe hosts); the card shows the
 client's failure to read the answer, not a message from
 `PKPTemporaryFilesController::uploadFile()` (note e).
-Issue report: [pkp-e2e#373](https://github.com/jardakotesovec/pkp-e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../../../../docs/issues/U09-A18-picture-over-request-limit-server-error.md)).
+Issue report: [pkp-e2e#373](https://github.com/pkp/e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../../../../docs/issues/U09-A18-picture-over-request-limit-server-error.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Test run 2026-09-25, OJS (scenario 3): after "figure-1.png"
@@ -1722,7 +1722,7 @@ file's own multilingual name object (`value: mediaFile.name`), so
 typing edits the list's copy in place, and "Yes" does not re-read the
 list. The window is the shared ui-library `MediaFileManager`, the same
 commit in the three apps; OMP and OPS were not driven for it.
-Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../../../../docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Test run 2026-09-25, OJS, OMP and OPS: the worker servers'
@@ -1745,7 +1745,7 @@ port (`docs/process/harness.md` "Server output"); a check reads the
 lines written since a mark with the kit's `serverLog(app)`, and the
 upload's request is the `POST …/publications/{id}/mediaFiles` line,
 the warning the "PHP Warning: foreach() …" line right before it.
-Issue report: [pkp-e2e#494](https://github.com/jardakotesovec/pkp-e2e/issues/494) ([docs/issues/U47-A6-media-jats-upload-server-log-warning.md](../../../../docs/issues/U47-A6-media-jats-upload-server-log-warning.md)).
+Issue report: [pkp-e2e#494](https://github.com/pkp/e2e/issues/494) ([docs/issues/U47-A6-media-jats-upload-server-log-warning.md](../../../../docs/issues/U47-A6-media-jats-upload-server-log-warning.md)).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — Note q29. `HtmlArticleGalleyPlugin`, the galley view: a
@@ -1776,7 +1776,7 @@ plugin takes (a "Notes" format holding notes.md) downloaded from the
 book page as notes.md (200 `text/markdown`, attachment) with the plugin
 on or off, for the same three. Ticked again, the HTML view page showed
 the file with its image.
-Issue report: [pkp-e2e#282](https://github.com/jardakotesovec/pkp-e2e/issues/282) (closed 2026-10-05, fixed by omp `8c807c919`).
+Issue report: [pkp-e2e#282](https://github.com/pkp/e2e/issues/282) (closed 2026-10-05, fixed by omp `8c807c919`).
 
 <a id="fn-f-omp2"></a>
 **f-omp2** — Test run 2026-09-25, OMP (scenario 8): the Funding
@@ -1796,7 +1796,7 @@ Coordinator's stages do not include Production (note b). The
 Copyeditor's and the Marketing and Sales Coordinator's link in
 Copyediting is the same address and was not pressed. The Author and every
 role with Production download normally (note q1).
-Issue report: [pkp-e2e#492](https://github.com/jardakotesovec/pkp-e2e/issues/492) ([docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md](../../../../docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)).
+Issue report: [pkp-e2e#492](https://github.com/pkp/e2e/issues/492) ([docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md](../../../../docs/issues/U47-OMP2-press-copyeditor-media-download-refused.md)).
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Notes a and n: the OPS side menu lists "Media" for

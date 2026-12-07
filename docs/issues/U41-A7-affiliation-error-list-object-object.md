@@ -10,7 +10,7 @@
   - 3.3: none (code; one "Affiliation" box per language)
 - **Introduced** `pkp/pkp-lib#10880` for `pkp/pkp-lib#7135` · [c680b5a27d](https://github.com/pkp/pkp-lib/commit/c680b5a27d86fd9e9f7d6a9603d1ae6a52eb088e) · 2025-02-03 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-08)
-- **Tracked in** spec U41 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a7)
+- **Tracked in** spec U41 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a7)
 - **Checked** 2026-10-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -229,7 +229,7 @@ Reach:
 Read the first message at any depth in `FormErrors.vue`, so the list
 works for every field whose errors are keyed by language, by entry, or
 both
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliation-error-list-object-object/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliation-error-list-object-object/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/components/Form/FormErrors.vue
@@ -315,7 +315,7 @@ check.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/affiliation-error-list-object-object/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/affiliation-error-list-object-object/walk.js)
   (helpers in `lib.js` beside it) records the save's answer, the foot's
   error box (its text, the screen-reader list's buttons, whether each
   is drawn, its aria snapshot) and the field's text. Its modes: `steps`
@@ -340,7 +340,7 @@ check.
 - A journal with one language: not walked on the dataset, which has
   two. `validate()` asks for the name in the submission's language
   whatever the journal's languages are (code), and
-  [i07b.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U41/I07b/i07b.js)
+  [i07b.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U41/I07b/i07b.js)
   (phase `l42`, a journal with English alone, `main`, 2026-10-07) saw
   the same refusal and the same button there.
 - Not walked for the second Steps: a submission that also holds a
@@ -351,7 +351,7 @@ check.
   apps. After the press the "Affiliations" field was in view and focus
   had not moved; `Form.vue`'s `showField()`, which every entry calls,
   only scrolls (code). The report of spec U59 A6
-  ([jump-to-next-error](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U59-A6-jump-to-next-error-stays-on-first-field.md))
+  ([jump-to-next-error](https://github.com/pkp/e2e/blob/main/docs/issues/U59-A6-jump-to-next-error-stays-on-first-field.md))
   describes the same for "Jump to next error".
 - The fix was tried on 2026-10-03, with `steps`, and with `nb` with the
   fix in and out. `FormErrors.vue` and `FieldAffiliations.vue` have no
@@ -360,7 +360,7 @@ check.
   `patch --dry-run` at today's tips.
 - A refused "Add Contributor" also leaves the contributor saved. That
   is another fault, spec U41
-  [A24](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a24),
+  [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a24),
   which the `add` and `wizard` walks did not look at.
 - Tips: OJS `main` a7f55c18f6 (lib/pkp 151e6e9d69), OMP `main`
   084a19cc65 and OPS `main` 3a40dc2773 (lib/pkp 63cf1497b4),

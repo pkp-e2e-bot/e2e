@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5342` for `pkp/pkp-lib#4844` · [8d4e08c4ae](https://github.com/pkp/pkp-lib/commit/8d4e08c4aeb07f2e9abd8259d51b3b67e72c2b97) · 2019-12-04 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U65 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a1)
+- **Tracked in** spec U65 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ Give `PKPStatsEditorialQueryBuilder` one helper for the range's end, the
 day after `dateEnd`, and compare every date-and-time column with `<`
 against it, as `countByDecisions()` already does; and have the monthly
 task pass the month's last day, as the page does
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/range-last-day-left-out-of-received/fix.diff),
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/range-last-day-left-out-of-received/fix.diff),
 against the app root; the same lib/pkp diff for the three apps):
 
 ```diff
@@ -233,7 +233,7 @@ unit test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/range-last-day-left-out-of-received/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/range-last-day-left-out-of-received/walk.js)
+  [`shared/playwright/checks/issues/range-last-day-left-out-of-received/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/range-last-day-left-out-of-received/walk.js)
   (helpers in `lib.js` beside it), steps 1–5 on an install freshly
   loaded from the default dataset, the three apps (3.5: with
   `PKP_E2E_LINE=stable-3_5_0` in front):

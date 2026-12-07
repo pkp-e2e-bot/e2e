@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced; present since at least [461a0e1d5](https://github.com/pkp/omp/commit/461a0e1d5897d48d05752673fa55c98d2e8a6b3a) (2015-10-21)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U73 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a20)
+- **Tracked in** spec U73 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a20)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -187,7 +187,7 @@ Refuse a zero price under "Direct Sales" in `ApprovedProofForm`, the
 form that writes both values. Bring the refused window back on the
 choice that was posted, with the typed price, as a refused "10.5"
 already comes back. The excerpt below shows the changed lines;
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/direct-sales-price-zero-gives-file-free/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/direct-sales-price-zero-gives-file-free/fix.diff)
 applies as it stands:
 
 ```diff
@@ -253,7 +253,7 @@ Tried on OMP `main`:
     Sales" price. No screen sends them, and a rule for the API is a
     change to its contract.
   - The fix in
-    [U73-A9-priced-file-no-payment-method-turns-readers-away.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U73-A9-priced-file-no-payment-method-turns-readers-away.md)
+    [U73-A9-priced-file-no-payment-method-turns-readers-away.md](https://github.com/pkp/e2e/blob/main/docs/issues/U73-A9-priced-file-no-payment-method-turns-readers-away.md)
     (pkp-e2e#799) adds its check right after the same line of
     `ApprovedProofForm`, so the two diffs are merged by hand when both
     are taken.
@@ -273,7 +273,7 @@ script, with no data or API change.
 ## Evidence
 
 - The kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/direct-sales-price-zero-gives-file-free/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/direct-sales-price-zero-gives-file-free/walk.js),
   with helpers in `lib.js` beside it. Run it on an install freshly
   loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/direct-sales-price-zero-gives-file-free/walk.js`

@@ -10,7 +10,7 @@
   - 3.3: none (code; no contributor types)
 - **Introduced** `pkp/pkp-lib#11765` for `pkp/pkp-lib#11378` · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-11 · jyhein (jyhein)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U41 [A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a20)
+- **Tracked in** spec U41 [A20](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a20)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -203,7 +203,7 @@ Proposed: null the left-out fields in the languages the validator
 accepts, by passing the submission to the method, and call it after the
 controller has swapped in the submission's own context, the one
 `validate()` uses
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-contributor-refused-hidden-fields/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-contributor-refused-hidden-fields/fix.diff)):
 
 ```diff
 -    protected function removeIrrelevantContributorTypeData(array &$params, Context $context): void
@@ -251,7 +251,7 @@ Small: one method and its two calls in one pkp-lib file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/add-contributor-refused-hidden-fields/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/add-contributor-refused-hidden-fields/walk.js)
   (helpers in `lib.js` beside it), run with pkp-e2e's probe kit on an
   install freshly loaded with the default dataset: `node bin/probe.js
   all …/walk.js`. `MODE=neighbour` runs the control (an Organization

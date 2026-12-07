@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10810` for `pkp/pkp-lib#10669` · [958592a159](https://github.com/pkp/pkp-lib/commit/958592a15966ca41ce8b02cfe655b74d7f554241) · 2025-05-30 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U22 [A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U22-my-submissions.md#a8)
+- **Tracked in** spec U22 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U22-my-submissions.md#a8)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -191,7 +191,7 @@ Reach:
 
 Encode the record before the delete, in
 `PKPSubmissionController::delete()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-submission-delete-server-error/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-submission-delete-server-error/fix.diff)).
 `response()->json()` encodes its data when the response is built, so
 building the response first freezes the record as it was:
 
@@ -237,7 +237,7 @@ Small: a reorder in one method, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/api-submission-delete-server-error/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/api-submission-delete-server-error/walk.js)
   (helpers in `lib.js` beside it) takes steps 1-7 on an install reset to
   the default dataset, and reads the `submissions` and `publications`
   rows before and after each delete.

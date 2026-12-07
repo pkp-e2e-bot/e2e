@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** OMP [fdc1618f05](https://github.com/pkp/omp/commit/fdc1618f05329957f3d9af4f73e98a93e96b6f0b) (2016-10-13) let the category path accept more characters and kept the old message; OMP [a746a8c2d1](https://github.com/pkp/omp/commit/a746a8c2d1f08256006a9286e9ab4e95fde89417) for `pkp/pkp-lib#1334` (2017-02-15) gave the series path the same check and a message in the same words · Alec Smecher (asmecher). OJS and OPS have the category check through pkp-lib: [e10eb21dfc](https://github.com/pkp/pkp-lib/commit/e10eb21dfc034e42233ef5b050106a7954c0519d) for `pkp/pkp-lib#4158` (2018) moved it there, and [198595800a](https://github.com/pkp/pkp-lib/commit/198595800a0bd40db5db4d41d1a7b34556894719) for `pkp/pkp-lib#10404` (2025, `main` only) moved it into the category repository unchanged
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#omp2) · spec U16 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a9)
+- **Tracked in** spec U17 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp2) · spec U16 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -120,7 +120,7 @@ message worded like the category's.
 The pattern's acceptance of "/" is a separate fault, which this report
 leaves alone: a category whose path holds "/" has no reachable page
 (spec U16
-[A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a8)),
+[A8](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a8)),
 and a series page reads only the part of the path before a "/"
 (`CatalogHandler::series()` takes `$args[0]`, read in the code).
 
@@ -170,9 +170,9 @@ Naming the letter ranges tells a manager who typed "é" why it was
 refused, which "alphanumeric characters" would not.
 
 The diffs, one per app root (the pkp-lib hunk is the same in each):
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/fix-ops.diff).
 Tried on `main` in all three apps: steps 4 and 7 showed the new
 sentences, with the window open and nothing saved, and steps 5 and 8
 saved as before. A path already in use was still refused with "The
@@ -219,7 +219,7 @@ and OMP), with no code change and no data repair.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/path-message-only-letters-and-numbers/walk.js)
   takes the Steps and records, for each "Save", the answer, whether the
   window stays open, the messages under "Path" and in the window, the
   notices at the top right, and the lists afterwards.

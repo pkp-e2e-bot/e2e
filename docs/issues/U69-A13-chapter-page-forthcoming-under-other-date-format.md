@@ -10,7 +10,7 @@
   - 3.3: none (code; no chapter pages)
 - **Introduced** `pkp/omp#1012` for `pkp/pkp-lib#7132` · [bd5eb048df](https://github.com/pkp/omp/commit/bd5eb048df2bca32ea40e7fec7848b653c99afad) · 2021-11-08 · marsilius (nongenti)
 - **Upstream** `pkp/pkp-lib#13774` (open), the team's copy of this issue (2026-11-10). Earlier: `pkp/pkp-lib#10169` (closed), covering the book's page only: its fix left the chapter page as it was
-- **Tracked in** spec U69 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a13)
+- **Tracked in** spec U69 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a13)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -162,7 +162,7 @@ Reach:
 
 Recommended: compare the dates as "Y-m-d" in `chapter.tpl`, with the
 line `pkp/pkp-lib#10169` gave the book's page
-([fix-a13.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/fix-a13.diff)):
+([fix-a13.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/fix-a13.diff)):
 
 ```diff
 -							{if $publication->getData('datePublished')|date_format:$dateFormatShort > $smarty.now|date_format:$dateFormatShort}
@@ -200,7 +200,7 @@ Small: one line in one template, copied from the book's page.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/walk.js)
   takes these Steps on OMP on an install freshly loaded from the default
   dataset, beside those of two other reports about the chapter page:
   `PHASES=a13 PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/chapter-page-dates-and-preview-notice/walk.js`.

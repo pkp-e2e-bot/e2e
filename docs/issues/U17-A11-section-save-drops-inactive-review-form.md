@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** not traced to a PR; [b27ab37bd1](https://github.com/pkp/ojs/commit/b27ab37bd17a682e9865fd498a19f02a0fafeeaa) · 2008-06-19 · Alec Smecher (asmecher), which added the section's "Review Form" list
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U17 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a11)
+- **Tracked in** spec U17 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a11)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
   after it is active again (seen on screen).
 - A reviewer's "Edit" window (`EditReviewForm`) drops an inactive form
   from a review request the same way, through its own list and save:
-  [pkp-e2e#911](https://github.com/jardakotesovec/pkp-e2e/issues/911),
+  [pkp-e2e#911](https://github.com/pkp/e2e/issues/911),
   a separate fix in pkp-lib.
 - A press's series and a preprint server's sections have no "Review
   Form" field (OMP's `section.json` carries `reviewFormId`, but no
@@ -167,7 +167,7 @@ section keeps the form it has until a manager changes it.
 In `SectionForm::fetch()`, add the section's current form to the list
 when it is not active, so the window shows it chosen and "Save" posts it
 back. The proposal is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-save-drops-inactive-review-form/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-save-drops-inactive-review-form/fix.diff):
 
 ```diff
          while ($reviewForm = $reviewForms->next()) {
@@ -230,7 +230,7 @@ with no schema or API change and no data to repair, and one test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/section-save-drops-inactive-review-form/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/section-save-drops-inactive-review-form/walk.js),
   with its helpers in `lib.js` beside it. It takes the Steps through the
   screens on PKP's default test dataset; `MODE=one` takes them without
   form B, and `MODE=nb` runs the neighbour check alone. Run it with

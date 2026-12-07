@@ -2648,7 +2648,7 @@ role does not have access to this operation." and the header "Close". On a
 round with revisions requested the manager's file in "Revisions Uploaded" was
 refused the same way, so `SubmissionFileRequestedRevisionRequiredPolicy` does
 not open another's file to the Author.
-Issue report: [pkp-e2e#528](https://github.com/jardakotesovec/pkp-e2e/issues/528) ([docs/issues/U36-A2-author-update-file-details-offered-then-refused.md](../issues/U36-A2-author-update-file-details-offered-then-refused.md)). The refusal while revisions are requested: [pkp-e2e#527](https://github.com/jardakotesovec/pkp-e2e/issues/527) ([docs/issues/U36-A2-author-refused-on-editors-revision-file.md](../issues/U36-A2-author-refused-on-editors-revision-file.md)).
+Issue report: [pkp-e2e#528](https://github.com/pkp/e2e/issues/528) ([docs/issues/U36-A2-author-update-file-details-offered-then-refused.md](../issues/U36-A2-author-update-file-details-offered-then-refused.md)). The refusal while revisions are requested: [pkp-e2e#527](https://github.com/pkp/e2e/issues/527) ([docs/issues/U36-A2-author-refused-on-editors-revision-file.md](../issues/U36-A2-author-refused-on-editors-revision-file.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — Note e; `FileManagerConfigurations` grants `FILE_SEE_NOTES` to
@@ -2659,7 +2659,7 @@ not have access to this operation.", which the tab never shows. Their notes
 posted with "Note posted.". Live-probed 2026-10-02 (OJS and OMP, `main` and 3.5;
 the Copyeditor on "Copyedited Files"): at each opening two browser alerts,
 the refusal's text and then "undefined" (A27), before "Loading".
-Issue report: [pkp-e2e#531](https://github.com/jardakotesovec/pkp-e2e/issues/531) ([docs/issues/U36-A3-assistant-file-history-keeps-loading.md](../issues/U36-A3-assistant-file-history-keeps-loading.md)).
+Issue report: [pkp-e2e#531](https://github.com/pkp/e2e/issues/531) ([docs/issues/U36-A3-assistant-file-history-keeps-loading.md](../issues/U36-A3-assistant-file-history-keeps-loading.md)).
 
 <a id="fn-a4"></a>
 **f-a4** — Note v. Live-probed 2026-09-23 (d3; all three apps; Journal
@@ -2673,13 +2673,13 @@ same single row, and after it the box was hidden behind "Search", still
 ticked. `eventLogGridFilter.tpl`'s form lacks the `filter` class the grid's
 script looks for, so the reload never reopens it (the gap the Roles
 configuration A9 report, pkp-e2e#442, names and its fix leaves out).
-Issue report: [pkp-e2e#532](https://github.com/jardakotesovec/pkp-e2e/issues/532) ([docs/issues/U36-A4-history-prior-versions-box-changes-nothing.md](../issues/U36-A4-history-prior-versions-box-changes-nothing.md)).
+Issue report: [pkp-e2e#532](https://github.com/pkp/e2e/issues/532) ([docs/issues/U36-A4-history-prior-versions-box-changes-nothing.md](../issues/U36-A4-history-prior-versions-box-changes-nothing.md)).
 
 <a id="fn-a5"></a>
 **f-a5** — Note o: `fileUploadForm.tpl` prints `{$revisedFileName}` under
 `submission.submit.currentFile`; no PHP in lib/pkp or the three apps assigns
 it (grep, 2026-09-23). Live-probed 2026-09-23: note d4.
-Issue report: [pkp-e2e#533](https://github.com/jardakotesovec/pkp-e2e/issues/533) ([docs/issues/U36-A5-galley-change-file-names-no-current-file.md](../issues/U36-A5-galley-change-file-names-no-current-file.md)).
+Issue report: [pkp-e2e#533](https://github.com/pkp/e2e/issues/533) ([docs/issues/U36-A5-galley-change-file-names-no-current-file.md](../issues/U36-A5-galley-change-file-names-no-current-file.md)).
 
 <a id="fn-a6"></a>
 **f-a6** — Production-stage claim check, 2026-09-19 (K2, OJS and OMP): the
@@ -2706,7 +2706,7 @@ the refusal, the list still "No Items"); after "Accept Submission" the same
 "Upload" opened the three-step wizard and the file completed into "Revisions
 Uploaded" (a stored row in file stage 15 uploaded by the Author), listed in
 the editor's view of the round too, while "Upload revisions" stayed absent.
-Issue report: [pkp-e2e#534](https://github.com/jardakotesovec/pkp-e2e/issues/534) ([docs/issues/U36-A7-author-revisions-upload-offered-then-refused.md](../issues/U36-A7-author-revisions-upload-offered-then-refused.md)).
+Issue report: [pkp-e2e#534](https://github.com/pkp/e2e/issues/534) ([docs/issues/U36-A7-author-revisions-upload-offered-then-refused.md](../issues/U36-A7-author-revisions-upload-offered-then-refused.md)).
 
 <a id="fn-a8"></a>
 **f-a8** — Note o. Live-probed 2026-09-23 (OJS and OMP): one list's revise
@@ -2718,24 +2718,24 @@ options read "article.pdf", "article.pdf", "close-step1.pdf",
 snapshot of step 1 before a component was chosen held two unnamed comboboxes,
 "Drag and drop a file here to begin upload", the button "Upload File" and the
 button "Choose File", while the screenshot showed no box.
-Issue report: [pkp-e2e#536](https://github.com/jardakotesovec/pkp-e2e/issues/536) ([docs/issues/U36-A9-upload-window-hidden-box-read-by-screen-reader.md](../issues/U36-A9-upload-window-hidden-box-read-by-screen-reader.md)). The unnamed drop-downs: [pkp-e2e#535](https://github.com/jardakotesovec/pkp-e2e/issues/535) ([docs/issues/U36-A9-upload-window-drop-downs-unnamed.md](../issues/U36-A9-upload-window-drop-downs-unnamed.md)).
+Issue report: [pkp-e2e#536](https://github.com/pkp/e2e/issues/536) ([docs/issues/U36-A9-upload-window-hidden-box-read-by-screen-reader.md](../issues/U36-A9-upload-window-hidden-box-read-by-screen-reader.md)). The unnamed drop-downs: [pkp-e2e#535](https://github.com/pkp/e2e/issues/535) ([docs/issues/U36-A9-upload-window-drop-downs-unnamed.md](../issues/U36-A9-upload-window-drop-downs-unnamed.md)).
 
 <a id="fn-a10"></a>
 **f-a10** — Note v (`NewNoteForm` has no check on the text). Live-probed
 2026-09-23 (d14; all three apps): an empty note row "Mira Manager 2026-09-23
 11:57 AM · Delete", "Note posted.", and a "Posted new note." row in "History".
-Issue report: [pkp-e2e#521](https://github.com/jardakotesovec/pkp-e2e/issues/521) ([docs/issues/U36-A10-add-note-empty-box-posts-empty-note.md](../issues/U36-A10-add-note-empty-box-posts-empty-note.md)).
+Issue report: [pkp-e2e#521](https://github.com/pkp/e2e/issues/521) ([docs/issues/U36-A10-add-note-empty-box-posts-empty-note.md](../issues/U36-A10-add-note-empty-box-posts-empty-note.md)).
 
 <a id="fn-a11"></a>
 **f-a11** — Note k. Live-probed 2026-09-23 (OJS and OMP): "Other" › "Save"
 with no radio chosen showed the message with the panel still open; the save, a
 POST to `…/api/v1/submissions/{id}/files/{fileId}?stageId=1` with a PUT
 override, answered 500.
-Issue report: [pkp-e2e#522](https://github.com/jardakotesovec/pkp-e2e/issues/522) ([docs/issues/U36-A11-wizard-file-edit-save-no-component-server-error.md](../issues/U36-A11-wizard-file-edit-save-no-component-server-error.md)).
+Issue report: [pkp-e2e#522](https://github.com/pkp/e2e/issues/522) ([docs/issues/U36-A11-wizard-file-edit-save-no-component-server-error.md](../issues/U36-A11-wizard-file-edit-save-no-component-server-error.md)).
 
 <a id="fn-a12"></a>
 **f-a12** — Note h (`Str::kebab()`). Live-probed 2026-09-23: note d19.
-Issue report: [pkp-e2e#523](https://github.com/jardakotesovec/pkp-e2e/issues/523) ([docs/issues/U36-A12-download-all-files-zip-name-two-hyphens.md](../issues/U36-A12-download-all-files-zip-name-two-hyphens.md)).
+Issue report: [pkp-e2e#523](https://github.com/pkp/e2e/issues/523) ([docs/issues/U36-A12-download-all-files-zip-name-two-hyphens.md](../issues/U36-A12-download-all-files-zip-name-two-hyphens.md)).
 
 <a id="fn-a13"></a>
 **f-a13** — Note g (`source_submission_file_id` `ON DELETE CASCADE`).
@@ -2766,7 +2766,7 @@ The reviewer's leftovers showed in "Reviewer Files" with an empty
 "Component", the row offering "Edit" and "Delete" before the review was
 submitted, and, once it was, among the files of the editor's "Read Review"
 window under "Reviewer Files" with an empty "Type".
-Issue report: [pkp-e2e#524](https://github.com/jardakotesovec/pkp-e2e/issues/524) ([docs/issues/U36-A14-change-file-keeps-first-upload.md](../issues/U36-A14-change-file-keeps-first-upload.md)).
+Issue report: [pkp-e2e#524](https://github.com/pkp/e2e/issues/524) ([docs/issues/U36-A14-change-file-keeps-first-upload.md](../issues/U36-A14-change-file-keeps-first-upload.md)).
 
 <a id="fn-a15"></a>
 **f-a15** — Note n. Live-probed 2026-09-23 (OJS twice, OMP once): "2. Review
@@ -2774,7 +2774,7 @@ Details" pressed on "3. Confirm" reopened step 2 with the name box, its button
 reading "Complete"; pressing it posted `save-metadata` with the new name and
 showed "File Added" in the window, still open; the list then read "Back at
 step two.pdf".
-Issue report: [pkp-e2e#525](https://github.com/jardakotesovec/pkp-e2e/issues/525) ([docs/issues/U36-A15-upload-wizard-reopened-step-complete-does-not-close.md](../issues/U36-A15-upload-wizard-reopened-step-complete-does-not-close.md)).
+Issue report: [pkp-e2e#525](https://github.com/pkp/e2e/issues/525) ([docs/issues/U36-A15-upload-wizard-reopened-step-complete-does-not-close.md](../issues/U36-A15-upload-wizard-reopened-step-complete-does-not-close.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — Notes l and p. Live-probed 2026-09-23 (d4; OJS and OPS, two runs):
@@ -2806,14 +2806,14 @@ s; "Edit" showed the refusal; `delete-file?…&stageId=4` answered
 `status:false` "The current role does not have access to this operation.", the
 dialog still spinning after 13 s and "notes.md" still in "Submission Files"
 (twice per app).
-Issue report: [pkp-e2e#526](https://github.com/jardakotesovec/pkp-e2e/issues/526) ([docs/issues/U36-A19-select-files-other-stage-row-actions-refused.md](../issues/U36-A19-select-files-other-stage-row-actions-refused.md)).
+Issue report: [pkp-e2e#526](https://github.com/pkp/e2e/issues/526) ([docs/issues/U36-A19-select-files-other-stage-row-actions-refused.md](../issues/U36-A19-select-files-other-stage-row-actions-refused.md)).
 
 <a id="fn-a20"></a>
 **f-a20** — Note x. Live-probed 2026-09-23 (OJS and OMP): the reviewer's grid
 sent `search=notes` and `search=zzzz` and answered both rows each time; the
 same searches in the editor's reviewer "Edit" window answered one row and
 none.
-Issue report: [pkp-e2e#529](https://github.com/jardakotesovec/pkp-e2e/issues/529) ([docs/issues/U36-A20-reviewer-review-files-search-keeps-every-file.md](../issues/U36-A20-reviewer-review-files-search-keeps-every-file.md)).
+Issue report: [pkp-e2e#529](https://github.com/pkp/e2e/issues/529) ([docs/issues/U36-A20-reviewer-review-files-search-keeps-every-file.md](../issues/U36-A20-reviewer-review-files-search-keeps-every-file.md)).
 
 <a id="fn-a21"></a>
 **f-a21** — Note k. Live-probed 2026-09-23 (OJS and OMP; probe servers with
@@ -2822,8 +2822,8 @@ POST to `…/api/v1/submissions/{id}/files` answered 500, the server log reading
 "POST Content-Length of 104857994 bytes exceeds the limit of 104857600 bytes":
 the form fields push the request past the limit the panel's size check
 compares against.
-Issue report: [pkp-e2e#373](https://github.com/jardakotesovec/pkp-e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../issues/U09-A18-picture-over-request-limit-server-error.md)), the server error.
-Issue report: [pkp-e2e#495](https://github.com/jardakotesovec/pkp-e2e/issues/495) ([docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md](../issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md)), the file passing the size check.
+Issue report: [pkp-e2e#373](https://github.com/pkp/e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../issues/U09-A18-picture-over-request-limit-server-error.md)), the server error.
+Issue report: [pkp-e2e#495](https://github.com/pkp/e2e/issues/495) ([docs/issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md](../issues/U36-A21-exact-limit-file-passes-size-check-then-refused.md)), the file passing the size check.
 
 <a id="fn-a22"></a>
 **f-a22** — Note y: `add()` logs `submission.event.fileRevised` on the
@@ -2855,7 +2855,7 @@ reset OJS the same day; with
 lib/pkp at `1ad4a14bb2`, before the change, on a reset database, the same
 steps restored fileId 1 "article.pdf". Kept check
 `shared/playwright/checks/sync/pkp-lib-13288/cancel-picks.js` (`MODE=s1`,
-`MODE=s1g` for a galley). Issue report: [pkp-e2e#1161](https://github.com/jardakotesovec/pkp-e2e/issues/1161) ([docs/issues/2026-09-27-pkp-lib-13288.md](../issues/2026-09-27-pkp-lib-13288.md)).
+`MODE=s1g` for a galley). Issue report: [pkp-e2e#1161](https://github.com/pkp/e2e/issues/1161) ([docs/issues/2026-09-27-pkp-lib-13288.md](../issues/2026-09-27-pkp-lib-13288.md)).
 
 <a id="fn-a24"></a>
 **f-a24** — Introduced by pkp/pkp-lib#13288 (issue #13286, merge
@@ -2879,7 +2879,7 @@ window staying open) held on a freshly reset OJS the same day and left
 database, both cancels answered `status:true` and restored "article.pdf".
 Not driven on a galley or on a preprint server. Kept check
 `shared/playwright/checks/sync/pkp-lib-13288/cancel-picks.js` (`MODE=s2`).
-Issue report: [pkp-e2e#1162](https://github.com/jardakotesovec/pkp-e2e/issues/1162) ([docs/issues/2026-09-27-pkp-lib-13288-two-windows-cancel-fails.md](../issues/2026-09-27-pkp-lib-13288-two-windows-cancel-fails.md)).
+Issue report: [pkp-e2e#1162](https://github.com/pkp/e2e/issues/1162) ([docs/issues/2026-09-27-pkp-lib-13288-two-windows-cancel-fails.md](../issues/2026-09-27-pkp-lib-13288-two-windows-cancel-fails.md)).
 
 <a id="fn-a25"></a>
 **f-a25** — Note k. The row's "Cancel upload" (`FileUploader.vue`
@@ -2906,7 +2906,7 @@ byte. Live-probed 2026-10-09 (note d22; OJS and OMP, two runs each): the
 unthrottled press held on OMP too and for a 1.9 MiB file, pressed with its
 bar at 0 (OJS 2 of 2, OMP 2 of 2), so a file can be kept before its bar
 moves.
-Issue report: [pkp-e2e#530](https://github.com/jardakotesovec/pkp-e2e/issues/530) ([docs/issues/U36-A25-cancel-upload-after-sent-keeps-file.md](../issues/U36-A25-cancel-upload-after-sent-keeps-file.md)).
+Issue report: [pkp-e2e#530](https://github.com/pkp/e2e/issues/530) ([docs/issues/U36-A25-cancel-upload-after-sent-keeps-file.md](../issues/U36-A25-cancel-upload-after-sent-keeps-file.md)).
 
 <a id="fn-a26"></a>
 **f-a26** — Note o. `fileUploadContainer.tpl` gives the browse button
@@ -2923,7 +2923,7 @@ the component list, "1. Upload File" and "Close"; both elements read
 windows were read in the code only. Fix tried on `main`, all three apps:
 without the button's `tabindex`, Tab stopped on "Upload File" and Enter
 opened one picker.
-Issue report: [pkp-e2e#265](https://github.com/jardakotesovec/pkp-e2e/issues/265) ([docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md](../issues/U63-A6-upload-file-out-of-keyboard-reach.md)).
+Issue report: [pkp-e2e#265](https://github.com/pkp/e2e/issues/265) ([docs/issues/U63-A6-upload-file-out-of-keyboard-reach.md](../issues/U63-A6-upload-file-out-of-keyboard-reach.md)).
 
 <a id="fn-a27"></a>
 **f-a27** — Notes e and w. `UrlInDivHandler.handleLoadedContent_`:
@@ -2935,7 +2935,7 @@ the editor's "More Information" on another stage's file in "Upload/Select
 Files" (A19's walk), each time the refusal's alert and then "undefined".
 The same two alerts follow every refused load of this kind in the code;
 only these two were driven.
-Issue report: [pkp-e2e#1001](https://github.com/jardakotesovec/pkp-e2e/issues/1001) ([docs/issues/U36-A27-refused-history-second-alert-undefined.md](../issues/U36-A27-refused-history-second-alert-undefined.md)).
+Issue report: [pkp-e2e#1001](https://github.com/pkp/e2e/issues/1001) ([docs/issues/U36-A27-refused-history-second-alert-undefined.md](../issues/U36-A27-refused-history-second-alert-undefined.md)).
 
 <a id="fn-a28"></a>
 **f-a28** — Notes k and d22. `SubmissionFilesListPanel.vue` `remove()` and
@@ -2950,7 +2950,7 @@ d22; the refusals answered 401 (the file removed in another tab) and 403 (the
 session ended), with no response of 500 or more and no page error. 3.5 was not
 driven. The fix proposed for A25 adds the mixin to the panel and not to the
 row; whether the "Remove" window then closes was not tried.
-Issue report: [pkp-e2e#1004](https://github.com/jardakotesovec/pkp-e2e/issues/1004) ([docs/issues/U36-A28-wizard-refused-file-remove-hangs.md](../issues/U36-A28-wizard-refused-file-remove-hangs.md)).
+Issue report: [pkp-e2e#1004](https://github.com/pkp/e2e/issues/1004) ([docs/issues/U36-A28-wizard-refused-file-remove-hangs.md](../issues/U36-A28-wizard-refused-file-remove-hangs.md)).
 
 <a id="fn-a29"></a>
 **f-a29** — Notes k and d22. `FileUploader.vue` shows `status` in a
@@ -2962,7 +2962,7 @@ runs when a row is removed too, which is what the status then reads.
 Live-probed 2026-10-09 (OJS and OMP `main`, two runs each): note d22.
 A screen reader was not run: the texts are the status element's, which is
 what a reader is given. 3.5 was not driven.
-Issue report: [pkp-e2e#1005](https://github.com/jardakotesovec/pkp-e2e/issues/1005) ([docs/issues/U36-A29-wizard-upload-status-reads-complete.md](../issues/U36-A29-wizard-upload-status-reads-complete.md)).
+Issue report: [pkp-e2e#1005](https://github.com/pkp/e2e/issues/1005) ([docs/issues/U36-A29-wizard-upload-status-reads-complete.md](../issues/U36-A29-wizard-upload-status-reads-complete.md)).
 
 <a id="fn-a30"></a>
 **f-a30** — Notes t and d11. pkp/pkp-lib#12584 (lib/pkp `de26641811`,
@@ -2986,7 +2986,7 @@ changed name and "Close" behaved as in the list's window on each line; the forma
 both lines. OPS preprint 1's workflow showed no "Submission Files". Kept
 check `shared/playwright/checks/U36/H15/h15.js` (`PHASE=edit`,
 `PHASE=formats`).
-Issue report: [pkp-e2e#1003](https://github.com/jardakotesovec/pkp-e2e/issues/1003) ([docs/issues/U36-A30-edit-a-file-close-drops-name-unasked.md](../issues/U36-A30-edit-a-file-close-drops-name-unasked.md)).
+Issue report: [pkp-e2e#1003](https://github.com/pkp/e2e/issues/1003) ([docs/issues/U36-A30-edit-a-file-close-drops-name-unasked.md](../issues/U36-A30-edit-a-file-close-drops-name-unasked.md)).
 
 <a id="fn-ops1"></a>
 **f-ops1** — Note a (the OPS workflow and wizard configs). Live-probed

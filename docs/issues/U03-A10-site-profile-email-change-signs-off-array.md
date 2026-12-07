@@ -10,7 +10,7 @@
   - 3.3: none (code; no email-change message)
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U03 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a10)
+- **Tracked in** spec U03 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a10)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -163,7 +163,7 @@ Read the site's contact name in the message's language, as
 `$locale` there is the language the method already picks the template's
 subject and body in, and `getLocalizedData()` falls back to another
 language when that one is empty. The whole change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-profile-email-change-signs-off-array/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-profile-email-change-signs-off-array/fix.diff)
 (pkp-lib only). It was tried on the three apps: the site-wide request's
 message closed "Kind regards, Open Journal Systems" ("Open Monograph
 Press", "Open Preprint Systems"), and a journal's request still closed
@@ -211,9 +211,9 @@ Small: one line, and a unit test.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-profile-email-change-signs-off-array/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-profile-email-change-signs-off-array/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-profile-email-change-signs-off-array/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-profile-email-change-signs-off-array/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/site-profile-email-change-signs-off-array/walk.js`.
   It records the Contact tab after the save, and the message's sender,

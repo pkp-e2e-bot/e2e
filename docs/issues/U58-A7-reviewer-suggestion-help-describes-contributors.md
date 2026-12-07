@@ -10,7 +10,7 @@
   - 3.3: none (code; feature absent)
 - **Introduced** `pkp/pkp-lib#10497` for `pkp/pkp-lib#4787` · [08d4cf9c89](https://github.com/pkp/pkp-lib/commit/08d4cf9c89dbf559f3a3becb5af86f13d48fb849) · 2025-02-26 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U58 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a7)
+- **Tracked in** spec U58 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a7)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Reach:
 Rewrite the English string so its second sentence is about suggesting
 reviewers, in the shape of the sibling helps (the "Details" and "For the
 Editors" helps name what the step asks of the author)
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-help-describes-contributors/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-help-describes-contributors/fix.diff);
 its paths start at the app root, so `git apply -p3` in a pkp-lib clone):
 
 ```diff
@@ -175,8 +175,8 @@ Small: one English string in pkp-lib.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-help-describes-contributors/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-help-describes-contributors/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-help-describes-contributors/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-help-describes-contributors/lib.js),
   on an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/reviewer-suggestion-help-describes-contributors/walk.js`.
   With `WALK_MODE=nb` it reads every other box's label and help in

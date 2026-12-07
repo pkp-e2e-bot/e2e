@@ -10,7 +10,7 @@
   - 3.3: none (code; the same free-text box)
 - **Introduced** PR `pkp/ui-library#629`, with the companion PR `pkp/pkp-lib#11427` (no issue linked) · [01208ab2](https://github.com/pkp/ui-library/commit/01208ab2d902a5275913f4f527e33017a174e661) · 2025-06-25 · GaziYucel (GaziYucel)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U42 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a14)
+- **Tracked in** spec U42 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a14)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -127,9 +127,9 @@ name. The column names are `<th scope="col">` cells (`TableColumn.vue`),
 which give a cell its header in table reading but never name a control.
 
 The ids repeat for the reason
-[U41-A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U41-A10-name-boxes-labels-run-together.md)
+[U41-A10](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A10-name-boxes-labels-run-together.md)
 and
-[U06-A8](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A8-invitation-role-rows-unnamed.md)
+[U06-A8](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A8-invitation-role-rows-unnamed.md)
 found for other fields: `FieldBase.compileId()` builds an id from
 `[formId, name, type]`, and the boxes get no `formId`, so every row's
 given name box is `-givenName-control`. A label added without a per-row
@@ -153,7 +153,7 @@ Reach:
 Recommended (a proposal; the team decides): give each box the visible
 label of its column and a per-row `formId`, as the U41-A10 fix does for
 `FieldAffiliations` and the U06-A8 fix for the invitation's role rows
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/citation-author-boxes-unnamed/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/citation-author-boxes-unnamed/fix.diff),
 in `lib/ui-library`):
 
 ```diff
@@ -210,7 +210,7 @@ change.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/citation-author-boxes-unnamed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/citation-author-boxes-unnamed/walk.js)
   (helpers in `../citation-author-row-kept-after-close/lib.js` and
   `../name-boxes-labels-run-together/lib.js`). It takes the Steps as
   `dbarnes` on PKP's default dataset (pkp/datasets 566bb1f, 2026-10-03)

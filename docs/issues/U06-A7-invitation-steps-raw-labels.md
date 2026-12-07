@@ -10,7 +10,7 @@
   - 3.3: none (code; no role invitation pages)
 - **Introduced** `pkp/ui-library#362` for `pkp/pkp-lib#9658` · [88070798](https://github.com/pkp/ui-library/commit/88070798fdf145ca1313acc1d5b4354e385a8942) · 2024-06-13 · Ipula Indeewara (ipula); the acceptance page copied it in `pkp/ui-library#358` · [6940ab2b](https://github.com/pkp/ui-library/commit/6940ab2b96774c406178b25c94961091d86d506d) · 2024-06-27
 - **Upstream** `pkp/pkp-lib#12874` (its pull requests, merged 2026-10-27, gave the list of steps its name, the other half of this report; the button's text is untouched)
-- **Tracked in** spec U06 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
+- **Tracked in** spec U06 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
 - **Checked** 2026-10-10, at the heads of the pull requests of pkp/pkp-lib#12874 (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -106,7 +106,7 @@ The button is drawn only when the list collapses. On the multi-step
 manager's page that is when a width check finds the steps do not fit a
 narrow window. On the one-step acceptance page it always happens, which
 is a separate fault
-([its report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U06-A7-accept-page-hidden-steps-button.md)).
+([its report](https://github.com/pkp/e2e/blob/main/docs/issues/U06-A7-accept-page-hidden-steps-button.md)).
 Its text sits in a screen-reader-only span inside a block marked
 `aria-hidden`, so it is not in the accessibility tree; whether a screen
 reader reads it when the button takes focus was not checked with a
@@ -118,7 +118,7 @@ Reach: the two invitation pages, on every application.
 
 Pass the existing "Show all steps" text to the button. The diff is
 against the application's root
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-steps-raw-labels/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-steps-raw-labels/fix.diff)):
 
 ```diff
  # lib/ui-library/src/pages/userInvitation/UserInvitationPage.vue
@@ -147,7 +147,7 @@ Small: one line in each of two pages of one repository, then a
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/invitation-steps-raw-labels/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-steps-raw-labels/walk.js)
+  [`shared/playwright/checks/issues/invitation-steps-raw-labels/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-steps-raw-labels/walk.js)
   takes steps 1 to 5 and also reads both lists' names:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/invitation-steps-raw-labels/walk.js`
 - Walked on `main`, OJS, OMP and OPS, on PostgreSQL, on 2026-10-10, at

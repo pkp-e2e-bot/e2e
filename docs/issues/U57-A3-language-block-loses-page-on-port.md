@@ -10,7 +10,7 @@
   - 3.3: none (code; the same)
 - **Introduced** `pkp/ojs#4869`, `pkp/omp#1982`, `pkp/ops#973` (with `pkp/pkp-lib#11370`) for `pkp/pkp-lib#11339` · [5ba4d5090a](https://github.com/pkp/ojs/commit/5ba4d5090ac634bb6ada5144271c02687d232c47) · 2025-04-29 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U57 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U57-languages-and-locales.md#a3)
+- **Tracked in** spec U57 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -178,9 +178,9 @@ A proposal. Give the block the address the router builds its own
 addresses from. `LanguageToggleBlockPlugin::getContents()` assigns
 `$request->getCompleteUrl()` before it branches on the session, and the
 template passes it as `source`, in each app's copy of the plugin
-([fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/fix-ops.diff);
+([fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/fix-ops.diff);
 the lines are the same, only the surrounding code differs):
 
 ```diff
@@ -273,9 +273,9 @@ app repos, plus the comment in pkp-lib and an e2e test.
 
 - The kept walk takes the Steps on PKP's default test dataset, freshly
   loaded:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/walk.js),
   with
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/language-block-loses-page-on-port/neighbour.js)
   beside it (the journal's home, a search result page, the browser's
   Back after each, "Change Language"). Run from pkp-e2e:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/language-block-loses-page-on-port/walk.js`,

@@ -10,7 +10,7 @@
   - 3.3: none (code; no ROR affiliations in core)
 - **Introduced** `pkp/ojs#2912` for `pkp/pkp-lib#5912` · [40a20117b9](https://github.com/pkp/ojs/commit/40a20117b9600a3612778eed5d5237cbccb15b7f) · 2020-11-26 · Dulip Withanage (withanage); the same link moved into core on the three apps with `pkp/pkp-lib#7135` (2025)
 - **Upstream** `pkp/pkp-lib#12597` (open): the same missing label, reported for OPS affiliations. This report widens it to OJS, OMP and funders, and leaves that issue's other requests (a larger click area, the name as the link) to it.
-- **Tracked in** spec U41 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a9)
+- **Tracked in** spec U41 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -24,7 +24,7 @@ a link with no name, with nothing to say what it leads to.
 
 Usually the organisation's name is printed beside the logo, so only the
 link's purpose is hidden. When the organisation was saved without a name
-(pkp-e2e [#754](https://github.com/jardakotesovec/pkp-e2e/issues/754)),
+(pkp-e2e [#754](https://github.com/pkp/e2e/issues/754)),
 the logo stands alone, and a screen-reader user meets only this unnamed
 link.
 
@@ -180,10 +180,10 @@ only when there is no name at all (#754), and the label then reads, for example,
 record for https://ror.org/0213rcc28".
 
 The diffs are
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/fix-omp.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/fix-omp.diff)
 and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/fix-ops.diff).
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/fix-ops.diff).
 Each carries the same pkp-lib locale change.
 
 The fix was tried on `main` on the three apps. With it, the steps' links
@@ -227,7 +227,7 @@ three apps make four repositories, though each change is mechanical.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ror-logo-link-unnamed/walk.js).
   It runs on an install freshly loaded with the default dataset and
   reads each ROR link's name from Playwright's accessibility snapshot:
   `node bin/probe.js all shared/playwright/checks/issues/ror-logo-link-unnamed/walk.js`.

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; passwords shortened, no lock-out: no role invitations)
 - **Introduced** not traced; present since at least [99344aa68b](https://github.com/pkp/pkp-lib/commit/99344aa68bdc107ccb463f0397f70b0b04687d36) (2008-10-16)
 - **Upstream** `pkp/pkp-lib#13285` (open), on the Login and Register boxes, which disagree with the invitation wizard; `pkp/pkp-lib#5266` (open; fix in PR `pkp/pkp-lib#7785` targeting `stable-3_3_0`, not merged, which raises the password boxes to 72)
-- **Tracked in** spec U03 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a7), spec U01 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a1)
+- **Tracked in** spec U03 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a7), spec U01 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -174,7 +174,7 @@ three apps:
 
 Remove the 32-character limit from the sixteen password boxes and
 leave the length to the server, as the invitation wizard already does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/fix.diff):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/fix.diff):
 the `maxlength="32"` or `maxLength="32"` parameter of fourteen
 `fbvElement` calls and the attribute of two raw `<input>` tags), for
 example:
@@ -240,9 +240,9 @@ medium).
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/walk.js)
   with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-boxes-keep-32-characters/lib.js).
   It takes the Steps on an install loaded from the default dataset
   (pkp/datasets 566bb1f, 2026-10-03; PostgreSQL; MySQL not checked, and
   nothing here depends on the database). It types every password key by key, so each box's own limit

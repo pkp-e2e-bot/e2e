@@ -10,7 +10,7 @@
   - 3.3: none (code; no "Resend Review Request")
 - **Introduced** `pkp/pkp-lib#9896` for `pkp/pkp-lib#4789` · [bb5b711fda](https://github.com/pkp/pkp-lib/commit/bb5b711fda960831d1cac860c051516080a7420b) · 2024-04-18 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-13)
-- **Tracked in** spec U27 [A44](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a44)
+- **Tracked in** spec U27 [A44](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a44)
 - **Checked** 2026-10-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Leave the two date variables in the resend message as placeholders, as
 "Add Reviewer" does, and fill them when the email is sent from the
 assignment as saved, as the `pkp/pkp-lib#13162` fix does for "Edit".
 The diff
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resend-email-names-old-response-date/fix.diff))
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resend-email-names-old-response-date/fix.diff))
 changes three places:
 
 - `ReviewerNotifyActionForm` gains `getVariablesFilledOnSend()` (empty
@@ -227,7 +227,7 @@ the code already has; tried as written.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/resend-email-names-old-response-date/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/resend-email-names-old-response-date/walk.js)
   (helpers in `lib.js` beside it and in
   `../reviewer-response-erases-reminder-history/lib.js`), which takes
   steps 1–8 on an install of the default dataset:

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/ojs#2519` and `pkp/omp#721` for `pkp/pkp-lib#5208` · [ce8a2617a0](https://github.com/pkp/ojs/commit/ce8a2617a0ba9f02b8129c431e2870ec75ce0e4e), [8cadd091c3](https://github.com/pkp/omp/commit/8cadd091c3f54687ab2175166e6ffc2de6c9aebb) · 2019-10-25 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a6)
+- **Tracked in** spec U44 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a6)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,7 +160,7 @@ Reach, every caller passing the whole URN:
 
 Work the check digit out over the whole URN in `getCheckNumber()`, in
 both apps' `plugins/pubIds/urn/js/checkNumber.js`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-check-digit-from-suffix-only/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-check-digit-from-suffix-only/fix.diff),
 the same diff for each app root):
 
 ```diff
@@ -213,7 +213,7 @@ question of the URNs already stored.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-check-digit-from-suffix-only/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-check-digit-from-suffix-only/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/urn-check-digit-from-suffix-only/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

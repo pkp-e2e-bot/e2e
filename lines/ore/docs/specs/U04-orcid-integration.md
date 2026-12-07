@@ -1631,8 +1631,8 @@ reviewer and absent for a no-iD reviewer (OJS); confirming on a completed
 review succeeded with no feedback of any kind; a Press Manager gets the
 same action, dialog and silent success (OMP — base `SendReviewToOrcid` is
 a no-op there).
-Issue report: [pkp-e2e#684](https://github.com/jardakotesovec/pkp-e2e/issues/684) ([docs/issues/U27-A1-send-review-to-orcid-offered-before-complete.md](../../../../docs/issues/U27-A1-send-review-to-orcid-offered-before-complete.md)).
-Issue report: [pkp-e2e#736](https://github.com/jardakotesovec/pkp-e2e/issues/736) ([docs/issues/U04-A1-send-review-to-orcid-confirms-in-silence.md](../../../../docs/issues/U04-A1-send-review-to-orcid-confirms-in-silence.md)).
+Issue report: [pkp-e2e#684](https://github.com/pkp/e2e/issues/684) ([docs/issues/U27-A1-send-review-to-orcid-offered-before-complete.md](../../../../docs/issues/U27-A1-send-review-to-orcid-offered-before-complete.md)).
+Issue report: [pkp-e2e#736](https://github.com/pkp/e2e/issues/736) ([docs/issues/U04-A1-send-review-to-orcid-confirms-in-silence.md](../../../../docs/issues/U04-A1-send-review-to-orcid-confirms-in-silence.md)).
 
 <a id="fn-a2"></a>
 **f-a2** — `orcidVerify.tpl` denied branch: `{translate
@@ -1655,7 +1655,7 @@ console error; a denial carrying a token no contributor holds showed the
 generic "could not be verified" failure instead. ORCID's consent screen
 itself was not driven (orcid.org is unreachable through the dead-port
 `[proxy]`, and the placeholder client would be refused).
-Issue report: [pkp-e2e#737](https://github.com/jardakotesovec/pkp-e2e/issues/737) ([docs/issues/U04-A2-orcid-denied-page-raw-placeholder.md](../../../../docs/issues/U04-A2-orcid-denied-page-raw-placeholder.md)).
+Issue report: [pkp-e2e#737](https://github.com/pkp/e2e/issues/737) ([docs/issues/U04-A2-orcid-denied-page-raw-placeholder.md](../../../../docs/issues/U04-A2-orcid-denied-page-raw-placeholder.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — Note i: `AuthorizeUserData` case `register` only fills form
@@ -1671,7 +1671,7 @@ returns false, cancelling navigation. Affects profile and register variants
 (both render the same capture). Live-probed 2026-08-07 (OJS Identity tab):
 the click opened the sign-in popup and never navigated; `/orcid/about`
 typed directly renders the page.
-Issue report: [pkp-e2e#729](https://github.com/jardakotesovec/pkp-e2e/issues/729) ([docs/issues/U04-A4-what-is-orcid-link-opens-sign-in.md](../../../../docs/issues/U04-A4-what-is-orcid-link-opens-sign-in.md)).
+Issue report: [pkp-e2e#729](https://github.com/pkp/e2e/issues/729) ([docs/issues/U04-A4-what-is-orcid-link-opens-sign-in.md](../../../../docs/issues/U04-A4-what-is-orcid-link-opens-sign-in.md)).
 
 <a id="fn-a5"></a>
 **f-a5** — Note e: API-029's role middleware (site admin / manager /
@@ -1681,7 +1681,7 @@ otherwise admits Assistants (the contributors feature's gate). Live-probed
 (HTTP 401) — no email delivered, stored iD unchanged — while the field
 showed the requested state / the iD removed.
 At the heads of pkp/pkp-lib#13659 + ui-library#1033 (issue pkp/pkp-lib#13517; `f47bab3952`, before their merge) the routes admit the Assistant: on the dataset, OJS and OMP `mfritz` and an OPS Editorial Board Member, each with the "Permissions" box, got 200 for both, the "Requesting ORCID record access" email arrived and the iD was removed (bases: 401 both, as above). 3.5 carries the same change since pkp/pkp-lib#13538 (merged 2026-10-23; code). Merged on `main` 2026-10-30 (pkp-lib `9dfab21b47`, ui-library `eb988214e9`, each the reviewed head's tree): walked again 2026-11-02 at the tips (OJS `bc4a83e9db`, OMP `853bf3b052`, OPS `fd893a8c92`) with `checks/issues/assistant-orcid-controls-refused/walk.js`, as at the heads. On `ore` the same walk at OJS `404f86e4f6` (pointers pkp-lib `a05aa54421`, ui-library `11dada940f`, the trees of the ore ports `148e5ecb1e` and `a457c277`), 2026-11-02, gives the same. The server's refusal is retired (pkp-e2e#750 closed); the field's state stays as A5.
-Issue reports: the field's state, [pkp-e2e#749](https://github.com/jardakotesovec/pkp-e2e/issues/749) ([docs/issues/U04-A5-orcid-field-refusal-shown-as-done.md](../../../../docs/issues/U04-A5-orcid-field-refusal-shown-as-done.md)); the server's refusal, [pkp-e2e#750](https://github.com/jardakotesovec/pkp-e2e/issues/750) (closed 2026-11-02, fixed by pkp/pkp-lib#13517).
+Issue reports: the field's state, [pkp-e2e#749](https://github.com/pkp/e2e/issues/749) ([docs/issues/U04-A5-orcid-field-refusal-shown-as-done.md](../../../../docs/issues/U04-A5-orcid-field-refusal-shown-as-done.md)); the server's refusal, [pkp-e2e#750](https://github.com/pkp/e2e/issues/750) (closed 2026-11-02, fixed by pkp/pkp-lib#13517).
 
 <a id="fn-a6"></a>
 **f-a6** — Label `orcid.manager.settings.sendMailToAuthorsOnPublication`
@@ -1707,7 +1707,7 @@ override still builds its own list without it, so the OPS absence stands.
 landing (`orcid.failure.contact`, note f) — no per-app recast. Live-probed
 2026-08-07: the OMP and OPS `/orcid/verify` pages both close with the
 sentence verbatim, "journal manager" unchanged.
-Issue report: [pkp-e2e#738](https://github.com/jardakotesovec/pkp-e2e/issues/738) ([docs/issues/U04-A8-orcid-failure-page-says-journal-manager.md](../../../../docs/issues/U04-A8-orcid-failure-page-says-journal-manager.md)).
+Issue report: [pkp-e2e#738](https://github.com/pkp/e2e/issues/738) ([docs/issues/U04-A8-orcid-failure-page-says-journal-manager.md](../../../../docs/issues/U04-A8-orcid-failure-page-says-journal-manager.md)).
 
 <a id="fn-a11"></a>
 **f-a11** — Note n (the tabs, the locale cause). Seen
@@ -1716,7 +1716,7 @@ interface is the control (note b). The run records list a server error on
 every Site Settings load, from the Plugin Gallery's list
 ([Plugins management A1](U62-plugins-management.md#a1)); the ORCID tab
 itself failed nothing, so the entry carries no crash word.
-Issue report: [pkp-e2e#739](https://github.com/jardakotesovec/pkp-e2e/issues/739) ([docs/issues/U04-A11-orcid-tabs-named-after-old-plugin.md](../../../../docs/issues/U04-A11-orcid-tabs-named-after-old-plugin.md)).
+Issue report: [pkp-e2e#739](https://github.com/pkp/e2e/issues/739) ([docs/issues/U04-A11-orcid-tabs-named-after-old-plugin.md](../../../../docs/issues/U04-A11-orcid-tabs-named-after-old-plugin.md)).
 
 <a id="fn-a13"></a>
 **f-a13** — Note d: `identityForm.tpl` renders `#deleteOrcidButton` and its
@@ -1768,7 +1768,7 @@ handler and the job are the same on `stable-3_5_0`. A reviewer's
 re-authorization (OJS `DepositOrcidReview` dispatches the same email
 with `itemType=review`; `getReviewerToVerify()` looks the user up by
 `userId` and token, without `state`) was not driven.
-Issue report: [pkp-e2e#932](https://github.com/jardakotesovec/pkp-e2e/issues/932) ([docs/issues/U04-A14-orcid-reauthorization-link-blank-page.md](../../../../docs/issues/U04-A14-orcid-reauthorization-link-blank-page.md)).
+Issue report: [pkp-e2e#932](https://github.com/pkp/e2e/issues/932) ([docs/issues/U04-A14-orcid-reauthorization-link-blank-page.md](../../../../docs/issues/U04-A14-orcid-reauthorization-link-blank-page.md)).
 
 <a id="fn-a15"></a>
 **f-a15** — Live-probed 2026-10-05 (OJS, OMP, OPS on `main`, two runs,
@@ -1780,7 +1780,7 @@ the Server") and "Login" pages read "About the Journal | {context name}"
 and "Login | {context name}". Cause: `orcidAbout.tpl` and
 `orcidVerify.tpl` include `frontend/components/header.tpl` without a
 `pageTitle` (contrast `userLogin.tpl`, `pageTitle="user.login"`).
-Issue report: [pkp-e2e#933](https://github.com/jardakotesovec/pkp-e2e/issues/933) ([docs/issues/U04-A15-orcid-pages-tab-no-page-name.md](../../../../docs/issues/U04-A15-orcid-pages-tab-no-page-name.md)).
+Issue report: [pkp-e2e#933](https://github.com/pkp/e2e/issues/933) ([docs/issues/U04-A15-orcid-pages-tab-no-page-name.md](../../../../docs/issues/U04-A15-orcid-pages-tab-no-page-name.md)).
 
 <a id="fn-a16"></a>
 **f-a16** — Live-probed 2026-11-24 (OJS `main` `6ce58ddbb2`, lib/pkp
@@ -1872,7 +1872,7 @@ templates; same mechanism as the invitation-template gap recorded in
 "ORCID" on the OPS Emails screen returns "No items found.", while "Request
 verification" on a preprint contributor delivered the "Submission ORCID"
 email (positive control).
-Issue report: [pkp-e2e#519](https://github.com/jardakotesovec/pkp-e2e/issues/519) ([docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md](../../../../docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md)).
+Issue report: [pkp-e2e#519](https://github.com/pkp/e2e/issues/519) ([docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md](../../../../docs/issues/U06-OPS1-preprint-emails-list-misses-sent-emails.md)).
 
 <a id="fn-ops3"></a>
 **f-ops3** — `ops-main/plugins/generic/orcidProfile` (submodule, release

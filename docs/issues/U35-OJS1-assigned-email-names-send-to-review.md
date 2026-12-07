@@ -10,7 +10,7 @@
   - 3.3: none (code; the email names no button)
 - **Introduced** `pkp/ojs#3279` and `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [63bef92fa3](https://github.com/pkp/ojs/commit/63bef92fa3961354c3f996fbe353cd7ec9605e82) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U35 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U35-stage-participants.md#ojs1)
+- **Tracked in** spec U35 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#ojs1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ Reach:
 Change the word in the email's text. The button's wording stays:
 `pkp/pkp-lib#7265` chose "Send for Review" for the button, its log line
 and the completed decision.
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/fix.diff),
 against the OJS root:
 
 ```diff
@@ -208,7 +208,7 @@ every other stored email text were unchanged.
 **What goes with it**
 
 - Optional, a repair of the stored copies on upgrade:
-  [stored-copy.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/stored-copy.diff)
+  [stored-copy.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/stored-copy.diff)
   adds an OJS upgrade migration that reuses `replace()` of lib/pkp's
   `I13128_FixEmailUrlLinks`, for `EDITOR_ASSIGN` and
   `EDITOR_ASSIGN_SUBMISSION`, English only. It replaces the exact phrase
@@ -245,14 +245,14 @@ recommended fix. The optional migration would make it medium.
 - The kept script takes the Steps on OJS, and on OMP as the control, and
   reports each button name the email quotes and whether the stage shows a
   button of that name:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/walk.js),
   with its helpers in `lib.js` beside it:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> ONLY=ojs,omp node bin/probe.js all shared/playwright/checks/issues/assigned-email-names-send-to-review/walk.js`
 - Taken on OJS and OMP `main` and `stable-3_5_0`, on PostgreSQL; nothing
   here depends on the database. Datasets: pkp/datasets c657990
   (2026-10-01), all fresh installs of their branch.
 - The optional migration was run with
-  [run-migration.php](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/run-migration.php),
+  [run-migration.php](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/assigned-email-names-send-to-review/run-migration.php),
   which calls its `up()` or `down()` on a loaded dataset. A full upgrade
   from 3.5 was not run.
 - Tips: OJS `main` 4408b94def (lib/pkp f5bd392a69), OMP `main` 3b0ecf794

@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ops#858` and `pkp/pkp-lib#10883` for `pkp/pkp-lib#10874` · [012e900283](https://github.com/pkp/ops/commit/012e9002836356a50769792eb1368b36e98aacaf) · 2025-02-03 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#ops1)
+- **Tracked in** spec U16 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#ops1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -154,7 +154,7 @@ Reach:
   3.4 server's `subeditor_submission_group` rows for categories alone,
   and `assignEditors()` keeps applying them (on `main` only on the
   install's first server, because of the fault in
-  [U21 A8's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U21-A8-section-editors-not-assigned-second-journal.md)).
+  [U21 A8's report](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A8-section-editors-not-assigned-second-journal.md)).
   On 3.5, `CategoryForm::execute()` deletes the category's rows on every
   save and re-inserts only the boxes sent, and the window sends none, so
   the first save removes them. On `main` the window has no `subEditors`
@@ -174,7 +174,7 @@ Reach:
 
 Ask for the application's first stage, as `PKPSectionForm::fetch()` has
 done since `pkp/pkp-lib#10883`, and make the guard test the collection
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-editors-not-assigned/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-editors-not-assigned/fix.diff)):
 
 ```diff
 +        $stages = Application::getApplicationStages();
@@ -233,7 +233,7 @@ section window's pattern, and an e2e scenario.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-editors-not-assigned/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-editors-not-assigned/walk.js)
   (`WALK=ops1`, the default on OPS), with its helpers in `lib.js` beside
   it; `WALK=nb` is the neighbour check. On an install freshly loaded from
   the default dataset:

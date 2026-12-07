@@ -2259,7 +2259,7 @@ the code (`ReviewReminderForm` stamps the same `dateReminded`). Since:
 pkp-lib 41b38eb240 (`pkp/pkp-lib#9612`, 2024-08-30), the reminder rewrite
 that introduced the four sliders; 3.4 and 3.3 send their one overdue
 reminder to any assignment not yet reminded (read in the code).
-Issue report: [pkp-e2e#909](https://github.com/jardakotesovec/pkp-e2e/issues/909) ([docs/issues/U29-A1-after-due-reminders-never-sent.md](../issues/U29-A1-after-due-reminders-never-sent.md)).
+Issue report: [pkp-e2e#909](https://github.com/pkp/e2e/issues/909) ([docs/issues/U29-A1-after-due-reminders-never-sent.md](../issues/U29-A1-after-due-reminders-never-sent.md)).
 
 <a id="fn-f-a2"></a>
 **f-a2** — `ReviewFormGridHandler::deactivateReviewForm()` tests
@@ -2337,7 +2337,7 @@ nothing. Re-probed 2026-11-30 on both apps, two runs each: the same, also
 after a reload, and switched back to a choice type the list stayed "No
 Items". Since: the elided warning was wired when the listbuilder was
 written; the age of the missing binding was not traced.
-Issue report: [pkp-e2e#910](https://github.com/jardakotesovec/pkp-e2e/issues/910) ([docs/issues/U29-A5-review-form-item-text-type-drops-options.md](../issues/U29-A5-review-form-item-text-type-drops-options.md)).
+Issue report: [pkp-e2e#910](https://github.com/pkp/e2e/issues/910) ([docs/issues/U29-A5-review-form-item-text-type-drops-options.md](../issues/U29-A5-review-form-item-text-type-drops-options.md)).
 
 <a id="fn-f-a6"></a>
 **f-a6** — Footnote g: `Repository::getRecommendationOptions()` returns the
@@ -2450,7 +2450,7 @@ answered 200, the form's "In Review" went 1 → 0, and the reviewer's step 3
 showed "For author and editor" and "For editor" instead of the questions.
 The count still read 1 before the "OK", so the window's save does the
 detaching. First seen 2026-09-05 by the earlier build of this spec.
-Issue report: [pkp-e2e#911](https://github.com/jardakotesovec/pkp-e2e/issues/911) ([docs/issues/U29-A9-edit-review-drops-deactivated-form.md](../issues/U29-A9-edit-review-drops-deactivated-form.md)).
+Issue report: [pkp-e2e#911](https://github.com/pkp/e2e/issues/911) ([docs/issues/U29-A9-edit-review-drops-deactivated-form.md](../issues/U29-A9-edit-review-drops-deactivated-form.md)).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Folded 2026-10-01 from the issue report's walk (Rule 18;
@@ -2470,7 +2470,7 @@ Since: ui-library 1afd40a9 (`pkp/ui-library#853`, 2026-09-24) reloads the
 list on close only after a save; before it every close reloaded the list
 and hid the fault (read in the code, not reproduced). Not on 3.5, which
 has no such manager. A press has no "Reviewer Recommendations" tab
-(OMP1). Issue report: [pkp-e2e#4](https://github.com/jardakotesovec/pkp-e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
+(OMP1). Issue report: [pkp-e2e#4](https://github.com/pkp/e2e/issues/4) ([docs/issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md](../issues/U66-A2-unsaved-name-kept-after-closing-edit-panel.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — `ReviewerRecommendationManager.vue` (lib/ui-library
@@ -2493,7 +2493,7 @@ nothing was sent. No server error, page error or console error in either
 run. Kept script `shared/playwright/checks/U28/I05/i05.js` (phase `recs`).
 First noted 2026-10-01 in the code by the DOIs page's A8 write-up, which
 names it as outside that fix (`docs/issues/U45-A8-doi-page-controls-unnamed.md`).
-Issue report: [pkp-e2e#991](https://github.com/jardakotesovec/pkp-e2e/issues/991) ([docs/issues/U29-A12-recommendations-controls-unnamed.md](../issues/U29-A12-recommendations-controls-unnamed.md)).
+Issue report: [pkp-e2e#991](https://github.com/pkp/e2e/issues/991) ([docs/issues/U29-A12-recommendations-controls-unnamed.md](../issues/U29-A12-recommendations-controls-unnamed.md)).
 
 <a id="fn-f-a14"></a>
 **f-a14** — Footnote g: the row menu shows only for `item.removable`, and
@@ -2537,7 +2537,7 @@ with its menu until a reload (finding A11). The stored rows were the same
 before and after; after a reload both tabs showed the stored title with
 no menu. No response of 500 or more and no page error in any run. Kept
 script `shared/playwright/checks/U29/I33/i33.js` (phase `race`).
-Issue report: [pkp-e2e#1103](https://github.com/jardakotesovec/pkp-e2e/issues/1103) ([docs/issues/U29-A15-recommendation-in-use-edit-delete-unexplained.md](../issues/U29-A15-recommendation-in-use-edit-delete-unexplained.md)).
+Issue report: [pkp-e2e#1103](https://github.com/pkp/e2e/issues/1103) ([docs/issues/U29-A15-recommendation-in-use-edit-delete-unexplained.md](../issues/U29-A15-recommendation-in-use-edit-delete-unexplained.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — Footnote f: `ReviewFormElementForm` checks only `question`
@@ -2565,7 +2565,7 @@ stayed at step 3, not completed. The decision was left by "Cancel" ›
 "Cancel Decision". No response of 500 or more, page error or console error
 in any run. Kept script `shared/playwright/checks/U29/I30A/i30a.js`
 (parts `forms`, `review`, `editor`, `qradio`).
-Issue report: [pkp-e2e#1124](https://github.com/jardakotesovec/pkp-e2e/issues/1124) ([docs/issues/U29-A16-review-form-choice-question-no-options-saved.md](../issues/U29-A16-review-form-choice-question-no-options-saved.md)).
+Issue report: [pkp-e2e#1124](https://github.com/pkp/e2e/issues/1124) ([docs/issues/U29-A16-review-form-choice-question-no-options-saved.md](../issues/U29-A16-review-form-choice-question-no-options-saved.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — Footnote f: the "Response Options" listbuilder sends its rows
@@ -2580,7 +2580,7 @@ reopened "No Items", no `possibleResponses` row stored; the control, a
 row added before any type was chosen and saved in one go, was kept. No
 response of 500 or more and no page error. Kept script
 `shared/playwright/checks/U29/I30A/i30a.js` (part `isolate`).
-Issue report: [pkp-e2e#1125](https://github.com/jardakotesovec/pkp-e2e/issues/1125) ([docs/issues/U29-A17-review-form-options-lost-after-refused-save.md](../issues/U29-A17-review-form-options-lost-after-refused-save.md)).
+Issue report: [pkp-e2e#1125](https://github.com/pkp/e2e/issues/1125) ([docs/issues/U29-A17-review-form-options-lost-after-refused-save.md](../issues/U29-A17-review-form-options-lost-after-refused-save.md)).
 
 <a id="fn-f-a19"></a>
 **f-a19** — Footnote f: the window's "Close" reaches `FormHandler`'s
@@ -2594,7 +2594,7 @@ received two at "Close" where one was expected, and a probe saw "Form
 Items" › "Close" ask twice, "Form Items" › "Review Form" › "Close" ask
 once, and "Close" alone ask once. The list and the reopened form read
 the saved title every time.
-Issue report: [pkp-e2e#892](https://github.com/jardakotesovec/pkp-e2e/issues/892) ([docs/issues/U38-A3-A9-A10-activity-log-close-drops-typed-note.md](../issues/U38-A3-A9-A10-activity-log-close-drops-typed-note.md)).
+Issue report: [pkp-e2e#892](https://github.com/pkp/e2e/issues/892) ([docs/issues/U38-A3-A9-A10-activity-log-close-drops-typed-note.md](../issues/U38-A3-A9-A10-activity-log-close-drops-typed-note.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20** — Footnote f: change tracking is a jQuery `change` on the
@@ -2656,7 +2656,7 @@ such a page logged no error and left the arrows their controls but the
 other form unlisted until a reload. The page's
 jQuery request counter stayed at 1, also after the whole-list redraw.
 No response of 500 or more.
-Issue report: [pkp-e2e#1130](https://github.com/jardakotesovec/pkp-e2e/issues/1130) ([docs/issues/U29-A21-review-form-save-stale-list-loses-controls.md](../issues/U29-A21-review-form-save-stale-list-loses-controls.md)).
+Issue report: [pkp-e2e#1130](https://github.com/pkp/e2e/issues/1130) ([docs/issues/U29-A21-review-form-save-stale-list-loses-controls.md](../issues/U29-A21-review-form-save-stale-list-loses-controls.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — Footnote b (`hasCustomizableReviewerRecommendation()`); the
@@ -2689,7 +2689,7 @@ again on a second 2026-09-06: "Internal Review Guidelines" shows five
 toolbar buttons (Bold, Italic, Superscript, Subscript, Insert/edit link);
 "External Review Guidelines" and "Competing Interests" show eight (plus
 Blockquote, Bullet list, Numbered list).
-Issue report: [pkp-e2e#907](https://github.com/jardakotesovec/pkp-e2e/issues/907) ([docs/issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md](../issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md)).
+Issue report: [pkp-e2e#907](https://github.com/pkp/e2e/issues/907) ([docs/issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md](../issues/U29-OMP3-press-internal-guidelines-no-list-buttons.md)).
 
 ## Reference — entry points & surfaces
 

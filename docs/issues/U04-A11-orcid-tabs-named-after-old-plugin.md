@@ -10,7 +10,7 @@
   - 3.3: none (code; no built-in ORCID, the ORCID Profile plugin instead)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2024-06-21 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U04 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U04-orcid-integration.md#a11), its tab names
+- **Tracked in** spec U04 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a11), its tab names
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -125,7 +125,7 @@ split at c5a638eaec and each fix lands on both separately (as
 `pkp/pkp-lib#12154` did, 62113dbd14 on 3.5 and 7533050f06 on `main`);
 Weblate's merges reach `main` only as copies of its own edits. The diff
 applies to both as it stands:
-[fix-tab-name.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/fix-tab-name.diff),
+[fix-tab-name.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/fix-tab-name.diff),
 32 one-line changes such as:
 
 ```diff
@@ -175,9 +175,9 @@ code, tried.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/walk.js)
+  [`shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/walk.js)
   with its
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/lib.js).
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/lib.js).
   On an install freshly loaded from the default dataset,
   `MODE=tabs PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/orcid-french-raw-keys-old-plugin-name/walk.js`
   takes these Steps (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5);

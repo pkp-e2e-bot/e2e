@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; the dashboard only)
 - **Introduced** not traced; present since at least [be8d379298](https://github.com/pkp/ui-library/commit/be8d379298ba3597c12c9d481d6164b21c614f3d) (2017-06-02); for a sign-in made with "Keep me logged in" ticked, [442148e14e](https://github.com/pkp/pkp-lib/commit/442148e14ef5cf836724423cf425102c2a0de480) · 2026-10-31 · Alec Smecher (asmecher), a commit with no PR, for `pkp/pkp-lib#12780`
 - **Upstream** none found (2026-11-02)
-- **Tracked in** U01 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a16)
+- **Tracked in** U01 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a16)
 - **Checked** 2026-11-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -52,7 +52,7 @@ script, in two repositories.
   the authors' and reviewers' dashboards are the same page, read in the
   code), and managers on Users & Roles, who leave the tab open and come
   back. The Login page shows "Keep me logged in" ticked
-  ([U01 A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a2)).
+  ([U01 A2](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a2)).
   With the box ticked, since `pkp/pkp-lib#12780`
   ([442148e14e](https://github.com/pkp/pkp-lib/commit/442148e14ef5cf836724423cf425102c2a0de480),
   2026-10-31; released in 3.5.0-6), a return after the idle limit (7
@@ -235,16 +235,16 @@ Where else it shows, and what is not this fault:
   (`APIRouter::handleAuthorizationFailure()`) (code).
 - The older lists, tabs and forms (`$$$call$$$`) answer an ended session
   with an alert instead, a fault of their own in the component router
-  ([U01 A16, Plugins list](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U01-A16-plugins-search-after-session-ended-role-alert.md)).
+  ([U01 A16, Plugins list](https://github.com/pkp/e2e/blob/main/docs/issues/U01-A16-plugins-search-after-session-ended-role-alert.md)).
 - After a password change made in another browser, the first API
   request gets a redirect to the Login page's HTML instead
-  ([U03 A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a25));
+  ([U03 A25](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a25));
   the requests after it get the `401` above.
 
 ## Proposed fix
 
 Two halves, one in each repo
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-search-session-ended-error-window/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-search-session-ended-error-window/fix.diff),
 applied at the app root):
 
 1. **The API says that nobody is signed in.** When a request has no user
@@ -323,7 +323,7 @@ the window by itself. Not tried on 3.5 (see below).
   raised as an exception (a `404`), keep their answers. An API client
   that shows `error` as text would show the key.
 - The fix proposed for
-  [U03 A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a25)
+  [U03 A25](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a25)
   answers the first API request after a password change with a `401` of
   its own; giving it the same body makes that request reload too.
 - 3.5 has the same code (read), but the diff does not apply there as it
@@ -344,7 +344,7 @@ an API answer.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/users-search-session-ended-error-window/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/users-search-session-ended-error-window/walk.js)
   (helpers in `lib.js` beside it; its header names the modes for each
   group of Steps and the neighbour check), on an install freshly loaded
   from the default dataset:

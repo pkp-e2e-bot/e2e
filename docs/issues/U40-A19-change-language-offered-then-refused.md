@@ -10,7 +10,7 @@
   - 3.3: none (code; no submission language change)
 - **Introduced** `pkp/pkp-lib#9245` for `pkp/pkp-lib#5502` · [80f1467d6e](https://github.com/pkp/pkp-lib/commit/80f1467d6ef2da5976c8e8bc7210e9e944c40f58) · 2024-09-18 · jyhein (jyhein)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U40 [A19](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U40-publication-metadata.md#a19)
+- **Tracked in** spec U40 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U40-publication-metadata.md#a19)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -175,7 +175,7 @@ Reach:
 Let the server say whether the current user may change the language,
 computed from the same rules that authorize `changeLocale`, and have the
 screen show "Change" on that flag
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/change-language-offered-then-refused/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/change-language-offered-then-refused/fix.diff)):
 
 - `lib/pkp/classes/submission/Repository.php`: a new
   `canChangeLocale(Submission, Publication, User)` beside
@@ -269,8 +269,8 @@ with a test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/change-language-offered-then-refused/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/change-language-offered-then-refused/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/change-language-offered-then-refused/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/change-language-offered-then-refused/lib.js),
   on an install freshly loaded from the default dataset:
   `PART=a19 node bin/probe.js all shared/playwright/checks/issues/change-language-offered-then-refused/walk.js`;
   `MODE=nb` runs the control and the manager-as-Copyeditor case. The fix

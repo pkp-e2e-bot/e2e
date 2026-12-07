@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** no PR, for `pkp/pkp-lib#2962` · [d53574120e](https://github.com/pkp/ojs/commit/d53574120e8a6883afb868a69fca627b66021fd9) · 2017-11-16 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U51 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a23)
+- **Tracked in** spec U51 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a23)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -128,7 +128,7 @@ Reach:
 Proposal: let `AboutHandler::subscriptions()` tell the template whether
 purchases are accepted, with the same two checks the purchase handlers
 make, and show the two links only then
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-link-on-open-journal-leads-home/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-link-on-open-journal-leads-home/fix.diff)):
 
 ```diff
              'institutionalSubscriptionTypes' => $subscriptionTypeDao->getByInstitutional($journal->getId(), true, false)->toArray(),
@@ -181,7 +181,7 @@ with no change to what an API or plugin relies on.
 ## Evidence
 
 - Kept walk:
-  [`shared/playwright/checks/issues/purchase-link-on-open-journal-leads-home/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/purchase-link-on-open-journal-leads-home/walk.js)
+  [`shared/playwright/checks/issues/purchase-link-on-open-journal-leads-home/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/purchase-link-on-open-journal-leads-home/walk.js)
   (helpers in `../individual-purchase-refusal-says-nothing/lib.js`), on
   an install reset to the default dataset; run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/purchase-link-on-open-journal-leads-home/walk.js`.

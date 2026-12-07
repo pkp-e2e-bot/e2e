@@ -10,7 +10,7 @@
   - 3.3: none (code; no template search in the decision forms)
 - **Introduced** `pkp/pkp-lib#10380` for `pkp/pkp-lib#5504` · [1330ac1283](https://github.com/pkp/pkp-lib/commit/1330ac128326a8ee735549bb33f22ee7c9f019e6) · 2024-11-18 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U34 [A9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#a9)
+- **Tracked in** spec U34 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#a9)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,7 +169,7 @@ leave the reads to the role list the routes already declare. This is the
 pattern `PKPEditTaskTemplateController::authorize()` uses for the task
 templates (`pkp/pkp-lib#11912`), which every role reads and only
 settings managers change. Proposed patch
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sub-editor-find-template-not-authorized/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sub-editor-find-template-not-authorized/fix.diff)):
 
 ```diff
          $this->addPolicy(new UserRolesRequiredPolicy($request), true);
@@ -245,7 +245,7 @@ change.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sub-editor-find-template-not-authorized/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sub-editor-find-template-not-authorized/walk.js),
   run on an install loaded from PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03, PostgreSQL) with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/sub-editor-find-template-not-authorized/walk.js`

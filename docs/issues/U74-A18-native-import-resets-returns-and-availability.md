@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** not traced to a PR; present since the import of a format's ONIX data was written, [2c06909](https://github.com/pkp/omp/commit/2c06909d05067deadcd289386a58604bfebd83fa) · 2013-12-03 · Jason Nugent (jnugent)
 - **Upstream** none found (2026-10-06)
-- **Tracked in** spec U74 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a18)
+- **Tracked in** spec U74 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a18)
 - **Checked** 2026-10-06, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -142,7 +142,7 @@ Reach:
   press; the import into another press runs the same code (read).
 - A digital format loses its availability the same way. Its tab also
   offers "Returnable Indicator", by a separate fault
-  ([pkp-e2e#796](https://github.com/jardakotesovec/pkp-e2e/issues/796), every format's tab is built as a
+  ([pkp-e2e#796](https://github.com/pkp/e2e/issues/796), every format's tab is built as a
   physical format's): both `PublicationFormatGridHandler` callers
   (lines 662 and 680) have built the form without `$isPhysicalFormat`,
   which defaults to `true`, since ce205d583 (3.2), on every branch.
@@ -161,7 +161,7 @@ Reach:
 Read both values from the market's `ProductSupply` element, which holds
 one `SupplyDetail`, and outside the supplier branch, since they belong
 to the format
-([fix-a18-import.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a18-import.diff)):
+([fix-a18-import.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-a18-import.diff)):
 
 ```php
                 }
@@ -177,7 +177,7 @@ same two values into every market of the format, so reading them per
 market stores the same values.
 
 Tried on `main` within the combined
-[fix-trial.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
+[fix-trial.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/fix-trial.diff),
 which carries this fix and the four sibling ones; only this one touches
 these two lookups. With it, the imported tab showed "In stock (21)" and
 "No, not returnable (N)", and the copy's export carried `ReturnsCode`
@@ -217,15 +217,15 @@ Small: two lines moved in one method, and a test.
 
 The sibling reports, same round trip, other causes:
 
-- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
+- [U74-A18-unsaved-format-states-no-returns-condition.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A18-unsaved-format-states-no-returns-condition.md)
   (a never-saved tab against the product)
-- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
-- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
-- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
+- [U74-A11-native-import-unticks-rest-of-world.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A11-native-import-unticks-rest-of-world.md)
+- [U74-A19-native-import-adds-press-as-supplier.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-adds-press-as-supplier.md)
+- [U74-A19-native-import-changes-supplier-websites.md](https://github.com/pkp/e2e/blob/main/docs/issues/U74-A19-native-import-changes-supplier-websites.md)
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/native-import-loses-trade-details/walk.js),
   run as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js omp shared/playwright/checks/issues/native-import-loses-trade-details/walk.js`.
   It takes these Steps and those of the four sibling reports in one run;

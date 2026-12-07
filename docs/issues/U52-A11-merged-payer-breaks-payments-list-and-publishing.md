@@ -11,7 +11,7 @@
   - 3.3: none (code; no foreign keys)
 - **Introduced** `pkp/pkp-lib#6093` (foreign keys) · [5092948e08](https://github.com/pkp/ojs/commit/5092948e08ce45808b9ec4c17f8cb06ca91db8c6) in OJS (no PR), 2022-09-29, and [2a2e94e94c](https://github.com/pkp/omp/commit/2a2e94e94cd12c6ecf9d43d7cf7d2e9e44136ab6) in OMP (`pkp/omp#1216`), 2022-10-13 · Alec Smecher (asmecher). The menu and publishing have failed too since a later change: PR `pkp/pkp-lib#10877` (for issue `pkp/pkp-lib#10834`) · [9ad8c699ea](https://github.com/pkp/pkp-lib/commit/9ad8c699ea2e9fec240a1321655914440474e0c1) · 2025-02-12 · Touhidur Rahman (touhidurabir)
 - **Upstream** none open (2026-10-01); `pkp/pkp-lib#5843` (closed 2021) fixed the same symptom for 3.3, before the 3.4 foreign keys brought it back
-- **Tracked in** spec U52 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a11)
+- **Tracked in** spec U52 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a11)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -258,9 +258,9 @@ public function mergeUsers($oldUserId, $newUserId)
 ```
 
 The diffs are
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/fix-ojs.diff)
 and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/fix-omp.diff).
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/fix-omp.diff).
 Tried on `main`: Expected held on both apps, and the waiver in
 `admin`'s name stayed as it was. With the fix applied over a record an
 unfixed merge had already emptied, the list showed it as "[Nonexistent
@@ -278,7 +278,7 @@ No plugin in the three apps' checkouts uses that hook.
 
 The merge runs in no transaction, today or with the fix. If the parent
 fails partway (as it does for an account that opened a discussion,
-[U53 A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U53-users-management.md#a15)),
+[U53 A15](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a15)),
 the subscriptions and payments are already on the new account while
 the old one still exists. That is where the merge was taking them,
 and merging the same two accounts again finds nothing left to move and
@@ -320,11 +320,11 @@ tried, with no migration.
 ## Evidence
 
 - Kept scripts:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/walk.js)
   (OJS, steps 1–12 and the control) and
-  [omp.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/omp.js)
+  [omp.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/omp.js)
   (OMP, steps 13–19), with
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/lib.js).
   On a dataset fleet freshly reset (`npm run fleet-prep -- --feature
   <f> --dataset <n> --reset`):
   `PROBE_FEATURE=<f> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/merged-payer-breaks-payments-list-and-publishing/walk.js`,

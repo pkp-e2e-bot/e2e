@@ -10,7 +10,7 @@
   - 3.3: none (code; no step rail)
 - **Introduced** `pkp/ui-library#176` for `pkp/pkp-lib#7265` · [d02248ddb](https://github.com/pkp/ui-library/commit/d02248ddb40c4fb815c24b820a331d6f056f5284) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U21 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U21-submission-wizard.md#a10)
+- **Tracked in** spec U21 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -124,7 +124,7 @@ same first check (checked in the code only).
 
 Run the first width check after the steps have rendered, in the
 `$nextTick()` that already sets the progress line
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/phone-load-step-rail-not-collapsed/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/phone-load-step-rail-not-collapsed/fix.diff)):
 
 ```diff
  		/**
@@ -178,10 +178,10 @@ Small: two lines in one component, and a test.
 ## Evidence
 
 - Kept scripts, run on a default-dataset install:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/phone-load-step-rail-not-collapsed/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/phone-load-step-rail-not-collapsed/walk.js)
   takes the Steps, the control, a load at 600 and a load at 1280 (the
   neighbour the fix must leave whole);
-  [diag.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/phone-load-step-rail-not-collapsed/diag.js)
+  [diag.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/phone-load-step-rail-not-collapsed/diag.js)
   reloads the same wizard at widths from 375 to 1200 pixels and records the
   wizard's size changes and the sensor's load, timed (`WIDTHS=1024
   REPEAT=3` in front for the 3.5 bracket). Command:

@@ -10,7 +10,7 @@
   - 3.3: none (code; one free-text References box, no search)
 - **Introduced** `pkp/ui-library#716` for `pkp/pkp-lib#10692` · [c2f8e07d](https://github.com/pkp/ui-library/commit/c2f8e07d19caa0f6b2385d1ca48fc716d85d07c0) · 2025-09-16 · Božana Bokan (bozana), commits by GaziYucel; widened to numbers and yes/no values by `pkp/ui-library#733` for `pkp/pkp-lib#11902` · [8cecf866](https://github.com/pkp/ui-library/commit/8cecf8665a8ba750401808dd4f22d67abfac6b4e) · 2025-10-24
 - **Upstream** none found (2026-10-09)
-- **Tracked in** spec U42 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a3)
+- **Tracked in** spec U42 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a3)
 - **Checked** 2026-10-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -200,7 +200,7 @@ there), so not reading `doi` then loses nothing. Each typed word must
 still appear, as today: the components named above match the
 whole phrase, but per-word matching is the page's shipped behaviour and
 lets an editor search an author with a year. The diff is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-search-keeps-rows-without-word/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-search-keeps-rows-without-word/fix.diff):
 
 ```diff
  				? data.filter((citation) => {
@@ -273,7 +273,7 @@ tried as written.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reference-search-keeps-rows-without-word/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reference-search-keeps-rows-without-word/walk.js)
   (helpers in `../pasted-repeat-reference-dropped-saved/lib.js`) takes
   the Steps on PKP's default test dataset, freshly loaded:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/reference-search-keeps-rows-without-word/walk.js`.

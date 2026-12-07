@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR (PKP's earlier tracker, bug 8637) · [d8f96f4249](https://github.com/pkp/pkp-lib/commit/d8f96f4249c18749e5bbd7bc20361332779c33af) · 2014-03-20 · Bruno Beghelli (beghelli)
 - **Upstream** `pkp/pkp-lib#11513` (open), which goes further: it asks for a "Disable" that ends the members' roles; `pkp/pkp-lib#1574` (closed in 2022 as outdated, without a fix)
-- **Tracked in** spec U54 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a4)
+- **Tracked in** spec U54 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -41,7 +41,7 @@ offering "Remove" on the roles the journal was created with.
 - **Way round.** None is needed for the warning, since the refusal
   says why. A manager who wants a held role gone has no screen to
   remove it (spec U54
-  [A6](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#a6),
+  [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a6),
   `pkp/pkp-lib#11513`).
 
 Low: the wording misleads, but the outcome is safe and the refusal is
@@ -158,7 +158,7 @@ Reach:
 ## Proposed fix
 
 Make two changes in lib/pkp
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-remove-warning-promises-deletion/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-remove-warning-promises-deletion/fix.diff)):
 
 - In `UserGroupGridRow::initialize()`, add "Remove" only when
   `!$userGroup->isDefault`. The row already holds the role, so this
@@ -232,9 +232,9 @@ Small: one condition in the row and one English string, both in lib/pkp.
 ## Evidence
 
 - The kept scripts take the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-remove-warning-promises-deletion/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-remove-warning-promises-deletion/walk.js)
   (steps 1–7) and
-  [ended.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/role-remove-warning-promises-deletion/ended.js)
+  [ended.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/role-remove-warning-promises-deletion/ended.js)
   (steps 8–11), with their helpers in `lib.js` beside them. Run them
   from a pkp-e2e checkout, on an install freshly loaded from the
   default dataset:

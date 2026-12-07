@@ -11,7 +11,7 @@
   - 3.3: none (code; no reader comments)
 - **Introduced** `pkp/ui-library#702` for `pkp/pkp-lib#11327` · [9e613aad0b](https://github.com/pkp/ui-library/commit/9e613aad0bde8e64947de81706a0c38c86609eba) · 2025-09-16 · Jarda Kotěšovec (jardakotesovec)
 - **Upstream** none found (2026-10-26)
-- **Tracked in** spec U14 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a14)
+- **Tracked in** spec U14 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a14)
 - **Checked** 2026-10-26, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -186,7 +186,7 @@ Reach:
 ## Proposed fix
 
 Have `performCommentReport()` say how the report ended, and let the
-callback act on it ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-comment-report-loses-reason/fix.diff)):
+callback act on it ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-comment-report-loses-reason/fix.diff)):
 
 - **Reported**: close the window, as today.
 - **Gone** (a 404: the comment was hidden or deleted, or is no longer

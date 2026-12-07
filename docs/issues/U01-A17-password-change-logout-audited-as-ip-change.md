@@ -10,7 +10,7 @@
   - 3.3: none (code; no audit log)
 - **Introduced** `pkp/pkp-lib#13088` for `pkp/pkp-lib#12336` · [b3a6443a1e](https://github.com/pkp/pkp-lib/commit/b3a6443a1e4348a2fcc865aefb8c9ed0c41b4333) · 2026-08-12 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U01 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U01-login-and-sessions.md#a17)
+- **Tracked in** spec U01 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a17)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -148,7 +148,7 @@ carries no hash, which a name like `password_changed` would mislabel.
 Only the IP case records `oldIp`/`newIp`. The event keeps its OWASP
 token `session_expired`, which OWASP's vocabulary gives a reason field;
 the case and its message lose the IP wording. The diff, against the app
-root: [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/password-change-logout-audited-as-ip-change/fix.diff)
+root: [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/password-change-logout-audited-as-ip-change/fix.diff)
 
 ```diff
 --- a/lib/pkp/classes/middleware/PKPAuthenticateSession.php

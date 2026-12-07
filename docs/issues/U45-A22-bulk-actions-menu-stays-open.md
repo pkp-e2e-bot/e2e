@@ -10,7 +10,7 @@
   - 3.3: none (code; no DOIs page)
 - **Introduced** `pkp/ui-library#165` for `pkp/pkp-lib#7014` · [6eecffda15](https://github.com/pkp/ui-library/commit/6eecffda159acb76e0278570132cbe6d08e93bc2) · 2021-12-16 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U45 [A22](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#a22)
+- **Tracked in** spec U45 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a22)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -203,7 +203,7 @@ with `ref="bulkActions"` on the panel's `<Dropdown>`, and in
 ```
 
 The diff, against the app root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/bulk-actions-menu-stays-open/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/bulk-actions-menu-stays-open/fix.diff).
 
 Three choices in it:
 
@@ -278,14 +278,14 @@ outside the DOIs panel changed.
   lists the row controls the stuck menu covers, then takes the control
   and two checks of what a fix must leave alone ("Select All" keeping the
   menu open, the button closing it):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/bulk-actions-menu-stays-open/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/bulk-actions-menu-stays-open/walk.js)
   (helpers in `lib.js` beside it). Run it on an install loaded from the
   default dataset with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/bulk-actions-menu-stays-open/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
 - The other `Dropdown` menus (the user menu on each app, the "Relations"
   form menu on OPS preprint 1):
-  [neighbours.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/bulk-actions-menu-stays-open/neighbours.js),
+  [neighbours.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/bulk-actions-menu-stays-open/neighbours.js),
   run the same way.
 - The fix: `node bin/try-fix.js apply …/fix.diff ojs omp ops`, both
   scripts, then `node bin/try-fix.js revert …/fix.diff ojs omp ops`.

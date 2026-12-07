@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12196` for `pkp/pkp-lib#11557` · [32317b87cf](https://github.com/pkp/pkp-lib/commit/32317b87cffa2d4b17d8550c7b1ecb71aa94ee03) · 2026-01-13 · Antti-Jussi Nygård (ajnyga); and `pkp/ojs#5308` for `pkp/pkp-lib#12245` · [da7c68874e](https://github.com/pkp/ojs/commit/da7c68874ee68d46f4ed7a672ff390cc49aec35a) · 2026-02-17 · Alec Smecher (asmecher). Each change alone empties the list; the fix is in the OJS plugin only
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs10)
+- **Tracked in** spec U13 [OJS10](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -140,7 +140,7 @@ Reach:
   feature and left out of this fix (code). OJS's
   sitemap (`pages/sitemap/SitemapHandler.php` line 57) lists no article
   of a published issue; it is tracked as U20
-  [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ojs2).
+  [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ojs2).
   The COUNTER AR1 report (`plugins/reports/counter/classes/reports/CounterReportAR1.php`
   line 102) keeps no article when it is filtered by published issues
   (code, not driven).
@@ -175,7 +175,7 @@ the current publication's status, as da7c68874e itself does in
 `DOIPubIdExportPlugin` (line 142) and the pkp-lib side of
 `pkp/pkp-lib#12245` does in `PKPDoiController` and
 `PKPStatsPublicationController`. Two lines in one OJS file
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/fix.diff)):
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/fix.diff)):
 
 ```diff
 --- a/plugins/generic/recommendBySimilarity/RecommendBySimilarityPlugin.php
@@ -250,7 +250,7 @@ A proposal. Small: two lines in one plugin file, tried.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js),
+  [`shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js),
   with its helpers in `lib.js` beside it, run with
   `PROBE_FEATURE=issues-ir8 PROBE_AGENT=ir8 node bin/probe.js ojs shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js`.
   It records each article page's status, the list's items and links,

@@ -1666,7 +1666,7 @@ in-round path (statuses 1→11) keeps the button through both states. Probed
 the button and its task clears on upload). The "Resubmit for review."
 task that stays after the upload is a separate fault, finding A13 (note
 f-a13).
-Issue report: [pkp-e2e#520](https://github.com/jardakotesovec/pkp-e2e/issues/520) ([docs/issues/U26-A1-upload-revisions-button-gone-after-resubmit-upload.md](../../../../docs/issues/U26-A1-upload-revisions-button-gone-after-resubmit-upload.md)).
+Issue report: [pkp-e2e#520](https://github.com/pkp/e2e/issues/520) ([docs/issues/U26-A1-upload-revisions-button-gone-after-resubmit-upload.md](../../../../docs/issues/U26-A1-upload-revisions-button-gone-after-resubmit-upload.md)).
 
 <a id="fn-a2"></a>
 **f-a2** — `Schema::getPropertyReviewRounds()` calls
@@ -1765,7 +1765,7 @@ Tasks panel read "No Items" for the author whose task had cleared and no
 task row was stored; on OMP the task the decision had put was "Revisions
 to consider in External Review.", stored as the pending-external-revisions
 type. A later upload re-created no task (note m).
-Issue report: [pkp-e2e#862](https://github.com/jardakotesovec/pkp-e2e/issues/862) ([docs/issues/U26-A9-deleted-revision-no-task-back.md](../../../../docs/issues/U26-A9-deleted-revision-no-task-back.md)).
+Issue report: [pkp-e2e#862](https://github.com/pkp/e2e/issues/862) ([docs/issues/U26-A9-deleted-revision-no-task-back.md](../../../../docs/issues/U26-A9-deleted-revision-no-task-back.md)).
 
 <a id="fn-a11"></a>
 **f-a11** — Test run 2026-09-12 (OJS, scenario 4, one run): after the
@@ -1829,7 +1829,7 @@ after revisions were requested" rendered verbatim on an OJS Review round 1
 and an OMP External Review round 1; identical on an OMP Internal Review
 round 1 the same day. Panel mechanism in notes a and i (the editor-side
 revisions `FileManager`, ungated by round status).
-Issue report: [pkp-e2e#858](https://github.com/jardakotesovec/pkp-e2e/issues/858) ([docs/issues/U26-A10-revisions-panel-says-revisions-requested.md](../../../../docs/issues/U26-A10-revisions-panel-says-revisions-requested.md)).
+Issue report: [pkp-e2e#858](https://github.com/pkp/e2e/issues/858) ([docs/issues/U26-A10-revisions-panel-says-revisions-requested.md](../../../../docs/issues/U26-A10-revisions-panel-says-revisions-requested.md)).
 
 <a id="fn-omp1"></a>
 **f-omp1** — OMP stage roster and decision registry in note q; internal

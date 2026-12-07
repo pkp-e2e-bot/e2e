@@ -10,7 +10,7 @@
   - 3.3: OJS (code; DOAJ only, as PubMed has no Settings tab)
 - **Introduced** DOAJ: `pkp/ojs#1202` for `pkp/pkp-lib#850` · [fe63cc198d](https://github.com/pkp/ojs/commit/fe63cc198d4890540117e00666b6fc4268227b22) · 2016-10-01 · Bozana Bokan (bozana); PubMed copied the form in `pkp/ojs#4918` (3.5) and `pkp/ojs#4955` (main) for `pkp/pkp-lib#11447` · [c1d5f94e79](https://github.com/pkp/ojs/commit/c1d5f94e79c645f028c7c7aaed666685912a32b8), [1e556c9455](https://github.com/pkp/ojs/commit/1e556c945582c375bfdeba5348a9564195c5a5d0) · 2025 · Kaitlin Newson (kaitlinnewson)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U63 [OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U63-import-export.md#ojs5)
+- **Tracked in** spec U63 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -142,7 +142,7 @@ Reach:
 ## Proposed fix
 
 Hide "Cancel" and drop the note in both templates
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-settings-cancel-does-nothing/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-settings-cancel-does-nothing/fix.diff)):
 
 ```diff
 -	{fbvFormButtons submitText="common.save"}
@@ -155,7 +155,7 @@ rather than in a modal: the native and users import/export forms, the
 subscription policy and payment forms, and every user profile form but
 the Password tab pass `hideCancel=true` (the Password tab's dead
 "Cancel" is
-[its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U03-A12-password-tab-cancel-does-nothing.md)). The forced "Change Password" form got the same
+[its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U03-A12-password-tab-cancel-does-nothing.md)). The forced "Change Password" form got the same
 fix for the same symptom (`pkp/pkp-lib#6654`, pkp-lib e141d7fb8f).
 Removing "Cancel" also keeps the unsaved-change question working, since
 nothing switches it off any more.
@@ -200,7 +200,7 @@ pattern.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-settings-cancel-does-nothing/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-settings-cancel-does-nothing/walk.js)
   (steps 1 to 12 and the control; helpers in its `lib.js`), run on an
   install freshly loaded from PKP's default test dataset (pkp/datasets
   38ab955, 2026-09-30, PostgreSQL):
@@ -209,7 +209,7 @@ pattern.
   No request failed and no script error was logged.
 - The fix: `node bin/try-fix.js apply …/fix.diff ojs`, then `walk.js`
   and
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-settings-cancel-does-nothing/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pubmed-doaj-settings-cancel-does-nothing/neighbour.js)
   (the nearby behaviour; also run without the fix).
 - A "Save" after "Cancel" was not walked. `neighbour.js` shows that
   "Save" stores what the box holds after the manager has left the tab

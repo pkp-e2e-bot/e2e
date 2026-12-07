@@ -10,7 +10,7 @@
   - 3.3: OMP, OPS (code)
 - **Introduced** not traced; present since at least [cfe29021a](https://github.com/pkp/omp/commit/cfe29021a4faf6b607742f188aad7b34651d0914) (OMP) and [ffa67a3217](https://github.com/pkp/ops/commit/ffa67a321796698ec10fd3a1d0b4cdccebe0447d) (OPS), 2020-05-25, which gave the email its text in English only (`pkp/pkp-lib#4746`)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U12 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U12-announcements.md#a14)
+- **Tracked in** spec U12 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a14)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -158,9 +158,9 @@ A proposal; the team decides. Two French (Canada) texts in each app,
 copied from OJS's, and an upgrade migration in each app that fills the
 stored `ANNOUNCEMENT` texts left empty, so installed presses and servers
 get them too:
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-announcement-email-english-sentence/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-announcement-email-english-sentence/fix-omp.diff)
 and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-announcement-email-english-sentence/fix-ops.diff).
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-announcement-email-english-sentence/fix-ops.diff).
 
 ```diff
  msgid "emails.announcement.subject"
@@ -252,7 +252,7 @@ own for the installs that hold the empty text.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/french-announcement-email-english-sentence/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/french-announcement-email-english-sentence/walk.js)
+  [`shared/playwright/checks/issues/french-announcement-email-english-sentence/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-announcement-email-english-sentence/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on OJS (the control),
   OMP and OPS and reads the email from the mail catcher. Run it on an
   install freshly loaded from the default dataset:

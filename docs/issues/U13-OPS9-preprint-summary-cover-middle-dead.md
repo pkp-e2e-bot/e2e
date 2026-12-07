@@ -10,7 +10,7 @@
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/ojs#940` for `pkp/pkp-lib#1390` · [dba7c4b5a2](https://github.com/pkp/ojs/commit/dba7c4b5a27a4cef47c433addcd0444ff73d52ab) · 2016-07-22 · Nate Wright (NateWr) (the issue page); `pkp/ojs#1127` for `pkp/pkp-lib#2069` · [325957baf4](https://github.com/pkp/ojs/commit/325957baf4b48a0fc598a8d0da70a94a23eb8d3b) · 2016-12-07 · Nate Wright (NateWr) (every other list, OPS's included)
 - **Upstream** `pkp/pkp-lib#13775` (open), covering OPS, the team's copy of this issue (2026-11-10). Before it: none found (2026-10-01)
-- **Tracked in** spec U13 [OPS9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops9) (the journal side was found while writing this report; U13 has no entry for it)
+- **Tracked in** spec U13 [OPS9](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops9) (the journal side was found while writing this report; U13 has no entry for it)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -221,8 +221,8 @@ side:
 ```
 
 Diffs:
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/fix-ops.diff),
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/fix-ojs.diff).
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/fix-ops.diff),
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/fix-ojs.diff).
 A positioned cover with a z-index is painted above `.meta`, whose
 z-index is `auto`. The text lines already avoid the float, so the
 cover's link works over its whole area, and OJS keeps the positioning
@@ -269,7 +269,7 @@ can land separately. No data, API or plugin hook is touched.
 ## Evidence
 
 - Kept scripts:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/walk.js)
   takes the Steps on OPS and OJS on an install freshly loaded from the
   default dataset, and on OMP it clicks a book's cover in the catalog. It
   records the element under the pointer at eleven points down each
@@ -278,7 +278,7 @@ can land separately. No data, API or plugin hook is touched.
   cover: the title click, a click on the keyword "employees", and the
   layout of preprint 15 "Yam diseases and its management in Nigeria",
   which has no cover.
-  [rtl-check.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/rtl-check.js)
+  [rtl-check.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/preprint-summary-cover-middle-dead/rtl-check.js)
   gives OJS submission 17 a cover and the pages "71-98", sets
   `body[dir="rtl"]` in the browser (the dataset has no right-to-left
   language), and reads the page numbers' box against the cover's. Run

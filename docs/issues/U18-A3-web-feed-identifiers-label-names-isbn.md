@@ -10,7 +10,7 @@
   - 3.3: OPS (code; the journal's and the press's window has no such box)
 - **Introduced** `pkp/ops#351` for `pkp/pkp-lib#7623` · [0d3668ca57](https://github.com/pkp/ops/commit/0d3668ca5794b82457e681f69650c600a20b78bc) · 2022-09-16 · Jonas Raoni Soares da Silva (jonasraoni); carried to OJS and OMP by [e2bb67cd4e](https://github.com/pkp/webFeed/commit/e2bb67cd4e9f4854829411c009ecfab0f84b952d) for `pkp/pkp-lib#8770` (2023-03-14)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U18 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U18-web-feeds.md#a3)
+- **Tracked in** spec U18 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U18-web-feeds.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -158,7 +158,7 @@ Reword the label so it names what the option adds, in the shared plugin
 ```
 
 The diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/web-feed-identifiers-label-names-isbn/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/web-feed-identifiers-label-names-isbn/fix.diff).
 Tried on `main` on the three apps: the box reads the new label, and it
 ticks and saves as before. The window's other labels, and the Atom
 summaries with the box ticked and unticked again, read the same with the
@@ -198,7 +198,7 @@ Small: one English message in one plugin, with no code change.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/web-feed-identifiers-label-names-isbn/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/web-feed-identifiers-label-names-isbn/walk.js)
   takes the Steps and records the window's labels, the book's page (OMP)
   and, per feed, whether "ISBN" or the number appears and how the
   summaries open.

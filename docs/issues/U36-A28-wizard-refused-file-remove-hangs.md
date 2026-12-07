@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/ui-library#118` for `pkp/pkp-lib#6057` · [5cf37c989a](https://github.com/pkp/ui-library/commit/5cf37c989afe79c2a401b09c2d6c97e41ad1f4d5) · 2020-10-19 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U36 [A28](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a28)
+- **Tracked in** spec U36 [A28](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a28)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Include the `ajaxError` mixin in both components, as the other list
 panels and rows that send their own requests do
 (`HighlightsListPanel.vue`, `ContributorsListPanel.vue`,
 `CatalogListItem.vue`)
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-file-remove-hangs/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-file-remove-hangs/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/components/ListPanel/submissionFiles/SubmissionFilesListPanel.vue
@@ -210,7 +210,7 @@ the message's "Please reload" covers it.
   screens were not walked here.
 - The fix proposed in the report on "Cancel upload" after the file has
   been sent
-  ([U36-A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A25-cancel-upload-after-sent-keeps-file.md))
+  ([U36-A25](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A25-cancel-upload-after-sent-keeps-file.md))
   adds the same mixin to the panel; whichever lands first, the other
   drops that line.
 - Backport: on 3.5 the diff's two lines apply as they are. On 3.4 and
@@ -228,8 +228,8 @@ plugin hook touched, and a test; tried.
 ## Evidence
 
 - The kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-file-remove-hangs/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/wizard-refused-file-remove-hangs/lib.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-file-remove-hangs/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/wizard-refused-file-remove-hangs/lib.js)
   takes the Steps on OJS and OMP; its header names the commands
   (`MODE=nb`: a type choice and a removal the server accepts, for the
   trial).

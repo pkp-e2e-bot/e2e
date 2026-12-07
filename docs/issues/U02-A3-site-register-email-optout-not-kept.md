@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3964` for `pkp/pkp-lib#3836` · [15c1290474](https://github.com/pkp/pkp-lib/commit/15c1290474b5597a0cb0e005d2ee313eaf139181) · 2018-08-02 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U02 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a3)
+- **Tracked in** spec U02 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -173,7 +173,7 @@ if (!$this->getData('emailConsent')) {
 `blockPublicNotificationEmails(int $userId, Context $context)` is the
 current block unchanged, with `$context` in place of
 `$request->getContext()`. The full change is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-register-email-optout-not-kept/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-register-email-optout-not-kept/fix.diff).
 It reads the contexts from the groups the user holds once
 `saveRoleContent()` has run, not from the ticked groups that
 `validate()` reads for the consent check. So a ticked role that is not
@@ -220,7 +220,7 @@ Small: one method in one pkp-lib class, and a test.
 ## Evidence
 
 - The script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-register-email-optout-not-kept/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-register-email-optout-not-kept/walk.js)
   (helpers in `lib.js` beside it) takes steps 1–6 through the screens on
   OJS, OMP and OPS, on an install freshly loaded from the default
   dataset, and reads the "Notifications" tab and the server log.

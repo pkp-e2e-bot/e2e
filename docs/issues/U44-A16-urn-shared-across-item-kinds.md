@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10826` for `pkp/pkp-lib#10821` · [3fdd61a86a](https://github.com/pkp/pkp-lib/commit/3fdd61a86aa5ba6e72aac38304de38dea4c540b5) · 2025-01-20 · Bozana Bokan (bozana); with `pkp/ojs#4613` ([3576a57f07](https://github.com/pkp/ojs/commit/3576a57f0777a0a82a5698eddd7de41c815a9cd0)) and `pkp/omp#1813` ([0de89cb31c](https://github.com/pkp/omp/commit/0de89cb31cbd711110fe063a4ac500a11420e838), its commit titled for `pkp/pkp-lib#9497`)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U44 [A16](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a16)
+- **Tracked in** spec U44 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a16)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -206,7 +206,7 @@ Reach:
   its meta tags (the monograph's, a chapter page's the chapter's) and
   the per-format OAI record; and the native XML export of issues, articles, galleys, formats and files.
 - Separate faults, not covered here: the page's check leaves out the
-  wrong submission ([U44 A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U44-A4-article-own-urn-refused-as-in-use.md)),
+  wrong submission ([U44 A4](https://github.com/pkp/e2e/blob/main/docs/issues/U44-A4-article-own-urn-refused-as-in-use.md)),
   and two URNs that differ only in case pass (U44 A12).
 
 ## Proposed fix
@@ -252,9 +252,9 @@ OJS `PubIdPlugin::checkDuplicate()` (OMP the same with `Chapter` and
 ```
 
 The full diffs are
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-shared-across-item-kinds/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-shared-across-item-kinds/fix-ojs.diff)
 and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-shared-across-item-kinds/fix-omp.diff)
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-shared-across-item-kinds/fix-omp.diff)
 (the pkp-lib part is the same in both). It was tried on `main`: with it, steps 6 and 7 were refused with the
 "already in use" message on OJS and OMP, and step 9 still was. As a
 neighbour check, URNs no other item carries were saved on the issue (OMP:
@@ -314,7 +314,7 @@ Medium: the existing check is widened in place, a few lines each, but in three r
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-shared-across-item-kinds/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-shared-across-item-kinds/walk.js)
   (helpers in `lib.js` beside it), run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/urn-shared-across-item-kinds/walk.js`
   (the command's header names the reset) on an install freshly loaded from the default dataset (pkp/datasets

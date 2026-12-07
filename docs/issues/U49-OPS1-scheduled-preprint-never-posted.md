@@ -12,7 +12,7 @@
   · 2019-09-09 · Antti-Jussi Nygård (ajnyga); it made a future posted
   date schedule the preprint, with no task to post it later
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U49 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops1)
+- **Tracked in** spec U49 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -152,7 +152,7 @@ Reach:
 
 Register the shared publish task in OPS's scheduler, daily, as OMP
 does:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/scheduled-preprint-never-posted/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/scheduled-preprint-never-posted/fix.diff).
 
 ```diff
  use APP\tasks\UsageStatsLoader;
@@ -200,7 +200,7 @@ nothing for preprints whose date has not come.
   With the fix, they get a second acknowledgement when the task posts
   it (code). Whether the listener should skip `STATUS_SCHEDULED` is an
   open question awaiting the team's ruling (spec U49
-  [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops2)),
+  [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ops2)),
   so it is left out of this fix.
 - A new version scheduled while an earlier version stays posted is left
   out of this fix too. While the earlier version is posted, the
@@ -226,8 +226,8 @@ Small: one registration in one app file, following OMP's, and a test.
 ## Evidence
 
 - Kept script, which takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/scheduled-preprint-never-posted/walk.js),
-  with helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/scheduled-preprint-never-posted/lib.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/scheduled-preprint-never-posted/walk.js),
+  with helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/scheduled-preprint-never-posted/lib.js).
   Run: `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ops shared/playwright/checks/issues/scheduled-preprint-never-posted/walk.js`
   (`nb` as the argument runs the 30-day control alone;
   `PKP_E2E_LINE=stable-3_5_0` in front runs it on 3.5).

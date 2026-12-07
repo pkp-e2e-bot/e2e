@@ -10,7 +10,7 @@
   - 3.3: none (code; the icon is a button)
 - **Introduced** `pkp/ui-library#414` for `pkp/pkp-lib#9626` · [a67fd26f](https://github.com/pkp/ui-library/commit/a67fd26f7fca5db4b5a0cc3ef3ddc330390ffb64) · 2024-11-20 · Blesilda Ramirez (blesildaramirez)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U64 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#a7), spec U65 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a5)
+- **Tracked in** spec U64 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a7), spec U65 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -190,7 +190,7 @@ a `<button type="button">`.
 ## Proposed fix
 
 Make the root of `Tooltip.vue` a button again, with `type="button"`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/information-icons-out-of-keyboard-reach/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/information-icons-out-of-keyboard-reach/fix.diff)):
 
 ```diff
 -	<span
@@ -273,9 +273,9 @@ Small: one element in one component, and a test.
 
 - Kept script, run on an install loaded from PKP's default test
   dataset, in Chromium:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/information-icons-out-of-keyboard-reach/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/information-icons-out-of-keyboard-reach/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/information-icons-out-of-keyboard-reach/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/information-icons-out-of-keyboard-reach/lib.js).
   Run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/information-icons-out-of-keyboard-reach/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5; `WALK_PAGES=editorial`

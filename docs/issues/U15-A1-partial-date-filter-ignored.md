@@ -12,7 +12,7 @@
   - the filter ignored (`main`): `pkp/ojs#4963` and `pkp/ops#1067` for `pkp/pkp-lib#8920` · [71a7bfccec](https://github.com/pkp/ojs/commit/71a7bfccec891e519f676c8edbdf36f0265923da) · 2025-08-01 · Alec Smecher (asmecher)
   - the wrong date in the selects (`main`, 3.5): for `pkp/pkp-lib#10371` · [49d67ee7f9](https://github.com/pkp/pkp-lib/commit/49d67ee7f97dd9ab5292d410cb06e8bdd5de3f4e); 3.5 [a2836ee0a4](https://github.com/pkp/ojs/commit/a2836ee0a496ca6009155e67f81eeeb5f4d32f60), [2e9c5f5cfd](https://github.com/pkp/ops/commit/2e9c5f5cfd7deb828a2792fe80dc04a8c00562d1) · 2026-06-01 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U15 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a1)
+- **Tracked in** spec U15 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a1)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -51,7 +51,7 @@ filters.
   and shown as chosen. On a site whose time zone is east of UTC (most
   of Europe, Africa, Asia and Oceania), a full date is applied a day
   early with the built-in database search, the default; that is a
-  separate fault with [its own report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U15-A18-search-date-filter-day-early-east-of-utc.md), and the fix here is
+  separate fault with [its own report](https://github.com/pkp/e2e/blob/main/docs/issues/U15-A18-search-date-filter-day-early-east-of-utc.md), and the fix here is
   complete without it and can land before or after it.
 
 Medium: the filter is silently ignored, but a full date works. It would
@@ -159,10 +159,10 @@ Reach:
   (`DatabaseEngine`, the default) reads every date limit as the day
   before: `new \Carbon\Carbon($value)` turns the timestamp into a UTC
   date (`OpenSearchEngine` misreads it too, differently; see
-  [A18's report](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U15-A18-search-date-filter-day-early-east-of-utc.md)). That is a separate fault from
+  [A18's report](https://github.com/pkp/e2e/blob/main/docs/issues/U15-A18-search-date-filter-day-early-east-of-utc.md)). That is a separate fault from
   the same `pkp/pkp-lib#8920` change set
   ([b44cf27793](https://github.com/pkp/pkp-lib/commit/b44cf277933),
-  spec U15 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a18)).
+  spec U15 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a18)).
   It shifts full dates today, and partial dates too once this fault is
   fixed (read in the code, and walked with the fix applied: see
   Proposed fix).
@@ -182,7 +182,7 @@ with the start of the period (dateFrom) or its last day (dateTo).
 `builderFromRequest()` uses it for the query, and
 `SearchHandler::_assignDateFromTo()` uses it in place of its own
 `mktime()` (diff:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/fix.diff)):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/fix.diff)):
 
 ```php
 public static function getDateFilter(PKPRequest $request, string $prefix): ?int
@@ -215,7 +215,7 @@ them: they compared with `<=` against "day 32" at 23:59:59, which
 also took in the first day of the next month. Whether "Published
 Before" includes its day is open for full dates too, and the two
 `main` search drivers disagree (`OpenSearchEngine` uses `lte`; spec U15
-[A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a2)).
+[A2](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a2)).
 The fix follows whatever the team rules for a full date. If the ruling
 is "inclusive", one line changes: return `mktime(23, 59, 59, …)` for
 `dateTo` with an inclusive comparison, or return the next period's
@@ -313,7 +313,7 @@ test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/walk.js)
   (helpers in `lib.js` beside it) takes the Steps as a visitor on OJS
   and OPS and records the results and every select after each search.
   Switches for the fix trial: `ZONE=<zone>` (the site's `time_zone`,
@@ -327,15 +327,15 @@ test.
   install freshly loaded from pkp/datasets 7912e09 (2026-10-14), on
   2026-10-15 (first walked 2026-10-03 on e8dafbc, with the same
   results). The fix trial applied
-  [fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/fix.diff)
+  [fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/fix.diff)
   to OJS, OMP and OPS on `main`. The trial of this fix together with
   A18's change applied
-  [trial-with-a18.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/trial-with-a18.diff)
+  [trial-with-a18.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/partial-date-filter-ignored/trial-with-a18.diff)
   (fix.diff plus the two drivers' lines) for `NB=zone` alone. The
   fault does not depend on the database (MySQL not checked).
 - Time zone: the Steps' walks ran with `time_zone = UTC`, as the test
   installs are set. The day a limit lands on east of UTC is spec U15
-  [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U15-search.md#a18);
+  [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a18);
   3.5 has no such shift (A18's footnote). Checked in PHP with the lib's vendor: the fix's
   `getDateFilter()` fills a partial date to the same day in UTC,
   Europe/Prague, Asia/Tokyo and America/Vancouver (Year 2025 under

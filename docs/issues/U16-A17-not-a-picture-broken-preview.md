@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least the image upload box's first version, `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · 2018-10-23 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U16 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U16-categories.md#a17)
+- **Tracked in** spec U16 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a17)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -148,7 +148,7 @@ With the guard, `uploadFile` keeps `onAddFile()`'s copy, which has no
 `dropzoneOptions`, a `thumbnail` option does what dropzone's default
 does (set the preview template's image and its classes) only when it is
 given a string, so no request goes out. The whole change is
-[a17-fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-picture/a17-fix.diff)
+[a17-fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-picture/a17-fix.diff)
 (against an app root, so its paths start with `lib/ui-library/`).
 Tried on `main` on all three apps: with the fix, step 4 drew no preview
 and sent no request beyond the upload, and step 5 refused the file as
@@ -185,7 +185,7 @@ what the server receives.
 ## Evidence
 
 - The kept script
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/category-picture/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/category-picture/walk.js)
   takes these Steps (and those of the sibling reports U16-A6-A7 and
   U16-OMP1):
   `PART=upload PROBE_FEATURE=<fleet> PROBE_AGENT=<name> node bin/probe.js all shared/playwright/checks/issues/category-picture/walk.js`.

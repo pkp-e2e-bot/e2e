@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2215` for `pkp/pkp-lib#1908` · [fdff6af2e5](https://github.com/pkp/ojs/commit/fdff6af2e52edfe5dacd1cda6f2134ac627c370b) · 2019-01-16 · jmacgreg (jmacgreg); before it the row tested the setting it printed (3.1 and earlier: the Copyright Notice), and the change first shipped in 3.2.0
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U58 [OJS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#ojs1) · spec U67 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U67-archiving-preservation.md#a1)
+- **Tracked in** spec U58 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#ojs1) · spec U67 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U67-archiving-preservation.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -146,7 +146,7 @@ Reach:
 ## Proposed fix
 
 Guard the row with the setting it prints, in both templates
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archiving-pages-copyright-row-license-terms/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archiving-pages-copyright-row-license-terms/fix.diff)):
 
 ```diff
 -{if $journal->getLocalizedData('copyrightNotice')}
@@ -196,8 +196,8 @@ pattern, and an e2e check.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archiving-pages-copyright-row-license-terms/walk.js)
-  with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/archiving-pages-copyright-row-license-terms/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archiving-pages-copyright-row-license-terms/walk.js)
+  with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/archiving-pages-copyright-row-license-terms/lib.js),
   on an install freshly loaded from the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/archiving-pages-copyright-row-license-terms/walk.js`;
   `WALK_MODE=nb` runs the neighbour check (steps 1 to 3, then every row of

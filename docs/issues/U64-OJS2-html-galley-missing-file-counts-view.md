@@ -10,7 +10,7 @@
   - 3.3: none (code)
 - **Introduced** no PR (pushed straight to `main`, in the same push as the commit for `pkp/pkp-lib#12752`) · [03833b261f](https://github.com/pkp/ojs/commit/03833b261fd4d4cdb0bc9b96e238e69266ed4108) · 2026-07-13 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U64 [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs2)
+- **Tracked in** spec U64 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#ojs2)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -241,7 +241,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-galley-missing-file-counts-view/fix.diff),
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-galley-missing-file-counts-view/fix.diff),
 applied to OJS. With it the Steps give what Expected says: both
 addresses answer 404, the day's log has one line, the row reads "HTML"
 1, the file line 1, and the day's COUNTER requests 1. A dependent
@@ -306,7 +306,7 @@ above it, and a test.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 7912e09,
   2026-10-14, the `main` and `stable-3_5_0` PostgreSQL dumps):
-  [`shared/playwright/checks/issues/html-galley-missing-file-counts-view/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/html-galley-missing-file-counts-view/walk.js),
+  [`shared/playwright/checks/issues/html-galley-missing-file-counts-view/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/html-galley-missing-file-counts-view/walk.js),
   with `lib.js`, `article.html` and `figure.png` beside it (the folder
   stands alone). Run it with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/html-galley-missing-file-counts-view/walk.js`;

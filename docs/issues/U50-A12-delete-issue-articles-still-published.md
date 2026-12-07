@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/pkp-lib#12881` for `pkp/pkp-lib#12799` · [d52aa4c84b](https://github.com/pkp/pkp-lib/commit/d52aa4c84b740ec537b13141f88401e8d2e4cdc4) · 2026-06-09 · Erik Hanson (ewhanson), which broke the header; the bypass behind it since `pkp/ojs#3001` for `pkp/pkp-lib#6625` · [021590ec7e](https://github.com/pkp/ojs/commit/021590ec7e519f8cd196b597fc46f6437923e397) · 2021-01-20 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U50 [A12](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U50-issues.md#a12)
+- **Tracked in** spec U50 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a12)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -151,7 +151,7 @@ In `deleteIssue()`, take each published or scheduled publication offline
 through `unpublish()`, and then clear its issue. This is the pattern
 "Remove" already uses in `TocGridHandler::removeArticle()`: the same status
 filter, `unpublish()`, a fresh `get()`, then `edit()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delete-issue-articles-still-published/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delete-issue-articles-still-published/fix.diff)):
 
 ```diff
                  if ($publication->getData('issueId') === (int) $issue->getId()) {
@@ -225,12 +225,12 @@ already uses, plus an e2e scenario.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delete-issue-articles-still-published/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delete-issue-articles-still-published/walk.js),
   with helpers in `lib.js` beside it. Run it with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js ojs shared/playwright/checks/issues/delete-issue-articles-still-published/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets
   c657990, 2026-10-01, PostgreSQL). The walk with only scheduled articles:
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/delete-issue-articles-still-published/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/delete-issue-articles-still-published/neighbour.js),
   walked with the fix in and out.
 - Walked on `main` and `stable-3_5_0`, OJS. No request answered 500 and no
   script error was logged. OMP and OPS have no journal issues.

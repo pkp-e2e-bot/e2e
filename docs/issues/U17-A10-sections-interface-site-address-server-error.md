@@ -11,7 +11,7 @@
   - 3.3: none (code; no sections endpoint)
 - **Introduced** `pkp/pkp-lib#9939` and `pkp/ojs#4268` for `pkp/pkp-lib#9938` · [41fa40ffc8](https://github.com/pkp/pkp-lib/commit/41fa40ffc87754040bb364ec18cd8164a9600f24), [40ef7b6c4b](https://github.com/pkp/ojs/commit/40ef7b6c4b34e41156ba5e441b84d616713d804f) · 2024-05-08 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U17 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U17-sections.md#a10) (the site's address); A10's request for a section by a non-numeric id is tracked in [U09-A18-picture-over-request-limit-server-error](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md), which has its cause
+- **Tracked in** spec U17 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#a10) (the site's address); A10's request for a section by a non-numeric id is tracked in [U09-A18-picture-over-request-limit-server-error](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md), which has its cause
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -130,7 +130,7 @@ Reach:
   administrator's `index/api/v1/highlights` answers the same 500 from
   `HasRoles.php:63`, with and without this fix (seen on screen). That
   fault is spec U11's
-  [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a5)
+  [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a5)
   and is left out here.
 - Other controllers (read in the code). The ones that read the request's
   journal without `has.context` or a context policy are these:
@@ -147,7 +147,7 @@ Reach:
 
 Declare the need for a journal in the controller's route group, as the
 other journal-only controllers do
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sections-interface-site-address-server-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sections-interface-site-address-server-error/fix.diff)):
 
 ```diff
 --- a/lib/pkp/api/v1/sections/SectionController.php
@@ -215,7 +215,7 @@ Small: one line in one controller, and a test.
 
 - The script saved in pkp-e2e walks the Steps and the cases in the last
   paragraph of Observed:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sections-interface-site-address-server-error/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sections-interface-site-address-server-error/walk.js).
   On an install freshly loaded from the default dataset, from a
   pkp-e2e checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/sections-interface-site-address-server-error/walk.js`,

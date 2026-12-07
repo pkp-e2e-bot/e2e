@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; each "No … in context!")
 - **Introduced** `pkp/ops` [4109ca6688](https://github.com/pkp/ops/commit/4109ca6688e2f79a1e919507793d098084061c42), committed without a PR · 2019-06-04 · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U08 [OPS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#ops4)
+- **Tracked in** spec U08 [OPS4](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#ops4)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -123,7 +123,7 @@ Reach (read in the code on `main`):
 ## Proposed fix
 
 Give OPS the wording OJS and OMP use. This is a proposal:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/server-site-level-refusal-wording/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/server-site-level-refusal-wording/fix.diff),
 one line in OPS's English locale.
 
 ```diff
@@ -164,7 +164,7 @@ wording, tried on OPS.
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, all three apps in one run (OJS and OMP as the
   control, which read their "was found" sentences):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/server-site-level-refusal-wording/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/server-site-level-refusal-wording/walk.js),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/server-site-level-refusal-wording/walk.js`
   (`neighbour` as its argument runs the two neighbour pages alone).

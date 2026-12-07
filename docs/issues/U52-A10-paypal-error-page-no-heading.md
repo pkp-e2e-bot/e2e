@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#1816` (OJS) and `pkp/pkp-lib#2962` (OMP), no PR · [0a8f26026e](https://github.com/pkp/ojs/commit/0a8f26026ebe0f03cd7fbe3b50592258fe9f1ddc), [d9974686cf](https://github.com/pkp/omp/commit/d9974686cf9f7c0877090dc2c03cd00eadd8a670) · 2017-10-05, 2017-11-21 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U52 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a10)
+- **Tracked in** spec U52 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -184,8 +184,8 @@ Reach:
 
 Assign the page's name where the PayPal method assigns its message, in
 all three places. This is a proposal:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/fix-ojs.diff) and
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/fix-omp.diff), the same change in each app's plugin.
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/fix-ojs.diff) and
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/fix-omp.diff), the same change in each app's plugin.
 
 ```diff
              $templateMgr = TemplateManager::getManager($request);
@@ -238,8 +238,8 @@ data involved.
 
 - A Playwright script that runs the Steps on installs loaded from PKP's
   default test dataset, a journal and a press in one run:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/walk.js)
-  (helpers in [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/lib.js)), run with
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/walk.js)
+  (helpers in [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/paypal-error-page-no-heading/lib.js)), run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/paypal-error-page-no-heading/walk.js`.
   It records each page's answer, tab title, level-one headings,
   breadcrumb and text, and the server log's PayPal lines. The same run

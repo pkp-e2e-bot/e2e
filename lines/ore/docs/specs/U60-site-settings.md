@@ -1730,7 +1730,7 @@ site service, logged `PHP Warning: Undefined array key
 and stored the list. fn-m has the cause; the same path serves every tab.
 Live-probed 2026-09-26 (Side effects; all three apps): fn-m lists which
 saves logged it.
-Issue report: [pkp-e2e#885](https://github.com/jardakotesovec/pkp-e2e/issues/885) ([docs/issues/U60-A3-site-settings-save-logs-redirect-warning.md](../../../../docs/issues/U60-A3-site-settings-save-logs-redirect-warning.md)).
+Issue report: [pkp-e2e#885](https://github.com/pkp/e2e/issues/885) ([docs/issues/U60-A3-site-settings-save-logs-redirect-warning.md](../../../../docs/issues/U60-A3-site-settings-save-logs-redirect-warning.md)).
 
 <a id="fn-f-a4"></a>
 **f-a4** — fn-l: `PKPSiteService::validate()` passes the publication
@@ -1738,7 +1738,7 @@ schema's required and multilingual props to
 `ValidatorFactory::required()`. No screen reaches it: the page refuses
 first (fn-c), and only a direct request gets there; fn-l has the test
 tooling's request that stored an empty Site Name.
-Issue report: [pkp-e2e#886](https://github.com/jardakotesovec/pkp-e2e/issues/886) ([docs/issues/U60-A4-site-save-stores-empty-contact-email.md](../../../../docs/issues/U60-A4-site-save-stores-empty-contact-email.md)).
+Issue report: [pkp-e2e#886](https://github.com/pkp/e2e/issues/886) ([docs/issues/U60-A4-site-save-stores-empty-contact-email.md](../../../../docs/issues/U60-A4-site-save-stores-empty-contact-email.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — fn-j: the default theme declares its home-page and
@@ -1763,7 +1763,7 @@ the file's text (td16).
 Walked 2026-10-04 (Rule 21; all three apps, `main` and
 `stable-3_5_0`; the issue report below): the removed site style sheet
 still opened at its address.
-Issue report: [pkp-e2e#780](https://github.com/jardakotesovec/pkp-e2e/issues/780) ([docs/issues/U10-A5-removed-style-sheet-stays-public.md](../../../../docs/issues/U10-A5-removed-style-sheet-stays-public.md)).
+Issue report: [pkp-e2e#780](https://github.com/pkp/e2e/issues/780) ([docs/issues/U10-A5-removed-style-sheet-stays-public.md](../../../../docs/issues/U10-A5-removed-style-sheet-stays-public.md)).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Live-probed 2026-09-26 (Rule 1; all three apps, two runs
@@ -1777,7 +1777,7 @@ and `#settings` … `#orcidSiteSettings` their side tab. Typed, the forms
 their side tab, `#appearance/setup` "Site Setup" › "Settings". fn-b: the
 "Appearance" side tab "Setup" shares the id `setup` with the "Site Setup"
 top tab.
-Issue reports: [pkp-e2e#784](https://github.com/jardakotesovec/pkp-e2e/issues/784) ([docs/issues/U07-A7-settings-side-tab-reload-opens-first-tab.md](../../../../docs/issues/U07-A7-settings-side-tab-reload-opens-first-tab.md)), the reload; [pkp-e2e#887](https://github.com/jardakotesovec/pkp-e2e/issues/887) ([docs/issues/U60-A7-appearance-setup-tab-opens-site-setup.md](../../../../docs/issues/U60-A7-appearance-setup-tab-opens-site-setup.md)), the shared `setup` id.
+Issue reports: [pkp-e2e#784](https://github.com/pkp/e2e/issues/784) ([docs/issues/U07-A7-settings-side-tab-reload-opens-first-tab.md](../../../../docs/issues/U07-A7-settings-side-tab-reload-opens-first-tab.md)), the reload; [pkp-e2e#887](https://github.com/pkp/e2e/issues/887) ([docs/issues/U60-A7-appearance-setup-tab-opens-site-setup.md](../../../../docs/issues/U60-A7-appearance-setup-tab-opens-site-setup.md)), the shared `setup` id.
 
 <a id="fn-f-a8"></a>
 **f-a8** — `LoginHandler::_redirectAfterLogin()`: with a target context
@@ -1808,7 +1808,7 @@ home page from the site's Login page (`POST index/en/login/signIn` →
 302 `index/en/index` → 302 `publicknowledge/en`), and `dbarnes` on
 "Assigned to me" from the journal's own. No sign-in answered a server
 error.
-Issue report: [pkp-e2e#889](https://github.com/jardakotesovec/pkp-e2e/issues/889) ([docs/issues/U60-A8-site-login-lands-on-journal-home.md](../../../../docs/issues/U60-A8-site-login-lands-on-journal-home.md)).
+Issue report: [pkp-e2e#889](https://github.com/pkp/e2e/issues/889) ([docs/issues/U60-A8-site-login-lands-on-journal-home.md](../../../../docs/issues/U60-A8-site-login-lands-on-journal-home.md)).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Live-probed 2026-09-26 (Rule 17b; Side effects; all three
@@ -1851,7 +1851,7 @@ moves whenever a journal's row is written. Every load of Site Settings
 in the drive also saw the "Plugin Gallery" list fail with a server
 error, which this list does not cause
 ([Plugins management](U62-plugins-management.md#a1), A1).
-Issue report: [pkp-e2e#888](https://github.com/jardakotesovec/pkp-e2e/issues/888) ([docs/issues/U60-A11-site-redirect-list-ignores-journal-order.md](../../../../docs/issues/U60-A11-site-redirect-list-ignores-journal-order.md)).
+Issue report: [pkp-e2e#888](https://github.com/pkp/e2e/issues/888) ([docs/issues/U60-A11-site-redirect-list-ignores-journal-order.md](../../../../docs/issues/U60-A11-site-redirect-list-ignores-journal-order.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — `PKPSiteConfigForm` passes each journal's name through
@@ -1861,7 +1861,7 @@ text, so the name is escaped twice. Live-probed 2026-09-28 (Fields
 the option read `Alpha &amp; Omega …`, the only option whose text
 differed from its Hosted Journals name, while "Bulk Emails" read
 `Alpha & Omega …`; the drive of f-a11.
-Issue report: [pkp-e2e#891](https://github.com/jardakotesovec/pkp-e2e/issues/891) ([docs/issues/U60-A12-site-redirect-list-name-html-codes.md](../../../../docs/issues/U60-A12-site-redirect-list-name-html-codes.md)).
+Issue report: [pkp-e2e#891](https://github.com/pkp/e2e/issues/891) ([docs/issues/U60-A12-site-redirect-list-name-html-codes.md](../../../../docs/issues/U60-A12-site-redirect-list-name-html-codes.md)).
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — OMP's `TemplateManager::initialize()` has no
@@ -1872,7 +1872,7 @@ nothing in its place; the site form still uploads and stores the file.
 Live-probed 2026-09-26 (Rule 21; OMP): the sheet saved, reloaded as
 "styleSheet.css" and opened at its address, and no page of the site or of
 a press loaded it (td16).
-Issue report: [pkp-e2e#890](https://github.com/jardakotesovec/pkp-e2e/issues/890) ([docs/issues/U60-OMP1-press-ignores-site-style-sheet.md](../../../../docs/issues/U60-OMP1-press-ignores-site-style-sheet.md)).
+Issue report: [pkp-e2e#890](https://github.com/pkp/e2e/issues/890) ([docs/issues/U60-OMP1-press-ignores-site-style-sheet.md](../../../../docs/issues/U60-OMP1-press-ignores-site-style-sheet.md)).
 Upstream: [pkp/pkp-lib#12753](https://github.com/pkp/pkp-lib/issues/12753) (open).
 
 <a id="fn-f-ops1"></a>

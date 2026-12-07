@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code; "Next page" beside "Go to Previous page")
 - **Introduced** `pkp/ui-library#28` for `pkp/pkp-lib#3673` · [463d74c8](https://github.com/pkp/ui-library/commit/463d74c8ac903453350c4adf0b17be471c644320) · 2019-01-29 · Nate Wright (NateWr); on `main` since [c17db264](https://github.com/pkp/ui-library/commit/c17db264bd6089cbde2c899b8f3e783880fd251b) (`pkp/ui-library#29` for `pkp/pkp-lib#2906`)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U23 [A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a10)
+- **Tracked in** spec U23 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U23-submissions-dashboard.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ site's page links (Smarty `page_links`) are separate code.
 
 Give "Next" the label "Previous" already has, in the shared component,
 so every pager is covered
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pager-next-lacks-spoken-label/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pager-next-lacks-spoken-label/fix.diff)):
 
 ```diff
 --- a/lib/ui-library/src/components/Pagination/Pagination.vue
@@ -201,7 +201,7 @@ test.
 ## Evidence
 
 - Kept script:
-  [`shared/playwright/checks/issues/pager-next-lacks-spoken-label/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pager-next-lacks-spoken-label/walk.js)
+  [`shared/playwright/checks/issues/pager-next-lacks-spoken-label/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pager-next-lacks-spoken-label/walk.js)
   (helpers in `lib.js` beside it) takes the precondition and Steps 1–4
   on an install freshly loaded from the default dataset, reading the
   pager's accessibility tree:

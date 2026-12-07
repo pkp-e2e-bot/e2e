@@ -10,7 +10,7 @@
   - 3.3: none (code; no Unsubscribe page)
 - **Introduced** `pkp/pkp-lib#5091` for `pkp/pkp-lib#5048` · [81d6b7a071](https://github.com/pkp/pkp-lib/commit/81d6b7a071aed602115adf59f0a035c2363b6f96) · committed 2021-02-19, merged 2021-03-04 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U05 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a2)
+- **Tracked in** spec U05 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -168,7 +168,7 @@ Reach:
 
 Make `execute()` add the ticked types to the stored list instead of
 replacing it:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsubscribe-page-reenables-emails/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsubscribe-page-reenables-emails/fix.diff).
 
 ```diff
      public function execute(...$functionArgs)
@@ -238,7 +238,7 @@ already uses.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unsubscribe-page-reenables-emails/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unsubscribe-page-reenables-emails/walk.js).
   Its helpers are in `lib.js` beside it, which uses
   `review-change-email-unsubscribe-omits-type/lib.js` (the profile tab,
   the page, the mailbox) and `merge-fails-for-discussion-opener/lib.js`

@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** `pkp/pdfJsViewer#49` for `pkp/pkp-lib#4870` · [fc1af3d04b](https://github.com/pkp/pdfJsViewer/commit/fc1af3d04bffe0789021a6f3ca17ca0cbc01c94e) · 2020-02-19 · Nate Wright (NateWr); the HTML reader's notice `pkp/ojs#2581` for `pkp/pkp-lib#5277` · [c8030af21d](https://github.com/pkp/ojs/commit/c8030af21d406ef680123893159da38ea87d2160) · 2020-01-07 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U13 [A13](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a13)
+- **Tracked in** spec U13 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a13)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -167,7 +167,7 @@ Reach:
   (walked, `main` and 3.5; code on 3.4 and 3.3).
 - The preview page's own outdated notice (OPS, OMP) is a separate
   fault in the apps' page templates, reported in
-  [pkp-e2e#209](https://github.com/jardakotesovec/pkp-e2e/issues/209).
+  [pkp-e2e#209](https://github.com/pkp/e2e/issues/209).
   Its fix does not reach the readers, and this fix does not reach the
   pages.
 
@@ -179,12 +179,12 @@ Make the change in each reader's template and keep `isLatestPublication`
 as it is. The HTML reader also uses it to pick the versioned file
 address (with or without the `version` part), and since
 `pkp/pdfJsViewer#83` (the fix for
-[pkp-e2e#219](https://github.com/jardakotesovec/pkp-e2e/issues/219), merged
+[pkp-e2e#219](https://github.com/pkp/e2e/issues/219), merged
 2026-11-04) the PDF reader uses it the same way.
 
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-preview-reader-outdated/fix-ojs.diff)
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-preview-reader-outdated/fix-ojs.diff)
 (the PDF and HTML readers) and
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-preview-reader-outdated/fix-ops.diff)
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-preview-reader-outdated/fix-ops.diff)
 (the PDF reader). In `pkp/pdfJsViewer` `templates/display.tpl`:
 
 ```diff
@@ -267,7 +267,7 @@ OJS and OPS each need a submodule update.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/new-version-preview-reader-outdated/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/new-version-preview-reader-outdated/walk.js)
   (helpers in `lib.js`, the HTML file `u13a13-article.html` beside it)
   takes the Steps on OJS and OPS. It also takes them on OMP (submission
   14), where the preview's "PDF" answers "404 Not Found", and it reads
@@ -326,7 +326,7 @@ OJS and OPS each need a submodule update.
 - Seen on the way, not this fault: on the preview and on an older
   version, the PDF reader's own script fails with `MissingPDFException`
   and shows no document. That was U13 A2
-  ([pkp-e2e#219](https://github.com/jardakotesovec/pkp-e2e/issues/219)), fixed by `pkp/pdfJsViewer#83` on 2026-11-04.
+  ([pkp-e2e#219](https://github.com/pkp/e2e/issues/219)), fixed by `pkp/pdfJsViewer#83` on 2026-11-04.
 - Not driven: the author's preview; 3.4 and 3.3 (code only). The HTML
   reader's file still loading under the fix was read from its frame
   address (unchanged, with the `version` part), not from the frame's

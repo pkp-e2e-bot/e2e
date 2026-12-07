@@ -10,11 +10,11 @@
   - 3.3: none (code; no public review option)
 - **Introduced** not traced (the book page never had a display, so no commit broke one); the fault exists since OMP got the box, in [17b988fde4](https://github.com/pkp/omp/commit/17b988fde4e79492c82f747712fe82df8f84c543) (2026-01-22)
 - **Upstream** none found (2026-11-10)
-- **Tracked in** spec U69 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a26)
+- **Tracked in** spec U69 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a26)
 - **Checked** 2026-11-10, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
-Update 2026-11-05: OMP's public API for the reviews was walked on `main` and 3.5. On `main` every request to `api/v1/publicationPeerReviews` answered a server error with an empty body, and `api/v1/peerReviews` answered 404; 3.5 has neither address. That became its own report, [pkp-e2e#1086](https://github.com/jardakotesovec/pkp-e2e/issues/1086).
+Update 2026-11-05: OMP's public API for the reviews was walked on `main` and 3.5. On `main` every request to `api/v1/publicationPeerReviews` answered a server error with an empty body, and `api/v1/peerReviews` answered 404; 3.5 has neither address. That became its own report, [pkp-e2e#1086](https://github.com/pkp/e2e/issues/1086).
 
 Update 2026-11-10: that API now works, since `pkp/omp#2552` for
 `pkp/pkp-lib#13729`
@@ -40,7 +40,7 @@ setting "Make reviewer comments publicly visible with published
 content" (Settings › Workflow › Review › "Setup") does that, and it is
 off until the press turns it on. A journal's article page has the same
 fault, with a different fix
-([pkp-e2e#218](https://github.com/jardakotesovec/pkp-e2e/issues/218)).
+([pkp-e2e#218](https://github.com/pkp/e2e/issues/218)).
 
 ## Impact
 
@@ -174,7 +174,7 @@ The reach:
   has no `<pkp-open-review>` and never reads `$openReviewConfig`
   (checked in the code on `main`), so the element is new in both apps.
   That is its own report with a template-only fix,
-  [pkp-e2e#218](https://github.com/jardakotesovec/pkp-e2e/issues/218);
+  [pkp-e2e#218](https://github.com/pkp/e2e/issues/218);
   its proposed section is the one used here.
 - **Chapter pages** use `chapter.tpl` and show no review either; the
   reviews belong to the book, so the fix leaves them out (checked in
@@ -186,7 +186,7 @@ A proposal.
 
 **The section.** In OMP, OJS's bundle entry and handler data, and a
 new element on the page
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-public-review-never-shown/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-public-review-never-shown/fix.diff)):
 
 - `js/load_frontend.js`: copy OJS's file as it is. It imports
   `lib/pkp/js/load_frontend.js` and, on `DOMContentLoaded`, prepends a
@@ -301,7 +301,7 @@ wait on the layout decision.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-page-public-review-never-shown/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-page-public-review-never-shown/walk.js)
   (helpers in `lib.js` beside it): Steps 1–8, with books 5 and 14 read as
   controls, and after step 7 the public review records of books 16 and 5
   typed in the address bar, signed out (book 5's is empty); with the

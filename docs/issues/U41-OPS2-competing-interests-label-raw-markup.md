@@ -10,7 +10,7 @@
   - 3.3: OPS (code; the same entry, through the 2024 change's backport, shows as a "CI Policy" link with a broken address)
 - **Introduced** `pkp/pkp-lib#9574` (pushed without a PR on `main`) · [fc42763d00](https://github.com/pkp/pkp-lib/commit/fc42763d007e094e66cb539c494169b733dab8d9) · 2024-01-02 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-11-23)
-- **Tracked in** U41 [OPS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#ops2)
+- **Tracked in** U41 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#ops2)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -187,7 +187,7 @@ Interests" and its translations apply. For English:
 ```
 
 The whole change, 12 files, is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/competing-interests-label-raw-markup/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/competing-interests-label-raw-markup/fix.diff).
 Tried on OPS `main`: the Steps then show
 "Competing Interests" on "Add Contributor" and "Edit" and "Go to
 Competing Interests: This field is required." in the error list, and the
@@ -224,7 +224,7 @@ Small: locale files only, following the OJS change, tried.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/competing-interests-label-raw-markup/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/competing-interests-label-raw-markup/walk.js)
   (helpers in `lib.js` beside it), on an install reset to the dataset:
   `PROBE_FEATURE=<feature> node bin/probe.js all shared/playwright/checks/issues/competing-interests-label-raw-markup/walk.js [steps|french]`
   (`steps`, the Steps; `french`, the same form in the French interface
@@ -236,7 +236,7 @@ Small: locale files only, following the OJS change, tried.
   (2026-10-03), and their error list read
   "Go to Competing Interests: This field is required." on `main` on
   2026-11-20
-  ([sw20.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U41/SW20/sw20.js),
+  ([sw20.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U41/SW20/sw20.js),
   part `ci`).
 - Fix (2026-11-23):
   `node bin/try-fix.js apply shared/playwright/checks/issues/competing-interests-label-raw-markup/fix.diff ops`,

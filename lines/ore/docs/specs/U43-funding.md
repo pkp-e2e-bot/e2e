@@ -1064,7 +1064,7 @@ blanks manual names whenever a ROR is set; `Funder::name()` then has no
 cached record to fall back on). Live-probed 2026-08-28 on all three apps;
 deterministic on the campaign's test installs, whose servers have no
 outbound internet access.
-Issue report: [pkp-e2e#754](https://github.com/jardakotesovec/pkp-e2e/issues/754) ([docs/issues/U41-A5-registry-pick-saves-nameless.md](../../../../docs/issues/U41-A5-registry-pick-saves-nameless.md)), shared with [Contributors & affiliations A5](U41-contributors-and-affiliations.md#a5).
+Issue report: [pkp-e2e#754](https://github.com/pkp/e2e/issues/754) ([docs/issues/U41-A5-registry-pick-saves-nameless.md](../../../../docs/issues/U41-A5-registry-pick-saves-nameless.md)), shared with [Contributors & affiliations A5](U41-contributors-and-affiliations.md#a5).
 
 <a id="fn-f-a4"></a>
 **f-a4 — A4 evidence.** Live-probed 2026-08-28, two runs per app: after a
@@ -1074,15 +1074,15 @@ provided"; a full page reload brought both current (the saved name then
 listed). OJS refreshed in place. Same shared `FunderManager` component on
 all three (identical ui-library commit) — the per-app difference is
 unexplained at code level.
-Issue report: [pkp-e2e#873](https://github.com/jardakotesovec/pkp-e2e/issues/873) ([docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md](../../../../docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md)).
+Issue report: [pkp-e2e#873](https://github.com/pkp/e2e/issues/873) ([docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md](../../../../docs/issues/U42-A10-wizard-data-citations-funders-stale-press-server.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5 — A5 evidence.** Live-probed 2026-08-28 (OJS; shared ui-library
 components): the `TableCellOrder` up/down buttons expose no accessible
 name; in the multilingual name boxes the primary input's accessible name
 concatenates both languages' labels and the secondary input has none.
-Issue report: [pkp-e2e#619](https://github.com/jardakotesovec/pkp-e2e/issues/619) ([docs/issues/U46-A5-ordering-arrows-unnamed.md](../../../../docs/issues/U46-A5-ordering-arrows-unnamed.md)).
-Issue report: [pkp-e2e#755](https://github.com/jardakotesovec/pkp-e2e/issues/755) ([docs/issues/U41-A10-name-boxes-labels-run-together.md](../../../../docs/issues/U41-A10-name-boxes-labels-run-together.md)), shared with [Contributors & affiliations A10](U41-contributors-and-affiliations.md#a10).
+Issue report: [pkp-e2e#619](https://github.com/pkp/e2e/issues/619) ([docs/issues/U46-A5-ordering-arrows-unnamed.md](../../../../docs/issues/U46-A5-ordering-arrows-unnamed.md)).
+Issue report: [pkp-e2e#755](https://github.com/pkp/e2e/issues/755) ([docs/issues/U41-A10-name-boxes-labels-run-together.md](../../../../docs/issues/U41-A10-name-boxes-labels-run-together.md)), shared with [Contributors & affiliations A10](U41-contributors-and-affiliations.md#a10).
 
 <a id="fn-f-a6"></a>
 **f-a6 — A6 evidence.** `FieldAffiliationsRorAutoSuggest` with
@@ -1127,7 +1127,7 @@ fix leaves this path alone). The cached pick needs no server fetch (fn d).
 Not read in that walk: the wizard and the published page. A pick of a
 funder the cache lacks, on a server that reaches the registry, has not
 been driven.
-Issue report: [pkp-e2e#754](https://github.com/jardakotesovec/pkp-e2e/issues/754) ([docs/issues/U41-A5-registry-pick-saves-nameless.md](../../../../docs/issues/U41-A5-registry-pick-saves-nameless.md)), its neighbour check.
+Issue report: [pkp-e2e#754](https://github.com/pkp/e2e/issues/754) ([docs/issues/U41-A5-registry-pick-saves-nameless.md](../../../../docs/issues/U41-A5-registry-pick-saves-nameless.md)), its neighbour check.
 
 <a id="fn-f-a11"></a>
 **f-a11 — A11 evidence.** `Repository::validate()` attaches
@@ -1166,7 +1166,7 @@ funder's stored `grants`, so the change lands in the page's own copy and
 the next "Edit" refills the panel from it (code). The wizard's Funders
 section uses the same panel (code, not walked). The fix tried on OMP
 (new arrays in `addRow()` / `deleteRow()`) kept the grant.
-Issue report: [pkp-e2e#880](https://github.com/jardakotesovec/pkp-e2e/issues/880) ([docs/issues/U42-A13-citation-author-row-kept-after-close.md](../../../../docs/issues/U42-A13-citation-author-row-kept-after-close.md)), shared with [Citations & references A13](U42-citations-and-references.md#a13).
+Issue report: [pkp-e2e#880](https://github.com/pkp/e2e/issues/880) ([docs/issues/U42-A13-citation-author-row-kept-after-close.md](../../../../docs/issues/U42-A13-citation-author-row-kept-after-close.md)), shared with [Citations & references A13](U42-citations-and-references.md#a13).
 
 <a id="fn-f-ops1"></a>
 **f-ops1 — OPS1 evidence.** Live-probed 2026-08-28: the OPS submitting

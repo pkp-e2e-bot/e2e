@@ -10,7 +10,7 @@
   - 3.3: OJS (code)
 - **Introduced** no pull request; commit for issue `pkp/pkp-lib#1816` · [f637c95ff2](https://github.com/pkp/ojs/commit/f637c95ff2f38f26f3dfb3f596910aeb7770f743) · 2017-06-21 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U51 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U51-subscriptions.md#a15)
+- **Tracked in** spec U51 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a15)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -118,7 +118,7 @@ Reach:
 
 Give the count 1 its own string, and fall back to the counted string
 where a language has not translated it yet
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/month-week-lists-read-1-months/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/month-week-lists-read-1-months/fix.diff)).
 
 1. Two strings in OJS's `locale/en/manager.po`:
    `manager.subscriptionPolicies.oneMonth` "1 Month" and
@@ -189,10 +189,10 @@ English strings, and it was tried as written.
 
 - Script that takes the Steps, on an install freshly loaded from the
   default dataset (3.5: `PKP_E2E_LINE=stable-3_5_0` in front):
-  [`walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/month-week-lists-read-1-months/walk.js):
+  [`walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/month-week-lists-read-1-months/walk.js):
   `PROBE_FEATURE=issues-sb8 PROBE_AGENT=sb8 node bin/probe.js ojs shared/playwright/checks/issues/month-week-lists-read-1-months/walk.js`
 - The fix, with
-  [`neighbour.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/month-week-lists-read-1-months/neighbour.js)
+  [`neighbour.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/month-week-lists-read-1-months/neighbour.js)
   checking the other counts, the saved count 1 and the Canadian French
   lists:
   `node bin/try-fix.js apply shared/playwright/checks/issues/month-week-lists-read-1-months/fix.diff ojs`

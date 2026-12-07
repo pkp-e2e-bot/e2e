@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** for `pkp/pkp-lib#772` · [8070e9ab28](https://github.com/pkp/pkp-lib/commit/8070e9ab28441d056c5a07377bf32e1f3dcc402f) · 2017-02-15 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#772` (closed), "Respond to nonexistent monographs with a 404": its fix reached pkp-lib's submission policy, not the policy behind a press's book address
-- **Tracked in** spec U69 [A1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a1)
+- **Tracked in** spec U69 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -159,7 +159,7 @@ Reach:
   (`Repo::submission()->canCurrentUserDelete()`).
 - **Not this fault:** a book's earlier URL Path. The policy finds the
   book through any of its versions, and what follows is its own report
-  ([U69-A16-earlier-url-path-server-error.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U69-A16-earlier-url-path-server-error.md)).
+  ([U69-A16-earlier-url-path-server-error.md](https://github.com/pkp/e2e/blob/main/docs/issues/U69-A16-earlier-url-path-server-error.md)).
 - **`CoverHandler`** (omp `controllers/submission/CoverHandler.php`;
   code): the only other handler that adds the same policy set. No page
   requests it: the one template that builds its address,
@@ -176,7 +176,7 @@ Reach:
 
 Give OMP's policy the advice `SubmissionRequiredPolicy` and
 `PublicationRequiredPolicy` carry, word for word
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-book-address-asks-sign-in/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-book-address-asks-sign-in/fix.diff)):
 
 ```diff
 --- a/classes/security/authorization/OmpPublishedSubmissionRequiredPolicy.php
@@ -232,7 +232,7 @@ with no data repair.
 ## Evidence
 
 - The kept script,
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/unknown-book-address-asks-sign-in/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/unknown-book-address-asks-sign-in/walk.js),
   takes steps 1 to 5 on OMP and the control addresses on OJS and OPS,
   on installs freshly loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/unknown-book-address-asks-sign-in/walk.js`.

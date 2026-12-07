@@ -14,7 +14,7 @@
   native export give a chapter's authors their Contributors-list order;
   `pkp/pkp-lib#10526` (closed, fix in PR `pkp/omp#1754`) fixed the order
   the list reads the authors in (searched 2026-10-08)
-- **Tracked in** spec U72 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U72-chapters-work-type.md#a7)
+- **Tracked in** spec U72 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a7)
 - **Checked** 2026-10-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -318,7 +318,7 @@ whenever it filters by chapter, as 3.3's `ChapterAuthorDAO` did. In OMP's
 ```
 
 The diff, against the OMP root:
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-author-order-change-lost/fix.diff).
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-author-order-change-lost/fix.diff).
 The collector is the one place that joins the chapter's author links, so
 one line there fixes the grid's comparison, the version copy and the
 native export together. The row then holds two `seq` columns, and the
@@ -389,8 +389,8 @@ the fix.
 
 - Kept script, run on the default dataset after loading it (OMP alone has
   chapters):
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-author-order-change-lost/walk.js),
-  with [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/chapter-author-order-change-lost/lib.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-author-order-change-lost/walk.js),
+  with [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/chapter-author-order-change-lost/lib.js).
   With no argument it takes steps 1 to 6; `west` takes their 3.5 bracket;
   `twice` takes steps 7 to 10, with the bracket on 3.5; `edit done` takes
   steps 11 to 14; `neighbour` drags Khaled Fourati above John Valk.
@@ -419,7 +419,7 @@ the fix.
   added, PostgreSQL chose a merge join by author id instead (`EXPLAIN`
   in a transaction rolled back).
 - The wizard's list: walked by
-  [i08.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/U72/I08/i08.js)
+  [i08.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/U72/I08/i08.js)
   (its sections `wizard` and `tie`) on 2026-10-08, three runs on OMP
   `main`, on books it seeds itself, not the default dataset.
 - Contributor numbers on 3.5 and 3.4 were read in the code, not walked.

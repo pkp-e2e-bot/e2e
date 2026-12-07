@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [a09aa46d19](https://github.com/pkp/pkp-lib/commit/a09aa46d196539078b29ae8426a1384d86147d2a) (2019-10-31)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U09 [A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a17)
+- **Tracked in** spec U09 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a17)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -186,7 +186,7 @@ Reach:
 
 In both handlers, reject with TinyMCE's failure object, `remove: true`,
 and a message that is there even when the answer is not JSON
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-pasted-picture-kept-embedded/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-pasted-picture-kept-embedded/fix.diff)):
 
 ```diff
 --- a/lib/pkp/js/controllers/SiteHandler.js
@@ -271,7 +271,7 @@ Medium: a few lines, but in two repositories, pkp-lib and ui-library.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-pasted-picture-kept-embedded/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-pasted-picture-kept-embedded/walk.js),
   with its helpers in `lib.js` beside it. The same script holds the
   neighbour checks ("Insert/edit image" › "Upload" with the BMP, a BMP
   dropped into "Appearance" › "Setup" › "Page Footer", and an upload
@@ -314,7 +314,7 @@ Medium: a few lines, but in two repositories, pkp-lib and ui-library.
   only). ui-library's line comes from e77417b99 over 0d4e01fc2
   (`pkp/pkp-lib#4890`).
 - The sibling report on an answer that is not JSON:
-  [U09-A18-picture-over-request-limit-server-error](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md).
+  [U09-A18-picture-over-request-limit-server-error](https://github.com/pkp/e2e/blob/main/docs/issues/U09-A18-picture-over-request-limit-server-error.md).
 - Upstream search (pkp/pkp-lib, pkp/ojs, pkp/ui-library): "Failed to
   upload image", pasted image base64, `images_upload_handler`,
   `uploadPublicFile` tinymce, tinymce image upload error. Read and not

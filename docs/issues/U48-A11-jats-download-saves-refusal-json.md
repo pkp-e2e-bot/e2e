@@ -10,7 +10,7 @@
   - 3.3: none (code; no "JATS XML" page)
 - **Introduced** `pkp/ui-library#300` for `pkp/pkp-lib#7505` · [fa798c79](https://github.com/pkp/ui-library/commit/fa798c79fb17e2e8271b0ea975fe9c1528d2fd51) · 2023-12-18 · Dimitris Efstathiou (defstat)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U48 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a11)
+- **Tracked in** spec U48 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -160,7 +160,7 @@ Reach:
 
 A proposal: make "Download" save the XML the page shows, for an
 uploaded file as it already does for the generated one
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-download-saves-refusal-json/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-download-saves-refusal-json/fix.diff)).
 
 ```diff
 --- a/lib/ui-library/src/pages/workflow/components/publication/WorkflowPublicationJats.vue
@@ -239,7 +239,7 @@ access to that stage of the workflow.".
   bytes only for a UTF-8 file. A file in another encoding never reaches
   the page: `PKPJatsController::get()` cannot encode it as JSON and the
   page breaks for everyone
-  ([U48-A13-jats-image-upload-breaks-page.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U48-A13-jats-image-upload-breaks-page.md)),
+  ([U48-A13-jats-image-upload-breaks-page.md](https://github.com/pkp/e2e/blob/main/docs/issues/U48-A13-jats-image-upload-breaks-page.md)),
   so this fix changes nothing there.
 - On `stable-3_5_0` the diff applies (offset), but the component there
   does not import `useLocalize`: the backport adds that import.
@@ -251,7 +251,7 @@ Small: one method in one ui-library component, and a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/jats-download-saves-refusal-json/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/jats-download-saves-refusal-json/walk.js)
   with its `lib.js`. On an install of PKP's default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/jats-download-saves-refusal-json/walk.js`;
   `MODE=neighbour` in front for what the fix must leave unchanged, and

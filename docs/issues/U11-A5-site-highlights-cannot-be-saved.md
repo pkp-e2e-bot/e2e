@@ -11,7 +11,7 @@
   - 3.3: none (code; no highlights)
 - **Introduced** `pkp/pkp-lib#10267` for `pkp/pkp-lib#10266` · [6f727bb567](https://github.com/pkp/pkp-lib/commit/6f727bb567c1b68d6efc5748b3ac6264389edce0) · 2024-08-02 · Taslan Graham (taslangraham)
 - **Upstream** `pkp/pkp-lib#13521` (for `pkp/pkp-lib#13520`, the Confirm Access fix) fixes it on `main`, merged 2026-10-20, by its `HasRoles` change (`pkp/pkp-lib#13577` ports it to `ore`); nothing yet for 3.5
-- **Tracked in** spec U11 [A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U11-highlights.md#a5)
+- **Tracked in** spec U11 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U11-highlights.md#a5)
 - **Checked** 2026-10-04, each branch's tip; 2026-10-20, `main` with pkp-lib `58c2998847` in `lib/pkp`; 2026-11-05, `main` and `stable-3_5_0` tips (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -213,7 +213,7 @@ Reach:
   member function getId() on null", but from
   `SectionController::getMany()`, not from `HasRoles`. It is a separate
   fault with its own report,
-  [U17-A10](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U17-A10-sections-interface-site-address-server-error.md),
+  [U17-A10](https://github.com/pkp/e2e/blob/main/docs/issues/U17-A10-sections-interface-site-address-server-error.md),
   and this fix leaves it as it is (seen on screen).
 - Plugin routes get the same middleware (`pkp/pkp-lib#11357`), so a
   plugin route open at the site's address that lists a journal role
@@ -226,7 +226,7 @@ Reach:
 Restore the check that the PR's first commit had: in `HasRoles`, a role
 other than the site administrator matches only when the request has a
 journal
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-highlights-cannot-be-saved/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-highlights-cannot-be-saved/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/middleware/HasRoles.php
@@ -323,9 +323,9 @@ Small: one line in one shared middleware, and a unit test.
   site's address still 500, spec U17 A10, a separate fault).
 - The script saved in pkp-e2e walks the Steps, the control and the
   typed list address:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-highlights-cannot-be-saved/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-highlights-cannot-be-saved/walk.js)
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/site-highlights-cannot-be-saved/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/site-highlights-cannot-be-saved/lib.js).
   On an install freshly loaded from the default dataset, from a
   pkp-e2e checkout:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/site-highlights-cannot-be-saved/walk.js`,

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · committed 2018-10-23, merged 2019-01-09 · Nate Wright (NateWr)
 - **Upstream** `pkp/pkp-lib#11859` (open), covering a block plugin that was uninstalled rather than turned off; it is a sub-issue of `pkp/pkp-lib#11863`
-- **Tracked in** spec U09 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a15) · spec U10 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a4)
+- **Tracked in** spec U09 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a15) · spec U10 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -178,7 +178,7 @@ Reach:
 
 Give the "Sidebar" field only the placed blocks whose plugin is
 enabled, in `PKPAppearanceSetupForm` and `PKPSiteAppearanceForm`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/setup-save-refused-disabled-block/fix.diff),
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/setup-save-refused-disabled-block/fix.diff),
 paths relative to the app root):
 
 ```diff
@@ -269,9 +269,9 @@ Small: one filter in each of two form classes, no data repair.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/setup-save-refused-disabled-block/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/setup-save-refused-disabled-block/walk.js),
   with its helpers in `lib.js` beside it;
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/setup-save-refused-disabled-block/neighbour.js)
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/setup-save-refused-disabled-block/neighbour.js)
   is the neighbour check, run with the fix in and out. On an install
   freshly loaded from the default dataset, from a pkp-e2e checkout
   (`<feature>` names the set of test installs, `<id>` the output

@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** [9cbfcc323c](https://github.com/pkp/ops/commit/9cbfcc323c74f2ff54e9ecdd53cc1791424464c1) · 2019-06-05 · ajnyga (ajnyga), no PR: OPS kept only the production stage, while the task's shared link (pkp-lib, since 2013) names the submission stage
 - **Upstream** `pkp/pkp-lib#5738` (closed; its fix, `pkp/ops#12`, sent only the new-submission notice to the production stage and left this task's link)
-- **Tracked in** spec U05 [OPS3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#ops3)
+- **Tracked in** spec U05 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#ops3)
 - **Checked** 2026-10-20, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -166,7 +166,7 @@ Reach:
 
 Recommended: make the delegate link to the workflow the way pkp-lib's
 other submission links do,
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-task-link-workflow-stage-not-specified/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-task-link-workflow-stage-not-specified/fix.diff):
 
 ```diff
 --- a/lib/pkp/classes/notification/managerDelegate/SubmissionNotificationManager.php
@@ -231,7 +231,7 @@ Small: one line in the shared delegate, tried, plus a test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-task-link-workflow-stage-not-specified/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-task-link-workflow-stage-not-specified/walk.js)
   (helpers in `lib.js` beside it) takes the Steps on OJS, OMP and OPS,
   with OJS and OMP as the control. It runs as
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/ops-task-link-workflow-stage-not-specified/walk.js`
@@ -242,7 +242,7 @@ Small: one line in the shared delegate, tried, plus a test.
   top-level requests and the reply to the task press. No crash was recorded on
   any run.
 - Email control:
-  [email.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-task-link-workflow-stage-not-specified/email.js),
+  [email.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-task-link-workflow-stage-not-specified/email.js),
   run right after the walk on the same install
   (`… node bin/probe.js ops …/email.js`), reads the email `dbarnes`
   received for the walk's preprint, and opens its title link,

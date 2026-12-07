@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** OJS: `pkp/pkp-lib#1457` · [dba6c9d597](https://github.com/pkp/ojs/commit/dba6c9d5978b12ecd65fae02ab34e0229d3d8272) · 2015-12-06 · Bozana Bokan (bozana); OMP: `pkp/omp#306` for `pkp/pkp-lib#1527` · [825986f471](https://github.com/pkp/omp/commit/825986f471eeb933c5dd3a3dfec0f773efcdecd9) · 2016-07-12 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U44 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U44-identifiers.md#a11)
+- **Tracked in** spec U44 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -119,7 +119,7 @@ Reach:
 
 Skip the boxes that are not content kinds before using the match, in
 `updatePatternFormElementStatus_()`, one diff for OJS and OMP
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-settings-pattern-choice-script-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-settings-pattern-choice-script-error/fix.diff)):
 
 ```diff
  			$contentChoices.each(function() {
@@ -177,7 +177,7 @@ Small: a few lines in one JavaScript file per app, and an e2e check.
 ## Evidence
 
 - Kept walk:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/urn-settings-pattern-choice-script-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/urn-settings-pattern-choice-script-error/walk.js),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/urn-settings-pattern-choice-script-error/walk.js`
   on an install freshly loaded from the default dataset (pkp/datasets

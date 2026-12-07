@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** PKP bug `*7206*` (no PR) · [f22c5e4bc1](https://github.com/pkp/omp/commit/f22c5e4bc1f27e5a47f138271f89e0ca134136d0) · 2012-03-10 · Bruno Beghelli (beghelli)
 - **Upstream** `pkp/pkp-lib#13566` (closed without a fix for this fault: the issue's text names it as left out, and its fix covers another fault in the same query)
-- **Tracked in** spec U19 [OMP9](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#omp9)
+- **Tracked in** spec U19 [OMP9](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#omp9)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -136,7 +136,7 @@ Reach:
 Recommended, tried: match the press's set the way OJS and OPS do, by
 the exact set or anything under it, inside one group so that the date
 and identifier filters after it still apply
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-press-set-misses-series-deleted-records/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-press-set-misses-series-deleted-records/fix.diff)):
 
 ```diff
                      ->when(isset($set), function ($query) use ($set) {
@@ -150,7 +150,7 @@ and identifier filters after it still apply
 
 The grouping matters: OJS and OPS have the same two conditions without
 it, and there `orWhere` cancels the date limits for a section's set
-([pkp-e2e's report on U19 A20](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md)),
+([pkp-e2e's report on U19 A20](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A20-oai-section-set-deleted-records-ignore-dates.md)),
 whose fix groups them the same way. This is the only exact comparison
 with a stored set in OMP and pkp-lib.
 
@@ -199,7 +199,7 @@ Small: one condition in one OMP class, following the OJS and OPS twins.
 
 ## Evidence
 
-- Kept script: [shared/playwright/checks/issues/oai-press-set-misses-series-deleted-records/walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-press-set-misses-series-deleted-records/walk.js)
+- Kept script: [shared/playwright/checks/issues/oai-press-set-misses-series-deleted-records/walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-press-set-misses-series-deleted-records/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps on a freshly
   loaded default dataset, as `dbarnes`, and reads each OAI address as a
   harvester (no session). Run on main:

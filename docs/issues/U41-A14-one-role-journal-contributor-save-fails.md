@@ -11,7 +11,7 @@
   - 3.3: none (code; no contributor roles)
 - **Introduced** `pkp/pkp-lib#11765` for `pkp/pkp-lib#11378` · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-11 · jyhein (jyhein)
 - **Upstream** none found (2026-10-15)
-- **Tracked in** spec U41 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a14)
+- **Tracked in** spec U41 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a14)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -254,7 +254,7 @@ Reach:
 
 Send the hidden value as a list, as every other writer of
 `contributorRoles` does
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-role-journal-contributor-save-fails/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-role-journal-contributor-save-fails/fix.diff)):
 
 ```diff
          } else {
@@ -308,7 +308,7 @@ Small: one line in the shared form and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/one-role-journal-contributor-save-fails/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/one-role-journal-contributor-save-fails/walk.js)
   (helpers in `lib.js` beside it), run on an install freshly loaded with
   the default dataset:
   `node bin/probe.js all shared/playwright/checks/issues/one-role-journal-contributor-save-fails/walk.js`.

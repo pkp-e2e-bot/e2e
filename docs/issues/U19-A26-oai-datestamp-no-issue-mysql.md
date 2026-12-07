@@ -11,7 +11,7 @@
 - **Environment** only on MySQL 8.0 and MariaDB 10.11 (walked on MySQL 8.0.46 and MariaDB 10.11.19, PHP 8.3; also red on PHP 8.2 in pkp-e2e's daily CI over the other PHP and database versions); not on PostgreSQL (walked on 18.6; green on 16 in that CI)
 - **Introduced** `pkp/ojs#5039` for `pkp/pkp-lib#9295` · [1fb080776e](https://github.com/pkp/ojs/commit/1fb080776ef774c6c31e12e2450de0c29c4183c8) · 2025-08-06 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-11-17)
-- **Tracked in** U19 [A26](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a26) · ci-triage row C-U19-1
+- **Tracked in** U19 [A26](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a26) · ci-triage row C-U19-1
 - **Checked** 2026-11-17, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -183,7 +183,7 @@ Reach:
 A proposal for the team: give every argument of the `GREATEST` a
 fallback to the others, in the six places of
 `getRecordsRecordSetQuery()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-no-issue-mysql/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-datestamp-no-issue-mysql/fix.diff)):
 
 ```diff
 -                DB::raw('GREATEST(a.last_modified, i.last_modified, p.last_modified) AS last_modified'),
@@ -251,7 +251,7 @@ Small: one expression in six places in one file, and a unit test.
   NULL and `GREATEST(…)` NULL; on PostgreSQL the same row's `GREATEST`
   is the article's time.
 - pkp-e2e's daily CI over the other PHP and database versions, run
-  [43340246182](https://github.com/jardakotesovec/pkp-e2e/actions/runs/43340246182)
+  [43340246182](https://github.com/pkp/e2e/actions/runs/43340246182)
   (OJS `3c99722dc8`), reds the suite's OAI-PMH S3 and S5 on PHP 8.2
   with MySQL 8.0, PHP 8.2 with MariaDB 10.11 and PHP 8.3 with MySQL 8.0.
 - Tips: main OJS `925ed49f3b`, pkp-lib `3ed5d1c3b3`; stable-3_5_0 OJS

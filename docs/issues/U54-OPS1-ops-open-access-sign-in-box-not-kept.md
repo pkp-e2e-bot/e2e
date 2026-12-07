@@ -10,7 +10,7 @@
   - 3.3: OPS (code)
 - **Introduced** [3f69b496b5](https://github.com/pkp/ops/commit/3f69b496b5b6b6fa37de1c5b67ee6a41d0d9a8e6) · 2019-06-03 (no PR; before the first OPS release) · Antti-Jussi Nygård (ajnyga)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U54 [OPS1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U54-roles-configuration.md#ops1)
+- **Tracked in** spec U54 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#ops1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -134,7 +134,7 @@ Reach, checked in the code on `main` unless marked:
 - The same 2019 change left OPS's "Posting Mode" radio (Settings ›
   Distribution › "Access") posting a property the schema lacks. That
   radio has its own report and its own fix,
-  [U51-OPS1-posting-mode-says-saved-keeps-nothing.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U51-OPS1-posting-mode-says-saved-keeps-nothing.md).
+  [U51-OPS1-posting-mode-says-saved-keeps-nothing.md](https://github.com/pkp/e2e/blob/main/docs/issues/U51-OPS1-posting-mode-says-saved-keeps-nothing.md).
   A comparison of every field of the context forms with each app's
   context schema found no other field that posts to the context API
   without a schema property.
@@ -146,7 +146,7 @@ it keeps. The class stays, since pkp-lib's
 `ManagementHandler` builds the tab from it, and becomes an empty
 subclass, as OPS's `LicenseForm` and `ReviewGuidanceForm` already are.
 The patch is
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/fix.diff),
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/fix.diff),
 against the OPS root:
 
 ```diff
@@ -218,9 +218,9 @@ Small: one field out of one OPS form class, tried.
 
 - A Playwright script that runs the Steps on an install loaded from
   PKP's default test dataset, on OPS and on OJS and OMP as the control:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/walk.js),
   with helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/lib.js).
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/lib.js).
   Run it from a pkp-e2e checkout with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js all shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/walk.js`
   (`PROBE_FEATURE` names the install it drives, `PROBE_AGENT` the folder
@@ -232,7 +232,7 @@ Small: one field out of one OPS form class, tried.
   (`ckwantes`; OMP `aclark`) with the box ticked, and a signed-out
   visitor after the box is unticked again.
 - The second check ("User Registration"):
-  [neighbour.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/neighbour.js),
+  [neighbour.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/neighbour.js),
   run the same way.
 - The fix, tried 2026-10-02 on the `main` tips below:
   `node bin/try-fix.js apply shared/playwright/checks/issues/ops-open-access-sign-in-box-not-kept/fix.diff ops`,

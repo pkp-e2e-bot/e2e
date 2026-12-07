@@ -10,14 +10,14 @@
   - 3.3: none (code; no invitation wizard)
 - **Introduced** `pkp/pkp-lib#12462` for `pkp/pkp-lib#11803` · [cff680634e](https://github.com/pkp/pkp-lib/commit/cff680634ef0c36c567b30cef00f1fb3de8ee12b) · merged 2026-03-19 · Dimitris Efstathiou (defstat); on 3.5 by `pkp/pkp-lib#12431` ([58d31da09d](https://github.com/pkp/pkp-lib/commit/58d31da09d0021e3bef73287591c4b85c1e23e94)), first released in 3.5.0-4
 - **Upstream** `pkp/pkp-lib#13049` (open; fix in PR `pkp/pkp-lib#13230`, not yet in main: merging it is the whole fix for `main`, and 3.5 needs the same one-line change)
-- **Tracked in** spec U06 [A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a14)
+- **Tracked in** spec U06 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a14)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
 Update 2026-10-23: walked again on today's `main` and 3.5, unchanged.
 New: a fifth warning on "Edit Invitation" for an invitation with no
 Given Name, of another cause (U06
-[A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a17)); see Observed.
+[A17](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a17)); see Observed.
 
 ## Summary
 
@@ -34,7 +34,7 @@ and its email links carry the invitation's id.
 
 Opening "Edit Invitation" on an invitation with no Given Name adds a
 fifth warning, of another cause (U06
-[A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a17)),
+[A17](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a17)),
 which the fix proposed here does not reach.
 
 ## Impact
@@ -96,7 +96,7 @@ Steps 3 to 8 taken again with another address
 (`noname.hkq23p@mailinator.com`, or Nora's on a freshly loaded
 dataset), "Given Name" left empty at step 5 and that address's row
 opened at step 8, give step 8 a fifth line, of another cause (U06
-[A17](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U06-user-invitations.md#a17)):
+[A17](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a17)):
 
 ```
 PHP Warning:  Trying to access array offset on null in …/lib/pkp/classes/invitation/invitations/userRoleAssignment/handlers/UserRoleAssignmentInviteUIController.php on line 218
@@ -162,7 +162,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on `main` as
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-wizard-php-warnings/fix.diff):
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-wizard-php-warnings/fix.diff):
 with it, the Steps add no line to the log on any app. Checked both
 with and without the fix, with the same result: a sent invitation's
 accept and decline links carry its id, "Edit Invitation" opens that id, and the
@@ -208,7 +208,7 @@ makes the same change with the key written out
 - Kept script, which takes the Steps in the browser on an install loaded
   from PKP's default test dataset and records, for each step, the PHP
   lines the server log gained:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/invitation-wizard-php-warnings/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/invitation-wizard-php-warnings/walk.js),
   run as `node bin/probe.js <ojs|omp|ops|all> shared/playwright/checks/issues/invitation-wizard-php-warnings/walk.js`
   with `PROBE_FEATURE` naming the dataset install; `MODE=nb` runs the
   check of the links and the "Edit Invitation" id. Its steps 10 and 11

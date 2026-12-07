@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/ojs` [08c9c8a222](https://github.com/pkp/ojs/commit/08c9c8a222ecc3d6523dce923300ab5463f1cf85) (no PR; #3537 in the old tracker) · 2008-06-09 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U03 [A2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U03-user-profile.md#a2)
+- **Tracked in** spec U03 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -138,7 +138,7 @@ Reach:
   happens for a journal's style sheet in
   `PKPContextService::_saveFileParam()`, through `removeContextFile()`.
   That is a separate cause, reported in
-  [U10-A5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U10-A5-removed-style-sheet-stays-public.md).
+  [U10-A5](https://github.com/pkp/e2e/blob/main/docs/issues/U10-A5-removed-style-sheet-stays-public.md).
 - A successful upload in another format (a .png after a .jpg) leaves
   the earlier file behind too, because only the setting is replaced
   (read in the code). That is a separate leftover, not this cause.
@@ -151,7 +151,7 @@ Reach:
 Check the uploaded image's size on the temporary file, before it is
 moved into the public files, and return `false` without touching the
 setting or any file. The diff
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-gif-wipes-profile-image/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-gif-wipes-profile-image/fix.diff)):
 
 ```diff
 -        $uploadName = 'profileImage-' . (int) $user->getId() . $extension;
@@ -224,9 +224,9 @@ repair, tried.
 - A Playwright script that runs the Steps, with the text-file check, on
   installs loaded from PKP's default test dataset, all three apps in
   one run, making its own picture files:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-gif-wipes-profile-image/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-gif-wipes-profile-image/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-gif-wipes-profile-image/lib.js)):
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-gif-wipes-profile-image/lib.js)):
   `node bin/probe.js all shared/playwright/checks/issues/refused-gif-wipes-profile-image/walk.js [walk|neighbour]`,
   where `neighbour` uploads a 100 × 100 .gif, then a 400 × 400 .png,
   then presses "Delete" (run with the fix in and out).

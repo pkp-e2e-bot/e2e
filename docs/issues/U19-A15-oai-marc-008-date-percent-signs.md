@@ -15,7 +15,7 @@
   [d6b045e](https://github.com/pkp/pkp-lib/commit/d6b045eb39e2a782bfc0150d8f1e8f4addabc879))
   · 2024-09-06 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a15)
+- **Tracked in** spec U19 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a15)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -149,7 +149,7 @@ Reach:
   that day (not checked release by release).
 - The same pattern mistake in other templates is reported or tracked
   apart: the "Endnote/Zotero/Mendeley (RIS)" citation download
-  ([U13-A8-ris-download-dates-percent-signs.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U13-A8-ris-download-dates-percent-signs.md),
+  ([U13-A8-ris-download-dates-percent-signs.md](https://github.com/pkp/e2e/blob/main/docs/issues/U13-A8-ris-download-dates-percent-signs.md),
   another plugin and another fix), the announcement feed's Atom date
   (spec U12 A15) and the COUNTER report's `Created` attribute
   (`plugins/reports/counter/templates/reportxml.tpl` and `sushixml.tpl`,
@@ -157,14 +157,14 @@ Reach:
 - Not covered here: the `marcxml` template writes the field between
   quotation marks, which only the `oai_marc` schema asks for, so its
   field stays two characters over 40 with this fix. That is named in
-  [U19-A12-oai-marc-records-not-valid-for-their-schemas.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U19-A12-oai-marc-records-not-valid-for-their-schemas.md).
+  [U19-A12-oai-marc-records-not-valid-for-their-schemas.md](https://github.com/pkp/e2e/blob/main/docs/issues/U19-A12-oai-marc-records-not-valid-for-their-schemas.md).
 
 ## Proposed fix
 
 In both templates, write the pattern in `date()` form and give the
 modifier the date itself, without `|strtotime`. A proposal, tried on
 `main`; the team decides.
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-marc-008-date-percent-signs/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-marc-008-date-percent-signs/fix.diff)
 (against the OJS root):
 
 ```diff
@@ -227,13 +227,13 @@ the form the other templates use, with no data repair.
   freshly loaded from PKP's default test dataset (pkp/datasets 2c84c3c,
   2026-10-01, the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade
   needed):
-  [`shared/playwright/checks/issues/oai-marc-008-date-percent-signs/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-marc-008-date-percent-signs/walk.js),
+  [`shared/playwright/checks/issues/oai-marc-008-date-percent-signs/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-marc-008-date-percent-signs/walk.js),
   run with `PROBE_FEATURE=issues-a12 PROBE_AGENT=a12 node bin/probe.js ojs shared/playwright/checks/issues/oai-marc-008-date-percent-signs/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5; "a12" is the run's
   label). It takes the identifier from `ListIdentifiers`, opens each
   address in the browser, reads the field on the page and in the raw
   XML, and reads the "oai_dc" date as the control. Its helpers are in
-  [`../oai-marc-records-not-valid-for-their-schemas/lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/lib.js).
+  [`../oai-marc-records-not-valid-for-their-schemas/lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-marc-records-not-valid-for-their-schemas/lib.js).
 - The Europe/Prague walks: the same command with `Europe/Prague` as the
   script's argument. The install's own config is not edited; the script
   starts a second server for the same code and database with a copy of

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code; OPS has no abstract tag)
 - **Introduced** not traced; present since at least [0b59cec8a2](https://github.com/pkp/ojs/commit/0b59cec8a293b0da397632bbf87d675d136388e5) (2016-09-23)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U20 [A7](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a7)
+- **Tracked in** spec U20 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -178,9 +178,9 @@ DOAJ and DataCite exports write
 PubMed and citation exports read the abstract through `html2text()`.
 `trim()` drops the line breaks `html2text()` puts at the start and end.
 One diff per app root:
-[fix-ojs.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/fix-ojs.diff),
-[fix-omp.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/fix-omp.diff),
-[fix-ops.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/fix-ops.diff).
+[fix-ojs.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/fix-ojs.diff),
+[fix-omp.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/fix-omp.diff),
+[fix-ops.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/fix-ops.diff).
 Each place gets the same change, plus `use PKP\core\PKPString;`:
 
 ```diff
@@ -240,7 +240,7 @@ Medium: three repositories and two submodule updates.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/walk.js),
   with its helpers in `lib.js` beside it. Run it on an install freshly
   loaded from the default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/abstract-symbols-reach-search-tags-as-codes/walk.js`.

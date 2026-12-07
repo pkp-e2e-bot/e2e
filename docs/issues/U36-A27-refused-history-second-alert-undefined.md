@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** bug 7247 of pkp's old Bugzilla tracker (no pull request) · [90c85781c0](https://github.com/pkp/pkp-lib/commit/90c85781c0a557ae398c5b072022d2cc2652e70b) · 2012-04-11 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#11320` (open), covering the refusal in "Upload/Select Files" and naming this "undefined" alert as part of its symptom; this report's fix removes that alert there as well (the fault is in the loader both cases share), while the refusal stays #11320's subject. `pkp/pkp-lib#4074` (closed): a 2019 comment shows the same two alerts on another screen; that refusal was fixed, the second alert was not
-- **Tracked in** spec U36 [A27](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U36-submission-files.md#a27)
+- **Tracked in** spec U36 [A27](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a27)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -34,9 +34,9 @@ Information" on another stage's file in "Upload/Select Files".
   editors opening "More Information" on a file listed under another
   stage in "Upload/Select Files". Whether those two refusals are right
   is reported apart:
-  [pkp-e2e#531](https://github.com/jardakotesovec/pkp-e2e/issues/531)
+  [pkp-e2e#531](https://github.com/pkp/e2e/issues/531)
   (the assistant roles) and
-  [pkp-e2e#526](https://github.com/jardakotesovec/pkp-e2e/issues/526)
+  [pkp-e2e#526](https://github.com/pkp/e2e/issues/526)
   ("Upload/Select Files"). Fixing them removes both alerts in those two
   places; any other refused load keeps the second one.
 - **Way round** Press "OK" on both alerts. The window stays open on
@@ -145,9 +145,9 @@ Reach:
   it.
 - The two refusals the steps meet have causes of their own, each with
   its report:
-  [U36-A3-assistant-file-history-keeps-loading.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A3-assistant-file-history-keeps-loading.md)
+  [U36-A3-assistant-file-history-keeps-loading.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A3-assistant-file-history-keeps-loading.md)
   and
-  [U36-A19-select-files-other-stage-row-actions-refused.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U36-A19-select-files-other-stage-row-actions-refused.md).
+  [U36-A19-select-files-other-stage-row-actions-refused.md](https://github.com/pkp/e2e/blob/main/docs/issues/U36-A19-select-files-other-stage-row-actions-refused.md).
   Their fixes lift those two refusals; this report's fix removes the
   second alert from every refusal that remains.
 
@@ -155,7 +155,7 @@ Reach:
 
 A proposal: let `handleJson()` own the message, as every other caller
 does, and drop the loader's own alert
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-history-second-alert-undefined/fix.diff)).
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-history-second-alert-undefined/fix.diff)).
 
 ```diff
 --- a/lib/pkp/js/controllers/UrlInDivHandler.js
@@ -224,7 +224,7 @@ Small: three lines in one pkp-lib file, and an e2e scenario.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/refused-history-second-alert-undefined/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/refused-history-second-alert-undefined/walk.js)
   with its `lib.js`. On an install of PKP's default dataset:
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/refused-history-second-alert-undefined/walk.js`;
   `MODE=neighbour` in front for the successful loads the Proposed fix

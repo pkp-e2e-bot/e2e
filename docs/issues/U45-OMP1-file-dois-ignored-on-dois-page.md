@@ -12,7 +12,7 @@
   - the empty list: `pkp/pkp-lib#12119` and `pkp/omp#2197` for `pkp/pkp-lib#11887` · [0ccc9a3f0d](https://github.com/pkp/pkp-lib/commit/0ccc9a3f0db386caee94929f244fd3c3cc8f7620), [6a08a46f03](https://github.com/pkp/omp/commit/6a08a46f032a2203ff8362cfe3f5dcb11c37aa6c) · 2025-12-10 and 2025-12-17 · Bozana Bokan (bozana)
   - the filters: `pkp/omp#1070` for `pkp/pkp-lib#7682` · [695afbf86b](https://github.com/pkp/omp/commit/695afbf86bad0f5e495d2176a003941bd7784496) · 2022-02-22 · Erik Hanson (ewhanson)
 - **Upstream** none found (2026-10-12)
-- **Tracked in** spec U45 [OMP1](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#omp1)
+- **Tracked in** spec U45 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#omp1)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -69,7 +69,7 @@ DOIs" still fills a missing file DOI on any book that is ticked.
     DOIs", which fills any missing file DOI. A file's DOI can also be
     typed into its row; that saves it but reports "Some DOI(s) could
     not be updated" (U45
-    [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U45-dois.md#omp2)).
+    [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#omp2)).
   - "Mark DOIs Needs Sync": only by also marking a DOI of another kind
     registered on the same book. The status matters only to a
     registration agency plugin.
@@ -238,7 +238,7 @@ Reach:
 ## Proposed fix
 
 We propose adding the file kind to the collector's DOI methods, in
-[fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-dois-ignored-on-dois-page/fix.diff)
+[fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-dois-ignored-on-dois-page/fix.diff)
 (one OMP file):
 
 - `getAllowedDoiTypes()`: add `Repo::doi()::TYPE_SUBMISSION_FILE`.
@@ -334,7 +334,7 @@ already there, and no data repair.
 - Kept script that takes the Steps in the browser on OMP (OJS and OPS
   have no file DOIs), on an install loaded from PKP's default test
   dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/file-dois-ignored-on-dois-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/file-dois-ignored-on-dois-page/walk.js),
   run after `npm run fleet-prep -- --feature issues --dataset --reset`
   with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js omp shared/playwright/checks/issues/file-dois-ignored-on-dois-page/walk.js`.

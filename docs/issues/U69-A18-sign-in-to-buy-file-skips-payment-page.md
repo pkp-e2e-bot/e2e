@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/pkp-lib#3331` for `pkp/pkp-lib#3274` · [a153024bc9](https://github.com/pkp/pkp-lib/commit/a153024bc9c3c7102f5e097821321685bcf7d1b4) · 2018-01-30 · Bozana Bokan (bozana)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U69 [A18](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a18)
+- **Tracked in** spec U69 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a18)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -169,7 +169,7 @@ Send the buyer to Login the way the same method does for a free file a
 few lines above, and the way OJS does for an article for sale:
 `Validation::redirectLogin()`, which passes the address that was asked
 for as `REQUEST_URI`, the path with its query string
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sign-in-to-buy-file-skips-payment-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sign-in-to-buy-file-skips-payment-page/fix.diff)):
 
 ```diff
 --- a/pages/catalog/CatalogBookHandler.php
@@ -231,7 +231,7 @@ already makes.
 ## Evidence
 
 - The kept script takes the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/sign-in-to-buy-file-skips-payment-page/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/sign-in-to-buy-file-skips-payment-page/walk.js),
   with its helpers in `lib.js` beside it and in
   `priced-file-link-price-twice-or-missing/lib.js`. Run it on an
   install freshly loaded from the default dataset:
@@ -246,7 +246,7 @@ already makes.
   depends on the database. Datasets: pkp/datasets 92050d9 (2026-10-01).
   3.5 showed the same four landings.
 - The free file's view page logged a server error on `main` in each
-  walk, which is `jardakotesovec/pkp-e2e#282`.
+  walk, which is `pkp/e2e#282`.
 - Tips: OMP `main` 3b0ecf794 (pkp-lib 3dc90c81a6), `stable-3_5_0`
   b24879c3d (pkp-lib 1fb843f491), `stable-3_4_0` 0aec65441 (pkp-lib
   df13621c2d), `stable-3_3_0` 8e72fc883 (pkp-lib d446601ebe).

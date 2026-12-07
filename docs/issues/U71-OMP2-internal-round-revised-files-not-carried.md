@@ -10,7 +10,7 @@
   - 3.3: none (code; the list of revisions followed the round's stage)
 - **Introduced** `pkp/pkp-lib#7631` and `pkp/omp#1071` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U71 [OMP2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp2)
+- **Tracked in** spec U71 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U71-internal-review-stage.md#omp2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,7 +156,7 @@ Reach:
 Ask the trait for the stages in both `getSteps()` methods, in pkp-lib,
 where the rule lives; OMP's two subclasses then get the internal stages
 through `InInternalReviewRound` without a change of their own
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-round-revised-files-not-carried/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-round-revised-files-not-carried/fix.diff)):
 
 The changed lines (the linked diff is complete, and also drops the
 `SubmissionFile` import that `NewExternalReviewRound` no longer uses):
@@ -233,9 +233,9 @@ traits already have, and one test.
 ## Evidence
 
 - The kept script walks the Steps:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-round-revised-files-not-carried/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-round-revised-files-not-carried/walk.js),
   with its helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/internal-round-revised-files-not-carried/lib.js);
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/internal-round-revised-files-not-carried/lib.js);
   with `MODE=nb` in front it walks instead the External Review control
   of the Steps, which the fix must leave alone, and with `MODE=wr` the
   Steps and then the way round by hand on each target list. On an

@@ -10,7 +10,7 @@
   - 3.3: none (code; the same free-text box)
 - **Introduced** PR `pkp/pkp-lib#11884` (built on `pkp/pkp-lib#11830`) for `pkp/pkp-lib#10692` · [4730f670](https://github.com/pkp/pkp-lib/commit/4730f6707ea4a350ff8f733172b1c9537d5481b7) · 2025-09-16 · GaziYucel (GaziYucel)
 - **Upstream** none found (2026-10-19)
-- **Tracked in** spec U42 [A25](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U42-citations-and-references.md#a25)
+- **Tracked in** spec U42 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a25)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -185,7 +185,7 @@ text as saved. Fill only the identifiers that the save leaves empty,
 and store the citation at `PID_EXTRACTED`. The queued `ExtractPidsJob`
 then returns early, and the chain goes on from Crossref and OpenAlex as
 before
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-doi-replaced-by-reference-text/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-doi-replaced-by-reference-text/fix.diff)):
 
 ```php
 // getData(), as citations from before 3.6 have no status and getProcessingStatus() requires one.
@@ -257,7 +257,7 @@ Small: fifteen lines in one controller method, with two unit tests.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/typed-doi-replaced-by-reference-text/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/typed-doi-replaced-by-reference-text/walk.js)
   with its `lib.js`, on an install loaded from PKP's default test
   dataset (pkp/datasets `eaf024c5`, 2026-10-18, PostgreSQL).
   - It sets `job_runner = Off` in the install's config and takes Steps 1

@@ -1531,7 +1531,7 @@ asks for, its answer carries only a code such as
 "api.stats.400.wrongDateFormat", where a sentence saying what is wrong
 with the dates is expected. Choosing "All dates" on a journal, press or
 server with nothing published is refused this way
-([pkp-e2e#610](https://github.com/jardakotesovec/pkp-e2e/issues/610)),
+([pkp-e2e#610](https://github.com/pkp/e2e/issues/610)),
 and the "Error" window shows the code.
 
 A program that sends the statistics API a date or an "orderDirection"
@@ -2643,7 +2643,7 @@ chart and "Search Phrase · zzzz". "Issues" {OJS}, with issues 7/3
 <a id="fn-f-a1"></a>
 **f-a1** — fn-f (the null start date and the untranslated key).
 Live-probed 2026-09-27: td1.
-Issue report: [docs/issues/U64-A1-all-dates-error-nothing-published.md](../issues/U64-A1-all-dates-error-nothing-published.md), filed as [pkp-e2e#610](https://github.com/jardakotesovec/pkp-e2e/issues/610).
+Issue report: [docs/issues/U64-A1-all-dates-error-nothing-published.md](../issues/U64-A1-all-dates-error-nothing-published.md), filed as [pkp-e2e#610](https://github.com/pkp/e2e/issues/610).
 
 <a id="fn-f-a2"></a>
 **f-a2** — fn-c (`validateDateStartMin()`/`validateDateEndMax()` on an
@@ -2655,25 +2655,25 @@ empty box). Live-probed 2026-09-27: td2.
 and `end_date.before_or_equal` to `__('stats.dateRange.invalidEndDateMax')`
 without `['date' => …]`; on screen the date lands inside an
 untranslated code. Live-probed 2026-09-27: td5.
-Issue report: [docs/issues/U64-A3-counter-report-date-refusal-raw-code.md](../issues/U64-A3-counter-report-date-refusal-raw-code.md), filed as [pkp-e2e#626](https://github.com/jardakotesovec/pkp-e2e/issues/626).
+Issue report: [docs/issues/U64-A3-counter-report-date-refusal-raw-code.md](../issues/U64-A3-counter-report-date-refusal-raw-code.md), filed as [pkp-e2e#626](https://github.com/pkp/e2e/issues/626).
 
 <a id="fn-f-a4"></a>
 **f-a4** — fn-s. Live-probed 2026-09-27: td7.
-Issue report: [docs/issues/U64-A4-journal-geographical-data-opt-out-not-kept.md](../issues/U64-A4-journal-geographical-data-opt-out-not-kept.md), filed as [pkp-e2e#609](https://github.com/jardakotesovec/pkp-e2e/issues/609).
+Issue report: [docs/issues/U64-A4-journal-geographical-data-opt-out-not-kept.md](../issues/U64-A4-journal-geographical-data-opt-out-not-kept.md), filed as [pkp-e2e#609](https://github.com/pkp/e2e/issues/609).
 
 <a id="fn-f-a5"></a>
 **f-a5** — fn-n (restricted: site admin and manager roles alone) against
 fn-b (`counterR5` open to `ROLE_ID_SUB_EDITOR`); the list's fetch is
 `CounterReportsListPanel.vue`'s, and its 401 reaches the "Error" window
 through `ajaxErrorCallback()`. Live-probed 2026-09-27: td6.
-Issue report: [docs/issues/U64-A5-section-editor-counter-r5-error-while-restricted.md](../issues/U64-A5-section-editor-counter-r5-error-while-restricted.md), filed as [pkp-e2e#611](https://github.com/jardakotesovec/pkp-e2e/issues/611).
+Issue report: [docs/issues/U64-A5-section-editor-counter-r5-error-while-restricted.md](../issues/U64-A5-section-editor-counter-r5-error-while-restricted.md), filed as [pkp-e2e#611](https://github.com/pkp/e2e/issues/611).
 
 <a id="fn-f-a7"></a>
 **f-a7** — Live-probed 2026-09-27, three apps: the icons (`.tooltipButton`)
 are spans with no role, out of the tab order (`tabindex="-1"`); pressing
 one did nothing, and Shift+Tab from "Download Report" landed on "Daily".
 Hovering showed each text.
-Issue report: [docs/issues/U64-A7-information-icons-out-of-keyboard-reach.md](../issues/U64-A7-information-icons-out-of-keyboard-reach.md), filed as [pkp-e2e#616](https://github.com/jardakotesovec/pkp-e2e/issues/616).
+Issue report: [docs/issues/U64-A7-information-icons-out-of-keyboard-reach.md](../issues/U64-A7-information-icons-out-of-keyboard-reach.md), filed as [pkp-e2e#616](https://github.com/pkp/e2e/issues/616).
 
 <a id="fn-f-a8"></a>
 **f-a8** — Live-probed 2026-09-27, three apps: with `"Quoted"` applied on
@@ -2690,7 +2690,7 @@ under "Filters" showed whole in the window and gave
 Articles", read by an RFC 4180 reader as `Sec Q" two"`; the phrase
 `I27H\",split` was written `"Search Phrase","I27H\",split"`, three
 cells. The rows below them are the server's, a different writer (A20).
-Issue report: [docs/issues/U64-A8-statistics-download-quotes-break-parameter-lines.md](../issues/U64-A8-statistics-download-quotes-break-parameter-lines.md), filed as [pkp-e2e#615](https://github.com/jardakotesovec/pkp-e2e/issues/615).
+Issue report: [docs/issues/U64-A8-statistics-download-quotes-break-parameter-lines.md](../issues/U64-A8-statistics-download-quotes-break-parameter-lines.md), filed as [pkp-e2e#615](https://github.com/pkp/e2e/issues/615).
 
 <a id="fn-f-a9"></a>
 **f-a9** — Live-probed 2026-09-27, three apps: neither the server's answer to
@@ -2707,7 +2707,7 @@ correct one error." with "Go to Platform ID: This is not formatted
 correctly.", the box hidden, and the stored ID unchanged. The box is
 only hidden (`showWhen`, fn-q), so its value is still checked on
 "Save".
-Issue report: [docs/issues/U64-A10-hidden-platform-id-blocks-site-statistics-save.md](../issues/U64-A10-hidden-platform-id-blocks-site-statistics-save.md), filed as [pkp-e2e#620](https://github.com/jardakotesovec/pkp-e2e/issues/620).
+Issue report: [docs/issues/U64-A10-hidden-platform-id-blocks-site-statistics-save.md](../issues/U64-A10-hidden-platform-id-blocks-site-statistics-save.md), filed as [pkp-e2e#620](https://github.com/pkp/e2e/issues/620).
 
 <a id="fn-f-a11"></a>
 **f-a11** — Live-probed 2026-09-27, three apps: 63 downloaded files over
@@ -2717,7 +2717,7 @@ page asks for `Accept: text/tab-separated-values` and names the file
 `counterReport.tsv` (fn-l); the answer is `text/csv` with
 `Content-Disposition: attachment; filename=user-report-2026-09-27.csv`,
 which the page ignores.
-Issue report: [docs/issues/U64-A11-counter-report-tsv-comma-separated.md](../issues/U64-A11-counter-report-tsv-comma-separated.md), filed as [pkp-e2e#621](https://github.com/jardakotesovec/pkp-e2e/issues/621).
+Issue report: [docs/issues/U64-A11-counter-report-tsv-comma-separated.md](../issues/U64-A11-counter-report-tsv-comma-separated.md), filed as [pkp-e2e#621](https://github.com/pkp/e2e/issues/621).
 
 <a id="fn-f-a12"></a>
 **f-a12** — fn-c (`DateRange.vue`: no key handler, the list closes on
@@ -2746,7 +2746,7 @@ date can not be earlier than 2001-01-01."), which `ajaxError.js` shows
 before `error`; the port to Laravel routing (pkp/pkp-lib#9176) dropped
 it, so this is a regression, not a choice. Named in A1's issue report
 (f-a1) and left out of its fix.
-Issue report: [pkp-e2e#982](https://github.com/jardakotesovec/pkp-e2e/issues/982) ([docs/issues/U64-A14-stats-refusal-raw-code.md](../issues/U64-A14-stats-refusal-raw-code.md)).
+Issue report: [pkp-e2e#982](https://github.com/pkp/e2e/issues/982) ([docs/issues/U64-A14-stats-refusal-raw-code.md](../issues/U64-A14-stats-refusal-raw-code.md)).
 
 <a id="fn-f-a15"></a>
 **f-a15** — `IR::getTSVReportItems()` (OJS and OPS `classes/sushi/IR.php`;
@@ -2766,7 +2766,7 @@ rows read `"Nicolas Riouf"` with the iD on the first author and
 on the last; OPS "The Facets Of Job Satisfaction…" (two authors) read
 `"Urho Kekkonen"` and `"Urho Kekkonen(ORCID:…)"` likewise. The column
 setup: fn-l.
-Issue report: [pkp-e2e#987](https://github.com/jardakotesovec/pkp-e2e/issues/987) ([docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md](../issues/U64-A15-counter-ir-authors-column-last-author-only.md)).
+Issue report: [pkp-e2e#987](https://github.com/pkp/e2e/issues/987) ([docs/issues/U64-A15-counter-ir-authors-column-last-author-only.md](../issues/U64-A15-counter-ir-authors-column-last-author-only.md)).
 
 <a id="fn-f-a16"></a>
 **f-a16** — `IR::getReportItems()` (OJS and OPS `classes/sushi/IR.php`)
@@ -2781,7 +2781,7 @@ gave Alan Mwandenga, Amina Mansour and Nicolas Riouf each
 `"Identifier":"https://orcid.org/0000-0002-1825-0097"`, and Catherine
 Kwantes and Urho Kekkonen the same; two runs per line with the iD on
 the last author: only that author carried it.
-Issue report: [pkp-e2e#988](https://github.com/jardakotesovec/pkp-e2e/issues/988) ([docs/issues/U64-A16-sushi-ir-authors-share-orcid.md](../issues/U64-A16-sushi-ir-authors-share-orcid.md)).
+Issue report: [pkp-e2e#988](https://github.com/pkp/e2e/issues/988) ([docs/issues/U64-A16-sushi-ir-authors-share-orcid.md](../issues/U64-A16-sushi-ir-authors-share-orcid.md)).
 
 <a id="fn-f-a17"></a>
 **f-a17** — `LogUsageEvent` stores each galley-file visit's type from
@@ -2820,7 +2820,7 @@ range, as `rvaca`, gave `galleyViews` 1, `pdfViews` 1, `htmlViews` 0,
 `otherViews` 0. The PDF download counted under "File Views" and "PDF"
 in every run. No request failed. The article page's "Downloads" chart
 reads the same file records with no format filter: fn-x.
-Issue report: [pkp-e2e#1069](https://github.com/jardakotesovec/pkp-e2e/issues/1069) ([docs/issues/U64-A17-word-downloads-missing-from-article-statistics.md](../issues/U64-A17-word-downloads-missing-from-article-statistics.md)).
+Issue report: [pkp-e2e#1069](https://github.com/pkp/e2e/issues/1069) ([docs/issues/U64-A17-word-downloads-missing-from-article-statistics.md](../issues/U64-A17-word-downloads-missing-from-article-statistics.md)).
 
 <a id="fn-f-a18"></a>
 **f-a18** — Code read 2026-10-23, `main` and `stable-3_5_0`:
@@ -2846,7 +2846,7 @@ U64 S8 red in the nightly of 2026-10-31 (run 41164101437). Live-probed
 2026-11-02, OJS, OMP and OPS on `main` and `stable-3_5_0`, on freshly
 loaded dataset fleets: a new context whose one submission's date is
 2027-01-31 is offered 2027-03-01, and 2027-02-01 at 2027-01-28.
-Issue report: [docs/issues/U64-A19-counter-r5-earliest-date-skips-month-after-31st.md](../issues/U64-A19-counter-r5-earliest-date-skips-month-after-31st.md), filed as [pkp-e2e#1079](https://github.com/jardakotesovec/pkp-e2e/issues/1079).
+Issue report: [docs/issues/U64-A19-counter-r5-earliest-date-skips-month-after-31st.md](../issues/U64-A19-counter-r5-earliest-date-skips-month-after-31st.md), filed as [pkp-e2e#1079](https://github.com/pkp/e2e/issues/1079).
 
 <a id="fn-f-a20"></a>
 **f-a20** — The server's rows of every statistics download are written
@@ -2873,7 +2873,7 @@ Journal" 4 of 3; the control `Stats Plain "q", ok title` was written
 `"Stats Plain ""q"", ok title"` and read at width. The same with the
 section filter and the phrase "Stats" applied; the page listed the
 title whole.
-Issue report: [pkp-e2e#1131](https://github.com/jardakotesovec/pkp-e2e/issues/1131) ([docs/issues/U64-A20-csv-backslash-quote-splits-cell.md](../issues/U64-A20-csv-backslash-quote-splits-cell.md)).
+Issue report: [pkp-e2e#1131](https://github.com/pkp/e2e/issues/1131) ([docs/issues/U64-A20-csv-backslash-quote-splits-cell.md](../issues/U64-A20-csv-backslash-quote-splits-cell.md)).
 
 <a id="fn-f-a21"></a>
 **f-a21** — `PKP\submission\Collector::searchPhrase()`: each word is
@@ -2889,7 +2889,7 @@ OPS on PostgreSQL, two runs each as the scratch context's manager:
 `I27H\",split` and `I27H\` gave "0 of 0 articles" ("monographs",
 "preprints"); `I27H` gave "2 of 2", `",split` and `Plain "q", ok` "1
 of 1".
-Issue report: [pkp-e2e#1132](https://github.com/jardakotesovec/pkp-e2e/issues/1132) ([docs/issues/U64-A21-search-phrase-backslash-finds-nothing.md](../issues/U64-A21-search-phrase-backslash-finds-nothing.md)).
+Issue report: [pkp-e2e#1132](https://github.com/pkp/e2e/issues/1132) ([docs/issues/U64-A21-search-phrase-backslash-finds-nothing.md](../issues/U64-A21-search-phrase-backslash-finds-nothing.md)).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn-p. Live-probed 2026-09-27: td11; the side menu offers
@@ -2915,7 +2915,7 @@ downloads the file instead of showing it; each wrote one line. On a
 second scratch journal the same day, two runs, whose galley had
 figure.png uploaded and article.css missing, one view wrote two such
 lines.
-Issue report: [pkp-e2e#984](https://github.com/jardakotesovec/pkp-e2e/issues/984) ([docs/issues/U64-OJS2-html-galley-missing-file-counts-view.md](../issues/U64-OJS2-html-galley-missing-file-counts-view.md)).
+Issue report: [pkp-e2e#984](https://github.com/pkp/e2e/issues/984) ([docs/issues/U64-OJS2-html-galley-missing-file-counts-view.md](../issues/U64-OJS2-html-galley-missing-file-counts-view.md)).
 
 <a id="fn-f-ojs3"></a>
 **f-ojs3** — fn-h (`_processSearchPhrase()` matches the collector's
@@ -2929,21 +2929,21 @@ dropping No. 2 in the default order and No. 1 in the reversed one.
 `StatsIssueController::getMany()` defaults `count` to 30 and the
 download sends no `count` (fn-i), while the article list has no default
 count.
-Issue report: [docs/issues/U64-OJS4-download-issues-stops-at-30.md](../issues/U64-OJS4-download-issues-stops-at-30.md), filed as [pkp-e2e#612](https://github.com/jardakotesovec/pkp-e2e/issues/612).
+Issue report: [docs/issues/U64-OJS4-download-issues-stops-at-30.md](../issues/U64-OJS4-download-issues-stops-at-30.md), filed as [pkp-e2e#612](https://github.com/pkp/e2e/issues/612).
 
 <a id="fn-f-ojs5"></a>
 **f-ojs5** — Live-probed 2026-09-27 (two runs): the IR_A1 file's
 `Metric_Types` line and its `Total_Item_Investigations` and
 `Unique_Item_Investigations` rows per article. OJS
 `classes/sushi/IR_A1.php` (fn-l).
-Issue report: [docs/issues/U64-OJS5-ir-a1-lists-investigation-rows.md](../issues/U64-OJS5-ir-a1-lists-investigation-rows.md), filed as [pkp-e2e#627](https://github.com/jardakotesovec/pkp-e2e/issues/627).
+Issue report: [docs/issues/U64-OJS5-ir-a1-lists-investigation-rows.md](../issues/U64-OJS5-ir-a1-lists-investigation-rows.md), filed as [pkp-e2e#627](https://github.com/pkp/e2e/issues/627).
 
 <a id="fn-f-ojs6"></a>
 **f-ojs6** — Live-probed 2026-09-27 (three runs):
 `<Report … Name="eports\counter\classes\reports\CounterReportJR1"
 Title="Journal Report 1">` (AR1 likewise); `<ItemPlatform>` reads "Open
 Journal Systems". fn-p.
-Issue report: [docs/issues/U64-OJS6-counter-release-4-report-name-code-path.md](../issues/U64-OJS6-counter-release-4-report-name-code-path.md), filed as [pkp-e2e#628](https://github.com/jardakotesovec/pkp-e2e/issues/628).
+Issue report: [docs/issues/U64-OJS6-counter-release-4-report-name-code-path.md](../issues/U64-OJS6-counter-release-4-report-name-code-path.md), filed as [pkp-e2e#628](https://github.com/pkp/e2e/issues/628).
 
 <a id="fn-f-ojs7"></a>
 **f-ojs7** — The plugin's pkp/COUNTER library,

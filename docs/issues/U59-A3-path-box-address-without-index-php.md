@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` (with `pkp/ojs#2067`) for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · committed 2018-10-23, merged 2019-01-09 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U59 [A3](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U59-hosted-journals.md#a3)
+- **Tracked in** spec U59 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U59-hosted-journals.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -143,7 +143,7 @@ Reach:
 
 Pass the address a journal's path follows, `$request->getIndexUrl()`,
 instead of the base URL in the two callers, and say so in the form's
-docblock ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/path-box-address-without-index-php/fix.diff)):
+docblock ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/path-box-address-without-index-php/fix.diff)):
 
 ```diff
 --- a/lib/pkp/classes/components/forms/context/PKPContextForm.php
@@ -207,7 +207,7 @@ own pattern, and one assertion in an existing test.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/path-box-address-without-index-php/walk.js)
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/path-box-address-without-index-php/walk.js)
   (helpers in `lib.js` beside it). It takes steps 1 to 7 as written and
   then the control, on an install reset to the default dataset, and
   builds nothing itself:

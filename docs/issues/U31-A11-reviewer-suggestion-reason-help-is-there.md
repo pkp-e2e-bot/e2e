@@ -10,7 +10,7 @@
   - 3.3: none (code; no reviewer suggestions)
 - **Introduced** `pkp/pkp-lib#10497` for `pkp/pkp-lib#4787` · [08d4cf9c89](https://github.com/pkp/pkp-lib/commit/08d4cf9c89dbf559f3a3becb5af86f13d48fb849) · 2025-02-26 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-04)
-- **Tracked in** spec U31 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a11)
+- **Tracked in** spec U31 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a11)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -117,7 +117,7 @@ Reach:
 ## Proposed fix
 
 Correct the English string
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-reason-help-is-there/fix.diff);
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-reason-help-is-there/fix.diff);
 its paths start at the app root, so `git apply -p3` in a pkp-lib clone):
 
 ```diff
@@ -163,7 +163,7 @@ Small: one English string in pkp-lib.
 
 ## Evidence
 
-- Kept script: [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/walk.js) with its [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/lib.js),
+- Kept script: [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/walk.js) with its [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/lib.js),
   shared with the report on the default reviewer-suggestion guidance,
   on an install freshly loaded from the default dataset:
   `WALK_MODE=reason node bin/probe.js all shared/playwright/checks/issues/reviewer-suggestion-guidance-misspells-valuable/walk.js`

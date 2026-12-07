@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** no PR, for `pkp/pkp-lib#1279` · [720d9c957f](https://github.com/pkp/omp/commit/720d9c957f31567419958bac7b18d6d02f095210) · 2016-03-18 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#8406` (closed without a fix for this point), whose PRs changed other tags of the same plugin
-- **Tracked in** spec U20 [OMP5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#omp5)
+- **Tracked in** spec U20 [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#omp5)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -127,7 +127,7 @@ Reach:
 
 Name the page the way its links do: the `view` operation, with each
 part's best ID, in "DC.Identifier.URI" and in "DC.Identifier" beside it
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-uri-names-book-page/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-uri-names-book-page/fix.diff)):
 
 ```diff
 -        $templateMgr->addHeader('dublinCoreIdentifier', '<meta name="DC.Identifier" content="' . htmlspecialchars($submissionBestId . '/' . $publicationFormat->getId() . '/' . $submissionFile->getId()) . '"/>');
@@ -188,9 +188,9 @@ Cypress check.
 
 - A Playwright script that takes the Steps on an install loaded from
   PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-uri-names-book-page/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-uri-names-book-page/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/book-file-page-uri-names-book-page/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/book-file-page-uri-names-book-page/lib.js)),
   run with
   `PROBE_FEATURE=issues PROBE_AGENT=walk node bin/probe.js omp shared/playwright/checks/issues/book-file-page-uri-names-book-page/walk.js`;
   `WALK=neighbour` in front runs the neighbour check alone. The fix was
@@ -223,7 +223,7 @@ Cypress check.
 - The walks' file pages also recorded the PDF viewer's script error
   and, on `main`, a server error on the file download (since fixed by
   `pkp/pkp-lib#13444`). The script error is reported apart
-  ([U69-A9-pdf-view-page-script-error.md](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U69-A9-pdf-view-page-script-error.md));
+  ([U69-A9-pdf-view-page-script-error.md](https://github.com/pkp/e2e/blob/main/docs/issues/U69-A9-pdf-view-page-script-error.md));
   neither touches the tags.
 - Who reads the tag, checked 2026-10-03 in public sources: Google
   Scholar's inclusion guidelines name Dublin Core tags as a last resort

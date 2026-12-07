@@ -10,7 +10,7 @@
   - 3.3: OMP (code)
 - **Introduced** `pkp/ui-library#88` for `pkp/pkp-lib#5865` · [d0ffc05ab4](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3) · 2020-05-13 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-03)
-- **Tracked in** spec U70 [A11](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U70-catalog-management.md#a11)
+- **Tracked in** spec U70 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a11)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -131,7 +131,7 @@ Reach:
 
 Recommended (a proposal; the team decides): change the English text of
 the two keys to name only the arrows, in OMP's `locale/en/submission.po`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-notice-drag/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-notice-drag/fix.diff)):
 
 ```diff
  msgid "submission.list.orderingFeatures"
@@ -186,7 +186,7 @@ Small: two strings in one English locale file.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-notice-drag/walk.js).
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/catalog-ordering-notice-drag/walk.js).
   It takes the Steps as `dbarnes` on PKP's default dataset (pkp/datasets
   566bb1f, 2026-10-03). The drag is a mouse press on the title, fifteen
   small moves up and a release. It records the notice and the row order

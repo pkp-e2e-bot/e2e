@@ -6,8 +6,9 @@ not here. `docs/README.md` is the map of the documentation.
 
 On GitHub the repo is `pkp/e2e`, and its private companion is
 `pkp/e2e-sec` (until 2026-12-07 they were `jardakotesovec/pkp-e2e` and
-`jardakotesovec/pkp-e2e-sec`; links written before then carry those
-addresses and GitHub redirects them). "pkp-e2e" stays the name these docs,
+`jardakotesovec/pkp-e2e-sec`; the links in both repos name the new
+addresses, and copies filed on pkp's trackers before then still carry the
+old ones, which GitHub redirects). "pkp-e2e" stays the name these docs,
 the clone folders and the `pkp-e2e#N` issue labels use.
 
 - **Start every feature session with `docs/process/RUNBOOK.md`** (the loop,

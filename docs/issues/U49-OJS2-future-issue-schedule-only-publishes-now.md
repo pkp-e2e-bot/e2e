@@ -10,7 +10,7 @@
   - 3.3: none (code; no issue assignment choices)
 - **Introduced** `pkp/ojs#5039` with `pkp/ui-library#683` for `pkp/pkp-lib#9295` · [1fb080776e](https://github.com/pkp/ojs/commit/1fb080776ef774c6c31e12e2450de0c29c4183c8) · 2025-08-06 · Touhidur Rahman (touhidurabir)
 - **Upstream** none found (2026-10-02)
-- **Tracked in** spec U49 [OJS2](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs2)
+- **Tracked in** spec U49 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -187,7 +187,7 @@ To Future Issue and Schedule Only" when only future issues exist, "Don't
 Assign To An Issue" otherwise. The query follows
 `getAvailableAssignmentOption()`, which already filters by
 `filterByPublished()`
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/future-issue-schedule-only-publishes-now/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/future-issue-schedule-only-publishes-now/fix.diff)):
 
 ```diff
 -        $issueExists = Repo::issue()
@@ -251,9 +251,9 @@ Small: one method in one OJS file, and the test.
 
 - Kept script that takes the Steps through the screens on an install
   loaded from PKP's default test dataset:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/future-issue-schedule-only-publishes-now/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/future-issue-schedule-only-publishes-now/walk.js)
   (helpers in
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/future-issue-schedule-only-publishes-now/lib.js)),
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/future-issue-schedule-only-publishes-now/lib.js)),
   run with
   `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/issues/future-issue-schedule-only-publishes-now/walk.js [walk|neighbour]`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). `neighbour` is the

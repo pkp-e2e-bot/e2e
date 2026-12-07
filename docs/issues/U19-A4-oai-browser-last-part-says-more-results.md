@@ -12,7 +12,7 @@
   · 2008-12-02 · Alec Smecher (asmecher), the commit that added the
   stylesheet
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U19 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U19-oai-pmh.md#a4)
+- **Tracked in** spec U19 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -141,7 +141,7 @@ Reach:
 ## Proposed fix
 
 A proposal, tried on main:
-[`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-browser-last-part-says-more-results/fix.diff)
+[`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-browser-last-part-says-more-results/fix.diff)
 applied to the three apps. With it, the last part of steps 3 and 5
 reads "There are no more results." above "completeListSize" and
 "cursor", with no "resumptionToken:" row and no "Resume". Every earlier
@@ -216,14 +216,14 @@ Small: two conditions in one template of one file.
   on an install freshly loaded from PKP's default test dataset
   (pkp/datasets 2c84c3c, 2026-10-01, the `main` and `stable-3_5_0`
   PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/oai-browser-last-part-says-more-results/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-browser-last-part-says-more-results/walk.js),
+  [`shared/playwright/checks/issues/oai-browser-last-part-says-more-results/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-browser-last-part-says-more-results/walk.js),
   run with `PROBE_FEATURE=issues-a4 PROBE_AGENT=a4 node bin/probe.js all shared/playwright/checks/issues/oai-browser-last-part-says-more-results/walk.js`
   (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5). It presses "Resume" on
   the page and reads the raw XML beside each part. On 3.5 every step
   showed what main showed.
 - How the walk sets `oai_max_records = 1`: it does not edit the
   install's config. `startPagedServer()` in the script's
-  [`lib.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/oai-browser-last-part-says-more-results/lib.js)
+  [`lib.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-browser-last-part-says-more-results/lib.js)
   serves the same checkout and database on a second port through a copy
   of the config that differs in that value and in the port. The control
   is read on the install's own address, where the value is 100.

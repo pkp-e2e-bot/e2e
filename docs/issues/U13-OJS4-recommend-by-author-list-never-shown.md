@@ -11,7 +11,7 @@
   - 3.3: none (code)
 - **Introduced** `pkp/ojs#4963` for `pkp/pkp-lib#8920` · [c7d20e95dd](https://github.com/pkp/ojs/commit/c7d20e95dde04487c9cf0dce7905d542523e55bb) · 2025-07-09 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs4)
+- **Tracked in** spec U13 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -147,7 +147,7 @@ Reach:
 Read the items by the keys the collection carries, as the search page
 does, and show the issue link only when there is an issue, as the
 "Recommend Similar Articles" template does. One template in OJS
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommend-by-author-list-never-shown/fix.diff)):
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-by-author-list-never-shown/fix.diff)):
 
 ```diff
 --- a/plugins/generic/recommendByAuthor/templates/articleFooter.tpl
@@ -217,7 +217,7 @@ A proposal. Small: one template, tried.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/recommend-by-author-list-never-shown/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/recommend-by-author-list-never-shown/walk.js),
+  [`shared/playwright/checks/issues/recommend-by-author-list-never-shown/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-by-author-list-never-shown/walk.js),
   with its helpers in `lib.js` beside it, run with
   `PROBE_FEATURE=issues-ir4 PROBE_AGENT=ir4 node bin/probe.js ojs shared/playwright/checks/issues/recommend-by-author-list-never-shown/walk.js`.
   It records each article page's status, the list's items and links,

@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR (before GitHub) · [6b199bf6f7](https://github.com/pkp/omp/commit/6b199bf6f7e09a9aa018e61dc43e752ec7e7f815) · 2010-01-18 · Juan Pablo Alperin (jalperin), in OMP; moved unchanged to pkp-lib by [51f4f73184](https://github.com/pkp/pkp-lib/commit/51f4f731842b2fa6f10c17e6325a9b48c3d1ee1b) (2013-03-11, Jason Nugent (jnugent))
 - **Upstream** none found (2026-10-07)
-- **Tracked in** spec U39 [A4](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a4)
+- **Tracked in** spec U39 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U39-submission-and-publisher-libraries.md#a4)
 - **Checked** 2026-10-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -190,7 +190,7 @@ Reach:
 
 A proposal: take the base as everything before the last dot of the
 shortened name, on both lines
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-download-name-cut/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-download-name-cut/fix.diff)):
 
 ```diff
          $truncated = $this->truncateFileName($originalFileName, 127 - Str::length($suffix) - 1);
@@ -269,10 +269,10 @@ class the file already uses, and a unit test.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-download-name-cut/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-download-name-cut/walk.js)
   (steps 1 to 8; `nb` as its argument runs the neighbour check alone;
   helpers in its
-  [lib.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/library-download-name-cut/lib.js)
+  [lib.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/library-download-name-cut/lib.js)
   and `library-download-redraws-list/lib.js`), run on installs freshly
   loaded from PKP's default test dataset (pkp/datasets a130b9a, 2026-10-07,
   PostgreSQL):

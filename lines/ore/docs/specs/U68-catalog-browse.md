@@ -1232,7 +1232,7 @@ or URL Path}`.
 form (OMP `locale/en/submission.po`); the catalog, series and "New
 Releases" templates all use it. Seen 2026-09-25 by the Sections spec
 (its note td5): a series' page read "1 Titles".
-Issue report: [pkp-e2e#587](https://github.com/jardakotesovec/pkp-e2e/issues/587) ([docs/issues/U16-A19-one-item-reads-1-items.md](../../../../docs/issues/U16-A19-one-item-reads-1-items.md)), shared with [Categories A19](U16-categories.md#a19).
+Issue report: [pkp-e2e#587](https://github.com/pkp/e2e/issues/587) ([docs/issues/U16-A19-one-item-reads-1-items.md](../../../../docs/issues/U16-A19-one-item-reads-1-items.md)), shared with [Categories A19](U16-categories.md#a19).
 
 <a id="fn-f-a2"></a>
 **f-a2** — Note g: the cover `<a>` holds only the `<img>`, whose
@@ -1245,7 +1245,7 @@ cover links with no alternate text, a cover-less book's included, had no
 name; with "Alternate text" "Cover of C2" typed on the Catalog Entry
 page, the link was named "Cover of C2". The Catalog Entry page shows the
 "Alternate text" box only once an image is uploaded.
-Issue report: [pkp-e2e#843](https://github.com/jardakotesovec/pkp-e2e/issues/843) ([docs/issues/U68-A2-cover-link-no-name.md](../../../../docs/issues/U68-A2-cover-link-no-name.md)).
+Issue report: [pkp-e2e#843](https://github.com/pkp/e2e/issues/843) ([docs/issues/U68-A2-cover-link-no-name.md](../../../../docs/issues/U68-A2-cover-link-no-name.md)).
 
 <a id="fn-f-a3"></a>
 **f-a3** — [Sections](U17-sections.md#omp9) fn f-omp9: OMP
@@ -1266,7 +1266,7 @@ the code's history: the last change to `classes/section/DAO.php`,
 **f-a4** — Note e: the `.cover` wrapper is a `div` with an `href`, which
 browsers do not follow. Seen 2026-09-25 by the Sections spec (its
 f-omp9): the wrapper a `div` carrying an `href` rather than a link.
-Issue report: [pkp-e2e#599](https://github.com/jardakotesovec/pkp-e2e/issues/599) ([docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md](../../../../docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md)).
+Issue report: [pkp-e2e#599](https://github.com/pkp/e2e/issues/599) ([docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md](../../../../docs/issues/U16-A6-A7-category-picture-not-link-alt-null.md)).
 
 <a id="fn-f-a5"></a>
 **f-a5** — Notes d and h: the catalog's series list is the section
@@ -1299,7 +1299,7 @@ Live-probed 2026-09-27 (note td9): no featured book set apart
 and no "New Releases" list while the Catalog page offered "New release
 in category". The expectation, the start date and the 2018 history are
 read from the code and its history.
-Issue report: [pkp-e2e#734](https://github.com/jardakotesovec/pkp-e2e/issues/734) ([docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md](../../../../docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md)), shared with [Catalog management A10](U70-catalog-management.md#a10).
+Issue report: [pkp-e2e#734](https://github.com/pkp/e2e/issues/734) ([docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md](../../../../docs/issues/U70-A10-U68-A7-category-page-no-new-releases-or-featured.md)), shared with [Catalog management A10](U70-catalog-management.md#a10).
 
 <a id="fn-f-a9"></a>
 **f-a9** — OMP `4d4f2c519` "Clean up old code" (2026-01-14) removed
@@ -1308,7 +1308,7 @@ pages/search instead", a redirect to `search`); `pages/catalog/index.php`
 still lists `results`, and `PKPPageRouter::route()` answers
 `NotFoundHttpException` for an op the handler lacks. Live-probed
 2026-09-27 (note td11): both addresses answer the bare 404 page.
-Issue report: [pkp-e2e#842](https://github.com/jardakotesovec/pkp-e2e/issues/842) ([docs/issues/U68-A9-catalog-old-search-address-not-found.md](../../../../docs/issues/U68-A9-catalog-old-search-address-not-found.md)).
+Issue report: [pkp-e2e#842](https://github.com/pkp/e2e/issues/842) ([docs/issues/U68-A9-catalog-old-search-address-not-found.md](../../../../docs/issues/U68-A9-catalog-old-search-address-not-found.md)).
 
 <a id="fn-f-a10"></a>
 **f-a10** — Note j: `page()` refuses page 1 and a missing or non-number
@@ -1327,7 +1327,7 @@ runs: a press whose only series was made inactive from the Series tab's
 box, and one made so from the series window, showed "Browse", "New
 Releases", "Series"; a press with no series showed "Browse", "New
 Releases".
-Issue report: [pkp-e2e#607](https://github.com/jardakotesovec/pkp-e2e/issues/607) ([docs/issues/U16-OMP4-press-browse-block-empty-box.md](../../../../docs/issues/U16-OMP4-press-browse-block-empty-box.md)).
+Issue report: [pkp-e2e#607](https://github.com/pkp/e2e/issues/607) ([docs/issues/U16-OMP4-press-browse-block-empty-box.md](../../../../docs/issues/U16-OMP4-press-browse-block-empty-box.md)).
 
 <a id="fn-f-a12"></a>
 **f-a12** — Note k: `getDisplayStatusCallback()` hides the item from the

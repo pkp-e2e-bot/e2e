@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5342` for `pkp/pkp-lib#4844` · [8d4e08c4ae](https://github.com/pkp/pkp-lib/commit/8d4e08c4aeb07f2e9abd8259d51b3b67e72c2b97) · 2019-12-04 · Nate Wright (NateWr)
 - **Upstream** none found (2026-10-21)
-- **Tracked in** spec U65 [A15](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U65-editorial-statistics.md#a15)
+- **Tracked in** spec U65 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#a15)
 - **Checked** 2026-10-21, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -77,7 +77,7 @@ GET /index.php/publicknowledge/api/v1/stats/editorial?dateStart=2027-01-01&dateE
 and an "Error" window opens reading "api.stats.400.wrongDateRange" (on
 3.4 and 3.3 "The start date can not be later than the end date."; the
 raw code is reported apart, in
-[U64 A14](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/issues/U64-A14-stats-refusal-raw-code.md)).
+[U64 A14](https://github.com/pkp/e2e/blob/main/docs/issues/U64-A14-stats-refusal-raw-code.md)).
 After "OK" the rows keep the "Last 90 days" figures under the renamed
 column.
 
@@ -134,7 +134,7 @@ Reach, checked in the code:
 ## Proposed fix
 
 Start "Year to date" on 1 January of yesterday's year, the year its last
-day falls in ([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/year-to-date-error-on-1-january/fix.diff)):
+day falls in ([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/year-to-date-error-on-1-january/fix.diff)):
 
 ```diff
                      [
@@ -190,7 +190,7 @@ needs, is the larger part.
 ## Evidence
 
 - Kept script:
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/year-to-date-error-on-1-january/walk.js)
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/year-to-date-error-on-1-january/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps on whatever day it
   runs and records the requested range, its answer, any window and the
   table, and whether the server was on 1 January; a second mode drives

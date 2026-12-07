@@ -11,7 +11,7 @@
   - 3.3: none (code; the plugin is not bundled)
 - **Introduced** `pkp/pkp-lib#11601` · [1810f38f34](https://github.com/pkp/pkp-lib/commit/1810f38f34c3fc0fb22640ac9fbc4e303fc6b942) · 2025-07-07 · Alec Smecher (asmecher)
 - **Upstream** none found (2026-10-01); `pkp/pkp-lib#13098` (open), about another symptom, quotes this failure in its server log
-- **Tracked in** spec U13 [OJS5](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs5)
+- **Tracked in** spec U13 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -156,7 +156,7 @@ imported in the file: `PKP\submission\PKPSubmission` and
 `APP\template\TemplateManager`, which inherits the constant from
 `PKPTemplateManager`. The change goes in pkp/pflPlugin, followed by a
 submodule bump in OJS
-([`fix.diff`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-never-shown/fix.diff)):
+([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-never-shown/fix.diff)):
 
 ```diff
 --- a/plugins/generic/pflPlugin/PflPlugin.php
@@ -226,7 +226,7 @@ tried.
 - Kept script, which takes the Steps through the screens on an install
   freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
   the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
-  [`shared/playwright/checks/issues/publication-facts-panel-never-shown/walk.js`](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-never-shown/walk.js),
+  [`shared/playwright/checks/issues/publication-facts-panel-never-shown/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/publication-facts-panel-never-shown/walk.js),
   with its helpers in `lib.js` beside it, run with
   `PROBE_FEATURE=issues-ir6 PROBE_AGENT=ir6 node bin/probe.js ojs shared/playwright/checks/issues/publication-facts-panel-never-shown/walk.js`.
   It records, for articles 1 and 17 and for the journal's home page,

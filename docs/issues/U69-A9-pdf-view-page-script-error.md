@@ -11,7 +11,7 @@
   - 3.3: OMP (code)
 - **Introduced** commit for `pkp/pkp-lib#4749` · [02393cf8bf](https://github.com/pkp/omp/commit/02393cf8bff54d166d9447492601986ee0fc3eb0) · 2019-05-13 · Alec Smecher (asmecher)
 - **Upstream** `pkp/pkp-lib#6425` (closed after the fix for its own fault, another one; its comments note this error, which was left)
-- **Tracked in** spec U69 [A23](https://github.com/jardakotesovec/pkp-e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a23)
+- **Tracked in** spec U69 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a23)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
 
@@ -118,7 +118,7 @@ Reach:
 Remove the unused block from OMP's `display.tpl`: the `build/pdf.js`
 include, the inline `PDFJS` script and the `viewer.js` include. The
 frame script stays, which is all that OJS's and OPS's template has
-([fix.diff](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pdf-view-page-script-error/fix.diff)):
+([fix.diff](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pdf-view-page-script-error/fix.diff)):
 
 ```diff
 --- a/plugins/generic/pdfJsViewer/templates/display.tpl
@@ -166,9 +166,9 @@ Small: one block removed from one template.
 ## Evidence
 
 - The kept script is
-  [walk.js](https://github.com/jardakotesovec/pkp-e2e/blob/main/shared/playwright/checks/issues/pdf-view-page-script-error/walk.js),
+  [walk.js](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/pdf-view-page-script-error/walk.js),
   the walk of the download fault's closed report
-  ([pkp-e2e#282](https://github.com/jardakotesovec/pkp-e2e/issues/282))
+  ([pkp-e2e#282](https://github.com/pkp/e2e/issues/282))
   kept here: its steps 1 to 3 are the steps here, and it records the
   page's script errors after them. Run it on an install freshly loaded
   from the default dataset:

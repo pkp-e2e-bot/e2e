@@ -1464,11 +1464,11 @@ their own dates.
 
 <a id="fn-ops2"></a>
 **f-ops2** — Note g: the OPS locale has no text for `emailTemplate.variable.context.contextAcronym`, so `Mailable::getDataDescriptions()` hands the window the key between `##`. Live-probed 2026-09-20 on OPS (the "Insert Content" row's description); OJS reads "The journal's initials", OMP "The press's initials".
-Issue report: [pkp-e2e#861](https://github.com/jardakotesovec/pkp-e2e/issues/861) ([docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md](../../../../docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md)).
+Issue report: [pkp-e2e#861](https://github.com/pkp/e2e/issues/861) ([docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md](../../../../docs/issues/U34-OPS2-preprint-server-initials-placeholder-raw-key.md)).
 
 <a id="fn-a6"></a>
 **f-a6** — Note b: `DecisionStageValidPolicy` compares the submission's stage with the decision's and `DecisionAllowedPolicy` the user's assignment; nothing reads the submission's status, and `Repository::validate()` does not either. Live-probed 2026-09-20: `decision=16` typed on a queued Submission-stage submission (OJS, OMP) and on a queued preprint (OPS), and `decision=15` on an active review round: the one-page wizard, "Submission Reactivated" on record, the author's email "We have reversed the decision to decline your submission" and the log line "reversed the decision to decline this submission". Walked 2026-10-04 on `main` and `stable-3_5_0`, all three apps (Rule 12; A6), with the kept script `shared/playwright/checks/issues/revert-decline-typed-on-undeclined-submission/walk.js` ("After a reversal" and second-tab modes): after a real "Revert Decline" (OJS 18, OMP 10, OPS 4 of the default dataset), the browser's Back reopened the page with "Record Decision" offered, a second "Record Decision" closed on "Submission Reactivated", the reload reopened the page once more, and a second tab's page recorded again; the author held two "We have reversed the decision to decline your submission" emails and the Activity Log two reversal lines and two email lines. No failed request and no script error. 3.3 (a second open window of the legacy reversal form) is read in the code only, not walked.
-Issue report: [pkp-e2e#863](https://github.com/jardakotesovec/pkp-e2e/issues/863) ([docs/issues/U34-A6-revert-decline-typed-on-undeclined-submission.md](../../../../docs/issues/U34-A6-revert-decline-typed-on-undeclined-submission.md)).
+Issue report: [pkp-e2e#863](https://github.com/pkp/e2e/issues/863) ([docs/issues/U34-A6-revert-decline-typed-on-undeclined-submission.md](../../../../docs/issues/U34-A6-revert-decline-typed-on-undeclined-submission.md)).
 
 <a id="fn-a7"></a>
 **f-a7** — Note e: `NotifyReviewers::validateNotifyReviewersAction()` adds `validator.required` on `.recipients`, which `DecisionPage::setStepErrors()` maps into `step.errors`, but the composer renders no error slot under the "To" field. Live-probed 2026-09-20 on OJS and OMP: the banner, "View Error" opening the page, "To:" reading "None" with nothing under it.
@@ -1478,7 +1478,7 @@ Issue report: [pkp-e2e#863](https://github.com/jardakotesovec/pkp-e2e/issues/863
 
 <a id="fn-a9"></a>
 **f-a9** — Note d: `Composer.vue::search()` calls `GET emailTemplates?searchPhrase=`, which the run record shows answering 401 for the sub-editor role ("You are not authorized to access the requested resource."), while the listed templates load with the page; the controller's role gate was not traced. Live-probed 2026-09-20: a Section Editor on OJS, a Series Editor on OMP, a Moderator on OPS: the "Error" window with "OK", the empty list, the phrase kept until "Clear search phrase"; the manager-level editor's search working on all three.
-Issue report: [pkp-e2e#859](https://github.com/jardakotesovec/pkp-e2e/issues/859) ([docs/issues/U34-A9-sub-editor-find-template-not-authorized.md](../../../../docs/issues/U34-A9-sub-editor-find-template-not-authorized.md)).
+Issue report: [pkp-e2e#859](https://github.com/pkp/e2e/issues/859) ([docs/issues/U34-A9-sub-editor-find-template-not-authorized.md](../../../../docs/issues/U34-A9-sub-editor-find-template-not-authorized.md)).
 
 <a id="fn-a10"></a>
 **f-a10** — Note h: `Composer.vue::switchLocale()` reloads the template body for the new locale (`loadTemplate(initialTemplateKey)`), while the "Email Templates" list keeps the `getBodySnippet()` computed for the page's locale. Live-probed 2026-09-20 on all three apps: after "Switch to: French" the entry "Submission Declined (Pre-Review)" still shows "Dear {$recipientName},I'm sorry to inform you…".
@@ -1491,11 +1491,11 @@ Issue report: [pkp-e2e#859](https://github.com/jardakotesovec/pkp-e2e/issues/859
 
 <a id="fn-ojs1"></a>
 **f-ojs1** — Note s: OJS `classes/decision/types/Accept.php::runAdditionalActions()` (and `SkipExternalReview`'s through the shared trait) calls `requestPayment()` for every `ACTION_PAYMENT` action present, never reading the action's `requestPayment` value; `RequestPayment::validatePaymentAction()` only checks the key is set. Live-probed 2026-09-20 on OJS, twice on fresh submissions: "Waive" chosen, the author's "The publication fee is due for payment." row and the "Payment Request Notification" email arriving as with the fee requested.
-Issue report: [pkp-e2e#860](https://github.com/jardakotesovec/pkp-e2e/issues/860) ([docs/issues/U34-OJS1-waive-still-requests-publication-fee.md](../../../../docs/issues/U34-OJS1-waive-still-requests-publication-fee.md)).
+Issue report: [pkp-e2e#860](https://github.com/pkp/e2e/issues/860) ([docs/issues/U34-OJS1-waive-still-requests-publication-fee.md](../../../../docs/issues/U34-OJS1-waive-still-requests-publication-fee.md)).
 
 <a id="fn-omp1"></a>
 **f-omp1** — Note n: OMP's `locale/en/emails.po` `emails.reviewCancel.body` still reads "{$journalName}", a variable `ReviewCancel` does not carry (`contextName` is the one it has). Live-probed 2026-09-20: the press's email "…agreeing to review "{title}" for {$journalName}."; the journal's names the journal.
-Issue report: [pkp-e2e#690](https://github.com/jardakotesovec/pkp-e2e/issues/690) (docs/issues/U27-OMP3-press-reviewer-notices-journal-placeholder.md).
+Issue report: [pkp-e2e#690](https://github.com/pkp/e2e/issues/690) (docs/issues/U27-OMP3-press-reviewer-notices-journal-placeholder.md).
 
 ## Reference — entry points & surfaces
 
