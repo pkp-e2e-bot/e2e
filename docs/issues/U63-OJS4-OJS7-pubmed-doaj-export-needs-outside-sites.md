@@ -10,7 +10,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** PubMed: `pkp/pkp-lib#2101` · [e48d991cb6](https://github.com/pkp/ojs/commit/e48d991cb67a3cf3c73ec6846fce89c95b701c7b) · 2017-03-20 · Alec Smecher (asmecher), no PR; DOAJ: `pkp/ojs#1003` for `pkp/pkp-lib#1604` · [b8755d99a2](https://github.com/pkp/ojs/commit/b8755d99a2d6c286df9f057763ff0673e78d6796) · 2016-08-27 · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#13970` (open), the same fault for PubMed, asking to validate against a DTD shipped with the plugin; `pkp/pkp-lib#8918` (open), the same fault reported for the Crossref export when PHP's `allow_url_fopen` is off; `pkp/pkp-lib#5682` (closed), whose comments from 2023 and 2024 report the DOAJ message below on 3.3
+- **Upstream** `pkp/pkp-lib#13970` (open), the same fault for PubMed, asking to validate against a DTD shipped with the plugin; `pkp/pkp-lib#13842` (open), the same fault for the Crossref deposit at a production install's volume, where w3.org refuses the schema's MathML import (429); `pkp/pkp-lib#8918` (open), the same fault reported for the Crossref export when PHP's `allow_url_fopen` is off; `pkp/pkp-lib#5682` (closed), whose comments from 2023 and 2024 report the DOAJ message below on 3.3
 - **Tracked in** spec U63 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs4), [OJS7](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs7)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
