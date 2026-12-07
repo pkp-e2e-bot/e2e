@@ -1,0 +1,11 @@
+--- a/classes/section/DAO.php
++++ b/classes/section/DAO.php
+@@ -68,7 +68,7 @@
+             ->where('path', $path)
+             ->when($pressId !== null, fn (Builder $query) => $query->where($this->getParentColumn(), $pressId))
+             ->first();
+-        return $row ? $this->fromRow($row, [$row->section_id], (object) []) : null;
++        return $row ? $this->fromRow($row, [$row->{$this->primaryKeyColumn}], (object) []) : null;
+     }
+ 
+     /**

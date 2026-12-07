@@ -1130,7 +1130,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [OMP2](#omp2) | The series path message says "only letters and numbers" while ".", "/", "_" and "-" are accepted | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [OMP3](#omp3) | A series "Save" with an SVG cover chosen saves nothing, not even the other changes, and shows no message | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [OMP8](#omp8) | The help under a series' "Path" shows an address ending in the word "Path", never the series' own | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
-| [OMP9](#omp9) | A series' public page shows no name, description or ISSN, and lists the books newest first whatever the series' order | 🐞 | user-visible | — |
+| [OMP9](#omp9) | A press's series pages show no series name, description or ISSN, and ignore the series' book order | 🐞 | high | issues (claude), 2026-12-07 — re-verified |
 | [OMP10](#omp10) | A damaged PNG as a series' cover leaves "Save" hanging, with half of it saved | 🐞 | medium · crash: server | issues (claude), 2026-11-03 — re-verified |
 | [OMP11](#omp11) | A press manager deleting a series cover that is already gone gets a browser message with a raw code | 🐞 | low | issues (claude), 2026-11-03 — re-verified |
 | [OPS1](#ops1) | A preprint server with nothing posted shows a blank "Archives" page, with no message | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1394,19 +1394,21 @@ opens, so it does not follow the box while the manager types either.
 Basis: probe, 2026-10-02. <sup>f-omp8</sup>
 
 <a id="omp9"></a>
-**OMP9 — A series' public page loses the series' name, description, ISSNs and book order** · 🐞 · user-visible.
-A visitor who opens any series' page, the seeded "Monographs" as much as
-a new series, sees an empty heading, an empty last step in the trail, a
-browser tab reading only "| {press name}", and none of the series'
-description or ISSNs. The series' cover image and the list of the books
-published in the series show ("1 Titles"; a series with none reads "0
-Titles" and "No titles have been published yet."), but the books come
-newest first whatever the series' "Order of monographs" says. The page is
-*Catalog browse*'s; the fields that should fill it are this spec's. It
-broke in an August 2026 change to how a press loads its series: a
-regression, not a choice.
-Since: 2026-08-26 (one month) · Basis: probe, 2026-09-25; its start, commit. <sup>f-omp9</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1156 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**OMP9 — A press's series pages show no series name, description or ISSN, and ignore the series' book order** · 🐞 · high.
+A visitor who opens any series' page on a press sees an empty heading,
+an empty last step in the trail, and a browser tab reading only "|
+{press name}". The series' description and ISSNs are missing. The
+cover image and the list of the series' books still show, but the
+books come newest first whatever the series' "Order of monographs"
+says.
+The series itself is intact: the series window still saves and shows
+every field, and each book's page still names the series with its
+ISSNs. But no setting a press manager can change puts the page right,
+and nothing tells them it is broken.
+The page is *Catalog browse*'s; the fields that should fill it are this
+spec's. It broke in an August 2026 change to how a press loads its
+series: a regression, not a choice.
+Since: 2026-08-26 · Basis: probe, 2026-12-07; its start, commit. <sup>f-omp9</sup>
 
 <a id="omp10"></a>
 **OMP10 — A damaged PNG as a series' cover leaves "Save" hanging, with half of it saved** · 🐞 · medium · crash: server.
