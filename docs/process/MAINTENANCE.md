@@ -892,7 +892,9 @@ pkp/pkp-lib and pkp/ui-library (OMP and OPS have none) until the 3.6
 stable release, when it moves there and everything in this section is
 torn down. The branches were cut from `main` on 2026-10-13 (ojs
 `9f18cd1d46`, pkp-lib `266505ecd8`, ui-library `c9889f00`) and receive
-cherry-picks of fixes `main` gets.
+cherry-picks of fixes `main` gets. The ORE journals do not use
+DataCite, so a DataCite fix needs no port to `ore` (the maintainer,
+2026-12-07).
 
 `ore` is a version with a folder, `lines/ore/` (`VERSIONS.md`): the OJS
 specs, tests, page objects, test library and seeding code as they
