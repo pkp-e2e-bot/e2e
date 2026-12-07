@@ -11,8 +11,8 @@
  *   PKP_CONFIG_FILE=$PWD/config.test.inc.php php <this file>
  * Run it with lib/pkp at the PR head and at the base to compare. On PostgreSQL the
  * migration fails at its first insert into `funders` (insertGetId without the
- * key column); PG_SHIM=1 loads it with that one argument added. FIX_ITEM1=1
- * (with the shim) also applies the review's item 1 fix; `fix.diff` holds both changes.
+ * key column); PG_SHIM=1 loads it with that one argument added. FIX_ITEM2=1
+ * (with the shim) also applies the review's item 2 fix; `fix.diff` holds both changes.
  */
 define('INDEX_FILE_LOCATION', getcwd() . '/index.php');
 require getcwd() . '/lib/pkp/classes/cliTool/CommandLineTool.php';
@@ -109,7 +109,7 @@ class FundersMigrationDriver extends \PKP\cliTool\CommandLineTool
             }
             $legacy['straddle-2'] = $insertFunder($subs[5], '100008690', 'Straddle second', ['S-2']);
 
-            if (getenv('PG_SHIM') || getenv('FIX_ITEM1')) {
+            if (getenv('PG_SHIM') || getenv('FIX_ITEM2')) {
                 // PostgreSQL: Laravel's insertGetId() returns "id" unless told the key column, and the
                 // migration's insert into `funders` does not name it. The shim loads the migration
                 // with 'funder_id' added there, so the rest of up() can be compared on PostgreSQL.
@@ -118,17 +118,29 @@ class FundersMigrationDriver extends \PKP\cliTool\CommandLineTool
                 if ($n !== 1) {
                     throw new Exception('PG_SHIM: insert not found');
                 }
-                if (getenv('FIX_ITEM1')) {
-                    // Review item 1's fix: a funder with a Fundref ID but neither a ROR nor a name is
-                    // kept (ror null, fundrefId and grants) instead of skipped; no empty name is written.
+                if (getenv('FIX_ITEM2')) {
+                    // Review item 2's fix (item 1 was ruled intended: such a funder is not migrated, only
+                    // reported): the skip warning names the Fundref ID, the candidate RORs and the grant
+                    // numbers, so the admin can enter the funder again by hand.
                     $patched = str_replace(
-                        ['if (!$ror && empty($funderName)) {', 'if (!$ror) {'],
-                        ['if (!$ror && empty($funderName) && !$fundrefId) {', 'if (!$ror && !empty($funderName)) {'],
+                        [
+                            'use ($fundrefToRor, $hasAwardsTable)',
+                            "') has no ROR and no name — skipping migration of this funder.'",
+                        ],
+                        [
+                            'use ($fundrefToRor, $hasAwardsTable, $rorCandidates)',
+                            "') has no ROR and no name — skipping migration of this funder. Fundref ID: ' .
+                                        (\$fundrefId ?: 'none') . '; candidate RORs: ' .
+                                        (implode(', ', array_keys(\$rorCandidates[\$fundrefId] ?? [])) ?: 'none') .
+                                        '; grant numbers: ' .
+                                        ((\$legacyAwards[\$legacyFunder->funder_id] ?? collect())->pluck('funder_award_number')->unique()->implode(', ') ?: 'none') .
+                                        '.'",
+                        ],
                         $patched,
                         $m
                     );
-                    if ($m !== 2) {
-                        throw new Exception('FIX_ITEM1: lines not found');
+                    if ($m !== 3) {
+                        throw new Exception("FIX_ITEM2: lines not found ($m)");
                     }
                 }
                 eval('?>' . $patched);

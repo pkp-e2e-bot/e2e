@@ -1,23 +1,47 @@
 --- a/classes/migration/upgrade/v3_6_0/I12392_Funders.php
 +++ b/classes/migration/upgrade/v3_6_0/I12392_Funders.php
-@@ -185,7 +185,7 @@
-                                     }
+@@ -149,13 +149,13 @@
+ 
+                 $hasAwardsTable = Schema::hasTable('funder_awards_legacy');
+ 
+-                DB::transaction(function () use ($fundrefToRor, $hasAwardsTable) {
++                DB::transaction(function () use ($fundrefToRor, $hasAwardsTable, $rorCandidates) {
+                     // JOIN with submissions excludes orphaned funders and provides the submission
+                     // locale directly, avoiding a separate query per funder.
+                     DB::table('funders_legacy')
+                         ->join('submissions', 'funders_legacy.submission_id', '=', 'submissions.submission_id')
+                         ->select('funders_legacy.*', 'submissions.locale')
+-                        ->chunkById(500, function ($chunk) use ($fundrefToRor, $hasAwardsTable) {
++                        ->chunkById(500, function ($chunk) use ($fundrefToRor, $hasAwardsTable, $rorCandidates) {
+ 
+                             $funderIds = $chunk->pluck('funder_id');
+ 
+@@ -186,10 +186,18 @@
                                  }
  
--                                if (!$ror && empty($funderName)) {
-+                                if (!$ror && empty($funderName) && !$fundrefId) {
+                                 if (!$ror && empty($funderName)) {
++                                    // Not migrated: report what the admin needs to enter it again by hand
++                                    $candidateRors = array_keys($rorCandidates[$fundrefId] ?? []);
++                                    $grantNumbers = ($legacyAwards[$legacyFunder->funder_id] ?? collect())
++                                        ->pluck('funder_award_number')
++                                        ->unique();
                                      $this->_installer->log(
                                          'WARNING: Funder (legacy ID ' . $legacyFunder->funder_id .
                                          ', submission ID ' . $legacyFunder->submission_id .
-@@ -198,9 +198,9 @@
+-                                        ') has no ROR and no name — skipping migration of this funder.'
++                                        ') has no ROR and no name — skipping migration of this funder.' .
++                                        ' Fundref ID: ' . ($fundrefId ?: 'none') .
++                                        '; candidate RORs: ' . (implode(', ', $candidateRors) ?: 'none') .
++                                        '; grant numbers: ' . ($grantNumbers->implode(', ') ?: 'none') . '.'
+                                     );
+                                     continue;
+                                 }
+@@ -198,7 +206,7 @@
                                      'submission_id' => $legacyFunder->submission_id,
                                      'ror' => $ror,
                                      'seq' => 0,
 -                                ]);
 +                                ], 'funder_id');
  
--                                if (!$ror) {
-+                                if (!$ror && !empty($funderName)) {
+                                 if (!$ror) {
                                      // No ROR mapping found; preserve the name so the
-                                     // funder can still be displayed and exported.
-                                     $newSettings[] = [
