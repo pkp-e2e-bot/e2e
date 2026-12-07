@@ -15,6 +15,8 @@
 //   export   "Export" › HTML in French, then in English, then French again: the galleys (label, locale)
 //   legacy   a file in main's shape ({doc, citationStyle: 'apa'}) written on disk, the page opened, French saved:
 //            the English text and the style kept?
+//   blank    a never-saved version: the badge on arrival, a switch to French and back with nothing typed (a
+//            question? a file written?), then typed text and a switch
 //   apa      the style switched to APA and saved, then the CSL plugin's enabled styles cut to IEEE alone
 //            (plugin_settings): the page opened, the select, a save
 //   badloc   the API asked for a language the journal does not support (de), on GET and PUT
