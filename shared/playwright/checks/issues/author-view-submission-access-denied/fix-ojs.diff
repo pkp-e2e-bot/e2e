@@ -1,25 +1,70 @@
+--- a/lib/pkp/locale/en/submission.po
++++ b/lib/pkp/locale/en/submission.po
+@@ -2988,6 +2988,9 @@
+ msgid "submission.viewingPreview"
+ msgstr "This is a preview and has not been published. <a href=\"{$url}\">View submission</a>"
+ 
++msgid "submission.viewingPreviewWithoutLink"
++msgstr "This is a preview and has not been published."
++
+ msgid "author.submit.noFiles"
+ msgstr "No files have been uploaded for this submission."
+ 
 --- a/pages/article/ArticleHandler.php
 +++ b/pages/article/ArticleHandler.php
-@@ -237,6 +237,10 @@
+@@ -246,6 +246,12 @@
              'submissionFileId' => $this->submissionFileId,
              'enablePublicComments' => $enablePublicComments,
              'metricsByType' => $metricsByType,
-+            // The preview notice's "View submission": the workflow this user's role opens
++            // The preview notice's "View submission": the workflow this user may open, if any
 +            'submissionWorkflowUrl' => $publication->getData('status') !== PKPPublication::STATUS_PUBLISHED
++                && $request->getUser()
++                && Repo::user()->getAccessibleWorkflowStages($request->getUser()->getId(), $article->getData('contextId'), $article)
 +                ? Repo::submission()->getWorkflowUrlByUserRoles($article)
 +                : null,
          ]);
  
          $openReviewComponent = new OpenReviewComponent($article);
+--- a/plugins/themes/eidos/templates/components/article/notice-preview.blade
++++ b/plugins/themes/eidos/templates/components/article/notice-preview.blade
+@@ -1,18 +1,11 @@
+ @if ($publication->getData('status') !== PKP\publication\PKPPublication::STATUS_PUBLISHED)
+     <x-notice>
+         <div>
+-            {!!
+-                __(
+-                    'submission.viewingPreview',
+-                    [
+-                        'url' => ViewHelper::url([
+-                            'page' => 'dashboard',
+-                            'op' => 'editorial',
+-                            'workflowSubmissionId' => $article->getId()
+-                        ])
+-                    ]
+-                )
+-            !!}
++            @if ($submissionWorkflowUrl ?? null)
++                {!! __('submission.viewingPreview', ['url' => e($submissionWorkflowUrl)]) !!}
++            @else
++                {{ __('submission.viewingPreviewWithoutLink') }}
++            @endif
+         </div>
+     </x-notice>
+ @endif
+\ No newline at end of file
 --- a/templates/frontend/objects/article_details.tpl
 +++ b/templates/frontend/objects/article_details.tpl
-@@ -78,8 +78,7 @@
+@@ -78,8 +78,11 @@
  	{* Indicate if this is only a preview *}
  	{if $publication->getData('status') !== PKP\publication\PKPPublication::STATUS_PUBLISHED}
  	<div class="cmp_notification notice">
 -		{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$article->getId()}{/capture}
 -		{translate key="submission.viewingPreview" url=$submissionUrl}
-+		{translate key="submission.viewingPreview" url=$submissionWorkflowUrl|escape}
++		{if $submissionWorkflowUrl}
++			{translate key="submission.viewingPreview" url=$submissionWorkflowUrl|escape}
++		{else}
++			{translate key="submission.viewingPreviewWithoutLink"}
++		{/if}
  	</div>
  	{* Notification that this is an old version *}
  	{elseif $currentPublication->getId() !== $publication->getId()}

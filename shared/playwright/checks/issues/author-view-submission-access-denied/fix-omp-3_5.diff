@@ -1,0 +1,43 @@
+--- a/lib/pkp/locale/en/submission.po
++++ b/lib/pkp/locale/en/submission.po
+@@ -2353,6 +2353,9 @@
+ msgid "submission.viewingPreview"
+ msgstr "This is a preview and has not been published. <a href=\"{$url}\">View submission</a>"
+ 
++msgid "submission.viewingPreviewWithoutLink"
++msgstr "This is a preview and has not been published."
++
+ msgid "author.submit.noFiles"
+ msgstr "No files have been uploaded for this submission."
+ 
+--- a/pages/catalog/CatalogBookHandler.php
++++ b/pages/catalog/CatalogBookHandler.php
+@@ -187,6 +187,12 @@
+             'firstPublication' => $firstPublication,
+             'currentPublication' => $submission->getCurrentPublication(),
+             'authorString' => $this->publication->getAuthorString($userGroups),
++            // The preview notice's "View submission": the workflow this user may open, if any
++            'submissionWorkflowUrl' => $this->publication->getData('status') !== PKPSubmission::STATUS_PUBLISHED
++                && $request->getUser()
++                && Repo::user()->getAccessibleWorkflowStages($request->getUser()->getId(), $submission->getData('contextId'), $submission)
++                ? Repo::submission()->getWorkflowUrlByUserRoles($submission)
++                : null,
+         ]);
+ 
+         // Provide the publication formats to the template
+--- a/templates/frontend/objects/monograph_full.tpl
++++ b/templates/frontend/objects/monograph_full.tpl
+@@ -78,8 +78,11 @@
+ 	{* Indicate if this is only a preview *}
+ 	{if $publication->getData('status') !== \PKP\submission\PKPSubmission::STATUS_PUBLISHED}
+ 		<div class="cmp_notification notice">
+-			{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$monograph->getId()}{/capture}
+-			{translate key="submission.viewingPreview" url=$submissionUrl}
++			{if $submissionWorkflowUrl}
++				{translate key="submission.viewingPreview" url=$submissionWorkflowUrl|escape}
++			{else}
++				{translate key="submission.viewingPreviewWithoutLink"}
++			{/if}
+ 		</div>
+ 	{/if}
+ 

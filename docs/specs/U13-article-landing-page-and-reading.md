@@ -1270,7 +1270,8 @@ Left out of the scenarios above, by reason:
   - the guard for A5 (Rule 4, scenario 4; issue report
     `docs/issues/U13-A5-author-view-submission-access-denied.md`):
     the Author's "View submission" on a preview opening their
-    submission, and an editor's still opening the editorial workflow [report 2026-10-01]
+    submission, an unassigned section editor's preview showing the notice
+    with no link, and an editor's still opening the editorial workflow [report 2026-10-01]
   - the guard for OJS2 (Fields, the settings window; issue report
     `docs/issues/U13-OJS2-publication-facts-settings-funding-warning.md`):
     the "Publication Facts Label plugin" settings window opening with no
@@ -1498,7 +1499,7 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 |----|-----------------------------|------|--------|--------|
 | [A1](#a1) | In French, readers and editors see a raw translation key in place of every version's name and number | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A4](#a4) | Preprint lists and a journal's "Latest Publications" show additional files and link a galley with no file ("404 Not Found") | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
-| [A5](#a5) | An author previewing their unpublished article, book or preprint gets "access denied" from "View submission" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
+| [A5](#a5) | "View submission" on an unpublished article's, book's or preprint's preview refuses its author and unassigned staff | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A6](#a6) | An older version's browser tab reads the current version's title | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A7](#a7) | "ABNT" citation runs a preprint's title into the server's name and prints the date as "30 Sept.2026" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A8](#a8) | "Endnote/Zotero/Mendeley (RIS)" citation download writes its dates with "%" signs ("PY  - %2026/%09/%30") | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
@@ -1599,22 +1600,30 @@ current issue's table of contents off the home page.
 Basis: probe, 2026-10-01. <sup>[f-a4](#fn-f-a4)</sup>
 
 <a id="a5"></a>
-**A5 — An author previewing their unpublished article, book or preprint gets "access denied" from "View submission"** · 🐞 · low.
-An author who opens the page of their own article, book or preprint
-before it is published sees it under "This is a preview and has not
-been published. View submission". Pressing "View submission" opens a
+**A5 — "View submission" on an unpublished article's, book's or preprint's preview refuses its author and unassigned staff** · 🐞 · low.
+The page of an unpublished article, book or preprint opens, under
+"This is a preview and has not been published. View submission", for
+two kinds of user: the submission's author, and anyone holding a
+manager, section editor, assistant or subscription manager role in the
+journal, press or server, whether assigned to the submission or not.
+On 3.5 and older it opens only once the submission is in copyediting
+or production. Reviewers, readers and visitors get "404 Not Found".
+Pressing "View submission" opens the submission's workflow only for
+managers, the site administrator and the editors and assistants
+assigned to the submission. Everyone else who can open the page is
+refused: the author, and on a journal a Subscription Manager, get a
 page reading "The current role does not have access to this
-operation." instead of their submission.
-The author reaches the submission from "My Submissions" instead.
-Managers, the Site Administrator and the submission's assigned editors
-pressing the same link land on its workflow. The other staff who may
-open the preview by typing its address are refused too: a Section Editor not assigned to the
-submission, or a Copyeditor (an Editorial Board Member on a preprint
-server), lands on the Dashboard under "Error" "The current role does
-not have access to this operation.", and a journal's Subscription
-Manager gets the access-denied page.
-Basis: probe, 2026-10-01. <sup>[f-a5](#fn-f-a5)</sup>
-Report: refresh owed — drift sweep 2026-12-02: the refusal reaches past the Author: an unassigned Section Editor (Moderator) and an assistant (Copyeditor; Editorial Board Member on OPS) who typed the preview's address land on `dashboard/editorial?workflowSubmissionId={id}&currentViewId=assigned-to-me` under the "Error" dialog, and an OJS Subscription Manager on `user/authorizationDenied`, through the same `submission.viewingPreview` link; the report's Summary, Reach and Steps name the Author alone, and its fix through `getWorkflowUrlByUserRoles()` needs checking for these roles (2026-12-02)
+operation."; a section editor who is not assigned to the submission
+(on a press a series editor, on a preprint server a moderator), or a
+user in an assistant role such as Copyeditor or Editorial Board
+Member, lands on the dashboard under a window "Error" with the same
+sentence. Nothing is lost. The author reaches the submission from "My
+Submissions"; the other refused users may not open the workflow at
+all, so the link should not be offered to them. No screen gives these
+users a "Preview" button, and no default email links to an unpublished
+item's page, so they reach it only by an address typed or shared with
+them. The link is in each app's default theme and in OJS's Eidos theme.
+Basis: probe, 2026-12-07. <sup>[f-a5](#fn-f-a5)</sup>
 
 <a id="a6"></a>
 **A6 — An older version's browser tab names the current version** · 🐞 · low.

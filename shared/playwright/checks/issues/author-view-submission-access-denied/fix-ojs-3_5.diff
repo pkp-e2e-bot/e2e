@@ -1,0 +1,43 @@
+--- a/lib/pkp/locale/en/submission.po
++++ b/lib/pkp/locale/en/submission.po
+@@ -2353,6 +2353,9 @@
+ msgid "submission.viewingPreview"
+ msgstr "This is a preview and has not been published. <a href=\"{$url}\">View submission</a>"
+ 
++msgid "submission.viewingPreviewWithoutLink"
++msgstr "This is a preview and has not been published."
++
+ msgid "author.submit.noFiles"
+ msgstr "No files have been uploaded for this submission."
+ 
+--- a/pages/article/ArticleHandler.php
++++ b/pages/article/ArticleHandler.php
+@@ -227,6 +227,12 @@
+             'galley' => $this->galley,
+             'fileId' => $this->submissionFileId, // DEPRECATED in 3.4.0: https://github.com/pkp/pkp-lib/issues/6545
+             'submissionFileId' => $this->submissionFileId,
++            // The preview notice's "View submission": the workflow this user may open, if any
++            'submissionWorkflowUrl' => $publication->getData('status') !== PKPSubmission::STATUS_PUBLISHED
++                && $request->getUser()
++                && Repo::user()->getAccessibleWorkflowStages($request->getUser()->getId(), $article->getData('contextId'), $article)
++                ? Repo::submission()->getWorkflowUrlByUserRoles($article)
++                : null,
+         ]);
+         $this->setupTemplate($request);
+ 
+--- a/templates/frontend/objects/article_details.tpl
++++ b/templates/frontend/objects/article_details.tpl
+@@ -77,8 +77,11 @@
+ 	{* Indicate if this is only a preview *}
+ 	{if $publication->getData('status') !== PKP\submission\PKPSubmission::STATUS_PUBLISHED}
+ 	<div class="cmp_notification notice">
+-		{capture assign="submissionUrl"}{url page="dashboard" op="editorial" workflowSubmissionId=$article->getId()}{/capture}
+-		{translate key="submission.viewingPreview" url=$submissionUrl}
++		{if $submissionWorkflowUrl}
++			{translate key="submission.viewingPreview" url=$submissionWorkflowUrl|escape}
++		{else}
++			{translate key="submission.viewingPreviewWithoutLink"}
++		{/if}
+ 	</div>
+ 	{* Notification that this is an old version *}
+ 	{elseif $currentPublication->getId() !== $publication->getId()}
