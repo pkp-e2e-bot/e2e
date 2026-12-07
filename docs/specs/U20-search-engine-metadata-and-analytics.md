@@ -1167,7 +1167,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A5](#a5) | The sitemap lists expired announcements, whose entries lead to the Announcements list | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [A6](#a6) | An author submitting in a language their account has no name in is published under the given name alone | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
 | [A7](#a7) | Reference managers and indexes get an abstract's "&" and "<" as "&amp;" and "&lt;" | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
-| [OJS1](#ojs1) | "DC.Source.URI" points to an address that does not exist instead of the journal's home page | 🐞 | minor | — |
+| [OJS1](#ojs1) | An article page tells indexers its journal lives at an address that answers "404 Not Found" | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [OMP3](#omp3) | A press's chapter pages tell indexes they are books, and whole-book file pages that they are chapters | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [OMP5](#omp5) | A press's book file view page names the book's page as its address in Dublin Core tags | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [OMP7](#omp7) | A press's book file view page never names the URN assigned to the file in its Dublin Core tags | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
@@ -1310,14 +1310,18 @@ Basis: probe, 2026-12-04. <sup>f-a8</sup>
 ### OJS
 
 <a id="ojs1"></a>
-**OJS1 — "DC.Source.URI" points nowhere** · 🐞 · minor.
-An index reading an article page's "DC.Source.URI" expects the journal's
-home page address. It gets the journal's address with the journal's
-path repeated after it, such as
+**OJS1 — An article page tells indexers its journal lives at an address that answers "404 Not Found"** · 🐞 · low.
+An index reading an article page's "DC.Source.URI" expects the
+journal's home page address. It gets the journal's address with the
+journal's path repeated after it, such as
 `https://example.org/index.php/journal/journal`, which answers "404 Not
-Found". A press's tag gives its home page correctly.
-Since: 2024-04-16 · Basis: probe, 2026-09-26. <sup>f-ojs1</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1157 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+Found".
+The tag sits in the page's header, for programs that read Dublin Core,
+so no reader sees it and nobody is told. Every article of every
+journal with the "Dublin Core Indexing Plugin" on carries it, and the
+plugin is on for a new journal.
+A press's tag gives its home page correctly.
+Since: 2024-04-16 · Basis: probe, 2026-12-07. <sup>f-ojs1</sup>
 
 ### OMP
 

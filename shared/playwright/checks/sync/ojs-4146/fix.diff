@@ -1,0 +1,11 @@
+--- a/plugins/generic/dublinCoreMeta/DublinCoreMetaPlugin.php
++++ b/plugins/generic/dublinCoreMeta/DublinCoreMetaPlugin.php
+@@ -185,7 +185,7 @@
+             }
+         }
+ 
+-        $templateMgr->addHeader('dublinCoreSourceUri', '<meta name="DC.Source.URI" content="' . $request->getDispatcher()->url($request, PKPApplication::ROUTE_PAGE, null, $journal->getPath(), urlLocaleForPage: '') . '"/>');
++        $templateMgr->addHeader('dublinCoreSourceUri', '<meta name="DC.Source.URI" content="' . $request->getDispatcher()->url($request, PKPApplication::ROUTE_PAGE, $journal->getPath(), urlLocaleForPage: '') . '"/>');
+ 
+         if ($subjects = $publication->getData('subjects')) {
+             foreach ($subjects as $locale => $localeSubjects) {
