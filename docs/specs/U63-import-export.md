@@ -495,7 +495,12 @@ Sync", "Error"), and a "Search" button. That "Search" narrows the list
     users import on a 3.5.0 release stored with the day of that import
     as its start, after its end, is not counted as held: importing that
     file again after the update gives the role a second time
-    ⚠ [A23](#a23). <sup>l</sup>
+    ⚠ [A23](#a23). Such a role is bad data the import leaves as it
+    is: "Export Users" writes it with its stored dates, and importing
+    that file passes it over, the "Results" tab reading "The role
+    "{role}" of the user "{username}" has not been imported because its
+    start date is not before its end date."; it is corrected in the
+    database. <sup>l</sup>
 24a. **The masthead choice.** The file's masthead choice for each role
     is kept. A role the file marks as not appearing reads "Does not
     appear on the masthead" on the user's roles page ("Edit" on the
@@ -1704,7 +1709,7 @@ unless an entry notes otherwise; the team settles them on spec review.
 | [A19](#a19) | A tool's address with the tool's name left off opens a blank page: the server fails | 🐞 | low · crash: server | issues (claude), 2026-10-01 — re-verified |
 | [A20](#a20) | A submission with a title prefix comes back from a Native XML export and import titled "The The …" | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [A21](#a21) | A users import stops at the first user without a registration date, silently leaving the rest out | 🐞 | medium · crash: server | issues (claude), 2026-10-01 — re-verified |
-| [A23](#a23) | A users file first imported on a 3.5.0 release and imported again after the update gives each ended role a second time | 🐞 | minor | — |
+| [A23](#a23) | A users file first imported on a 3.5.0 release and imported again after the update gives each ended role a second time | 🐞 | minor | Jarda 2026-12-07 · risk accepted |
 | [A24](#a24) | Paging the export list, the dashboard or a preprint server's archive repeats some submissions and skips others | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A25](#a25) | Native XML import: a file over the upload limit is refused with "File size error." and no limit named | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A26](#a26) | A published article, book or preprint imported with the Native XML Plugin is missing from the Dashboard's "Published" | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
@@ -1967,7 +1972,20 @@ twice, and "Editorial History" lists "Section editor 2026 – 2020, 2018
 to remove the second role user by user. Roles the file gives no end
 date are not affected. {OJS OMP}
 Since: 2026-09-30 · Basis: probe, 2026-10-01. <sup>f-a23</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1141 from a regression report the sync wrote before regressions went through "Issue reports": re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; its assignee has not been asked for a ruling yet, so its link is posted with the tags once it is re-verified (sync loop step 5) (2026-12-04)
+Report: none — risk accepted (the ruling below); pkp-e2e#1141 closed with it (2026-12-07)
+
+> **Reviewed — Jarda, 2026-12-07**: confirmed 🐞, risk accepted. Ruling:
+> a role row whose start is after its end exists only through the
+> `$startDate` typo of the users import up to 3.5.0-5, which stored the
+> import day for the file's start; it is known bad legacy data, and the
+> import is not to handle it specially. The second role a re-import of
+> the original file gives is accepted, since few journals are on 3.5 and
+> fewer imported ended roles there and import the same file again. An
+> export writes such a row's dates as stored and the import refuses the
+> role with `invalidRolePeriod`, so it is reported, not imported
+> silently. Such rows are fixed in the database until start and end
+> dates can be edited in the UI, where managers will correct them. Not
+> reported upstream.
 
 <a id="a24"></a>
 **A24 — Paging the export list, the dashboard or a preprint server's archive repeats some submissions and skips others** · 🐞 · medium.
@@ -3804,8 +3822,14 @@ added nothing. On main (OJS `bade233f73`, lib/pkp `2e377d27fc`; OMP
 lib/pkp `887ad73d6c`) the same, with the old row written to the
 database in the shape the old import stored, since main has no code
 that writes one. PostgreSQL; MySQL not checked. Kept script:
-`shared/playwright/checks/sync/pkp-lib-13412/legacy-reimport.js`.
-Issue report: [pkp-e2e#1141](https://github.com/jardakotesovec/pkp-e2e/issues/1141) ([docs/issues/2026-10-01-pkp-lib-13414.md](../issues/2026-10-01-pkp-lib-13414.md)).
+`shared/playwright/checks/sync/pkp-lib-13412/legacy-reimport.js`, with
+the fix tried beside it (`fix.diff`), both deleted with the report on
+2026-12-07 (git keeps them). Issue report:
+[pkp-e2e#1141](https://github.com/jardakotesovec/pkp-e2e/issues/1141),
+closed 2026-12-07, risk accepted. Code read on `main` (lib/pkp `bd4dfe1672`):
+`PKPUserUserXmlFilter` writes each row's `date_start` and `date_end` as
+stored, and `UserXmlPKPUserFilter::parseUser()` refuses a start not
+before the end with `.invalidRolePeriod`; not driven for such a row.
 
 <a id="fn-f-a24"></a>
 **f-a24** — The export list (note g) asks `api/v1/submissions` for no
