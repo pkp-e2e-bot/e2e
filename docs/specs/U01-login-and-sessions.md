@@ -174,13 +174,19 @@ Login, the site's name stands in for the journal's), but after a refused
    page. Saving an email change or changing one's own password
    under "Edit Profile" keeps that browser signed in; the other
    browser of that password change gets the Login page. <sup>c</sup>
-6. **Signing out.** The user menu (top-right initials) offers "Logout".
+6. **Signing out.** "Logout" is in the user menu: under the initials
+   button in the editorial header, and under the signed-in username at
+   the top right of the public header
+   ([Navigation menus & site chrome](U08-navigation-menus-and-site-chrome.md),
+   its Rule 18). Both sign out the same way.
    Signing out returns the browser to the Login page and ends only this
    browser's session. The same account signed in elsewhere stays signed in.
    The login form then arrives with the just-departed user's email address
    prefilled in "Username or Email". It is the email even when the sign-in
-   had used the username. While impersonating, the menu offers no plain
-   Logout. Its only exit is "Logout as {username}" (Rule 15). <sup>d</sup>
+   had used the username. While impersonating, neither menu offers a plain
+   "Logout". The only exit is "Logout as {username}" (Rule 15). Each
+   sign-out also writes a PHP deprecation notice to the server's error
+   log ⚠ [A18](#a18). <sup>d</sup>
 7. **Requesting a reset.** Submitting the lost-password form answers "A
    confirmation has been sent to your email address if a matching account was
    found. Please follow the instructions in the email to reset your
@@ -339,6 +345,13 @@ Login, the site's name stands in for the journal's), but after a refused
 - **On a reset request**: one email, "Password Reset Confirmation", goes to
   the matching account, sent from the site's contact address, containing
   the single reset link (Rule 8). No other flow in this spec sends mail.
+  Its first sentence names the site by its "Site Name", whichever
+  journal the request came from: "We have received a request to reset
+  your password for the {site name} web site." A fresh installation has
+  no Site Name ([Site settings A1](U60-site-settings.md#a1)), so there it
+  reads "…for the web site." (French "…pour le site Web ."). While the
+  site has no Site Name, each request that sends this email also writes
+  two PHP deprecation notices to the server's error log ⚠ [A19](#a19).
   <sup>e</sup>
 - **On every sign-in**: the account's last-login date is recorded, but the
   Users & Roles screen does not show it: its "Current Users" table has the
@@ -878,6 +891,9 @@ Left out of the scenarios above, by reason:
     manager's next page still shows the Author's account and "Logout as"
     leads back to the manager's own (Rule 15a); for a sign-in that
     re-saves the Author's password, the guard owed once [A15](#a15) is fixed [incidental 2026-10-15]
+  - a Reader, signed in on the journal home page, pressing "Logout"
+    under the username at the top right of the public header: the Login
+    page, with the Reader's email address in "Username or Email" (Rule 6) [incidental 2026-12-07]
 - **Rarely met**:
   - a forced change ending the account's other sessions, and flagging alone leaving them signed in (Rule 11): it needs the Site Administrator's "Edit User" (Rule 11a) on an account already signed in elsewhere
 - **Nothing new to test**:
@@ -890,6 +906,8 @@ Left out of the scenarios above, by reason:
   - A5 (no journal-level users screen offering the forced-change flag; Rule 11a)
   - A16 (a search on a page left open after its session ended refused with an alert or an "Error" window instead of the Login page, and on Users & Roles and the Dashboard after the idle limit of a ticked sign-in too, the user still signed in; Rules 5a, 18)
   - A17 (a session ended by a password change in another browser logged as an IP address change; *Side effects*, "Audit lines")
+  - A18 (the PHP deprecation notice each sign-out writes to the error log; Rule 6)
+  - A19 (the two PHP deprecation notices each reset email writes to the error log while the site has no Site Name; *Side effects*, "On a reset request")
 - **No seed**:
   - other Site Administrators never offered Login As (Rule 14): what is missing is a second site administrator
   - the reset link expiring on the clock (Rule 8, `reset_seconds`)
@@ -908,6 +926,7 @@ Left out of the scenarios above, by reason:
   - a disabled account's refusal quoting the reason staff typed when disabling it, "Your account has been disabled for the following reason: {reason}" (Rule 2; *[Users management](U53-users-management.md)*, scenario 3)
   - the "Expire User Sessions" tool ending every session (Rule 18; *System administration & jobs*)
   - an action taken while impersonating carrying the target's name, and its activity-log line "{impersonator} (acting as {target})" (Side effects): no action of this feature writes a submission activity-log entry; the actions belong to the workflow stages and the log screen to *Submission activity log & notes*
+  - the reset email's first sentence naming no site while the site has no Site Name (*Side effects*, "On a reset request"; *[Site settings](U60-site-settings.md)*, its A1)
   - spam checks on login and lost-password (Settings; *Registration & account validation*)
   - registration disabled removing the Register links (Settings; *Roles configuration*)
 
@@ -928,6 +947,8 @@ Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A15](#a15) | "Login As" ends and a save made as the user is silently lost when that user first signs in after an upgrade | 🐞 | medium | issues (claude), 2026-10-19 — re-verified |
 | [A16](#a16) | A back-office page left open after its session ended answers a search with an alert or an "Error" window that does not say the user is signed out, instead of the Login page | 🐞 | low | issues (claude), 2026-11-02 — re-verified |
 | [A17](#a17) | Audit log records a session ended by a password change in another browser as an IP address change | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
+| [A18](#a18) | Each sign-out writes a PHP deprecation notice to the server's error log | 🐞 | low | — |
+| [A19](#a19) | Each password-reset email writes two PHP deprecation notices to the server's error log while the site has no Site Name | 🐞 | low | — |
 | [A5](#a5) | No journal-level users screen offers the "must change password" box, so a Journal Manager cannot require a forced change on an existing account; only the Site Administrator's Hosted Journals list offers it | ❓ | user-visible | Jarda 2026-08-25 · to triage |
 | [A9](#a9) | The last-login date is recorded on every sign-in, but no users screen shows it, so a manager cannot see when an account last signed in | ❓ | minor | — |
 | [A6](#a6) | With rate limiting on, even the correct password is refused as "Invalid username/email or password" during the cool-down; the concealment is intended | ✅ | latent | Jarda 2026-08-25 |
@@ -1157,6 +1178,30 @@ that gives the real reason. The audit log is new in `main` and in no
 release yet, so this can be put right before 3.6 ships.
 Since: 2026-08-12 (pkp/pkp-lib#12336) · Basis: probe, 2026-10-21. <sup>[f-a17](#fn-a17)</sup>
 
+<a id="a18"></a>
+**A18 — Each sign-out writes a PHP deprecation notice to the server's error log** · 🐞 · low.
+On a server whose PHP logs deprecation notices, every "Logout" adds
+one to the error log: "str_replace(): Passing null to parameter #3
+($subject) of type array|string is deprecated". It comes for every
+role, from the editorial header's menu and the public header's alike,
+on a journal's pages and on the site's. Signing out works, and no screen
+shows the notice. The cause: sign-out looks for an address to return
+to, which neither menu's "Logout" gives, and uses the missing value
+unchecked. Expected a clean log; observed one notice per sign-out.
+Basis: probe, 2026-12-07. <sup>[f-a18](#fn-a18)</sup>
+
+<a id="a19"></a>
+**A19 — Each password-reset email writes two PHP deprecation notices to the server's error log while the site has no Site Name** · 🐞 · low.
+On a server whose PHP logs deprecation notices, every lost-password
+request for an account's address adds two to the error log, both
+"htmlspecialchars(): Passing null to parameter #1 ($string) of type
+string is deprecated", while the site has no "Site Name", as on every
+fresh installation ([Site settings A1](U60-site-settings.md#a1)). The
+email still arrives, and no screen shows the notices. The cause: the
+email's text takes the site's name, and the empty name is used
+unchecked. Expected a clean log; observed two notices per request.
+Basis: probe, 2026-12-07. <sup>[f-a19](#fn-a19)</sup>
+
 ### Retired
 
 <a id="a3"></a>
@@ -1370,6 +1415,24 @@ Driven again 2026-10-15 (OJS, OMP, OPS on `main`, OJS on
 with the account's email), the other browser's Settings › Website ›
 Plugins "Search", Settings › Users & Roles search and side-menu links all
 answered as before, signed in, with no alert or window.
+Driven again 2026-12-07 (Rule 6; A18; OJS, OMP, OPS on `main`, two runs
+each, one account per role: `admin`, Journal Manager, Section Editor
+(OMP Series Editor, OPS Moderator), Reviewer {OJS OMP}, Author, Reader;
+kept script `shared/playwright/checks/U01/I07A/i07a.js`, `PART=signout`):
+the initials menu listed "Change Language" (English, français), "Edit
+Profile" and "Logout"; the public pages' list under the username,
+opened as the Journal Manager and as the Reader (who lands on the
+journal home page), listed "Dashboard", "View Profile" and "Logout".
+Every "Logout" requested `login/signOut` with no parameter and landed on
+the journal's Login page, "Username or Email" holding the account's
+email address, for the Author signed in by email address too; a second
+browser of the Journal Manager stayed signed in. After "Login As" the
+initials menu read "You are currently logged in as {username}", "Logout
+as {username}", "Edit Profile", "Logout as {username}" (both
+`login/signOutAsUser`) and the public list "Dashboard", "View Profile",
+"Logout as {username}", neither a plain "Logout". The back-office reads
+were the same on `stable-3_5_0` (OJS, OMP, OPS, one run); its public
+pages' menu was not driven.
 
 <a id="fn-e"></a>
 **e** — `LoginHandler::lostPassword()` / `requestResetPassword()`:
@@ -1386,6 +1449,27 @@ override (which omits some base mailables) *includes*
 app-side divergence. Rate limiting: `PKP\security\RateLimitingService`,
 keyed IP+identifier, enabled by the site setting (note n), generic-response
 by design.
+Driven again 2026-12-07 (Rule 7; Fields "Lost-password page"; Side
+effects; A19; OJS, OMP, OPS on `main`, two runs each, and `stable-3_5_0`
+once; kept script `shared/playwright/checks/U01/I07A/i07a.js`,
+`PART=lostpw` and `PART=altcha`): the confirmation read the same for
+nobody@mail.test and for the account's address, and on the French page
+"Une confirmation a été envoyée à votre adresse de courriel…" with "Se
+connecter". Only the account's address got mail: "Password Reset
+Confirmation" (from the French page "Confirmation de la
+réinitialisation du mot de passe" OJS OPS, "Confirmation de
+réinitialisation du mot de passe" OMP), from the principal contact name
+("Open Journal Systems", "Open Monograph Press", "Open Preprint
+Systems") at `admin@mail.test`, opening "We have received a request to
+reset your password for the web site." (French "…pour le site Web .")
+on the test installs, whose site `title` is empty. The template's
+sentence carries `{$siteTitle}` in all three apps' `emails.po`; with a
+Site Name saved it reads "…for the {name} web site." (Site settings,
+its note td4). With the French contact name emptied, the French page's
+mail still came from the English one. ALTCHA: none on the default
+install; with `altcha_on_lost_password = On`, one invisible
+`altcha-widget` on the lost-password page, its solved `altcha` field
+posted, and the same confirmation and email.
 
 <a id="fn-f"></a>
 **f** — Link: `login/resetPassword/{username}?confirm={hash:expiry}` built
@@ -2297,6 +2381,60 @@ was the Login page with no line for it. Control: B's own "Logout" wrote
 known Plugin Gallery list behind the test configuration's dead proxy.
 Issue report: [pkp-e2e#1031](https://github.com/pkp/e2e/issues/1031) ([docs/issues/U01-A17-password-change-logout-audited-as-ip-change.md](../issues/U01-A17-password-change-logout-audited-as-ip-change.md)).
 
+<a id="fn-a18"></a>
+**f-a18** — `LoginHandler::signOut()` runs
+`str_replace('@', '', $request->getUserVar('source'))` on every call,
+signed in or not, before testing `source`; neither menu's link carries
+`source` (note d), so `getUserVar()` returns null and PHP 8.1 and later
+raise `E_DEPRECATED`, logged as "str_replace(): Passing null to
+parameter #3 ($subject) of type array|string is deprecated in
+…/lib/pkp/pages/login/LoginHandler.php". First seen 2026-12-03 in the
+plugin sandbox's PHP log (OJS `stable-3_5_0` `e8084ea26d`, whose PHP
+reports `E_ALL`). The test installs' PHP drops deprecations
+(`error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT`, the CLI
+`php.ini`), so their server logs never show it: the browser's own
+sign-outs on the probe servers logged no PHP line. Live-probed
+2026-12-07 (OJS, OMP, OPS on `main`, two runs each, and `stable-3_5_0`
+once; kept script `shared/playwright/checks/U01/I07A/i07a.js`,
+`PART=signout`, with `cli-request.php` beside it): each role's sign-out
+request, replayed through the app's `index.php` in the PHP CLI with
+`E_ALL` and the browser's own session cookie, logged that one line and
+nothing else, and the browser's next Dashboard visit answered the Login
+page; the journal's and the site's `login/signOut` opened signed out
+logged the same line; the Login page logged nothing.
+
+<a id="fn-a19"></a>
+**f-a19** — `SiteEmailVariable::values()` passes the site's `title` (the
+"Site Name") and `contactName` through `htmlspecialchars()` unchecked;
+`PasswordResetRequested` (note e) carries the site among its data, so
+building the email with no `title` raises `E_DEPRECATED` twice,
+"htmlspecialchars(): Passing null to parameter #1 ($string) of type
+string is deprecated in …/lib/pkp/classes/mail/variables/SiteEmailVariable.php",
+for the `siteTitle` value and the `siteSignature`'s second line. The
+installer sets no `title` (`PKPInstall`, code read). An empty
+`contactName` adds two more lines only when it is empty in every
+language, which no screen reaches: on Site Settings › Site Setup ›
+Information an emptied English "contact name" is refused by the browser
+("Please fill out this field.", "This field is required.") and nothing
+is saved, while an emptied French one saves and falls back to the
+English in the mail; the probe set the empty state in the database and
+put it back. The sighting that first reported it (plugin sandbox,
+2026-12-04, OJS `stable-3_5_0` `92e85f5b1c`) blamed the contact name.
+Live-probed 2026-12-07 (OJS, OMP, OPS on `main`, two runs each, and
+`stable-3_5_0` once; kept script `shared/playwright/checks/U01/I07A/i07a.js`,
+`PART=lostpw`, with `cli-request.php`): the lost-password request for an
+account's address, from the English and the French page, replayed
+through the app's `index.php` in the PHP CLI with `E_ALL`, logged the
+two lines and delivered "Password Reset Confirmation"; the
+lost-password page itself logged nothing. The browser's own requests on
+the probe servers logged no PHP line (deprecations dropped, note
+f-a18). On `stable-3_5_0` each request also logged two lines "Optional
+parameter $contextId declared before required parameter $key is
+implicitly treated as a required parameter"
+(`emailTemplate/Repository.php`, `emailTemplate/DAO.php`), which `main`
+no longer has. Code read: any email built with the site among its data
+runs the same lines; only the reset request was driven.
+
 ## Reference — entry points & surfaces
 
 | Entry | Path | Atom |
@@ -2324,7 +2462,7 @@ Issue report: [pkp-e2e#1031](https://github.com/pkp/e2e/issues/1031) ([docs/issu
 - `lib/pkp/classes/security/RateLimitingService.php` · `classes/middleware/PKPAuthenticateSession.php`
 - `lib/pkp/classes/user/form/ResetPasswordForm.php` · `LoginChangePasswordForm.php` · `ConfirmPasswordForm.php`
 - `lib/pkp/classes/security/authorization/ReauthenticationRequiredPolicy.php` · `pages/admin/AdminHandler.php` (confirm ops)
-- `lib/pkp/classes/mail/mailables/PasswordResetRequested.php` (+ `mail/traits/PasswordResetUrl.php`)
+- `lib/pkp/classes/mail/mailables/PasswordResetRequested.php` (+ `mail/traits/PasswordResetUrl.php`; the site's name and contact: `mail/variables/SiteEmailVariable.php`)
 - Templates: `lib/pkp/templates/frontend/pages/userLogin.tpl`, `userLostPassword.tpl`; `lib/pkp/templates/user/userPasswordReset.tpl`, `loginChangePassword.tpl`, `confirmPassword.tpl`
 - UI library: `src/components/TopNavActions/TopNavActions.vue` · `src/composables/useUserAuth.js` · `src/managers/{UserAccessManager,ParticipantManager,ReviewerManager}/`
 - Legacy grid: `lib/pkp/controllers/grid/settings/user/UserGridRow.php` · `form/UserDetailsForm.php` (the forced-change box, Rule 11a) · `lib/pkp/templates/common/userDetails.tpl`

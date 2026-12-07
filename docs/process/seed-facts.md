@@ -264,7 +264,9 @@ validation-variant server (harness.md) covers the config-file settings.
   All three apps.
 - The site's principal contact ("Site Setup" › "Information") is the
   application's name in both English and French, and `admin@mail.test` in
-  English only. All three apps.
+  English only. All three apps. PKP's dataset sites (the dataset fleets, the
+  plugin sandbox) are the same: that principal contact and no "Site Name"
+  (U01 I07A, 2026-12-07).
 - The compromised-password check is a site setting, off on every fleet
   (Administration › Site Settings › Security, "Check passwords against
   compromised password databases" unticked), so Profile › Password accepts
