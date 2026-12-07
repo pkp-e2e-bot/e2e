@@ -21,7 +21,7 @@ concurrency:
 jobs:
   run:
     # Like pkp's schedule.yml: the scheduled run only on the canonical repo.
-    if: github.event_name != 'schedule' || github.repository == 'jardakotesovec/pkp-e2e'
+    if: github.event_name != 'schedule' || github.repository == 'pkp/e2e'
     name: ${{ matrix.app }}
     strategy:
       fail-fast: false

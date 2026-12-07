@@ -19,7 +19,7 @@ const path = require('path');
 const {execFileSync} = require('child_process');
 const {APPS, REPO_ROOT} = require('./apps.js');
 
-const REPO = 'jardakotesovec/pkp-e2e';
+const REPO = 'pkp/e2e';
 const TIMINGS_DIR = path.join(REPO_ROOT, 'shared/playwright/timings');
 
 function gh(args) {

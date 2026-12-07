@@ -174,7 +174,7 @@ jobs:
           # An e2e_ref that names a version with a folder on main is that
           # version: its suite is main's lines/<version>/, not a branch.
           if [ -z "$line" ] && [ -n "$FALLBACK" ] && [ "$FALLBACK" != "main" ] \
-             && curl -sfI "https://raw.githubusercontent.com/jardakotesovec/pkp-e2e/main/lines/$FALLBACK/$APP.config.js" >/dev/null; then
+             && curl -sfI "https://raw.githubusercontent.com/pkp/e2e/main/lines/$FALLBACK/$APP.config.js" >/dev/null; then
             line="$FALLBACK"
             ref="main"
             echo "e2e_ref $FALLBACK is a version folder on main: running lines/$line/"
@@ -192,13 +192,13 @@ jobs:
           # companion (the hook passes the ref's name): it is the version,
           # not a companion, whatever pkp-e2e branch of that name still exists.
           if [ -n "$COMPANION" ] && [ "$COMPANION" != "main" ] && [ "$COMPANION" != "$line" ] \
-             && git ls-remote --exit-code --heads https://github.com/jardakotesovec/pkp-e2e.git "refs/heads/$COMPANION" >/dev/null 2>&1; then
+             && git ls-remote --exit-code --heads https://github.com/pkp/e2e.git "refs/heads/$COMPANION" >/dev/null 2>&1; then
             ref="$COMPANION"
             echo "companion branch found in pkp-e2e: $COMPANION"
             # A companion far behind main runs main's tests as they were when
             # it was cut: say so where a red run's reader looks first.
             cmp=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" \
-              "https://api.github.com/repos/jardakotesovec/pkp-e2e/compare/main...$COMPANION" \
+              "https://api.github.com/repos/pkp/e2e/compare/main...$COMPANION" \
               | jq -r '"\(.behind_by) \(.ahead_by)"' 2>/dev/null) || cmp=""
             if [ -n "$cmp" ]; then
               read -r behind ahead <<< "$cmp"
@@ -214,7 +214,7 @@ jobs:
       # the default checkout target would be the CALLER's repo.
       - uses: actions/checkout@v4
         with:
-          repository: jardakotesovec/pkp-e2e
+          repository: pkp/e2e
           ref: ${{ steps.e2e.outputs.ref }}
           path: e2e
 

@@ -4,6 +4,12 @@ This repo is the whole home of the e2e campaign: product specs plus
 Playwright suites for OJS, OMP and OPS. The process rules live in the docs,
 not here. `docs/README.md` is the map of the documentation.
 
+On GitHub the repo is `pkp/e2e`, and its private companion is
+`pkp/e2e-sec` (until 2026-12-07 they were `jardakotesovec/pkp-e2e` and
+`jardakotesovec/pkp-e2e-sec`; links written before then carry those
+addresses and GitHub redirects them). "pkp-e2e" stays the name these docs,
+the clone folders and the `pkp-e2e#N` issue labels use.
+
 - **Start every feature session with `docs/process/RUNBOOK.md`** (the loop,
   what goes where, model discipline) **and `docs/tracking/PROGRESS.md`**
   (live state and the mode banner). Never re-derive the process from memory.
@@ -51,7 +57,7 @@ not here. `docs/README.md` is the map of the documentation.
   `docs/process/TEMPLATE.md` plus `docs/specs/GLOSSARY.md`.
 - **Security**: anything security-shaped follows
   `../pkp-e2e-sec/security_policy.md`, in the private repo
-  `jardakotesovec/pkp-e2e-sec` cloned next to this one (one clone shared by
+  `pkp/e2e-sec` cloned next to this one (one clone shared by
   the slots on the VM), kept like this repo: pulled at session start,
   committed and pushed before the session ends. Every security fault
   becomes a finding there, whatever branch carries it, after a check

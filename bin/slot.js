@@ -271,7 +271,7 @@ function checkSlotClean(dir) {
 function syncSecRepo(dir) {
     const sec = secDir(dir);
     if (!fs.existsSync(path.join(sec, '.git'))) {
-        return `The private security repo ${sec} is missing: clone it (\`git clone https://github.com/jardakotesovec/${SEC_REPO} ${sec}\`) before any security work.`;
+        return `The private security repo ${sec} is missing: clone it (\`git clone https://github.com/pkp/e2e-sec.git ${sec}\`) before any security work.`;
     }
     const c = checkClean(sec);
     if (!c.clean) return `The private security repo ${sec} is not clean (${c.reasons.join('; ')}): another session may be writing there. Do not discard that work; \`git pull --rebase\` before you write.`;

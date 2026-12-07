@@ -90,7 +90,7 @@ concurrency:
 jobs:
   ojs:
     # Like pkp's schedule.yml: the nightly runs only on the canonical repo.
-    if: (github.event_name != 'schedule' || github.repository == 'jardakotesovec/pkp-e2e') && contains(format(',{0},', inputs.apps || 'ojs,omp,ops'), ',ojs,')
+    if: (github.event_name != 'schedule' || github.repository == 'pkp/e2e') && contains(format(',{0},', inputs.apps || 'ojs,omp,ops'), ',ojs,')
     uses: ./.github/workflows/run-app.yml
     with:
       app: ojs
@@ -105,7 +105,7 @@ jobs:
       database: ${{ inputs.database || 'pgsql' }}
   omp:
     # Like pkp's schedule.yml: the nightly runs only on the canonical repo.
-    if: (github.event_name != 'schedule' || github.repository == 'jardakotesovec/pkp-e2e') && contains(format(',{0},', inputs.apps || 'ojs,omp,ops'), ',omp,')
+    if: (github.event_name != 'schedule' || github.repository == 'pkp/e2e') && contains(format(',{0},', inputs.apps || 'ojs,omp,ops'), ',omp,')
     uses: ./.github/workflows/run-app.yml
     with:
       app: omp
@@ -120,7 +120,7 @@ jobs:
       database: ${{ inputs.database || 'pgsql' }}
   ops:
     # Like pkp's schedule.yml: the nightly runs only on the canonical repo.
-    if: (github.event_name != 'schedule' || github.repository == 'jardakotesovec/pkp-e2e') && contains(format(',{0},', inputs.apps || 'ojs,omp,ops'), ',ops,')
+    if: (github.event_name != 'schedule' || github.repository == 'pkp/e2e') && contains(format(',{0},', inputs.apps || 'ojs,omp,ops'), ',ops,')
     uses: ./.github/workflows/run-app.yml
     with:
       app: ops
@@ -137,7 +137,7 @@ jobs:
   # its suite is the folder lines/ore/. Nightly here; pushes and PRs on
   # pkp/ojs `ore` run it through that repo's hook.
   ojs-ore:
-    if: github.event_name == 'schedule' && github.repository == 'jardakotesovec/pkp-e2e'
+    if: github.event_name == 'schedule' && github.repository == 'pkp/e2e'
     uses: ./.github/workflows/run-app.yml
     with:
       app: ojs

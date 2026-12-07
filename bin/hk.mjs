@@ -27,8 +27,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const REPO = 'jardakotesovec/pkp-e2e';
-const SEC = 'jardakotesovec/pkp-e2e-sec';
+const REPO = 'pkp/e2e';
+const SEC = 'pkp/e2e-sec';
+// The repos' address until 2026-12-07, when they moved to the pkp org:
+// links written before then still carry it (GitHub redirects them).
+const OLD_REPO = 'jardakotesovec/pkp-e2e';
+// What the docs, the footnotes and this tool's output call the two trackers ("pkp-e2e#12").
+const NAME = { [REPO]: 'pkp-e2e', [SEC]: 'pkp-e2e-sec' };
+const BY_NAME = { 'pkp-e2e': REPO, 'pkp-e2e-sec': SEC };
 const PKP_REPOS = ['pkp-lib', 'ojs', 'omp', 'ops', 'ui-library'];
 const [cmd, ...args] = process.argv.slice(2);
 
@@ -107,8 +113,8 @@ function footnoteLinks() {
     const files = fs.readdirSync(path.join(root, 'docs/specs')).filter((x) => x.endsWith('.md')).map((f) => `docs/specs/${f}`);
     for (const f of [...files, 'docs/tracking/ci-triage.md']) {
         const text = read(f);
-        for (const m of text.matchAll(new RegExp(`${tracker}[\\s,(]+${file}`, 'g'))) map.set(m[3], { repo: `jardakotesovec/${m[1]}`, number: +m[2] });
-        for (const m of text.matchAll(new RegExp(`${file},?\\s+filed\\s+as\\s+${tracker}`, 'g'))) map.set(m[1], { repo: `jardakotesovec/${m[2]}`, number: +m[3] });
+        for (const m of text.matchAll(new RegExp(`${tracker}[\\s,(]+${file}`, 'g'))) map.set(m[3], { repo: BY_NAME[m[1]], number: +m[2] });
+        for (const m of text.matchAll(new RegExp(`${file},?\\s+filed\\s+as\\s+${tracker}`, 'g'))) map.set(m[1], { repo: BY_NAME[m[2]], number: +m[3] });
     }
     return map;
 }
@@ -137,11 +143,11 @@ function withIssues(list, fields = '') {
         r.issue = link ? pool.find((i) => i.number === link.number)
             : pool.find((i) => norm(i.title) === norm(r.title) && i.state === 'OPEN') || pool.find((i) => norm(i.title) === norm(r.title));
         r.linked = Boolean(link);
-        if (link && !r.issue) r.missing = `${link.repo.split('/')[1]}#${link.number}`;
+        if (link && !r.issue) r.missing = `${NAME[link.repo]}#${link.number}`;
     }
     return issues;
 }
-const short = (r) => `${r.repo.split('/')[1]}#${r.issue.number}`;
+const short = (r) => `${NAME[r.repo]}#${r.issue.number}`;
 const labelDiff = (r) => {
     const have = new Set(r.issue.labels.map((l) => l.name).filter(fromHeader));
     return { add: [...r.labels].filter((l) => !have.has(l)), remove: [...have].filter((l) => !r.labels.has(l)) };
@@ -191,15 +197,16 @@ function cmdCopies() {
     // The search misses some, so each repo's recent issues are read as well.
     const hits = new Map();
     // Issues and PRs are two searches: GitHub refuses one query without `is:issue` or `is:pull-request`.
-    const search = (kind) => ghJson('search', kind, '--owner', 'pkp', `${REPO} in:body`, '--limit', '1000',
-        '--json', 'url,state,createdAt,isPullRequest,body');
-    for (const i of [...search('issues'), ...search('prs')]) {
+    // The campaign's repos are in the pkp org themselves: their own issues are not copies.
+    const search = (kind, address) => ghJson('search', kind, '--owner', 'pkp', '--limit', '1000',
+        '--json', 'url,state,createdAt,isPullRequest,body', '--', `${address} in:body`, `-repo:${REPO}`, `-repo:${SEC}`);
+    for (const i of [REPO, OLD_REPO].flatMap((address) => [...search('issues', address), ...search('prs', address)])) {
         const [, repo, n] = i.url.match(/github\.com\/(pkp\/[\w.-]+)\/(?:issues|pull)\/(\d+)/) || [];
-        if (repo) hits.set(`${repo}#${n}`, { state: i.state.toLowerCase(), created: i.createdAt.slice(0, 10), pr: i.isPullRequest, body: (i.body || '').replace(/\r/g, '') });
+        if (repo && repo !== REPO && repo !== SEC) hits.set(`${repo}#${n}`, { state: i.state.toLowerCase(), created: i.createdAt.slice(0, 10), pr: i.isPullRequest, body: (i.body || '').replace(/\r/g, '') });
     }
     for (const repo of PKP_REPOS) {
         for (const i of ghLines('api', `repos/pkp/${repo}/issues?state=all&since=${since}T00:00:00Z&per_page=100`, '--paginate', '--jq',
-            '.[] | select((.body // "") | contains("jardakotesovec/pkp-e2e")) | {number, state, created: .created_at[:10], pr: (.pull_request != null), body}')) {
+            '.[] | select((.body // "") | test("jardakotesovec/pkp-e2e|github[.]com/pkp/e2e")) | {number, state, created: .created_at[:10], pr: (.pull_request != null), body}')) {
             hits.set(`pkp/${repo}#${i.number}`, { ...i, body: i.body.replace(/\r/g, '') });
         }
     }
@@ -209,7 +216,7 @@ function cmdCopies() {
         // A copy is the report's text pasted, so its "Tracked in" bullet names the
         // entries it copies and its other links are the report's own asides.
         const own = bullet(hit.body, 'Tracked in');
-        for (const [, sec, what] of (/pkp-e2e\/blob/.test(own) ? own : hit.body).matchAll(/jardakotesovec\/pkp-e2e(-sec)?\/(issues\/\d+|blob\/[\w.-]+\/docs\/[\w/.-]+(?:#[a-z0-9-]+)?)/g)) {
+        for (const [, sec, what] of (/(?:pkp-e2e|pkp\/e2e)(?:-sec)?\/blob/.test(own) ? own : hit.body).matchAll(/(?:jardakotesovec\/pkp-e2e|github\.com\/pkp\/e2e)(-sec)?\/(issues\/\d+|blob\/[\w.-]+\/docs\/[\w/.-]+(?:#[a-z0-9-]+)?)/g)) {
             const issue = what.match(/^issues\/(\d+)/);
             const file = what.match(/docs\/issues\/([\w.-]+\.md)/);
             const entry = what.match(/docs\/specs\/(U\d{2})-[\w-]+\.md#([a-z0-9-]+)/);

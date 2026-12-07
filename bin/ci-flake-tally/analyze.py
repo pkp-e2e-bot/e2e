@@ -4,7 +4,7 @@ import json, os, re, sys, collections, datetime as dt
 
 # The work directory holding runs-<repo>.json and logs/ (run.sh passes it)
 S = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-REPOS = {"pkp-e2e": "jardakotesovec/pkp-e2e", "ojs": "pkp/ojs", "omp": "pkp/omp", "ops": "pkp/ops"}
+REPOS = {"pkp-e2e": "pkp/e2e", "ojs": "pkp/ojs", "omp": "pkp/omp", "ops": "pkp/ops"}
 WINDOW_H = 36  # hours: another completed run of the same repo+branch with the test passing => intermittent
 
 runs = {}
@@ -158,7 +158,7 @@ def score(d): return len(d["flaky"]) + len(interm_of(d))
 out = []
 dates = sorted(r["date"][:10] for r in per_run) or [dt.date.today().isoformat()]
 out.append(f"# CI flake tally: runs created {dates[0]} .. {dates[-1]} (fetched {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%MZ')})\n")
-out.append("Sources: `gh run list` + `gh run view --log` on jardakotesovec/pkp-e2e (workflow `e2e`, one job per app shard, merged per app here (3 shards per app since 2026-09-23), apps at pkp/<app> main tip) and pkp/ojs, pkp/omp, pkp/ops (workflow `e2e`, the thin hook calling run-app.yml; 1 job per run). Cancelled runs (superseded pushes) were not inspected. CI runs `npx playwright test --retries=1` with the list reporter.\n")
+out.append("Sources: `gh run list` + `gh run view --log` on pkp/e2e (workflow `e2e`, one job per app shard, merged per app here (3 shards per app since 2026-09-23), apps at pkp/<app> main tip) and pkp/ojs, pkp/omp, pkp/ops (workflow `e2e`, the thin hook calling run-app.yml; 1 job per run). Cancelled runs (superseded pushes) were not inspected. CI runs `npx playwright test --retries=1` with the list reporter.\n")
 out.append("Definitions:\n- **flaky** = failed the first attempt, passed the retry (job stays green). Direct evidence of non-determinism.\n- **failed** = both attempts failed (job red). Sub-signals: *green rerun same sha* = a later run of the same repo at the same head SHA succeeded; *passed nearby Nx* = the same test passed in N other completed jobs of the same repo + branch + app within ±36 h, both before and after the failure, and the job had at most 3 failed tests (larger clusters are regressions). Either marks the failure as **intermittent**. A failed incident with neither is most likely a real regression at that ref (every push is a new SHA, so consecutive failures across SHAs are consistent with a regression).\n- **(exp)** = pkp-e2e run on a non-main branch (perf-* experiments with patched pkp-lib, or a companion branch); count with care.\n- flake score = flaky + intermittent failed.\n")
 
 out.append("## Runs inspected per repo\n")

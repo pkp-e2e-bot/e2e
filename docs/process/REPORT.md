@@ -444,7 +444,7 @@ that is not wastes the time the label was meant to save.
 ## As a GitHub issue
 
 An issue report under `docs/issues/` is written to be filed from the
-file, on pkp-e2e's tracker (`jardakotesovec/pkp-e2e`). (A security
+file, on pkp-e2e's tracker (`pkp/e2e`). (A security
 fault never becomes an issue report: "The header" above.) The filing:
 
 - The title is the report's title. The labels are read off the header:
@@ -462,7 +462,7 @@ fault never becomes an issue report: "The header" above.) The filing:
   lean: `awk 'NR>1 && /^## Evidence/{exit} NR>1' <file>` prints it.
   Every link in the body is a full address that works on GitHub: a pkp commit as its URL (`https://github.com/pkp/pkp-lib/commit/<sha>`),
   and pkp-e2e's own files as
-  `https://github.com/jardakotesovec/pkp-e2e/blob/main/<path>` (the
+  `https://github.com/pkp/e2e/blob/main/<path>` (the
   spec's register entry with its anchor, the kept script).
 - A regression the sync files is assigned to the developer who made
   the change (`npm run hk -- file <report> --post --assign <handle>`;

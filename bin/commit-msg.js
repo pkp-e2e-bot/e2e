@@ -8,7 +8,8 @@
  * `pkp/pkp-lib#13447` or for its github.com address. GitHub links only those
  * two forms, and every link from a pkp-e2e commit adds a "referenced" line
  * to pkp's issue, again from each fork that syncs the commit. Commit links
- * and other owners are left as they are.
+ * and other owners are left as they are, and so are this repo's own issues
+ * (`pkp/e2e`, `pkp/e2e-sec`), which live in the pkp org since 2026-12-07.
  *
  *   node bin/commit-msg.js <message file>
  */
@@ -22,8 +23,8 @@ const ownerless = (_, repo, number) => {
     return `${repo}#${number}`;
 };
 const out = message
-    .replace(/https?:\/\/github\.com\/pkp\/([\w.-]+)\/(?:issues|pull)\/(\d+)(?:[/#][\w/#.-]*[\w/]|\/)?/gi, ownerless)
-    .replace(/(?<![\w./-])pkp\/([\w.-]+)#(\d+)/gi, ownerless);
+    .replace(/https?:\/\/github\.com\/pkp\/(?!e2e(?:-sec)?\/)([\w.-]+)\/(?:issues|pull)\/(\d+)(?:[/#][\w/#.-]*[\w/]|\/)?/gi, ownerless)
+    .replace(/(?<![\w./-])pkp\/(?!e2e(?:-sec)?#)([\w.-]+)#(\d+)/gi, ownerless);
 if (count) {
     fs.writeFileSync(file, out);
     console.error(`commit-msg: ${count} pkp issue or PR mention(s) written without the owner, so pkp's issues get no "referenced" line (harness.md "Slots").`);

@@ -317,7 +317,7 @@ and say "post sec-NNN" — never posted unasked. Say in the summary
 what was refined and whether it waits for the maintainer. A
 refinement started is finished in the same session, like any unit
 here. While there, reconcile the tracker: one
-`gh issue list -R jardakotesovec/pkp-e2e-sec --state open --json number,labels`
+`gh issue list -R pkp/e2e-sec --state open --json number,labels`
 against the findings' header bullets — a label the team changed on an
 issue (severity above all) is copied into its finding's header line,
 marked as the team's call with the date; the finding never argues
@@ -1692,7 +1692,7 @@ user can read.
    It commits and pushes
    the private repo and posts the report in full in the thread, its
    screenshots attached, untagged, and ends the post with the report's
-   link in that repo (`https://github.com/jardakotesovec/pkp-e2e-sec/blob/main/plugin-reviews/<product>-<version>.md`):
+   link in that repo (`https://github.com/pkp/e2e-sec/blob/main/plugin-reviews/<product>-<version>.md`):
    whoever asked for the review reads it
    there and follows up. The bot never writes to the gallery PR; the
    person who asked passes the note on.
