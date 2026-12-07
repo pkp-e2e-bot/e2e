@@ -7,7 +7,8 @@ maintenance loop's regression reader (`regression-read.md`, MAINTENANCE
 the issue reporter (`issue-report.md`, MAINTENANCE "Issue reports") and its two role
 reads of a written report (`issue-read.md`, developer and triage), one for a
 flake class's diagnostician (`flake-diagnosis.md`, MAINTENANCE "Standing
-duties"), two for a plugin review's reader and drive (`plugin-read.md`,
+duties"), one for the two blind readers of a pkp-lib issue
+(`lib-read.md`, LIB-TRIAGE.md "The two reads"), two for a plugin review's reader and drive (`plugin-read.md`,
 `plugin-drive.md`, MAINTENANCE "Plugin review"), plus three
 shared blocks the templates point at, take as a slot or get appended
 (`frame.md`, `digest-block.md`, `version.md`). The orchestrator

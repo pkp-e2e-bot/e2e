@@ -75,12 +75,16 @@ function labelsOf(head) {
     // A bullet that opens "none found" and then names a related pkp issue is not tracked.
     const up = bullet(head, 'Upstream');
     if (/`pkp\/[\w.-]+#\d+`/.test(up) && !/^none\b/.test(up)) L.add('tracked upstream');
+    // A report written from a pkp-lib issue (LIB-TRIAGE.md "A report from a pkp-lib issue").
+    if (bullet(head, 'Tracked in').includes('pkp-lib-triage.md')) L.add('from pkp-lib');
+    // Its fault was confirmed in the code and its steps never taken on an install.
+    if (/^no\b/.test(bullet(head, 'Walked'))) L.add('not walked');
     return L;
 }
 // Labels outside the header's families (one the team added by hand, the
 // private tracker's own) are never compared or changed.
 const fromHeader = (l) => /^(severity|effort|crash|model): /.test(l)
-    || ['regression', 'intention gap', 'defect', 'environment-specific', 'ojs', 'omp', 'ops', 'main', 'ore', '3.5', '3.4', '3.3', 'tracked upstream'].includes(l);
+    || ['regression', 'intention gap', 'defect', 'environment-specific', 'ojs', 'omp', 'ops', 'main', 'ore', '3.5', '3.4', '3.3', 'tracked upstream', 'from pkp-lib', 'not walked'].includes(l);
 
 function report(file) {
     const text = read(`docs/issues/${file}`);
@@ -106,12 +110,13 @@ const fromSync = (file) => /^\d{4}-\d{2}-\d{2}-/.test(file);
 // "pkp-e2e-sec#3"), in either order the footnotes write the pair. A
 // regression with no register entry (one only a stable line or `ore` shows)
 // is linked the same way from its ci-triage "Open regressions" row.
+// So is a report written from a pkp-lib issue, from its row in pkp-lib-triage.md.
 function footnoteLinks() {
     const map = new Map();
     const tracker = String.raw`\[(pkp-e2e(?:-sec)?)#(\d+)\]\([^)]*\)`;
     const file = String.raw`\[docs\/issues\/([\w.-]+\.md)\]\([^)]*\)`;
     const files = fs.readdirSync(path.join(root, 'docs/specs')).filter((x) => x.endsWith('.md')).map((f) => `docs/specs/${f}`);
-    for (const f of [...files, 'docs/tracking/ci-triage.md']) {
+    for (const f of [...files, 'docs/tracking/ci-triage.md', 'docs/tracking/pkp-lib-triage.md']) {
         const text = read(f);
         for (const m of text.matchAll(new RegExp(`${tracker}[\\s,(]+${file}`, 'g'))) map.set(m[3], { repo: BY_NAME[m[1]], number: +m[2] });
         for (const m of text.matchAll(new RegExp(`${file},?\\s+filed\\s+as\\s+${tracker}`, 'g'))) map.set(m[1], { repo: BY_NAME[m[2]], number: +m[3] });
@@ -238,7 +243,8 @@ function cmdResolved() {
     const out = { walk: [], open: [], maintainer: [] };
     for (const r of reports()) {
         // The copy is the reference the words "the team's copy" follow, brackets aside.
-        const m = noBrackets(r.upstream).match(/`(pkp\/[\w.-]+)#(\d+)`(?:(?!`pkp\/).)*?the team's copy/);
+        // A report written from a pkp-lib issue names that issue the same way, as "this report's origin".
+        const m = noBrackets(r.upstream).match(/`(pkp\/[\w.-]+)#(\d+)`(?:(?!`pkp\/).)*?(?:the team's copy|this report's origin)/);
         if (!m) continue;
         const [, repo, n] = m;
         const copy = ghJson('api', `repos/${repo}/issues/${n}`, '--jq', '{state, reason: .state_reason, merged: .pull_request.merged_at, pr: (.pull_request != null)}');

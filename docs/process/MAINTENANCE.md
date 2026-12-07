@@ -12,7 +12,9 @@ backlog (filed issues, issue reports, incidentals, coverage, friction,
 flakes, stale artifacts); the specs' defects become issue reports the team can triage ("Issue
 reports"), written by the housekeeping session. A session does its own
 list only; work it finds for another goes as a line into the tracking
-file that session reads. A red `main` interrupts any of them. A brief
+file that session reads. A third session, the **pkp-lib session**,
+reads pkp/pkp-lib's own issue tracker and gives its bugs issues on
+pkp-e2e; its list is `docs/process/LIB-TRIAGE.md`. A red `main` interrupts any of them. A brief
 named here as `briefs/<role>.md` is the file `docs/process/briefs/<role>.md`.
 
 ## Where direction comes from
@@ -294,7 +296,11 @@ from"). Each command prints only what needs action:
   tells the maintainer. A copy "to the maintainer" (closed as not
   planned, closed with no merged PR, an open PR on a closed copy)
   goes to the maintainer in the summary and changes nothing here: a
-  ruling comes on Mattermost. A copy still open needs nothing.
+  ruling comes on Mattermost. A copy still open needs nothing. The
+  pkp-lib issue a report was written from (its Upstream bullet says
+  "this report's origin") is listed and handled like a copy; a report
+  with a Walked bullet has no script to walk, so the fix is read in
+  the code on `main`.
 
 ### Security refinement
 

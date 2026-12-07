@@ -119,6 +119,10 @@ read; a label changed on GitHub is copied back into the header.
   security repo, and its GitHub issue lives on that repo's tracker
   (RUNBOOK "What goes where").
 - **Affects**, **Introduced**, **Upstream**: below.
+- **Walked**, only on a report written from a pkp-lib issue whose
+  steps cannot be taken on any test install: "no", then what stands in
+  the way (`docs/process/LIB-TRIAGE.md` "A report from a pkp-lib
+  issue"). Its label is `not walked`.
 - **Tracked in** links each register entry (or names the tracking row),
   and **Checked** dates the walks; the branch tips they ran on are
   listed in Evidence.
@@ -172,7 +176,9 @@ shows is written up, its Affects reading "main: none". Nothing found says so, wi
 developer copies a filed issue to pkp to work on it, the bullet names
 the copy with "the team's copy of this issue", and the pkp-e2e issue
 closes once the copy is resolved and a walk on `main` shows the fix
-(MAINTENANCE "The housekeeping session").
+(MAINTENANCE "The housekeeping session"). A report written from a
+pkp-lib issue names that issue first, with "this report's origin", and
+closes the same way.
 
 **Affects.** Which apps on which versions show the fault, so the team
 can see what a fix must reach and what a backport would cover: a header
@@ -455,8 +461,13 @@ fault never becomes an issue report: "The header" above.) The filing:
   app and one of `main`, `ore`, `3.5`, `3.4`, `3.3` per version that has a
   a sub-item naming it under the Affects bullet; `environment-specific`
   when the header has an Environment bullet; and `tracked upstream`
-  when the Upstream bullet names a pkp issue or PR. They are a filter on
-  top of the header, never the only place a fact is written.
+  when the Upstream bullet names a pkp issue or PR; `from pkp-lib`
+  when "Tracked in" names `docs/tracking/pkp-lib-triage.md`, and
+  `not walked` when the header has a Walked bullet reading "no". They
+  are a filter on top of the header, never the only place a fact is
+  written. Two labels come from the pkp-lib session's tool instead,
+  since they follow GitHub's state rather than the report: `has-pr`
+  and `close-candidate` (LIB-TRIAGE.md "Labels").
 - The body is the file below the title, header included, unchanged, up
   to the Evidence section, which stays in the file to keep the issue
   lean: `awk 'NR>1 && /^## Evidence/{exit} NR>1' <file>` prints it.

@@ -52,10 +52,14 @@ history.
 - `docs/tracking/friction.md`: what made an agent's task harder than it
   needed to be, appended by the agents that drive screens; rows are
   deleted once acted on.
-- `docs/tracking/pkp-lib-triage.md`: every issue open on pkp/pkp-lib
-  on 2026-11-05, classified (bug, feature, enhancement, …) with the bug's
-  state on `main` and 3.5, the pkp-e2e issue tracking it, and a one-line
-  conclusion; open bugs not yet tracked read "to file".
+- `docs/tracking/pkp-lib-triage.md`: every open issue of pkp/pkp-lib
+  the pkp-lib session has read: bug or not, and for a bug where it
+  still shows (`main`, 3.5, 3.4, 3.3), what it gets and the pkp-e2e
+  issue tracking it. `npm run lib-triage` prints what is left to read
+  and triage, and `npm run lib-triage -- owed` the labels and comments
+  the session would write on pkp/pkp-lib and does not.
+  `pkp-lib-triage-first-pass.md` is the quick read of 2026-11-05, kept
+  until the new pass is through.
 - `docs/tracking/assignments.md`: who on the team takes each open
   GitHub issue, by who introduced it or who knows that code best; a
   first version to iterate on.
@@ -104,6 +108,10 @@ Read in this order:
 - `docs/process/seed-facts.md`: what a fresh test install contains and how
   it is configured; check a probe premise against it before writing the
   question. Its generated part is kept true by `npm run seed-facts -- --check`.
+
+`docs/process/LIB-TRIAGE.md` is the pkp-lib session's list: reading
+pkp/pkp-lib's issues, deciding which are bugs, and giving each bug
+that still matters an issue on pkp-e2e.
 
 `docs/process/MAINTENANCE.md` is for the resident QA agent: keeping the
 suite in step with the moving apps, helping a developer whose PR fails the

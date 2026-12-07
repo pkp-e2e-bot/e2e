@@ -34,6 +34,10 @@ the clone folders and the `pkp-e2e#N` issue labels use.
   `docs/issues/` ("Issue reports"). When a CI failure is reported, check
   ci-triage first: one root cause often reds ojs, omp and ops as three
   messages.
+  The **pkp-lib session** ("run the pkp-lib triage") has its own list,
+  `docs/process/LIB-TRIAGE.md`: it reads pkp/pkp-lib's issues, decides
+  which are bugs and gives each an issue here; it writes nothing on
+  pkp/pkp-lib.
   A PR or issue link shared with a request to check it before merging is
   a **PR review**: `docs/process/MAINTENANCE.md` "PR review", which
   produces a verdict and, once its findings are settled, a companion

@@ -18,6 +18,7 @@
     "questions": "node bin/open-questions.mjs",
     "backlog": "node bin/backlog.mjs",
     "hk": "node bin/hk.mjs",
+    "lib-triage": "node bin/lib-triage.mjs",
     "seed-facts": "node bin/seed-facts.js",
     "dataset-facts": "node bin/dataset-facts.js",
     "probe-servers": "node bin/probe-servers.js",
