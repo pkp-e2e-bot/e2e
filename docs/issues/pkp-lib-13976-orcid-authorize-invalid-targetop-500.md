@@ -7,8 +7,8 @@
 - **Affects**
   - main: OJS, OMP, OPS
   - 3.5: OJS, OMP, OPS
-  - 3.4: none (code; this fault cannot occur, an earlier failure answers the 500)
-  - 3.3: none (code; this fault cannot occur, an earlier failure answers the 500)
+  - 3.4: OJS, OPS (code; another cause)
+  - 3.3: OJS, OPS (code; another cause)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2023-10-06 · Erik Hanson (ewhanson)
 - **Upstream** `pkp/pkp-lib#13976` (open), this report's origin; fix in PRs `pkp/pkp-lib#13978` (main) and `pkp/pkp-lib#13977` (stable-3_5_0), both open, not yet merged
 - **Tracked in** [`docs/tracking/pkp-lib-triage.md`](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13976`
@@ -132,11 +132,11 @@ The throw came into pkp-lib with the ORCID Profile plugin's code in
 [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff),
 which wrapped the token request in that `try`/`catch`. In the plugin
 the request had no `catch`, so a refused token failed before the
-`switch` and its `default` was never reached this way. That is why
-this fault cannot occur on 3.4 and 3.3: there the same address answers
-`500` from that earlier failure, an uncaught `ClientException` from
-the token request, which has no `try`/`catch` in the orcidProfile
-plugin.
+`switch` and its `default` was never reached this way. On 3.4 and
+3.3 the same address still answers `500`, from another cause: an
+uncaught `ClientException` from the token request, which has no
+`try`/`catch` in the orcidProfile plugin. The fix below does not carry
+over to those branches.
 
 Reach:
 
@@ -216,6 +216,11 @@ leaves no log entry.
 **What goes with it:**
 
 - No stored data, API or hook changes.
+- 3.4 and 3.3: the same visits answer `500` from another cause (Cause),
+  so this change does not carry over. A fix there catches ORCID's
+  refusal of the token request in the plugin's
+  `OrcidProfileHandler::orcidAuthorize()` (3.4) or
+  `OrcidHandler::orcidAuthorize()` (3.3).
 - A unit test of `execute()` with no `targetOp` and an unknown one,
   expecting `NotFoundHttpException` and no HTTP call. To get past
   `OrcidManager::isEnabled()`, which reads the site through
@@ -297,12 +302,11 @@ Small: a few lines in one pkp-lib method and a unit test.
   `ClientException` (a `500`) before the `switch`. Its
   `default: throw new Exception('Invalid target')` (plugin `83ebce7`)
   is reached only after ORCID grants a token, which these visits
-  cannot get. This revises the tracking row's reading of 3.4 as
-  affected. 3.3, read at OJS and OPS `upstream/stable-3_3_0`, plugin
+  cannot get. 3.3, read at OJS and OPS `upstream/stable-3_3_0`, plugin
   `8b2a4b04be` (`pages/OrcidHandler.inc.php`): the same unguarded
   token request (a `500` from `ClientException`) and a
-  `default: assert(false)`. On both branches the same visit still answers `500`,
-  from that other cause; OMP bundles no ORCID plugin there.
+  `default: assert(false)`. On both branches the same visit still answers `500`
+  (another cause); OMP bundles no ORCID plugin there.
 - Upstream search (2026-12-07), pkp/pkp-lib, pkp/ojs, pkp/ops and
   pkp/orcidProfile, by "Invalid targetOp", `authorizeOrcid`,
   `AuthorizeUserData` and ORCID "access_denied": only the origin issue
