@@ -1051,7 +1051,7 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A15](#a15) | A screen reader is never told which column the submissions list is sorted by, or in which direction | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A16](#a16) | Paging a view whose submissions share a submission date and time shows some on several pages and others on none | 🐞 | medium | — |
 | [A17](#a17) | With strict mode on, every search from the sidebar's "Search submissions" box fails and shows "Search Results (0)" | 🐞 | low · crash: server | — |
-| [A1](#a1) | Section Editors and assistants have no "Declined" view, so a declined submission they are assigned to drops out of every view; in the 3.5 release nothing on the dashboard brings it back | 🐞 | medium | upstream sync (claude), 2026-10-28 — regression report |
+| [A1](#a1) | Section editors and assistants have no "Declined" view, so their declined submissions vanish from the dashboard | 🐞 | high | issues (claude), 2026-12-07 — re-verified |
 | [A7](#a7) | Declined and cancelled reviewers show no activity indicator at all to assigned assistants | 🐞 | medium | user request (claude), 2026-11-25 — regression report |
 | [A19](#a19) | On the submissions dashboard a screen reader hears "Loaded" before the list arrives, and nothing on a reload | 🐞 | low | issues (claude), 2026-11-16 — re-verified |
 | [A2](#a2) | Editors are offered "Complete submission" on other people's incomplete submissions, landing them in the author's wizard | ❓ | minor | — |
@@ -1066,21 +1066,23 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 ### All apps
 
 <a id="a1"></a>
-**A1 — Declined submissions drop out of assigned editors' dashboards** · 🐞 ·
-user-visible.
-The "Declined" view exists only for journal-wide accounts (Rule 3). A
-Section Editor (series editor, moderator) or assistant whose assigned
-submission is declined loses it from every view on their dashboard, and
-the decision's confirmation tells the manager it was "sent to the
-archives". Their sidebar search still finds it (Rule 7), but nothing
-tells them so. In the 3.5 release, whose dashboard has no sidebar
-search box, nothing on the dashboard brings it back. Until 3.4 the "Archived" tab listed it for
-them, and `pkp/pkp-lib#8887`, which introduced the views, scopes every
-view but "Assigned to Me" to the editor's own assignments: regression,
-not choice (it was a ❓ leaning "intended" until 2026-10-28). The fix
-is one role list (Cause in the report). Upstream: `pkp/pkp-lib#13347`.
-Basis: probe + code. <sup>a1</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1149 from a regression report the sync wrote before regressions went through "Issue reports": re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads (2026-12-04)
+**A1 — Section editors and assistants have no "Declined" view, so their declined submissions vanish from the dashboard** · 🐞 · high.
+A section editor (a press's series editor, a server's moderator), or a
+user in an assistant-level role such as Funding coordinator, can be
+assigned to a submission that is then declined. From then on the
+submission is missing from every view of their editorial dashboard.
+Their side menu has no "Declined" entry, while a journal manager's has
+one and lists the submission there. They are not told of the decline
+either: it notifies only the author, and the reviewers when it comes
+after review.
+On 3.5 nothing on their dashboard brings the submission back; only its
+address opens it. On `main` the side menu's "Search submissions" box
+finds it by title. Declines before and after review are both affected,
+and so are submissions declined before an upgrade from 3.4.
+Until 3.4 the "Archived" tab listed it for them (Rule 3; the sidebar
+search is Rule 7): a regression, not a choice. Upstream:
+`pkp/pkp-lib#13347`.
+Basis: probe, 2026-12-07. <sup>a1</sup>
 
 <a id="a2"></a>
 **A2 — "Complete submission" hands an editor the author's wizard** · ❓ ·
