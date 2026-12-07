@@ -20,13 +20,16 @@ sed -i "s/^api_key_secret = .*/api_key_secret = \"$SECRET\"/" "$CFG"
 q "insert into plugin_settings (plugin_name, context_id, setting_name, setting_value, setting_type) select 'oaimetadataformatplugin_jats', 1, 'enabled', '1', 'bool' where not exists (select 1 from plugin_settings where plugin_name='oaimetadataformatplugin_jats' and context_id=1 and setting_name='enabled')" >/dev/null
 q "insert into user_user_groups (user_id, user_group_id) select 39, 18 where not exists (select 1 from user_user_groups where user_id=39 and user_group_id=18)" >/dev/null
 # A production-ready file on article 1 (as "Production Ready Files" › Upload would leave it): a copy of its
-# first submission file at file stage 11, with its name. The dataset has none.
-if [ -z "$(q "select 1 from submission_files where submission_id=1 and file_stage=11")" ]; then
-  q "insert into submission_files (submission_id, file_id, genre_id, file_stage, viewable, created_at, updated_at, uploader_user_id) select submission_id, file_id, genre_id, 11, 0, now(), now(), 2 from submission_files where submission_id=1 and file_stage=2 order by submission_file_id limit 1" >/dev/null
-  nf=$(q "select max(submission_file_id) from submission_files where submission_id=1 and file_stage=11")
-  q "insert into submission_file_settings (submission_file_id, locale, setting_name, setting_value) select $nf, locale, setting_name, setting_value from submission_file_settings where submission_file_id=(select min(submission_file_id) from submission_files where submission_id=1 and file_stage=2)" >/dev/null
+# first submission file at file stage 11, with its name (and the same on unpublished article 2). The dataset has none.
+seed_ready() { # $1 = submission id
+  [ -n "$(q "select 1 from submission_files where submission_id=$1 and file_stage=11")" ] && return
+  q "insert into submission_files (submission_id, file_id, genre_id, file_stage, viewable, created_at, updated_at, uploader_user_id) select submission_id, file_id, genre_id, 11, 0, now(), now(), 2 from submission_files where submission_id=$1 and file_stage=2 order by submission_file_id limit 1" >/dev/null
+  local nf; nf=$(q "select max(submission_file_id) from submission_files where submission_id=$1 and file_stage=11")
+  q "insert into submission_file_settings (submission_file_id, locale, setting_name, setting_value) select $nf, locale, setting_name, setting_value from submission_file_settings where submission_file_id=(select min(submission_file_id) from submission_files where submission_id=$1 and file_stage=2)" >/dev/null
   q "insert into submission_file_revisions (submission_file_id, file_id) select $nf, file_id from submission_files where submission_file_id=$nf" >/dev/null
-fi
+}
+seed_ready 1
+seed_ready 2   # article 2 is in Review, never published
 declare -A TOK
 for u in admin rvaca dbarnes dbuskins rsharif; do
   key="key-$u-13926"
@@ -36,7 +39,7 @@ for u in admin rvaca dbarnes dbuskins rsharif; do
 done
 rm -rf "$APP/cache/opcache-ds1" 2>/dev/null
 show() { # who, how, url
-  local who=$1 how=$2 url=$3 hdr=() out
+  local who=$1 how=$2 url=$3 hdr=() out; rm -f /tmp/pr13926.body /tmp/pr13926.hdr
   [ "$how" = bearer ] && hdr=(-H "Authorization: Bearer ${TOK[$who]}")
   [ "$how" = param ] && url="$url$([[ $url == *\?* ]] && echo '&' || echo '?')apiToken=${TOK[$who]}"
   out=$(curl -sL --max-redirs 3 -o /tmp/pr13926.body -D /tmp/pr13926.hdr -w '%{http_code}' "${hdr[@]}" "$url")
@@ -65,3 +68,29 @@ f=$(q "select submission_file_id from submission_files where submission_id=1 and
 for u in dbarnes dbuskins rvaca; do show $u bearer "$BASE/api/v1/submissions/1/files/$f/download?stageId=1"; done
 show dbarnes bearer "$BASE/api/v1/submissions/1/files/$f/download"
 show dbarnes bearer "$BASE/api/v1/submissions/1/files/$f?stageId=1"
+echo "-- a Subscription Manager (rsharif) beyond the JATS link"
+r1=$(q "select submission_file_id from submission_files where submission_id=1 and file_stage=11 order by 1 limit 1")
+r2=$(q "select submission_file_id from submission_files where submission_id=2 and file_stage=11 order by 1 limit 1")
+p1=$(q "select submission_file_id from submission_files where submission_id=1 and file_stage=10 order by 1 limit 1")
+echo " production-ready file of published article 1, no stageId / stageId=1:"
+show rsharif bearer "$BASE/api/v1/submissions/1/files/$r1/download"
+show rsharif bearer "$BASE/api/v1/submissions/1/files/$r1/download?stageId=1"
+echo " production-ready file of unpublished article 2 (stageId=5):"
+show rsharif bearer "$BASE/api/v1/submissions/2/files/$r2/download?stageId=5"
+show rvaca bearer "$BASE/api/v1/submissions/2/files/$r2/download?stageId=5"
+echo " article 1's submission file (fileStage 2) and its proof/galley file (fileStage 10):"
+show rsharif bearer "$BASE/api/v1/submissions/1/files/$f/download?stageId=1"
+show rsharif bearer "$BASE/api/v1/submissions/1/files/$p1/download?stageId=5"
+echo " the other file routes, article 1's production-ready file:"
+show rsharif bearer "$BASE/api/v1/submissions/1/files/$r1?stageId=5"
+show rsharif bearer "$BASE/api/v1/submissions/1/files?stageId=5"
+for m in DELETE PUT; do
+  rm -f /tmp/pr13926.body; out=$(curl -s -o /tmp/pr13926.body -w '%{http_code}' -X $m -H "Authorization: Bearer ${TOK[rsharif]}" -H 'Content-Type: application/json' -d '{"name":{"en":"x"}}' "$BASE/api/v1/submissions/1/files/$r1?stageId=5")
+  printf '  %-9s %-6s -> %s | %s\n' rsharif "$m" "$out" "$(head -c 110 /tmp/pr13926.body)"
+done
+show rsharif bearer "$BASE/api/v1/submissions/1"
+show rsharif bearer "$BASE/api/v1/submissions/1/publications/1"
+show rsharif bearer "$BASE/\$\$\$call\$\$\$/api/file/file-api/download-file?submissionFileId=$r1&submissionId=1&stageId=5"
+echo " still there after the DELETE and PUT: $(q "select count(*) from submission_files where submission_file_id=$r1") row, name '$(q "select setting_value from submission_file_settings where submission_file_id=$r1 and setting_name='name' and locale='en'")'"
+echo " a submission that does not exist (999):"
+show rsharif bearer "$BASE/api/v1/submissions/999/files/$r1/download?stageId=5"

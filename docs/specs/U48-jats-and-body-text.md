@@ -410,8 +410,7 @@ Nothing on either page is required, and neither page has a form-level
    - On, with "JATS Metadata Format" also on: the article's JATS record
      in OAI-PMH links each production-ready file, and the link
      downloads it for an API token of a Journal Manager or a
-     Subscription Manager; a change is proposed that would leave the
-     Subscription Manager out ⚠ [A27](#a27). <sup>f-a27</sup>
+     Subscription Manager. <sup>d36</sup>
 2. **"Users must be registered and log in to view open access
    content."** — Settings › Users & Roles › "Site Access Options", under
    "View Article Content". Default: off.
@@ -1046,7 +1045,6 @@ entry notes otherwise; the team settles them on spec review.
 | [A10](#a10) | "Upload" on "JATS XML" accepts a text file or a PDF as the article's JATS XML | ❓ | minor | — |
 | [A19](#a19) | Signed in for the "JATS XML" download, the visitor is left on the Login page | ❓ | minor | — |
 | [A25](#a25) | "Create PDF" on a version with an uploaded "PDF" galley adds a second "PDF", and readers see "PDF" twice | ❓ | user-visible | — |
-| [A27](#a27) | Under pkp/jatsTemplate#130 a Subscription Manager's API token no longer fetches the production-ready file the JATS record links | ❓ | user-visible | — |
 
 ### All apps
 
@@ -1336,24 +1334,10 @@ way, and no galley is added. The same fault shows for uploads over the
 server's limit elsewhere (*Custom pages & blocks* [A18](U09-custom-pages-and-blocks.md#a18)).
 Basis: probe, 2026-11-13. <sup>f-a26</sup>
 
-<a id="a27"></a>
-**A27 — Under pkp/jatsTemplate#130 a Subscription Manager loses the JATS record's file link** · ❓ · user-visible.
-The JATS record that OAI-PMH serves for an article with production-ready
-files links each of them (`production-ready-file-url`). Today the link
-downloads the file for a token holder who is a Journal Manager or a
-Subscription Manager. pkp/jatsTemplate#130 (pkp/pkp-lib#13926, open,
-reviewed at its head `44f604f021`, before its merge) points the link at
-the new REST route `…/submissions/{id}/files/{fileId}/download`, which
-admits the roles of the submission's file routes and no Subscription
-Manager: a harvester given a Subscription Manager's token gets 401
-"The current role does not have access to this operation."
-Question: should a Subscription Manager keep that access? Lean: yes. A
-harvester's token otherwise needs a Journal Manager's account, with
-access to every stage of every submission, to fetch the published
-article's production files.
-Basis: read and probe, 2026-12-07. <sup>f-a27</sup>
-
 ### Retired
+
+<a id="a27"></a>
+**A27 — Under pkp/jatsTemplate#130 a Subscription Manager loses the JATS record's file link** · ✅ · retired. Answered: Subscription Managers keep the access (pkp/pkp-lib#13996 follows).
 
 <a id="a18"></a>
 **A18 — A file that cannot be converted fails with no message** · ✅ · retired. Fixed upstream (pkp/ui-library#979).
@@ -1631,8 +1615,8 @@ ci-triage "Open regressions". Issue report: [pkp-e2e#1165](https://github.com/pk
 <a id="fn-f-a26"></a>
 **f-a26** — Rule 15. Live-probed 2026-11-11, OJS, two runs, `dbarnes` on submission 9: 901 paragraphs (about 9 MB) pasted with the clipboard, "Save": the page's `POST …/api/v1/submissions/9/publications/10/bodyText` (`X-Http-Method-Override: PUT`, multipart, 9,092,967 bytes, its `bodyText` part present) answered 500, the window read "Error" / "The POST data is too large." / "OK", the badge stayed, and the reload showed an empty editor. Server log: "PHP Warning: POST Content-Length of 9092967 bytes exceeds the limit of 8388608 bytes" and `Illuminate\Http\Exceptions\PostTooLargeException` "The POST data is too large." (PHP's `post_max_size`, 8M on the test installs). Probe: d33. Re-walked 2026-11-13 on OJS `main` `3c99722dc8` (lib/pkp `ad75b174f0`) on the default dataset, "Save" and "Export to HTML" both 500. Issue report: [pkp-e2e#373](https://github.com/pkp/e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../issues/U09-A18-picture-over-request-limit-server-error.md)).
 
-<a id="fn-f-a27"></a>
-**f-a27** — A27. The PR review of pkp/pkp-lib#13926 on 2026-12-07 (`docs/reports/pr-review/2026-12-07-pkp-lib-13926.md`), on the OJS dataset fleet with `shared/playwright/checks/sync/pkp-lib-13926/drive.sh`: at the tip (jatsTemplate `d6ff313256`) the link `…/jatsTemplate/download/publicknowledge?submissionFileId=47&fileId=1&submissionId=1&stageId=5` gives `rvaca` (Journal manager), `dbarnes` (Journal editor), `admin` and `rsharif` (given the Subscription Manager role) the file by `Authorization: Bearer` (200, `application/pdf`); `JatsTemplateDownloadHandler::isUserAllowedAccess()` admits `ROLE_ID_MANAGER` and `ROLE_ID_SUBSCRIPTION_MANAGER`. At the heads with the link's `stageId` restored, the three managers get it and `rsharif` 401: `PKPSubmissionFileController` admits Manager, Site admin, Sub editor, Assistant and Author, and `SubmissionFileAccessPolicy` has no Subscription Manager branch.
+<a id="fn-d36"></a>
+**d36** — Settings bullet 1. Read and live-probed 2026-12-07 on the OJS dataset fleet at ojs `baf7bfcec1`, jatsTemplate `d6ff313256`, with `shared/playwright/checks/sync/pkp-lib-13926/drive.sh` (a production-ready file added to article 1, "JATS Metadata Format" on): the record's `production-ready-file-url` is `…/jatsTemplate/download/publicknowledge?submissionFileId=47&fileId=1&submissionId=1&stageId=5`, served by `JatsTemplateDownloadHandler` (registered on `LoadHandler`), which reads only `Authorization: Bearer` and admits `ROLE_ID_MANAGER` and `ROLE_ID_SUBSCRIPTION_MANAGER`; `rvaca` (Journal manager), `dbarnes` (Journal editor), `admin` and `rsharif` (given the Subscription Manager role) get the file (200, `application/pdf`), a signed-out request and `?apiToken=` get 404.
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — Note b and note p: before the fix, OMP's navigation config had no `bodyText` item, so `navigateToMenu('publication_{id}_bodyText')` found no entry after the version form's POST/PUT had run; the address kept `importFileUrl` and `importFileName` (live-probed 2026-10-02). At the PR head `e28a1de30d` (ui-library#979), before its merge, 2026-10-12, `useFileManagerConfig.js` `getManagerConfig()` drops `Actions.FILE_SEND_TO_EDITOR` from every file list's available actions unless `useApp().isOJS()` (`pkp.context.app === 'ojs2'`), so OMP and OPS offer it on no row, for any role; the author ruled (@jarda.kotesovec, 2026-10-12, in the review thread) that a press should not have the action at all. Probe: d28.
