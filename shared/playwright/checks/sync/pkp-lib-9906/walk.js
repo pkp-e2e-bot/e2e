@@ -29,6 +29,8 @@
 //   9c the stored order of keywords and subjects (entries read by seq)
 //   9d the wizard's "For the Editors" Subjects description with Thema on and off            → shots 9d-*
 //   9e the old author dashboard address as the book's author: 500 on OMP `main` only (author-dashboard.js)
+// Round 4 (2026-12-07): `main` omp 66e93fd382, pkp-lib 33a47e07db, ui-library 45fea10bf3; 3.5 omp 042361ebd7, pkp-lib
+// c9944f479a, ui-library da8eeb507c. Steps 1–9 give round 3's facts on both branches; 9e redirects on `main` too.
 const fs = require('fs');
 const path = require('path');
 const {spawnSync} = require('child_process');

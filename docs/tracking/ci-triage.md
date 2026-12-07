@@ -1361,7 +1361,11 @@ trips.
   (2026-12-04, `main` `d40ca9dc`, ojs 1/3). Not diagnosed: a click that
   landed before the caret moved, or one the editor dropped. **Watch
   condition**: a second sighting; then read the trace for where the
-  caret was when "Cite" was pressed.
+  caret was when "Cite" was pressed. **Second sighting** 2026-12-07,
+  the same `["[1]"]` at `:1193`, green on the retry: dispatch
+  [47849358282](https://github.com/pkp/e2e/actions/runs/47849358282)
+  (pkp-lib#9906's `main` heads, which do not touch Body Text; ojs 1/3).
+  The trace read is owed to the next daily session.
 
 - **OJS U48 S6's "Confirm" of a new version not answered in 30 s** (OJS,
   PHP 8.2 MariaDB, the configurations run). `PublishScreen.confirmVersionDialog()`

@@ -10,7 +10,8 @@
 //   npm run fleet-prep -- --feature r9906 --dataset --apps omp
 //   PROBE_FEATURE=r9906 PROBE_AGENT=<base|head> node bin/probe.js all shared/playwright/checks/sync/pkp-lib-9906/author-dashboard.js
 //
-// Facts go to facts-author-<app>.json; no assertions.
+// Facts go to facts-author-<app>.json; no assertions. Round 4 (omp#2637 66e93fd382, the `PKP\` import kept): OMP
+// redirects as OJS and OPS do, on `main` and at the 3.5 heads.
 const fs = require('fs');
 const path = require('path');
 const {forEachApp, launch, signIn, idle, shot, outDir} = require('../../../probe');
