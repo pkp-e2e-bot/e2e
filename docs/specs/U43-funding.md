@@ -130,7 +130,9 @@ Please correct these errors and try again."
    the number, and "Grant DOI" with a working link that reads the DOI's
    full address ("https://doi.org/10.1234/example" for the DOI
    "10.1234/example"). On a press the landing page is the catalog's book
-   page; on a preprint server, the preprint's page. <sup>f</sup>
+   page; on a preprint server, the preprint's page. A journal's block is
+   about to become a "Funding" section in the page's main column, and no
+   change is planned for the other two apps ⚠ [A18](#a18). <sup>f</sup>
 10. **The wizard's Funders section.** While the journal asks for or requires
     funder metadata, the wizard's Details step gains a section headed
     "Funding" that holds the funders list. When the journal also asks for
@@ -582,7 +584,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-08-28; additions
-2026-08-29, 2026-09-30, 2026-10-05, 2026-11-23 and 2026-12-01), unreviewed unless an entry notes otherwise; the team settles
+2026-08-29, 2026-09-30, 2026-10-05, 2026-11-23, 2026-12-01 and 2026-12-07), unreviewed unless an entry notes otherwise; the team settles
 them on spec review. The summary is sorted 🐞 → ❓ → ✅ and the entries below
 are the source; badges, Impact and Basis:
 [Reading a spec](GLOSSARY.md#reading-a-spec).
@@ -602,6 +604,7 @@ are the source; badges, Impact and Basis:
 | [A12](#a12) | The primary-language funder name is marked required, yet a save with any one language filled is accepted | ❓ | minor | — |
 | [A16](#a16) | A failed funder search leaves the half-typed text in the name box as the chosen funder | ❓ | minor | — |
 | [A17](#a17) | After a failed funder search's window closes, the keyboard focus is left outside the "Add Funder" panel | ❓ | minor | — |
+| [A18](#a18) | Under pkp/ojs#6197 a journal's article page shows funders and data citations in a "Funding" and a "Data availability" section, while a press and a preprint server keep the old sidebar blocks and show no data citations | ❓ | user-visible | — |
 | [OPS1](#ops1) | The submitting author edits their own unposted preprint's funders | ✅ | user-visible | — |
 
 ### All apps
@@ -788,6 +791,25 @@ window closes? Lean: defect-shaped, minor. A keyboard or screen-reader
 user is put outside the panel they were filling in and must find their
 way back to it, while the pick's window already returns the focus.
 Basis: probe, 2026-12-01. <sup>f-a17</sup>
+
+<a id="a18"></a>
+**A18 — The new article-page layout for funding and data reaches journals only** · ❓ · user-visible.
+pkp/ojs#6197 (pkp/pkp-lib#12853, open, reviewed at its head
+`da5abcf086`, before its merge) moves a journal article's Data
+Availability Statement, Funding Statement and "Funders" block out of
+the sidebar into a "Data availability" section and a "Funding" section
+after References. The first also lists the data citations, which no
+landing page showed before. Funders and grants are listed the new way.
+No OMP or OPS PR comes with it. A monograph page and a preprint page
+keep the three sidebar blocks as they are and still show no data
+citations, although pkp-lib stores data citations and funders for all
+three apps.
+Question: should the press and the preprint server follow in this
+issue or in their own, or keep the old blocks? Lean: follow, in issues
+of their own. The issue and the mockups ask for one display of the
+same metadata, and a data citation entered on a press or a preprint
+server is otherwise shown to no reader.
+Basis: read and probe, 2026-12-07. <sup>f-a18</sup>
 
 ### OPS
 
@@ -1435,6 +1457,17 @@ panel. A press outside either window also left the focus on `body`. The
 same in both runs. The search box that held the focus while typing is
 gone from the panel by the time the window closes (A16); whether that
 is why: not traced.
+
+<a id="fn-f-a18"></a>
+**f-a18 — A18 evidence.** The PR review of pkp/ojs#6197 on 2026-12-07
+(`docs/reports/pr-review/2026-12-07-ojs-6197.md`): the PR changes only
+OJS's `templates/frontend/objects/article_details.tpl`, the default
+theme's stylesheet and its English locale. At the tips, OMP's
+`monograph_full.tpl` and OPS's `preprint_details.tpl` render
+`item dataAvailability`, `item fundingStatement` and `section#funding-data`
+in the sidebar and never read `dataCitations`. The new OJS sections were
+read on the OJS dataset fleet at the PR head with
+`shared/playwright/checks/sync/ojs-6197/walk.js`.
 
 <a id="fn-f-ops1"></a>
 **f-ops1 — OPS1 evidence.** Live-probed 2026-08-28: the OPS submitting

@@ -1,0 +1,31 @@
+diff --git a/templates/frontend/objects/article_details.tpl b/templates/frontend/objects/article_details.tpl
+index 5a748ce11e..663104598f 100755
+--- a/templates/frontend/objects/article_details.tpl
++++ b/templates/frontend/objects/article_details.tpl
+@@ -294,7 +294,7 @@
+ 			{* Data availability: statement and data citations *}
+ 			{assign var="dataCitations" value=$publication->getData('dataCitations')}
+ 			{if $publication->getLocalizedData('dataAvailability') || ($dataCitations && $dataCitations->isNotEmpty())}
+-				<section class="item data_availability" id="data-availability">
++				<section class="item data_availability" id="data-availability-statement">
+ 					<h2 class="label">{translate key="plugins.themes.default.dataAvailability"}</h2>
+ 					{if $publication->getLocalizedData('dataAvailability')}
+ 						<div class="value">
+@@ -320,7 +320,7 @@
+ 										{assign var="relationshipKey" value="plugins.themes.default.dataCitations.relationshipType."|cat:$dataCitation->relationshipType}
+ 										<span class="relationship">{translate key=$relationshipKey}</span>
+ 									{/if}
+-									{capture assign="creators"}{if $dataCitation->authors}{foreach from=$dataCitation->authors item=creator name=creators}{$creator.familyName|escape}{if $creator.givenName} {$creator.givenName|truncate:1:"":true|escape}{/if}{if !$smarty.foreach.creators.last}, {/if}{/foreach}{/if}{/capture}
++									{capture assign="creators"}{if $dataCitation->authors}{foreach from=$dataCitation->authors item=creator name=creators}{if $creator.familyName}{$creator.familyName|escape}{if $creator.givenName} {$creator.givenName|truncate:1:"":true|escape}{/if}{else}{$creator.givenName|escape}{/if}{if !$smarty.foreach.creators.last}, {/if}{/foreach}{/if}{/capture}
+ 									<span class="citation">
+ 										{if $creators}{$creators}{if $dataCitation->year} ({$dataCitation->year|escape}){/if}. {$dataCitation->title|escape}.{else}{$dataCitation->title|escape}{if $dataCitation->year} ({$dataCitation->year|escape}){/if}.{/if}{if $dataCitation->repository} {$dataCitation->repository|escape}.{/if}
+ 										{if $identifierUrl}
+@@ -340,7 +340,7 @@
+ 			{* Funding: statement and funders *}
+ 			{assign var="funders" value=$article->getData('funders')}
+ 			{if $publication->getLocalizedData('fundingStatement') || ($funders && $funders->isNotEmpty())}
+-				<section class="item funding" id="funding">
++				<section class="item funding" id="funding-data">
+ 					<h2 class="label">{translate key="submission.funding"}</h2>
+ 					{if $publication->getLocalizedData('fundingStatement')}
+ 						<div class="value">
