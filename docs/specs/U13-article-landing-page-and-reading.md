@@ -1501,7 +1501,7 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 | [A4](#a4) | Preprint lists and a journal's "Latest Publications" show additional files and link a galley with no file ("404 Not Found") | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A5](#a5) | "View submission" on an unpublished article's, book's or preprint's preview refuses its author and unassigned staff | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A6](#a6) | An older version's browser tab reads the current version's title | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
-| [A7](#a7) | "ABNT" citation runs a preprint's title into the server's name and prints the date as "30 Sept.2026" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
+| [A7](#a7) | "ABNT" citation runs a preprint's title into the server's name and prints the date as "6 Dec.2026" | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A8](#a8) | "Endnote/Zotero/Mendeley (RIS)" citation download writes its dates with "%" signs ("PY  - %2026/%09/%30") | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A9](#a9) | "More Citation Formats" opens nothing when no additional citation format is offered, so readers cannot reach the citation downloads | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A10](#a10) | A reference's web address written in parentheses becomes a link that includes the closing ")" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
@@ -1636,25 +1636,26 @@ version was published under a different title.
 Basis: probe, 2026-10-01. <sup>[f-a6](#fn-f-a6)</sup>
 
 <a id="a7"></a>
-**A7 — "ABNT" citation runs a preprint's title into the server's name and prints the date as "30 Sept.2026"** · 🐞 · low.
+**A7 — "ABNT" citation runs a preprint's title into the server's name and prints the date as "6 Dec.2026"** · 🐞 · low.
 In the "ABNT" format under "How to Cite", a preprint's title and the
 preprint server's name are printed with no space or full stop between
 them, and on a journal and a preprint server alike the date runs the
-month into the year ("30 Sept.2026"). A reader who copies the citation
-has to repair it by hand.
-Read from the code's history, the citation was punctuated correctly until the plugin's "ABNT" style file was replaced in May 2026.
-On a preprint posted after "Publisher Location" was filled in (the
-place is recorded when the preprint is posted, Rule 16), the citation
-also runs the server's name into the place ("Public Knowledge Preprint
-ServerLondon, U.K."). A journal's citation does not print the place and
-is not affected by this part.
-It needs the "Citation Style Language" plugin, which is off on a new
-journal or server until a manager turns it on, and a reader who picks
-"ABNT" under "More Citation Formats", or "ABNT" set as the primary
-format. The other ten formats, the two citation downloads and a press's
-"ABNT" citation of a book are not affected.
-Basis: probe, 2026-10-01. <sup>[f-a7](#fn-f-a7)</sup>
-Report: refresh owed — drift sweep 2026-12-02: the place run-in shows only on a preprint posted after "Publisher Location" was filled (the place is recorded when the preprint is posted, `publisherLocation` since pkp/pkp-lib#7527), so Steps 5–6 no longer show it on the dataset's preprint 2, which keeps the empty place it was posted with: step 6 has to post a new preprint, or open an unposted one's preview, after step 5, and the Observed after step 6 follows; the style file and the Cause are untouched (2026-12-02)
+month into the year ("6 Dec.2026"). A reader who copies the citation
+has to repair it by hand. The citation was punctuated correctly until
+the plugin's "ABNT" style file was replaced in May 2026.
+Once a manager fills in "Publisher Location" in the plugin's settings,
+the citation also runs the server's name into the place ("Public
+Knowledge Preprint ServerLondon, U.K."). On 3.5, where the fault has
+shipped since release 3.5.0-5, this shows on every preprint; on `main`,
+only on preprints posted after the setting was filled in (Rule 16). A
+journal's citation does not print the place.
+It shows only where a manager has turned on the "Citation Style
+Language" plugin, which is off on a new journal or server. A reader
+meets it by choosing "ABNT" under "More Citation Formats", or on every
+page when a manager has made "ABNT" the primary format. The other ten
+formats, the two citation downloads and a press's "ABNT" citation of a
+book are not affected.
+Basis: probe, 2026-12-07. <sup>[f-a7](#fn-f-a7)</sup>
 
 <a id="a8"></a>
 **A8 — "Endnote/Zotero/Mendeley (RIS)" citation download writes its dates with "%" signs ("PY  - %2026/%09/%30")** · 🐞 · low.
