@@ -212,11 +212,20 @@ who knows the first one's answer mostly confirms it.
   a severity by REPORT.md's scale, and whether the steps can be taken
   on a test install.
 - **They agree**: the row is written from the two reads.
-- **They disagree on bug or not**: the session reads both cases
-  against the code. When one rests on a plain mistake (it names code
-  that does not say what the read says), the other stands, and the row
-  says the reads split and why one fell. Otherwise the issue goes to
-  "For a person".
+- **They disagree on bug or not** (a `cannot tell` or an `unread` from
+  one reader counts): a third agent makes the call, never the session
+  itself. It is the `lib-judge` agent (`.claude/agents/lib-judge.md`,
+  which pins Mythos 5.2 whatever model the session is on), rendered
+  from `briefs/lib-judge.md`, one agent for all the splits of a batch.
+  It sees both reads, checks the point they part on in the code and
+  the specs, and decides. The row is written from its verdict and says
+  that the reads split, what each said and why one fell; a `Rule:`
+  line of its verdict (a rule it applied and thinks gives the wrong
+  answer) goes into the run's summary. Three kinds of issue go to
+  "For a person" instead: one the judge returns as `cannot tell`, one
+  both readers call `cannot tell`, and one the judge could not read
+  (the agent was stopped, or the session cannot start it). An issue
+  either reader marks `security` is routed and not judged.
 - **They agree it is a bug and disagree on a version or the severity**:
   the session checks that point in the code and settles it. A version
   it cannot settle reads `?`, and a `?` never counts as resolved.
