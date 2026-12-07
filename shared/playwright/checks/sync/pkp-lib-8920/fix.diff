@@ -1,0 +1,127 @@
+--- a/lib/pkp/classes/observers/listeners/SendSubmissionToOrcid.php
++++ b/lib/pkp/classes/observers/listeners/SendSubmissionToOrcid.php
+@@ -16,8 +16,13 @@
+ 
+ namespace PKP\observers\listeners;
+ 
++use APP\core\Application;
++use APP\facades\Repo;
++use APP\publication\Publication;
+ use Illuminate\Events\Dispatcher;
++use PKP\context\Context;
+ use PKP\publication\PKPPublication;
++use PKP\observers\events\MetadataChanged;
+ use PKP\observers\events\PublicationPublished;
+ use PKP\orcid\OrcidManager;
+ use PKP\submission\PKPSubmission;
+@@ -33,19 +38,42 @@
+             PublicationPublished::class,
+             self::class . '@handle'
+         );
++
++        $events->listen(
++            MetadataChanged::class,
++            self::class . '@handleMetadataChanged'
++        );
+     }
+ 
+     public function handle(PublicationPublished $publishedEvent): void
+     {
+-        $context = $publishedEvent->context;
++        $this->send($publishedEvent->publication, $publishedEvent->context);
++    }
++
++    /**
++     * Send the work again when the metadata of a public item changes (pkp/pkp-lib#10744): a deposited
++     * work is updated in place through the put-code stored with each author.
++     */
++    public function handleMetadataChanged(MetadataChanged $event): void
++    {
++        $context = Application::getContextDAO()->getById($event->submission->getData('contextId'));
++        // The event's submission was read before the change: read the current publication afresh.
++        $publication = Repo::publication()->get((int) $event->submission->getData('currentPublicationId'));
++        if ($context && $publication) {
++            $this->send($publication, $context);
++        }
++    }
++
++    protected function send(Publication $publication, Context $context): void
++    {
+         if (!OrcidManager::isEnabled($context)) {
+             return;
+         }
+ 
+-        $publicationStatus = $publishedEvent->publication->getData('status');
++        $publicationStatus = $publication->getData('status');
+         if ($publicationStatus === PKPPublication::STATUS_PUBLISHED ||
+                 $publicationStatus === PKPPublication::STATUS_SCHEDULED) {
+-            (new \APP\orcid\actions\SendSubmissionToOrcid($publishedEvent->publication, $publishedEvent->context))->execute();
++            (new \APP\orcid\actions\SendSubmissionToOrcid($publication, $context))->execute();
+         }
+     }
+ }
+--- a/lib/pkp/classes/observers/listeners/UpdateSubmissionInSearchIndex.php
++++ b/lib/pkp/classes/observers/listeners/UpdateSubmissionInSearchIndex.php
+@@ -13,12 +13,16 @@
+  *
+  * @ingroup core
+  *
+- * @brief Reindex a submission in the search index when a publication is published or unpublished
++ * @brief Reindex a submission in the search index when a publication is published or unpublished,
++ *   or when its metadata changes (an edit, a file's metadata, a Native XML import)
+  */
+ 
+ namespace PKP\observers\listeners;
+ 
++use APP\facades\Repo;
+ use Illuminate\Events\Dispatcher;
++use PKP\observers\events\BatchMetadataChanged;
++use PKP\observers\events\MetadataChanged;
+ use PKP\observers\events\PublicationPublished;
+ use PKP\observers\events\PublicationUnpublished;
+ 
+@@ -38,6 +42,16 @@
+             PublicationUnpublished::class,
+             self::class . '@handleUnpublished'
+         );
++
++        $events->listen(
++            MetadataChanged::class,
++            self::class . '@handleMetadataChanged'
++        );
++
++        $events->listen(
++            BatchMetadataChanged::class,
++            self::class . '@handleBatchMetadataChanged'
++        );
+     }
+ 
+     public function handleUnpublished(PublicationUnpublished $event)
+@@ -50,4 +64,27 @@
+     {
+         app(\Laravel\Scout\EngineManager::class)->engine()->update(collect([$event->submission]));
+     }
++
++    public function handleMetadataChanged(MetadataChanged $event): void
++    {
++        $this->updateByIds([$event->submission->getId()]);
++    }
++
++    public function handleBatchMetadataChanged(BatchMetadataChanged $event): void
++    {
++        $this->updateByIds($event->submissionIds);
++    }
++
++    /**
++     * Read the submissions afresh (the events carry them as they were before the change), then reindex them.
++     */
++    protected function updateByIds(array $submissionIds): void
++    {
++        $submissions = collect($submissionIds)
++            ->map(fn ($submissionId) => Repo::submission()->get((int) $submissionId))
++            ->filter();
++        if ($submissions->isNotEmpty()) {
++            app(\Laravel\Scout\EngineManager::class)->engine()->update($submissions);
++        }
++    }
+ }

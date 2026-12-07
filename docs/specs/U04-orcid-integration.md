@@ -907,7 +907,7 @@ are the source; badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a
 | [A18](#a18) | The ORCID sign-in popup stays open on a blank page, saying nothing, when ORCID cannot be reached or fails | 🐞 | medium · crash: both | issues (claude), 2026-10-19 — re-verified |
 | [A21](#a21) | The "Requesting updated ORCID record access" email asks contributors for "updateded permissions" | 🐞 | low | issues (claude), 2026-10-19 — re-verified |
 | [A22](#a22) | The ORCID authorization page never tells a contributor their published work is going to their record | 🐞 | low | issues (claude), 2026-10-19 — re-verified |
-| [A23](#a23) | An edit to a published article's or preprint's metadata no longer reaches its contributors' ORCID records | 🐞 | medium | — |
+| [A23](#a23) | An edit to a published article's or preprint's metadata no longer reaches its contributors' ORCID records | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
 | [A25](#a25) | "Request verification" for a contributor without an email sends nothing, and nobody is told | 🐞 | medium | issues (claude), 2026-11-27 — re-verified |
 | [A26](#a26) | Adding a contributor fails when ORCID verification was requested and the type then changed from Person | 🐞 | low | issues (claude), 2026-11-27 — re-verified |
 | [A28](#a28) | A visitor typing the site-level "What is ORCID?" address gets a blank page | 🐞 | low · crash: server | issues (claude), 2026-12-01 — re-verified |
@@ -1222,8 +1222,7 @@ and publishing, or a new version). 3.5 re-sends on such an edit, as
 pkp/pkp-lib#10744 asked; `main` lost the path with its search rewrite.
 A press deposits no works ([OMP1](#omp1)). The same edit also never
 reaches the search index ([Search](U15-search.md#a3)). (Rule 11)
-Basis: probe, 2026-10-22. <sup>[f-a23](#fn-a23)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1147 from a regression report the sync wrote before regressions went through "Issue reports": re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads (2026-12-04)
+Basis: probe, 2026-12-07. <sup>[f-a23](#fn-a23)</sup>
 
 <a id="a24"></a>
 **A24 — "Resend Verification Email" sends nothing while the first request email still waits to go out** · ❓ · latent.

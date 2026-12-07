@@ -757,6 +757,7 @@ Left out of the scenarios above, by reason:
 - **Planned**:
   - a word that is only in a published HTML galley finds the article, book or preprint once the queue has run (Rule 3; A11) [report 2026-10-03]
   - a title corrected and a contributor added on a published article, book or preprint are found by their new words once the queue has run, and the old title word no longer finds it (Rule 12; A3) [report 2026-10-03]
+  - an article, book or preprint imported already published with Native XML is found by its title once the queue has run (Rule 12; A19) [report 2026-12-07]
   - with A1 fixed, a Year alone under "Published Before", and a Year and Month without a Day, limit the results and show the date applied (Rule 9) [report 2026-10-03]
   - on the site-wide Search page, a journal chosen under "By Journal" stays selected after the search and its page 2 lists that journal's articles only (Rule 10; OJS2) [report 2026-10-03]
   - on a press and a server, a published book or preprint returned to the workflow keeps its page, its place in the catalog or preprint list and its search result for a visitor (Rule 2; OMP3, OPS4) [report 2026-10-03]
@@ -881,7 +882,7 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A13](#a13) | A Search results address whose page number is not a number opens a completely blank page | 🐞 | low · crash: server | issues (claude), 2026-10-03 — re-verified |
 | [A17](#a17) | A Search link naming a sort that main does not know, such as a typo or 3.5's "publicationDate", shows an empty error page | 🐞 | low · crash: server | issues (claude), 2026-10-07 — re-verified |
 | [A18](#a18) | On a site east of UTC, the Search page's "Published After" and "Published Before" apply the day before the chosen date | 🐞 | medium | issues (claude), 2026-10-15 — re-verified |
-| [A19](#a19) | An article, book or preprint imported already published with Native XML is never found by search | 🐞 | medium | — |
+| [A19](#a19) | An article, book or preprint imported already published with Native XML is never found by search | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
 | [OJS1](#ojs1) | Screen readers hear a raw code, or "Found one item.", when a search finds several items | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [OJS2](#ojs2) | On the site-wide Search page, "By Journal" limits the first page only and never shows as chosen | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
 | [OJS4](#ojs4) | Rebuilding one journal's search index by its path leaves Search empty on every other journal until a full rebuild | 🐞 | medium | — |
@@ -1180,10 +1181,10 @@ gets each published item on the site at once: its page opens and the
 archive lists it. But the import never adds it to the search index, so
 search does not find it by its title or any other word ("No Results";
 on a press "No titles were found…"), and nothing tells the manager.
-Only a rebuild of the index from the command line brings the imported
-items into search. 3.5 queues the indexing at the end of the import;
+Only a rebuild of the index from the command line, or unpublishing and
+publishing an item again, brings the imported items into search. 3.5 queues the indexing at the end of the import;
 `main` lost that step with its search rewrite. (Rule 12)
-Since: 2025-08 (about a year). Basis: probe, 2026-10-22. <sup>f-a19</sup>
+Since: 2025-08 (about a year). Basis: probe, 2026-12-07. <sup>f-a19</sup>
 
 <a id="a20"></a>
 **A20 — A search-index job still waiting when its article is deleted fails and is listed among the failed jobs** · ❓ · minor · crash: server.
