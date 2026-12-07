@@ -9,6 +9,7 @@
 #   accepted  = date_confirmed (the reviewer's "Accept")
 #   submitted = date_completed
 #   confirmed = considered 3 + date_considered (the editor's "Mark as Complete")
+# Round 2 (2026-12-07) added 9c, 0v and 1v (a VoR without a PMUR) and DB/BASE for another dataset fleet.
 # All reviews are public (is_review_publicly_visible). Prints one block per case: the summary's reviewStatus and
 # each round of the record (status, dates, reviewer names). No assertions; the expected values are in the review's file.
 #
@@ -95,11 +96,15 @@ run() {
       ra 9 $R1 1 2026-03-05 2026-03-10 2026-03-10; ra 10 $R1 1 2026-03-05 - -; show ;;
   9b) case_ 9b "PMUR 1.0 published with the same round, then VoR 2.0 published"; reset 0 PMUR
       ra 9 $R1 1 2026-03-05 2026-03-10 2026-03-10; ra 10 $R1 1 2026-03-05 - -; version VoR 1 >/dev/null; show ;;
+  9c) case_ 9c "Version of Record published (no PMUR); one reviewer accepted, nothing submitted"; reset 0 VoR
+      ra 10 $R1 1 2026-03-05 - -; show ;;
+  0v) case_ 0v "Version of Record published (no PMUR), no reviewer at all"; reset 0 VoR; show ;;
+  1v) case_ 1v "Version of Record published (no PMUR), a reviewer invited, nobody accepted"; reset 0 VoR; ra 9 $R1 1 - - -; show ;;
   10) case_ 10 "min 0: A submitted 03-10 confirmed 03-10; B submitted 03-08 but confirmed 03-15"; reset 0
       ra 9 $R1 1 2026-03-05 2026-03-10 2026-03-10; ra 10 $R1 1 2026-03-05 2026-03-08 2026-03-15; show ;;
   12) case_ 12 "names: open confirmed (amccrae), open submitted unconfirmed (agallego), anonymous confirmed (phudson)"; reset 0
       ra 9 $R1 1 2026-03-05 2026-03-10 2026-03-10; ra 10 $R1 1 2026-03-05 2026-03-11 -; ra 8 $R1 1 2026-03-05 2026-03-12 2026-03-12 2; show ;;
   esac
 }
-CASES=${*:-1 2 3 4a 4b 5 6a 6b 7a 7b 7c 8a 8b 8c 8d 9a 9b 10 12}
+CASES=${*:-1 2 3 4a 4b 5 6a 6b 7a 7b 7c 8a 8b 8c 8d 9a 9b 9c 0v 1v 10 12}
 for c in $CASES; do run "$c"; done
