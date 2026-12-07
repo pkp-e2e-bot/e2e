@@ -42,7 +42,7 @@ const {waitForEditorReady, editorIdOf} = require('../../../../shared/playwright/
  * is title-cased by CSS (innerText "Ready To Invite Author", DOM "Ready to
  * invite author"), so every match is a case-insensitive regex. */
 const STATUS = {
-    awaiting: /Awaiting reviews/i,
+    awaiting: /Awaiting reviews or editor confirmation/i,
     ready: /Ready to invite author/i,
     submittedBy: (name) => new RegExp(`A response was submitted by ${name}`, 'i'),
 };

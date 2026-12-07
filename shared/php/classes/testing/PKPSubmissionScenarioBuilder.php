@@ -36,6 +36,10 @@
  *   the reviewReady event-log row are the app's own. 'accepted' keeps the
  *   bare confirmReview (step stays 1 — a documented deviation the U28
  *   suites walk from).
+ * - reviewers[].confirmed (with status 'completed') — U30: the editor's
+ *   "Mark as Complete" in "Read Review", the assignment edit of
+ *   ReviewAssignmentController::markReviewConsidered() (considered 3, the
+ *   confirmation date); its event-log row is not written.
  * - participants[] {username*, role*, recommendOnly?, canChangeMetadata?} —
  *   non-submitter stage assignments (U21: an assigned Section Editor opening
  *   another author's draft), the same Repo::stageAssignment()->build() row
@@ -610,7 +614,7 @@ abstract class PKPSubmissionScenarioBuilder
                 // list (OJS only — a press's step 3 has no such field) and
                 // the "For author and editor" box. Meaningless on any other
                 // status, so a 400 rather than a silently dropped key.
-                foreach (['recommendation', 'comments', 'dateCompleted'] as $step3Key) {
+                foreach (['recommendation', 'comments', 'dateCompleted', 'confirmed'] as $step3Key) {
                     if ($reviewerSpec->has($step3Key) && $status !== 'completed') {
                         throw new SpecException("{$reviewerSpec->path}.{$step3Key}", "\"{$step3Key}\" applies to status \"completed\" only");
                     }
@@ -638,6 +642,8 @@ abstract class PKPSubmissionScenarioBuilder
                     'recommendationId' => $recommendationId,
                     'comments' => $comments,
                     'dateCompleted' => $status === 'completed' ? $this->parseDateCompleted($reviewerSpec) : null,
+                    // The editor's "Mark as Complete" in "Read Review" (parity-ledger 2026-12-07)
+                    'confirmed' => $status === 'completed' && (bool) $reviewerSpec->get('confirmed', false),
                 ];
             }
             $roundFiles = [];
@@ -2898,6 +2904,16 @@ abstract class PKPSubmissionScenarioBuilder
                         $this->completeReview($request, $submission, $assignment, $plan['comments'], $plan['recommendationId']);
                         if ($plan['dateCompleted'] !== null) {
                             $this->backdateCompletedReview($assignment->getId(), $plan['dateCompleted']);
+                        }
+                        if ($plan['confirmed'] ?? false) {
+                            // ReviewAssignmentController::markReviewConsidered() on a review no
+                            // editor has opened yet: considered NEW -> CONSIDERED, dateConsidered now.
+                            // Not written: its SUBMISSION_LOG_REVIEW_CONFIRMED event-log row, which
+                            // names the signed-in editor (parity-ledger 2026-12-07).
+                            Repo::reviewAssignment()->edit(Repo::reviewAssignment()->get($assignment->getId()), [
+                                'considered' => ReviewAssignment::REVIEW_ASSIGNMENT_CONSIDERED,
+                                'dateConsidered' => Core::getCurrentDate(),
+                            ]);
                         }
                     } else {
                         // accepted / declined: the bare ReviewerAction call,
