@@ -53,9 +53,6 @@ on pkp-e2e is the issue itself (filed, edited, relabelled) and the one
 note that closes an issue ("A report's life"). A comment that deserves
 an answer is named in the session's summary for a person to answer.
 
-On pkp-e2e only `jardakotesovec` can label or close an issue, so a
-label or a closure there is the maintainer's.
-
 ## The upstream session (the daily session)
 
 The VM runs it every weekday at 12:15 Prague time, scheduled through
