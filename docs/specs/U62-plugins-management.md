@@ -76,6 +76,7 @@ titled "Plugin Gallery" with the columns "Name" (each name a link to the
 plugin's details), "Description" and "Status". "Status" reads "Up to
 date", "Can be upgraded", "Newer than available version", "Not
 Available", or nothing for a plugin not installed. <sup>o</sup>
+<sup>td22</sup>
 
 **A gallery plugin's details** (Rule 25), a window headed with the
 plugin's name, top to bottom: the status sentence or the "Install" /
@@ -89,7 +90,7 @@ release's notes; the maintainer's name (a mail link when an address is
 given) and institution; the plugin's home page as a link opening a new
 tab; the description and, when given, the installation instructions.
 None of these is shown for a plugin with no compatible version.
-<sup>p</sup>
+<sup>p</sup> <sup>td22</sup>
 
 ## Rules & state
 
@@ -185,8 +186,10 @@ None of these is shown for a plugin with no compatible version.
 12. **The theme in use.** The "Theme Plugins" row of the theme a journal
     uses (a fresh journal uses "Default Theme") can be unticked like any
     other plugin ⚠ [A8](#a8). The journal's public pages, its home page
-    included, then show with no styling at all; a journal's home page
-    still shows its current issue and that issue's articles. <sup>i</sup>
+    included, then show without the theme's styling (a journal's article
+    page keeps only one small style sheet of the application's own); a
+    journal's home page still shows its current issue and that issue's
+    articles. <sup>i</sup>
     <sup>td7</sup> <sup>f-ojs1</sup>
 
 **A plugin's links**
@@ -345,15 +348,25 @@ None of these is shown for a plugin with no compatible version.
     but don't forget to secure it again later." and the plugin stays.
     <sup>t</sup>
 
+    An upgrade of the application to a version that no longer ships one
+    of its plugins, such as 3.4's "Acron" after an upgrade from 3.4,
+    takes away that plugin's files with no "Delete" pressed: no list
+    shows it, but the installation still counts it as installed and
+    switched on ⚠ [A18](#a18). <sup>f-a18</sup>
+
 **The Plugin Gallery**
 
 22. **What it lists.** The gallery is PKP's list of plugins, read from
     PKP's site; the "Plugin Gallery" tab lists each plugin that has a
-    version for this application's version, with its summary and status
-    (Fields). This rule, Rules 24–26, the gallery's parts of Fields and
-    Actors rows 9–10 are read from the code, since the test installs
-    never reach PKP's site: there the tab shows only "Loading" (Rule 23).
-    <sup>o</sup>
+    release for this application's version, with its summary and
+    status, and leaves out a plugin whose releases are all for other
+    versions; "Status" is empty for a plugin not installed (Fields).
+    <sup>td22</sup>
+
+    Searching the gallery (Rule 24), the details' status sentences
+    (Rule 25), installing from it (Rule 26) and Actors row 10 are read
+    from the code, since the test installs cannot download a package
+    from PKP's site. <sup>o</sup> <sup>p</sup>
 23. **Without a connection.** When the installation cannot reach PKP's
     site, the gallery's list fails: the tab shows "Loading" with a
     spinner that never ends, and no list or message ⚠ [A1](#a1). The
@@ -361,6 +374,12 @@ None of these is shown for a plugin with no compatible version.
     Settings and of the Settings Wizard, since the gallery loads with
     them (Rule 1); "Installed Plugins" works as usual meanwhile.
     <sup>td18</sup>
+
+    A list that is reached fails the same way, on Settings › Website and
+    Site Settings, when one plugin's release for this version has no
+    release notes (the notes a plugin's details show under its version
+    line, Fields): the tab stays on "Loading", though every other entry
+    is complete ⚠ [A19](#a19). <sup>f-a19</sup>
 24. **Searching the gallery.** The category drop-down and "Search" leave
     that category's plugins; typed text leaves the plugins whose entry
     (name, summary, description, maintainer and the rest) contains it,
@@ -733,6 +752,13 @@ Left out of the scenarios above, by reason:
   - the guard for A14: an upgrade through a row's "Upgrade" whose new release makes its own installation step create one more table (Rule 18) leaves that table in the database [incidental 2026-11-23]
   - the guard for A16: after a row's "Upgrade" of a journal's theme with a ".less" style (Rule 18a), the journal's public pages show the new styles at their next load, with no "Delete Template Cache" or "Save"; waits for the fix [incidental 2026-11-30]
   - the guard for A17: the command-line tool on "Dublin Core 1.1 metadata" ends without an error (Rule 18b); waits for the fix [incidental 2026-11-30]
+  - the Plugin Gallery with a list in place: the plugins with a release for this version listed with their summary and "Status", one with none left out, a search narrowing the list, and a name opening its details with "Install" for the Site Administrator (Actors row 9; Rules 22, 24, 25; Fields) [incidental 2026-12-07]
+  - the guard for A18: on an installation upgraded from 3.4, opening a public page writes no "Acron" error to the server's log (Rule 21); waits for the fix [incidental 2026-12-07]
+  - the guard for A19: a gallery list in which one plugin's release has no release notes still lists every plugin (Rule 23); waits for the fix [incidental 2026-12-07]
+- **Rarely met**:
+  - "Delete" when the server cannot remove the plugin's files: an
+    installation whose plugins folder the web server cannot write
+    (Rule 21)
 - **Nothing new to test**:
   - a tick made in the Settings Wizard's "Plugins" tab showing on the
     journal's own list, and the reverse (Rule 3)
@@ -758,7 +784,7 @@ Left out of the scenarios above, by reason:
     journal, whose ticks are refused with an alert, a raw code except
     on a press; Actors row 3)
   - A7 (the Delete notice's spelling; Rule 21; scenario 5 marks it)
-  - A8 (the theme in use unticked, and a page that theme replaced;
+  - A8 (the theme in use unticked, and the pages that theme replaced;
     Rule 12)
   - A10 (a file that is not a ".tar.gz" archive, refused in the
     server's own words; Rule 17)
@@ -778,14 +804,14 @@ Left out of the scenarios above, by reason:
     saved; Rule 18a; Side effects bullet 2)
   - A17 (the command-line tool stopping with a PHP fatal error on
     plugins that ship with the applications; Rule 18b)
+  - A18 (an installation upgraded from 3.4 logging an error on every
+    page for a plugin this version no longer ships; Rule 21)
+  - A19 (one gallery entry with no release notes leaving the whole
+    gallery on "Loading"; Rule 23)
 - **No seed**:
-  - browsing the Plugin Gallery, searching it and opening a plugin's
-    details, since the test installs never reach PKP's site (Actors
-    row 9; Rules 22, 24, 25)
-  - installing or upgrading from the Plugin Gallery, for the same
-    reason (Actors row 10; Rule 26)
-  - the gallery's statuses: up to date, can be upgraded, newer, not
-    available, not installed (Rule 25; Fields)
+  - installing or upgrading from the Plugin Gallery, since the test
+    installs cannot download a package from PKP's site (Actors row 10;
+    Rule 26)
   - the install policy "gallery_only", a line of the configuration file
     every test shares (Settings bullet 1)
   - the install policy "upgrade_only", the same (Settings bullet 1)
@@ -794,7 +820,6 @@ Left out of the scenarios above, by reason:
   - another gallery source, the same (Settings bullet 2)
   - audit logging on, the same, and no screen shows the log (Side
     effects bullet 3)
-  - "Delete" when the server cannot remove the plugin's files (Rule 21)
   - the site's "Plugins" tab on an installation hosting no journal,
     since the seeded journal cannot be removed (Actors row 2; Rule 2)
 - **Owned by another feature**:
@@ -835,9 +860,11 @@ unless an entry notes otherwise; the team settles them on spec review.
 | [A14](#a14) | Plugins: "Upgrade" runs the replaced version's installation step, so the database change a new release adds is not made | 🐞 | medium | issues (claude), 2026-11-23 — re-verified |
 | [A16](#a16) | Plugins: after a theme's "Upgrade", the public pages keep the replaced version's styles | 🐞 | medium | issues (claude), 2026-12-01 — re-verified |
 | [A17](#a17) | Server administrator: the command-line plugin installer stops with a PHP fatal error on plugins that ship with the application | 🐞 | low · crash: server | issues (claude), 2026-12-01 — re-verified |
+| [A18](#a18) | After an upgrade from 3.4, every page writes an error to the server's log for a plugin the application no longer ships | 🐞 | low | — |
+| [A19](#a19) | One gallery entry with no release notes leaves the whole "Plugin Gallery" on "Loading" | 🐞 | low · crash: server | — |
 | [A4](#a4) | "Delete" is offered on plugins nobody can switch off, and on the theme in use | ❓ | minor | — |
 | [A6](#a6) | A Site Administrator with no manager role in a journal cannot switch its plugins | ❓ | minor | — |
-| [A8](#a8) | The theme a journal uses can be switched off | ❓ | user-visible | — |
+| [A8](#a8) | The theme a journal uses can be switched off | ❓ | user-visible · crash: server | — |
 | [A15](#a15) | Plugins: right after "Successfully upgraded", the row still shows the replaced version's description | ❓ | minor | — |
 | [OMP1](#omp1) | A press's list shows site-wide plugins to the Site Administrator only on a one-press installation | ✅ | invisible | — |
 | [OMP2](#omp2) | A press lists the category headings in another order | ✅ | invisible | — |
@@ -896,12 +923,10 @@ one other than "Default Theme", is deleted (unticked first, Rule 12) is
 left with no working theme: its public pages show unstyled, and
 Settings › Website › "Appearance" › "Theme" offers "Default Theme" with
 nothing selected until a Journal Manager chooses it there and presses
-"Save". On OJS 3.5 a page that theme replaced comes up empty instead
+"Save". On OJS 3.5 the pages that theme replaced, and every public
+page when it replaced the page header, come up empty instead
 ([A8](#a8)).
-Question: should "Delete" be offered on a plugin the application needs,
-or on a theme in use? Lean: no; hide it on the rows of Rule 10 and
-refuse it for a theme any journal or the site uses, since the list
-itself marks those plugins as not optional.
+Question: should "Delete" be offered on a plugin the application needs, or on a theme in use? Lean (a product call no screen settles): no; hide it on the rows of Rule 10 and refuse it for a theme any journal or the site uses, since the list itself marks those plugins as not optional.
 Basis: probe, 2026-10-23. <sup>f-a4</sup>
 
 <a id="a5"></a>
@@ -947,7 +972,7 @@ the English text is misspelt.
 Basis: probe, 2026-10-02. <sup>f-a7</sup>
 
 <a id="a8"></a>
-**A8 — The theme in use can be switched off** · ❓ · user-visible.
+**A8 — The theme in use can be switched off** · ❓ · user-visible · crash: server.
 The list accepts unticking the theme a journal uses, with the ordinary
 "Disable" window and the notice "The plugin "{plugin name}" has been
 disabled."; the journal's public pages then show with no styling.
@@ -959,17 +984,15 @@ styles the pages again; choosing "Default Theme" in "Appearance" ›
 replaced the journal's home page with its own copy (one showing a line
 only that theme has), the home page shows the application's own
 version, unstyled, without that line.
-On OJS 3.5 the server fails instead on a home page the unticked theme
-replaced: from the untick on, and still after the theme is deleted
-([A4](#a4)), every visitor, signed in or not, gets an empty page there
-until a Journal Manager saves a theme in
-"Appearance" › "Theme" or the Site Administrator presses
-Administration › "Delete Template Cache"
+On OJS 3.5 the server fails instead on every page the unticked theme
+replaced, and on every public page when it replaced the page header:
+from the untick on, and still after the theme is deleted ([A4](#a4)),
+every visitor, signed in or not, gets an empty page there until a
+Journal Manager saves a theme in "Appearance" › "Theme" or the Site
+Administrator presses Administration › "Delete Template Cache"
 (*[System administration & jobs](U61-system-administration.md)*,
 Rule 11).
-Question: should the list refuse to disable the theme in use? Lean:
-yes; refuse with a line pointing to Settings › Website › "Appearance" ›
-"Theme", where another theme is chosen first.
+Question: should the list refuse to disable the theme in use? Lean (a product call no screen settles): yes; refuse with a line pointing to Settings › Website › "Appearance" › "Theme", where another theme is chosen first.
 Basis: probe, 2026-10-23. <sup>f-a8</sup>
 
 <a id="a9"></a>
@@ -1150,6 +1173,39 @@ files, a journal's "Usage event" and "Review Report" and a press's
 lists load these plugins without trouble. An administrator who updates
 one of them by hand cannot finish the update with the tool.
 Basis: probe, 2026-12-01. <sup>f-a17</sup>
+
+<a id="a18"></a>
+**A18 — After an upgrade from 3.4, every page writes an error to the server's log for a plugin the application no longer ships** · 🐞 · low.
+An installation upgraded from 3.4 keeps 3.4's "Acron" plugin counted
+as installed and switched on, though this version no longer ships its
+files. Every request then writes a PHP warning and an error with its
+trace to the server's log, saying the plugin's files could not be
+opened: a public page opened signed out as much as a back-office page.
+Expected: the upgrade stops loading a plugin whose files it took away,
+and the log stays clean. Every page still opens as usual, and nothing
+on screen names "Acron" (no "Plugins" list, no "View System
+Information" row), so only a server administrator reading the log
+meets it, where the repeated lines can bury real errors. On a journal
+two more 3.4 plugins this version no longer ships are logged the same
+way. Seen on a journal and a press; a preprint server's 3.4 shipped
+"Acron" too and loads plugins with the same code (read from its
+files, not driven).
+Since: 2026-01-06 (pkp/pkp-lib#11583) · Basis: probe, 2026-12-07. <sup>f-a18</sup>
+
+<a id="a19"></a>
+**A19 — One gallery entry with no release notes leaves the whole "Plugin Gallery" on "Loading"** · 🐞 · low · crash: server.
+When one plugin's release for this version in the gallery's list has
+no release notes, the application fails on the server as it reads the
+list. The "Plugin Gallery" tab shows "Loading" with a spinner that
+never ends, and no list or message, on Settings › Website (for the
+Journal Manager and the Site Administrator alike) and on Site
+Settings, at every opening. Expected: the gallery lists every plugin,
+that one with no notes in its details. The same list with the notes
+in place shows every plugin. PKP's own list always carries the notes,
+so only a malformed entry, in PKP's list or in another gallery source
+(Settings bullet 2), reaches it, but one such entry costs the whole
+gallery.
+Basis: probe, 2026-12-07. <sup>f-a19</sup>
 
 ### OMP
 
@@ -1392,7 +1448,15 @@ scratch theme in use in place of "Default Theme": after the
 "Disable" window's "OK" the home page answered 200 with no style sheet,
 signed out and signed in; OJS's showed "Current Issue", "Vol. 1 No. 2
 (2014)" and its articles, OMP's the press's header and menu, OPS's
-"Latest preprints" (f-a8).
+"Latest preprints" (f-a8). Live-probed 2026-12-07 (Rule 12; OJS, OMP,
+OPS `main`, two runs each, a scratch theme and "Default Theme" each
+unticked): the home page, About and (OJS) the issue archive loaded no
+style sheet; OJS's article page loaded `/styles/build_frontend.css`
+alone (with the theme in place, that sheet and the theme's four), the
+sheet `PKPTemplateManager` adds to front-end pages that load the
+application's script (it holds one spinner rule); OMP's book page and
+OPS's preprint page loaded none. OJS's home page kept "Current Issue"
+and the article's title.
 
 <a id="fn-j"></a>
 **j** — Row links. `PluginGridRow::initialize()` adds
@@ -1522,11 +1586,12 @@ does not store null); `_getDocument()` then calls
 `PluginGalleryGridHandler::loadData()` does not catch (it catches
 `GuzzleHttp\Exception\TransferException` only). The test installs'
 `config.test.inc.php` routes outbound HTTP to a dead proxy
-(`http://127.0.0.1:9`), so the gallery's list never loads there (A1):
-Rules 22 and 24, the gallery's filter, list and columns in Fields,
-Actors row 9 past the tab itself, and Settings bullet 2 are read from
-the code. The tab itself was live-probed 2026-09-27 as the second inner
-tab of all three screens, three apps. Filter `pluginGalleryGridFilter.tpl`
+(`http://127.0.0.1:9`), so PKP's list never loads there (A1), and a
+list put into the application's own cache does (td22): Rule 24, the
+gallery's filter and Settings bullet 2 are read from the code. The tab
+itself was live-probed 2026-09-27 as the second inner tab of all three
+screens, three apps. The cache key is the same default address on OJS,
+OMP and OPS (seen 2026-12-07). Filter `pluginGalleryGridFilter.tpl`
 (`category`, `pluginText`, "Search"). Columns: `common.name` with a
 `moreInformation` link (`viewPlugin`), `common.description` (the
 summary), `common.status` from
@@ -1553,10 +1618,12 @@ client, compares `md5_file()` with `getReleaseMD5()`, then
 `PluginHelper::installPlugin()`/`upgradePlugin()` with
 `$gallerySource = true`, notifies success or the exception's message,
 and redirects to `management/settings/website#plugins` when the request
-has a context, else `admin/settings#plugins`. Read from the code (Rules
-25, 26; Actors row 10; the details window in Fields): the gallery's
-list never loads on the test installs (fn-o), so no name can be
-pressed. Live-probed 2026-09-27: the address
+has a context, else `admin/settings#plugins`. Read from the code (Rule
+25's status sentences, Rule 26, Actors row 10, and the details' badges
+and "Installed version" in Fields): the test installs cannot download a
+package (fn-o). The details window of a plugin not installed, with
+"Install" for `admin`, was live-probed 2026-12-07 (td22). Live-probed
+2026-09-27: the address
 `…/management/settings/website#plugins` typed opens "Plugins" ›
 "Installed Plugins", where Rule 26's reload lands.
 
@@ -1597,11 +1664,14 @@ one-journal and many-journal ends were live-probed 2026-09-27 (three
 apps).
 
 <a id="fn-t"></a>
-**t** — A deletion that fails. Read from the code (fn-n):
-`deletePlugin()` checks the folders are gone after `rmtree()`. Reaching
-it needs a plugin folder the web server cannot remove; every "OK" of
-the 2026-09-27 drive removed the folder. It settles with an uploaded
-scratch plugin whose folder is made unwritable before "OK".
+**t** — A deletion that fails. `deletePlugin()` checks the folders
+are gone after `rmtree()` (fn-n). Live-probed 2026-12-07 (Rule 21;
+OJS, OMP, OPS `main` and OJS stable-3_5_0, two runs each), as `admin`
+with an uploaded scratch theme whose folders were made read-only
+(`chmod 0555`) for one "Delete" › "OK" and restored after: the amber
+notice (`pkpNotification--warning`) read the sentence Rule 21 quotes,
+and the row, the folder and the `versions` row stayed, also after a
+reload.
 
 <a id="fn-u"></a>
 **u** — The server's log. Read from the code, since no screen shows
@@ -1884,8 +1954,21 @@ templates; the theme API's save does (`clearTemplateCache()`).
 Live-probed 2026-10-23 (claim check I23H, four runs on OJS
 stable-3_5_0): with "Default Theme" itself unticked, the home page
 answered 200 with its current issue, unstyled, signed in and signed
-out; the empty page is only the case of a home page the unticked theme
-replaced.
+out; the empty page comes only from a template the unticked theme
+replaced. Live-probed 2026-12-07 (A8, A4; OJS stable-3_5_0
+`ee8eb496d5`, PKP's default dataset, two runs; manager `rvaca`): a
+scratch theme overriding `frontend/components/header.tpl` with an
+include of `frontend/components/<theme>_searchForm.tpl`, which only it
+ships, chosen and saved; after "Disable" › "OK", signed out, the home
+page, About, an article and the issue archive answered 500 with a
+407-byte page and no text, server log
+`PHP Fatal error: Uncaught --> Smarty: Unable to load template 'app:frontend/components/<theme>_searchForm.tpl' in 'app:frontend/components/header.tpl' <--`;
+the same after "Delete";
+Administration › "Delete Template Cache" brought them to 200, unstyled,
+with `themePluginPath` still naming the deleted theme; "Default Theme"
+saved in "Appearance" styled them. `main` (OJS, OMP, OPS, two runs
+each, a scratch journal, press or server): 200, no style sheet, no log
+line, after the untick, the delete and the cache deletion.
 
 <a id="fn-f-a9"></a>
 **f-a9** — fn-a: the site admin branch of `PluginAccessPolicy` refuses
@@ -2118,6 +2201,51 @@ both lines. Kept script `shared/playwright/checks/U62/I30B/i30b.js`
 (part `cli`).
 Issue report: [pkp-e2e#1121](https://github.com/pkp/e2e/issues/1121) ([docs/issues/U62-A17-command-line-plugin-installer-fatal-error.md](../issues/U62-A17-command-line-plugin-installer-fatal-error.md)).
 
+<a id="fn-f-a18"></a>
+**f-a18** — The 3.4 → `main` upgrade leaves the `versions` row
+`plugins.generic|acron` 1.3.0.0 `current=1` and the site's
+`plugin_settings` `acronplugin` `enabled=1`; only `I6782_RemovePlugins`
+deletes plugin rows, for usageStats and views.
+`PluginRegistry::loadFromDatabase()` instantiates every enabled
+product, and since pkp/pkp-lib#11583 (`cb32f21f94`, 2026-01-06)
+`instantiatePlugin()` `require`s `plugins/<category>/<name>/index.php`
+without the `file_exists()` test the removed
+`deprecatedInstantiatePlugin()` made; stable-3_5_0 still has that test.
+Live-probed 2026-12-07 (Rule 21; OJS and OMP `main`, OJS `9e3ce0d0ef`,
+lib/pkp `0b62383932`, two runs each, PKP's 3.4 dataset upgraded with
+`php tools/upgrade.php upgrade`, and PKP's `main` dataset with no
+upgrade as the control): every request, the site's index, the home
+page and other public pages signed out and the back office signed in,
+answered 200 and wrote `PHP Warning:  require(…/plugins/generic/acron/index.php): Failed to open stream: No such file or directory in …/lib/pkp/classes/plugins/PluginRegistry.php on line 227`
+and `Instantiation of the plugin generic/acron has failed` with an
+`Error: Failed opening required …` trace to the server log (54 OJS and
+53 OMP acron failures per run); Settings › Website › "Plugins" listed
+no "Acron" row and "View System Information" named none. On OJS the
+scheduled-task pass at the end of a request logged the same for
+`gateways/resolver` and `reports/counterReport`. The control had no
+acron row and logged none of it. OPS was not driven: its 3.4 checkout
+ships `plugins/generic/acron` and `main` does not (read). The
+incidental sighting's 3.5 upgrade logged nothing like it.
+
+<a id="fn-f-a19"></a>
+**f-a19** — `PluginGalleryDAO::_handleRelease()` stores a release's
+`<description>` elements only when present, then, for a compatible
+release newer than any found before, passes `$release['description']`
+to `GalleryPlugin::setReleaseDescription(array|string)`; with none,
+`PHP Warning:  Undefined array key "description"` then
+`Uncaught TypeError: PKP\plugins\GalleryPlugin::setReleaseDescription(): Argument #1 ($releaseDescription) must be of type array|string, null given`,
+which `PluginGalleryGridHandler::loadData()` does not catch.
+`$release['description'] ?? ''` (or skipping the release) would keep
+the rest of the list. Live-probed 2026-12-07 (Rule 23; OJS, OMP, OPS
+`main` and OJS stable-3_5_0, two runs each), with the list put into the
+application's cache as td22 says: a list of three plugins whose
+second's compatible release had no `<description>` made
+`GET …/grid/plugins/plugin-gallery-grid/fetch-grid` answer 500 on
+`publicknowledge`'s Settings › Website, as `admin` and as the manager
+`manager.maya`, and on Administration › Site Settings; the tab held
+"Loading" with its spinner and no notice. The same list with the
+release's `<description>` in place listed the plugins (td22).
+
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn-i. Live-probed 2026-09-27 (OJS, two runs): with
 "Default Theme" unticked, `GET /index.php/<journal>` answered 500 with
@@ -2317,6 +2445,24 @@ unticked there showed unticked in the wizard.
 Plugin" and "Cancel" left the box ticked, with no notice and no
 request, ticked after a reload; "OK" gave "The plugin "Web Feed
 Plugin" has been disabled.", unticked after a reload.
+
+<a id="fn-td22"></a>
+**td22** — Live-probed 2026-12-07 (Rules 22, 25; Fields; Actors row 9;
+OJS, OMP, OPS `main` and OJS stable-3_5_0, two runs each), on
+`publicknowledge`'s Settings › Website › "Plugins" as `admin`: with no
+list staged the tab held "Loading" (A1); with a gallery list of three
+generic plugins put into the application's cache under the key
+`PluginGalleryDAO::getCachedDocument()` reads
+(`pluginGallery-<md5 of the address>`, by the kept script
+`shared/playwright/checks/U62/I07B/gallery-cache.php`, removed after
+each run), the tab showed "Plugin Gallery", "Search" and the columns
+"Name", "Description", "Status", and listed the two plugins whose
+release names this application's version, each with its summary and
+an empty "Status", leaving out the one whose release names only
+3.1.0.0. A name opened the details window: "Install", "v1.0.0.0
+released on 2026-12-07" with the release's notes, the maintainer, the
+home page and the description. Mechanism fn-o, fn-p. Kept script
+`shared/playwright/checks/U62/I07B/i07b.js` (part `gallery`).
 
 ## Reference — entry points & surfaces
 

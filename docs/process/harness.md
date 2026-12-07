@@ -640,7 +640,14 @@ Mac a plugin is only read.
   a bare text filter first, so add `:visible`. Take the
   settings link as `a[href*="verb=settings"]`: a text match on "Settings"
   finds the row's `hide_extras` toggle first. The settings window is a
-  `[role=dialog]`.
+  `[role=dialog]`. On a campaign or dataset fleet the Plugin Gallery
+  can be staged without touching the config: put a gallery XML into the
+  app's own cache under `pluginGallery-<md5 of the gallery address>`
+  (`shared/playwright/checks/U62/I07B/gallery-cache.php put|forget|get`,
+  run in the app root with the fleet's `PKP_CONFIG_FILE`, under the app
+  lock `exclusive`) and forget it in `finally`. The run record files
+  every 500 on `plugin-gallery-grid/fetch-grid` under `known`, so tell
+  another cause apart by the server log.
 
 ```bash
 node bin/plugin-fetch.js <gallery PR> pg-<PR>        # download, MD5, unpack safely, compare with the tagged source → .reports/plugin-review/pg-<PR>/integrity.md
