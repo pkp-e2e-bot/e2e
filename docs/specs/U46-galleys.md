@@ -258,11 +258,15 @@ wish to delete this item? This action cannot be undone." and the buttons
   opens the remote address. On a journal, a reader who is not signed in
   gets an HTML galley's full text as it was stored at the first visit by
   anyone not signed in, for up to a day. A file replaced in that time
-  reaches them late ([OJS3](#ojs3)), and one crafted visit can decide
-  what the stored copy holds for every later signed-out reader
-  ⚠ [OJS2](#ojs2). Which
-  galleys the page lists, and under which heading, is *Article landing
-  page & reading*'s. <sup>p</sup> <sup>q17</sup>
+  reaches them late ([OJS3](#ojs3)). While the site has no "Site Name",
+  each signed-in visit to a journal's HTML galley, and the signed-out
+  visit that stores its page, also writes a PHP deprecation notice to
+  the server's error log ⚠ [OJS4](#ojs4). <sup>p</sup> <sup>q17</sup>
+
+  One crafted visit can decide what the stored copy holds for every
+  later signed-out reader ⚠ [OJS2](#ojs2). Which galleys the page lists,
+  and under which heading, is *Article landing page & reading*'s.
+  <sup>q21</sup>
 - **Files deleted.** Deleting a galley deletes its file and the file's
   dependent files (Rule 9). <sup>k</sup>
 - **No email, no notice of its own.** Adding, editing, ordering or
@@ -731,6 +735,9 @@ Left out of the scenarios above, by reason:
     crafted visit; Side effects, "What readers see")
   - OJS3 (a journal's HTML galley file replaced with "Change File",
     still old for readers who are not signed in; Rules 3, 10)
+  - OJS4 (a PHP deprecation notice in the server's error log when an
+    HTML galley is opened while the site has no "Site Name"; Side
+    effects, "What readers see")
 - **Owned by another feature**:
   - the roles the side menu does not offer the page (Actors row 1;
     *Workflow screen & stage access*, scenario 4)
@@ -769,9 +776,10 @@ an entry notes otherwise; the team settles them on spec review.
 | [A9](#a9) | On 3.5, closing the "Create New Galley" or "Select an issue" window with its header "Close" logs a script error | 🐞 | low · crash: script | issues (claude), 2026-10-29 — re-verified |
 | [OJS1](#ojs1) | Deleting a published galley that a new version copied fails with an error | 🐞 | high · crash: server · crash: script | issues (claude), 2026-10-02 — re-verified |
 | [OJS2](#ojs2) | One crafted visit decides what an HTML galley shows every later signed-out reader for a day, including markup that runs on the journal's site | 🐞 | user-visible | — |
+| [OJS4](#ojs4) | Opening an HTML galley writes a PHP deprecation notice to the server's error log while the site has no Site Name | 🐞 | low | — |
 | [OPS2](#ops2) | Before posting, a Moderator without "Permissions" cannot edit, add, reorder or delete the galleys the page offers | 🐞 | medium | issues (claude), 2026-10-29 — re-verified |
 | [OPS3](#ops3) | A preprint's Author is offered "Change File" on every galley and refused on files others uploaded | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
-| [OJS3](#ojs3) | A replaced HTML galley file reaches readers who are not signed in up to a day late | ❓ | user-visible | — |
+| [OJS3](#ojs3) | A replaced HTML galley file reaches readers who are not signed in up to a day late | ❓ | user-visible | re-probe (claude), 2026-12-07 — holds |
 | [OPS1](#ops1) | A preprint's Author manages the galleys while they may edit the preprint; a journal's Author never does | ✅ | — | issue report (claude), 2026-10-02 — rescoped to the Author |
 
 ### All apps
@@ -927,7 +935,25 @@ Question: should a replaced galley file reach every reader at once?
 Lean: yes; the page is stored for speed, but nothing on the
 "Galleys" page clears it, so a corrected galley reaches most readers
 only the next day.
-Since: 2026-07-13 · Basis: probe, 2026-10-15. <sup>f-ojs3</sup>
+Since: 2026-07-13 · Basis: probe, 2026-10-15; re-probe, 2026-12-07. <sup>f-ojs3</sup>
+
+<a id="ojs4"></a>
+**OJS4 — Opening an HTML galley writes a PHP deprecation notice to the server's error log while the site has no Site Name** · 🐞 · low.
+On a server whose PHP logs deprecation notices, a reader who opens a
+journal's published HTML galley adds one to the error log:
+"str_replace(): Passing null to parameter #2 ($replace) of type
+array|string is deprecated". It comes while the site has no "Site Name"
+(Administration › "Site Settings"), as on every fresh installation
+([Site settings A1](U60-site-settings.md#a1)); once a name is set,
+nothing is logged. A signed-in reader's every visit writes it. For
+readers who are not signed in, only the visit that stores the galley's
+page for them does ([OJS3](#ojs3)); on 3.5, which stores no page, every
+visit does. The galley's text shows normally, and no screen shows the
+notice. The cause: the galley's page fills in the site's name wherever
+the file asks for it, and uses the empty name unchecked. Expected a
+clean log; observed one notice per signed-in visit, and one for the
+signed-out visit that stores the page.
+Basis: probe, 2026-12-07. <sup>f-ojs4</sup>
 
 ### OPS
 
@@ -1552,7 +1578,13 @@ French galley read "HTML (French (Canada))"; on the French page the
 others read "PDF (anglais)" and "Remote (anglais)" and the French one
 "HTML". The HTML galley's address ended in "/html-fr", the others in
 their number; the remote galley's view and download redirected to its
-address.
+address. Live-probed 2026-12-07 again (Side effects, What readers see;
+OJS3; OJS4), OJS and OPS on `main`, three runs, a scratch journal and
+server with galleys "PDF", "HTML" (French), "Remote", "HTMLA" and
+"HTMLB" (OPS without "HTMLB"): the article page listed them in that
+order with the same brackets in English and French, the French galley's
+address ended in "/html-fr", and pressing "Remote" landed on its
+address. The stored copy and the log line are notes f-ojs3 and f-ojs4.
 
 <a id="fn-q18"></a>
 **q18** — Live-probed 2026-09-24 (Side effects), OJS and OPS: adding,
@@ -1575,6 +1607,13 @@ controls.
 
 <a id="fn-q20"></a>
 **q20** — Live-probed 2026-11-11 (Fields, Name), OJS, two runs, `dbarnes` on PKP's default dataset, on published submission 17 whose dataset galley "PDF" was uploaded on "Galleys": after the Body Text's first "Export to HTML" the row's name read "HTML Generated from text editor", after the second "HTML Generated from text editor Revision 2", and after "Create PDF" "PDF Generated from text editor", while the uploaded galley read "PDF". On the new version "Create New Version" made, the first export there already read "HTML Generated from text editor Revision 2", the copied file counting as the first. The marks show only on a galley the export stored (its `generatedFrom` "editor"), "Revision N" from its file's revision count (code read with pkp/pkp-lib#13543, merged 2026-11-07).
+
+<a id="fn-q21"></a>
+**q21** — Not driven (Side effects, What readers see, the crafted
+visit): the visit carries a request header no screen sends, so no
+screen can make it; the mechanism and the maintainer's own probe are
+note f-ojs2. The closing sentence points to *Article landing page &
+reading* and makes no claim of its own.
 
 <a id="fn-f-a1"></a>
 **f-a1** — `useGalleyManagerActions.galleyEdit()` titles the modal
@@ -1744,8 +1783,10 @@ revises the same submission file, so the galley id and the key stay);
 Administration page describes as "Delete cache files from the system.
 This should only be done in development environments.") flushes the
 store. Introduced by ojs `04ff2f998c` (2026-07-13, pkp/pkp-lib#12752);
-`stable-3_5_0`'s plugin has no `Cache::` call, so 3.5 and earlier serve
-the new file at once (code read, not driven). A preprint server's HTML
+`stable-3_5_0`'s plugin has no `Cache::` call, so 3.5 and earlier build
+the page at every read (driven 2026-12-07 on `stable-3_5_0`: two
+signed-out reads in a row each built it again, each writing OJS4's log
+line; "Change File" itself not driven there). A preprint server's HTML
 galley is a download, with no such copy. Live-probed 2026-10-15 (Rules
 3, 10; Side effects, "What readers see"), on `main` with PKP's default
 test dataset, four OJS runs and two OPS runs, kept script
@@ -1766,8 +1807,46 @@ signed-out reader. In runs 3 and 4 the Site Administrator then pressed
 "A" showed VERSION-TWO. OPS control: an HTML galley on the dataset's
 posted preprint gave a signed-out reader a download, and the first
 signed-out download after "Change File" was VERSION-TWO. No request
-failed in any run. The media-file side of the same copy is
-*[Media files](U47-media-files.md#ojs1)*' OJS1.
+failed in any run. Live-probed 2026-12-07 again on `main` (three OJS
+and three OPS runs, a scratch journal and server, kit script
+`shared/playwright/checks/U46/I07E/i07e.js`, `PART=reader`), on galleys
+"HTMLA" and "HTMLB": the same at every step, with the Journal Manager, the submitting Author and a Reader
+account as the signed-in readers who got VERSION-TWO, and "Delete Data
+Caches" ending the copy in every run. The media-file side of the same
+copy is *[Media files](U47-media-files.md#ojs1)*' OJS1.
+
+<a id="fn-f-ojs4"></a>
+**f-ojs4** — `HtmlGalleyHelper::getHTMLContents()` (on `stable-3_5_0`
+the plugin's own `HtmlArticleGalleyPlugin::_getHTMLContents()`) fills
+the placeholders `{$issueTitle}`, `{$journalTitle}`, `{$siteTitle}` and
+`{$currentUrl}` with `str_replace()`; `siteTitle` is
+`$site->getLocalizedTitle()`, null while `site_settings` holds no
+`title`, as on a fresh install and on PKP's test dataset, and PHP 8.1
+and later raise `E_DEPRECATED`, logged as "PHP Deprecated:
+str_replace(): Passing null to parameter #2 ($replace) of type
+array|string is deprecated in
+…/plugins/generic/htmlArticleGalley/classes/HtmlGalleyHelper.php"
+(`…/HtmlArticleGalleyPlugin.php` on 3.5). On `main` a signed-out
+request reaches the method only inside the `Cache::remember()` of note
+f-ojs3, so only the request that fills the copy logs it; a signed-in
+request always calls it. First seen 2026-12-04 in the plugin sandbox's
+PHP log (OJS `stable-3_5_0` `92e85f5b1c`, whose PHP reports `E_ALL`).
+The test installs' PHP drops deprecations (the CLI `php.ini`'s
+`E_ALL & ~E_DEPRECATED`), so their server logs never show it.
+Live-probed 2026-12-07 (OJS4; OJS on `main`, three runs, and on
+`stable-3_5_0` once; a scratch journal; kit script
+`shared/playwright/checks/U46/I07E/i07e.js`, `PART=reader` and
+`PART=sitename`, with `shared/playwright/checks/U01/I07A/cli-request.php`):
+the reader page's frame address, replayed through the app's `index.php`
+in the PHP CLI with `E_ALL`, logged that one line signed out while no
+copy was held, nothing on the next signed-out request (the copy now
+held), and the line on each request with the Journal Manager's session;
+the reader page's own address logged nothing, and the browser's reads
+showed the galley's text. With the Site Name set to "I07E Site Name"
+the same requests logged nothing; emptied again, the line came back. On
+3.5 both signed-out requests in a row logged it. OPS control: a
+preprint's HTML galley downloads with nothing filled in and logged
+nothing, signed out or in.
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Notes b, c and l: OPS `PreprintGalleyGridHandler::canEdit()`
