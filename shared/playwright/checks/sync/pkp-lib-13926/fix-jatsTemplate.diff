@@ -1,0 +1,14 @@
+diff --git a/classes/ArticleFront.php b/classes/ArticleFront.php
+index 420f6fd..a70faa1 100644
+--- a/classes/ArticleFront.php
++++ b/classes/ArticleFront.php
+@@ -814,7 +814,8 @@ class ArticleFront extends DOMDocument
+                     $request,
+                     PKPApplication::ROUTE_API,
+                     $journal->getPath(),
+-                    "submissions/{$submission->getId()}/files/{$layoutFile->getId()}/download"
++                    "submissions/{$submission->getId()}/files/{$layoutFile->getId()}/download",
++                    params: ['stageId' => WORKFLOW_STAGE_ID_PRODUCTION]
+                 );
+                 $customMetaElement = $customMetaGroupElement->appendChild($this->createElement('custom-meta'));
+                 $metaNameElement = $customMetaElement->appendChild($this->createElement('meta-name'));
