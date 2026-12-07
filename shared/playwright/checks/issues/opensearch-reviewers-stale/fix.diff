@@ -1,0 +1,122 @@
+diff -ruN a/lib/pkp/classes/submission/reviewAssignment/Repository.php b/lib/pkp/classes/submission/reviewAssignment/Repository.php
+--- a/lib/pkp/classes/submission/reviewAssignment/Repository.php
++++ b/lib/pkp/classes/submission/reviewAssignment/Repository.php
+@@ -26,6 +26,7 @@
+ use PKP\invitation\core\enums\InvitationStatus;
+ use PKP\invitation\invitations\reviewerAccess\ReviewerAccessInvite;
+ use PKP\invitation\models\InvitationModel;
++use PKP\jobs\submissions\ReindexSubmissionJob;
+ use PKP\notification\Notification;
+ use PKP\plugins\Hook;
+ use PKP\reviewForm\ReviewFormElement;
+@@ -201,6 +202,9 @@
+         $reviewAssignment->stampModified();
+         Hook::call('ReviewAssignment::add', [$reviewAssignment]);
+         $this->updateReviewRoundStatus($reviewAssignment);
++        if ($this->isInSearchIndex($reviewAssignment)) {
++            $this->updateSearchIndex($reviewAssignment);
++        }
+ 
+         return $id;
+     }
+@@ -226,6 +230,12 @@
+         } elseif ($this->canHaveDoi($reviewAssignment) && !$this->canHaveDoi($newReviewAssignment)) {
+             $this->removeUnregisteredDoi($newReviewAssignment);
+         }
++
++        $wasIndexed = $this->isInSearchIndex($reviewAssignment);
++        $isIndexed = $this->isInSearchIndex($newReviewAssignment);
++        if ($wasIndexed !== $isIndexed || ($isIndexed && $reviewAssignment->getReviewerId() != $newReviewAssignment->getReviewerId())) {
++            $this->updateSearchIndex($newReviewAssignment);
++        }
+     }
+ 
+     /**
+@@ -252,6 +262,29 @@
+     }
+ 
+     /**
++     * Whether the search index lists this assignment's reviewer for the submission:
++     * an open review, publicly visible and confirmed by the editor (see OpenSearchEngine::update())
++     */
++    protected function isInSearchIndex(ReviewAssignment $reviewAssignment): bool
++    {
++        return (int) $reviewAssignment->getReviewMethod() === ReviewAssignment::SUBMISSION_REVIEW_METHOD_OPEN
++            && $this->canHaveDoi($reviewAssignment);
++    }
++
++    /**
++     * Reindex a published submission whose indexed reviewers changed. Only published
++     * submissions are in the search index; a journal that reviews after publication
++     * would otherwise see the change only with the next published version.
++     */
++    protected function updateSearchIndex(ReviewAssignment $reviewAssignment): void
++    {
++        $submission = Repo::submission()->get($reviewAssignment->getSubmissionId());
++        if ($submission && !empty($submission->getPublishedPublications())) {
++            dispatch(new ReindexSubmissionJob($submission->getId()));
++        }
++    }
++
++    /**
+      * Assign a DOI to a review that has just become confirmed and publicly visible, if DOIs are assigned on item creation
+      */
+     protected function assignDoiOnCreation(ReviewAssignment $reviewAssignment): void
+@@ -298,6 +331,9 @@
+         $this->dao->delete($reviewAssignment);
+ 
+         $this->updateReviewRoundStatus($reviewAssignment);
++        if ($this->isInSearchIndex($reviewAssignment)) {
++            $this->updateSearchIndex($reviewAssignment);
++        }
+ 
+         $accessInvitation = $this->getAccessInvitation($reviewAssignment);
+         if ($accessInvitation) {
+diff -ruN a/lib/pkp/jobs/submissions/ReindexSubmissionJob.php b/lib/pkp/jobs/submissions/ReindexSubmissionJob.php
+--- /dev/null
++++ b/lib/pkp/jobs/submissions/ReindexSubmissionJob.php
+@@ -0,0 +1,44 @@
++<?php
++
++declare(strict_types=1);
++
++/**
++ * @file jobs/submissions/ReindexSubmissionJob.php
++ *
++ * Copyright (c) 2026 Simon Fraser University
++ * Copyright (c) 2026 John Willinsky
++ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
++ *
++ * @class ReindexSubmissionJob
++ *
++ * @ingroup jobs
++ *
++ * @brief Re-index a submission in the configured search engine, e.g. after its public
++ *   peer review progressed. Runs as a job because indexing may parse galley files.
++ */
++
++namespace PKP\jobs\submissions;
++
++use APP\facades\Repo;
++use Laravel\Scout\EngineManager;
++use PKP\jobs\BaseJob;
++
++class ReindexSubmissionJob extends BaseJob
++{
++    public int $timeout = 180;
++
++    public function __construct(protected int $submissionId)
++    {
++        parent::__construct();
++    }
++
++    public function handle(): void
++    {
++        $submission = Repo::submission()->get($this->submissionId);
++        if (!$submission) {
++            return;
++        }
++
++        app(EngineManager::class)->engine()->update(collect([$submission]));
++    }
++}
