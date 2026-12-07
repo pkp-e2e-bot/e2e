@@ -1052,7 +1052,7 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A16](#a16) | Paging a view whose submissions share a submission date and time shows some on several pages and others on none | 🐞 | medium | — |
 | [A17](#a17) | With strict mode on, every search from the sidebar's "Search submissions" box fails and shows "Search Results (0)" | 🐞 | low · crash: server | — |
 | [A1](#a1) | Section editors and assistants have no "Declined" view, so their declined submissions vanish from the dashboard | 🐞 | high | issues (claude), 2026-12-07 — re-verified |
-| [A7](#a7) | Declined and cancelled reviewers show no activity indicator at all to assigned assistants | 🐞 | medium | user request (claude), 2026-11-25 — regression report |
+| [A7](#a7) | Declined and cancelled reviewers show no activity indicator at all to assigned assistants | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
 | [A19](#a19) | On the submissions dashboard a screen reader hears "Loaded" before the list arrives, and nothing on a reload | 🐞 | low | issues (claude), 2026-11-16 — re-verified |
 | [A2](#a2) | Editors are offered "Complete submission" on other people's incomplete submissions, landing them in the author's wizard | ❓ | minor | — |
 | [A3](#a3) | The author/reviewer conflict notice always says "as a Journal Manager", whoever is looking, on presses and preprint servers too | ❓ | minor | — |
@@ -1109,7 +1109,7 @@ app-level rewording; harmless, but it reads wrong outside OJS.
 Basis: probe + code. <sup>a3</sup>
 
 <a id="a7"></a>
-**A7 — Declined and cancelled reviewers vanish for assistants** · 🐞 · user-visible.
+**A7 — Declined and cancelled reviewers vanish for assistants** · 🐞 · medium.
 On the same submission at the same moment, a Journal Manager's row and an
 assigned Section Editor's show an indicator for every reviewer on the
 round, declined and cancelled ones included. An assigned assistant sees
@@ -1122,7 +1122,7 @@ reviewers grid listed every reviewer, and `pkp/pkp-lib#10076` gave the
 declined and cancelled ones back to editors only: regression, not choice
 (it was a ❓ leaning "omission" until 2026-11-25). One cause with
 the reviewer management feature's A6, the workflow's "Reviewers" table; the fix is one role list.
-Basis: probe + code. <sup>a7</sup>
+Basis: probe + code, 2026-12-07. <sup>a7</sup>
 
 <a id="a8"></a>
 **A8 — The outstanding-tasks opt-out says "Weekly"** · ❓ · minor.

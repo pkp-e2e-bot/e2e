@@ -1819,7 +1819,7 @@ Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A57](#a57) | A drop-down question the reviewer left blank reads as its first option in Review Details and the XML exports | 🐞 | medium | issues (claude), 2026-11-27 — re-verified |
 | [A58](#a58) | On a review form with a drop-down or radio question saved without options, both XML entries of "Download Review Form" open an "Error" window and no file | 🐞 | medium · crash: server | issues (claude), 2026-11-30 — re-verified |
 | [A60](#a60) | {OJS} Editor's unknown reviewer recommendation is logged as set, then fails on the server | 🐞 | low · crash: server | issues (claude), 2026-11-30 — re-verified |
-| [A6](#a6) | Declined and cancelled rows are silently hidden from assistant-level participants, so the same table shows different reviewers per role | 🐞 | medium | user request (claude), 2026-11-25 — regression report |
+| [A6](#a6) | Declined and cancelled rows are silently hidden from assistant-level participants, so the same table shows different reviewers per role | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
 | [A4](#a4) | Editorial Notes are one shared note per reviewer; editing them on one submission silently rewrites them everywhere | ❓ | user-visible | — |
 | [A17](#a17) | The due-date pickers accept dates already past without any warning | ❓ | minor | — |
 | [A23](#a23) | {OJS} The Review Details window shows the recommendation twice, under two different labels | ❓ | minor | — |
@@ -1883,8 +1883,7 @@ another) + code reading (the note is stored on the user account, not the
 assignment). <sup>[f-a4](#fn-a4)</sup>
 
 <a id="a6"></a>
-**A6 — Assistant-level participants see a shorter reviewers table** · 🐞 ·
-user-visible.
+**A6 — Assistant-level participants see a shorter reviewers table** · 🐞 · medium.
 For a review manager the table keeps declined and cancelled rows visible,
 with their tooltips and the resend and reinstate entries. An assistant-level
 participant assigned to the stage gets the same table with those rows
@@ -1896,9 +1895,8 @@ assistants and gave them every row action but creating and enrolling
 reviewers; `pkp/pkp-lib#10076` gave the rows back to editors only:
 regression, not choice (it was a ❓ leaning "intended" until
 2026-11-25). One cause with the submissions dashboard's A7; the fix is one role list.
-Basis: probe + code.
+Basis: probe + code, 2026-12-07.
 <sup>[f-a6](#fn-a6)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1150 from a regression report the sync wrote before regressions went through "Issue reports": re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads (2026-12-04)
 
 <a id="a7"></a>
 **A7 — Editors see no "Response due" date on a reviewer's "Request Sent" row in the Reviewers table** · 🐞 · low.

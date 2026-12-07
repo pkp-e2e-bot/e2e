@@ -313,7 +313,68 @@ async function findInViews(page, app, id, prefer = ['Assigned to me', 'My Assign
     return out;
 }
 
+// ---- the neighbour check (neighbour.js) ---------------------------------------------------------
+
+/**
+ * Listens to the browser's own API answers and keeps, per answer, the review assignments it carried
+ * for submission `id` (the dashboard's list and the workflow's submission read both carry them).
+ * Sends nothing. `latest()` is the last answer seen since `reset()`.
+ */
+function watchReviewAssignments(page, id) {
+    let got = [];
+    page.on('response', async (r) => {
+        if (!/\/api\/v1\//.test(r.url()) || r.request().method() !== 'GET') return;
+        if (!/json/.test(r.headers()['content-type'] || '')) return;
+        let body;
+        try {
+            body = await r.json();
+        } catch (e) {
+            return;
+        }
+        const items = Array.isArray(body?.items) ? body.items : [body];
+        const s = items.find((x) => x && Number(x.id) === Number(id) && Array.isArray(x.reviewAssignments));
+        if (!s) return;
+        got.push({
+            url: rel(r.url()).slice(0, 160),
+            status: r.status(),
+            assignments: s.reviewAssignments.map((a) => ({
+                id: a.id, round: a.round, reviewerFullName: a.reviewerFullName, statusId: a.statusId, status: a.status,
+                declined: /declin/i.test(a.status || ''), cancelled: /cancel/i.test(a.status || '') || !!a.dateCancelled,
+            })),
+        });
+    });
+    return {
+        reset: () => { got = []; },
+        latest: () => got[got.length - 1] || {assignments: null, note: 'no answer carried the submission'},
+        all: () => got,
+    };
+}
+
+/**
+ * Open the submission's workflow and press its side menu's review round entry ("Round <n>"), as a
+ * person would; records the side menu's entries when it offers none.
+ */
+async function openReviewRound(page, app, id, round = 1) {
+    await page.goto('about:blank');
+    await page.goto(wfUrl(app, id));
+    await page.locator('[role="dialog"]').first().waitFor({timeout: T}).catch(() => {});
+    await idle(page);
+    await sleep(1500);
+    const nav = page.locator('[role="dialog"] nav').first();
+    const menu = (await nav.innerText().catch(() => '')).split('\n').map((x) => flat(x, 80)).filter(Boolean);
+    const entry = nav.getByRole('link', {name: new RegExp(`^\\s*(Review )?Round ${round}\\s*$`)})
+        .or(nav.getByRole('button', {name: new RegExp(`^\\s*(Review )?Round ${round}\\s*$`)})).first();
+    if (!(await entry.count())) return {menu, roundEntry: false};
+    await entry.click();
+    await idle(page);
+    await table(page).waitFor({timeout: T}).catch(() => {});
+    await sleep(1500);
+    await idle(page);
+    return {menu, roundEntry: true, url: rel(page.url())};
+}
+
 module.exports = {
     T, sleep, flat, rel, CASES, ASSISTANT, wfUrl, giveRoleAsAdmin, openParticipants, assignAs, table, reviewerRow,
     openReviewStage, readReviewers, rowMenu, cancelReviewer, openRequest, accept, decline, readRow, findInViews,
+    watchReviewAssignments, openReviewRound,
 };
