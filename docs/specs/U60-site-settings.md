@@ -368,12 +368,21 @@ with the line beside "Save" that Rule 4a quotes.
 - An uploaded "Logo" or style sheet is stored among the site's public
   files and served at an address of its own; "Remove" and "Save" delete
   the logo's file (the style sheet's stays, Rule 21). <sup>m</sup>
-- Every "Save" on "Security", "Information", "Bulk Emails" or "Setup"
-  writes a warning to the server's log while no "Journal redirect" is
-  set; the save itself succeeds ⚠ [A3](#a3). A "Save" on "Settings"
-  writes none, and neither does a "Save" on "Theme" that keeps the
-  theme; one that changes the theme writes it too, read from the code
-  ("Default Theme" is the only theme installed). <sup>m</sup>
+- Every "Save" on "Security", "Information", "Bulk Emails",
+  "Statistics" or "Appearance" › "Setup" writes a warning to the
+  server's log while no "Journal redirect" is set; the save itself
+  succeeds ⚠ [A3](#a3). A "Save" on "Settings" writes none, and neither
+  does a "Save" on "Theme" that keeps the theme. A "Save" that changes
+  the theme writes it too. On OJS that is "Eidos" chosen, once it is
+  ticked on the site's "Plugins" tab
+  ([The Eidos theme](U76-the-eidos-theme.md)), or "Default Theme" chosen
+  back; OMP and OPS ship "Default Theme" alone. <sup>m</sup>
+- The first opening of Site Settings after the stored page templates
+  were emptied writes ten deprecation lines to the server's log; later
+  openings write none ⚠ [A13](#a13). The templates are emptied by
+  Administration › "Delete Template Cache"
+  ([System administration & jobs](U61-system-administration.md), Rule 11)
+  and by a "Save" on "Theme" (above). <sup>m</sup>
 - No save of these tabs sends an email, raises a notification or writes
   to any journal's logs. <sup>m</sup>
 
@@ -852,6 +861,8 @@ Left out of the scenarios above, by reason:
     Hosted Journals save; Fields)
   - A12 (an "&" in a journal's name in the "Journal redirect" list;
     Fields)
+  - A13 (the deprecation lines the first opening of Site Settings after
+    an emptied template cache writes to the server's log; Side effects)
   - OPS1 (the "Reviewer statistics" box changing nothing on a preprint
     server; Rule 9; scenario 10 names it)
 - **No seed**:
@@ -889,6 +900,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A8](#a8) | Signing in on the site's Login page lands on the journal's home page, not its Dashboard | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A11](#a11) | Site Settings' "Journal redirect" list ignores the Hosted Journals order, and on PostgreSQL reshuffles after a journal save | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A12](#a12) | Site Settings' "Journal redirect" list shows a journal named with "&" or an apostrophe as `&amp;` and `&#039;` | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
+| [A13](#a13) | The first opening of Site Settings after the template cache is emptied writes ten PHP deprecation notices to the server's log | 🐞 | low | — |
 | [OMP1](#omp1) | On an OMP site, a saved "Site style sheet" is loaded on no page, neither the site's nor any press's | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A1](#a1) | A fresh installation has no Site Name: the site's home page has an empty title | ❓ | user-visible | — |
 | [A5](#a5) | The site's "Theme" tab offers journal home-page fields that change nothing on the site | ❓ | minor | — |
@@ -925,11 +937,12 @@ again." in place of "Saved", though the change is stored.
 On 3.5 the scheduled tasks write the same warning with nobody saving.
 The first page request of each day that starts the daily tasks logs one
 line per task and one more for recording their run times (8 a day on
-OJS). On `main` the scheduled tasks do not write it.
+OJS, 6 on OMP, 4 on OPS). On `main` the scheduled tasks do not write it.
 It happens on every site with no "Journal redirect" ("Press redirect",
 "Server redirect") set, which is the default. A one-journal site has no
 way round.
-Basis: probe, 2026-10-04. <sup>f-a3</sup>
+Basis: probe, 2026-12-07. <sup>f-a3</sup>
+Report: refresh owed — the Summary's 3.5 sentence now gives OMP's 6 and OPS's 4 lines a day beside OJS's 8, as the report's Observed already does; driven again on `main` and `stable-3_5_0` (housekeeping, an incidental folded in), no class or method changed (2026-12-07)
 
 <a id="a4"></a>
 **A4 — A site save sent outside Site Settings stores an empty contact email, and password resets then fail** · 🐞 · low · crash: server.
@@ -1067,6 +1080,23 @@ Both come from one change: an escape meant for labels the page prints
 as HTML was also added to these lists, which print plain text. The fix
 removes it from four labels.
 Basis: probe, 2026-10-04. <sup>f-a12</sup>
+
+<a id="a13"></a>
+**A13 — The first opening of Site Settings after the template cache is emptied writes ten PHP deprecation notices to the server's log** · 🐞 · low.
+After Administration › "Delete Template Cache", or a "Save" on the
+site's "Theme", the Site Administrator opens Administration › "Site
+Settings". The page shows every tab as usual, but the server's log
+gains ten lines "Using unregistered static method "…" in a template is
+deprecated and will be removed in a future release.": one for each of
+the page's eight forms, and two for the "Plugins" tab's "Installed
+Plugins" and "Plugin Gallery" lists. On 3.5, which has no "Security"
+form, there are nine.
+Later openings, and the saves, write none until the cache is emptied
+again. It happens on every site, whatever tabs the page shows. Expected
+a clean log; observed ten notices each time the cache is emptied. The
+notices announce that a later release of the template library drops
+what the page relies on; the page would then fail to open.
+Basis: probe, 2026-12-07. <sup>f-a13</sup>
 
 ### OMP
 
@@ -1439,6 +1469,19 @@ still answered 200 after its removal. Each "Security", "Information",
 no save did while a redirect was set. Across 16 saves per app no email
 reached the mail catcher and no notification, event-log or email-log row
 was written.
+Live-probed 2026-12-07 (Side effects bullets 4–5; A3, A13; OJS, OMP,
+OPS on `main`, two runs each, PKP's dataset with one journal and then
+two; kept script `shared/playwright/checks/U60/I07C/i07c.js`): each
+"Security", "Information", "Bulk Emails", "Statistics" and "Appearance"
+› "Setup" save answered 200, showed "Saved" and logged the warning
+before its `POST /index.php/index/api/v1/site` line; a "Settings" save
+(posting `redirectContextId` empty) and a "Theme" save keeping the theme
+(`PUT …/api/v1/site/theme` 200) logged none. On OJS the site's "Plugins"
+tab offered "Eidos" unticked; ticked, the "Theme" list offered "Default
+Theme" and "Eidos", and a save to "Eidos" and one back to "Default
+Theme" each logged one warning beside its
+`POST /index.php/index/api/v1/site/theme` 200. OMP's and OPS's list
+offered "Default Theme" alone. f-a13 has the deprecation lines.
 
 <a id="fn-n"></a>
 **n** — The installation's configuration file (`config.test.inc.php` on
@@ -1736,6 +1779,27 @@ site service, logged `PHP Warning: Undefined array key
 and stored the list. fn-m has the cause; the same path serves every tab.
 Live-probed 2026-09-26 (Side effects; all three apps): fn-m lists which
 saves logged it.
+Live-probed 2026-12-07 (OJS, OMP, OPS on `main` and `stable-3_5_0`,
+PKP's dataset, two runs each; fn-m has the saves). The line reads
+`PHP Warning:  Undefined array key "redirectContextId" in …/lib/pkp/classes/site/SiteDAO.php`,
+"on line 136" on `main` and "on line 130" on 3.5 (first seen
+2026-12-03 in a plugin-review sandbox's PHP log, OJS `stable-3_5_0`
+`e8084ea26d`). With `display_errors = On` (OJS one run, OMP and OPS
+two) a "Security" change 6 → 7 answered 200 with a body opening `<br /> <b>Warning</b>: Undefined array key "redirectContextId"`
+before the site's JSON; the page showed no "Saved" and the notice "An
+unexpected error has occurred. Please reload the page and try again.",
+no crash and no console error, and the site held 7 after a reload. On
+3.5 (the dataset's `task_runner = On`), the first `GET /` of the day
+after the dataset was loaded was followed by 8 warnings on OJS, 6 on OMP and 4 on
+OPS: one per task the runner started (OJS 7: RemoveFailedJobs,
+RemoveExpiredInvitations, ReviewReminder, DepositDois,
+UsageStatsLoader, OpenAccessNotification, DOAJInfoSender; OMP 5; OPS 3)
+and one for `site_settings.taskRunnerLastRunSummary`; the next request
+wrote none. On `main` the same request wrote none, and the store does
+not exist. With "Journal redirect" set, "Security", "Bulk Emails" and
+"Appearance" › "Setup" saves logged nothing; blanked again, the warning
+came back. A one-journal site showed "Security", "Languages", "Bulk
+Emails", "Statistics" and "ORCID", with no "Settings" tab.
 Issue report: [pkp-e2e#885](https://github.com/pkp/e2e/issues/885) ([docs/issues/U60-A3-site-settings-save-logs-redirect-warning.md](../issues/U60-A3-site-settings-save-logs-redirect-warning.md)).
 
 <a id="fn-f-a4"></a>
@@ -1868,6 +1932,40 @@ the option read `Alpha &amp; Omega …`, the only option whose text
 differed from its Hosted Journals name, while "Bulk Emails" read
 `Alpha & Omega …`; the drive of f-a11.
 Issue report: [pkp-e2e#891](https://github.com/pkp/e2e/issues/891) ([docs/issues/U60-A12-site-redirect-list-name-html-codes.md](../issues/U60-A12-site-redirect-list-name-html-codes.md)).
+
+<a id="fn-f-a13"></a>
+**f-a13** — `lib/pkp/templates/admin/settings.tpl` names eight form
+constants by class (`PKPSiteConfigForm::FORM_SITE_CONFIG`,
+`PKPSiteSecurityForm::FORM_SITE_SECURITY`,
+`PKPSiteInformationForm::FORM_SITE_INFO`,
+`PKPSiteBulkEmailsForm::FORM_SITE_BULK_EMAILS`,
+`PKPSiteStatisticsForm::FORM_SITE_STATISTICS`,
+`PKPThemeForm::FORM_THEME`, `PKPSiteAppearanceForm::FORM_SITE_APPEARANCE`,
+`PKPAnnouncementSettingsForm::FORM_ANNOUNCEMENT_SETTINGS`), none of them
+registered with Smarty, and writes the Installed Plugins and Plugin
+Gallery grids' router as `\PKP\core\PKPApplication::ROUTE_COMPONENT`.
+`PKPTemplateManager` registers `PKPApplication` under its name without
+the leading backslash, so the template's other four
+`PKP\core\PKPApplication::ROUTE_COMPONENT` pass silently and these two
+do not. Smarty's template parser raises each as `E_USER_DEPRECATED`
+while compiling, which the test installs' PHP setting
+(`E_ALL & ~E_DEPRECATED & ~E_STRICT`) does not mask, and
+`PKPTemplateManager` sets Smarty's own level to
+`E_ALL & ~E_NOTICE & ~E_WARNING`. The first line on `main` reads
+`PHP Deprecated:  Using unregistered static method "PKP\components\forms\site\PKPSiteConfigForm::FORM_SITE_CONFIG" in a template is deprecated and will be removed in a future release. Use Smarty::registerClass to explicitly register a class for access. in …/smarty_internal_templateparser.php`.
+First seen 2026-12-03 in a plugin-review sandbox's PHP log (OJS
+`stable-3_5_0` `e8084ea26d`). Live-probed 2026-12-07 (Side effects
+bullet 5; OJS, OMP, OPS on `main` and `stable-3_5_0`, PKP's dataset,
+two runs each; kept script `shared/playwright/checks/U60/I07C/i07c.js`):
+"Delete Template Cache" ("Clear Template Cache" on 3.5) asked "Are you
+sure you want to clear the cache of compiled templates?" and, answered
+"OK", emptied the compiled Site Settings template. The next opening of
+Site Settings logged 10 `PHP Deprecated:` lines on `main` (9 on 3.5,
+which has no `FORM_SITE_SECURITY`) before its
+`GET /index.php/index/en/admin/settings` 200, on the one-journal page
+and the two-journal page alike; the next opening and every save logged
+none. The page drew every tab, and nothing else failed besides the
+known Plugin Gallery 500 behind the test configuration's dead proxy.
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — OMP's `TemplateManager::initialize()` has no
