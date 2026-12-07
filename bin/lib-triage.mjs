@@ -61,6 +61,31 @@ function rows() {
     return out;
 }
 
+// The pkp-lib issues a developer copied from a pkp-e2e report to work on it: the
+// report's Upstream bullet names the issue with "the team's copy". Number -> the
+// reports and their pkp-e2e issues (from the register footnotes, as hk.mjs reads them).
+function copies() {
+    const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+    const issueOf = new Map();
+    const tracker = String.raw`\[pkp-e2e#(\d+)\]\([^)]*\)`;
+    const file = String.raw`\[docs\/issues\/([\w.-]+\.md)\]\([^)]*\)`;
+    const specs = fs.readdirSync(path.join(root, 'docs/specs')).filter((x) => x.endsWith('.md')).map((f) => `docs/specs/${f}`);
+    for (const f of [...specs, 'docs/tracking/ci-triage.md']) {
+        const text = read(f);
+        for (const m of text.matchAll(new RegExp(`${tracker}[\\s,(]+${file}`, 'g'))) issueOf.set(m[2], +m[1]);
+        for (const m of text.matchAll(new RegExp(`${file},?\\s+filed\\s+as\\s+${tracker}`, 'g'))) issueOf.set(m[1], +m[2]);
+    }
+    const out = new Map();
+    for (const f of fs.readdirSync(path.join(root, 'docs/issues')).filter((x) => x.endsWith('.md'))) {
+        const head = read(`docs/issues/${f}`).split('\n## ')[0];
+        const up = (head.match(/^- \*\*Upstream\*\*(.*(?:\n(?!- \*\*).+)*)/m)?.[1] || '').replace(/\s+/g, ' ');
+        for (const m of up.matchAll(/`pkp\/pkp-lib#(\d+)`(?:(?!`pkp\/).)*?the team's copy/g)) {
+            out.set(+m[1], [...(out.get(+m[1]) || []), { file: f, issue: issueOf.get(f) }]);
+        }
+    }
+    return out;
+}
+
 // What a bug's columns say it gets (LIB-TRIAGE.md "What a bug gets").
 function due(row) {
     const v = row.versions;
@@ -172,12 +197,18 @@ function cmdQueue() {
     }
     section('1. Rows that moved', moved);
 
-    const unread = [...open.values()].filter((i) => !have.has(String(i.number)));
-    section('2. Unread issues, newest first', unread.map((i) => `#${i.number} ${i.created} ${i.title}`),
+    // A copy of a pkp-e2e report was triaged when the report was written: it is not read.
+    const copied = copies();
+    const noRow = [...open.values()].filter((i) => !have.has(String(i.number)));
+    section('2. Copies of pkp-e2e reports, no read: write the row from the report', noRow.filter((i) => copied.has(i.number)).map((i) =>
+        `#${i.number} ${copied.get(i.number).map((c) => `${c.issue ? `pkp-e2e#${c.issue} ` : ''}docs/issues/${c.file}`).join(', ')}`));
+
+    const unread = noRow.filter((i) => !copied.has(i.number));
+    section('3. Unread issues, newest first', unread.map((i) => `#${i.number} ${i.created} ${i.title}`),
         unread.length ? `; the next batch: ${unread.slice(0, 10).map((i) => i.number).join(' ')}` : '');
 
     const settle = bugs.filter((r) => r.outcome === 'to triage' && !faults(r).length && due(r) !== 'report');
-    section('3. Bugs that need no report', settle.map((r) => `#${r.number}${r.part} ${due(r)}: ${r.title}`));
+    section('4. Bugs that need no report', settle.map((r) => `#${r.number}${r.part} ${due(r)}: ${r.title}`));
 
     const recent = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
     const rank = (r) => {
@@ -186,16 +217,16 @@ function cmdQueue() {
     };
     const triage = bugs.filter((r) => r.outcome === 'to triage' && !faults(r).length && due(r) === 'report' && open.has(r.number))
         .sort((a, b) => { const x = rank(a), y = rank(b); for (let k = 0; k < x.length; k++) if (x[k] !== y[k]) return x[k] - y[k]; return 0; });
-    section('4. Bugs to triage, in order', triage.map((r) => {
+    section('5. Bugs to triage, in order', triage.map((r) => {
         const i = open.get(r.number);
         return `#${r.number}${r.part} [${r.severity}${i.created >= recent ? ' · new' : ''}${i.openPrs.length ? ` · has-pr ${i.openPrs.join(', ')}` : ''}] ${r.title}`;
     }));
 
     const person = [...have.values()].filter((r) => r.table === 'For a person');
-    section('5. For a person, waiting for a ruling', person.map((r) => `#${r.number}${r.part} ${r.cells[1]}`));
+    section('6. For a person, waiting for a ruling', person.map((r) => `#${r.number}${r.part} ${r.cells[1]}`));
 
     const count = (o) => bugs.filter((r) => r.outcome === o).length;
-    console.log(`\n${open.size} open on ${LIB}: ${unread.length} unread, ${bugs.length} bugs (${OUTCOMES.map((o) => `${count(o)} ${o}`).join(', ')}), `
+    console.log(`\n${open.size} open on ${LIB}: ${unread.length} unread, ${noRow.length - unread.length} copies without a row, ${bugs.length} bugs (${OUTCOMES.map((o) => `${count(o)} ${o}`).join(', ')}), `
         + `${[...have.values()].filter((r) => r.table === 'Not bugs').length} not bugs, ${person.length} for a person`);
 }
 

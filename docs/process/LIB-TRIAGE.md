@@ -60,6 +60,20 @@ The next run picks up from the tracking file.
    - *The team's label changed sides* (an issue in "Not bugs" gained a
      bug label or the Bug type, or the reverse): the issue is read
      again like a new one.
+   - *A copy of a pkp-e2e report.* A developer who takes on a pkp-e2e
+     issue copies it to pkp-lib, and the report's Upstream bullet names
+     that issue as "the team's copy". Such an issue was triaged when
+     its report was written, so it is never read: the queue lists it
+     apart, and the session writes its row from the report. Outcome
+     `linked`; the pkp-e2e cell names every report the copy carries;
+     the severity is the report's (the highest of several); a version
+     reads `open` where the report's Affects names an app, and
+     otherwise what the report says of it (`never`, `fixed`, `gone`);
+     the Conclusion says "the team's copy of" and the pkp-e2e issue.
+     An unread issue that links pkp-e2e and that no report names yet
+     is a copy the housekeeping session has not recorded:
+     `npm run hk -- copies` shows it, and its report's Upstream bullet
+     is brought up to date first (MAINTENANCE "Filed issues").
 3. **Read the unread issues**, newest first, in batches ("The two
    reads"). While the first pass over the whole tracker is still
    running, reading takes about half the run and steps 4 and 5 the
@@ -170,8 +184,8 @@ A team member's own words in the issue's comments ("this is intended",
 
 ## The two reads
 
-Every issue is read twice, by two agents that do not see each other's
-work, each rendered from `briefs/lib-read.md`. Neither sees the
+Every issue, a copy of a pkp-e2e report aside ("A run" step 2), is
+read twice, by two agents that do not see each other's work, each rendered from `briefs/lib-read.md`. Neither sees the
 tracking file or an earlier verdict. Two readers that agree without
 having seen each other are the check on the verdict; a second reader
 who knows the first one's answer mostly confirms it.
