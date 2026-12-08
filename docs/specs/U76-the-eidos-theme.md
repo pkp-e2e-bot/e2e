@@ -1136,8 +1136,10 @@ account. The footnote holds the accounts, passwords and tooling recipe.
 
    Given: a visitor signed out, on a scratch journal "Coastal Studies" on
    Eidos in English and French, with "Items per page" at 1, article DOIs
-   under the prefix 10.1234, and two published issues: "Vol. 1 No. 1
-   (2025)", holding "Storm Surges", and the current "Vol. 1 No. 2
+   under the prefix 10.1234, the "Citation Style Language" plugin on with
+   every "Additional Citation Formats" box ticked, and two published
+   issues: "Vol. 1 No. 1 (2025)", holding "Storm Surges", which has no galley and a "JATS XML"
+   file made available with publication, and the current "Vol. 1 No. 2
    (2025)", with a cover, the description "Papers from the spring
    meeting.", a full-issue "PDF" galley and the article "Tidal Patterns"
    (section "Articles") by Ana Ruiz, whose ORCID iD is verified, and Ben
@@ -1192,6 +1194,10 @@ account. The footnote holds the accounts, passwords and tooling recipe.
      "Vancouver" in "Selected format" rewrites it in place, and "Copy to
      clipboard" shows "Copied" beside it (Rule 29); what the copy holds
      is not read [A81](#a81).
+   - **"How to Cite" closed and opened again**: press the window's
+     "Close" (×), then "Cite" again: "How to Cite" opens with "Vancouver"
+     chosen in "Selected format" and the same Vancouver citation as
+     before (Rule 29b).
    - **"Share"**: "Share" lists "Email", "LinkedIn", "WhatsApp",
      "Facebook", "Reddit", "X / Twitter", "Telegram" and "Copy to
      clipboard", in that order; "Copy to clipboard" reads "Copied" (Rule
@@ -1210,6 +1216,10 @@ account. The footnote holds the accounts, passwords and tooling recipe.
      the tabs are a bar of icons whose "Expand" lists "Article",
      "Metrics" and "Metadata", and the "DOI" block stands after the
      column's blocks (Rules 32, 33).
+   - **"Download" with a "JATS XML" file alone**: in a full-width
+     window again, "View Issue" of "Vol. 1 No. 1 (2025)" on "All Issues"
+     opens that issue's page; press "Storm Surges": its "Download" opens
+     a list holding "JATS XML" alone (Rule 29).
    - **Control**: the page of "Vol. 1 No. 1 (2025)" lists "Storm Surges"
      and not "Tidal Patterns" (Rule 22). <sup>s1</sup>
 
@@ -1260,9 +1270,10 @@ account. The footnote holds the accounts, passwords and tooling recipe.
 
    Given: Journal Manager, a Reader, Nora Reed (username "nreed",
    password "nreednreed"), and a visitor signed out in a second browser,
-   on a scratch journal on Eidos with "Enable Public Comments" on; the
-   published article "Tidal Patterns", with two approved comments by
-   Nora Reed; "Storm Surges", published twice, its second version the
+   on a scratch journal on Eidos with "Enable Public Comments" on and the
+   "Citation Style Language" plugin off; the published article "Tidal
+   Patterns", with no galley, no "JATS XML" file and two approved
+   comments by Nora Reed; "Storm Surges", published twice, its second version the
    current one; and "Coastal Dunes", published, with a new version made
    and not yet published.
 
@@ -1273,6 +1284,9 @@ account. The footnote holds the accounts, passwords and tooling recipe.
      add one (Rule 37;
      [Reader comments & moderation](U14-reader-comments-and-moderation.md));
      how their dates read is not judged [A34](#a34).
+   - **Nothing to download, "Citation Style Language" off**: beside the
+     tabs of the same page stands "Share", with no "Download" and no
+     "Cite" (Rule 29; Settings bullet 26).
    - **Signing in from "Comments"**: Nora Reed, signed out in her own
      browser, opens the same tab, presses its link to sign in, types
      "nreed" in "Username or Email" and "nreednreed" in "Password" and
@@ -1535,14 +1549,6 @@ account. The footnote holds the accounts, passwords and tooling recipe.
 
 Left out of the scenarios above, by reason:
 
-- **Planned**:
-  - "Download" with a "JATS XML" file alone, a list of that one file,
-    and on an article with nothing to download, absent (Rule 29)
-    [incidental 2026-12-08]
-  - "How to Cite" closed and opened again on the same page, still on
-    the format last chosen (Rule 29b) [incidental 2026-12-08]
-  - an article's page with the "Citation Style Language" plugin off,
-    without "Cite" (Settings bullet 26; Rule 29) [incidental 2026-12-08]
 - **Rarely met**:
   - menus placed in the "homepage" and "policy" areas, shown in the
     "About the Journal with Homepage Menu" block and the footer
@@ -3087,14 +3093,17 @@ scratch journal, seed facts); "Vol. 1 No. 2 (2025)" with `coverImage`,
 `author: {orcid: …, orcidIsVerified: true}`,
 `contributors: [{givenName: 'Ben', familyName: 'Okafor', email: …}]`,
 `keywords: ['tides', 'estuaries']`, `citationsRaw` of two lines and
-`usage: [{daysAgo: 40, fileViews: [3]}, {daysAgo: 10, fileViews: [2]}]`.
-Scenario 5: both issues with `coverImage`; "Tidal Patterns" with the
-version's `coverImage` and `keywords: ['tides']`; "Storm Surges" with
+`usage: [{daysAgo: 40, fileViews: [3]}, {daysAgo: 10, fileViews: [2]}]`;
+"Storm Surges" with no `galleys` and `jats: {file: 'article.xml', makePublic: true}`
+(scenarios.md `jats`). Scenario 5: both issues with `coverImage`;
+"Tidal Patterns" with the version's `coverImage` and
+`keywords: ['tides']`; "Storm Surges" with
 `galleys: [{label: 'PDF', file: 'article.pdf'}, {label: 'HTML', file: 'article.html'}]`.
 Scenario 6: `enablePublicComments: true`; `users[]` `reader` "nreed"
 ("Nora" "Reed"); "Tidal Patterns" with `userComments` of two entries by
-"nreed", `approved: true`; the second versions of "Storm Surges" and
-"Coastal Dunes" made on screen with the workflow's "Create New Version"
+"nreed", `approved: true`, and no `galleys` or `jats`; the Citation
+Style Language plugin left off (seed facts); the second versions of
+"Storm Surges" and "Coastal Dunes" made on screen with the workflow's "Create New Version"
 (no key makes one, scenarios.md `galleys[]`), the first then published
 there. Scenario 7: `enableAnnouncements: true`,
 `announcementsIntroduction`, `numAnnouncementsHomepage: 1`,

@@ -449,6 +449,23 @@ class EidosSite extends BasePage {
         return this.sidebar.locator('.article-sidebar-top .article-download-button');
     }
 
+    /**
+     * Press "Download" where it is a button (anything but one galley alone,
+     * Rule 29) and return its open list's entries (`a.galley-link`, one per
+     * download, in the list's order).
+     */
+    async openDownloadList() {
+        const button = this.sidebar.locator('.article-sidebar-top button.article-download-button');
+        const list = this.page.locator('ul.article-download-downloads');
+        // Like "Cite", a press before the page's script has mounted the
+        // drop-down is lost without a sound: press again until it shows.
+        await expect(async () => {
+            if (!(await list.isVisible())) await button.click();
+            await expect(list).toBeVisible({timeout: 3_000});
+        }).toPass({timeout: T});
+        return list.locator(':scope > li > a');
+    }
+
     get citeButton() {
         return this.sidebar.getByRole('button', {name: 'Cite', exact: true});
     }

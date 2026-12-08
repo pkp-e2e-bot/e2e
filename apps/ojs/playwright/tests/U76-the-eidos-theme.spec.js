@@ -15,7 +15,8 @@
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap; the
  * spec's Coverage section is the record of everything else left out):
  * A1, A3, A4, A9, A10, A18, A22, A23, A34, A38, A39, A60, A61, A63, A66,
- * A68, A69, A70, A72, A73 (each scenario's own "not read" words).
+ * A68, A69, A70, A72, A73, A75, A77, A79, A81 (each scenario's own "not
+ * read" words).
  *
  * Seeding: scenario endpoints only (footnote s1). Every scenario runs on its
  * own scratch journal with throwaway accounts (the username twice as
@@ -507,7 +508,18 @@ test.describe('the Eidos theme', () => {
                 galleys: [PDF],
                 usage: [{daysAgo: 40, fileViews: [3]}, {daysAgo: 10, fileViews: [2]}],
             }),
-            ojsApi.createSubmission({tag: `${tag}b`, context: tag, submitter: `${tag}au`, title: 'Storm Surges', submitted: true, published: true, issue: {volume: 1, number: 1, year: 2025}}),
+            // No galley, and the "JATS XML" file made available with
+            // publication (footnote s1; scenarios.md `jats`).
+            ojsApi.createSubmission({
+                tag: `${tag}b`,
+                context: tag,
+                submitter: `${tag}au`,
+                title: 'Storm Surges',
+                submitted: true,
+                published: true,
+                issue: {volume: 1, number: 1, year: 2025},
+                jats: {file: 'article.xml', makePublic: true},
+            }),
         ]);
         const site = new EidosSite(visitor, tag);
 
@@ -631,14 +643,23 @@ test.describe('the Eidos theme', () => {
         expect(visitor.url().replace(/[?#].*$/, '')).toBe(articleUrl);
 
         // "Cite" (Rule 29).
-        const cite = await site.openCite();
+        let cite = await site.openCite();
         const apa = await words(cite.locator('.csl-entry'));
         expect(apa).toContain('Tidal Patterns');
         await cite.getByRole('combobox', {name: 'More Citation Formats'}).selectOption({label: 'Vancouver'});
         await expect.poll(() => words(cite.locator('.csl-entry')), {timeout: T}).not.toBe(apa);
         await expect(cite.locator('.csl-entry')).toContainText('Tidal Patterns');
+        const vancouver = await words(cite.locator('.csl-entry'));
         await cite.getByRole('button', {name: 'Copy to clipboard'}).click();
         await expect(cite.getByRole('alert')).toHaveText(whole('Copied'));
+
+        // "How to Cite" closed and opened again: still on "Vancouver", with
+        // the same citation (Rule 29b).
+        await cite.getByRole('button', {name: 'Close'}).click();
+        await expect(cite).toBeHidden();
+        cite = await site.openCite();
+        await expect(cite.getByRole('combobox', {name: 'More Citation Formats'}).locator('option:checked')).toHaveText(whole('Vancouver'));
+        await expect.poll(() => words(cite.locator('.csl-entry')), {timeout: T}).toBe(vancouver);
         await cite.getByRole('button', {name: 'Close'}).click();
         await expect(cite).toBeHidden();
 
@@ -693,14 +714,31 @@ test.describe('the Eidos theme', () => {
         expect((await site.box(doi)).y, 'the DOI block after the column').toBeGreaterThan((await site.box(lastSide)).y);
         await visitor.setViewportSize({width: 1280, height: 720});
 
-        // Control: "Vol. 1 No. 1 (2025)" lists "Storm Surges", not "Tidal Patterns" (Rule 22).
+        // "Download" with a "JATS XML" file alone, in a full-width window
+        // again: "View Issue" of "Vol. 1 No. 1 (2025)" on "All Issues",
+        // then "Storm Surges" (Rule 29). The issues page one a page, in no
+        // fixed order (screen notes ccK3).
         await site.goto('/en/issue/archive');
-        const other = site.archiveItems.filter({has: visitor.locator('.issue-summary-vol', {hasText: whole('Vol. 1 No. 1')})});
-        if (!(await other.count())) await site.pageLink('Goto next page').click();
-        await site.archiveItems.first().locator('a.page-issues-item-link').click();
+        await expect(site.archiveItems).toHaveCount(1);
+        const viewIssue = site.archiveItems.getByRole('link', {name: 'Vol. 1 No. 1 (2025)'});
+        if (!(await viewIssue.count())) {
+            await site.pageLink('Goto next page').click();
+            await expect(site.archiveShowing).toHaveText(whole('Showing 2-2 of 2 issues of Coastal Studies.'));
+        }
+        await expect(viewIssue).toContainText('View Issue');
+        await viewIssue.click();
         await expect(site.issueToc.locator('.issue-toc-vol')).toHaveText(whole('Vol. 1 No. 1'));
-        await expect(site.summary('Storm Surges', site.issueToc)).toBeVisible();
+
+        // Control: that page lists "Storm Surges", not "Tidal Patterns" (Rule 22).
+        const storm = site.summary('Storm Surges', site.issueToc);
+        await expect(storm).toBeVisible();
         await expect(site.summary('Tidal Patterns', site.issueToc)).toHaveCount(0);
+
+        await storm.getByRole('link').first().click();
+        await expect(site.articleTitle).toHaveText(whole('Storm Surges'));
+        await expect(site.downloadControl).toHaveText(whole('Download'));
+        const downloads = await site.openDownloadList();
+        await expect(downloads).toHaveText([whole('JATS XML')]);
     });
 
     test('S5: issue and article display options', async ({asUser, ojsApi, visitor}, testInfo) => {
@@ -860,6 +898,15 @@ test.describe('the Eidos theme', () => {
         await expect(entries.filter({hasText: 'A first comment on tides.'})).toHaveCount(1);
         await expect(entries.filter({hasText: 'A second comment on tides.'})).toHaveCount(1);
         await expect(comments.getByRole('link', {name: 'Sign in to leave a comment', exact: true})).toBeVisible();
+
+        // Nothing to download, "Citation Style Language" off: "Share" beside
+        // the tabs, no "Download", no "Cite" (Rule 29; Settings bullet 26).
+        await expect(site.shareButton).toHaveText(whole('Share'));
+        await expect(site.sidebar.locator('.article-sidebar-top .article-sidebar-share-button')).toBeVisible();
+        await expect(site.downloadControl).toHaveCount(0);
+        await expect(site.sidebar.getByRole('link', {name: 'Download'})).toHaveCount(0);
+        await expect(site.citeButton).toHaveCount(0);
+        await expect(visitor.locator('button.article-sidebar-cite-button')).toHaveCount(0);
 
         // Signing in from "Comments": back on the tab (Rule 37).
         const noraContext = await browser.newContext({baseURL, storageState: {cookies: [], origins: []}, reducedMotion: 'reduce'});
