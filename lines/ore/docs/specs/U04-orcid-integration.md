@@ -1650,7 +1650,7 @@ console error; a denial carrying a token no contributor holds showed the
 generic "could not be verified" failure instead. ORCID's consent screen
 itself was not driven (orcid.org is unreachable through the dead-port
 `[proxy]`, and the placeholder client would be refused).
-Issue report: [pkp-e2e#737](https://github.com/pkp/e2e/issues/737) ([docs/issues/U04-A2-orcid-denied-page-raw-placeholder.md](../../../../docs/issues/U04-A2-orcid-denied-page-raw-placeholder.md)).
+Issue report: [pkp-e2e#737](https://github.com/pkp/e2e/issues/737) (closed with the fix on `main`; the report was deleted then).
 
 <a id="fn-a3"></a>
 **f-a3** — Note i: `AuthorizeUserData` case `register` only fills form
