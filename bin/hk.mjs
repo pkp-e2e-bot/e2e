@@ -90,20 +90,24 @@ function labelsOf(head) {
 const fromHeader = (l) => /^(severity|effort|crash|model): /.test(l)
     || ['regression', 'intention gap', 'defect', 'environment-specific', 'ojs', 'omp', 'ops', 'main', 'ore', '3.5', '3.4', '3.3', 'tracked upstream', 'from pkp-lib', 'not walked'].includes(l);
 
+// The line above every issue filed on pkp-e2e, for a visitor who lands on it (REPORT.md "As a GitHub issue").
+const NOTE = '> Written by an AI agent for PKP\'s e2e test campaign. To report a bug or comment, please use [pkp-lib](https://github.com/pkp/pkp-lib/issues).';
+
 function report(file) {
     const text = read(`docs/issues/${file}`);
     const head = text.split('\n## ')[0];
     const body = text.slice(text.indexOf('\n') + 1);
     const cut = body.search(/^## Evidence\b/m);
+    // A security report filed before the private tracker became the findings' workboard.
+    const repo = /^- \*\*Security\*\*/m.test(head) ? SEC : REPO;
     return {
         file, head,
         title: text.split('\n')[0].replace(/^# /, '').trim(),
-        // The body as `awk 'NR>1 && /^## Evidence/{exit} NR>1'` prints it.
-        body: cut < 0 ? body : body.slice(0, cut),
+        // The body as `awk 'NR>1 && /^## Evidence/{exit} NR>1'` prints it, under the note on pkp-e2e.
+        body: (repo === REPO ? `${NOTE}\n\n` : '') + (cut < 0 ? body : body.slice(0, cut)).replace(/^\n+/, ''),
         labels: labelsOf(head),
         upstream: bullet(head, 'Upstream').replace(/\s+/g, ' '),
-        // A security report filed before the private tracker became the findings' workboard.
-        repo: /^- \*\*Security\*\*/m.test(head) ? SEC : REPO,
+        repo,
     };
 }
 const reports = () => fs.readdirSync(path.join(root, 'docs/issues')).filter((f) => f.endsWith('.md')).sort().map(report);
@@ -326,7 +330,7 @@ function cmdFile() {
         say('labels', labels.join(', '));
         if (assign) say('assign', assign);
         if (refused) say('warning', `${refused} cannot be assigned on ${REPO} (not a collaborator): the issue is filed unassigned; tag them in the post and tell the maintainer in the summary`);
-        say('body', `${r.body.length} characters, the report from its header up to "## Evidence"`);
+        say('body', `${r.body.length} characters, the note and the report from its header up to "## Evidence"`);
         if (!post) { console.log(`\n${r.body}`); return; }
         const have = new Set(ghJson('label', 'list', '-R', REPO, '--limit', '1000', '--json', 'name').map((l) => l.name));
         for (const l of labels.filter((x) => !have.has(x))) gh('label', 'create', l, '-R', REPO);
@@ -351,7 +355,7 @@ function cmdFile() {
     if ((now.assignees || []).some((a) => a.login.toLowerCase() === assign.toLowerCase())) assign = '';
     const changes = [
         norm(now.title) !== norm(r.title) && `title -> ${r.title}`,
-        lf(now.body) !== lf(r.body) && 'body -> the report\'s, from its header up to "## Evidence"',
+        lf(now.body) !== lf(r.body) && 'body -> the note and the report, from its header up to "## Evidence"',
         d.add.length && `add labels ${d.add.join(', ')}`,
         d.remove.length && `remove labels ${d.remove.join(', ')}`,
         assign && `assign ${assign}`,

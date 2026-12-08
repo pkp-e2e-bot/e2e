@@ -476,6 +476,10 @@ fault never becomes an issue report: "The header" above.) The filing:
 - The body is the file below the title, header included, unchanged, up
   to the Evidence section, which stays in the file to keep the issue
   lean: `awk 'NR>1 && /^## Evidence/{exit} NR>1' <file>` prints it.
+  `hk file` puts one line above it, a note for a visitor who lands on
+  the issue: it says an AI agent wrote the report and that bugs and
+  comments go to pkp-lib. The wording is in `bin/hk.mjs`, never in a
+  report file.
   Every link in the body is a full address that works on GitHub: a pkp commit as its URL (`https://github.com/pkp/pkp-lib/commit/<sha>`),
   and pkp-e2e's own files as
   `https://github.com/pkp/e2e/blob/main/<path>` (the
