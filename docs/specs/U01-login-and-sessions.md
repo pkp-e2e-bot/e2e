@@ -502,7 +502,8 @@ and the tooling recipe are in the footnote. <sup>s</sup>
 2. **Sign out**
 
    Given: any signed-in user, on the Dashboard, the same account also
-   signed in in a second browser. <sup>s</sup>
+   signed in in a second browser; a Reader signed in in a third browser,
+   on the journal home page. <sup>s</sup>
 
    - **"Logout"**: open the top-right user menu (the initials button) and
      press "Logout": the browser returns to the Login page, signed out,
@@ -511,6 +512,11 @@ and the tooling recipe are in the footnote. <sup>s</sup>
    - **The second browser**: in the second browser, open the Dashboard:
      it shows, the account still signed in there; signing out ended only
      the first browser's session (Rule 6).
+   - **The public header's "Logout", a Reader**: in the third browser,
+     open the user menu under the Reader's username at the top right of
+     the public header and press "Logout": the browser returns to the
+     Login page, signed out, and "Username or Email" already holds the
+     Reader's email address; both menus sign out the same way (Rule 6).
    - **Control**: in the first browser, opening the Dashboard's address
      now shows the Login page, not the Dashboard.
 
@@ -891,9 +897,6 @@ Left out of the scenarios above, by reason:
     manager's next page still shows the Author's account and "Logout as"
     leads back to the manager's own (Rule 15a); for a sign-in that
     re-saves the Author's password, the guard owed once [A15](#a15) is fixed [incidental 2026-10-15]
-  - a Reader, signed in on the journal home page, pressing "Logout"
-    under the username at the top right of the public header: the Login
-    page, with the Reader's email address in "Username or Email" (Rule 6) [incidental 2026-12-07]
 - **Rarely met**:
   - a forced change ending the account's other sessions, and flagging alone leaving them signed in (Rule 11): it needs the Site Administrator's "Edit User" (Rule 11a) on an account already signed in elsewhere
 - **Nothing new to test**:
@@ -1809,7 +1812,10 @@ Login page being `index/login`; the browser restart is tooling: a fresh
 browser context that carries over only the signed-in context's cookies
 holding an expiry date, as a real restart does. Scenarios 2–3 any roster
 account / `editor.diana`; scenario 2's second browser is a second browser
-context signed in as the same account before "Logout" is pressed, and
+context signed in as the same account before "Logout" is pressed, its
+third a browser context signed in as `reader.rosa` (a Reader on all
+three seeded contexts) on the seeded journal's home page, whose header
+is the Default theme's in each app, and
 scenario 3's submission is a `POST scenarios/submission` on the seeded
 journal (OPS: a scratch server's, a throwaway `manager` of it signing
 in); its Dashboard address is the journal's `…/dashboard` (Rule 4 holds

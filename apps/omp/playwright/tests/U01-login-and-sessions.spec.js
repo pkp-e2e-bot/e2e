@@ -34,7 +34,8 @@
  * state: `signInAs`/`signOutAs`/`signOut` migrate or destroy the session
  * they run in, and a cached session shared with parallel tests must not be
  * the one destroyed. "A second browser" (S2, S4, S11, S12) is a second such
- * context, and S12's third browser a third;
+ * context, and S2's and S12's third browser a third (S2's signed in as
+ * the Reader `reader.rosa`, on the press home page);
  * S1's "browser restart" is a fresh context seeded with the signed-in
  * context's expiry-dated cookies (spec fn-s).
  */
@@ -655,6 +656,16 @@ test.describe('Login & sessions (U1)', () => {
         const page = await freshPage(EDITOR);
         // The same account signed in in a second browser (context).
         const secondBrowser = await freshPage(EDITOR);
+        // A Reader signed in in a third browser, on the press home page,
+        // the public header naming the Reader at its top right (the signed-in
+        // read the signed-out one below is measured against).
+        const thirdBrowser = await freshPage(READER);
+        await expect(thirdBrowser).toHaveURL(new RegExp(`/index\\.php/${PK}/en(/index)?$`));
+        await expect(thirdBrowser).toHaveTitle('Public Knowledge Press');
+        await expect(
+            publicUserMenu(thirdBrowser).getByRole('button', {name: new RegExp(`^${READER.username}`)})
+        ).toBeVisible();
+        await expect(publicUserMenu(thirdBrowser).getByRole('link', {name: 'Login', exact: true})).toHaveCount(0);
 
         // User menu (top-right initials) → Logout → back on the Login page.
         const nav = await openUserMenu(page);
@@ -676,6 +687,19 @@ test.describe('Login & sessions (U1)', () => {
             secondBrowser.getByRole('heading', {name: /Assigned to me/})
         ).toBeVisible({timeout: 20_000});
         await expect(secondBrowser.locator('form#login')).toHaveCount(0);
+
+        // The public header's "Logout", a Reader: the user menu under the
+        // Reader's username → "Logout" → the Login page, "Username or Email"
+        // holding the Reader's email although the sign-in used the username;
+        // both menus sign out the same way (Rule 6).
+        await logoutFromPublicMenu(thirdBrowser, READER.username);
+        await expect(thirdBrowser).toHaveURL(/\/login/);
+        await expect(thirdBrowser.getByLabel(/Username or Email/)).toHaveValue('reader.rosa@mail.test');
+        // Signed out: the press home page's header now offers "Login" and
+        // names no one (the username button read above is the control).
+        await thirdBrowser.goto(pressHomeUrl(PK));
+        await expect(publicUserMenu(thirdBrowser).getByRole('link', {name: 'Login', exact: true})).toBeVisible();
+        await expect(publicUserMenu(thirdBrowser)).not.toContainText(READER.username);
 
         // Control: a dashboard address now shows the Login page, not the
         // dashboard (not the bare "dashboard" address, unasserted).

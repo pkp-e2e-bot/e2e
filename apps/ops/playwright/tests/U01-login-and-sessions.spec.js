@@ -272,12 +272,21 @@ test.describe('login & sessions (U1) — OPS', () => {
 
     test('S2: sign out from the user menu', async ({browser, baseURL}) => {
         const username = 'author.alex';
+        const reader = 'reader.rosa';
         const mySubmissions = `/index.php/${SERVER}/dashboard/mySubmissions`;
         // Fresh sessions (signing out would kill a cached one for other
-        // tests): the same account in two browsers.
+        // tests): the same account in two browsers, and a Reader in a
+        // third, signed in on the server's Login page, which lands her on
+        // the server's home page (fn-s).
         const first = await freshLogin(browser, baseURL, username, {contextPath: SERVER});
         const second = await freshLogin(browser, baseURL, username, {contextPath: SERVER});
+        const third = await freshLogin(browser, baseURL, reader, {contextPath: SERVER});
         try {
+            const readerPage = third.page;
+            const readerMenu = new PublicUserMenu(readerPage);
+            await readerPage.waitForURL(new RegExp(`/${SERVER}(/en)?/index$`), {waitUntil: 'commit', timeout: 15_000});
+            await expect(readerMenu.userItem(reader)).toBeVisible();
+
             const {page} = first;
             const userMenu = new UserMenu(page);
             await expect(page).toHaveURL(/\/dashboard/);
@@ -301,6 +310,20 @@ test.describe('login & sessions (U1) — OPS', () => {
             await expect(secondMenu.button).toContainText(username);
             await expect(second.page.locator('form#login')).toHaveCount(0);
 
+            // The public header's "Logout", a Reader: in the third browser,
+            // the user menu under her username at the top right of the
+            // server's home page, then "Logout": the Login page, signed
+            // out, "Username or Email" holding her email address; both
+            // menus sign out the same way (Rule 6).
+            await readerMenu.logout(reader);
+            const readerLogin = new LoginPage(readerPage);
+            await readerLogin.expectForm();
+            await expect(readerLogin.usernameInput).toHaveValue(getEmail(reader));
+            // Signed out: the header offers "Login" (the positive control,
+            // read on the same header) and no longer her username.
+            await expect(readerMenu.root.getByRole('link', {name: 'Login', exact: true})).toBeVisible();
+            await expect(readerMenu.userItem(reader)).toHaveCount(0);
+
             // Control: a dashboard address now shows the Login page, not the
             // dashboard.
             await page.goto(mySubmissions);
@@ -310,6 +333,7 @@ test.describe('login & sessions (U1) — OPS', () => {
         } finally {
             await first.context.close();
             await second.context.close();
+            await third.context.close();
         }
     });
 

@@ -11,7 +11,7 @@
  * Deliberately NOT covered (register IDs from the spec's Findings register —
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap): A1 🐞,
  * A2 🐞, A4 🐞, A5 ❓, A9 ❓, A10 🐞, A11 🐞,
- * A15 🐞, A16 🐞, A17 🐞. The spec's Coverage section records
+ * A15 🐞, A16 🐞, A17 🐞, A18 🐞, A19 🐞. The spec's Coverage section records
  * everything else left out.
  *
  * Session hygiene: every sign-in, sign-out, forced-change and impersonation
@@ -255,9 +255,11 @@ test.describe('login & sessions', () => {
 
     test('S2: sign out', async ({browser, baseURL}) => {
         // Fresh sessions (signing out would kill a cached one for other
-        // tests): the same account in two browsers.
+        // tests): the same account in two browsers, and a Reader in a
+        // third, signed in on the journal's Login page.
         const first = await freshLogin(browser, baseURL, 'editor.diana');
         const second = await freshLogin(browser, baseURL, 'editor.diana');
+        const third = await freshLogin(browser, baseURL, 'reader.rosa', {contextPath: JOURNAL});
         try {
             const {page} = first;
             const userMenu = new UserMenu(page);
@@ -281,6 +283,24 @@ test.describe('login & sessions', () => {
             await expect(secondMenu.button).toContainText('editor.diana');
             await expect(second.page.locator('form#login')).toHaveCount(0);
 
+            // The public header's "Logout", a Reader: the third browser is
+            // on the journal home page, the Reader's username at the top
+            // right; its menu's "Logout" lands on the Login page, signed
+            // out, the Reader's email prefilled: the same way as the
+            // editorial menu's (Rule 6).
+            const readerMenu = new SiteUserMenu(third.page);
+            const readerLogin = new LoginPage(third.page);
+            await third.page.waitForURL(/\/publicknowledge\/en\/index$/, {waitUntil: 'commit', timeout: 15_000});
+            await expect(readerMenu.toggle('reader.rosa')).toBeVisible();
+            await readerMenu.logout('reader.rosa');
+            expect(new URL(third.page.url()).pathname).toMatch(/\/publicknowledge\/en\/login$/);
+            await readerLogin.expectForm();
+            await expect(readerLogin.usernameInput).toHaveValue('reader.rosa@mail.test');
+            // Signed out: the same header now offers "Login" (the positive
+            // control) and no longer the Reader's username.
+            await expect(readerMenu.root.getByRole('link', {name: 'Login', exact: true})).toBeVisible();
+            await expect(readerMenu.toggle('reader.rosa')).toHaveCount(0);
+
             // Control: in the first browser a dashboard address now shows
             // the Login page, not the dashboard.
             await page.goto(EDITORIAL);
@@ -289,6 +309,7 @@ test.describe('login & sessions', () => {
         } finally {
             await first.context.close();
             await second.context.close();
+            await third.context.close();
         }
     });
 
