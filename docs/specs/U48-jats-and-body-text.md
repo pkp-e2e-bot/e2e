@@ -255,8 +255,10 @@ Nothing on either page is required, and neither page has a form-level
     placed in the text; then pressing it, with the mouse or from the
     keyboard, inserts an in-text citation to that reference at the
     cursor. Dragging a reference into the text does the same where it is
-    dropped. A citation shows what the style gives it, "[1]" in IEEE,
-    numbered in the order of first citation and renumbered on every
+    dropped. When a paragraph ends in a citation and End or Ctrl+End has
+    put the cursor at its end, "Cite" inserts nothing and no message
+    shows ⚠ [A28](#a28). A citation shows what the style gives it, "[1]"
+    in IEEE, numbered in the order of first citation and renumbered on every
     change to the text, undo included. A reference without structured
     data is listed as it was entered, with "No structured data, so the
     citation style cannot format this reference.". The references cited
@@ -981,6 +983,8 @@ Left out of the scenarios above, by reason:
     Rule 24b)
   - A26 (a Body Text too large for the server failing on "Save";
     Rule 15)
+  - A28 ("Cite" inserting nothing after End in a paragraph that ends in
+    a citation; Rule 17; scenario 11 cites after plain text only)
 - **No seed**:
   - an author-date style's citations ("(Beta, 2021)") and a formatted
     "Cited" group (Rule 17a): no seed gives a reference structured data
@@ -1039,6 +1043,7 @@ entry notes otherwise; the team settles them on spec review.
 | [A23](#a23) | Exports of one version's Body Text sent at the same moment each make a galley, so the version gets duplicate "HTML" or "PDF" galleys | 🐞 | low | — |
 | [A24](#a24) | The Body Text's HTML export stops with an error when run outside a web request; the PDF export works | 🐞 | low | — |
 | [A26](#a26) | A Body Text too large for the server fails on "Save" with "The POST data is too large.", and the text is not saved | 🐞 | medium · crash: server | issues (claude), 2026-11-13 — re-verified |
+| [A28](#a28) | On "Body Text", "Cite" pressed after End at the end of a paragraph that ends in a citation inserts nothing, and no message shows | 🐞 | minor | — |
 | [A3](#a3) | A published version's Body Text stays editable | ❓ | minor | — |
 | [A4](#a4) | A new version starts with an empty Body Text, though its JATS file and media are copied | ❓ | user-visible | — |
 | [A5](#a5) | The saved Body Text reaches readers and the JATS XML only through "Export" | ❓ | user-visible | — |
@@ -1334,6 +1339,17 @@ way, and no galley is added. The same fault shows for uploads over the
 server's limit elsewhere (*Custom pages & blocks* [A18](U09-custom-pages-and-blocks.md#a18)).
 Basis: probe, 2026-11-13. <sup>f-a26</sup>
 
+<a id="a28"></a>
+**A28 — "Cite" inserts nothing after End in a paragraph that ends in a citation** · 🐞 · minor.
+A paragraph on "Body Text" reads "First sentence.[1]". The person
+writing clicks in the text, presses End (or Ctrl+End) to put the cursor
+at the paragraph's end and presses "Cite" beside another reference,
+expecting "First sentence.[1][2]". The text stays "First sentence.[1]",
+the reference stays under "Not cited yet", and no message says the press
+failed. "Cite" pressed right after the first citation, without moving
+the cursor, inserts the second one.
+Basis: probe, 2026-12-08. <sup>f-a28</sup>
+
 ### Retired
 
 <a id="a27"></a>
@@ -1614,6 +1630,9 @@ ci-triage "Open regressions". Issue report: [pkp-e2e#1165](https://github.com/pk
 
 <a id="fn-f-a26"></a>
 **f-a26** — Rule 15. Live-probed 2026-11-11, OJS, two runs, `dbarnes` on submission 9: 901 paragraphs (about 9 MB) pasted with the clipboard, "Save": the page's `POST …/api/v1/submissions/9/publications/10/bodyText` (`X-Http-Method-Override: PUT`, multipart, 9,092,967 bytes, its `bodyText` part present) answered 500, the window read "Error" / "The POST data is too large." / "OK", the badge stayed, and the reload showed an empty editor. Server log: "PHP Warning: POST Content-Length of 9092967 bytes exceeds the limit of 8388608 bytes" and `Illuminate\Http\Exceptions\PostTooLargeException` "The POST data is too large." (PHP's `post_max_size`, 8M on the test installs). Probe: d33. Re-walked 2026-11-13 on OJS `main` `3c99722dc8` (lib/pkp `ad75b174f0`) on the default dataset, "Save" and "Export to HTML" both 500. Issue report: [pkp-e2e#373](https://github.com/pkp/e2e/issues/373) ([docs/issues/U09-A18-picture-over-request-limit-server-error.md](../issues/U09-A18-picture-over-request-limit-server-error.md)).
+
+<a id="fn-f-a28"></a>
+**f-a28** — Rule 17. Live-probed 2026-12-08, OJS `baf7bfcec1` (lib/pkp `33a47e07db`, ui-library `45fea10b`, `@sciflow/*` 0.1.1), `manager.maya` on scratch submissions in Production listing "Alpha, A. (2020). First reference." and "Beta, B. (2021). Second reference.", typed at 60 ms a key, two runs: "First sentence." and "Cite" on Beta gave "First sentence.[1]"; a click in the text and End (one run) or Ctrl+End (the other) left the DOM caret in the citation's `CITE` text node at offset 3; "Cite" on Alpha then left "First sentence.[1]", one citation "[1]", the groups "Cited (1)" and "Not cited yet (1)". Control: with the caret left where the first "Cite" put it (after the citation, in the paragraph) "Cite" on Alpha gave "First sentence.[1][2]" and "Cited (2)". No page error; the one console warning, "TextSelection endpoint not pointing into a node with inline content (doc)", shows on every opening (note f-a14). Mechanism: the SciFlow citation node is `content: 'inline*'` with an editable `contentDOM` (`@sciflow/schema-prosemirror`, the citation node view of `@sciflow/editor-core`), so ProseMirror maps the caret End leaves inside the citation; `runInsertCitation()` (`@sciflow/editor-core` `features/citation/command.js`) nests the new citation there with `replaceSelectionWith()`; ui-library `useCitationStyle.js`'s label correction, appended to the same transaction, stops descending at a citation and replaces the outer citation's whole content with its label, which deletes the nested one. Found diagnosing a flaky run of scenario 11, where the editor put a moved caret back and the first citation landed at the paragraph's end.
 
 <a id="fn-d36"></a>
 **d36** — Settings bullet 1. Read and live-probed 2026-12-07 on the OJS dataset fleet at ojs `baf7bfcec1`, jatsTemplate `d6ff313256`, with `shared/playwright/checks/sync/pkp-lib-13926/drive.sh` (a production-ready file added to article 1, "JATS Metadata Format" on): the record's `production-ready-file-url` is `…/jatsTemplate/download/publicknowledge?submissionFileId=47&fileId=1&submissionId=1&stageId=5`, served by `JatsTemplateDownloadHandler` (registered on `LoadHandler`), which reads only `Authorization: Bearer` and admits `ROLE_ID_MANAGER` and `ROLE_ID_SUBSCRIPTION_MANAGER`; `rvaca` (Journal manager), `dbarnes` (Journal editor), `admin` and `rsharif` (given the Subscription Manager role) get the file (200, `application/pdf`), a signed-out request and `?apiToken=` get 404.
