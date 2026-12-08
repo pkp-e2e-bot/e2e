@@ -1,10 +1,10 @@
-// PR review check, round 2 — pkp/pkp-lib#13993 "[Submission wizard] Extensibility improvements":
+// PR review check, rounds 2 and 3 — pkp/pkp-lib#13993 "[Submission wizard] Extensibility improvements":
 // every example of jardakotesovec/backendUiExample#6 (44fffdd701, one folder per example), on main
 // (pkp-lib#13994 + ui-library#1080 on the apps' pointers) and on stable-3_5_0 (pkp-lib#14000).
 //
 // The plugin is copied into checkouts/<app>/plugins/generic/backendUiExample before the reset (the
-// install registers it), and a throwaway probe plugin, plugins/generic/probeSectionError (kept in
-// .reports/pr-review-13993/, never shipped), adds a Submission::validateSubmit error under the key
+// install registers it), and a throwaway probe plugin, plugins/generic/probeSectionError (kept
+// beside this file, never shipped), adds a Submission::validateSubmit error under the key
 // "buiCustom" for a submission whose title starts with PROBE: what the wizard shows for an error of a
 // plugin's own section, as submissionWizardNewSection's README suggests. Both are enabled here on a
 // scratch context (en + fr_CA) through Website › Plugins.
@@ -12,7 +12,7 @@
 //   PROBE_FEATURE=pr13993 PROBE_AGENT=r2 node bin/probe.js all shared/playwright/checks/sync/pkp-lib-13993/examples.js
 //   PKP_E2E_LINE=stable-3_5_0 PROBE_FEATURE=pr13993 PROBE_AGENT=r2-35 node bin/probe.js all …
 //
-// Legs (LEGS=a,b narrows): settings basics workflow author wizard api ithenticate probe
+// Legs (LEGS=a,b narrows): settings basics workflow author wizard api ithenticate probe section fallthrough
 // Facts go to result files under .reports/<feature>/<agent>/; no assertions.
 //
 // Read 2026-12-08 (round 2): every example works on OJS main and 3.5; the probe's "buiCustom" error is
@@ -21,6 +21,10 @@
 // Statement in the review step. OMP/OPS (outside the scope): componentBasics' /api/v1/issues fetch opens
 // an error dialog on Settings › Website; OPS has no Submission stage or Submission Files list. On 3.5
 // the submitting author needs the seeder fix of 2026-12-08 (its user group) for the contributor Save.
+// Read 2026-12-08 (round 3, backendUiExample#6 f838556a97, #13994 50fd8ae23f, #14000 6ca6f0c4b7):
+// "section" — the custom section's error shows in its review block and under its checkbox in Upload
+// Files, ticking saves it and the submit completes, on main and 3.5; "fallthrough" — the probe's
+// PkpNotification section (no `errors` prop) renders with errors="[object Object]" on its root div.
 const {forEachApp, launch, signIn, idle, screen, shot, record, tag, sql, apiAs, serverLog} = require('../../../probe');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -380,6 +384,69 @@ forEachApp(async (app) => {
             await shot(page, 'probe-files-step');
             await openWizardStep(page, app, t, probeDraft.submissionId, 'review');
             await shot(page, 'probe-review');
+        }, con);
+
+        // Round 3: submissionWizardNewSection's own required confirmation, its error through the `errors` prop
+        await leg(facts, 'section', async (o) => {
+            const secDraft = await app.api.createSubmission({tag: `${t}c`, context: t, submitter: `${t}au`, title: `Section ${t}`, abstract: 'An abstract.', submitted: false, ...(files.length ? {files} : {})});
+            o.id = secDraft.submissionId;
+            await page.goto(app.url(`/index.php/${t}/en/submission?id=${secDraft.submissionId}`));
+            await idle(page);
+            // everything else the plugin requires, filled in through the API
+            o.fillStatement = (await apiAs(page, 'PUT', `submissions/${secDraft.submissionId}/publications/${secDraft.publicationId}`, {customStatement: {en: 'A statement.'}})).status();
+            for (const aid of sql(app, `select author_id from authors where publication_id=${secDraft.publicationId}`).split('\n').filter(Boolean)) {
+                o.fillBio = (await apiAs(page, 'PUT', `submissions/${secDraft.submissionId}/publications/${secDraft.publicationId}/contributors/${aid}`, {biography: {en: 'A bio.'}})).status();
+            }
+            const block = () => page.locator('.review-container').first().innerText().then(fold).catch(() => null);
+            await openWizardStep(page, app, t, secDraft.submissionId, 'review');
+            await sleep(1500);
+            const rv = fold((await screen(page)).text.main);
+            o.reviewBefore = {block: await block(), topWarning: /There are one or more problems/.test(rv), submitDisabled: await page.getByRole('button', {name: 'Submit', exact: true}).isDisabled().catch(() => 'none')};
+            await shot(page, 'section-review-before');
+            // back to Upload Files through the step list, as an author would (the page keeps the errors)
+            await page.getByRole('button', {name: /Upload Files/}).first().click();
+            await sleep(1500);
+            const sec = page.locator('main .container').filter({hasText: 'I confirm what this section asks for.'}).first();
+            o.filesStepAfterReview = fold(await sec.innerText().catch(() => 'no section'));
+            await shot(page, 'section-files-error');
+            const put = page.waitForResponse((r) => new RegExp(`/submissions/${secDraft.submissionId}$`).test(r.url().split('?')[0]) && r.request().method() === 'PUT', {timeout: 10000}).catch(() => null);
+            await sec.getByRole('checkbox').check();
+            const r = await put;
+            o.tickSave = r ? `${r.status()} ${fold(await r.text()).slice(0, 120)}` : 'no request';
+            await sleep(800);
+            o.filesStepAfterTick = fold(await sec.innerText().catch(() => 'no section'));
+            o.stored = sql(app, `select setting_value from submission_settings where submission_id=${secDraft.submissionId} and setting_name='customConfirmation'`);
+            // a reload: the box comes back ticked from the stored value
+            await openWizardStep(page, app, t, secDraft.submissionId, 'files');
+            o.tickedAfterReload = await page.locator('main .container').filter({hasText: 'I confirm what this section asks for.'}).first().getByRole('checkbox').isChecked().catch(() => 'none');
+            await openWizardStep(page, app, t, secDraft.submissionId, 'review');
+            await sleep(1500);
+            const rv2 = fold((await screen(page)).text.main);
+            o.reviewAfter = {block: await block(), topWarning: /There are one or more problems/.test(rv2)};
+            await shot(page, 'section-review-after');
+            const submit = page.getByRole('button', {name: 'Submit', exact: true});
+            o.submitDisabledAfter = await submit.isDisabled().catch(() => 'none');
+            if (o.submitDisabledAfter === false) {
+                await submit.click();
+                await sleep(1000);
+                const confirm = page.getByRole('dialog').last();
+                for (const box of await confirm.getByRole('checkbox').all()) await box.check().catch(() => {});
+                await confirm.getByRole('button', {name: 'Submit', exact: true}).click().catch(() => {});
+                await idle(page);
+                await sleep(2500);
+                o.submitted = sql(app, `select coalesce(to_char(date_submitted, 'YYYY'), 'not submitted') from submissions where submission_id=${secDraft.submissionId}`);
+            }
+            // The editor's workflow after the submit: what the stored prop does there (nothing expected)
+        }, con);
+
+        // Round 3: a plugin section whose component does not declare `errors` (PkpNotification, probe plugin)
+        await leg(facts, 'fallthrough', async (o) => {
+            await openWizardStep(page, app, t, probeDraft.submissionId, 'files');
+            await sleep(1000);
+            o.attrs = await page.evaluate(() => ({
+                withErrorsAttr: [...document.querySelectorAll('[errors]')].map((e) => `${e.tagName.toLowerCase()}.${e.className} errors=${e.getAttribute('errors').slice(0, 40)}`),
+            }));
+            await shot(page, 'fallthrough-files');
         }, con);
 
         // managerNewColumn's endpoint: who gets an answer, for which files
