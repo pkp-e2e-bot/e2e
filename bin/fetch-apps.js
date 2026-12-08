@@ -47,7 +47,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const {execFileSync, spawnSync} = require('child_process');
-const {APPS, DB_SERVERS, DB_USER, REPO_ROOT, RUNTIMES_DIR, resolveLine, resolveSlot, dbName, configuredApps} = require('./apps.js');
+const {APPS, DB_SERVERS, DB_USER, SEARCH_USER, SEARCH_PASSWORD, REPO_ROOT, RUNTIMES_DIR, resolveLine, resolveSlot, dbName, configuredApps} = require('./apps.js');
 
 const FORK_OWNER = 'jardakotesovec';
 const UPSTREAM_OWNER = 'pkp';
@@ -309,6 +309,12 @@ function fetchApp(name) {
         }
     }
 
+    // A line whose app searches through a search server (LINES `search`).
+    const search = line && line.search ? DB_SERVERS[line.search] : null;
+    if (search) {
+        run(REPO_ROOT, 'node', ['bin/db-server.js', 'start', line.search]);
+    }
+
     const configFile = path.join(dir, 'config.test.inc.php');
     if (!fs.existsSync(configFile)) {
         const generated = spawnSync('node', [
@@ -324,6 +330,8 @@ function fetchApp(name) {
                 TEST_DB_USERNAME: dbUser,
                 TEST_DB_PASSWORD: server ? DB_USER : process.env.TEST_DB_PASSWORD || dbUser,
                 ...(server ? {TEST_DB_DRIVER: 'mysqli', TEST_DB_PORT: String(server.port)} : {}),
+                ...(search ? {TEST_SEARCH_DRIVER: line.search, TEST_SEARCH_HOST: `https://127.0.0.1:${search.port}`,
+                    TEST_SEARCH_USERNAME: SEARCH_USER, TEST_SEARCH_PASSWORD: SEARCH_PASSWORD, TEST_SEARCH_INDEX: db} : {}),
                 TEST_FILES_DIR: filesDir,
                 ...(line && line.locales ? {TEST_LOCALES: line.locales} : {}),
             },

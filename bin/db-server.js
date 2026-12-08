@@ -23,7 +23,7 @@
  * engine is needed. Statements always go over TCP, through PHP's mysqli.
  */
 const {spawnSync} = require('child_process');
-const {DB_SERVERS, DB_USER} = require('./apps.js');
+const {DB_SERVERS, DB_USER, SEARCH_USER, SEARCH_PASSWORD} = require('./apps.js');
 
 const ROOT_PASSWORD = 'root';
 
@@ -82,7 +82,49 @@ function state(s) {
     return out.status === 0 ? out.stdout.trim() : 'absent';
 }
 
+/** The search server's answer to its root address (its version JSON), over its self-signed TLS. */
+function searchPing(s) {
+    return sh('curl', ['-sk', '--max-time', '5', '-u', `${SEARCH_USER}:${SEARCH_PASSWORD}`, `https://127.0.0.1:${s.port}`], {quiet: true});
+}
+
+/** The arguments that create the search server's container (the VM's unit was made from the same, harness.md "The ORE site"). */
+function searchCreateArgs(s) {
+    return ['-p', `127.0.0.1:${s.port}:9200`, '-e', 'discovery.type=single-node', '-e', `OPENSEARCH_INITIAL_ADMIN_PASSWORD=${SEARCH_PASSWORD}`,
+        // Half a gigabyte of heap holds a test install's few documents.
+        '-e', 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m', s.image];
+}
+
+function startSearch(s) {
+    const now = state(s);
+    if (s.unit) {
+        if (now !== 'running' && sh('systemctl', ['start', s.unit]).status !== 0) process.exit(1);
+    } else if (now === 'absent') {
+        console.log(`db-server: creating ${s.container} (${s.image}) on 127.0.0.1:${s.port}`);
+        if (sh(engine(), ['run', '-d', '--name', s.container, ...searchCreateArgs(s)]).status !== 0) process.exit(1);
+    } else if (now !== 'running') {
+        if (sh(engine(), ['start', s.container]).status !== 0) process.exit(1);
+    }
+    const deadline = Date.now() + 180000;
+    for (;;) {
+        const ping = searchPing(s);
+        const version = ping.status === 0 && /"number"\s*:\s*"([^"]+)"/.exec(ping.stdout || '');
+        if (version) {
+            console.log(`db-server: ${s.name} ${version[1]} answers on https://127.0.0.1:${s.port} (user ${SEARCH_USER})`);
+            return;
+        }
+        if (Date.now() > deadline) {
+            const log = s.unit ? `journalctl -u ${s.unit} has its log` : sh(engine(), ['logs', '--tail', '30', s.container], {quiet: true}).stdout;
+            console.error(`db-server: ${s.container} did not answer within three minutes\n${log}`);
+            process.exit(1);
+        }
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000);
+    }
+}
+
 function start(s) {
+    if (s.search) {
+        return startSearch(s);
+    }
     const now = state(s);
     if (s.unit) {
         if (now !== 'running' && sh('systemctl', ['start', s.unit]).status !== 0) process.exit(1);
@@ -132,7 +174,7 @@ if (cmd === 'start' && name) {
     for (const s of name ? [server(name)] : Object.keys(DB_SERVERS).map(server)) {
         if (state(s) !== 'running') continue;
         // The apps connect as DB_USER and keep their connection (persistent = On).
-        const held = Number((sql(s, `SELECT COUNT(*) FROM information_schema.processlist WHERE user = '${DB_USER}'`).stdout || '0').trim()) || 0;
+        const held = s.search ? 0 : Number((sql(s, `SELECT COUNT(*) FROM information_schema.processlist WHERE user = '${DB_USER}'`).stdout || '0').trim()) || 0;
         if (held && !force) {
             console.error(`db-server: ${s.container} left running: ${held} app connection(s) open (this slot's servers, or another slot's); stop them first, or --force`);
             refused = true;
@@ -147,7 +189,10 @@ if (cmd === 'start' && name) {
     if (refused) process.exit(1);
 } else if (cmd === 'status') {
     for (const s of Object.keys(DB_SERVERS).map(server)) console.log(`${s.name}: ${state(s)} (127.0.0.1:${s.port}, ${s.image})`);
-} else if (cmd === 'sql' && name && rest[0]) {
+} else if (cmd === 'create-args' && name && server(name).search) {
+    // What made the container behind the VM's unit: `podman create --name <container> $(npm run -s db -- create-args opensearch)`.
+    console.log(searchCreateArgs(server(name)).map((a) => (/\s/.test(a) ? `'${a}'` : a)).join(' '));
+} else if (cmd === 'sql' && name && rest[0] && !server(name).search) {
     const out = sql(server(name), rest[0], rest[1]);
     process.stdout.write(out.stdout || '');
     if (out.status !== 0) {
@@ -155,6 +200,6 @@ if (cmd === 'start' && name) {
         process.exit(1);
     }
 } else {
-    console.error('usage: npm run db -- start <mysql|mariadb> | stop [mysql|mariadb] [--force] | status | sql <mysql|mariadb> "<statement>" [database]');
+    console.error('usage: npm run db -- start <mysql|mariadb|opensearch> | stop [<server>] [--force] | status | sql <mysql|mariadb> "<statement>" [database]');
     process.exit(1);
 }

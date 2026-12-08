@@ -51,7 +51,9 @@ const LINES = {
     // the checkout by the private repo's ore-site/setup.js. `folder` names
     // the lines/ folder whose seeding code and setup it uses (`ore`'s: the
     // same branch). Ports above the plugin sandbox's 19000 (slot 0: 23000).
-    'ore-site': {branch: 'ore', portShift: 15000, dbSuffix: '_ores', overlays: 'main', dataset: 'main', db: 'mysql', folder: 'ore'},
+    // `search` names the search server the app's `[search]` section points at
+    // (ORE searches through OpenSearch; every other line uses the database).
+    'ore-site': {branch: 'ore', portShift: 15000, dbSuffix: '_ores', overlays: 'main', dataset: 'main', db: 'mysql', folder: 'ore', search: 'opensearch'},
     'stable-3_4_0': {branch: 'stable-3_4_0', portShift: 2000, dbSuffix: '_3_4', overlays: 'install', php: '8.2', node: '16.20.2'},
     // 3.3 names its locales en_US-style (3.4 moved to `en`).
     'stable-3_3_0': {branch: 'stable-3_3_0', portShift: 3000, dbSuffix: '_3_3', overlays: 'install', php: '8.2', node: '12.22.12', locales: 'en_US,fr_CA'},
@@ -68,8 +70,15 @@ const LINES = {
 const DB_SERVERS = {
     mysql: {image: 'docker.io/library/mysql:8.0', port: 3308, container: 'pkp-e2e-mysql'},
     mariadb: {image: 'docker.io/library/mariadb:10.11', port: 3309, container: 'pkp-e2e-mariadb'},
+    // Not a database: the search server of a line that names one (LINES
+    // `search`), started and stopped by the same commands. Its index is named
+    // like the line's database, so the slots share one server.
+    opensearch: {image: 'docker.io/opensearchproject/opensearch:2', port: 3310, container: 'pkp-e2e-opensearch', search: true},
 };
 const DB_USER = 'pkp';
+// The search server's only account. The image refuses a weak password.
+const SEARCH_USER = 'admin';
+const SEARCH_PASSWORD = 'e2e-Zq7wLm4xTn9!';
 const RUNTIMES_DIR = path.join(REPO_ROOT, 'checkouts', 'runtimes');
 
 // Parallel slots (harness.md "Slots"): slot n shifts every port (clear of the
@@ -257,4 +266,4 @@ function configuredApps() {
     return Object.keys(APPS).filter((name) => !!process.env[`${name.toUpperCase()}_ROOT`]);
 }
 
-module.exports = {APPS, LINES, DB_SERVERS, DB_USER, REPO_ROOT, RUNTIMES_DIR, SLOT_PORT_STEP, slotPortShift, resolveApp, resolveLine, resolveSlot, lineFolder, dbName, configuredApps};
+module.exports = {APPS, LINES, DB_SERVERS, DB_USER, SEARCH_USER, SEARCH_PASSWORD, REPO_ROOT, RUNTIMES_DIR, SLOT_PORT_STEP, slotPortShift, resolveApp, resolveLine, resolveSlot, lineFolder, dbName, configuredApps};

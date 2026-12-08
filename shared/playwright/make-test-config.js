@@ -23,6 +23,9 @@
  *                         (default `public`, the template's own value)
  *   TEST_LOCALES          installed_locales (default en,fr_CA)
  *   TEST_SMTP_PORT        Mailpit's SMTP port (default 1025; a slot's own, harness.md "Slots")
+ *   TEST_SEARCH_DRIVER    `opensearch` for a line that searches through one (default: the
+ *                         template's database search), with TEST_SEARCH_HOST (its URL),
+ *                         TEST_SEARCH_USERNAME / TEST_SEARCH_PASSWORD and TEST_SEARCH_INDEX
  *   TEST_APP_KEY          app key (default: random per invocation)
  */
 const fs = require('fs');
@@ -97,6 +100,16 @@ const PATCHES = {
         smtp_server: '127.0.0.1',
         smtp_port: process.env.TEST_SMTP_PORT || '1025', // Mailpit
     },
+    // The server is a local container with a self-signed certificate; the
+    // search client connects to it directly, not through [proxy].
+    ...(process.env.TEST_SEARCH_DRIVER ? {search: {
+        driver: process.env.TEST_SEARCH_DRIVER,
+        search_index_name: `"${process.env.TEST_SEARCH_INDEX}"`,
+        opensearch_hosts: `"[\\"${process.env.TEST_SEARCH_HOST}\\"]"`,
+        opensearch_username: `"${process.env.TEST_SEARCH_USERNAME}"`,
+        opensearch_password: `"${process.env.TEST_SEARCH_PASSWORD}"`,
+        opensearch_ssl_verification: 'Off',
+    }} : {}),
     oai: {
         repository_id: `"${dbName.replace(/_/g, '-')}.localhost"`,
     },

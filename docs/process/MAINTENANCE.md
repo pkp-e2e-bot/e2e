@@ -1055,10 +1055,10 @@ The daily step, after `main` and the stable line (upstream session step
    `../pkp-e2e-sec/ore-site/notes/`. A theme template that misses a
    fix the port made to the core template it replaces is told the
    same way, as a note for whoever ported it. The day's summary says
-   "ORE site: n of m commits read, " and what they showed. The MySQL
-   server and the line's probe server are stopped when the step ends
+   "ORE site: n of m commits read, " and what they showed. The line's
+   probe server, MySQL and OpenSearch are stopped when the step ends
    (`PKP_E2E_LINE=ore-site npm run probe-servers -- --stop`, then
-   `npm run db -- stop`).
+   `npm run db -- stop`, which stops the search server too).
 
 **Findings on `ore`.** Bugs are pursued on `main`. A regression `main`
 shows too is `main`'s finding and takes the usual path, its report

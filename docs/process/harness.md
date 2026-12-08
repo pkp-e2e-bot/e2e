@@ -153,7 +153,8 @@ line exists.
 
 **The ORE site** (`ore-site`) is `ore` a second time, set up the way
 the ORE project runs it: on MySQL ("Other databases and PHP versions":
-the same container, started and stopped the same way), with the site's
+the same container, started and stopped the same way), searching
+through OpenSearch (below), with the site's
 own theme and plugins laid over the checkout and a journal configured
 like ORE's beside the campaign's `publicknowledge`. It exists so a
 change to `ore` can be read and walked where ORE's readers and editors
@@ -171,8 +172,23 @@ node ../pkp-e2e-sec/ore-site/setup.js                  # theme and plugins at th
 PKP_E2E_LINE=ore-site PROBE_FEATURE=ore-site PROBE_AGENT=<id> node bin/probe.js ojs <script>   # a walk; the journal's path is `ore`
 ```
 
-`setup.js` resets the line's database each time, so it is also the
-reset. It clones the theme with the bot's second GitHub login ("The
+**OpenSearch** is the line's search engine (`search` in LINES;
+`[search] driver = opensearch` in its test config, the index named
+like the line's database, so the slots share one server). The server
+is one more container of `bin/db-server.js`, OpenSearch 2 on
+127.0.0.1:3310 with half a gigabyte of heap:
+`npm run db -- start opensearch`, `stop` and `status` as for the
+databases, and like them it runs only while the line is in use. On the
+VM it is the system service `pkp-e2e-opensearch`, which user e2e may
+start and stop; the container behind it was created once with
+`podman create --name pkp-e2e-opensearch` and the arguments
+`npm run -s db -- create-args opensearch` prints. The search client
+connects to it directly, not through the dead `[proxy]`. Queued jobs
+put a published article into the index; `php tools/rebuildSearchIndex.php`
+in the checkout builds it whole, which `setup.js` does.
+
+`setup.js` starts both servers, resets the line's database and search
+index each time, so it is also the reset. It clones the theme with the bot's second GitHub login ("The
 bot's GitHub logins"). The line's ports sit above the plugin
 sandbox's (slot 0: 23000, the probe server 23050).
 
