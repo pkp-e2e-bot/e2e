@@ -1,0 +1,235 @@
+--- a/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php
++++ b/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php
+@@ -102,52 +102,96 @@
+         $submissionFile = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION_FILE);
+         $fileIdToCancel = $request->getUserVar('fileId') ? (int)$request->getUserVar('fileId') : null;
+ 
+-        // Revisions are ordered newest first
+-        $revisions = Repo::submissionFile()->getRevisions($submissionFile->getId())->values();
++        // The file ids of every revision, ordered newest first
++        $chain = Repo::submissionFile()->getRevisions($submissionFile->getId())
++            ->pluck('fileId')
++            ->map(fn ($fileId): int => (int) $fileId)
++            ->values();
+ 
+-        // Only the revision the submission file currently points at may be cancelled
++        // Only the revision the submission file currently points at may be cancelled. It stops
++        // pointing at it once another wizard run cancels an upload made on top of this one.
+         if (!$fileIdToCancel
+             || (int) $submissionFile->getData('fileId') !== $fileIdToCancel
+-            || (int) $revisions->first()?->fileId !== $fileIdToCancel
++            || $chain->first() !== $fileIdToCancel
+         ) {
+-            return new JSONMessage(false);
++            return new JSONMessage(false, __('common.unknownError'));
+         }
+ 
+-        // A previous revision exists only when the cancelled upload replaced an existing file;
+-        // a first upload has nothing to restore.
+-        if ($previousRevision = $revisions->get(1)) {
+-            // Recorded by FileUploadWizardHandler::uploadFile() before the revision replaced the
+-            // original file. It is only usable if it describes the revision the chain is about to
+-            // fall back to; anything else is left over from an abandoned wizard run.
+-            $originalFile = $request->getSession()->remove(
+-                FileUploadWizardHandler::getOriginalFileSessionKey($submissionFile->getId())
++        $runFileIds = $request->getUserVar('uploadedFileIds');
++        $runFileIds = $runFileIds === null
++            ? null
++            : collect((array) $runFileIds)->map(fn ($fileId): int => (int) $fileId);
++
++        // Take back one revision at a time for as long as the step was this run's own and the state
++        // the revision below it had before being replaced is still known. Anything else as a revision
++        // uploaded from another user's session or from another tab, or one that was confirmed on the
++        // wizard's final step - is part of the file's history and stops the walk.
++        $restoreToPosition = 0;
++        $originalFile = null;
++
++        for ($position = 1; $position < $chain->count(); $position++) {
++            // The upload that replaced the revision about to be taken back
++            if ($runFileIds !== null && !$runFileIds->containsStrict($chain->get($position - 1))) {
++                break;
++            }
++
++            $stashed = $request->getSession()->get(
++                FileUploadWizardHandler::getOriginalFileSessionKey($submissionFile->getId(), $chain->get($position))
+             );
+ 
+-            if (!is_array($originalFile)
+-                || ($originalFile['fileId'] ?? null) !== (int) $previousRevision->fileId
+-                || empty($originalFile['name'])
+-                || empty($originalFile['uploaderUserId'])
++            if (!is_array($stashed)
++                || ($stashed['fileId'] ?? null) !== $chain->get($position)
++                || empty($stashed['name'])
++                || empty($stashed['uploaderUserId'])
+             ) {
+-                return new JSONMessage(false);
++                break;
++            }
++
++            // The revision being cancelled may itself have been confirmed, which is exactly what
++            // cancelling from the wizard's final step undoes. A confirmation further down the chain
++            // was another run's and is not this one's to undo.
++            if ($position > 1 && !empty($stashed['confirmed'])) {
++                break;
+             }
+ 
++            $restoreToPosition = $position;
++            $originalFile = $stashed;
++        }
++
++        // A first upload has nothing to restore. Anything else with no reachable revision would
++        // leave the cancelled upload standing as the file, so refuse rather than guess.
++        if ($chain->count() > 1 && !$restoreToPosition) {
++            return new JSONMessage(false, __('common.unknownError'));
++        }
++
++        if ($restoreToPosition) {
+             // Restore original submission file without any log as the file remain same with cancel.
+             Repo::submissionFile()->edit(
+                 $submissionFile,
+                 [
+-                    'fileId' => (int) $previousRevision->fileId,
++                    'fileId' => $chain->get($restoreToPosition),
+                     'name' => $originalFile['name'],
+                     'uploaderUserId' => (int) $originalFile['uploaderUserId'],
+                 ],
+                 log: false
+             );
+-        }
+ 
+-        // The cancelled upload should never became part of the file's history
+-        Repo::submissionFile()->deleteRevisionLogEntries($submissionFile, $fileIdToCancel);
++            // The stashes the walk consumed describe state that has now been applied
++            for ($position = 1; $position <= $restoreToPosition; $position++) {
++                $request->getSession()->forget(
++                    FileUploadWizardHandler::getOriginalFileSessionKey($submissionFile->getId(), $chain->get($position))
++                );
++            }
++        }
+ 
+-        // Remove uploaded file
+-        app()->get('file')->delete($fileIdToCancel);
++        // The cancelled upload should never became part of the file's history. Deleting the files
++        // cascades onto their revision rows, so what is left stays one unbroken chain.
++        $abandonedFileIds = $restoreToPosition ? $chain->take($restoreToPosition) : $chain;
++
++        foreach ($abandonedFileIds as $abandonedFileId) {
++            Repo::submissionFile()->deleteRevisionLogEntries($submissionFile, $abandonedFileId);
++            app()->get('file')->delete($abandonedFileId);
++        }
+ 
+         $this->setupTemplate($request);
+         return \PKP\db\DAO::getDataChangedEvent();
+--- a/lib/pkp/controllers/wizard/fileUpload/FileUploadWizardHandler.php
++++ b/lib/pkp/controllers/wizard/fileUpload/FileUploadWizardHandler.php
+@@ -446,7 +446,7 @@
+         // uploader of a superseded revision is kept anywhere else.
+         if (isset($originalFile)) {
+             $request->getSession()->put(
+-                static::getOriginalFileSessionKey($uploadedFile->getId()),
++                static::getOriginalFileSessionKey($uploadedFile->getId(), (int) $originalFile->getData('fileId')),
+                 [
+                     'fileId' => (int) $originalFile->getData('fileId'),
+                     'name' => $originalFile->getData('name'),
+@@ -515,10 +515,21 @@
+         /** @var SubmissionFile $file */
+         $submissionFile = $this->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION_FILE);
+ 
+-        // Deliberately not clearing the session key here as the wizard is still cancellable from the final step.
+-        // A leftover entry from a completed run can't cause a wrong restore as PKPManageFileApiHandler::cancelFileUpload() 
+-        // refuses unless `$originalFile['fileId'] === (int)$previousRevision->fileId` . And the next revision upload of
+-        // the same file writes the same key, superseding it.
++        // Deliberately not clearing the session entries here as the wizard is still cancellable
++        // from this step.
++        $replacedFileId = (int) Repo::submissionFile()->getRevisions($submissionFile->getId())
++            ->pluck('fileId')
++            ->values()
++            ->get(1);
++
++        if ($replacedFileId) {
++            $sessionKey = static::getOriginalFileSessionKey($submissionFile->getId(), $replacedFileId);
++
++            if (is_array($originalFile = $request->getSession()->get($sessionKey))) {
++                $originalFile['confirmed'] = true;
++                $request->getSession()->put($sessionKey, $originalFile);
++            }
++        }
+ 
+         $templateMgr = TemplateManager::getManager($request);
+         $templateMgr->assign('submissionId', $submission->getId());
+@@ -615,8 +626,8 @@
+      * Get the session key holding the state a submission file had before the revision
+      * currently being uploaded replaced it.
+      */
+-    public static function getOriginalFileSessionKey(int $submissionFileId): string
++    public static function getOriginalFileSessionKey(int $submissionFileId, int $originalFileId): string
+     {
+-        return self::REVISION_ORIGINAL_FILE_SESSION_KEY . '.' . $submissionFileId;
++        return self::REVISION_ORIGINAL_FILE_SESSION_KEY . '.' . $submissionFileId . '.' . $originalFileId;
+     }
+ }
+--- a/lib/pkp/js/controllers/wizard/fileUpload/FileUploadWizardHandler.js
++++ b/lib/pkp/js/controllers/wizard/fileUpload/FileUploadWizardHandler.js
+@@ -41,6 +41,9 @@
+ 		this.finishUrl_ = options.finishUrl;
+ 		this.cancelUrl_ = options.cancelUrl;
+ 
++		// Starts a new wizard run.
++		this.uploadedFileIds_ = [];
++
+ 		// Bind events of the nested upload forms.
+ 		this.bind('fileUploaded', this.handleFileUploaded);
+ 		this.bind('filesRemoved', this.handleRemovedFiles);
+@@ -111,12 +114,13 @@
+ 
+ 
+ 	/**
+-	 * Information about the file being revised.
++	 * The file ids of every revision uploaded during this wizard run, so that cancelling
++	 * only ever takes back this window's own uploads and never another window's.
+ 	 * @private
+-	 * @type {{fileId: number, name: string, uploaderUserId: number}}
++	 * @type {Array.<number>}
+ 	 */
+ 	$.pkp.controllers.wizard.fileUpload.FileUploadWizardHandler.
+-			prototype.originalFile_ = null;
++			prototype.uploadedFileIds_ = null;
+ 
+ 
+ 	//
+@@ -262,7 +266,7 @@
+ 				this.uploadedFile_.csrfToken = this.csrfToken_;
+ 				// Authorization policy expects to find the submissionFileId para
+ 				this.uploadedFile_.submissionFileId = this.uploadedFile_.id;
+-				this.uploadedFile_.originalFile = this.originalFile_;
++				this.uploadedFile_.uploadedFileIds = this.uploadedFileIds_;
+ 				$.post(this.cancelUrl_, this.uploadedFile_,
+ 						$.pkp.classes.Helper.curry(this.wizardCancelSuccess, this,
+ 								wizardElement, event), 'json');
+@@ -318,9 +322,10 @@
+ 	$.pkp.controllers.wizard.fileUpload.FileUploadWizardHandler.
+ 			prototype.handleFileUploaded = function(callingForm, event, uploadedFile) {
+ 
+-		// Keep the original file data to restore if the wizard is canceled
+-		if (this.originalFile_ === null) {
+-			this.originalFile_ = uploadedFile.originalFile;
++		// The server records what this upload replaced; the browser only has to say which
++		// revisions this run uploaded, which bounds what a cancel may take back.
++		if (uploadedFile.fileId) {
++			this.uploadedFileIds_.push(uploadedFile.fileId);
+ 		}
+ 		delete uploadedFile.originalFile;
+ 
+@@ -374,8 +379,9 @@
+ 	$.pkp.controllers.wizard.fileUpload.FileUploadWizardHandler.
+ 			prototype.startWizard = function() {
+ 
+-		// Reset the uploaded and original file.
+-		this.uploadedFile_ = this.originalFile_ = null;
++		// Reset the uploaded file and the run's upload history.
++		this.uploadedFile_ = null;
++		this.uploadedFileIds_ = [];
+ 
+ 		this.parent('startWizard');
+ 	};

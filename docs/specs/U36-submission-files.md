@@ -1139,7 +1139,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A19](#a19) | In "Upload/Select Files", another stage's files refuse "More Information", "Edit", "Delete" and their download | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [A20](#a20) | Reviewer's "Review Files" list: "Search" keeps every file listed, whatever text is typed | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A21](#a21) | A file at the upload limit passes the size check, uploads, then fails on the server instead of being refused | 🐞 | medium · crash: server | issues (claude), 2026-10-02 — re-verified |
-| [A23](#a23) | Revising a file, a second pick on step 1 and then "Cancel" leave the first pick as the file instead of the original | 🐞 | minor | — |
+| [A23](#a23) | Upload wizard: picking a second revision on step 1, then "Cancel", leaves the first pick as the file | 🐞 | medium | issues (claude), 2026-12-08 — re-verified |
 | [A24](#a24) | One file revised in two windows: the first window's "Cancel" does nothing, and the file keeps the upload cancelled there | 🐞 | minor | — |
 | [A25](#a25) | "Cancel upload" in the submission wizard, pressed once the file has been sent, keeps the file | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A26](#a26) | "Upload File" in the upload wizard cannot be reached with the keyboard, so no file can be chosen without a mouse | 🐞 | high | — |
@@ -1507,19 +1507,25 @@ the file's "History" already does.
 Basis: probe. <sup>[f-a22](#fn-a22)</sup>
 
 <a id="a23"></a>
-**A23 — A second pick on step 1, then "Cancel", leaves the first pick as the file** · 🐞 · minor.
+**A23 — Upload wizard: picking a second revision on step 1, then "Cancel", leaves the first pick as the file** · 🐞 · medium.
 Revising a file in the upload wizard, a person uploads a file on step 1,
 swaps it there for another with "Change File", then presses "Cancel".
-They expect the file as it was before the wizard opened (Rule 9b). The
-window closes, but the list shows the first pick's name, and the
-Activity Log & Notes window keeps its line "A file revision "{file
-name}" was uploaded for submission {number} by {username}." naming who
-cancelled, with a working "Download" behind its arrow; nothing says the
-original was not restored. The same happens in any galley's "Change
-File". A regression: "Cancel" restored the original until the September
-2026 change that made it restore a renamed file too ([A1](#a1)).
-Since: 2026-09-27 · Basis: probe. <sup>[f-a23](#fn-a23)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1161 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+They expect the file as it was before the wizard opened. The window
+closes, but the file is now the first pick, under its name and with the
+person who cancelled as its uploader; nothing says the original was not
+put back.
+
+This holds for a revision on any file list and for every galley's
+"Change File", a published version's galley included: its readers
+download the first pick from then on. The original stays in the file's
+"History", where an editor can download it and upload it again.
+
+Only revisions meet this. A new file swapped on step 1 and cancelled
+keeps its first pick too, but through an older fault of its own. A
+revision's "Cancel" put the original back until the September 2026
+change that let it also put back a name the file was given after its
+last upload.
+Since: 2026-09-27 · Basis: probe, 2026-12-08. <sup>[f-a23](#fn-a23)</sup>
 
 <a id="a24"></a>
 **A24 — One file revised in two windows: one "Cancel" does nothing, and a cancelled upload stays** · 🐞 · minor.
