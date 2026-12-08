@@ -1,0 +1,54 @@
+--- a/plugins/generic/jatsTemplate/classes/JatsHelper.php
++++ b/plugins/generic/jatsTemplate/classes/JatsHelper.php
+@@ -26,6 +26,12 @@
+ class JatsHelper
+ {
+     /**
++     * Block elements other than paragraphs and lists that the sanitizer can let through (with the
++     * default allowed_html, a definition list; others when a journal adds them to allowed_html)
++     */
++    protected const OTHER_BLOCK_ELEMENTS = 'address|blockquote|caption|center|dd|div|dl|dt|h[1-6]|pre|table|tbody|td|tfoot|th|thead|tr';
++
++    /**
+      * Convert an HTML string to a JATS element, preserving safe inline markup (italic, bold,
+      * underline, sup/sub, links, and optionally paragraphs). Falls back to a plain
+      * escaped-text element (with the same attributes) if the converted markup fails to
+@@ -88,6 +94,10 @@
+     public static function htmlToJatsContent(string $html, bool $allowParagraphs = false): string
+     {
+         $html = PKPString::stripUnsafeHtml($html);
++        // Every other block element is shown on the site as a block of its own: convert it as a
++        // paragraph, so its text keeps that boundary rather than running into the next block's
++        // once the tag is stripped. A paragraph this nests in another is flattened like any other.
++        $html = preg_replace('/<(\/?)(?:' . self::OTHER_BLOCK_ELEMENTS . ')\b[^>]*>/i', '<$1p>', $html);
+         // <p> and <li> are kept in both modes: as blocks where block content is allowed, and as
+         // separators between the runs of text they held where it is not
+         $allowedTags = '<i><em><b><strong><u><a><sup><sub><br><p><li>' . ($allowParagraphs ? '<ol><ul>' : '');
+--- a/plugins/generic/jatsTemplate/tests/functional/JatsHelperTest.php
++++ b/plugins/generic/jatsTemplate/tests/functional/JatsHelperTest.php
+@@ -179,6 +179,25 @@
+     }
+ 
+     /**
++     * A block element other than a paragraph or a list keeps its boundary: a definition list's
++     * terms and definitions (allowed by the default allowed_html) become paragraphs of their own
++     * where block content is allowed, and are set apart by a space where it is not.
++     */
++    public function testKeepsTheBoundariesOfOtherBlockElements()
++    {
++        $html = '<p>Two methods.</p><dl><dt>Agrobacterium</dt><dd>A <i>soil</i> bacterium.</dd><dt>Biolistics</dt><dd>Gold particles.</dd></dl>';
++
++        self::assertSame(
++            '<root><abstract><p>Two methods.</p><p>Agrobacterium</p><p>A <italic>soil</italic> bacterium.</p><p>Biolistics</p><p>Gold particles.</p></abstract></root>',
++            $this->render('abstract', $html, [], allowParagraphs: true)
++        );
++        self::assertSame(
++            '<root><funding-statement>Two methods. Agrobacterium A <italic>soil</italic> bacterium. Biolistics Gold particles.</funding-statement></root>',
++            $this->render('funding-statement', $html)
++        );
++    }
++
++    /**
+      * Where only inline content is allowed, a list cannot be built, so its items are run
+      * together with a separator rather than losing the boundary between them.
+      */
