@@ -360,9 +360,7 @@ In French most of its headings and descriptions are raw codes
     so it has no such button. <sup>u</sup>
 15. **A journal with no issues {OJS}.** With not a single issue created,
     the publish flow shows no issue fields at all and publishes
-    immediately, without an issue. Scheduling is unreachable. With ORCID
-    on under the member API, that publish fails when a contributor holds
-    a verified iD ⚠ [OJS4](#ojs4). <sup>m</sup>
+    immediately, without an issue. Scheduling is unreachable. <sup>m</sup>
 16. **Send to Text Editor {OJS}.** The action lives on the workflow's
     Production stage, in its "Production Ready Files" list. A file row's
     "More Actions" menu offers "Send to Text Editor" only on a Word file,
@@ -443,10 +441,10 @@ In French most of its headings and descriptions are raw codes
 - **Passed along to other features**: publishing marks DOIs for deposit or
   update (*DOIs*), deposits the work to verified contributors' ORCID
   records on a journal or preprint server (scheduled counts as published
-  for this; a press deposits nothing, see
-  [ORCID integration](U04-orcid-integration.md#omp1); on a journal, a
-  publish without an issue fails instead when such a contributor is
-  listed [OJS4](#ojs4)), refreshes the search index, and on a press swaps
+  for this, and a journal article published without an issue deposits
+  the same way; a press deposits nothing, see
+  [ORCID integration](U04-orcid-integration.md#omp1)), refreshes the
+  search index, and on a press swaps
   the catalog availability records (*Catalog management*). <sup>ac</sup>
 
 ## Settings that modify behavior
@@ -981,6 +979,12 @@ each scenario's seeding are in its footnote.
 
 Left out of the scenarios above, by reason:
 
+- **Planned**:
+  - the guard for OJS4 (retired): with ORCID on under the member API, an
+    article published with "Don't Assign To An Issue" whose contributor
+    holds a verified iD reaching "Status: Published" without an error,
+    and its author receiving "Publication Published" (Side effects)
+    [report 2026-12-08]
 - **Rarely met**:
   - two contributors holding the same verified iD, warned about with
     "Duplicate ORCiDs for contributors detected.", and two sharing one
@@ -1040,8 +1044,6 @@ Left out of the scenarios above, by reason:
     Issue"; Fields)
   - OJS3 (a journal's version address naming a number the article has
     no version under answering a blank server error; Rule 11)
-  - OJS4 (a publish without an issue failing for a contributor with a
-    verified ORCID iD under the member API; Rule 15)
   - OJS5 (a refused Confirm opening a second, blank panel; Rule 3c)
   - OJS7 (a title typed with markup in Crossref's publish warning;
     Rule 4)
@@ -1116,7 +1118,6 @@ badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A12](#a12) | "Create New Version" logs a file upload nobody made, under the editor's name | 🐞 | minor | — |
 | [OJS2](#ojs2) | Editor's "Schedule Only" publishes the article at once when the journal has no published issue | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [OJS3](#ojs3) | A version address naming a number the article has no version under crashes the article page with a blank server error instead of "not found" | 🐞 | low · crash: server | issues (claude), 2026-10-01 — re-verified |
-| [OJS4](#ojs4) | Editor publishing an article without an issue gets an error when a contributor has a verified ORCID iD | 🐞 | medium · crash: server | issues (claude), 2026-10-02 — re-verified |
 | [OJS5](#ojs5) | A refused Confirm in "Review Publishing Details" opens a second, blank panel over the first | 🐞 | minor | — |
 | [OPS1](#ops1) | A preprint posted with a future "Date Posted" stays "Scheduled" for good and never goes public | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [OPS4](#ops4) | Every post, the first included, sends "New Version Posted Acknowledgement"; the first-post acknowledgement never goes out | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1396,20 +1397,6 @@ page, and an unpublished draft's own number answers the "404 Not Found"
 page. No link the journal's pages offer leads to such an address.
 Since: 2026-08-29 · Basis: probe, 2026-10-01. <sup>[f-ojs3](#fn-ojs3)</sup>
 
-<a id="ojs4"></a>
-**OJS4 — Editor publishing an article without an issue gets an error when a contributor has a verified ORCID iD** · 🐞 · medium · crash: server.
-An editor publishes an article with "Don't Assign To An Issue" while one
-of its contributors holds a verified ORCID iD, on a journal with ORCID
-on under the member API. The publish answers with "An unexpected error
-has occurred. Please reload the page and try again.", although the
-article is in fact published. The contributor's work is never sent to
-their ORCID record. On a typical install the article's author also never
-receives "Publication Published". The editor has nothing on screen to
-resend either. Publishing without an issue is new on `main`. The fault
-needs that, the member API, a contributor with a verified iD, and DOIs
-turned on for the journal. Basis: probe, 2026-10-02.
-<sup>[f-ojs4](#fn-ojs4)</sup>
-
 <a id="ojs5"></a>
 **OJS5 — A refused Confirm opens a second, blank details panel** · 🐞 · minor.
 When "Review Publishing Details" is refused with the passing "1
@@ -1542,6 +1529,9 @@ the email announces. On `main` the email is never sent
 
 <a id="a8"></a>
 **A8 — The workflow still shows "unpublished" after publishing** · ✅ · retired. Fixed upstream (pkp/ui-library#853).
+
+<a id="ojs4"></a>
+**OJS4 — Editor publishing an article without an issue got an error when a contributor had a verified ORCID iD** · ✅ · retired. Fixed upstream (pkp/ojs#6213, for pkp/pkp-lib#13997).
 
 ---
 
@@ -2245,7 +2235,17 @@ unreachable ORCID sandbox ("cURL error 7"); OMP queued none under
 "Member Sandbox" or "Public Sandbox", only `UpdateSubmissionSearchJob`
 (*ORCID integration* records the press's missing deposit as intended);
 OJS under "Public Sandbox" with no issue queued none. The issueless
-member-API publish on OJS is fn-ojs4's.
+member-API publish on OJS, driven 2026-12-08 at the PR head `2ef52ca22e`
+of pkp/ojs#6213 (`ore`; pkp/pkp-lib#13997), before its merge, on PKP's
+default test dataset (`main`'s, upgraded at the checkout; DOIs on;
+"Member Sandbox"; submission 5 published with "Don't Assign To An Issue"
+as `dbarnes`, its contributor holding a verified iD and token; kept
+script
+`shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/walk.js`):
+"Publish" answered 200, the window closed on "Status: Published", the
+jobs queue gained `DepositOrcidSubmission` (failed at the unreachable
+sandbox, "cURL error 7") and the Author's mailbox "Publication
+Published", as the same walk into "Vol. 1 No. 2 (2014)" did.
 
 <a id="fn-a1"></a>
 **f-a1** — Send loop over `Repo::user()->getCollector()
@@ -2535,27 +2535,6 @@ the same address still answered HTTP 500 with an empty body (one typed
 observation on the probe server, not driven by the suite). The current
 version's own id and another submission's were not re-read at that tip.
 Issue report: [pkp-e2e#285](https://github.com/pkp/e2e/issues/285) (docs/issues/U69-A3-version-address-no-version-server-error.md).
-
-<a id="fn-ojs4"></a>
-**f-ojs4** — Live-probed 2026-09-28, two runs and two debug runs, the
-same each time (scratch journal with no issues; ORCID on, "Member
-Sandbox"; a contributor seeded with a verified iD and an access token):
-panel with "Version of Record" › Confirm › "This will be published
-immediately without any issue association…" › "Publish": `POST
-…/api/v1/submissions/{id}/publications/{id}/publish` answered 500, "Call
-to a member function getData() on null" — the journal's ORCID work
-builder reads the issue's DOI with no issue
-(`classes/orcid/OrcidWork.php` `getAppDoiExternalIds`). After a reload
-the publication was published (status 3, dated that day); the jobs
-queue gained no `DepositOrcidSubmission`, and the Author's mailbox no
-"Publication Published". Controls, same runs: an article without an iD
-on the same journal published and emailed its author; the same kind of
-contributor published into a back issue on another scratch journal
-published normally and queued the deposit; under "Public Sandbox" with
-no issue the publish succeeded; OMP and OPS published such a
-contributor normally under "Member Sandbox" (fn-ac). The no-issue path
-on a journal with issues ("Don't Assign To An Issue") was not driven.
-Issue report: [pkp-e2e#549](https://github.com/pkp/e2e/issues/549) ([docs/issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md](../../../../docs/issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md)).
 
 <a id="fn-ojs5"></a>
 **f-ojs5** — ui-library `useWorkflowVersionForm()`

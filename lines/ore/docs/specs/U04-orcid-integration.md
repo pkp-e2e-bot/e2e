@@ -298,11 +298,8 @@ Fields "Email"). <sup>e</sup>
 - **On publication**: work deposits to every eligible contributor (Rule 11)
   and, on a journal, review deposits for the article's completed reviews
   (Rule 12). They run in the background, with no notice on the publishing
-  screen. Under the member API, publishing a journal article without an
-  issue fails with "An unexpected error has occurred…" for a contributor
-  with a verified iD: a reload shows the article live, and nothing
-  reaches their ORCID record
-  ⚠ [→ Publish, schedule & versions OJS4](U49-publish-schedule-and-versions.md#ojs4). <sup>j</sup>
+  screen. A journal article published without an issue deposits the
+  same way. <sup>j</sup>
 - **On removing an iD** (own profile or a contributor's): the install asks
   ORCID to cancel the matching access token in the background. The iD
   removed with a type change while ORCID is off (Rule 8d) sends ORCID
@@ -674,7 +671,6 @@ Left out of the scenarios above, by reason:
   - the invitation wizard's "Verify ORCID iD" step, present only while ORCID is enabled (Rule 15; *User invitations*)
   - the reviewer-suggestion form's plain "ORCID iD" field (Rule 15; *Reviewer suggestions*)
   - the reviewer lists' verified and unauthenticated icons (Rule 15; *Reviewer assignment & management*)
-  - publishing without an issue failing for a contributor with a verified iD (Side effects; *Publish, schedule & versions*, its register entry OJS4)
   - an unauthenticated or duplicate iD listed as a warning in the final publish window, the publication still published (Cross-feature interactions; *Publish, schedule & versions*, Rule 4)
   - the "ORCID" side tab listed among the Site Settings side tabs of a site hosting several journals (Rule 2; *Site settings*, scenario 1)
   - the site tab's "Save" and a change left unsaved (Cross-feature interactions; *Site settings*, Rule 4)
@@ -1361,13 +1357,12 @@ the `updateScope` landing, which fails before it can resume the deposit
 `getOrcidWork()` null, with `FIXME: OMP cannot deposit submissions
 currently. Check can be removed once added` — finding OMP1. Author-verify
 deposits: `VerifyIdentityWithOrcid::depositOrcidItem()`. Publishing
-without an issue (Side effects): live-probed 2026-09-28 by the Publish,
-schedule & versions check (OJS, "Member Sandbox", a contributor with a
-verified iD and token, a journal with no issues): the publish request
-failed on the server in the OJS work builder's issue read
-(`OrcidWork::getAppDoiExternalIds`), the publication was published after
-a reload, and no `DepositOrcidSubmission` was queued; the evidence and
-its controls are that spec's note f-ojs4. Publishing with an
+without an issue (Side effects): driven 2026-12-08 at the PR head
+`2ef52ca22e` of pkp/ojs#6213 (`ore`; pkp/pkp-lib#13997), before its
+merge, on PKP's default test dataset (DOIs on, "Member Sandbox", "Don't
+Assign To An Issue", a contributor with a verified iD and token):
+"Publish" answered 200 and `DepositOrcidSubmission` was queued, as into
+an issue; *Publish, schedule & versions* note ac has the run. Publishing with an
 unauthenticated or duplicate iD (Cross-feature interactions): live-probed
 2026-10-09 at the PR head `e29a720de0`, before its merge
 (pkp/pkp-lib#13493, issue pkp/pkp-lib#13283; OJS, OMP and OPS, on PKP's
