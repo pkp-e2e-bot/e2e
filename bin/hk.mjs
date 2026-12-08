@@ -9,7 +9,7 @@
 // from").
 // run: npm run hk -- <subcommand>
 const USAGE = `usage: npm run hk -- <subcommand>
-  issues                 issue states and labels against the reports in docs/issues/
+  issues                 issue states, labels and text against the reports in docs/issues/
   copies [--days <n>]    pkp issues and PRs that link a report and its Upstream bullet does not name (default: 14 days)
   resolved               the state and PRs of every team's copy an Upstream bullet names
   file <report> [--post] [--assign <login>|none]
@@ -135,6 +135,8 @@ function footnoteLinks() {
 const issueList = (repo, fields = '', ...more) => ghJson('issue', 'list', '-R', repo, '--state', 'all', '--limit', '5000',
     '--json', `number,title,state,stateReason,labels${fields}`, ...more);
 const norm = (s) => s.trim().replace(/\s+/g, ' ');
+// A body as GitHub returns it against one as a file holds it.
+const lf = (s) => (s || '').replace(/\r\n/g, '\n').trim();
 
 // Each report with its issue: the one a footnote links, or else one of the same title.
 function withIssues(list, fields = '') {
@@ -170,7 +172,7 @@ const labelDiff = (r) => {
 
 function cmdIssues() {
     const list = reports();
-    const issues = withIssues(list);
+    const issues = withIssues(list, ',body');
     const out = [];
     for (const r of list.filter((x) => !x.skipped)) {
         if (!r.issue) { out.push(`no issue    ${r.file}${r.missing ? ` (its footnote names ${r.missing}, not found)` : ''}`); continue; }
@@ -180,6 +182,8 @@ function cmdIssues() {
             out.push(`label       ${short(r)} ${r.file}: the issue has ${JSON.stringify(d.remove)}, the header gives ${JSON.stringify(d.add)}`);
         }
         if (norm(r.issue.title) !== norm(r.title)) out.push(`title       ${short(r)} ${r.file}: the issue's title differs from the report's`);
+        // The private tracker's bodies are not read here.
+        if (r.repo === REPO && lf(r.issue.body) !== lf(r.body)) out.push(`body        ${short(r)} ${r.file}: the issue's text differs from the report's (npm run hk -- file ${r.file} --post)`);
         if (!r.linked) out.push(`no footnote ${short(r)} ${r.file}: no register footnote links the issue`);
     }
     const kept = new Set(list.filter((r) => r.issue && r.repo === REPO).map((r) => r.issue.number));
@@ -350,7 +354,6 @@ function cmdFile() {
     }
     const now = r.issue;
     const d = labelDiff(r);
-    const lf = (s) => s.replace(/\r\n/g, '\n').trim();
     // An assignee is only ever added here: who else is on the issue is the team's.
     if ((now.assignees || []).some((a) => a.login.toLowerCase() === assign.toLowerCase())) assign = '';
     const changes = [

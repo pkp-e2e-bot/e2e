@@ -267,7 +267,9 @@ from"). Each command prints only what needs action:
   `label` line: the issue's label
   goes into the report's header and the register entry's head. A
   `closed` line: the report goes as "A report's life" says (only the
-  maintainer can label or close there). A `no issue`, `title` or
+  maintainer can label or close there). A `body` line: the issue's
+  text is not the report's, and the command the line names posts the
+  report over it. A `no issue`, `title` or
   `no footnote` line is put right through "Issue reports" step 6; a
   `no report` line goes to the maintainer in the summary.
 - **New copies.** `npm run hk -- copies` reads the pkp repos for
@@ -606,8 +608,10 @@ session that makes it:
 
 - A header fact that needs no walk (a severity or label the team ruled
   on Mattermost, an entry joining a report's "Tracked in", the Upstream
-  bullet) is edited in the entry, the report and the issue (`gh issue
-  edit`) in the same commit.
+  bullet) is edited in the entry and the report in the same commit,
+  and `npm run hk -- file <report> --post` carries it to the issue. An
+  issue's text is never edited by hand, and a sweep that changes many
+  reports posts each of them the same way.
 - Anything that needs a walk or a rewrite (a sync's accommodation that
   widens or narrows the reach, a fold that changes the steps, a fix
   that missed, a correction the team asked for on Mattermost) puts one
