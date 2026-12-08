@@ -55,6 +55,7 @@ const {expect} = require('@playwright/test');
 const {BasePage} = require('./BasePage.js');
 const {WorkflowPage} = require('./WorkflowPage.js');
 const {waitForJQueryIdle} = require('../support/legacy.js');
+const {waitForEditorReady} = require('../support/richtext.js');
 
 /** The row's third line for a recommend-only assignment (Rule 1). */
 const RECOMMEND_ONLY_LINE = 'Only allowed to recommend an editorial decision';
@@ -146,21 +147,23 @@ async function readRichText(page, root) {
 }
 
 /**
+ * Wait until a window's "Message" editor is `initialized`; its id.
+ *
+ * @param {import('@playwright/test').Page} page
+ * @param {import('@playwright/test').Locator} root the window
+ */
+async function messageEditorReady(page, root) {
+    const id = await root.locator('textarea[name="message"]').getAttribute('id');
+    await waitForEditorReady(page, id);
+    return id;
+}
+
+/**
  * Replace a TinyMCE box's text by typing into its iframe, once the editor
  * reports `initialized` (text typed earlier is wiped; patterns.md).
  */
 async function typeRichText(page, root, text) {
-    const id = await root.locator('textarea[name="message"]').getAttribute('id');
-    await page.waitForFunction(
-        (i) => {
-            // eslint-disable-next-line no-undef
-            const mce = window.tinymce || window.tinyMCE;
-            const editor = mce && mce.get(i);
-            return !!(editor && editor.initialized);
-        },
-        id,
-        {timeout: 30_000}
-    );
+    const id = await messageEditorReady(page, root);
     const body = page.frameLocator(`#${id}_ifr`).locator('body');
     await body.click();
     await page.keyboard.press('ControlOrMeta+a');
@@ -174,9 +177,14 @@ async function typeRichText(page, root, text) {
 /**
  * Choose a predefined message in a window's list and wait until the
  * message box holds the template's text (the body arrives by AJAX after
- * jQuery goes idle; screen-notes ccK3).
+ * jQuery goes idle; screen-notes ccK3). The editor is `initialized`
+ * first: the app puts the body in with `setContent`, and an editor still
+ * starting loads its textarea's empty value over it when its content
+ * stylesheets arrive, so a choice made that early leaves the box empty
+ * (patterns.md "UI realities", the reviewer-select item).
  */
 async function chooseTemplate(page, root, label) {
+    await messageEditorReady(page, root);
     const before = await readRichText(page, root);
     const fetched = page.waitForResponse((r) => r.url().includes('fetch-template-body'), {timeout: 30_000});
     await root.locator('select[name="template"]').selectOption({label});
