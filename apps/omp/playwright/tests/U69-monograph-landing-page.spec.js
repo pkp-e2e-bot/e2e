@@ -15,6 +15,8 @@
  * record of everything else left out):
  * - A23 🐞: the view page's "PDFJS is not defined" script error, not
  *   asserted.
+ * - A30 🐞: S3's HTML files, opened while the site has no "Site Name",
+ *   log a deprecation notice no screen shows; the log is not read.
  * - A10 🐞: S3 reads the HTML view page's return arrow by its place and
  *   where it leads, never by its name.
  * - A7 🐞: S4 reads the priced link's words after the price only.
@@ -41,11 +43,14 @@
  * on 2024-03-05 ("Tidepools" in S2 on the day of the run); its formats
  * come from `publicationFormats[]` (approved, available, the file on "Open
  * Access" unless `price` is given; press.html is the suite's own fixture,
- * whose one link is written "omp://press"), its chapters from
+ * whose one link is written "omp://press", and facts.html another, whose
+ * one line is written "Press: {$pressTitle} Site: [{$siteTitle}] Here:
+ * {$currentUrl}"), its chapters from
  * `chapters[]`. S3's second press switches "PDF.js PDF Viewer" off through
- * `plugins`. S2's new chapter order is made on screen as the Press
- * manager (the published version's Chapters page, "Order", a drag,
- * "Done"). S6 and S7 make their second version on
+ * `plugins`; S3's site keeps the empty "Site Name" a fresh fleet has
+ * (seed-facts.md), so no site setting is changed and no `@solo` needed.
+ * S2's new chapter order is made on screen as the Press manager (the
+ * published version's Chapters page, "Order", a drag, "Done"). S6 and S7 make their second version on
  * screen as the Press manager ("Create New Version", then "Title &
  * Abstract" or the version's Chapters page, then "Publish"), since no
  * scenario key builds a later version. The visitor is the fixture `page`,
@@ -82,6 +87,7 @@ const {
     DEFAULT_COVER,
     bookUrl,
     fileUrl,
+    downloadUrl,
     endsWith,
     flat,
     escapeRe,
@@ -547,6 +553,7 @@ test.describe('Monograph landing page (U69)', () => {
                 {name: 'PDF', file: 'article.pdf'},
                 {name: 'HTML', file: 'article.html'},
                 {name: 'Press link', file: 'press.html'},
+                {name: 'Press facts', file: 'facts.html'},
                 {name: 'Notes', file: 'notes.md'},
             ],
         });
@@ -556,6 +563,7 @@ test.describe('Monograph landing page (U69)', () => {
         const pdf = shorelines.publicationFormats.find((f) => f.name === 'PDF');
         const html = shorelines.publicationFormats.find((f) => f.name === 'HTML');
         const pressLink = shorelines.publicationFormats.find((f) => f.name === 'Press link');
+        const facts = shorelines.publicationFormats.find((f) => f.name === 'Press facts');
         const notes = shorelines.publicationFormats.find((f) => f.name === 'Notes');
         const offPdf = coastlines.publicationFormats[0];
         const mailBefore = {
@@ -636,6 +644,20 @@ test.describe('Monograph landing page (U69)', () => {
         await viewer.htmlLink('Visit the press').click();
         await expect.poll(() => viewer.htmlFrameUrl(), {timeout: 30_000}).toMatch(new RegExp(`/index\\.php/${tag}(/index)?/?$`));
         await expect(viewer.htmlBody()).toContainText(press.name);
+
+        // A file's placeholders: "Press facts" opens facts.html's HTML view
+        // page; its one line reads the press's name for "{$pressTitle}",
+        // nothing for "{$siteTitle}" (the fleet's site has no "Site Name")
+        // and the address the file is served from for "{$currentUrl}"
+        // (Fields, the HTML view page). One exact read of the line: the
+        // press's name filled in is the control of the empty "[]".
+        await book.goto(shorelines.submissionId);
+        await book.fileLink(facts.id, facts.submissionFileId).click();
+        await expect(page).toHaveURL(endsWith(fileUrl(tag, shorelines.submissionId, facts.id, facts.submissionFileId)));
+        await viewer.expectLoaded();
+        await expect(page).toHaveTitle(TEXT.viewTitle('Press facts', 'facts.html'));
+        const servedFrom = new URL(downloadUrl(tag, shorelines.submissionId, facts.id, facts.submissionFileId), page.url()).href;
+        await expect(viewer.htmlBody()).toHaveText(`Press: ${press.name} Site: [] Here: ${servedFrom}`, {timeout: 30_000});
 
         // A Markdown file: "Notes" saves notes.md under its name, the
         // browser staying on the book's page (Rule 13).

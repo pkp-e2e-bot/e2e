@@ -110,6 +110,19 @@ function fileUrl(contextPath, book, format, file) {
     return `/index.php/${contextPath}/catalog/view/${book}/${format}/${file}`;
 }
 
+/**
+ * The address a file is served from (the HTML view page's frame, without
+ * its `?inline=1`): `/index.php/{press}/catalog/download/{book}/{format}/{file}`.
+ *
+ * @param {string} contextPath
+ * @param {number|string} book the book's number or URL Path
+ * @param {number|string} format
+ * @param {number|string} file
+ */
+function downloadUrl(contextPath, book, format, file) {
+    return `/index.php/${contextPath}/catalog/download/${book}/${format}/${file}`;
+}
+
 /** A RegExp matching an address (absolute or relative) that ends with `url`. */
 function endsWith(url) {
     return new RegExp(`${escapeRe(url)}$`);
@@ -715,6 +728,7 @@ module.exports = {
     DEFAULT_COVER,
     bookUrl,
     fileUrl,
+    downloadUrl,
     endsWith,
     flat,
     whole,

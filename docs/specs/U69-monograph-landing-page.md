@@ -918,11 +918,14 @@ tooling recipe are in the footnote. <sup>s</sup>
 
 3. **Opening a free PDF and a free HTML file**
 
-   Given: a visitor, on a scratch press with its published book
-   "Shorelines", whose formats are "PDF" holding article.pdf, "HTML"
-   holding article.html, "Press link" holding press.html, an HTML file
-   whose one link, "Visit the press", is written "omp://press", and
-   "Notes" holding notes.md, a Markdown file, all on "Open Access", and
+   Given: a visitor, on a site with no "Site Name", on a scratch press
+   with its published book "Shorelines", whose formats are "PDF"
+   holding article.pdf, "HTML" holding article.html, "Press link"
+   holding press.html, an HTML file whose one link, "Visit the press",
+   is written "omp://press", "Press facts" holding facts.html, an HTML
+   file whose text is written "Press: {$pressTitle} Site:
+   [{$siteTitle}] Here: {$currentUrl}", and "Notes" holding notes.md, a
+   Markdown file, all on "Open Access", and
    on a second scratch press with "PDF.js PDF Viewer" off and its
    published book "Coastlines" with the format "PDF" holding article.pdf
    on "Open Access".
@@ -953,6 +956,15 @@ tooling recipe are in the footnote. <sup>s</sup>
      press.html opens. Press "Visit the press" in it: the press's home
      page opens in the file's place under the bar (Fields, the HTML view
      page).
+   - **A file's placeholders**: open "Shorelines"' page again and press
+     "Press facts": the HTML view page of facts.html opens, and under
+     the bar the file reads "Press: {press name} Site: [] Here: "
+     followed by the press's address, "catalog/download/" and the
+     book's, the format's and the file's numbers. The press's name
+     stands in place of "{$pressTitle}", nothing in place of
+     "{$siteTitle}", the site having no "Site Name", and the address the
+     file is served from in place of "{$currentUrl}" (Fields, the HTML
+     view page).
    - **A Markdown file**: open "Shorelines"' page again and press
      "Notes": the browser saves notes.md under its file name and stays
      on the book's page (Rule 13).
@@ -960,8 +972,10 @@ tooling recipe are in the footnote. <sup>s</sup>
      "Coastlines"' page and press "PDF": the browser saves article.pdf
      under its file name and stays on the book's page, with no PDF view
      page (Rule 13; Settings bullet 1).
-   - **Control**: the mail catcher holds no email after the files above
-     were opened (Side effects, "No other email, no notice").
+   - **Control**: from the first file opened to the last, no email
+     reaches the press's principal contact or the two books' Authors:
+     a password reset each of them then requests is the one new email
+     in their mailboxes (Side effects, "No other email, no notice").
      <sup>s</sup>
 
 4. **A file for sale bought with "Manual Fee Payment"**
@@ -1229,10 +1243,6 @@ Left out of the scenarios above, by reason:
     `docs/issues/U13-OPS1-new-version-preview-called-outdated.md`): a new
     version's preview showing the preview notice alone, and an older
     published version's page keeping the outdated notice [report 2026-10-01]
-  - an HTML file written with "{$pressTitle}", "{$siteTitle}" and
-    "{$currentUrl}" showing the press's name, the site's "Site Name"
-    and the file's address in their place (Fields, the HTML view page)
-    [incidental 2026-12-08]
 - **Nothing new to test**:
   - an unassigned Series editor or assistant role opening the preview
     (Actors row 2)
@@ -1260,6 +1270,9 @@ Left out of the scenarios above, by reason:
   - a format with two files, listing them in either order (Rule 11b):
     no scenario's format holds two files, and a test that takes either
     order asserts nothing about the order
+  - a site with a "Site Name", which an HTML file shows in place of
+    "{$siteTitle}" (Fields, the HTML view page): the same placeholder
+    scenario 3 reads filled in, with the name in place of nothing
 - **Register carries it**:
   - A1 (an address that names no book; Rule 3a)
   - A2 (a book published only as an "Author's Original"; Rule 3)
@@ -1306,7 +1319,7 @@ Left out of the scenarios above, by reason:
     the first of a month)
   - A30 (the deprecation notice in the server's error log at each
     opening of an HTML file while the site has no "Site Name"; Fields,
-    the HTML view page)
+    the HTML view page; scenario 3 passes it)
 - **No seed**:
   - a purchase completed through PayPal (Rule 14)
   - the "Downloads" chart keeping the figures of the page's first
@@ -2007,10 +2020,17 @@ today; the reorder on "Reef Notes"' Chapters page is driven on screen
 as `manager`. Scenario 3: "Shorelines"' formats are
 `{name: 'PDF', file: 'article.pdf'}`,
 `{name: 'HTML', file: 'article.html'}`,
-`{name: 'Press link', file: 'press.html'}` and
+`{name: 'Press link', file: 'press.html'}`,
+`{name: 'Press facts', file: 'facts.html'}` and
 `{name: 'Notes', file: 'notes.md'}`, press.html being a small HTML file
 not yet among the fixtures whose one link, "Visit the press", has the
-address `omp://press`; the second press with
+address `omp://press`, and facts.html another, not yet among the
+fixtures, whose body is the one line
+`Press: {$pressTitle} Site: [{$siteTitle}] Here: {$currentUrl}`; the
+site's `title` is left as a fresh fleet has it, empty
+(`docs/process/seed-facts.md`), so the test sets no site setting and
+needs no `@solo` (td28 read "Site: []" with no Site Name and the name
+with one); the second press with
 `plugins: {pdfjsviewerplugin: {enabled: false}}` and "Coastlines" with
 `{name: 'PDF', file: 'article.pdf'}`. Scenario 4: the press with
 `payments: {currency: 'USD', paymentPluginName: 'ManualPayment'}`,
