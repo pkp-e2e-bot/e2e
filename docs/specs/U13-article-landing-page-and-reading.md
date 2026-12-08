@@ -130,6 +130,8 @@ it. On an older version's galley an outdated-version
 notice sits between the bar and the viewer (Rule 12). The browser tab
 reads "View of {title}"; on a French page a journal's reads "Vue de
 {title}" and a preprint server's "##article.pageTitle##" ⚠ [OPS8](#ops8).
+In a language written from right to left the page still runs left to
+right (Rule 21b, [A19](#a19)).
 <sup>d</sup>
 
 | Field (UI label) | Required? | Rules |
@@ -298,12 +300,12 @@ Top to bottom: <sup>j</sup>
    1.0)", on a preprint server "2026-09-24 (Author's Original 1.0)". The
    version shown is plain text; the current version links to the
    article's address and each older one to its own address (Rule 2). A
-   version not yet published, or unpublished since, is not listed. On a French page the version
+   version not yet published, or unpublished since, is not listed. On a French or Arabic page the version
    name reads "##publication.versionStage.display##" ⚠ [A1](#a1).
    <sup>g</sup> <sup>q5</sup>
 9. **The label line** {OPS}. Above the title, "Preprint / {date} ({version
    name})" names the shown version, its date and its name as in the
-   "Versions" list ([A1](#a1) in French). <sup>g</sup>
+   "Versions" list ([A1](#a1) in French or Arabic). <sup>g</sup>
 10. **The galley links.** The side column lists the shown version's
     galleys, in the order of the "Galleys" page
     ([→ Galleys, ordering](U46-galleys.md#order)), in two lists: first
@@ -354,15 +356,18 @@ Top to bottom: <sup>j</sup>
     - 12a. **A new version's preview.** On the preview of a new,
       unpublished version (Rule 4), the version's "PDF", and on a journal
       its "HTML", open their readers under the same outdated notice,
-      though that version is the next one ⚠ [A13](#a13). The PDF reader
-      leaves the date blank while the version has no publication date of
-      its own: "This is an outdated version published on . Read the most
-      recent version." On a journal, with a date saved in the version's
-      "Publication Date" (its "Publication Settings" page), the PDF reader
-      prints that date. Without one, the HTML reader {OJS} prints the day
-      it is opened ("…published on October 4, 2026. …" that day); with
-      one, only the PDF reader was read.
+      though that version is the next one ⚠ [A13](#a13). The date in the
+      notice depends on whether the version has a date of its own, saved
+      in its "Publication Date" (a journal's "Publication Settings" page)
+      or its "Date Posted" (a preprint server's "Preprint entry" page):
       <sup>q9</sup>
+      - without one, the PDF reader leaves the date blank ("This is an
+        outdated version published on . Read the most recent version."),
+        and the HTML reader {OJS} prints the day it is opened ("…published
+        on October 4, 2026. …" that day);
+      - with one, both readers print it: "…published on 2026-11-20. …" in
+        the PDF reader, "…published on November 20, 2026. …" in the HTML
+        reader {OJS}. <sup>q9</sup>
 13. **Galley addresses.** On a journal, the number address of a galley
     that has a URL Path forwards to the article's address followed by
     that URL Path, dropping any version part. For a galley of the
@@ -558,6 +563,18 @@ Top to bottom: <sup>j</sup>
       "##submission.versions##" for "Versions", and
       "##submission.outdatedVersion##" in place of an older version's
       whole notice.
+    - 21b. **A language written from right to left.** In Arabic or
+      another such language, the article's page runs from right to
+      left, its galley links lined up from the right
+      ([Languages & locales](U57-languages-and-locales.md#what-follows),
+      its Rule 21b). The PDF reader page and, on a journal, the HTML
+      reader page do not: they keep the English layout. The return arrow
+      sits at the left, the title starts at the left, the PDF reader's
+      "تنزيل" ("Download") sits at the right, the PDF viewer's toolbar
+      runs left to right, and an older version's notice ("هذه نسخة قديمة
+      منشورة في …", "This is an outdated version published on …") stands
+      in a box set left to right ⚠ [A19](#a19).
+      <sup>[f-a19](#fn-f-a19)</sup>
 22. **The article summary** (Fields). The title and cover open the
     article's address, except where the summary's text lies over the
     cover, on a screen 768 px wide or wider: on a preprint server's lists
@@ -1423,8 +1440,10 @@ Left out of the scenarios above, by reason:
   - A11 (keywords shown in another order than typed; Fields, the
     landing page and the article summary; scenarios 1 and 10 accept
     either order)
-  - A1 and OPS7 (the version names on a French page, and the
+  - A1 and OPS7 (the version names on a French or Arabic page, and the
     preprint's French keywords label; Rules 8, 9, 21)
+  - A19 (the PDF and HTML reader pages laid out left to right in Arabic;
+    Rule 21b; Fields, the PDF and HTML reader pages)
   - A4 (a galley with no file, and the additional files, in a preprint
     server's lists and in a journal's "Latest Publications" without the
     current issue; Rule 22)
@@ -1493,7 +1512,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-09-24; additions
-2026-09-28, 2026-10-02, 2026-10-05, 2026-10-27 and 2026-12-01), unreviewed unless an entry notes otherwise; the team settles them on spec review.
+2026-09-28, 2026-10-02, 2026-10-05, 2026-10-27, 2026-12-01 and 2026-12-08), unreviewed unless an entry notes otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|-----------------------------|------|--------|--------|
@@ -1508,6 +1527,7 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 | [A11](#a11) | Keywords on an article, book or preprint page can appear in another order than the editor typed | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A13](#a13) | The PDF or HTML reader opened from a new version's preview calls that version outdated | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A18](#a18) | An item published on the 1st of a month, or dated in a later month, shows an empty "Downloads" chart | 🐞 | low | issues (claude), 2026-12-02 — re-verified |
+| [A19](#a19) | In Arabic, the PDF and HTML reader pages lay out left to right while the article's page runs right to left | 🐞 | minor | — |
 | [OJS2](#ojs2) | Publication Facts Label settings always warn "Funding Plugin Not Present", for a plugin that no longer exists | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OJS3](#ojs3) | In French (Canada) and every other language without its own labels, article pages show no "Publication Facts" panel | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [OJS4](#ojs4) | With "Recommend Articles by Author" on, article pages never show "Most read articles by the same author(s)" | 🐞 | medium · crash: server | issues (claude), 2026-10-01 — re-verified |
@@ -1553,8 +1573,10 @@ Nothing is lost and every link still opens its version, but neither a
 reader nor an editor can tell the versions apart by name or number in
 French. The release before listed them by number in French ("2026-09-30
 (2)").
-French (Canada) was walked. By the code, every language but English
-shows the key, except a language with no text for the whole entry:
+French (Canada) and Arabic were walked: an Arabic page's "Versions"
+list too reads "2026-12-08 (##publication.versionStage.display##)"
+where the English page reads "2026-12-08 (Version of Record 1.0)". By the code, every
+language but English shows the key, except a language with no text for the whole entry:
 there, as walked in Japanese and Spanish (Mexico), the entry reads
 "##submission.versionIdentity##" instead. The text behind
 the key is only the pattern "stage major.minor", which holds no word.
@@ -1565,7 +1587,8 @@ the name in code instead, so the numbers show at once in every language
 that has the entry's text. After it a French reader sees
 "2026-09-30 (##publication.versionStage.authorOriginal## 2.0)": the
 stage name stays a raw key until it is translated.
-Basis: probe, 2026-10-01. <sup>[f-a1](#fn-f-a1)</sup>
+Basis: probe, 2026-10-01; Arabic walked 2026-12-08. <sup>[f-a1](#fn-f-a1)</sup>
+Report: refresh owed — Arabic walked too, the same key on the article's, preprint's and book's `/ar` pages; the title's and Summary's "In French" may widen to every language but English (2026-12-08)
 
 <a id="a3"></a>
 **A3 — No sentence for an article without downloads** · ❓ · minor.
@@ -1802,6 +1825,21 @@ The chart is off by default. The default theme shows it only once a
 manager picks a bar or line chart under Settings › Website › Appearance
 › Theme, "Usage statistics display options".
 Basis: test run, 2026-12-02. <sup>[f-a18](#fn-f-a18)</sup>
+
+<a id="a19"></a>
+**A19 — In Arabic, the PDF and HTML reader pages lay out left to right while the article's page runs right to left** · 🐞 · minor.
+On a journal or preprint server shown in Arabic, or another language
+written from right to left, the article's or preprint's page runs from
+right to left. Pressing its "PDF", or on a journal its "HTML", opens a
+reader page laid out as in English: the return arrow at the left, the
+title starting at the left, "تنزيل" ("Download") at the right, the PDF
+viewer's toolbar running left to right, and an older version's notice
+in a box set left to right. A visitor expects the reader page to run
+the same way as the page they came from.
+Nothing is lost: every control works and the document shows. A press's
+PDF view page of a book does the same
+([Monograph landing page](U69-monograph-landing-page.md)).
+Basis: probe, 2026-12-08. <sup>[f-a19](#fn-f-a19)</sup>
 
 ### OJS
 
@@ -2693,7 +2731,25 @@ print the version's `datePublished`, the value its "Publication Date"
 box on "Publication Settings" saves ([Publish, schedule &
 versions](U49-publish-schedule-and-versions.md), its Fields); the HTML
 reader formats an empty one as today (`smartyDateFormat()`,
-`new Carbon(null)`), and was not read on a dated version.
+`new Carbon(null)`).
+Live-probed 2026-12-08 (Rules 12, 12a; A13), OJS and OPS `main`, two
+runs each, scratch journal and server, signed out for the published
+versions and as the context's manager for the previews: the older
+version's readers read "…published on 2026-12-08. …" (PDF) and
+"…published on December 8, 2026. …" (OJS HTML), their arrow and title
+opening the unversioned page; with the new version's "PDF" given
+`replacement.pdf` by "Change File" before it was published, the older
+reader's document and "Download" were the first file (243 bytes), the
+current reader's `replacement.pdf` (398 bytes). A new version left
+unpublished, its "Preview" opened from the version page's header: the
+PDF reader read "…published on . …" on both and OJS's HTML reader the
+day of the drive. With 2026-11-20 saved in the version's "Publication
+Date" (OJS, "Publication Settings") or "Date Posted" (OPS, "Preprint
+entry"), the box reading it again after the page was reopened and the
+stored `date_published` 2026-11-20, the PDF reader read "This is an
+outdated version published on 2026-11-20. Read the most recent
+version." on both, and OJS's HTML reader "This is an outdated version
+published on November 20, 2026. Read the most recent version."
 
 <a id="fn-q10"></a>
 **q10** — Live-probed 2026-09-25 (Rule 13; OPS3), OJS and OPS, signed
@@ -3283,7 +3339,14 @@ the date printed "2026-09-24" in French as in English. Live-probed
 2026-10-05 (note q5): the French key held on a journal, a preprint
 server and a press's book page. How new texts
 reach translators, and what the proposed fix would show, are read from
-the code: no screen on this build shows them.
+the code: no screen on this build shows them. Live-probed 2026-12-08
+(Rule 8; A1), OJS, OMP and OPS `main`, two runs each, Arabic installed
+and ticked under "UI" on a scratch journal, press and server, signed
+out: the `/ar` article's, book's and preprint's "Versions" read
+"2026-12-08 (##publication.versionStage.display##)", the English pages
+"2026-12-08 (Version of Record 1.0)" ("Author's Original 1.0" on the
+server); `publication.versionStage.display` exists in
+`lib/pkp/locale/en` alone.
 Issue report: [pkp-e2e#228](https://github.com/pkp/e2e/issues/228) ([docs/issues/U13-A1-french-version-name-raw-key.md](../issues/U13-A1-french-version-name-raw-key.md)).
 
 <a id="fn-f-a2"></a>
@@ -3471,6 +3534,36 @@ where "Jan 2026" to "Dec 2026" were expected; every run of 2026-11-30
 passed it. The same day on a freshly reset OPS install, the preprint
 published that day showed the same empty chart (no labels).
 Issue report: [pkp-e2e#1134](https://github.com/pkp/e2e/issues/1134) ([docs/issues/U13-A18-downloads-chart-empty-on-first-of-month.md](../issues/U13-A18-downloads-chart-empty-on-first-of-month.md)).
+
+<a id="fn-f-a19"></a>
+**f-a19** — Notes d and e: the reader pages are the plugins' own
+documents. `pdfJsViewer`'s `templates/display.tpl` (OJS and OPS) and
+`htmlArticleGalley`'s write `lang` on `<html>` and no `dir` on `<html>`
+or `<body>`, where the frontend's
+`lib/pkp/templates/frontend/components/header.tpl` writes
+`dir="{$currentLocaleLangDir}"` on `<body>`
+([Languages & locales](U57-languages-and-locales.md), its note q);
+the pdf.js frame's `web/viewer.html` hard-codes `<html dir="ltr">`.
+Live-probed 2026-12-08 (Rule 21b; Fields, the PDF and HTML reader
+pages), OJS and OPS `main`, two runs each, Arabic installed on the site
+by the Site Administrator ("Install Locale") and ticked under "UI" on a
+scratch journal and server, signed out, the `/ar` pages at 1280 px wide:
+the article's and preprint's page had `<html lang="ar">` and a
+`dir="rtl"` body, "PDF (الإنجليزية)" right of "HTML (الإنجليزية)"; the
+PDF reader (OJS, OPS) and the HTML reader (OJS) reached by pressing
+them had `<html lang="ar">`, no `dir`, a body computed `direction: ltr`,
+the return arrow at x 0, the title link from the left, "تنزيل" at x 1192
+(header `a.download`), and the pdf.js frame `<html dir="ltr">` with its
+toolbar from "Manage pages" at x 9 to "Tools" at x 1251, as on the
+English pages. "تنزيل" saved `article.pdf` / `preprint.pdf`, the browser
+staying on the reader, and the return arrow opened the `/ar` page, right
+to left again. An older version's readers read "هذه نسخة قديمة منشورة في
+2026-12-08. إقرأ النسخة الأحدث." (the HTML reader "…في ديسمبر 8, 2026. …")
+in a notice box computed `direction: ltr`. A press's PDF view page of a
+book (OMP `main`, the control) laid out the same way; its page script
+failed with "PDFJS is not defined" on every visit, the known fault of
+[Monograph landing page](U69-monograph-landing-page.md#a23), its A23.
+Arabic was unticked and removed from the site after the runs.
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — `CitationStyleLanguagePlugin::getTemplateData()` passes
