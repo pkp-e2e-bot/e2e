@@ -398,7 +398,8 @@ validation-variant server (harness.md) covers the config-file settings.
   install default, so the seeded context's Details step shows an optional
   "Keywords" field, a references box and a Funders section on all three apps;
   a scratch context seeded `metadata: {keywords: 'off'}` shows no "Keywords"
-  field.
+  field. A fresh press has no `thema` setting, which reads as "Thema
+  Subjects" off (`metadata.thema` sets it).
 - A fresh scratch journal has no issues; "Schedule For Publication" › Review
   Publishing Details then carries no "Issue Assignment" group and the confirm
   window reads "…This will be published immediately without any issue
@@ -710,9 +711,11 @@ validation-variant server (harness.md) covers the config-file settings.
 - A draft seeded `submitted: false` opens the author's wizard at
   `submission?id=<id>` on its first step, "Upload Files", with "Details" not
   yet reached (its inputs sit hidden in the DOM); "Continue" reaches it
-  without a file. The submission scenario has no term keys (keywords,
-  subjects, disciplines, agencies): save them on Publication › Metadata as a
-  manager, which a published version accepts too.
+  without a file. The submission scenario's term keys (`keywords`,
+  `subjects`, and on a press Thema categories as `{thema: '<code>'}`) need
+  `submitted: true` (scenarios.md); a draft's terms are saved on the
+  wizard's own step, and a published version accepts them on Publication ›
+  Metadata too.
 - OJS overrides several lib/pkp event-log strings in its own
   `locale/en/locale.po` (the wizard's submit entry reads "Article submitted"
   where lib/pkp says "Initial submission completed."); grep the app's

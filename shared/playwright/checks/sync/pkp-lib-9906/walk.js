@@ -31,6 +31,8 @@
 //   9e the old author dashboard address as the book's author: 500 on OMP `main` only (author-dashboard.js)
 // Round 4 (2026-12-07): `main` omp 66e93fd382, pkp-lib 33a47e07db, ui-library 45fea10bf3; 3.5 omp 042361ebd7, pkp-lib
 // c9944f479a, ui-library da8eeb507c. Steps 1–9 give round 3's facts on both branches; 9e redirects on `main` too.
+// 2026-12-08 (merged, omp 8ce492d9bc): step 1 ticks "Enable subject metadata" before looking for the Thema box, which
+// it had not found since round 3 (the option shows only under a ticked subjects box); this step change is not yet re-run.
 const fs = require('fs');
 const path = require('path');
 const {spawnSync} = require('child_process');
@@ -118,6 +120,13 @@ forEachApp(async (app) => {
         })());
         fact('1 metadata settings panel', {hasThema: /Thema/.test(panelText), excerpt: (panelText.match(/Subjects[\s\S]{0,600}/) || [''])[0]});
         await shot(page, '1-settings').catch(() => {});
+        // Since round 3 the option shows only while "Enable subject metadata" is ticked, which the dataset press
+        // arrives without: tick it first (unsaved until the Save below; step 2 saves subjects "enable" anyway).
+        const subjBox1 = page.getByRole('checkbox', {name: 'Enable subject metadata', exact: true}).first();
+        if (await subjBox1.isVisible().catch(() => false) && !(await subjBox1.isChecked().catch(() => true))) {
+            await subjBox1.check({timeout: T});
+            await page.waitForTimeout(500);
+        }
         const themaBox = page.getByRole('checkbox', {name: /Enable Thema subject categories/}).first();
         if (await themaBox.isVisible().catch(() => false)) {
             await themaBox.check({timeout: T});

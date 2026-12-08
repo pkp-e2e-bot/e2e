@@ -11,7 +11,12 @@
  * without Enter to read its suggestion list (U40 S2), and a future "Date
  * Published" saved on "Catalog Entry" and then published, which schedules
  * the monograph (U22 S3). The frame itself (header, menu, status box, the return
- * and delete dialogs) is the shared `WorkflowPage`.
+ * and delete dialogs) is the shared `WorkflowPage`. A term field of any
+ * form (the "Metadata" page's Subjects or Keywords, the wizard's "For the
+ * Editors" Subjects) is driven through `termControl()` and the helpers
+ * after it: its list read after its own lookup, an entry entered or
+ * picked, a chip removed, the chips read, the help tooltip hovered (U40
+ * S13, the press's Thema subject categories).
  */
 const {expect} = require('@playwright/test');
 const {WorkflowPage} = require('../../../../shared/playwright/pages/WorkflowPage.js');
@@ -225,6 +230,158 @@ async function clearKeywordBox(page) {
 }
 
 /**
+ * One term field's box for one language, with what hangs off it: its
+ * `.pkpFormField` (the help tooltip, the error under it), its suggestion
+ * list's options and its chips. The box is the form's own control id,
+ * `{form}-{item}-control-{locale}` (`metadata-subjects-control-en` on the
+ * "Metadata" page, `forTheEditors-subjects-control-en` on the wizard's
+ * "For the Editors"); each language column is a field of its own. Added
+ * for U40 S13.
+ *
+ * @param {import('@playwright/test').Page} page
+ * @param {{form?: string, item?: string, locale?: string}} [where]
+ */
+function termControl(page, {form = 'metadata', item = 'subjects', locale = 'en'} = {}) {
+    const box = page.locator(`[id="${form}-${item}-control-${locale}"]`);
+    return {
+        page,
+        locale,
+        box,
+        field: page.locator('.pkpFormField').filter({has: box}).last(),
+        options: page.locator('.pkpAutosuggest__autosuggester').filter({has: box}).getByRole('option'),
+        chips: page.locator('.pkpAutosuggest__inputWrapper').filter({has: box}).locator('.pkpAutosuggest__selection'),
+    };
+}
+
+/**
+ * Type `term` into a term box without pressing Enter, bounded by the
+ * field's own lookup for that text in that language (`api/v1/vocabs?…
+ * &term=…&locale=…`, a quarter of a second after the typing stops, U40
+ * fn-e) and by the page applying the answer (`termSuggestionsApplied`).
+ * Resolves with the names the lookup answered; the list is
+ * `control.options`, the typed text first where the field takes free text.
+ *
+ * @param {ReturnType<typeof termControl>} control
+ * @param {string} term
+ * @returns {Promise<string[]>}
+ */
+async function typeTerm(control, term) {
+    const {page, box, locale} = control;
+    const fetched = page.waitForResponse(
+        (r) => {
+            const url = new URL(r.url());
+            return (
+                url.pathname.endsWith('/vocabs') &&
+                url.searchParams.get('term') === term &&
+                url.searchParams.get('locale') === locale
+            );
+        },
+        {timeout: 30_000}
+    );
+    await box.click();
+    await box.fill(term);
+    const response = await fetched;
+    expect(response.ok(), `the term lookup answered ${response.status()}`).toBe(true);
+    const answered = (await response.json()).map((entry) => entry.name);
+    await termSuggestionsApplied(page);
+    return answered;
+}
+
+/**
+ * Empty a term box (nothing added), resolved once its list has closed.
+ *
+ * @param {ReturnType<typeof termControl>} control
+ */
+async function clearTerm(control) {
+    await control.box.fill('');
+    await expect(control.options).toHaveCount(0, {timeout: 30_000});
+}
+
+/**
+ * Type `term`, let its list settle, and press Enter; resolved once the box
+ * has emptied (Enter takes the list's first entry: the typed text where
+ * free text is allowed, the first category where it is not, nothing when
+ * the list is empty). What became a chip is the caller's to read.
+ *
+ * @param {ReturnType<typeof termControl>} control
+ * @param {string} term
+ */
+async function enterTerm(control, term) {
+    await typeTerm(control, term);
+    await control.box.press('Enter');
+    await expect(control.box).toHaveValue('', {timeout: 30_000});
+}
+
+/**
+ * Type `term`, let its list settle, and click the entry whose first line
+ * is `heading` (a category's heading, never typed in full: U40 OMP6);
+ * resolved once its chip shows.
+ *
+ * @param {ReturnType<typeof termControl>} control
+ * @param {string} term
+ * @param {string} heading
+ */
+async function pickTerm(control, term, heading) {
+    await typeTerm(control, term);
+    const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    await control.options.filter({hasText: new RegExp(`^\\s*${escaped}`)}).first().click();
+    await expect(removeTermButton(control, heading)).toBeVisible({timeout: 30_000});
+}
+
+/** A chip's "Remove {label}" button. */
+function removeTermButton(control, label) {
+    return control.field.getByRole('button', {name: `Remove ${label}`, exact: true});
+}
+
+/** Press a chip's "Remove {label}" and wait for the chip to go. */
+async function removeTerm(control, label) {
+    await removeTermButton(control, label).click();
+    await expect(removeTermButton(control, label)).toHaveCount(0, {timeout: 30_000});
+}
+
+/**
+ * Assert the box's chips, in order, by their shown labels (the "Remove …"
+ * button's screen-reader text left out), polled until they match.
+ *
+ * @param {ReturnType<typeof termControl>} control
+ * @param {string[]} labels
+ */
+async function expectTermChips(control, labels) {
+    await expect
+        .poll(
+            () =>
+                control.chips.evaluateAll((els) =>
+                    els.map((el) => {
+                        const copy = /** @type {HTMLElement} */ (el.cloneNode(true));
+                        copy.querySelectorAll('button').forEach((b) => b.remove());
+                        return (copy.textContent || '').replace(/\s+/g, ' ').trim();
+                    })
+                ),
+            {timeout: 30_000}
+        )
+        .toEqual(labels);
+}
+
+/**
+ * Hover the field's help icon and return the tooltip it opens (a locator
+ * the caller asserts on; `closeTermTooltip` moves the pointer off).
+ *
+ * @param {ReturnType<typeof termControl>} control
+ */
+async function openTermTooltip(control) {
+    await control.field.locator('.tooltipButton').first().hover();
+    const tip = control.page.locator('.v-popper__popper--shown .v-popper__inner').last();
+    await expect(tip).toBeVisible({timeout: 30_000});
+    return tip;
+}
+
+/** Move the pointer off a hovered tooltip and wait for it to close. */
+async function closeTermTooltip(control) {
+    await control.page.mouse.move(0, 0);
+    await expect(control.page.locator('.v-popper__popper--shown')).toHaveCount(0, {timeout: 30_000});
+}
+
+/**
  * On an open workflow, open the shown version's "Catalog Entry" page from
  * the side menu, type `value` (YYYY-MM-DD) into its "Date Published" box
  * and press that form's "Save", bounded by the publication's write
@@ -276,4 +433,9 @@ async function scheduleShownVersion(page) {
     await expect(controls.getByRole('button', {name: 'Unschedule', exact: true})).toBeVisible({timeout: 30_000});
 }
 
-module.exports = {UNPUBLISH_QUESTION, unpublishFromWorkflow, saveLicenseFields, createNewVersion, retitleVersion, publishShownVersion, saveCatalogEntryDatePublished, scheduleShownVersion, keywordsField, typeKeywordForSuggestions, clearKeywordBox};
+module.exports = {
+    UNPUBLISH_QUESTION, unpublishFromWorkflow, saveLicenseFields, createNewVersion, retitleVersion,
+    publishShownVersion, saveCatalogEntryDatePublished, scheduleShownVersion, keywordsField,
+    typeKeywordForSuggestions, clearKeywordBox, termControl, typeTerm, clearTerm, enterTerm,
+    pickTerm, removeTermButton, removeTerm, expectTermChips, openTermTooltip, closeTermTooltip,
+};

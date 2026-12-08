@@ -704,6 +704,16 @@ test.describe('submission intake configuration (U58) — OPS', () => {
         await expect(md.choices(SUBJECTS)).toHaveCount(3);
         await expect(md.choiceStartingWith(SUBJECTS, 'Do not request')).toBeChecked();
 
+        // "Thema Subjects": a preprint server shows none, read the way the
+        // "Subjects" heading and its box are read, with "Enable subject
+        // metadata" ticked (Fields; Rule 11a). The press's item is unmounted,
+        // not hidden, so a count of 0 is the absence.
+        const group = (name) => md.panel.getByRole('group', {name, exact: true});
+        await expect(group('Subjects')).toBeVisible();
+        await expect(group('Subjects').getByRole('checkbox', {name: SUBJECTS, exact: true})).toBeChecked();
+        await expect(group('Thema Subjects')).toHaveCount(0);
+        await expect(md.box('Enable Thema subject categories')).toHaveCount(0);
+
         // Unticked and ticked again: back at "Do not request …" (Rule 10).
         await md.choice(KEYWORDS, KW_REQUIRE).check();
         await expect(md.choice(KEYWORDS, KW_REQUIRE)).toBeChecked();

@@ -779,6 +779,28 @@ fresh context has `keywords`, `citations` and `funders` at `request` and the
 rest off. An item at `require` is a submit blocker: the wizard's "Details"
 step shows its field and "Review" reports it until it is filled.
 
+`metadata.thema` (a press; pkp/pkp-lib#9906) is the same tab's "Thema
+Subjects" option under "Subjects": `off` (the box "Enable Thema subject
+categories" unticked, stored `0`), `enable` (ticked with "Allow free-text
+subjects alongside Thema subject categories.", the choice a fresh tick
+selects) or `require` ("Only allow Thema subject categories."), stored as the
+tab's "Save" stores them; any other word (`request` too) is a 400, and so is
+the item on a journal or a preprint server, whose tab has no such option. A
+new press has no `thema` row, which reads as off, as does `0`. The tab shows
+the option only while "Enable subject metadata" is ticked, but its "Save"
+posts it either way, so a press seeded `{subjects: 'off', thema: 'require'}`
+is the one whose subjects were unticked after Thema was set (rows `subjects`
+`0`, `thema` `require`, as the screen leaves them): its tab shows no Thema
+option until "Enable subject metadata" is ticked, which brings it back as
+stored. A test that wants Thema on the "Metadata" page or in the wizard seeds
+`subjects` too (`enable`, or `request` / `require` for the wizard's "For the
+Editors" step). With Thema on, the "Subjects" field offers Thema categories
+(`subjects` on a submission, below), its help reads "Select the Thema subject
+categories…", and under `require` it takes no free text. Right after a "Save"
+with "Enable subject metadata" unticked the tab shows the Thema option again
+under the unticked box until the page is reloaded (the save's answer carries
+`subjects` as the string "0"); a test reads the tab after a reload.
+
 ### `citationsMetadataLookup`
 
 `citationsMetadataLookup` (boolean): the same screen's "References Metadata
@@ -2554,7 +2576,8 @@ tables read. Each entry is one day,
   file; `jatsViews` (OJS alone, a 400 elsewhere), the landing page's "JATS
   XML" link. An entry names at least one visit. A file download is sorted as
   the download handler sorts it: by the file's type into "PDF", "HTML" or
-  "Other" (a Word file counts as "Other" on the page), and a file of a
+  "Other" (a Word file counts in the chart's "Files" alone, in none of the
+  page's "Other", "File Views" or "Total": U64 A17), and a file of a
   supplementary or non-document component ("Data Set", a press's "Appendix")
   is a "Supplementary File" in "Download Files" and not in the page's "File
   Views".
@@ -2669,7 +2692,34 @@ the publication), in the shape the page posts them:
   in one PUT; the stored entries, the one "metadata updated" line and the
   reopened page equal a by-hand save; the page shows both fields only with
   the press's `metadata.subjects` and `metadata.disciplines` on, which the
-  keys do not read). OMP answers 400 on every other key of this list (the
+  keys do not read). A press's `subjects` also takes Thema subject
+  categories (pkp/pkp-lib#9906), each written `{thema: 'FJH'}` among the
+  free-text terms, in the order given (the first category is the book's
+  main subject in the ONIX export): the chip the field keeps when a Thema
+  suggestion is picked, stored `{name, identifier, source: 'thema'}` with
+  `name` the Thema list's heading for the code in that list's locale
+  ("Historical adventure fiction" for FJH in `en`, "Fictions et romans
+  d’aventures historiques" in `fr_CA`); the page posts
+  `subjects[en][0][name]=Historical+adventure+fiction&subjects[en][0][source]=thema&subjects[en][0][identifier]=FJH&subjects[en][1][name]=…`
+  in the same PUT, and the stored entries (one per chip, `name` under the
+  locale, `identifier` and `source` unlocalized), the one "metadata updated"
+  line and the reopened page equal a by-hand pick. A code the Thema list
+  lacks (unknown, a qualifier such as `1KBC`, lower case) is a 400 naming
+  `subjects.<i>.thema`: the field never offers it. The press's
+  `metadata.thema` is not read, but the save applies its rules as the
+  page's "Save" meets them, the same 400 with the page's sentence: with
+  `enable` or `require`, a category beside one of its parents (FJ with FJH,
+  "Do not assign a Thema category together with one of its broader parent
+  categories (FJ and FJH)…"); with `require`, a free-text term ("This press
+  only accepts subjects from the Thema subject classification…"; the field
+  there makes no chip of typed text). With Thema off the entries are stored
+  as given, the state of a book saved while Thema was on and the setting
+  switched off after (the field then offers no Thema category). So a book
+  whose stored free text meets `require` is seeded on a press at `enable`
+  (or `off`), and the press is switched to `require` afterwards: on the tab,
+  or by the tab's own `PUT contexts/{id}` with `thema=require`. OJS and OPS
+  take free-text terms only (an entry `{thema}` is a 400 there). OMP
+  answers 400 on every other key of this list (the
   cover on the "Catalog Entry" page, `supportingAgencies`), which no parity
   drive has read there. On all three
   apps the placement is typed after the submit, so it is a category added

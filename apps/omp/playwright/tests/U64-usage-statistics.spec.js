@@ -158,6 +158,48 @@ function lastThirty(values = {}) {
     return out;
 }
 
+/** The month labels from `firstIso`'s month to yesterday's, as the chart writes them ("March 2024"…). */
+function monthsSince(firstIso) {
+    const out = [];
+    const end = utcDay(1).slice(0, 7);
+    let [y, m] = firstIso.slice(0, 7).split('-').map(Number);
+    for (let ym = firstIso.slice(0, 7); ym <= end; ym = `${y}-${String(m).padStart(2, '0')}`) {
+        out.push(monthLabel(ym));
+        m += 1;
+        if (m > 12) {
+            m = 1;
+            y += 1;
+        }
+    }
+    return out;
+}
+
+/**
+ * The chart's copy for screen readers (Rule 10a; footnote d): the hidden
+ * table beside the chart, found through the accessibility tree as a
+ * `table` named by its caption. Its column headers are its `columnheader`s,
+ * each row a `rowheader` (the day or month) and a `cell` (the figure).
+ */
+function chartCopy(page, caption) {
+    return page.locator('.pkpStats__graph').getByRole('table', {name: caption, exact: true});
+}
+
+/**
+ * The copy reads `caption`, the column headers `headers` and, when
+ * `points` (`[[label, value]…]`) is given, exactly those rows; it is the
+ * one table beside the chart.
+ */
+async function expectChartCopy(page, caption, headers, points) {
+    const copy = chartCopy(page, caption);
+    await expect(copy, `the chart's copy is named "${caption}"`).toHaveCount(1, {timeout: T});
+    await expect(page.locator('.pkpStats__graph table'), 'one copy beside the chart').toHaveCount(1);
+    await expect(copy.getByRole('columnheader')).toHaveText(headers);
+    if (points) {
+        await expect(copy.getByRole('rowheader')).toHaveText(points.map(([label]) => label), {timeout: T});
+        await expect(copy.getByRole('cell')).toHaveText(points.map(([, value]) => value), {timeout: T});
+    }
+}
+
 /** The "Last 30 days" range as the page writes it. */
 const RANGE_30 = () => `${utcDay(31)} — ${utcDay(1)}`;
 /** … and as the Download window and its files write it. */
@@ -249,6 +291,24 @@ test.describe('Statistics — usage', () => {
         await expect(articles.emptyLine(W.noArticles)).toBeVisible();
         await expect(articles.itemRows).toHaveCount(0);
 
+        // The chart from the keyboard: from "Catalog Entries" Tab goes to
+        // "Files", "Daily", then past the greyed "Monthly" and the chart to
+        // "Download Report"; no point of the chart takes the focus (Rule
+        // 10a). Each press is read on the focused element itself.
+        await articles.chartButton(W.abstracts).focus();
+        await expect(articles.chartButton(W.abstracts), 'control: the walk starts on "Catalog Entries"').toBeFocused();
+        const tabStops = [
+            ['"Files"', articles.chartButton('Files')],
+            ['"Daily"', articles.chartButton('Daily')],
+            ['"Download Report", past "Monthly" and the chart', articles.downloadReportButton],
+        ];
+        for (const [name, target] of tabStops) {
+            await page.keyboard.press('Tab');
+            await expect(target, `Tab moves the focus to ${name}`).toBeFocused();
+            await expect(page.locator('.pkpStats__graph canvas:focus, .pkpStats__graph .sr-only :focus'), 'no point of the chart holds the focus').toHaveCount(0);
+        }
+        await expect(articles.chartButton('Monthly'), '"Monthly" is greyed').toBeDisabled();
+
         // "Filters": the panel opens, listing the press's series under
         // "Series" (Rule 11; OMP2).
         await articles.expectFiltersOpen(false);
@@ -287,6 +347,9 @@ test.describe('Statistics — usage', () => {
         await expect(journal.cells(PRESS_NAME)).toHaveText([PRESS_NAME, '0']);
         await expect(journal.rowLink(PRESS_NAME)).toHaveAttribute('target', '_blank');
         await expect(journal.rowLink(PRESS_NAME)).toHaveAttribute('href', new RegExp(`/index\\.php/${PRESS}(/en)?/?$`));
+        // The chart's copy for screen readers: "Total views by date", "Date"
+        // and "Views", one row per day of the range at 0 (Rule 10a; Fields).
+        await expectChartCopy(page, 'Total views by date', ['Date', 'Views'], lastThirty());
         await expect(journal.infoIcon).toContainText(W.journalInfo);
         expect(await journal.tooltip()).toBe(W.journalTooltip);
 
@@ -389,10 +452,17 @@ test.describe('Statistics — usage', () => {
         expect(sent, 'pressing "Abstract Views" fetches nothing').toEqual([]);
 
         // The chart: catalog entries by day, then files (Rules 10, 12; OMP2).
+        // Each time its copy for screen readers holds the same points under
+        // its own caption and columns, the press's first still headed
+        // "Abstract Views" (Rule 10a; Fields; OMP2).
         await stats.expectTimeline(lastThirty({1: 10, 5: 6, 10: 3}));
+        await expectChartCopy(page, 'Total catalog views by date', ['Date', 'Abstract Views'], lastThirty({1: 10, 5: 6, 10: 3}));
         await stats.pressChart('Files');
         await stats.expectTimeline(lastThirty({1: 6, 10: 1}));
+        await expectChartCopy(page, 'Total file views by date', ['Date', 'File Views'], lastThirty({1: 6, 10: 1}));
+        await expect(chartCopy(page, 'Total catalog views by date'), 'the first caption is gone after "Files"').toHaveCount(0);
         await stats.pressChart(W.abstracts);
+        await expectChartCopy(page, 'Total catalog views by date', ['Date', 'Abstract Views'], lastThirty({1: 10, 5: 6, 10: 3}));
 
         // The title link opens the published book page in a new tab (Rule 12).
         await expect(stats.rowLink(AXOLOTL)).toHaveAttribute('target', '_blank');
@@ -500,6 +570,11 @@ test.describe('Statistics — usage', () => {
         await expect(stats.chartButton('Monthly')).toHaveAttribute('aria-pressed', 'true');
         await expect(stats.chartButton('Daily')).toBeDisabled();
         await expect.poll(async () => (await stats.timeline())[0], {timeout: T}).toEqual([monthLabel('2024-03-05'), '0']);
+        // Its copy for screen readers: one row per month, the first "March
+        // 2024", the caption still "… by date" (Rule 10a; OMP2).
+        await expectChartCopy(page, 'Total catalog views by date', ['Date', 'Abstract Views']);
+        await expect(chartCopy(page, 'Total catalog views by date').getByRole('rowheader')).toHaveText(monthsSince('2024-03-05'), {timeout: T});
+        await expect(chartCopy(page, 'Total catalog views by date').getByRole('rowheader').first()).toHaveText('March 2024');
 
         // A Custom Range (Rules 8, 10).
         await stats.applyCustomRange(utcDay(50), utcDay(40));

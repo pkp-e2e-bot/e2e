@@ -312,6 +312,31 @@ class MetadataForm extends SettingsForm {
         return this.panel.getByRole('checkbox', {name: label, exact: true});
     }
 
+    /**
+     * An item's heading by its words ("Thema Subjects"): the legend of the
+     * item's fieldset (none while the item is not shown; a field hidden by
+     * the box it depends on is unmounted, not hidden).
+     */
+    itemHeading(name) {
+        return this.panel.locator('fieldset.pkpFormField > legend').filter({hasText: new RegExp(`^\\s*${esc(name)}\\s*$`)});
+    }
+
+    /** Every item heading of the tab, in screen order. */
+    itemHeadings() {
+        return this.panel.locator('fieldset.pkpFormField > legend');
+    }
+
+    /**
+     * The heading shown right after `name` (the next item down the tab),
+     * read once `name` shows; null when `name` is the last.
+     */
+    async headingAfter(name) {
+        await expect(this.itemHeading(name)).toBeVisible({timeout: T});
+        const texts = (await this.itemHeadings().allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
+        const i = texts.indexOf(name);
+        return i >= 0 && i + 1 < texts.length ? texts[i + 1] : null;
+    }
+
     /** The item's fieldset, found by its box. */
     item(boxLabel) {
         return this.panel.locator('fieldset.pkpFormField').filter({has: this.page.getByRole('checkbox', {name: boxLabel, exact: true})}).first();

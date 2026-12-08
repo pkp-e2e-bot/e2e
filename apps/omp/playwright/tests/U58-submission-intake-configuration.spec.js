@@ -7,16 +7,19 @@
  * Manager, Series editor, Funding Coordinator, "This press …", the
  * "Monograph Components" list with its fifteen rows from "Appendix" to
  * "Other" ("Book Manuscript" required, OMP3), "Enable type metadata"
- * ticked on a new press (OMP3), the About › "Submissions" page with no
- * section block (a press shows none), "Index" as the component a file
- * carries and "Prospectus" as the one deleted.
+ * ticked on a new press (OMP3), "Thema Subjects" under "Subjects" on the
+ * "Metadata" tab with its {OMP} bullets in S5 (OMP4, Rules 10a, 11a), the
+ * About › "Submissions" page with no section block (a press shows none),
+ * "Index" as the component a file carries and "Prospectus" as the one
+ * deleted.
  * Spec: docs/specs/U58-submission-intake-configuration.md
  *
  * Deliberately NOT covered (register IDs from the spec's Findings register;
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap; the
  * spec's Coverage section is the record of everything else left out):
  * - A1 ❓, A2 🐞, A3 ❓, A4 ❓, A5 ❓, A6 ❓, A7 🐞, A8 🐞, A9 🐞, A10 🐞,
- *   A11 ❓, A12 🐞, A15 🐞
+ *   A11 ❓, A12 🐞, A15 🐞, OMP5 ❓ (S5 reads each saved Thema state after a
+ *   reload only)
  * - OJS1, OPS1, OPS2 (another app's)
  *
  * Seeding: scenario endpoints only. S1 reads the seeded press
@@ -26,6 +29,7 @@
  * (`makesubmissionblockplugin` enabled) and `sidebar`, S7 through
  * `components` ("Field Notes" added), a submitted monograph whose file
  * carries "Index" (`files[].genre`) and a draft (`submitted: false`), as S3.
+ * S5's press is made without `metadata.thema` (a new press's unticked box).
  * Every setting a scenario changes is changed on the tabs themselves, the
  * feature under test. Signed-out reads run in a context with an empty
  * storage state (patterns.md, parallel lesson 8); every actor gets its own
@@ -37,6 +41,7 @@ const {
     WorkflowSubmissionSettings,
     AboutSubmissionsPage,
     saveWatchingStatus,
+    saveShowingStatus,
 } = require('../../../../shared/playwright/pages/SubmissionIntakePages.js');
 const {SettingsPages} = require('../../../../shared/playwright/pages/ContextIdentityPages.js');
 const {notices, markNotices, pastCloseWindow} = require('../../../../shared/playwright/pages/SectionsPages.js');
@@ -97,6 +102,10 @@ const LOOKUP_BOX = 'Enable references structuring and metadata lookup';
 const FUNDERS_BOX = 'Enable funder metadata';
 const GRANT_BOX = 'Enable Grant ID validation.';
 const COVERAGE_BOX = 'Enable coverage metadata';
+const THEMA = 'Thema Subjects';
+const THEMA_BOX = 'Enable Thema subject categories';
+const THEMA_FREE = 'Allow free-text subjects alongside Thema subject categories.';
+const THEMA_ONLY = 'Only allow Thema subject categories.';
 const DISABLE_HELP =
     'Prevent users from submitting new monographs to the press. Submissions can be disabled for individual press series on the press series settings page.';
 
@@ -701,6 +710,49 @@ test.describe('submission intake configuration', () => {
         await expect(md.choices(SUBJECTS_BOX)).toHaveCount(3);
         await expect(md.choiceStartingWith(SUBJECTS_BOX, 'Do not request')).toBeChecked();
 
+        // "Thema Subjects": now shown, right under "Subjects", its box unticked (OMP4).
+        await expect(md.itemHeading(THEMA)).toBeVisible({timeout: T});
+        await expect.poll(() => md.headingAfter('Subjects'), {timeout: T}).toBe(THEMA);
+        await expect(md.box(THEMA_BOX)).toBeVisible();
+        await expect(md.box(THEMA_BOX)).not.toBeChecked();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(0);
+
+        // "Thema Subjects" ticked: two choices, "Allow free-text …" selected (Rule 10a).
+        await md.box(THEMA_BOX).check();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(2);
+        await expect(md.choice(THEMA_BOX, THEMA_FREE)).toBeChecked();
+        await expect(md.choice(THEMA_BOX, THEMA_ONLY)).not.toBeChecked();
+
+        // "Thema Subjects" unticked and ticked again: back at "Allow free-text …" (Rule 10a).
+        await md.choice(THEMA_BOX, THEMA_ONLY).check();
+        await expect(md.choice(THEMA_BOX, THEMA_ONLY)).toBeChecked();
+        await md.box(THEMA_BOX).uncheck();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(0);
+        await expect(md.box(THEMA_BOX)).toBeVisible();
+        await expect(md.box(THEMA_BOX)).not.toBeChecked();
+        await md.box(THEMA_BOX).check();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(2);
+        await expect(md.choice(THEMA_BOX, THEMA_FREE)).toBeChecked();
+        await expect(md.choice(THEMA_BOX, THEMA_ONLY)).not.toBeChecked();
+        await md.choice(THEMA_BOX, THEMA_ONLY).check();
+        await expect(md.choice(THEMA_BOX, THEMA_ONLY)).toBeChecked();
+
+        // "Thema Subjects" hidden, not saved: gone with "Subjects" unticked,
+        // back as it was once ticked again (Rule 11a).
+        await md.box(SUBJECTS_BOX).uncheck();
+        await expect(md.choices(SUBJECTS_BOX)).toHaveCount(0);
+        await expect(md.itemHeading(THEMA)).toHaveCount(0);
+        await expect(md.box(THEMA_BOX)).toHaveCount(0);
+        await expect(md.itemHeading('Subjects')).toBeVisible();
+        await expect(md.itemHeading('Disciplines')).toBeVisible();
+        await md.box(SUBJECTS_BOX).check();
+        await expect(md.itemHeading(THEMA)).toBeVisible({timeout: T});
+        await expect(md.box(THEMA_BOX)).toBeChecked();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(2);
+        await expect(md.choice(THEMA_BOX, THEMA_ONLY)).toBeChecked();
+        await expect(md.choice(THEMA_BOX, THEMA_FREE)).not.toBeChecked();
+        await expect(md.choiceStartingWith(SUBJECTS_BOX, 'Do not request')).toBeChecked();
+
         // Unticked and ticked again: back at "Do not request …".
         await md.choice(KEYWORDS_BOX, KEYWORDS_REQUIRE).check();
         await expect(md.choice(KEYWORDS_BOX, KEYWORDS_REQUIRE)).toBeChecked();
@@ -726,6 +778,12 @@ test.describe('submission intake configuration', () => {
         await expect(md.box(KEYWORDS_BOX)).toBeChecked();
         await expect(md.choice(KEYWORDS_BOX, KEYWORDS_REQUIRE)).toBeChecked();
 
+        // "Thema Subjects" after the reload: ticked, "Only allow …" (Rules 10, 10a).
+        await expect(md.box(THEMA_BOX)).toBeChecked();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(2);
+        await expect(md.choice(THEMA_BOX, THEMA_ONLY)).toBeChecked();
+        await expect(md.choice(THEMA_BOX, THEMA_FREE)).not.toBeChecked();
+
         // Control: "Enable coverage metadata", never touched, still unticked.
         await expect(md.box(COVERAGE_BOX)).not.toBeChecked();
 
@@ -742,6 +800,47 @@ test.describe('submission intake configuration', () => {
         await expect(md.box(FUNDERS_BOX)).toBeVisible();
         await md.box(FUNDERS_BOX).check();
         await expect(md.box(GRANT_BOX)).toBeVisible();
+
+        // "Thema Subjects" hidden and saved: read only after the reload
+        // (OMP5 ❓: right after the save it shows under the unticked box).
+        await md.box(SUBJECTS_BOX).uncheck();
+        await expect(md.box(THEMA_BOX)).toHaveCount(0);
+        await saveShowingStatus(page, md);
+        await workflow.reload();
+        await expect(workflow.sideTab('Metadata')).toHaveAttribute('aria-selected', 'true', {timeout: T});
+        await md.ready();
+        await expect(md.box(SUBJECTS_BOX)).toBeVisible();
+        await expect(md.box(SUBJECTS_BOX)).not.toBeChecked();
+        await expect(md.choices(SUBJECTS_BOX)).toHaveCount(0);
+        await expect(md.itemHeading('Disciplines')).toBeVisible();
+        await expect(md.itemHeading(THEMA)).toHaveCount(0);
+        await expect(md.box(THEMA_BOX)).toHaveCount(0);
+        await expect(md.box(KEYWORDS_BOX)).toBeChecked();
+        await md.box(SUBJECTS_BOX).check();
+        await expect(md.itemHeading(THEMA)).toBeVisible({timeout: T});
+        await expect(md.box(THEMA_BOX)).toBeChecked();
+        await expect(md.choice(THEMA_BOX, THEMA_ONLY)).toBeChecked();
+        await expect(md.choice(THEMA_BOX, THEMA_FREE)).not.toBeChecked();
+
+        // "Thema Subjects" unticked and saved: after the reload, "Subjects"
+        // ticked and the Thema box under it unticked, no choices (Rule 10; Settings bullet 8).
+        await md.box(THEMA_BOX).uncheck();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(0);
+        await saveShowingStatus(page, md);
+        await workflow.reload();
+        await expect(workflow.sideTab('Metadata')).toHaveAttribute('aria-selected', 'true', {timeout: T});
+        await md.ready();
+        await expect(md.box(SUBJECTS_BOX)).toBeChecked();
+        await expect(md.itemHeading(THEMA)).toBeVisible({timeout: T});
+        await expect.poll(() => md.headingAfter('Subjects'), {timeout: T}).toBe(THEMA);
+        await expect(md.box(THEMA_BOX)).toBeVisible();
+        await expect(md.box(THEMA_BOX)).not.toBeChecked();
+        await expect(md.choices(THEMA_BOX)).toHaveCount(0);
+        await expect(md.choices(SUBJECTS_BOX)).toHaveCount(3);
+
+        // Control: "Enable coverage metadata", never touched, still unticked.
+        await expect(md.box(COVERAGE_BOX)).toBeVisible();
+        await expect(md.box(COVERAGE_BOX)).not.toBeChecked();
     });
 
     test('S6: add and edit a component', async ({asUser, ompApi}, testInfo) => {

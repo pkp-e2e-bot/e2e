@@ -44,6 +44,8 @@
  *   the chart's own fetch is `…/timeline?`;
  * - the chart is a canvas; `.pkpStats__graph table` (screen-reader only)
  *   holds one row per point, label and value, and is the chart as read;
+ *   the accessibility tree names it by its caption (`table` role, a
+ *   `rowheader` and a `cell` per row; claim check S12681, 2026-12-08);
  * - the "Filters" panel (`.pkpStats__sidebar`) is in the DOM whenever the
  *   context has filters, 1 px wide while closed and `-isVisible` while
  *   open; a chosen name has class `-isActive` and a "Clear filter: {name}"
@@ -340,6 +342,34 @@ class StatsPage extends BasePage {
     /** Poll the chart until it reads `expected` (`[[label, value]…]`). */
     async expectTimeline(expected) {
         await expect.poll(() => this.timeline(), {timeout: T}).toEqual(expected);
+    }
+
+    /**
+     * The chart's copy for screen readers (spec Rule 10a): the hidden table
+     * beside the chart, found through the accessibility tree as a `table`
+     * named by its caption ("Total abstract views by date", …).
+     */
+    chartCopy(caption) {
+        return this.page.getByRole('table', {name: caption, exact: true});
+    }
+
+    /** The copy's rows as the accessibility tree reads them: `[[row header, cell]…]`. */
+    async chartCopyRows(caption) {
+        const copy = this.chartCopy(caption);
+        const [labels, values] = await Promise.all([copy.getByRole('rowheader').allTextContents(), copy.getByRole('cell').allTextContents()]);
+        return labels.map((label, i) => [label.trim(), (values[i] ?? '').trim()]);
+    }
+
+    /**
+     * The copy is the chart's one table, named `caption`, with the column
+     * headers `headers`; with `rows` (`[[label, value]…]`) it holds those
+     * points (polled: the copy follows the chart's fetch).
+     */
+    async expectChartCopy(caption, headers, rows) {
+        await expect(this.page.locator('.pkpStats__graph').getByRole('table')).toHaveCount(1, {timeout: T});
+        await expect(this.chartCopy(caption)).toHaveCount(1, {timeout: T});
+        await expect(this.chartCopy(caption).getByRole('columnheader')).toHaveText(headers, {timeout: T});
+        if (rows) await expect.poll(() => this.chartCopyRows(caption), {timeout: T}).toEqual(rows);
     }
 
     // ---- the table -------------------------------------------------------

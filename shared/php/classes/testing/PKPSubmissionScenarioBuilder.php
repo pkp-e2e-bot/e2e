@@ -1538,13 +1538,24 @@ abstract class PKPSubmissionScenarioBuilder
                 continue;
             }
             $value = $root->get($key);
-            $map = is_array($value) && !array_is_list($value) ? $value : [$locale => $value];
+            $isMap = is_array($value) && !array_is_list($value);
+            $map = $isMap ? $value : [$locale => $value];
             foreach ($map as $mapLocale => $terms) {
-                if (!is_array($terms) || !array_is_list($terms) || array_filter($terms, fn ($term) => !is_string($term) || trim($term) === '') !== []) {
+                if (!is_array($terms) || !array_is_list($terms)) {
                     throw new SpecException("{$key}", "{$key} must be a list of terms (non-empty strings), or a locale map of such lists");
                 }
-                // One chip per term, posted as {name}.
-                $body[$key][$mapLocale] = array_map(fn (string $term) => ['name' => $term], $terms);
+                $body[$key][$mapLocale] = [];
+                foreach ($terms as $i => $term) {
+                    if (is_string($term) && trim($term) !== '') {
+                        // One chip per term, posted as {name}.
+                        $body[$key][$mapLocale][] = ['name' => $term];
+                        continue;
+                    }
+                    // A chip picked from the field's suggestions, where the
+                    // app offers such (an app overlay); else a 400.
+                    $body[$key][$mapLocale][] = $this->publicationTermEntry($context, $key, (string) $mapLocale, $term, $isMap ? "{$key}.{$mapLocale}.{$i}" : "{$key}.{$i}")
+                        ?? throw new SpecException($isMap ? "{$key}.{$mapLocale}.{$i}" : "{$key}.{$i}", "{$key} must be a list of terms (non-empty strings), or a locale map of such lists");
+                }
             }
         }
         if ($root->has('articleNumber') && isset($schema->properties->articleNumber)) {
@@ -1605,6 +1616,18 @@ abstract class PKPSubmissionScenarioBuilder
             $coverImage = ['fixture' => $fixture, 'altText' => $altText, 'locale' => $locale];
         }
         return ['specKey' => $keys[0], 'body' => $body, 'coverImage' => $coverImage];
+    }
+
+    /**
+     * A term-list entry that is not a typed term (a non-empty string): a
+     * chip picked from the field's suggestions, as the "Metadata" page posts
+     * it. The core takes none (null: the caller's 400); an app overlay whose
+     * field offers suggested entries (OMP's Thema subject categories)
+     * returns the entry the page posts. Parse phase: no writes.
+     */
+    protected function publicationTermEntry(Context $context, string $key, string $locale, mixed $term, string $specPath): ?array
+    {
+        return null;
     }
 
     /**

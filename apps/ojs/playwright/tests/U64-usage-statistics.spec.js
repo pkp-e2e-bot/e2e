@@ -154,6 +154,20 @@ function lastThirty(values = {}) {
     return out;
 }
 
+/** The month labels of a chart by month from `iso`'s month to yesterday's ("March 2024", …). */
+function monthsFrom(iso) {
+    const out = [];
+    const end = utcDay(1).slice(0, 7);
+    let [y, m] = iso.slice(0, 7).split('-').map(Number);
+    for (;;) {
+        const ym = `${y}-${String(m).padStart(2, '0')}`;
+        out.push(monthLabel(ym));
+        if (ym >= end) return out;
+        m += 1;
+        if (m > 12) [y, m] = [y + 1, 1];
+    }
+}
+
 /** The "Last 30 days" range as the page writes it. */
 const RANGE_30 = () => `${utcDay(31)} — ${utcDay(1)}`;
 /** … and as the Download window and its files write it. */
@@ -204,6 +218,20 @@ test.describe('Statistics — usage', () => {
         await expect(articles.emptyLine(W.noArticles)).toBeVisible();
         await expect(articles.itemRows).toHaveCount(0);
 
+        // The chart from the keyboard: from "Abstracts" Tab moves to "Files",
+        // "Daily", then past the greyed "Monthly" to "Download Report"; no
+        // point of the chart takes the focus on the way (Rule 10a). Each
+        // press is read on the element that holds the focus after it.
+        await articles.chartButton('Abstracts').focus();
+        await expect(articles.chartButton('Abstracts')).toBeFocused();
+        for (const next of [articles.chartButton('Files'), articles.chartButton('Daily'), articles.downloadReportButton]) {
+            await page.keyboard.press('Tab');
+            await expect(next).toBeFocused();
+        }
+        await expect(articles.chartButton('Monthly')).toBeDisabled();
+        await expect(articles.chartButton('Monthly')).not.toBeFocused();
+        await expect(page.locator('.pkpStats__graph :focus')).toHaveCount(0);
+
         // "Filters": the panel opens, listing the sections and the published
         // issue (Rule 11).
         await articles.expectFiltersOpen(false);
@@ -244,6 +272,9 @@ test.describe('Statistics — usage', () => {
         await expect(journal.cells(JOURNAL_NAME)).toHaveText([JOURNAL_NAME, '0']);
         await expect(journal.rowLink(JOURNAL_NAME)).toHaveAttribute('target', '_blank');
         await expect(journal.rowLink(JOURNAL_NAME)).toHaveAttribute('href', new RegExp(`/index\\.php/${JOURNAL}(/en)?/?$`));
+        // The chart's copy for screen readers: "Total views by date", "Date"
+        // and "Views", one row per day of the range at 0 (Rule 10a; Fields).
+        await journal.expectChartCopy('Total views by date', ['Date', 'Views'], lastThirty());
         await expect(journal.infoIcon).toContainText('About journal statistics');
         expect(await journal.tooltip()).toBe(W.journalTooltip);
 
@@ -378,10 +409,14 @@ test.describe('Statistics — usage', () => {
         });
         expect(sent, 'pressing "Abstract Views" fetches nothing').toEqual([]);
 
-        // The chart: abstracts by day, then files (Rules 10, 12).
+        // The chart: abstracts by day, then files; each time its copy for
+        // screen readers holds the same points under its own caption and
+        // columns (Rules 10, 10a, 12; Fields).
         await stats.expectTimeline(lastThirty({1: 10, 5: 6, 10: 3}));
+        await stats.expectChartCopy('Total abstract views by date', ['Date', 'Abstract Views'], lastThirty({1: 10, 5: 6, 10: 3}));
         await stats.pressChart('Files');
         await stats.expectTimeline(lastThirty({1: 6, 10: 1}));
+        await stats.expectChartCopy('Total file views by date', ['Date', 'File Views'], lastThirty({1: 6, 10: 1}));
         await stats.pressChart('Abstracts');
 
         // The title link opens the published page in a new tab (Rule 12).
@@ -504,6 +539,13 @@ test.describe('Statistics — usage', () => {
         await expect(stats.chartButton('Monthly')).toHaveAttribute('aria-pressed', 'true');
         await expect(stats.chartButton('Daily')).toBeDisabled();
         await expect.poll(async () => (await stats.timeline())[0], {timeout: T}).toEqual([monthLabel('2024-03-05'), '0']);
+        // The copy for screen readers: one row per month, the first "March
+        // 2024", the caption still "… by date" (Rule 10a).
+        await stats.expectChartCopy('Total abstract views by date', ['Date', 'Abstract Views']);
+        await expect
+            .poll(async () => (await stats.chartCopyRows('Total abstract views by date')).map(([label]) => label), {timeout: T})
+            .toEqual(monthsFrom('2024-03-05'));
+        expect(monthsFrom('2024-03-05')[0]).toBe('March 2024');
 
         // A Custom Range (Rules 8, 10).
         await stats.applyCustomRange(utcDay(50), utcDay(40));
@@ -907,13 +949,17 @@ test.describe('Statistics — usage', () => {
         await stats.sortByTotal();
         await expect(stats.rowTitles()).toHaveText([V7, V8]);
 
-        // The chart (Rule 10).
+        // The chart; each time its copy for screen readers holds the same
+        // points under its own caption and columns (Rules 10, 10a; Fields).
         await expect(stats.chartButton('Views')).toHaveAttribute('aria-pressed', 'true');
         await stats.expectTimeline(lastThirty({1: 5, 10: 3}));
+        await stats.expectChartCopy('Total views by date', ['Date', 'Views'], lastThirty({1: 5, 10: 3}));
         await stats.pressChart('Downloads');
         await stats.expectTimeline(lastThirty({1: 2}));
+        await stats.expectChartCopy('Total downloads by date', ['Date', 'Downloads'], lastThirty({1: 2}));
         await stats.pressChart('Views');
         await stats.expectTimeline(lastThirty({1: 5, 10: 3}));
+        await stats.expectChartCopy('Total views by date', ['Date', 'Views'], lastThirty({1: 5, 10: 3}));
 
         // Search (Rule 13).
         await expect(stats.searchBox).toHaveAttribute('placeholder', 'Search issue title, volume and number');

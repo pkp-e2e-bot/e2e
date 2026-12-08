@@ -34,7 +34,9 @@
  *   tab (`#export-tab`) with its "Monographs" list, the validation box,
  *   "Select All" and "Export Submissions".
  * - onixProducts() — a Native XML export file's ONIX products, read with
- *   the browser's DOMParser, one tree per publication format.
+ *   the browser's DOMParser, one tree per publication format;
+ *   onixMessage() the ONIX tool's file the same way, and onixSubjects()
+ *   a product's "Subject" elements.
  *
  * Every window is a dialog found by the form it holds (the format window
  * and a list row's "Edit" window share the title "Edit"), read by CSS so
@@ -918,6 +920,30 @@ function children(node, name) {
     return node.c.filter((k) => k.n === name);
 }
 
+/**
+ * A product's "Subject" elements in file order (Rule 24d), each as
+ * `{main, scheme, version, code, heading}`: `main` the "MainSubject"
+ * element's text ('' for the empty marker) or null without one, the
+ * other four the texts of "SubjectSchemeIdentifier",
+ * "SubjectSchemeVersion", "SubjectCode" and "SubjectHeadingText", null
+ * where the element is absent. Added for S6 (revision 2026-12-08).
+ *
+ * @param {OnixNode} product
+ */
+function onixSubjects(product) {
+    const one = (node, name) => {
+        const found = children(node, name);
+        return found.length ? found[0].t : null;
+    };
+    return descendants(product, 'Subject').map((s) => ({
+        main: one(s, 'MainSubject'),
+        scheme: one(s, 'SubjectSchemeIdentifier'),
+        version: one(s, 'SubjectSchemeVersion'),
+        code: one(s, 'SubjectCode'),
+        heading: one(s, 'SubjectHeadingText'),
+    }));
+}
+
 module.exports = {
     TEXT,
     AUDIENCE,
@@ -942,4 +968,5 @@ module.exports = {
     descendants,
     texts,
     children,
+    onixSubjects,
 };

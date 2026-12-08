@@ -3,9 +3,9 @@
  * @file playwright/tests/U40-publication-metadata.spec.js
  *
  * Publication metadata — OMP suite: one test per canonical scenario the
- * spec runs on a press (S1–S8 and S12 common, S10 press-only; S9 is the
- * journal's issue-year scenario and S11 the preprint server's wizard
- * license), in the press's own vocabulary: Press Manager, monograph,
+ * spec runs on a press (S1–S8 and S12 common, S10 and S13 press-only; S9
+ * is the journal's issue-year scenario and S11 the preprint server's
+ * wizard license), in the press's own vocabulary: Press Manager, monograph,
  * catalog book page, series not sections. The press markers ride inside
  * the common tests: no abstract policy or word counter (OMP2, S1), the
  * copyright line printed outside the License block on the book page and
@@ -14,8 +14,10 @@
  * language-change panel asking for the title only (Rule 13b's press leg,
  * S6), the press's own reset-confirm wording asserted only as "not the
  * journal's sentence" (OMP3, S7) and the Edited Volume's chapter field
- * (OMP4, S10). S2's word-limit and no-abstract bullets are {OJS OPS} and
- * do not run here; S12's participant is the press's Copyeditor.
+ * (OMP4, S10), the Thema subject categories of the press's Subjects
+ * (S13; no step types a category's heading in full, OMP6). S2's
+ * word-limit and no-abstract bullets are {OJS OPS} and do not run here;
+ * S12's participant is the press's Copyeditor.
  * Spec: docs/specs/U40-publication-metadata.md
  *
  * Not covered, by register ID (the spec's Coverage section is the record of
@@ -43,7 +45,17 @@ const {
     unpublishFromWorkflow: unpublishDialog,
     typeKeywordForSuggestions,
     clearKeywordBox,
+    termControl,
+    typeTerm,
+    clearTerm,
+    enterTerm,
+    pickTerm,
+    removeTerm,
+    expectTermChips,
+    openTermTooltip,
+    closeTermTooltip,
 } = require('../pages/PublicationPages.js');
+const wizard = require('../pages/SubmissionWizardPages.js');
 const {waitForEditorReady} = require('../../../../shared/playwright/support/richtext.js');
 const {WorkflowPage} = require('../../../../shared/playwright/pages/WorkflowPage.js');
 const {
@@ -66,6 +78,40 @@ const METADATA_UPDATED = 'Submission metadata updated';
 /** The journal's and preprint server's reset confirm sentence (Rule 14). */
 const JOURNAL_RESET_CONFIRM =
     'Are you sure you wish to reset permissions data for all articles? This action can not be undone.';
+
+/** S13's sentences: the Subjects help, the refusals, the wizard's Review banner. */
+const THEMA_HELP =
+    'Select the Thema subject categories that best describe the subject and scope of the book. ' +
+    'The first category listed is treated as the main subject. Do not assign a category together ' +
+    'with one of its parent categories.';
+const THEMA_ONLY_HELP = 'Only Thema subject categories can be selected. Free-text subjects are not allowed.';
+const FORM_NOT_SAVED =
+    'The form was not saved because 1 error(s) were encountered. Please correct these errors and try again.';
+const THEMA_PARENT_REFUSAL =
+    'Do not assign a Thema category together with one of its broader parent categories (FJ and FJH). ' +
+    'Keep only the more specific category.';
+const themaFreeTextRefusal = (terms) =>
+    'This press only accepts subjects from the Thema subject classification. Remove these free-text ' +
+    `subjects or replace them with Thema subject categories: ${terms}.`;
+const WIZARD_PROBLEMS =
+    'There are one or more problems that need to be fixed before you can submit. Please review the ' +
+    'information below and make the requested changes.';
+const THEMA_ONLY = 'Only allow Thema subject categories.';
+const THEMA_ALLOW = 'Allow free-text subjects alongside Thema subject categories.';
+
+/** A list entry that is the typed text alone. */
+function typedEntry(text) {
+    return new RegExp(`^\\s*${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`);
+}
+
+/** A Thema entry: its heading, its code (any code when omitted) and the word "thema". */
+function themaEntry(heading, code = '[A-Z0-9]+') {
+    const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`^\\s*${escaped}\\s*${code}\\s*thema\\s*$`);
+}
+
+/** A Thema entry whose code ends in FJH without being FJH. */
+const OTHER_FJH_ENTRY = /[A-Z0-9]FJH\s*thema\s*$/;
 
 /** Unique per-run tag: single alphanumeric token, feature + scenario + worker. */
 function makeTag(scenario, testInfo) {
@@ -208,6 +254,36 @@ async function savePublicationForm(page) {
     await expect(
         page.locator('.pkpFormPage__status', {hasText: 'Saved'})
     ).toBeVisible({timeout: 30_000});
+}
+
+/**
+ * Press Save on a publication page's form that the app refuses: bounded by
+ * the publications API answering 400; the page's notice and the field's
+ * sentence are the caller's to read.
+ */
+async function pressSaveRefused(page) {
+    const answered = page.waitForResponse(
+        (r) =>
+            /\/submissions\/\d+\/publications\/\d+/.test(r.url()) &&
+            r.request().method() === 'POST',
+        {timeout: 30_000}
+    );
+    await saveButton(page).click();
+    expect((await answered).status(), 'the refused save answered').toBe(400);
+}
+
+/** The page's notices (the toast) carrying `text`. */
+function pageNotice(page, text) {
+    return page.locator('.app__notifications .pkpNotification').filter({hasText: text});
+}
+
+/** Whether `first` comes before `second` in the page's document order. */
+async function comesBefore(first, second) {
+    const other = await second.elementHandle();
+    return first.evaluate(
+        (a, b) => Boolean(b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING),
+        other
+    );
 }
 
 /**
@@ -1915,5 +1991,234 @@ test.describe('Publication metadata (U40)', () => {
         await managerSubtitle.click();
         await managerSubtitle.fill(`Control after ${tag}`);
         await savePublicationForm(managerPage);
+    });
+
+    test('S13: Thema subject categories in Subjects (press)', async ({asUser, ompApi}, testInfo) => {
+        test.slow();
+        const tag = makeTag('s13', testInfo);
+        // Footnote s13: a scratch press (its Metadata tab is mutated) with
+        // English and French as submission languages, Subjects asked for
+        // and Thema at "Allow …" (`metadata.thema: 'enable'`), Keywords at
+        // the fresh press's `request`.
+        await ompApi.createContext({
+            tag,
+            context: {
+                supportedLocales: ['en', 'fr_CA'],
+                supportedSubmissionLocales: ['en', 'fr_CA'],
+            },
+            metadata: {subjects: 'request', thema: 'enable'},
+            users: [
+                scratchUser(tag, 'mg', 'Mona', 'Manager', ['manager']),
+                scratchUser(tag, 'au', 'Ada', 'Author', ['author']),
+            ],
+        });
+        const [, {submissionId: bookId}, {submissionId: draftId}] = await Promise.all([
+            ompApi.createSubmission({
+                tag: `${tag}p`,
+                context: tag,
+                submitter: `${tag}au`,
+                title: `Published ${tag}`,
+                decisions: ['skipExternalReview', 'sendToProduction'],
+                published: true,
+                subjects: ['tidal mixing'],
+            }),
+            ompApi.createSubmission({
+                tag: `${tag}u`,
+                context: tag,
+                submitter: `${tag}au`,
+                title: `Unpublished ${tag}`,
+            }),
+            ompApi.createSubmission({
+                tag: `${tag}d`,
+                context: tag,
+                submitter: `${tag}au`,
+                title: `Draft ${tag}`,
+                abstract: 'An abstract.',
+                submitted: false,
+                files: [{file: 'article.pdf'}],
+            }),
+        ]);
+
+        // The Given's draft chip (footnote s13: a draft's terms cannot be
+        // seeded): the Author types "coastal ecology" and Enter on the
+        // wizard's "For the Editors" while free text is allowed, and
+        // presses "Continue" (the step saves before "Review" checks).
+        const authorPage = await (await asUser(`${tag}au`)).newPage();
+        await authorPage.goto(wizard.wizardUrl(tag, draftId));
+        await wizard.expectWizardOpen(authorPage);
+        await wizard.continueTo(authorPage, wizard.STEPS.details);
+        await wizard.continueTo(authorPage, wizard.STEPS.contributors);
+        await wizard.continueTo(authorPage, wizard.STEPS.editors);
+        const draftSubjects = termControl(authorPage, {form: 'forTheEditors'});
+        await enterTerm(draftSubjects, 'coastal ecology');
+        await expectTermChips(draftSubjects, ['coastal ecology']);
+        await wizard.openReview(authorPage);
+
+        // The help text (Press Manager, the unpublished book's "Metadata").
+        const page = await (await asUser(`${tag}mg`)).newPage();
+        const openBookMetadata = async () => {
+            await openWorkflow(page, tag, bookId);
+            await openPublicationPage(page, 'Metadata');
+            await expect(saveButton(page)).toBeVisible({timeout: 30_000});
+        };
+        await openBookMetadata();
+        let subjects = termControl(page);
+        let tip = await openTermTooltip(subjects);
+        await expect(tip).toHaveText(THEMA_HELP);
+        await closeTermTooltip(subjects);
+
+        // Categories after the press's terms: "tidal" lists the typed
+        // text, the published book's "tidal mixing", then the category.
+        await typeTerm(subjects, 'tidal');
+        await expect(subjects.options).toHaveText([
+            typedEntry('tidal'),
+            typedEntry('tidal mixing'),
+            themaEntry('Coastal wetlands / tidal flats / mudflats'),
+        ]);
+        await clearTerm(subjects);
+
+        // Categories by code, any case: "FJH" and "fjh" list the typed
+        // text first, then FJH with its code and "thema", then two
+        // categories whose codes end in FJH.
+        const fjhCategories = [themaEntry('Historical adventure fiction', 'FJH'), OTHER_FJH_ENTRY, OTHER_FJH_ENTRY];
+        await typeTerm(subjects, 'FJH');
+        await expect(subjects.options).toHaveText([typedEntry('FJH'), ...fjhCategories]);
+        await expect(subjects.options.nth(2)).not.toHaveText(themaEntry('Historical adventure fiction', 'FJH'));
+        await clearTerm(subjects);
+        await typeTerm(subjects, 'fjh');
+        await expect(subjects.options).toHaveText([typedEntry('fjh'), ...fjhCategories]);
+        await clearTerm(subjects);
+
+        // The French column: "FJH" there offers the French heading.
+        await page.getByRole('button', {name: 'French (Canada)', exact: true}).click();
+        const frenchSubjects = termControl(page, {locale: 'fr_CA'});
+        await expect(frenchSubjects.box).toBeVisible({timeout: 30_000});
+        await typeTerm(frenchSubjects, 'FJH');
+        await expect(
+            frenchSubjects.options.filter({hasText: themaEntry('Fictions et romans d’aventures historiques', 'FJH')})
+        ).toHaveCount(1);
+        await clearTerm(frenchSubjects);
+
+        // A category clicked, a code entered: the clicked category is a
+        // chip under its heading, Enter on "FJM" keeps the typed text;
+        // both are there after Save and a reload.
+        await pickTerm(subjects, 'FJH', 'Historical adventure fiction');
+        await expectTermChips(subjects, ['Historical adventure fiction']);
+        await enterTerm(subjects, 'FJM');
+        await expectTermChips(subjects, ['Historical adventure fiction', 'FJM']);
+        await savePublicationForm(page);
+        await openBookMetadata();
+        subjects = termControl(page);
+        await expectTermChips(subjects, ['Historical adventure fiction', 'FJM']);
+
+        // A category beside its parent: "Save" refused with the notice and
+        // the sentence under Subjects; nothing saved.
+        await pickTerm(subjects, 'adventure', 'Adventure / action fiction');
+        await expectTermChips(subjects, ['Historical adventure fiction', 'FJM', 'Adventure / action fiction']);
+        await pressSaveRefused(page);
+        await expect(pageNotice(page, FORM_NOT_SAVED)).toBeVisible({timeout: 30_000});
+        await expect(subjects.field.locator('.pkpFieldError')).toHaveText(THEMA_PARENT_REFUSAL, {timeout: 30_000});
+        await expect(page.locator('.pkpFormPage__status', {hasText: 'Saved'})).toHaveCount(0);
+        await openBookMetadata();
+        subjects = termControl(page);
+        await expectTermChips(subjects, ['Historical adventure fiction', 'FJM']);
+
+        // Only Thema categories: the tab's own choice, saved.
+        await openMetadataSettings(page, tag);
+        const settings = metadataSettingsForm(page);
+        await expect(settings.getByRole('radio', {name: THEMA_ALLOW, exact: true})).toBeChecked();
+        await settings.getByRole('radio', {name: THEMA_ONLY, exact: true}).check();
+        await saveSettingsForm(page, settings);
+
+        // The book's page again: the tooltip ends with the added sentence,
+        // and the "FJM" chip shows with no mark under Subjects.
+        await openBookMetadata();
+        subjects = termControl(page);
+        tip = await openTermTooltip(subjects);
+        await expect(tip).toHaveText(`${THEMA_HELP} ${THEMA_ONLY_HELP}`);
+        await closeTermTooltip(subjects);
+        await expectTermChips(subjects, ['Historical adventure fiction', 'FJM']);
+        await expect(subjects.field.locator('.pkpFieldError')).toHaveCount(0);
+
+        // The list at "Only …": the category alone for "tidal"; Enter on
+        // "FJM" adds the category; typed text gets no list, and Enter adds
+        // nothing, empties the box, and nothing but the tooltip says why.
+        await typeTerm(subjects, 'tidal');
+        await expect(subjects.options).toHaveText([themaEntry('Coastal wetlands / tidal flats / mudflats')]);
+        await clearTerm(subjects);
+        await enterTerm(subjects, 'FJM');
+        const threeChips = ['Historical adventure fiction', 'FJM', 'War, combat and military adventure fiction'];
+        await expectTermChips(subjects, threeChips);
+        const answered = await typeTerm(subjects, 'Nothing like a code');
+        expect(answered).toEqual([]);
+        await expect(subjects.options).toHaveCount(0);
+        await subjects.box.press('Enter');
+        await expect(subjects.box).toHaveValue('');
+        await expectTermChips(subjects, threeChips);
+        await expect(subjects.field.locator('.pkpFieldError')).toHaveCount(0);
+        await expect(page.locator('.app__notifications .pkpNotification')).toHaveCount(0);
+
+        // A free-text chip saved earlier: "Save" refused naming "FJM" alone;
+        // removed, the save goes through and the categories stay.
+        await pressSaveRefused(page);
+        await expect(pageNotice(page, FORM_NOT_SAVED)).toBeVisible({timeout: 30_000});
+        await expect(subjects.field.locator('.pkpFieldError')).toHaveText(themaFreeTextRefusal('FJM'), {timeout: 30_000});
+        await removeTerm(subjects, 'FJM');
+        await savePublicationForm(page);
+        await openBookMetadata();
+        subjects = termControl(page);
+        await expectTermChips(subjects, ['Historical adventure fiction', 'War, combat and military adventure fiction']);
+
+        // The Author's wizard at "Only …": the earlier chip shows with no
+        // mark; Enter on "tidal" adds the category; "Continue" reaches
+        // "Review" with no save refused. The reopened wizard starts on
+        // "Upload Files" with only that step in the rail (T-omp-1, as U16
+        // S4), so the Author presses "Continue" to "For the Editors".
+        await authorPage.goto(wizard.wizardUrl(tag, draftId));
+        await wizard.expectWizardOpen(authorPage);
+        await wizard.continueTo(authorPage, wizard.STEPS.details);
+        await wizard.continueTo(authorPage, wizard.STEPS.contributors);
+        await wizard.continueTo(authorPage, wizard.STEPS.editors);
+        const wizardSubjects = termControl(authorPage, {form: 'forTheEditors'});
+        await expectTermChips(wizardSubjects, ['coastal ecology']);
+        await expect(wizardSubjects.field.locator('.pkpFieldError')).toHaveCount(0);
+        await enterTerm(wizardSubjects, 'tidal');
+        await expectTermChips(wizardSubjects, ['coastal ecology', 'Coastal wetlands / tidal flats / mudflats']);
+        const refusedSaves = [];
+        const onResponse = (r) => {
+            if (/\/submissions\/\d+\/publications\/\d+/.test(r.url()) && r.request().method() !== 'GET' && !r.ok()) {
+                refusedSaves.push(`${r.status()} ${r.url()}`);
+            }
+        };
+        authorPage.on('response', onResponse);
+        await wizard.openReview(authorPage);
+        authorPage.off('response', onResponse);
+        expect(refusedSaves).toEqual([]);
+        await expect(wizard.saveErrorDialog(authorPage)).toHaveCount(0);
+
+        // "Review": the banner, the sentence above Subjects naming the
+        // free text, "Submit" disabled; the chip removed, neither sentence
+        // and "Submit" enabled.
+        const editorsPanel = wizard.reviewPanel(authorPage, 'For the Editors (English)');
+        await expect(wizard.problemsBanner(authorPage)).toHaveText(WIZARD_PROBLEMS);
+        const draftRefusal = editorsPanel.getByText(themaFreeTextRefusal('coastal ecology'), {exact: true});
+        await expect(draftRefusal).toBeVisible();
+        expect(await comesBefore(draftRefusal, editorsPanel.getByRole('heading', {name: 'Subjects', exact: true}))).toBe(true);
+        await expect(wizard.submitButton(authorPage)).toBeDisabled();
+        // Every step is reached now: the rail's pill opens the step.
+        await wizard.gotoStep(authorPage, wizard.STEPS.editors);
+        await removeTerm(wizardSubjects, 'coastal ecology');
+        await wizard.openReview(authorPage);
+        await expect(editorsPanel).toContainText('Coastal wetlands / tidal flats / mudflats');
+        await expect(wizard.submitButton(authorPage)).toBeEnabled();
+        await expect(wizard.problemsBanner(authorPage)).toHaveCount(0);
+        await expect(editorsPanel.getByText(/This press only accepts subjects from the Thema/)).toHaveCount(0);
+
+        // Control: Keywords at "Only …" list the typed "FJM" alone, no
+        // category.
+        const keywords = termControl(page, {item: 'keywords'});
+        await typeTerm(keywords, 'FJM');
+        await expect(keywords.options).toHaveText([typedEntry('FJM')]);
+        await clearTerm(keywords);
     });
 });

@@ -34,6 +34,8 @@
  * - A16 🐞: no test presses "Export Submissions" with nothing ticked.
  * - A19 🐞: S8 reads "Supplier Sam" among the imported suppliers, not the
  *   suppliers' count.
+ * - A23 🐞: S6 reads its files' header, products and subjects, never the
+ *   cover.
  * - A2, A3, A7, A8, A10, A17, A18: no scenario reaches those states.
  *
  * Seeding: scenario endpoints only; the seeded press and roster are
@@ -41,7 +43,12 @@
  * `scenarios/submission` with its press's Author as submitter (footnote
  * s); the trade data seeds through `audience`, `representatives[]` and
  * the formats' `salesRights[]` and `markets[]`, a territory being the
- * entry's own `countriesIncluded` and siblings (scenarios.md). S3, S4 and
+ * entry's own `countriesIncluded` and siblings (scenarios.md). S6's press
+ * seeds "Enable subject metadata" and "Thema Subjects" through
+ * `metadata` and French beside English through `context`, its book's
+ * keywords and Thema categories through `keywords` and `subjects`
+ * (`{thema: 'FJW'}`); the off end is the tab's own untick and "Save",
+ * the scenario's step. S3, S4 and
  * S5 read the lists' notices ("Sales Rights added.", "Market added.",
  * …): a notice is queued per user on the server and drained by any page
  * load of that user, so a roster account's notice can be taken, or shown,
@@ -87,10 +94,12 @@ const {
     descendants,
     texts,
     children,
+    onixSubjects,
 } = require('../pages/OnixPages.js');
 const {WorkflowPage} = require('../../../../shared/playwright/pages/WorkflowPage.js');
 const {ToolsPage, NativeXmlPage, resultLines, downloadFrom} = require('../../../../shared/playwright/pages/ImportExportPages.js');
 const {SettingsPages, SettingsForm} = require('../../../../shared/playwright/pages/ContextIdentityPages.js');
+const {WorkflowSubmissionSettings} = require('../../../../shared/playwright/pages/SubmissionIntakePages.js');
 
 const PRESS = 'publicknowledge';
 const MANAGER = 'manager.maya';
@@ -102,6 +111,14 @@ const NATIVE = {exportTab: 'Export', exportButton: 'Export Submissions', importR
 const TYPE_01 = 'For sale with exclusive rights in the specified countries or territories (01)';
 const DISTRIBUTOR = 'Distributor to end-customers (12)';
 const ONIX_DETAILS = {publisher: 'Tidewater Press', location: 'Halifax', codeType: 'Proprietary (01)', codeValue: 'TWP-01'};
+
+// Settings › Workflow › "Submission" › "Metadata" (U58).
+const SUBJECTS_BOX = 'Enable subject metadata';
+const THEMA_BOX = 'Enable Thema subject categories';
+const THEMA_FREE = 'Allow free-text subjects alongside Thema subject categories.';
+// S6's book's subjects as the file carries them (Rule 24d; `onixSubjects`).
+const KEYWORDS_SUBJECT = {main: null, scheme: '20', version: null, code: null, heading: 'tides; harbours; lighthouses'};
+const FJW_SUBJECT = {main: '', scheme: '93', version: '1.6', code: 'FJW', heading: 'Adventure fiction: Westerns'};
 
 const ADA = {type: 'agent', role: 'Exclusive sales agent (05)', name: 'Agent Ada'};
 const BERT = {type: 'agent', role: 'Local publisher (07)', name: 'Agent Bert'};
@@ -115,16 +132,18 @@ function makeTag(scenario, testInfo) {
 /**
  * A scratch press with a throwaway Press manager and a throwaway Author;
  * its "Masthead" complete (`acronym`, `country`); `keys` are extra
- * context keys (the ONIX details).
+ * context keys (the ONIX details, `metadata`), their `context` merged
+ * into the press's own (its languages).
  */
 async function scratchPress(ompApi, tag, keys = {}, extraUsers = []) {
     const mg = {username: `${tag}mg`, givenName: 'Mona', familyName: 'Manager', email: `${tag}mg@mail.test`, roles: ['manager']};
     const au = {username: `${tag}au`, givenName: 'Ava', familyName: 'Author', email: `${tag}au@mail.test`, roles: ['author']};
+    const {context = {}, ...rest} = keys;
     await ompApi.createContext({
         tag,
-        context: {name: `Press ${tag}`, acronym: 'TWP', country: 'CA'},
+        context: {name: `Press ${tag}`, acronym: 'TWP', country: 'CA', ...context},
         users: [mg, au, ...extraUsers],
-        ...keys,
+        ...rest,
     });
     return {path: tag, mg, au};
 }
@@ -653,16 +672,26 @@ test.describe('ONIX metadata & export (U74)', () => {
 
     test('S6: The ONIX tool, from the press\'s details to an export', async ({asUser, ompApi, appContext}, testInfo) => {
         const tag = makeTag('s6', testInfo);
-        // Given: none of the four ONIX details; "Tidewater Tales" published
-        // with the format "Paperback" while they were blank, "Harbour
-        // Lights" in the Submission stage with no format (footnote s).
-        const press = await scratchPress(ompApi, tag);
-        await seedBook(ompApi, `${tag}t`, {
+        // Given: none of the four ONIX details; "Enable subject metadata"
+        // and "Thema Subjects" ticked at "Allow free-text …", English and
+        // French; "Tidewater Tales" published with the format "Paperback"
+        // while the details were blank, its keywords, its English
+        // "Subjects" free text then FJW, its French "Subjects" NHB;
+        // "Harbour Lights" in the Submission stage with no format
+        // (footnote s).
+        const locales = ['en', 'fr_CA'];
+        const press = await scratchPress(ompApi, tag, {
+            context: {supportedLocales: locales, supportedSubmissionLocales: locales},
+            metadata: {subjects: 'enable', thema: 'enable'},
+        });
+        const tidewater = await seedBook(ompApi, `${tag}t`, {
             context: press.path,
             submitter: press.au.username,
             title: 'Tidewater Tales',
             published: true,
             publicationFormats: [{name: 'Paperback'}],
+            keywords: {en: ['tides', 'harbours', 'lighthouses']},
+            subjects: {en: ['Coastal lore', {thema: 'FJW'}], fr_CA: [{thema: 'NHB'}]},
         });
         await ompApi.createSubmission({tag: `${tag}h`, context: press.path, submitter: press.au.username, title: 'Harbour Lights', submitted: true});
         const {page, seen} = await pageAs(asUser, press.mg.username);
@@ -676,7 +705,7 @@ test.describe('ONIX metadata & export (U74)', () => {
 
         // The details filled (Rule 16; Settings bullet 1).
         await onix.pressSettingsLink().click();
-        await expect(page).toHaveURL(new RegExp(`/index\\.php/${press.path}/management/settings/context`), {timeout: 30_000});
+        await expect(page).toHaveURL(new RegExp(`/index\\.php/${press.path}/(?:en/)?management/settings/context`), {timeout: 30_000});
         const settings = new SettingsPages(page, press.path);
         await expect(settings.tab('Masthead')).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
         const masthead = new SettingsForm(page, '[name="publisher"]');
@@ -726,6 +755,59 @@ test.describe('ONIX metadata & export (U74)', () => {
         await expect(results).toContainText(TEXT.exported);
         await expect(download).toBeVisible();
 
+        // The book's subjects (Rule 24d; Settings bullet 2): the keywords
+        // as one scheme-20 Subject, then FJW as scheme 93 v1.6, the main
+        // subject though "Coastal lore" comes before it; the free text and
+        // the French NHB out, against FJW read in the same file.
+        const message = await onixMessage(page, file.text);
+        const products = descendants(message, 'Product');
+        expect(products).toHaveLength(1);
+        const subjects = onixSubjects(products[0]);
+        expect(subjects).toEqual([KEYWORDS_SUBJECT, FJW_SUBJECT]);
+        expect(subjects.filter((s) => s.heading === 'Coastal lore' || s.code === 'NHB')).toEqual([]);
+        expect(file.text).not.toContain('Coastal lore');
+        // The tab says nothing about "Coastal lore", against the warning
+        // line naming the book read above.
+        await expect(results).toContainText('Tidewater Tales');
+        await expect(results).not.toContainText('Coastal lore');
+
+        // "Thema Subjects" unticked (Rule 24d; Settings bullet 2), on the
+        // tab as the given left it, then exported again: the keywords alone.
+        const workflowSettings = new WorkflowSubmissionSettings(page, press.path, {listTitle: 'Monograph Components'});
+        await workflowSettings.goto('Metadata');
+        const md = workflowSettings.metadata;
+        await expect(md.box(SUBJECTS_BOX)).toBeChecked();
+        await expect(md.box(THEMA_BOX)).toBeChecked();
+        await expect(md.choice(THEMA_BOX, THEMA_FREE)).toBeChecked();
+        await md.box(THEMA_BOX).uncheck();
+        await expect(md.box(THEMA_BOX)).not.toBeChecked();
+        await md.save();
+        await onix.openFromTools();
+        await onix.list.box('Tidewater Tales').check();
+        const unticked = await onix.list.pressExport(onix);
+        await expect(unticked).toContainText(TEXT.exported, {timeout: 30_000});
+        const untickedDownload = onix.downloadButton(unticked);
+        await expect(untickedDownload).toBeVisible();
+        const untickedFile = await downloadFrom(page, () => untickedDownload.click());
+        const untickedProducts = descendants(await onixMessage(page, untickedFile.text), 'Product');
+        expect(untickedProducts).toHaveLength(1);
+        const untickedSubjects = onixSubjects(untickedProducts[0]);
+        expect(untickedSubjects).toEqual([KEYWORDS_SUBJECT]);
+        expect(untickedSubjects.filter((s) => s.code === 'FJW')).toEqual([]);
+
+        // The book keeps its categories (Rule 24d): the workflow's
+        // "Publication" › the version › "Metadata" still lists FJW under
+        // its heading, beside the free text kept with it.
+        const frame = new WorkflowPage(page, press.path, {appContext});
+        await frame.gotoEditorial(tidewater.submissionId);
+        await frame.selectPage('Metadata');
+        const subjectsField = page
+            .locator('.pkpFormField')
+            .filter({has: page.locator('label.pkpFormFieldLabel').filter({hasText: /^Subjects/})});
+        await expect(subjectsField.getByRole('combobox', {name: 'Subjects'})).toBeVisible({timeout: 30_000});
+        await expect(subjectsField.getByRole('button', {name: `Remove ${FJW_SUBJECT.heading}`, exact: true})).toBeVisible({timeout: 30_000});
+        await expect(subjectsField.getByRole('button', {name: 'Remove Coastal lore', exact: true})).toBeVisible();
+
         // No format among the ticked books, validated (Rule 18b; Fields,
         // the export page): the tool reopened from Tools.
         await onix.openFromTools();
@@ -758,15 +840,15 @@ test.describe('ONIX metadata & export (U74)', () => {
         await expect(bareDownload).toBeVisible();
         const bareFile = await downloadFrom(page, () => bareDownload.click());
         expect(bareFile.name).toMatch(/^onix30-.*\.xml$/);
-        const message = await onixMessage(page, bareFile.text);
-        expect(message.n).toBe('ONIXMessage');
+        const bareMessage = await onixMessage(page, bareFile.text);
+        expect(bareMessage.n).toBe('ONIXMessage');
         // The header opens the file and names the press by its "Publisher
         // Code"; no product, against the first file's (read above).
-        expect(message.c.map((k) => k.n)[0]).toBe('Header');
-        const header = children(message, 'Header');
+        expect(bareMessage.c.map((k) => k.n)[0]).toBe('Header');
+        const header = children(bareMessage, 'Header');
         expect(header).toHaveLength(1);
         expect(descendants(header[0], 'SenderIdentifier').flatMap((id) => texts(id, 'IDValue'))).toEqual(['TWP-01']);
-        expect(descendants(message, 'Product')).toHaveLength(0);
+        expect(descendants(bareMessage, 'Product')).toHaveLength(0);
 
         // Control: open Settings › Press › "Masthead", empty "Publisher
         // Code": the reminder comes back (Settings bullet 1). The spec's

@@ -11,7 +11,8 @@
  * spec's Coverage section is the record of everything else left out):
  * - A2 🐞, A7 🐞, A8 🐞, A9 🐞, A10 🐞, A12 🐞, A15 🐞, OJS1 🐞.
  * - A1 ❓, A3 ❓, A4 ❓, A5 ❓, A6 ❓, A11 ❓.
- * - OMP3, OPS1, OPS2: press- and server-only, in those trees.
+ * - OMP3, OMP5, OPS1, OPS2: press- and server-only, in those trees; OMP4's
+ *   press side too (its absence on a journal is asserted in S5).
  *
  * Seeding: scenario endpoints only. S1 reads the seeded journal signed out,
  * read-only. S2–S7 each run on their own scratch journal
@@ -27,6 +28,7 @@
  * read with a settled locator and paired with a positive control taken the
  * same way (M4, M6): the missing "Edit" beside the present one on the
  * manager's page, the missing part beside the parts still shown, the
+ * missing "Thema Subjects" beside the "Subjects" heading and its box, the
  * missing link of the not-accepting line beside the links the same line
  * carried before, the missing component beside the one still offered, the
  * refused programming-interface read beside the Author's list. No
@@ -553,6 +555,14 @@ test.describe('submission intake configuration', () => {
         await md.box('Enable subject metadata').check();
         await expect(md.choices('Enable subject metadata')).toHaveCount(3);
         await expect(md.choiceStartingWith('Enable subject metadata', 'Do not request')).toBeChecked();
+
+        // "Thema Subjects": a journal shows none (Fields; Rule 11a; OMP4). Control
+        // taken the same way: the "Subjects" heading and its box, ticked, are there.
+        await expect(md.panel.getByText('Subjects', {exact: true})).toBeVisible();
+        await expect(md.box('Enable subject metadata')).toBeChecked();
+        await expect(md.panel.getByText('Thema Subjects', {exact: true})).toHaveCount(0);
+        await expect(md.box('Enable Thema subject categories')).toHaveCount(0);
+        await expect(md.panel.getByText(/Thema/)).toHaveCount(0);
 
         // Unticked and ticked again: back at "Do not request …" (Rule 10).
         await md.choice('Enable keyword metadata', KEYWORDS_REQUIRE).check();

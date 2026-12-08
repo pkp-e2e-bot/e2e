@@ -443,19 +443,24 @@ each item by its ONIX element, quoted below as the file shows it.
     a market that names it. Its "Representative ID Type" and
     "Representative ID" never do, nor an agent's "Phone" and "Email
     Address" ⚠ [A10](#a10). <sup>k</sup> <sup>td23</sup>
-24. **The rest of the file, mostly read from the code.**
+24. **The rest of the file.**
     - 24a. Each product names the identification codes of the book's
       other formats, such as an ISBN, as alternative formats. <sup>td23</sup>
-    - 24b. The rest is read from the code. The file opens with a header
-      naming the press by its "Publisher Code Type" and "Publisher Code", its name,
-      and its principal contact's name and email address, dated the day
-      of the export; then one product per format of each ticked book's
-      current version, approved and available or not. Each product also
-      carries what other features record: the format's codes, dates and
-      product details
+    - 24b. The file opens with a header naming the press by its
+      "Publisher Code Type" and "Publisher Code", its name, and its
+      principal contact's name and email address, dated the day of the
+      export. Then comes one product per format of each ticked book's
+      current version. Each product also carries what other features
+      record: the format's codes, dates and product details
       ([Publication formats & proof terms](U73-publication-formats-proof-terms.md)),
-      and the book's title, contributors, language, keywords, abstract,
-      cover, series, license and funders. <sup>o</sup>
+      and the book's title, contributors, language, keywords and
+      subjects (Rule 24d), abstract, cover and series. A book with no
+      cover image is sent with the app's generic placeholder image as
+      its front cover ⚠ [A23](#a23). <sup>o</sup>
+      Two parts were read from the code, not yet seen in a file: a
+      format gets its product whether it is approved and available or
+      not, and the product carries the book's license and funders.
+      <sup>o</sup>
     - 24c. The product of a digital format (its "Physical format" box
       unticked) states the format's file size in megabytes, worked out
       from the format's files approved with "Approve Proof"
@@ -463,6 +468,31 @@ each item by its ONIX element, quoted below as the file shows it.
       whole megabytes followed by ".3", so a format with no files or
       under 1 MB reads "0.3", one of 1.9 MB "1.3" and one of 3.8 MB
       "3.3" ⚠ [A22](#a22). <sup>f-a22</sup>
+    - 24d. **Subjects.** A product carries its subjects, each a
+      "Subject" element:
+      - the book's keywords, when it has any, as one "Subject" of
+        scheme 20 ("SubjectSchemeIdentifier") whose "SubjectHeadingText"
+        is the keywords in their order, joined by "; ";
+      - while the press's "Thema Subjects" is ticked, at either choice
+        (Settings bullet 2), each Thema category (Thema is the book
+        trade's list of subject categories) in the book's "Subjects"
+        ([Publication metadata](U40-publication-metadata.md)), as a
+        "Subject" of scheme 93, version 1.6, with the category's code
+        and its heading as the Thema list gives it in the book's
+        language: "Adventure fiction: Westerns" for FJW in an English
+        book, "Westerns (Fiction)" in a French one. The first category
+        in the field's order is marked as the main subject (an empty
+        "MainSubject"), even when free text comes before it.
+
+      Free-text subjects never reach the file, under "Only allow Thema
+      subject categories." too, and the "Export Submissions Results" tab
+      says nothing about them. Only keywords and subjects in the book's
+      own language go out: an English book's French categories stay out,
+      and so do a French book's English categories and keywords. Every
+      product of a book carries the same subjects. With "Thema Subjects"
+      unticked again, the file carries the keywords alone; the book
+      keeps its categories, and its "Metadata" page still lists them.
+      <sup>o</sup> <sup>td26</sup>
 25. **Coming back in.** A press's Native XML import
     ([Import & export](U63-import-export.md), its Rule 10) rebuilds the
     trade data from each product:
@@ -513,6 +543,15 @@ each item by its ONIX element, quoted below as the file shows it.
    choice, so once saved it stays filled. The other three can be
    emptied and saved, and a "Publisher Code" of spaces alone is saved as
    empty; each brings Rule 16's sentence back. <sup>i</sup> <sup>l</sup> <sup>td18</sup>
+2. **"Thema Subjects"** (box "Enable Thema subject categories" on
+   Settings › Workflow › "Submission" › "Metadata", shown under a ticked
+   "Enable subject metadata",
+   *[Submission intake configuration](U58-submission-intake-configuration.md)*;
+   unticked on a new press). Ticked, at "Allow free-text subjects
+   alongside Thema subject categories." or "Only allow Thema subject
+   categories." alike, each exported product carries the book's Thema
+   categories after its keywords; unticked, the keywords alone (Rule
+   24d). <sup>td26</sup>
 
 ## Cross-feature interactions
 
@@ -529,6 +568,9 @@ each item by its ONIX element, quoted below as the file shows it.
   the copies a new version gets.
 - *[Journal identity & about pages](U07-journal-identity-and-about-pages.md)*:
   the press's four ONIX details and its principal contact.
+- *[Submission intake configuration](U58-submission-intake-configuration.md)*:
+  the press's "Thema Subjects" option, which decides whether a product
+  carries the book's Thema categories (Rule 24d).
 - *[Import & export](U63-import-export.md)*: the Tools page and its
   list, the tool pages' frame, the export list's mechanics, the Native
   XML export and import that carry the ONIX products, and the Native
@@ -801,10 +843,15 @@ footnote. <sup>s</sup>
 6. **The ONIX tool, from the press's details to an export**
 
    Given: Press manager, on a scratch press whose four ONIX details are
-   blank and whose "Masthead" is otherwise complete, holding the book
-   "Tidewater Tales", published with the format "Paperback" while those
-   details were blank, and the book "Harbour Lights" in the Submission
-   stage, with no publication format.
+   blank and whose "Masthead" is otherwise complete, with "Enable
+   subject metadata" ticked and "Thema Subjects" ticked at "Allow
+   free-text subjects alongside Thema subject categories.", holding the
+   English book "Tidewater Tales", published with the format
+   "Paperback" while those details were blank, whose keywords are tides,
+   harbours and lighthouses, whose "Subjects" hold the free text
+   "Coastal lore" followed by the Thema category FJW, and whose French
+   "Subjects" hold the Thema category NHB, and the book "Harbour Lights"
+   in the Submission stage, with no publication format.
 
    - **The details missing**: open Tools › "Import/Export" › "ONIX 3.0
      Monograph Export Plugin": the page, headed with the tool's name,
@@ -836,6 +883,27 @@ footnote. <sup>s</sup>
      used as the publisher. To record a publisher, use the command-line
      tool tools/stampIdentityMetadata.php."; the export completed all
      the same, its button there (Rule 18).
+   - **The book's subjects**: in the downloaded file the product holds a
+     "Subject" of scheme 20 ("SubjectSchemeIdentifier") whose
+     "SubjectHeadingText" reads "tides; harbours; lighthouses", then a
+     "Subject" of scheme 93, version 1.6, with the code FJW, the heading
+     "Adventure fiction: Westerns" and an empty "MainSubject". No
+     "Subject" holds "Coastal lore" or the code NHB, and the "Export
+     Submissions Results" tab says nothing about "Coastal lore" (Rule
+     24d; Settings bullet 2).
+   - **"Thema Subjects" unticked**: open Settings › Workflow ›
+     "Submission" › "Metadata", untick "Enable Thema subject categories"
+     and press "Save"
+     ([Submission intake configuration](U58-submission-intake-configuration.md)).
+     Open the ONIX tool again, tick "Tidewater Tales", press "Export
+     Submissions", then "Download Exported File": the product's one
+     "Subject" is the scheme-20 one reading "tides; harbours;
+     lighthouses", and no "Subject" holds the code FJW (Rule 24d;
+     Settings bullet 2).
+   - **The book keeps its categories**: open the workflow of "Tidewater
+     Tales" and choose "Publication" › the version › "Metadata":
+     "Subjects" still lists the category FJW
+     ([Publication metadata](U40-publication-metadata.md)) (Rule 24d).
    - **No format among the ticked books, validated**: open the ONIX tool
      again: nothing is ticked and "Validate XML before the export and
      registration." is ticked (Fields, the export page). Tick "Harbour
@@ -1065,6 +1133,10 @@ Left out of the scenarios above, by reason:
     validation box with no export made since (Fields, the export page)
   - the Press editor, Production editor and Site Administrator, offered
     what the Press manager is (Actors rows 1–5)
+  - "Thema Subjects" at "Only allow Thema subject categories.": the
+    same file as at "Allow free-text subjects alongside Thema subject
+    categories.", a stored free-text subject left out as well (Rule
+    24d; Settings bullet 2)
 - **Register carries it**:
   - A2 ("Audience" offered to the assigned assistant roles and their
     save refused; Actors row 2)
@@ -1108,6 +1180,8 @@ Left out of the scenarios above, by reason:
     until a reload; Fields, the "Representatives" page; Rule 8a)
   - A22 (a digital format's file size written as whole megabytes
     followed by ".3"; Rule 24c)
+  - A23 (a book with no cover image sent with the placeholder image as
+    its front cover; Rule 24b)
 - **No seed**:
   - a digital format's product in the ONIX tool's file stating a file
     size worked out from the format's files approved with "Approve
@@ -1156,6 +1230,7 @@ unless an entry notes otherwise; the team settles them on spec review.
 | [A20](#a20) | A book's "Representatives" table does not redraw the first representative ever added on the install | 🐞 | low · crash: both | issues (claude), 2026-10-09 — re-verified |
 | [A21](#a21) | A book's "Representatives" group emptied by "Delete" shows nothing under its heading until a reload | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A22](#a22) | A digital format's file size in the book's ONIX product reads whole megabytes followed by ".3" | 🐞 | medium | issues (claude), 2026-10-21 — re-verified |
+| [A23](#a23) | A book with no cover image goes out in its ONIX data with the app's placeholder image as its front cover | 🐞 | minor | — |
 | [A3](#a3) | A saved audience list cannot be emptied again | ❓ | minor | — |
 | [A10](#a10) | A representative's ID, and an agent's phone and email, reach no file | ❓ | minor | — |
 
@@ -1465,6 +1540,16 @@ size. The expected figure is the files' size in megabytes to three
 decimals (3.8 MB as "3.800"), and no file size for a format with no
 files.
 Since: 2012-06-22, a date read from the code's history · Basis: probe, 2026-10-21. <sup>f-a22</sup>
+
+<a id="a23"></a>
+**A23 — A book with no cover image goes out in its ONIX data with the app's placeholder image as its front cover** · 🐞 · minor.
+A press exports a book that has no cover image with Tools › "ONIX 3.0
+Monograph Export Plugin". Each of the book's products still names a
+front cover: a link to the app's generic placeholder image for a book
+without one. A distributor or retailer reading the file takes that
+image for the book's cover. Expected: a book with no cover image goes
+out with no front cover.
+Since: 2024-06-12, a date read from the code's history · Basis: probe, 2026-12-08. <sup>f-a23</sup>
 
 ### Retired
 
@@ -2257,15 +2342,35 @@ same book complete. A market dated "abc" as "YYYYMMDD" exported with
 `DateFormat` 20.
 
 <a id="fn-o"></a>
-**o** — Read from the code only; the tool's file was never written
-before pkp/omp#2372 (note j), and its download has not been read element
-by element since: `MonographONIX30XmlFilter` (note k) writes the header from
+**o** — `MonographONIX30XmlFilter` (note k) writes the header from
 `createHeaderNode()` and, per product, identification codes and a DOI,
 `DescriptiveDetail` (composition, form, measurements, license, series
 `Collection`, title, contributors with roles and verified ORCID iDs,
-language, keywords as a `Subject`), `CollateralDetail`
+language, the file-size `Extent`, the subjects), `CollateralDetail`
 (abstract, cover), `PublishingDetail` (imprint, publisher, funders,
-city, publishing dates), `RelatedMaterial`. The Native XML file, which
+city, publishing dates), `RelatedMaterial`, for every format of the
+current publication, its approval and availability not tested. The
+tool's file was never written before pkp/omp#2372 (note j).
+Live-probed 2026-12-08 (Rules 24b, 24d; A23) on OMP `main` (omp
+`8ce492d9b`, lib/pkp `33a47e07db`), three runs, scratch presses: the
+tool's file downloaded from "Download Exported File" and read element
+by element. The header: `SenderIDType` the Publisher Code Type's code
+(35 for "ARK (35)"), `IDValue` the Publisher Code (TWP-01),
+`SenderName` the press's name (not its "Press Publisher Name"),
+`ContactName` and `EmailAddress` the principal contact's ("Site
+Admin", admin@mail.test), `SentDateTime` the export day (20261208).
+Per format one `Product` ("Tidewater Tales", one format: one product;
+a French book with "Ebook" and "Hardback": two; "Harbour Lights", no
+format: none), with `ProductIdentifier` 01 ("PKID", the format's id;
+no ISBN seeded); `DescriptiveDetail` in this order:
+`ProductComposition`, `ProductForm` (DA), `Collection` ("Coastal
+Series" for the book in it) or `NoCollection`, `TitleDetail`,
+`Contributor` (A01), `Language` ("eng"; "fre" for the French book),
+`Extent` (Rule 24c), then the `Subject` elements of Rule 24d;
+`CollateralDetail`: the abstract as `TextContent` 02 and 03, and the
+cover (A23); `PublishingDetail`: the press as publisher. No format's
+approval or availability was varied, and no license or funder was
+seeded. The Native XML file, which
 strips the header, contributors, abstract, cover and series (note l),
 showed on 2026-09-28 a product's `ProductIdentifier` (15, the ISBN-13;
 a `PKID` one for a format without codes), `PublishingDate`,
@@ -2273,6 +2378,45 @@ a `PKID` one for a format without codes), `PublishingDate`,
 the keywords as one `Subject` (scheme 20), `Publisher` and
 `CityOfPublication`. A digital format's file-size `Extent` (Rule 24c)
 was read from the tool's own file on 2026-10-13: note f-a22.
+
+<a id="fn-td26"></a>
+**td26** — OMP `MonographONIX30XmlFilter` writes the keywords of the
+publication's locale as one `Subject` (`SubjectSchemeIdentifier` 20,
+`SubjectHeadingText` the names joined by "; "), then, while
+`APP\codelist\Thema::isEnabled()` (the press's `thema` at `enable` or
+`require`, pkp/pkp-lib#9906, omp `8ce492d9b`), one `Subject` per entry
+of the publication's `subjects` in that locale whose `source` is
+`thema` and which has an `identifier`: `MainSubject` on the first,
+`SubjectSchemeIdentifier` 93, `SubjectSchemeVersion` from
+`Thema::getVersion()`, `SubjectCode`, `SubjectHeadingText` from
+`Thema::getEntries()` in that locale. Live-probed 2026-12-08 (Rule 24d;
+Settings bullet 2) on OMP `main` (omp `8ce492d9b`, lib/pkp
+`33a47e07db`), three runs, a scratch press each, as its Press manager:
+"Tidewater Tales" (English) with the keywords tides, harbours,
+lighthouses and the free-text subject "Coastal lore" stored before the
+scenario. "Thema Subjects" ticked at "Allow free-text …", the book
+unpublished, FJW picked on its "Metadata" page by the word "adventure",
+NH by the code "NH", "Harbour myths" typed as free text, the French
+category NHB picked by code, saved and published again (the chips as
+picked, after a reload too). The file at "Allow …" and again at "Only
+allow …" (the stored free text kept): the scheme-20 `Subject` "tides;
+harbours; lighthouses" with no code and no `MainSubject`, then FJW
+"Adventure fiction: Westerns" with `MainSubject` and NH "History",
+both version 1.6; no "Coastal lore", no "Harbour myths", no NHB; the
+results tab showed only the success text and Rule 18's publisher
+warning. With "Thema Subjects" unticked again, and on the press before
+it was ever ticked: the keywords' `Subject` alone; the book's
+"Metadata" page still listed its categories. A French book
+("Deuxième sondage", "Ebook" and "Hardback") with the French free
+text "Texte libre" first, the French categories NHD and FJW, the
+English category FJ and the English keyword "english only" (r2, r3;
+r1 had no keyword), exported with "Tidewater Tales": each of its two
+products carried NHD "Histoire de l’Europe" with `MainSubject`, then
+FJW "Westerns (Fiction)", and nothing else: no FJ, no "Texte libre",
+no scheme-20 `Subject`. No page error and no server error. On OJS and
+OPS (`publicknowledge`, `manager.maya`, two runs) the "Metadata" tab
+with "Enable subject metadata" ticked offered no "Thema Subjects", and
+Tools › "Import/Export" listed no ONIX tool.
 
 <a id="fn-m"></a>
 **m** — OMP `plugins/importexport/native/filter/NativeXmlPublicationFormatFilter.php`:
@@ -2387,7 +2531,14 @@ scenario fills the details, so its publication records no publisher
 and its export carries Rule 18's warning; "Harbour Lights" is
 `submitted: true` with no decision and no `publicationFormats`. Its
 two "Harbour Lights" exports and the warning were driven on
-2026-10-02 (note td20). Scenarios 7 and 8 seed `publisher`, `location`, `codeType:
+2026-10-02 (note td20). Scenario 6's press also takes
+`supportedLocales` and `supportedSubmissionLocales` `['en', 'fr_CA']`
+and `metadata: {subjects: 'enable', thema: 'enable'}` (keywords at the
+install's `request`), and "Tidewater Tales" `keywords: {en: ['tides',
+'harbours', 'lighthouses']}` and `subjects: {en: ['Coastal lore',
+{thema: 'FJW'}], fr_CA: [{thema: 'NHB'}]}` (scenarios.md, the
+submission's term keys); its subjects bullets and Thema's off end were
+driven on 2026-12-08 (note td26). Scenarios 7 and 8 seed `publisher`, `location`, `codeType:
 'Proprietary (01)'` and `codeValue` (scenario 7 `publisher: 'Tidewater
 Press'`), on both presses of scenario 8, whose B holds no book; a
 scratch press's principal contact is "Site Admin" <admin@mail.test>.
@@ -2648,6 +2799,25 @@ digital format with one approved 1,992,294-byte file read 1.3, and with
 a second such file 3.3. The "Metadata" tab of both digital formats
 listed the physical groups and no file-size box.
 Issue report: [pkp-e2e#1039](https://github.com/pkp/e2e/issues/1039) ([docs/issues/U74-A22-onix-digital-format-file-size-wrong.md](../issues/U74-A22-onix-digital-format-file-size-wrong.md)).
+
+<a id="fn-f-a23"></a>
+**f-a23** — Note o. `MonographONIX30XmlFilter` writes a
+`SupportingResource` (`ResourceContentType` 01, front cover;
+`ResourceMode` 03, still image; `ResourceForm` 01, linkable) for every
+product, its `ResourceLink` from `Publication::getCoverImageUrl()`,
+which answers `{base URL}/templates/images/book-default.png` when the
+publication has no `coverImage` for the locale. The cover came into the
+export with pkp/pkp-lib#9927 (omp `275a16d12`, 2024-06-12, "add cover
+image to onix export data", through `getLocalizedCoverImageUrl()`, with
+the same fallback); pkp/pkp-lib#10046 (omp `7e563d6ac`, 2024-10-02)
+moved it to `getCoverImageUrl()`. `stable-3_5_0` writes it the same way
+(read, not driven). Live-probed 2026-12-08 (A23; Rule 24b) on OMP
+`main` (omp `8ce492d9b`, lib/pkp `33a47e07db`), three runs, scratch
+presses, no book with a cover image: every product of every downloaded
+file, both books' and both formats' of the French book, carried that
+`SupportingResource` with `ResourceLink`
+`http://127.0.0.1:{port}/templates/images/book-default.png`. No page
+error and no server error.
 
 ## Reference — entry points & surfaces
 

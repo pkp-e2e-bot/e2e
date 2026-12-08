@@ -26,6 +26,8 @@
  * "Marketing" › "Audience" and "Representatives" pages, and per format its
  * "Metadata" tab's `salesRights[]` and `markets[]`, built with them after
  * the formats (a market names the book's representatives).
+ * `subjects` (U18) takes Thema subject categories beside free text,
+ * `{thema: <code>}` (pkp/pkp-lib#9906; publicationTermEntry).
  */
 
 namespace APP\testing;
@@ -742,6 +744,43 @@ class SubmissionScenarioBuilder extends PKPSubmissionScenarioBuilder
      * `subjects` and `disciplines`.
      */
     public const OMP_PUBLICATION_PAGE_KEYS = ['categories', 'datePublished', 'urlPath', 'subtitle', 'plainLanguageSummary', 'keywords', 'subjects', 'disciplines'];
+
+    /**
+     * A Thema subject category in `subjects` (pkp/pkp-lib#9906, U58/U40/
+     * U74): `{thema: 'FJH'}`, the chip the "Metadata" page's "Subjects"
+     * field keeps when a Thema suggestion is picked, posted as
+     * `{name, identifier, source: 'thema'}` with `name` the Thema list's
+     * heading for the code in the list's locale (the suggestions the field
+     * asks `vocabs?vocab=submissionSubject&locale=…` for: Thema::search over
+     * Thema::getEntries of that locale, en where the locale has no list).
+     * A code the list lacks (an unknown or a qualifier code, a lower-case
+     * one) is never offered, so it is a 400 here. The press's `thema`
+     * setting is not read: the save itself (Repo::publication()->validate,
+     * through the controller) applies its rules as the page's "Save"
+     * meets them (a category beside its parent, free text under
+     * `require`), and with the setting off it stores the entries as given.
+     * Every other entry shape, and any entry in another list, stays the
+     * core's 400.
+     */
+    protected function publicationTermEntry(Context $context, string $key, string $locale, mixed $term, string $specPath): ?array
+    {
+        if ($key !== 'subjects' || !is_array($term) || array_is_list($term) || !array_key_exists('thema', $term) || !class_exists(\APP\codelist\Thema::class)) {
+            return null;
+        }
+        $extra = array_diff(array_keys($term), ['thema']);
+        if ($extra !== []) {
+            throw new SpecException("{$specPath}." . reset($extra), 'A Thema category entry is {thema: <code>} alone: its name is the Thema list\'s heading for the code');
+        }
+        $code = $term['thema'];
+        if (!is_string($code) || $code === '') {
+            throw new SpecException("{$specPath}.thema", 'thema must be a Thema subject category code (e.g. "FJH")');
+        }
+        $entries = (new \APP\codelist\Thema())->getEntries($locale);
+        if (!array_key_exists($code, $entries)) {
+            throw new SpecException("{$specPath}.thema", "{$code} is not a Thema subject category (the field's suggestions offer only the subject categories of the Thema list, code as written there)");
+        }
+        return ['name' => (string) $entries[$code], 'identifier' => $code, 'source' => \APP\codelist\Thema::SOURCE];
+    }
 
     /** The Catalog page's lists a flag lives in, by the place word of `featured[]` / `newRelease[]`. */
     private const CATALOG_PLACES = ['catalog', 'category', 'series'];

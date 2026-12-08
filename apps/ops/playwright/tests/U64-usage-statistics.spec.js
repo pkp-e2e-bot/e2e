@@ -23,8 +23,8 @@
  *   restricted.
  * - A12: S4 closes the list three ways, never by Escape. A13: S4 reads the
  *   boxes only over dates typed and not applied.
- * - A1–A4, A7–A11, A14–A19: not on these scenarios' paths. OJS1–OJS7: the
- *   journal's. OMP1, OMP2, OMP4: the press's.
+ * - A1–A4, A7–A11, A14–A22: not on these scenarios' paths (A22, a ❓, is
+ *   parked). OJS1–OJS7: the journal's. OMP1, OMP2, OMP4: the press's.
  *
  * Seeding (footnote sc): S1 and S2 read `publicknowledge` with the OPS
  * roster (never seeded with figures). Every other scenario builds its own
@@ -36,6 +36,12 @@
  * entries on the preprints and the server (home page). Scratch names
  * ("Axolotl limb memory") live in the test's own server, so a search or a
  * count reads that server alone.
+ *
+ * The chart's copy for screen readers (Rule 10a; footnotes d, sc) is read
+ * through the accessibility tree: the table named by its caption, its
+ * column headers, row headers and cells (`chartCopy()`); S1's Tab presses
+ * go through the page's own focus order from the focused first chart
+ * button.
  *
  * Every absence is read settled (the table's own fetch after the action
  * that would change it, the stats requests sent while an action that must
@@ -154,6 +160,44 @@ function lastThirty(values = {}) {
     return out;
 }
 
+/** The month labels from `fromIso`'s month to yesterday's, as the chart writes them ("March 2024"). */
+function monthsSince(fromIso) {
+    const out = [];
+    const end = utcDay(1).slice(0, 7);
+    let [y, m] = fromIso.slice(0, 7).split('-').map(Number);
+    for (;;) {
+        const ym = `${y}-${String(m).padStart(2, '0')}`;
+        out.push(monthLabel(`${ym}-01`));
+        if (ym >= end) return out;
+        if (++m > 12) [y, m] = [y + 1, 1];
+    }
+}
+
+/**
+ * The chart's copy for screen readers (Rule 10a; footnote d): the hidden
+ * table beside the chart, found by role through its caption. Proposed for
+ * `StatsPage` as `chartCopy(caption)` / `expectChartCopy(…)`.
+ */
+function chartCopy(page, caption) {
+    return page.getByRole('table', {name: caption, exact: true});
+}
+
+/**
+ * The copy is the one table named `caption`, with the columns "Date" and
+ * `column`; with `points` (`[[label, value]…]`) its row headers and cells
+ * read them, one row per point; with `labels` only its row headers.
+ */
+async function expectChartCopy(page, caption, column, {points, labels} = {}) {
+    const copy = chartCopy(page, caption);
+    await expect(copy).toHaveCount(1, {timeout: T});
+    await expect(copy.getByRole('columnheader')).toHaveText(['Date', column]);
+    if (points) {
+        await expect(copy.getByRole('rowheader')).toHaveText(points.map(([label]) => label));
+        await expect(copy.getByRole('cell')).toHaveText(points.map(([, value]) => value));
+    }
+    if (labels) await expect(copy.getByRole('rowheader')).toHaveText(labels);
+}
+
 /** The "Last 30 days" range as the page writes it. */
 const RANGE_30 = () => `${utcDay(31)} — ${utcDay(1)}`;
 /** … and as the Download window and its files write it. */
@@ -210,6 +254,24 @@ test.describe('Statistics — usage', () => {
         await expect(articles.emptyLine(W.noArticles)).toBeVisible();
         await expect(articles.itemRows).toHaveCount(0);
 
+        // The chart from the keyboard: from "Abstracts" Tab goes to "Files",
+        // then "Daily", then, skipping the greyed "Monthly", to "Download
+        // Report"; no point of the chart takes the focus on the way. The
+        // focus read inside the chart (1 on each button) is the control of
+        // its absence there once "Download Report" holds it (Rule 10a).
+        const chartFocus = page.locator('.pkpStats__graph :focus');
+        await articles.chartButton('Abstracts').focus();
+        await expect(articles.chartButton('Abstracts')).toBeFocused();
+        for (const label of ['Files', 'Daily']) {
+            await page.keyboard.press('Tab');
+            await expect(articles.chartButton(label)).toBeFocused();
+            await expect(chartFocus).toHaveCount(1);
+        }
+        await expect(articles.chartButton('Monthly')).toBeDisabled();
+        await page.keyboard.press('Tab');
+        await expect(articles.downloadReportButton).toBeFocused();
+        await expect(chartFocus).toHaveCount(0);
+
         // "Filters": the server with its one section offers none (Rule 11;
         // OPS1). Control: the same header's date range button.
         await expect(headerButton(page, 'Change date range')).toBeVisible();
@@ -228,12 +290,16 @@ test.describe('Statistics — usage', () => {
         await expect(window.panel('Geographic')).toHaveCount(0);
         await window.close();
 
-        // "Server": heading, chart buttons, the one row at 0 linking to the
-        // home page in a new tab, the information icon's text (Rules 5, 14).
+        // "Server": heading, chart buttons and the chart's copy, the one row
+        // at 0 linking to the home page in a new tab, the information icon's
+        // text (Rules 5, 10a, 14).
         const journal = new StatsPage(page, SERVER, 'journal');
         await openFromSideMenu(page, W.journal, journal);
         await expect(journal.heading).toHaveText(W.journal);
         await expect(journal.chartButtons).toHaveText(['Daily', 'Monthly']);
+        // Its copy for screen readers: "Total views by date", "Date" and
+        // "Views", one row per day of the range, each at 0 (Rule 10a).
+        await expectChartCopy(page, 'Total views by date', 'Views', {points: lastThirty()});
         await expect(journal.tableTitle).toContainText('Views');
         await expect(journal.downloadReportButton).toBeVisible();
         await expect(journal.itemRows).toHaveCount(1);
@@ -343,10 +409,16 @@ test.describe('Statistics — usage', () => {
         });
         expect(sent, 'pressing "Abstract Views" fetches nothing').toEqual([]);
 
-        // The chart: abstracts by day, then files (Rules 10, 12).
+        // The chart: abstracts by day, then files (Rules 10, 12); each time
+        // its copy for screen readers holds the same points under its own
+        // caption and columns, the abstracts' caption gone after "Files"
+        // (Rule 10a; Fields).
         await stats.expectTimeline(lastThirty({1: 10, 5: 6, 10: 3}));
+        await expectChartCopy(page, 'Total abstract views by date', 'Abstract Views', {points: lastThirty({1: 10, 5: 6, 10: 3})});
         await stats.pressChart('Files');
         await stats.expectTimeline(lastThirty({1: 6, 10: 1}));
+        await expectChartCopy(page, 'Total file views by date', 'File Views', {points: lastThirty({1: 6, 10: 1})});
+        await expect(chartCopy(page, 'Total abstract views by date')).toHaveCount(0);
         await stats.pressChart('Abstracts');
 
         // The title link opens the posted page in a new tab (Rule 12).
@@ -458,13 +530,17 @@ test.describe('Statistics — usage', () => {
         await expect(stats.chartButton('Monthly')).toHaveAttribute('aria-pressed', 'true');
         await expect(stats.chartButton('Daily')).toBeDisabled();
 
-        // "All dates" starts at the first publication, by month (Rules 9, 10).
+        // "All dates" starts at the first publication, by month; the chart's
+        // copy has one row per month from "March 2024", its caption still
+        // "… by date" (Rules 9, 10, 10a).
         await stats.choosePreset('All dates');
         await expect(stats.range).toHaveText('All dates');
         await expect(total()).toHaveText('14');
         await expect(stats.chartButton('Monthly')).toHaveAttribute('aria-pressed', 'true');
         await expect(stats.chartButton('Daily')).toBeDisabled();
         await expect.poll(async () => (await stats.timeline())[0], {timeout: T}).toEqual([monthLabel('2024-03-05'), '0']);
+        await expectChartCopy(page, 'Total abstract views by date', 'Abstract Views', {labels: monthsSince('2024-03-05')});
+        await expect(chartCopy(page, 'Total abstract views by date').getByRole('rowheader').first()).toHaveText('March 2024');
 
         // A Custom Range (Rules 8, 10).
         await stats.applyCustomRange(utcDay(50), utcDay(40));

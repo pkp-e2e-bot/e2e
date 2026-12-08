@@ -91,7 +91,7 @@ item's help text.
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
-| **Keywords**, **Subjects**, **Disciplines**, **Supporting Agencies** | No | Term lists, multilingual. Type a term and press Enter (or pick a suggestion) to add it as a chip with its own "Remove {term}" button. Suggestions are terms already on a published version in this journal for that item and language (Rule 7b). Any typed term is accepted. |
+| **Keywords**, **Subjects**, **Disciplines**, **Supporting Agencies** | No | Term lists, multilingual. Type a term and press Enter (or pick a suggestion) to add it as a chip with its own "Remove {term}" button. Suggestions are terms already on a published version in this journal for that item and language (Rule 7b). On a press with "Thema Subjects" on, Subjects also suggests Thema subject categories (Rule 7c). Any typed term is accepted, except in that Subjects field at "Only allow Thema subject categories." (Rule 7d). <sup>n</sup> |
 | **Coverage**, **Rights**, **Source**, **Type** | No | Plain text, multilingual. |
 | **Publisher ID** | No | Plain text, single value. Present when the journal enables publisher IDs for publications (see *Identifiers*). |
 | **Article Number** {OJS} | No | Plain text. Present when the journal enables article numbers. |
@@ -201,32 +201,102 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
    switch. The Metadata page shows exactly the enabled items (Fields &
    validation), in the settings screen's order. The ask/require choice
    under each switch concerns the submission wizard only (see
-   *[Submission wizard](U21-submission-wizard.md)*). Switching an item
+   *[Submission wizard](U21-submission-wizard.md)*). {OMP} A press's
+   "Thema Subjects", under Subjects on the same screen, adds no field to
+   the page; it changes what Subjects suggests and accepts, on this page
+   and in the wizard alike (Rules 7c, 7d). Switching an item
    off hides its field but keeps the stored values. Switching it back on
    shows them again. With nothing enabled the page reads "No metadata
-   fields are currently enabled." and has no Save button. <sup>e</sup>
+   fields are currently enabled." and has no Save button. <sup>e</sup> <sup>n</sup>
 7. **Term lists (keywords, subjects, disciplines, supporting agencies).**
    - **7a — adding and removing terms.** Type a term and press Enter,
      or click a suggestion: the term becomes a chip. The chip's ×
-     removes it. A term nobody has used before is accepted as typed. A
+     removes it. A term nobody has used before is accepted as typed,
+     except in a press's Subjects limited to Thema categories (7d). A
      term that is already a chip on the field is still among its
      suggestions; adding it again shows a second identical chip until
-     Save, and the reopened page shows the term once. <sup>e</sup>
+     Save, and the reopened page shows the term once. <sup>e</sup> <sup>n</sup>
    - **7b — suggestions.** Typing in the field shows suggestions: terms
      already recorded for the same item and language on a published
-     version in this journal. The first entry of the list is always the
-     typed text itself, in every app, so a suggestion is an entry below
-     it. A suggestion identical to the typed text is not listed again:
-     a term typed in full shows once, as the typed text, whether or not
-     it is offered. A term on a submission that is not
+     version in this journal, and in a press's Subjects with "Thema
+     Subjects" on, Thema categories as well (7c). The first entry of the
+     list is the typed text itself, in every app, so a suggestion is an
+     entry below it; a press's Subjects at "Only allow Thema subject
+     categories." is the one exception (7d). A suggestion identical to
+     the typed text is not listed again: a term typed in full shows
+     once, as the typed text, whether or not it is offered. A term on a
+     submission that is not
      published (still in the workflow, declined, or unpublished again)
      is not offered ⚠ [OJS2](#ojs2), and neither is another journal's
-     term. The Author
-     is offered the same list in the submission wizard's "Details"
-     step. The list is fetched as you type, so a term is offered on
+     term. The Author is offered the same list in the submission wizard:
+     for Keywords on its "Details" step, for the other term lists on
+     "For the Editors" ("For Readers" on a preprint server). The list is
+     fetched as you type, so a term is offered on
      other submissions as soon as the version carrying it is published,
      without reloading the page. Emptying the field closes the list
-     ⚠ [A23](#a23). <sup>e</sup>
+     ⚠ [A23](#a23). <sup>e</sup> <sup>n</sup>
+   - **7c — Thema categories** {OMP}. Thema is a subject
+     classification for books: each category has a code ("FJH") and a
+     heading ("Historical adventure fiction"). With the press's "Thema
+     Subjects" on (Settings), at either of its choices, Subjects
+     changes: <sup>n</sup>
+     - its help text reads "Select the Thema subject categories that
+       best describe the subject and scope of the book. The first
+       category listed is treated as the main subject. Do not assign a
+       category together with one of its parent categories."; <sup>n</sup>
+     - the list adds, after the press's own published terms, up to 30
+       categories whose code or heading contains the typed text, upper
+       or lower case ("FJH" and "fjh" list "Historical adventure
+       fiction", then two categories whose codes end in FJH). Each
+       category entry shows its heading, its code and the word "thema".
+       Headings follow the column's language: the French column lists
+       "Fictions et romans d’aventures historiques" for FJH; <sup>n</sup>
+     - clicking a category makes a chip of its heading, and Save keeps
+       its code with it. A category whose heading is typed in full is
+       not listed ⚠ [OMP6](#omp6); <sup>n</sup>
+     - Save on "Metadata" is refused, with the toast of Fields &
+       validation, when a category sits beside one of its broader
+       parents ("Adventure / action fiction" beside "Historical
+       adventure fiction"). Subjects then shows "Do not assign a Thema
+       category together with one of its broader parent categories (FJ
+       and FJH). Keep only the more specific category.", and nothing is
+       saved. <sup>n</sup>
+
+     At "Allow free-text …" the typed text stays the first entry, so
+     Enter keeps it as free text, a typed code included ("FJM" and Enter
+     make a chip "FJM" saved with no code); a category is added by
+     clicking it. Turned off again, "Thema Subjects" leaves the press's
+     published categories offered as published terms, with code and
+     "thema"; a click keeps the code (third bullet). <sup>n</sup>
+   - **7d — Only Thema categories** {OMP}. At "Only allow Thema subject
+     categories.": <sup>n</sup>
+     - the help text adds "Only Thema subject categories can be
+       selected. Free-text subjects are not allowed."; <sup>n</sup>
+     - the list holds categories only: no typed-text entry, and none of
+       the press's published free-text terms ("tidal" lists only
+       "Coastal wetlands / tidal flats / mudflats"); <sup>n</sup>
+     - Enter adds the list's first category, not the typed text
+       ("adventure" adds "Performing arts genres: Action, adventure,
+       crime and thrillers"; "FJM" adds "War, combat and military
+       adventure fiction"). Text no category matches opens no list:
+       Enter adds nothing and empties the box, and nothing on the page
+       says why beyond the help text; <sup>n</sup>
+     - a free-text chip saved earlier, while free text was allowed,
+       shows with no mark until Save, which is refused as in 7c with
+       "This press only accepts subjects from the Thema subject
+       classification. Remove these free-text subjects or replace them
+       with Thema subject categories: {term}." under Subjects. Removing
+       the chip lets Save through. <sup>n</sup>
+
+     In the wizard's "For the Editors" step the field lists and adds as
+     on the Metadata page, but "Continue" refuses neither a category
+     beside its parent nor a free-text chip. The "Review" step then
+     shows the refusal's sentence above Subjects, with "There are one
+     or more problems that need to be fixed before you can submit.
+     Please review the information below and make the requested
+     changes.", and Submit stays disabled until the offending chip is
+     removed ([→ submit gates](U21-submission-wizard.md#submit-gates)).
+     <sup>n</sup>
 8. **A published version warns editors, and stays editable.** On every
    Publication page of a published version, an editorial role sees the
    banner "Warning: This version has been published. Editing it may
@@ -435,9 +505,9 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
   Data, Funding or Title & Abstract page (Rules 6, 16). The radio under it ("Do not
   request… / Ask the author… / Require the author…") governs the wizard
   only, with one exception: Plain Language Summary (listed first on the
-  screen), whose "Require" also holds after submission: a save that
-  empties the summary is refused, and saves that leave it out go through
-  [A1](#a1). The same screen also holds "Publisher ID" in every app
+  screen), whose "Require" also holds after submission: Title & Abstract
+  refuses an empty summary, and the other Publication pages save without
+  it [A1](#a1). The same screen also holds "Publisher ID" in every app
   (per-app checkboxes enable it for publications and the app's other
   objects, which produces the Publisher ID field) and, journal only,
   "Article Number". How the tab itself handles its boxes, their choices
@@ -445,6 +515,16 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
   [Submission intake configuration](U58-submission-intake-configuration.md)'s
   (its Rules 2 and 10): an item unticked and ticked again starts at "Do
   not request …", whatever was saved. <sup>m</sup>
+- **"Thema Subjects"** {OMP} (Settings › Workflow › Submission ›
+  "Metadata", under a ticked "Enable subject metadata"; unticked on a new
+  press): ticked, it offers "Allow free-text subjects alongside Thema
+  subject categories." (selected at a fresh tick) and "Only allow Thema
+  subject categories.". Either choice adds Thema categories to Subjects
+  (Rule 7c); the second also refuses free text (Rule 7d), on the
+  Metadata page and in the wizard alike. The option's own behavior on
+  the tab is
+  [Submission intake configuration](U58-submission-intake-configuration.md)'s
+  (its Rules 10a and 11a). <sup>n</sup>
 - **Settings › Distribution › License**: "Copyright Holder" (Author /
   Journal / Custom copyright statement, with the "Copyright statement"
   text for the last, accepted even when left empty ⚠ [A12](#a12)),
@@ -472,8 +552,9 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
   every edit after the wizard. The wizard's Details step is a slice of the
   Title & Abstract page (no prefix or subtitle; the plain language summary
   appears there when the journal's setting asks for or requires it
-  [A9](#a9)) plus keywords. Its "For the Editors" step is the Metadata
-  page's asked and required items. On a preprint server its License
+  [A9](#a9)) plus keywords. Its "For the Editors" step ("For Readers" on
+  a preprint server) is the Metadata page's asked and required items.
+  On a preprint server its License
   section sets the License URL of Rule 11 before posting. With the
   summary required, the wizard's saves go through while the summary is
   still empty, and the summary blocks only the submit; that is the
@@ -488,17 +569,17 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
 - *[Publish, schedule & versions](U49-publish-schedule-and-versions.md)*:
   owns publishing,
   scheduling, unpublishing and versions, including the "Review Publishing
-  Details" panel a journal shows before scheduling. This spec owns the
-  edit locks those states impose (Rules 8–9), the permission-field fill
-  that publishing performs (Rule 12) and the language-change restriction
-  (Rule 13). One of that feature's findings shapes this
-  spec's scheduled-state checks: on a journal, the panel's "Assign To
-  Future Issue and Schedule Only" choice can publish the article at once.
-  The dependable way to a scheduled article is to save that choice first
-  on the Publication area's "Publication Settings" entry page, then
-  re-pick it in the "Schedule For Publication" panel. A further finding
-  for that feature was observed while this feature's suites were built:
-  the panel's issue-assignment radios race their own preselection, and
+  Details" panel a journal's "Schedule For Publication" opens. This
+  spec owns the edit locks those states impose (Rules 8–9), the
+  permission-field fill that publishing performs (Rule 12) and the
+  language-change restriction (Rule 13). One of that feature's findings
+  shapes this spec's scheduled-state checks: on a journal, the panel's
+  "Assign To Future Issue and Schedule Only" choice can publish the
+  article at once. The dependable way to a scheduled article is to save
+  that choice under Issue Assignment on the Publication area's
+  "Publication Settings" page, then pick it again in that panel. A
+  further finding for that feature was observed while this feature's
+  suites were built: the panel's issue-assignment radios race their own preselection, and
   changing them early ends in a server refusal whose raw technical
   message surfaces in a dialog.
 - [Issues](U50-issues.md): owns issues and their publication date, which
@@ -512,6 +593,9 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
   *Identifiers* has no Publication-area page at the pinned commits: DOI
   management lives on the dashboard's "DOIs" page, and the publisher ID on
   this feature's Metadata page.
+- [ONIX metadata export](U74-onix-metadata-export.md) {OMP}: owns the
+  press's ONIX export, which carries the Thema categories a book's
+  Subjects hold while "Thema Subjects" is on (Rule 7c).
 - [Import & export](U63-import-export.md): owns the Tools page and its tab bar.
   The Permissions tab's content is Rule 14.
 - [Article landing page & reading](U13-article-landing-page-and-reading.md)
@@ -522,7 +606,7 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
 ## Canonical scenarios
 
 Scenarios 1, 3, 4, 11 and 12 run on the seeded journal with ready accounts
-and scratch submissions; scenarios 2 and 5–10 run on a scratch journal
+and scratch submissions; scenarios 2, 5–10 and 13 run on a scratch journal
 with throwaway accounts. Each scenario's accounts, seeding and the mail
 catcher's address are in its footnote.
 
@@ -976,6 +1060,92 @@ App-specific:
       beside the readout throughout (Rule 2; Actors rows 3, 4).
       <sup>s12</sup>
 
+13. **Thema subject categories in Subjects** {OMP}
+
+    Given: Press Manager and Author, on a scratch press with English and
+    French as submission languages, Keywords and Subjects asked for, and
+    "Thema Subjects" ticked at "Allow free-text subjects alongside Thema
+    subject categories.", holding a published book with the subject
+    "tidal mixing", a submitted, unpublished book with no subjects, and
+    the Author's draft, otherwise ready to submit, whose "For the
+    Editors" Subjects holds the chip "coastal ecology", typed while free
+    text was allowed.
+
+    - **The help text**: Press Manager: open the unpublished book's
+      "Metadata" page and hover Subjects' tooltip: it reads "Select the
+      Thema subject categories that best describe the subject and scope
+      of the book.
+      The first category listed is treated as the main subject. Do not
+      assign a category together with one of its parent categories."
+      (Rule 7c; Fields).
+    - **Categories after the press's terms**: type "tidal" in Subjects
+      without pressing Enter: the list opens with "tidal", then "tidal
+      mixing", the published book's term, then the category "Coastal
+      wetlands / tidal flats / mudflats"; clear the field (Rules 7b, 7c).
+    - **Categories by code, any case**: type "FJH": the list's first
+      entry is "FJH", the typed text, and below it "Historical adventure
+      fiction" with its code "FJH" and the word "thema", then two
+      categories whose codes end in FJH; clear the field and type "fjh":
+      the same three categories; clear the field (Rule 7c).
+    - **The French column**: press the French button in the language
+      bar and type "FJH" in the French column's Subjects: the list offers
+      "Fictions et romans d’aventures historiques"; clear the field
+      (Rules 3, 7c).
+    - **A category clicked, a code entered**: in the English Subjects type
+      "FJH" and click "Historical adventure fiction": a chip "Historical
+      adventure fiction" appears; type "FJM" and press Enter: a chip
+      "FJM" appears, the typed text kept as free text; press Save:
+      "Saved"; reload: both chips are there (Rules 4, 7c).
+    - **A category beside its parent**: type "adventure", click
+      "Adventure / action fiction" in the list and press Save: the toast
+      "The form was not saved because 1 error(s) were encountered. Please
+      correct these errors and try again." appears and Subjects shows "Do
+      not assign a Thema category together with one of its broader parent
+      categories (FJ and FJH). Keep only the more specific category.";
+      reload: Subjects holds "Historical adventure fiction" and "FJM"
+      alone, nothing having been saved (Rules 4, 7c; Fields).
+    - **Only Thema categories**: on Settings › Workflow › Submission ›
+      "Metadata", under "Thema Subjects", choose "Only allow Thema
+      subject categories." and save (Settings). Reopen the book's
+      "Metadata" page: Subjects' tooltip ends with the added sentence
+      "Only Thema subject categories can be selected. Free-text subjects
+      are not allowed.", and the "FJM" chip shows with no mark (Rule 7d).
+    - **The list at "Only …"**: type "tidal": the list holds only
+      "Coastal wetlands / tidal flats / mudflats", with neither "tidal"
+      nor "tidal mixing"; clear the field. Type "FJM" and press Enter: a
+      chip "War, combat and military adventure fiction" appears, where
+      the same Enter made "FJM" a chip before. Type "Nothing like a code":
+      no list opens; press Enter: no chip is added, the box empties and
+      nothing on the page but the tooltip says why (Rule 7d).
+    - **A free-text chip saved earlier**: press Save: the toast "The form
+      was not saved …" appears again and Subjects shows "This press only accepts
+      subjects from the Thema subject classification. Remove these
+      free-text subjects or replace them with Thema subject categories:
+      FJM.", naming "FJM" and not "Historical adventure fiction", saved
+      from the list with its code; press "Remove FJM" and Save: "Saved";
+      reload: Subjects holds "Historical adventure fiction" and "War,
+      combat and military adventure fiction" (Rules 4, 7c, 7d).
+    - **The Author's wizard**: Author: open the draft's wizard: it opens
+      on its first step, "Upload Files", the only step the step rail lets
+      you press ([Submission wizard](U21-submission-wizard.md), Rules 6a
+      and 8); press "Continue" through "Details" and "Contributors" to
+      "For the Editors": Subjects holds "coastal ecology" with no mark; type
+      "tidal" and press Enter: a chip "Coastal wetlands / tidal flats /
+      mudflats" appears; press "Continue": "Review" opens, nothing
+      refused (Rule 7d).
+    - **"Review"**: the step shows "There are one or more problems that
+      need to be fixed before you can submit. Please review the
+      information below and make the requested changes." and, above
+      Subjects, "This press only accepts subjects from the Thema subject
+      classification. Remove these free-text subjects or replace them
+      with Thema subject categories: coastal ecology."; "Submit" is
+      disabled. Open "For the Editors" again from the step rail, press
+      "Remove coastal ecology" and "Continue": "Review" shows neither
+      sentence and "Submit" is enabled (Rule 7d).
+    - **Control**: Press Manager: on the book's "Metadata" page, at "Only
+      …", type "FJM" in Keywords: the list holds "FJM" alone, the typed
+      text, and no category; clear the field (Rule 7b). <sup>s13</sup>
+
 ## Coverage
 
 Left out of the scenarios above, by reason:
@@ -983,6 +1153,9 @@ Left out of the scenarios above, by reason:
 - **Planned**:
   - Tools › Permissions: Cancel in the reset confirm box leaves the button usable, and pressing it again asks again (A13; the guard its issue report names) [report 2026-10-03]
   - a press with License Terms and no license: a book page without its own License URL shows the "License" heading and the terms, with no link in the block (OMP5; the guard its issue report names) [report 2026-10-03]
+- **Rarely met**:
+  - {OMP} a press that turned "Thema Subjects" off again, its published
+    categories still offered and picked with their codes (Rule 7c)
 - **Nothing new to test**:
   - a term added twice showing two chips until Save and one on the
     reopened page (Rule 7a)
@@ -1016,6 +1189,8 @@ Left out of the scenarios above, by reason:
     website, broken where that website cannot be reached; Rule 15)
   - OMP5 (the press's "License" link that leads nowhere with terms and no
     license; Rule 15; scenario 5 marks it)
+  - OMP6 (a Thema category's heading typed in full, not listed: kept as
+    free text or not reachable; Rule 7c)
   - OPS3 (a preprint server in French: the Author's "posted" banner and
     the Copyright Holder and Copyright Year descriptions as raw codes;
     Rule 9; Fields)
@@ -1050,7 +1225,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-08-28; A16, A17 and the
-retirement of A4 2026-09-09; the retirement of A16 2026-09-14; A10 settled 2026-09-18; OJS2 and the retirement of A10 2026-09-21; A18–A20 2026-09-28; OPS3 and the correction of A15's press face 2026-09-30; A22 and the rewriting of OJS1 and A5 2026-10-07; A23 2026-11-27; A24 2026-11-30), unreviewed unless an entry notes otherwise;
+retirement of A4 2026-09-09; the retirement of A16 2026-09-14; A10 settled 2026-09-18; OJS2 and the retirement of A10 2026-09-21; A18–A20 2026-09-28; OPS3 and the correction of A15's press face 2026-09-30; A22 and the rewriting of OJS1 and A5 2026-10-07; A23 2026-11-27; A24 2026-11-30; OMP6 2026-12-08), unreviewed unless an entry notes otherwise;
 the team settles them on spec review. The summary
 is sorted 🐞 → ❓ → ✅ and the entries below are the source; badges, Impact
 and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
@@ -1066,6 +1241,7 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [OMP5](#omp5) | Book page: with press License Terms and no book license, a "License" link reloads the page | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [OPS3](#ops3) | In French a preprint server shows the Author's "posted" banner and the Copyright Holder and Copyright Year descriptions as raw codes | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [A23](#a23) | Keywords: text erased before suggestions appear opens a list, and leaving the field adds a keyword nobody chose | 🐞 | medium | issues (claude), 2026-12-02 — re-verified |
+| [OMP6](#omp6) | Subjects on a press with Thema: a category's heading typed in full is not listed, so it is kept as free text or cannot be added | 🐞 | minor | — |
 | [A3](#a3) | Reset permissions rewrites every submission, unpublished and declined included, and logs one "metadata updated" line per version | ❓ | user-visible | — |
 | [A17](#a17) | The Author's Contributors page offers "Add Contributor", "Edit", "Delete" and "Order" on a new version of a published item; whether a save there is kept is untried | ❓ | user-visible | — |
 | [A5](#a5) | A scheduled article keeps "Change", and a language change on it is accepted | ❓ | minor | claim check (claude), 2026-10-07 — seen live |
@@ -1407,6 +1583,23 @@ the heading and the terms alone in that case.
 A reader meets it on the page of every book without its own License
 URL, once the press has terms.
 Since: live-probed 2026-08-28 · Basis: probe, 2026-10-03. <sup>f-omp5</sup>
+
+<a id="omp6"></a>
+**OMP6 — A Thema category's heading typed in full is not listed** · 🐞 · minor.
+On a press with "Thema Subjects" on, an editor or author who types a
+category's whole heading into Subjects does not find that category in
+the list, while its code or a part of its heading lists it (Rule 7c).
+At "Allow free-text …" Enter then keeps the words as free text with no
+code: "History" typed and entered makes a chip "History", the category
+"History" (code NH) picked by its code makes a second, both are saved,
+and the reopened page shows two identical chips, only one of them the
+category. At "Only allow Thema subject categories." the category cannot be added
+by its heading: "Historical adventure fiction" typed lists nothing and
+Enter adds nothing; "History" typed lists 29 other categories and Enter
+adds "History of art". The rule that drops a suggestion equal to the
+typed text (Rule 7b) was made for free-text terms; for a category it
+drops the code the user meant to pick.
+Since: 2026-12-07 (pkp/pkp-lib#9906) · Basis: probe, 2026-12-08. <sup>f-omp6</sup>
 
 ### OPS
 
@@ -1778,10 +1971,13 @@ ASSISTANT/AUTHOR): since pkp/pkp-lib#12163 (lib/pkp `14473fe784`)
 entries of that vocabulary on published versions in the context
 (`withContextIdAndPublishedPublications()`), in the requested locale,
 filtered by the typed term (a partial, case-insensitive match; the
-controller caps the list at 200, read not driven); `allowCustom: true`.
+controller caps the list at 200, read not driven; a press's Thema
+categories add at most 30, fn-n); `allowCustom: true` (`false` in a
+press's Subjects at Thema `require`, fn-n).
 `FieldControlledVocab.setSuggestions()` drops every answer whose name
 equals the typed text (`this.inputValue !== suggestion.value.name`),
-so a term typed in full is listed once (test run 2026-11-12, fn-s2).
+so a term typed in full is listed once (test run 2026-11-12, fn-s2),
+a Thema category included (OMP6).
 Every typing sends a fresh request about a quarter of a second after
 the typing stops, so nothing is cached between reads.
 `FieldBaseAutosuggest` also supports a "vocabularies" browser
@@ -2279,6 +2475,51 @@ also answered a server error on the Plugin Gallery's list
 [Plugins management's A1](U62-plugins-management.md#a1); the Metadata
 tab itself was unaffected.
 
+<a id="fn-n"></a>
+**n — Thema subject categories (OMP).** pkp/pkp-lib#9906, merged
+2026-12-07: pkp-lib#13975 (`c1aef3350a`), ui-library#1077
+(`595d5e3040`), omp#2637 (`8ce492d9bc`); OJS and OPS only move their
+submodules. The press setting is the context's `thema` (`0` / `enable` /
+`require`, OMP `MetadataSettingsForm`). `APP\codelist\Thema::configureSubjectsField()` gives the
+subjects field the guidance (`manager.setup.metadata.subjects.thema.tooltip`,
+plus `…freeTextNotAllowed` at `require`) as its tooltip in OMP
+`MetadataForm` and as its description in `ForTheEditors`, and sets
+`allowCustom = !Thema::isRequired()`. OMP `VocabController::getMany()`
+(subjects only, while `Thema::isEnabled()`) keeps the published
+entries (at `require` only those with a valid Thema code) and appends
+`Thema::search($term, $locale)` (code or heading, case-insensitive,
+limit 30) minus codes already listed; entries carry `identifier` and
+`source: 'thema'`. Refusals: `Thema::getSubjectsErrorsByLocale()` from
+OMP `publication\Repository::validate()` once the submission is
+submitted, and from `submission\Repository::validateSubmit()` in the
+wizard, whose autosaves are not checked.
+Live-probed 2026-12-08 on scratch presses (Press Manager and Author),
+both choices and off, twice (Rules 6, 7a–7d; the Fields row; Settings):
+"FJH"/"fjh" listed FJH, VFJH, YFJH; "History" 30 categories; the French
+column "Fictions et romans d’aventures historiques" for FJH; at
+"Allow …" "tidal" listed "tidal", "tidal mixing", then RGBP1; a click
+on "Historical adventure fiction" saved `FJH | thema`; "FJM" + Enter
+made a chip "FJM" stored with no code. FJ beside FJH: toast and the
+field sentence, nothing stored. At "Only …": "FJH" listed the three
+categories with no typed-text entry; "tidal" only RGBP1; "Nothing like
+a code" no list, Enter left the chips as they were and the box empty,
+no notice; "adventure" + Enter added ATMB's heading and "FJM" + Enter
+FJM's. A free-text chip saved at "Allow …" showed unmarked; Save was
+refused with the sentence naming it, and passed once it was removed.
+Wizard (Thema at "Only …", Subjects asked): "For the Editors" listed
+and added the same, "Continue" kept a free-text chip; "Review" showed
+the problems line and the sentence above Subjects, Submit disabled;
+with the chip removed Submit completed. The same at "Allow …" with FJ
+beside FJH. Thema off: "hist" listed "History | NH | thema" from a
+published book and the pick stored `NH | thema`. OJS, OPS and the
+press with Thema off: "FJH", "1KBC", "Nothing like a code" listed only
+the typed text, the help text read "Subjects will be keywords, key
+phrases or classification codes that describe a topic of the
+submission." (Fields row). The Author's term lists: Keywords on
+"Details", Subjects on "For the Editors" (OJS, OMP) and "For Readers"
+(OPS, input `forTheEditors-subjects-control-en`), the list the same as
+the manager's. No page error, no response of 500.
+
 <a id="fn-s1"></a>
 **s1 — scenario 1 seeding.** One scratch submission past the wizard (any
 stage before publication) in the seeded journal; Journal Manager
@@ -2460,6 +2701,33 @@ Moderator's, Title & Abstract had Save disabled and nothing typed
 persisted, with it ticked Save worked and persisted; fn-i: the readout
 with "Change" once the permission was ticked; the permission-off readout
 state was not separately captured).
+
+<a id="fn-s13"></a>
+**s13 — scenario 13 seeding.** OMP scratch press (its Metadata tab is
+mutated) with its throwaway Press Manager and a throwaway Author,
+`supportedLocales` and `supportedSubmissionLocales` `['en', 'fr_CA']`
+(the language bar's button reads "French (Canada)"), and `metadata:
+{subjects: 'request', thema: 'enable'}`, Keywords left at the fresh
+press's `request` (scenarios.md `metadata`). Three submissions through
+the submission scenario: one `published: true` with `subjects: ['tidal
+mixing']`, one `submitted: true` with no subjects, and the Author's
+`submitted: false` draft with its files. The draft's chip cannot be
+seeded (term keys need `submitted: true`, seed-facts): the Author types
+"coastal ecology" and Enter on the wizard's "For the Editors" and
+presses "Continue" while the press is at `enable`, before the Press
+Manager's bullets. That "Continue" does not record the step reached
+(only "Save for Later" writes `submissionProgress`), so the wizard
+opened again by its address starts on "Upload Files" with the later
+steps plain text in the rail (ui-library `SubmissionWizardPage.vue`
+`created()` and its `currentStepIndex` watcher; test run 2026-12-08:
+the rail held "1 Upload Files" as its only button). The switch to "Only allow …" is the tab's own save
+(or its `PUT contexts/{id}` with `thema=require`, scenarios.md, the
+submission scenario's OMP passage); the tab itself is *Submission
+intake configuration*'s. Each list read waits for the lookup a quarter
+of a second after typing stops (fn-e). No step types a category's
+heading in full (OMP6). Live-probed 2026-12-08 on scratch presses,
+both choices (fn-n: the lists, the chips, both refusals, the wizard's
+"Continue" and "Review").
 
 <a id="fn-f-a2"></a>
 **f-a2 — A2 evidence.** `Repo::submission()->resetPermissions()` calls
@@ -2909,6 +3177,23 @@ branch (fn-l). Live-probed 2026-08-28 (control press, License Terms
 License </h2> <a href=""> License </a> <p>Terms-only paragraph omp.</p>`;
 the journal and the server rendered heading + paragraph only.
 Issue report: [pkp-e2e#798](https://github.com/pkp/e2e/issues/798) ([docs/issues/U40-OMP5-book-page-license-link-no-address.md](../issues/U40-OMP5-book-page-license-link-no-address.md)). The team's copy is `pkp/pkp-lib#13774` (2026-11-10).
+
+<a id="fn-f-omp6"></a>
+**f-omp6 — OMP6 evidence.** OMP `VocabController::getMany()` answers the
+category whose heading equals the typed text (fn-n), and
+`FieldControlledVocab.setSuggestions()` drops it
+(`this.inputValue !== suggestion.value.name`, fn-e); at `require`
+`allowCustom: false` leaves no typed-text entry in its place. Since
+pkp/pkp-lib#9906 (merged 2026-12-07; omp `8ce492d9bc`, ui-library
+`595d5e3040`). Live-probed 2026-12-08, twice, scratch press: at
+"Allow …" "History" typed: the lookup answered 30 with NH "History"
+first, the list showed "History" (typed) and 29 categories; Enter made
+a chip "History"; "NH" typed and its "History" entry clicked made a
+second;
+Save, reload: two "History" chips, rows `en:History` and
+`en:History | NH | thema`. At "Only …" "Historical adventure fiction":
+the lookup answered FJH alone, no list, Enter added nothing; "History":
+29 categories, Enter added "History of art" (AGA).
 
 <a id="fn-f-ops1"></a>
 **f-ops1 — OPS1 evidence.** fn-b: `ops/registry/userGroups.xml` author

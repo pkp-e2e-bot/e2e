@@ -52,18 +52,20 @@ bottom: <sup>f</sup>
 | Part (UI label) | What it shows |
 |-----------------|---------------|
 | heading row | "Articles"; at the right the date range (Rule 7) and "Filters" where the journal has filters (Rule 11) |
-| chart | the visits over the range (Rule 10), with "Abstracts" / "Files" and "Daily" / "Monthly" above it; on a press the first button reads "Catalog Entries" [OMP2](#omp2) |
+| chart | the visits over the range (Rule 10), with "Abstracts" / "Files" and "Daily" / "Monthly" above it; on a press the first button reads "Catalog Entries" [OMP2](#omp2). Beside it, for screen readers only, its copy (Rule 10a): a table named "Total abstract views by date" ("Total catalog views by date" on a press) with the columns "Date" and "Abstract Views", or, after "Files", "Total file views by date" with "Date" and "File Views" <sup>d</sup> |
 | "Article Details" | the table's title; at its right "{n} of {total} articles" and "Download Report" |
 | columns | "Title" (with the search box, Rule 13), "Abstract Views", "File Views", "PDF", "HTML", "Other", "JATS" {OJS} (while "JATS Template Plugin" is on, Settings bullet 10), "Total" |
 | rows | one per article (Rule 12); below them page numbers when there are more than 30 |
 
 **"Journal" page** (Statistics › "Journal"), top to bottom: "Journal" with
-the date range; the chart with "Daily" / "Monthly"; the table "Views",
-with an information icon "About journal statistics" whose text (in the
-table below) shows only while the mouse pointer rests on it ⚠
-[A7](#a7); "Download Report" at its right, the columns "Title" and "Total", and one row: the journal's name,
-linking to its home page in a new tab, and the total over the range.
-<sup>g</sup>
+the date range; the chart with "Daily" / "Monthly", and its copy for
+screen readers, "Total views by date" with the columns "Date" and
+"Views" (Rule 10a); the table "Views", with an information icon "About
+journal statistics" whose text (in the table below) shows only while
+the mouse pointer rests on it ⚠ [A7](#a7); "Download Report" at its
+right, the columns "Title" and "Total", and one row: the journal's
+name, linking to its home page in a new tab, and the total over the
+range. <sup>d</sup> <sup>g</sup>
 
 The "Articles" and "Journal" pages use each app's own words:
 <sup>f</sup> <sup>g</sup>
@@ -81,15 +83,18 @@ The "Articles" and "Journal" pages use each app's own words:
 
 **"Issues" page** {OJS} (Statistics › "Issues"), top to bottom: "Issues"
 with the date range; the chart with "Views" / "Downloads" and "Daily" /
-"Monthly"; the table "Views and Downloads" with an information icon
-"About issue statistics" (on hover: "Views: Number of visitors viewing
-the issue's table of contents. Downloads: Number of downloads of the
-issue galley, if one exists." [A7](#a7)), "{n} of {total} issues" and
-"Download Report"; the columns "Issue" (with the search box "Search issue title, volume and
-number"), "Views", "Downloads", "Total"; one row per issue with visits in
-the range, its identification ("Vol. 1 No. 2 (2014)") linking to the
-issue page; "No issues were found with usage statistics matching these
-parameters." when there is none. <sup>h</sup>
+"Monthly", and its copy for screen readers, "Total views by date" with
+the columns "Date" and "Views", or, after "Downloads", "Total downloads
+by date" with "Date" and "Downloads" (Rule 10a); the table "Views and
+Downloads" with an information icon "About issue statistics" (on hover:
+"Views: Number of visitors viewing the issue's table of contents.
+Downloads: Number of downloads of the issue galley, if one exists."
+[A7](#a7)), "{n} of {total} issues" and "Download Report"; the columns
+"Issue" (with the search box "Search issue title, volume and number"),
+"Views", "Downloads", "Total"; one row per issue with visits in the
+range, its identification ("Vol. 1 No. 2 (2014)") linking to the issue
+page in a new tab; "No issues were found with usage statistics matching
+these parameters." when there is none. <sup>d</sup> <sup>h</sup>
 
 <a id="date-range-fields"></a>
 **The date range** (on every page above): the current range as text
@@ -337,14 +342,28 @@ bottom, then "Save": <sup>q</sup>
     the views of the galley files "Download Files" lists as "Primary
     File" (Rule 1), Word files included, so its points can add up to
     more than the table's "File Views" [A17](#a17); on "Issues" "Views"
-    (on arrival) and "Downloads"; on "Journal" there is no such choice. "Daily" can be pressed only while
-    the range spans fewer than 91 days. "Monthly" cannot be pressed while
-    the range spans fewer than 91 days and starts 31 days or less before
-    yesterday. When the pressed one stops being available the other is
-    pressed. So a page opens with "Daily" pressed and "Monthly" greyed; on
-    "Last 90 days" both can be pressed; on "Last 12 months" and "All
-    dates" "Monthly" is pressed and "Daily" greyed. <sup>d</sup>
-    <sup>td3</sup>
+    (on arrival) and "Downloads"; on "Journal" there is no such choice.
+    "Daily" can be pressed only while the range spans 91 days or fewer;
+    "Last 90 days" spans 91, from 91 days ago to yesterday. "Monthly"
+    cannot be pressed while "Daily" can and the range starts 31 days or
+    less before yesterday. When the pressed one stops being available
+    the other is pressed. So a page opens with "Daily" pressed and
+    "Monthly" greyed; on "Last 90 days" both can be pressed; on "Last 12
+    months" and "All dates" "Monthly" is pressed and "Daily" greyed.
+    <sup>d</sup> <sup>td3</sup>
+    - 10a. **The chart for screen readers and the keyboard.** The chart
+      itself is hidden from screen readers. Beside it, not shown on
+      screen, sits its copy: a table named by its caption (Fields), one
+      row per point of the chart with the same figures, each row
+      labelled by its day ("November 7, 2026") or month ("March 2024").
+      With "Monthly" pressed the caption still ends "by date". The copy
+      changes with the chart on every switch, range, search and filter.
+      It sits in no live region (Rule 12a), so a screen reader does not
+      read its changes out by itself. With the keyboard, Tab passes the
+      chart's buttons, skipping a greyed one, and goes on to "Download
+      Report"; no point of the chart can be reached. A keyboard user
+      reads the figures in the file "Download Timeline" gives (Rule 16).
+      <sup>d</sup>
 11. <a id="filters"></a>**Filters.** "Articles" offers "Filters" where the
     journal has something to filter by: on a journal always, with the
     headings "Sections" (every section) and "Issues" (every published
@@ -643,6 +662,11 @@ seeded reader visits. <sup>sc</sup>
      "Other", "JATS" {OJS} and "Total", and reads "No articles were
      found with usage statistics matching these parameters."
      ("No monographs…", "No preprints…") (Rules 5, 7, 10, 12; Fields).
+   - **The chart from the keyboard**: press Tab until the keyboard focus
+     reaches "Abstracts" ("Catalog Entries" on a press), then keep
+     pressing Tab: the focus moves to "Files", then to "Daily", then,
+     skipping the greyed "Monthly", to "Download Report"; no point of
+     the chart takes the focus on the way (Rule 10a).
    - **"Filters"**: on a journal press "Filters": a panel headed
      "Filters" opens beside the table, listing each of the journal's
      sections under "Sections" and each published issue under "Issues".
@@ -664,12 +688,15 @@ seeded reader visits. <sup>sc</sup>
      and "Monthly", and the table "Views" with "Download Report" and one
      row: "Journal of Public Knowledge" ("Public Knowledge Press",
      "Public Knowledge Preprint Server"), linking to the journal's home
-     page in a new tab, with the total 0. Resting the mouse pointer on
+     page in a new tab, with the total 0. The chart's copy for screen
+     readers is the table "Total views by date" with the columns "Date"
+     and "Views", one row per day of the range, each at 0 like the
+     chart. Resting the mouse pointer on
      the information icon "About journal statistics" ("About press
      statistics", "About server statistics") shows "Number of visitors
      viewing the journal's index page." ("Number of visitors viewing the
      press's and catalog's index page.", "Number of visitors viewing the
-     server's index page.") (Rules 5, 14; Fields).
+     server's index page.") (Rules 5, 10a, 14; Fields).
    - **"Issues"** {OJS}: press "Issues": the heading "Issues", the chart
      with "Views" and "Downloads", and the table "Views and Downloads",
      reading "No issues were found with usage statistics matching these
@@ -734,7 +761,12 @@ seeded reader visits. <sup>sc</sup>
    - **The chart**: with "Abstracts" ("Catalog Entries" on a press)
      pressed, the chart shows one point per day, at zero except 10
      yesterday, 6 five days ago and 3 ten days ago. Press "Files": 6
-     yesterday, 1 ten days ago, zero elsewhere (Rules 10, 12).
+     yesterday, 1 ten days ago, zero elsewhere (Rules 10, 12). Each
+     time, the chart's copy for screen readers holds the same points:
+     the table "Total abstract views by date" ("Total catalog views by
+     date" on a press) with the columns "Date" and "Abstract Views",
+     then, after "Files", "Total file views by date" with "Date" and
+     "File Views" (Rule 10a; Fields).
    - **The title link**: press "Axolotl limb memory": its published
      page opens in a new tab (Rule 12).
    - **Search**: type Quokka in the box "Search by title, author and ID"
@@ -780,7 +812,10 @@ seeded reader visits. <sup>sc</sup>
    - **"All dates" on "Articles"**: choose "All dates": the range reads
      "All dates", "Total" 14, "Monthly" pressed and "Daily" greyed, and
      the chart runs by month from March 2024, the journal's first
-     publication (Rules 9, 10).
+     publication. The chart's copy for screen readers has one row per
+     month, the first labelled "March 2024", and its caption still reads
+     "Total abstract views by date" ("Total catalog views by date" on a
+     press [OMP2](#omp2)) (Rules 9, 10, 10a).
    - **A Custom Range**: open the list, replace the dates in the two
      boxes with the date 50 days ago and the date 40 days ago, each as
      YYYY-MM-DD, and press "Apply": the list closes, the range reads "{the day 50 days ago} —
@@ -1142,7 +1177,10 @@ seeded reader visits. <sup>sc</sup>
       15).
     - **The chart**: "Views" is pressed: 5 yesterday, 3 ten days ago.
       Press "Downloads": 2 yesterday, zero elsewhere. Press "Views"
-      again (Rule 10).
+      again. Each time, the chart's copy for screen readers holds the
+      same points: the table "Total views by date" with the columns
+      "Date" and "Views", then, after "Downloads", "Total downloads by
+      date" with "Date" and "Downloads" (Rules 10, 10a; Fields).
     - **Search**: in the box "Search issue title, volume and number"
       type each of the following and press Enter, pressing "×" between
       them: 2021 finds "Vol. 8 No. 4 (2021)" alone; Vol. 8 and No. 4
@@ -1832,7 +1870,10 @@ Basis: probe, 2026-09-27. <sup>f-omp1</sup>
 **OMP2 — Filters by series; "Catalog Entries"** · ✅ · minor.
 A press's "Articles" page ("Monographs") filters by "Series" and offers
 "Filters" only while the press has a series; its chart names abstract
-views "Catalog Entries". A different parameter on the same machinery.
+views "Catalog Entries", and the chart's copy for screen readers
+"Total catalog views by date" (Rule 10a), though that copy's column
+still reads "Abstract Views". A different parameter on the same
+machinery.
 Basis: probe, 2026-09-27. <sup>f-omp2</sup>
 
 <a id="omp4"></a>
@@ -1996,6 +2037,35 @@ beside it (captions "Total abstract views by date", "Total file views by
 date", "Total views by date", "Total downloads by date"; OMP's first
 "Total catalog views by date") holds the same points and is what a test
 can read. Live-probed 2026-09-27 (Rule 10): td3.
+pkp/pkp-lib#12681 (pkp-lib `bd4dfe1672` in
+`templates/stats/publications.tpl` and `context.tpl`, ojs `7b1dd742dc`
+in `templates/stats/issues.tpl`, merged 2026-12-04) removed
+`role="region" aria-live="polite"` from the copy. Live-probed
+2026-12-08 (Rule 10a; Fields chart rows), `main`, OJS, OMP and OPS,
+two runs, the Journal Manager and the Section Editor (Series Editor,
+Moderator) of scratch contexts and of `publicknowledge`: the copy is
+`<table class="-screenReader">` inside `<div class="sr-only">`, with
+no `[aria-live]` above it; Chromium's node for it is a `table` named by
+its caption, with no live property; the chart is `aria-hidden="true"`
+and out of the tree. Captions and column headers: "Total abstract
+views by date" · "Date", "Abstract Views" (OMP "Total catalog views by
+date" · the same headers); after "Files" "Total file views by date" ·
+"Date", "File Views"; "Journal" "Total views by date" · "Date",
+"Views"; "Issues" the same, after "Downloads" "Total downloads by
+date" · "Date", "Downloads". Rows: "Last 30 days" 31, "November 7,
+2026" to "December 7, 2026"; "Last 90 days" 91, under "Monthly" 4,
+"September 2026" to "December 2026"; "All dates" on "Articles" 34
+months from "March 2024", on "Journal" and "Issues" 312 from "January
+2001"; the caption unchanged under "Monthly". The copy was read again
+after each switch, a range, a search and a filter, and held the
+chart's points. Tab on "Articles" went "Abstracts" ("Catalog
+Entries"), "Files", "Daily" ("Monthly" greyed), then "Download
+Report"; on "Journal" and "Issues" the same from "Daily". The
+developer judged "Download Report" enough for a sighted keyboard user
+(PR review of pkp/pkp-lib#12681, 2026-12-04). What a screen reader
+speaks was not tried. Kept scripts:
+`shared/playwright/checks/U64/S12681/s12681.js`,
+`shared/playwright/checks/sync/pkp-lib-13832/table.js`.
 
 <a id="fn-e"></a>
 **e** — `StatsPage.vue`: `toggleSidebar()` clears `activeFilters` when
@@ -2084,7 +2154,9 @@ joining at "All dates"; the empty-table line for 2010-01-01 — 2010-01-31
 and for a search matching nothing ("0 of 0 issues"); the search box's
 placeholder and label both "Search issue title, volume and number";
 "Downloads" refetches the chart; each row opens `issue/view/{id}` in a
-new tab. The OMP and OPS side menus have no "Issues".
+new tab. The OMP and OPS side menus have no "Issues". Live-probed
+2026-12-08 (Fields "Issues" page), both levels, two runs: each row's
+link carries `target="_blank"`.
 
 <a id="fn-i"></a>
 **i** — `StatsPublicationsPage.vue::downloadReport()`: name
@@ -2503,7 +2575,10 @@ null` and `title: ""`, and empties the "Platform ID" box, unticks
 platform); its OJS journal A has `institutions[]` "Okapi Institute" with
 an IP range no seeded visit uses (the key is OJS's alone), journal B
 one work `published` with today's `datePublished`; scenario 10 puts back
-the three statistics keys. Scenario 9 fetches
+the three statistics keys. The chart's copy for screen readers that
+scenarios 1, 3, 4 and 11 read is the hidden table beside the chart
+(fn-d), its caption, column headers and rows; scenario 1's Tab presses
+go through the page's own focus order. Scenario 9 fetches
 `{journal}/api/v1/stats/sushi/status` and `…/sushi/reports` by direct
 request, the Frame's one exception (fn-n): signed out from a fresh
 request context, the Section Editor and the Journal Manager with their
@@ -2545,12 +2620,18 @@ format check.
 (and "Journal" for "Last 30 days" and "Last 12 months"): on arrival
 "Daily" pressed, "Monthly" greyed; "Last 90 days" both pressable; "Last
 12 months" and "All dates" "Monthly" pressed, "Daily" greyed; Custom
-Range 2025-01-01 to 2025-01-20 "Daily" pressed, "Monthly" pressable; 91
-days to yesterday "Daily" greyed, "Monthly" pressed; a start 31 days
-before yesterday "Monthly" greyed, 32 days both pressable. "Monthly"
-pressed on "Last 90 days", then "Last 30 days", left "Daily" pressed.
-"Files" shows file views (caption "Total file views by date"); on
-"Issues" "Views" is pressed on arrival.
+Range 2025-01-01 to 2025-01-20 "Daily" pressed, "Monthly" pressable; a
+start 91 days before yesterday (a range of 92 days) "Daily" greyed,
+"Monthly" pressed; a start 31 days before yesterday "Monthly" greyed,
+32 days both pressable. "Monthly" pressed on "Last 90 days", then "Last
+30 days", left "Daily" pressed. "Files" shows file views (caption
+"Total file views by date"); on "Issues" "Views" is pressed on arrival.
+Live-probed 2026-12-08 (Rule 10), three apps, both levels, two runs,
+"Articles" and "Journal": "Last 90 days" ran 2026-09-08 to 2026-12-07,
+91 days, with "Daily" pressable; the Custom Range 2026-09-08 to
+2026-12-07 left "Daily" pressable and 2026-09-07 to 2026-12-07 (92
+days) greyed it; a start of 2026-11-06 greyed "Monthly", 2026-11-05
+left both pressable.
 
 <a id="fn-td4"></a>
 **td4** — Live-probed 2026-09-27 (Rule 21), three apps: the fleet was
@@ -3044,6 +3125,9 @@ figures.
 <a id="fn-f-omp2"></a>
 **f-omp2** — fn-e (OMP `StatsHandler::addSectionFilters()`), fn-d (OMP
 `stats.publications.abstracts`). Live-probed 2026-09-27: td14.
+Live-probed 2026-12-08 (fn-d): OMP's copy captioned "Total catalog
+views by date" with the column headers "Date" and "Abstract Views",
+two runs, both levels.
 
 <a id="fn-f-omp4"></a>
 **f-omp4** — Live-probed 2026-10-05, OMP scratch press, two runs, as each

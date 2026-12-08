@@ -33,7 +33,8 @@ Suggestion" box [OPS1](#ops1), and it can show a sixth side tab, "Author
 Screening", only when an installed screening plugin supplies rules; none
 is installed with the application, so a standard preprint server shows
 five side tabs [OPS2](#ops2). A press has the same tabs with its own
-component list and defaults [OMP3](#omp3). <sup>a</sup> <sup>i</sup>
+component list and defaults [OMP3](#omp3), and one more "Metadata" item,
+"Thema Subjects" [OMP4](#omp4). <sup>a</sup> <sup>i</sup>
 
 ## Actors & permissions
 
@@ -90,7 +91,8 @@ language (Rule 3). <sup>d</sup>
 **"Metadata" tab.** One section per item, in this order. An item is
 either a heading with a box "Enable {item} metadata" and, once ticked,
 three choices under it (Rule 10), or a heading with its own boxes or
-choices. The three choices follow one pattern, shown here for "Keywords":
+choices, such as a press's "Thema Subjects", whose box shows two choices
+of its own. The three choices follow one pattern, shown here for "Keywords":
 "Do not request keywords from the author during submission.", "Ask the
 author to suggest keywords during submission.", "Require the author to
 suggest keywords before accepting their submission.". "Where it takes
@@ -100,7 +102,9 @@ effect" names the feature that describes the item's field (Rule 12). <sup>e</sup
 |------------------|-----------|-------|
 | "Plain Language Summary": box "Enable plain language summary metadata" | no | Unticked on a new journal. Where it takes effect: [Publication metadata](U40-publication-metadata.md) |
 | "Keywords": box "Enable keyword metadata" | no | Ticked on a new journal, with "Ask the author to suggest keywords during submission.". Publication metadata |
-| "Subjects", "Disciplines", "Supporting Agencies", "Coverage", "Rights", "Source": boxes "Enable subject metadata", "Enable disciplines metadata", "Enable supporting agencies metadata", "Enable coverage metadata", "Enable rights metadata", "Enable source metadata" | no | Unticked on a new journal. Publication metadata |
+| "Subjects": box "Enable subject metadata" | no | Unticked on a new journal. Publication metadata |
+| "Thema Subjects" {OMP} (help "Thema is a subject classification scheme for books maintained by EDItEUR. When enabled, Thema subject categories can be selected in the Subjects field and included in exported metadata."): box "Enable Thema subject categories"; once ticked, the choices "Allow free-text subjects alongside Thema subject categories." and "Only allow Thema subject categories." [OMP4](#omp4) | no | Shown only while "Enable subject metadata" is ticked (Rule 11a). Unticked on a new press. Where it takes effect: the Subjects field of [Publication metadata](U40-publication-metadata.md) and the [ONIX metadata export](U74-onix-metadata-export.md) (Rule 12a) <sup>td16</sup> |
+| "Disciplines", "Supporting Agencies", "Coverage", "Rights", "Source": boxes "Enable disciplines metadata", "Enable supporting agencies metadata", "Enable coverage metadata", "Enable rights metadata", "Enable source metadata" | no | Unticked on a new journal. Publication metadata |
 | "Type": box "Enable type metadata" | no | Unticked on a new journal or preprint server; ticked on a new press, with "Do not request the type from the author during submission." [OMP3](#omp3). Publication metadata <sup>td3</sup> |
 | "Competing Interests": box "Require submitting Authors to file a Competing Interest (CI) statement with their submission." | no | Unticked on a new journal. Where it takes effect: [Contributors & affiliations](U41-contributors-and-affiliations.md), Settings |
 | "References": box "Enable references metadata" | no | Ticked on a new journal, with "Ask the author to provide references during submission.". [Citations & references](U42-citations-and-references.md), Settings |
@@ -267,9 +271,23 @@ shows only while its text is not empty. <sup>j</sup>
     them. An item unticked and ticked again starts at "Do not request …",
     whatever was chosen before. After "Save" and a reload the tab shows
     the saved boxes and choices. <sup>e</sup> <sup>td2</sup>
+    - 10a. On a press, ticking "Enable Thema subject categories" shows
+      its two choices with "Allow free-text subjects alongside Thema
+      subject categories." selected. Unticked and ticked again, the box
+      starts at "Allow free-text …" again, whatever was chosen before.
+      Hiding the item under an unticked "Enable subject metadata" does
+      not reset its choice (Rule 11a).
+      <sup>td16</sup>
 11. **Boxes that depend on another.** "References Metadata Lookup" shows
     only while "Enable references metadata" is ticked, and "Funder Grant
     ID validation" only while "Enable funder metadata" is ticked. <sup>e</sup>
+    - 11a. On a press, "Thema Subjects" shows only while "Enable subject
+      metadata" is ticked. Hidden, it keeps its box and choice: ticking
+      "Enable subject metadata" again shows them as they were, whether
+      or not a "Save" and a reload came between. Right after a "Save" with
+      "Enable subject metadata" unticked, it shows again under the
+      unticked box until the page is reloaded ⚠ [OMP5](#omp5).
+      <sup>td16</sup>
 12. **Where an item takes effect.** Ticked, an item's field appears on
     the submission's publication pages (the feature named in its Fields
     row). Its choice decides the wizard alone: "Ask …" adds the field to
@@ -281,6 +299,12 @@ shows only while its text is not empty. <sup>j</sup>
     out goes through ([Publication metadata](U40-publication-metadata.md#a1),
     Rule 5). This spec
     owns only the tab. <sup>e</sup>
+    - 12a. On a press, "Thema Subjects" adds no field and no wizard
+      choice of its own. It changes what the Subjects field suggests and
+      accepts, on the publication pages and in the wizard alike
+      ([Publication metadata](U40-publication-metadata.md)), and decides
+      whether the ONIX export carries the book's Thema subjects
+      ([ONIX metadata export](U74-onix-metadata-export.md)). <sup>td17</sup>
 
 **Components**
 
@@ -445,7 +469,8 @@ shows only while its text is not empty. <sup>j</sup>
 
 The tabs are themselves the settings other features read (Fields, Rules
 7, 12, 20); the list below is what changes these screens and the
-"Submissions" page.
+"Submissions" page, and a press's "Thema Subjects", the one "Metadata"
+item that changes a field instead of adding one (bullet 8).
 
 1. **"Permit changes to Settings"** (Settings › Users & Roles › "Roles", a
    manager-level role's "Edit"; ticked on the Editor and Production
@@ -475,6 +500,12 @@ The tabs are themselves the settings other features read (Fields, Rules
    ("… the press site.", "… the server site.") (Settings › Users & Roles
    › "Site Access Options"; unticked). Ticked, a signed-out visitor who
    opens the "Submissions" page gets the Login page (Rule 26). <sup>j</sup>
+8. **"Thema Subjects"** {OMP} (Settings › Workflow › "Submission" ›
+   "Metadata", under a ticked "Enable subject metadata"; unticked on a
+   new press). Ticked, the Subjects field also suggests Thema categories
+   and the ONIX export carries the ones a book has; at "Only allow Thema
+   subject categories." the field accepts nothing else (Rule 12a).
+   <sup>td17</sup>
 
 ## Cross-feature interactions
 
@@ -743,6 +774,24 @@ recipe are in the footnote. <sup>s</sup>
      submission." selected [OMP3](#omp3) (Fields).
    - **An item ticked**: tick "Enable subject metadata": three choices
      show under it, "Do not request …" selected (Rule 10).
+   - **"Thema Subjects"**: on a press, the heading "Thema Subjects" now
+     shows under the choices of "Subjects", with its box "Enable Thema
+     subject categories" unticked [OMP4](#omp4); a journal and a preprint
+     server show no "Thema Subjects" (Fields; Rule 11a).
+   - **"Thema Subjects" ticked** {OMP}: tick "Enable Thema subject
+     categories": two choices show under it, "Allow free-text subjects
+     alongside Thema subject categories." selected and "Only allow Thema
+     subject categories." not (Fields; Rule 10a).
+   - **"Thema Subjects" unticked and ticked again** {OMP}: choose "Only
+     allow Thema subject categories.", then untick "Enable Thema subject
+     categories": its two choices are gone. Tick it again: the choices are
+     back with "Allow free-text subjects alongside Thema subject
+     categories." selected. Choose "Only allow Thema subject categories."
+     again (Fields; Rule 10a).
+   - **"Thema Subjects" hidden, not saved** {OMP}: untick "Enable subject
+     metadata": "Thema Subjects" is gone. Tick it again: "Thema Subjects"
+     is back, its box ticked with "Only allow Thema subject categories."
+     selected (Rule 11a).
    - **Unticked and ticked again**: under "Keywords" choose "Require the
      author to suggest keywords before accepting their submission.", then
      untick "Enable keyword metadata": its three choices are gone. Tick it
@@ -755,10 +804,24 @@ recipe are in the footnote. <sup>s</sup>
      side tab; "Enable subject metadata" is ticked with "Do not request …"
      selected, and "Enable keyword metadata" with "Require the author to
      suggest keywords before accepting their submission." (Rules 1, 10).
+   - **"Thema Subjects" after the reload** {OMP}: under "Subjects",
+     "Enable Thema subject categories" is ticked with "Only allow Thema
+     subject categories." selected (Rules 10, 10a).
    - **Boxes that depend on another**: untick "Enable references
      metadata": "References Metadata Lookup" is gone; tick it again: it is
      back. Untick "Enable funder metadata": "Funder Grant ID validation" is
      gone; tick it again: it is back (Rule 11).
+   - **"Thema Subjects" hidden and saved** {OMP}: untick "Enable subject
+     metadata", press "Save" and, once "Saved" shows, reload the page;
+     the tab is read only after the reload [OMP5](#omp5). "Enable subject
+     metadata" is unticked, and no "Thema Subjects" shows. Tick "Enable
+     subject metadata": "Thema Subjects" shows with its box ticked and
+     "Only allow Thema subject categories." selected (Rules 10, 11a).
+   - **"Thema Subjects" unticked and saved** {OMP}: untick "Enable Thema
+     subject categories", press "Save" and, once "Saved" shows, reload
+     the page: "Enable subject metadata" is ticked, and "Enable Thema
+     subject categories" under it is unticked, with no choices under it
+     (Rule 10; Settings bullet 8).
    - **Control**: "Enable coverage metadata", never touched, is still
      unticked after the reload (Fields). <sup>s</sup>
 
@@ -879,6 +942,9 @@ Left out of the scenarios above, by reason:
   - the "Contributors", "Details", "For the Editors" and "Review and
     Submit" texts on their wizard steps (Fields; Rule 7): the same path
     from box to step as "Upload Files" in scenario 3
+  - {OMP} the "Thema Subjects" box ticked and kept through another tab
+    of the page and back (Rule 2a): the same path as "Enable subject
+    metadata" in scenario 3
 - **Register carries it**:
   - A5 ("view your pending submissions" for a user holding only the
     Reader role; Rule 23b)
@@ -899,6 +965,8 @@ Left out of the scenarios above, by reason:
   - A7 (the "For Reviewer Suggestion" help; Fields)
   - A8 (the "Key" help; Fields)
   - A9 (a preprint server's component names in French; Fields)
+  - OMP5 ("Thema Subjects" showing under an unticked "Enable subject
+    metadata" right after a save; Rule 11a)
   - OJS1 (the LOCKSS and CLOCKSS pages' "Copyright" row; Cross-feature
     interactions)
 - **No seed**:
@@ -936,6 +1004,11 @@ Left out of the scenarios above, by reason:
   - a "Metadata" item's field in the wizard and on the publication pages
     (Rule 12; *[Submission wizard](U21-submission-wizard.md)*, scenario
     17; *[Publication metadata](U40-publication-metadata.md)*, scenario 2)
+  - {OMP} "Thema Subjects" ticked: what the Subjects field suggests and
+    accepts on the publication pages and in the wizard, and the Thema
+    subjects in the ONIX export (Rule 12a; Settings bullet 8;
+    *[Publication metadata](U40-publication-metadata.md)*;
+    *[ONIX metadata export](U74-onix-metadata-export.md)*)
   - a component's boxes in the upload lists, on the "Media" page, in the
     galley upload and on the article page (Rule 20;
     *[Submission files](U36-submission-files.md)*, scenario 10;
@@ -976,7 +1049,9 @@ an entry notes otherwise; the team settles them on spec review.
 | [A5](#a5) | "view your pending submissions" sends a user holding only the Reader role to the access-denied page | ❓ | minor | — |
 | [A6](#a6) | The "Submissions" page shows the journal's own privacy statement where the site's is configured to apply | ❓ | latent | — |
 | [A11](#a11) | The default texts link to the "Submissions" page by the address the journal was created at | ❓ | latent | — |
+| [OMP5](#omp5) | Right after a save with "Enable subject metadata" unticked, a press's "Thema Subjects" shows under the unticked box until a reload | ❓ | minor | — |
 | [OMP3](#omp3) | A press has its own component list and ships "Type" metadata switched on | ✅ | — | — |
+| [OMP4](#omp4) | A press can offer or require Thema subject categories ("Thema Subjects"); a journal and a preprint server cannot | ✅ | — | — |
 | [OPS1](#ops1) | A preprint server's guidance has a "For Readers" box and no "For Reviewer Suggestion" box | ✅ | — | — |
 | [OPS2](#ops2) | "Author Screening" appears only with a screening plugin, and none is installed | ✅ | — | — |
 
@@ -1186,6 +1261,26 @@ from the author during submission." chosen. Its "Submissions" page shows
 the not-accepting sentence only while "Disable Submissions" is ticked,
 never for its series ([Sections](U17-sections.md#not-accepting), Rule 13c).
 Basis: code. <sup>f-omp3</sup>
+
+<a id="omp4"></a>
+**OMP4 — A press can limit subjects to Thema categories** · ✅ · intended divergence.
+A press's "Metadata" tab has a "Thema Subjects" item under "Subjects"
+(Fields), unticked on a new press; a journal and a preprint server have
+no such item. Thema is a subject scheme for books, so only a press
+offers it.
+Since: 2026-12-07 (pkp/pkp-lib#9906) · Basis: probe, 2026-12-08. <sup>f-omp4</sup>
+
+<a id="omp5"></a>
+**OMP5 — Right after a save, "Thema Subjects" shows under an unticked "Enable subject metadata"** · ❓ · minor.
+A manager who unticks "Enable subject metadata" sees "Thema Subjects"
+go, as Rule 11a says. Once "Save" is pressed, it shows again under the
+still unticked box, with its box and choice as they were, until the page
+is reloaded; after the reload it is hidden, and the saved settings are
+the ones chosen.
+Question: should "Thema Subjects" stay hidden after the save, as it is
+before it? Lean: yes; the screen right after the save disagrees with a
+reload of the same saved settings.
+Since: 2026-12-07 · Basis: probe, 2026-12-08. <sup>f-omp5</sup>
 
 ### OPS
 
@@ -1407,8 +1502,18 @@ disabled value on an untick, so a re-tick starts at "Do not request"
 and `submitWithCategories` are plain options. App subclasses (rule 8):
 OJS `MetadataSettingsForm` adds `enablePublisherId` (publication, galley,
 issue, issueGalley) and `enableArticleNumber`; OMP adds `enablePublisherId`
-(publication, chapter, representation, file); OPS `enablePublisherId`
-(publication, galley). Defaults: the context schema gives `keywords`,
+(publication, chapter, representation, file) and, after `subjects`,
+`thema` (`FieldMetadataSetting(Thema::SETTING)`, `showWhen: 'subjects'`;
+box `enable` "Enable Thema subject categories"; `submissionOptions`
+`enable` "Allow free-text…" and `require` "Only allow…"; value
+`$context->getData('thema') ?: METADATA_DISABLE`); OPS `enablePublisherId`
+(publication, galley). OMP `schemas/context.json` `thema` is nullable
+`in:0,enable,require` with no default, so a new press has no row and
+reads as off. ui-library `Form.submitValues` posts every field, shown
+or not, so a hidden Thema choice is saved again as it stands (Rule
+11a); the `isEnabled` watcher runs only on a tick of the Thema box
+itself, so hiding the item under an unticked "Enable subject metadata"
+leaves its value alone. Defaults: the context schema gives `keywords`,
 `citations` and `funders` the default `request`, OMP's schema gives `type`
 the default `enable` (td3); the other items have none and read as
 unticked; `submitWithCategories` defaults to false. Seen live: keywords,
@@ -1615,7 +1720,13 @@ a scratch context from `POST scenarios/context`, with throwaway `users[]`
 `externalReviewer` (OJS, OMP), and `reader`; scenarios 3 to 7 a
 `manager`, plus an `author` in scenarios 3, 4 and 7. The settings are
 changed on the tabs themselves, the feature under test; the context is
-created with none of them set but scenario 7's added component. Drafts at "Upload Files" (scenarios 3, 7):
+created with none of them set but scenario 7's added component.
+Scenario 5's bullets badged {OMP} run in the OMP suite alone, on a
+scratch press made without `metadata.thema` (a new press has no `thema`
+setting, which reads as unticked, note e); its "Thema Subjects" bullet
+runs in all three, asserting the item's absence on OJS and OPS. Each
+saved Thema state is read after a reload, never right after a "Save"
+with "Enable subject metadata" unticked (OMP5). Drafts at "Upload Files" (scenarios 3, 7):
 `POST scenarios/submission` with `submitted: false`, which opens the
 wizard on "1 Upload Files". Scenario 7: the file carrying the component
 from the submission scenario's `files[]` with its component (OJS "Data
@@ -1793,6 +1904,58 @@ closed at the same press, the row kept. First seen 2026-10-04 on OJS
 once "Name" has been left with Tab, Escape, a row's "Edit" window, and
 `stable-3_5_0`.
 
+<a id="fn-td16"></a>
+**td16** — Live-probed 2026-12-08 (Fields, "Thema Subjects"; Rules 10a,
+11a; scenario 5; OMP4), OMP `main` at omp `8ce492d9b` (pkp/omp#2637),
+pkp-lib `33a47e07db`, ui-library `45fea10b`, two runs, each on new
+scratch presses, the Press Manager: with "Enable subject metadata"
+unticked the tab showed no "Thema Subjects"; ticked, the item showed
+between "Subjects" and "Disciplines" with its box unticked, and no
+`thema` setting was stored. Ticked, the two choices showed with
+"Allow free-text…" selected; after "Only allow…", an untick (the
+choices gone) and a re-tick, "Allow free-text…" again. "Save" of "Only
+allow…", of "Allow free-text…" and of the box unticked each showed
+"Saving" and "Saved" with no notice, and the same page and a reload
+showed what was saved (`thema` `require`, `enable` and `0` in turn).
+With "Only allow…" saved, unticking "Enable subject metadata" hid the
+item and a re-tick, unsaved, showed it at "Only allow…"; "Save" with
+subjects unticked posted `subjects=0` and `thema=require` and stored
+`require`, the reload showed no item, and a re-tick showed "Only
+allow…". Scenario 5's path on a press stored `thema` `0` at its save,
+the box still unticked after the reload. The item ticked unsaved was
+kept through "Review" and back and gone after a reload, nothing stored
+(Rules 2a, 2b); leaving the page with it unticked unsaved asked nothing
+and kept the saved choice. The Editor and the Production Editor saved
+it the same way; a Series editor and an Author typing the settings
+address got the access-denied page. Controls, OJS and OPS, two runs
+each: with "Enable subject metadata" ticked the tab had no "Thema"
+text. In French (Canada) the item's heading, box and choices show raw
+codes, as "Plain Language Summary" does: a missing translation, no
+finding.
+
+<a id="fn-td17"></a>
+**td17** — Live-probed 2026-12-08 (Rule 12a; Settings bullet 8) by the
+sync's walk of pkp/pkp-lib#9906 (kept script
+`shared/playwright/checks/sync/pkp-lib-9906/walk.js`), on
+OMP `main` (omp `8ce492d9b`, pkp-lib `33a47e07db`), PKP's default test
+dataset, press `publicknowledge`, with the facts of its 2026-12-07 run.
+With `thema` off: the subjects suggestions offered no Thema category,
+free text and Thema-shaped entries saved unchecked, and the ONIX export
+carried the keywords alone. At `enable`: the suggestions offered Thema
+categories for a code ("FJH") or a word ("history", "adventure"), in
+French for `fr_CA`; the workflow's "Metadata" form kept a picked
+category beside typed free text; the ONIX export carried the book's
+Thema subjects (scheme 93, version 1.6, the first as main subject). At
+`require`: the field offered nothing for typed free text, and the
+publication save and the wizard's submit (from "For the Editors") refused
+free text with "This press only accepts subjects from the Thema subject
+classification. Remove these free-text subjects or replace them with
+Thema subject categories: …". The ONIX export was not run at
+`require`; `MonographONIX30XmlFilter` writes Thema subjects whenever
+`Thema::isEnabled()`, true at `enable` and `require`. Walk step 1 (the
+tab) found no Thema box in that run, because it looked before ticking
+"Enable subject metadata"; the tab is td16's.
+
 <a id="fn-f-a1"></a>
 **f-a1** — `GenreDAO::insertObject()` stores `(float) $genre->getSequence()`,
 0 for a new component, the sequence `installDefaults()` gives the first
@@ -1922,6 +2085,31 @@ Issue report: [pkp-e2e#823](https://github.com/pkp/e2e/issues/823), closed 2026-
 `type` default `enable` (td3); OMP `submissions.tpl` notice condition
 (note j).
 
+<a id="fn-f-omp4"></a>
+**f-omp4** — OMP `MetadataSettingsForm` adds the `thema` field (note e),
+read by OMP `APP\codelist\Thema`; OJS and OPS have neither. Merged
+2026-12-07 for pkp/pkp-lib#9906: pkp/omp#2637 (`8ce492d9bc`),
+pkp/pkp-lib#13975 (`c1aef3350a`), pkp/ui-library#1077 (`595d5e3040`);
+OJS and OPS only moved their submodules. Live-probed 2026-12-08, OMP
+with OJS and OPS as controls (td16).
+
+<a id="fn-f-omp5"></a>
+**f-omp5** — Live-probed 2026-12-08, one run, OMP `main` (omp `8ce492d9b`,
+ui-library `45fea10b`), a scratch press with "Enable subject metadata"
+ticked and "Only allow…" saved: subjects unticked, the item hid; after
+"Save" it showed again, box ticked and choice selected, under the
+unticked box; after a reload it was hidden, and the database held
+`subjects` `0` and `thema` `require`. No page error. The two claim-check
+runs of the same day (td16) read the tab only after the reload. Code:
+ui-library `Form.vue` `success()` copies the save answer's values into
+the fields; the answer carries `subjects` as the string `"0"`, and
+`formHelpers.js` shows a `showWhen: 'subjects'` field while
+`!!whenField.value`, true for `"0"`; a page load gives the field the
+integer 0 (`?: METADATA_DISABLE`, note e). "References Metadata Lookup"
+(`showWhen: 'citations'`) and "Funder Grant ID validation"
+(`showWhen: 'funders'`) pass through the same code on every app and were not tried
+after a save with their box unticked.
+
 <a id="fn-f-ops1"></a>
 **f-ops1** — Note d: OPS `submission.po` "For Readers", OPS `manager.po`
 help "The following is shown to authors during the For Readers step, when
@@ -1970,8 +2158,10 @@ the French start form.
 - Forms: `lib/pkp/classes/components/forms/context/PKPDisableSubmissionsForm.php`,
   `lib/pkp/classes/components/forms/submission/SubmissionGuidanceSettings.php`,
   `lib/pkp/classes/components/forms/context/PKPMetadataSettingsForm.php`,
-  each app's `classes/components/forms/context/MetadataSettingsForm.php`;
-  ui-library `components/Form/fields/FieldMetadataSetting.vue`.
+  each app's `classes/components/forms/context/MetadataSettingsForm.php`
+  (OMP: `classes/codelist/Thema.php`);
+  ui-library `components/Form/fields/FieldMetadataSetting.vue`,
+  `components/Form/Form.vue`, `components/Form/formHelpers.js`.
 - Components: `lib/pkp/controllers/grid/settings/SetupGridHandler.php`,
   `lib/pkp/controllers/grid/settings/genre/GenreGridHandler.php`,
   `GenreGridRow.php`, `form/GenreForm.php`;

@@ -73,7 +73,10 @@
  *   dataAvailability?, dataCitations?, plainLanguageSummary?} — the
  *   Settings › Workflow › Submission › "Metadata" screen's items (U21), each
  *   one of the words off / enable / request / require (Context::METADATA_*);
- *   an item the app's context schema lacks is a 400.
+ *   an item the app's context schema lacks is a 400. `thema` (a press,
+ *   pkp/pkp-lib#9906) is the "Thema Subjects" option under "Subjects":
+ *   off / enable / require, read from the app's own MetadataSettingsForm
+ *   field, so a journal and a preprint server answer 400.
  * - citationsMetadataLookup (bool) — the same "Metadata" screen's "References
  *   Metadata Lookup" box, "Enable references structuring and metadata
  *   lookup" (U42; PKPMetadataSettingsForm's FieldOptions over the schema's
@@ -2782,6 +2785,36 @@ abstract class PKPContextScenarioBuilder
                 }
                 $settings[$item] = $modes[$mode];
                 $specKeys[$item] = "metadata.{$item}";
+            }
+            if ($spec->has('thema')) {
+                // "Thema Subjects" under "Subjects" (pkp/pkp-lib#9906): a
+                // FieldMetadataSetting the app's own MetadataSettingsForm adds
+                // where the app has the setting (a press), its box "Enable
+                // Thema subject categories" (enable) and the choices "Allow
+                // free-text subjects alongside…" (enable) and "Only allow
+                // Thema subject categories." (require); unticked it posts
+                // "0", form-encoded as the other items. Read from the form
+                // the Settings page builds, so an app whose tab lacks the
+                // option (a journal, a preprint server) answers 400. The
+                // form shows it only while "Enable subject metadata" is
+                // ticked, but posts it either way (the Form posts hidden
+                // fields), so the value is kept whatever `subjects` is.
+                $form = new \APP\components\forms\context\MetadataSettingsForm('', Application::getContextDAO()->newDataObject());
+                $field = $hasProperty('thema') ? $form->getField('thema') : null;
+                $field || throw new SpecException('metadata.thema', 'metadata.thema is not a metadata item of this app\'s Metadata screen (the "Thema Subjects" option is a press\'s)');
+                $offered = array_unique(array_column(array_merge((array) $field->options, (array) $field->submissionOptions), 'value'));
+                $themaModes = ['off' => (string) Context::METADATA_DISABLE];
+                foreach (['enable' => Context::METADATA_ENABLE, 'require' => Context::METADATA_REQUIRE] as $word => $value) {
+                    if (in_array($value, $offered, true)) {
+                        $themaModes[$word] = $value;
+                    }
+                }
+                $mode = $spec->get('thema');
+                if (!is_string($mode) || !array_key_exists($mode, $themaModes)) {
+                    throw new SpecException('metadata.thema', 'metadata.thema must be one of: ' . implode(', ', array_keys($themaModes)));
+                }
+                $settings['thema'] = $themaModes[$mode];
+                $specKeys['thema'] = 'metadata.thema';
             }
             $spec->assertConsumed();
         }
