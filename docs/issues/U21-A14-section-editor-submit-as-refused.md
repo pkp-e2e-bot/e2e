@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11435` for `pkp/pkp-lib#10929` · [24e9ca169e](https://github.com/pkp/pkp-lib/commit/24e9ca169e39b8edcabaf8ce80f84ee37f117aac) · 2025-05-28 · Taslan A. Graham (taslangraham); backported to `stable-3_5_0` in `pkp/pkp-lib#11075`
-- **Upstream** pkp/pkp-lib#13806 (open), the same fault
+- **Upstream** pkp/pkp-lib#13806 (open), the same fault; pkp/pkp-lib#12097 (open), the same offer reported for a user holding every role but the author ones (found 2026-12-08 by the pkp-lib triage)
 - **Tracked in** spec U21 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a14)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
