@@ -27,3 +27,22 @@
              ->searchPhrase($searchPhrase, static::MAX_SEARCH_KEYWORDS);
  
          $offset = ($rangeInfo->getPage() - 1) * $rangeInfo->getCount();
+--- a/plugins/reports/counter/classes/reports/CounterReportAR1.php
++++ b/plugins/reports/counter/classes/reports/CounterReportAR1.php
+@@ -26,6 +26,7 @@
+ use PKP\db\DAORegistry;
+ use PKP\db\DBResultRange;
+ use PKP\plugins\PluginRegistry;
++use PKP\publication\PKPPublication;
+ 
+ class CounterReportAR1 extends CounterReport
+ {
+@@ -99,7 +100,7 @@
+             $issueIdsSubmissionIds = Repo::submission()
+                 ->getCollector()
+                 ->filterByContextIds([Application::get()->getRequest()->getContext()->getId()])
+-                ->filterByLatestPublished(true)
++                ->filterByCurrentPublicationStatus([PKPPublication::STATUS_PUBLISHED])
+                 ->filterByIssueIds($validFilters['issueIds'])
+                 ->getIds()
+                 ->toArray();

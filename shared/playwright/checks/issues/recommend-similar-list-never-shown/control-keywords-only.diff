@@ -1,0 +1,12 @@
+--- a/plugins/generic/recommendBySimilarity/RecommendBySimilarityPlugin.php
++++ b/plugins/generic/recommendBySimilarity/RecommendBySimilarityPlugin.php
+@@ -82,7 +82,8 @@
+                 ControlledVocab::CONTROLLED_VOCAB_SUBMISSION_KEYWORD,
+                 Application::ASSOC_TYPE_PUBLICATION,
+                 $submission->getCurrentPublication()->getId(),
+-                [Locale::getLocale(), $submission->getData('locale'), Locale::getPrimaryLocale()]
++                [Locale::getLocale(), $submission->getData('locale'), Locale::getPrimaryLocale()],
++                asEntryData: false
+             )
+         );
+         foreach ($allSearchTerms as $localeSearchTerms) {

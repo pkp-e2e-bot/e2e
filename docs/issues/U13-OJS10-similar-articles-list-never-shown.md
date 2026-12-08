@@ -8,11 +8,15 @@
   - 3.5: none
   - 3.4: none (code)
   - 3.3: none (code)
-- **Introduced** `pkp/pkp-lib#12196` for `pkp/pkp-lib#11557` · [32317b87cf](https://github.com/pkp/pkp-lib/commit/32317b87cffa2d4b17d8550c7b1ecb71aa94ee03) · 2026-01-13 · Antti-Jussi Nygård (ajnyga); and `pkp/ojs#5308` for `pkp/pkp-lib#12245` · [da7c68874e](https://github.com/pkp/ojs/commit/da7c68874ee68d46f4ed7a672ff390cc49aec35a) · 2026-02-17 · Alec Smecher (asmecher). Each change alone empties the list; the fix is in the OJS plugin only
-- **Upstream** none found (2026-10-01)
-- **Tracked in** spec U13 [OJS10](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs10)
-- **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
+- **Introduced** `pkp/pkp-lib#12196` for `pkp/pkp-lib#11557` · [32317b87cf](https://github.com/pkp/pkp-lib/commit/32317b87cffa2d4b17d8550c7b1ecb71aa94ee03) · 2026-01-13 · Antti-Jussi Nygård (ajnyga); and `pkp/ojs#5308` for `pkp/pkp-lib#12245` · [da7c68874e](https://github.com/pkp/ojs/commit/da7c68874ee68d46f4ed7a672ff390cc49aec35a) · 2026-02-17 · Alec Smecher (asmecher). Each change alone empties the list; the fix is in OJS only
+- **Upstream** pkp/pkp-lib#13793 (open), covering the filter and its other caller, the COUNTER "Article Report 1", not the keywords; none found for the keywords (2026-12-08)
+- **Tracked in** spec U13 [OJS10](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs10) · [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13793`
+- **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
+
+Update 2026-12-08: the fix now also takes in the COUNTER "Article
+Report 1" call of the same filter, which `pkp/pkp-lib#13793` names, and
+the Cause shows the filter's fault apart from the keywords'.
 
 ## Summary
 
@@ -92,10 +96,9 @@ has no keywords, shows no list on main or on 3.5.
 (`plugins/generic/recommendBySimilarity/RecommendBySimilarityPlugin.php`)
 joins the article's keywords from `getSimilarityTerms()` into a search
 phrase and asks the submission collector for the journal's published
-articles that match it. Two later changes broke the two halves, and
-each one alone empties the list. They make one report because both sit
-in this one method, one diff fixes both, and neither fix alone brings
-the list back.
+articles that match it. Two later changes broke the two halves: the
+keywords, read in `getSimilarityTerms()`, and the filter, in
+`buildTemplate()`.
 
 The keywords. `getSimilarityTerms()` reads them with
 `Repo::controlledVocab()->getBySymbolic()` (line 81), and
@@ -113,7 +116,7 @@ collector looks for articles containing the word "array".
 Nothing reaches the server log: PHP's "Array to string conversion"
 warning is dropped, because the hook runs while the article template
 is rendered, and `PKPTemplateManager` sets Smarty's `error_reporting` to
-`E_ALL & ~E_NOTICE & ~E_WARNING` (line 180).
+`E_ALL & ~E_NOTICE & ~E_WARNING` (line 188).
 
 The filter. The collector is limited with `filterByLatestPublished(true)`
 (line 122). [da7c68874e](https://github.com/pkp/ojs/commit/da7c68874ee68d46f4ed7a672ff390cc49aec35a)
@@ -127,23 +130,45 @@ So an article in a published issue is never a candidate. The change
 meant to read the publication's status instead of the submission's.
 The collector's filter for that is `filterByCurrentPublicationStatus()`.
 
-The two faults show apart on screen. Without the fix, an article
-published with "Don't Assign To An Issue" with the same two keywords
-passes the filter and is still not listed, because of the keywords
-alone.
+The two faults show apart on screen once a third article, submission
+6, gets the same two keywords and is published with "Don't Assign To An
+Issue" (the wider check of the Proposed fix). With no fix, article 6
+passes the filter and is still not listed under article 1, because of
+the keywords alone.
+
+With the keywords line fixed alone, article 6 is the only article
+listed anywhere. Articles 1 and 5, both in the published issue, each
+list article 6 and not each other, and article 6's own page shows no
+list.
 
 Reach:
 
 - Article pages with the plugin on: every article with keywords
   (on screen: articles 1 and 5, and an article outside any issue).
-- The same swap in da7c68874e reaches two other callers, each its own
-  feature and left out of this fix (code). OJS's
-  sitemap (`pages/sitemap/SitemapHandler.php` line 57) lists no article
-  of a published issue; it is tracked as U20
-  [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ojs2).
-  The COUNTER AR1 report (`plugins/reports/counter/classes/reports/CounterReportAR1.php`
-  line 102) keeps no article when it is filtered by published issues
-  (code, not driven).
+- The same swap in da7c68874e reached two other callers (code):
+  - The COUNTER "Article Report 1", when it is asked for particular
+    issues. `CounterReportAR1::getReportItems()`
+    (`plugins/reports/counter/classes/reports/CounterReportAR1.php` line
+    102) takes those issues' articles from the collector through the
+    same filter, gets none, and returns an empty report with its
+    no-data error set. No screen asks for that today: the year links of
+    Statistics › Reports › "COUNTER Reports"
+    (`CounterReportPlugin::display()`) pass dates only. Nothing in OJS
+    itself passes `issueIds`, so only a plugin's or other outside
+    code's call meets it. On
+    the dataset, that query returns no article for the published "Vol.
+    1 No. 2 (2014)", which holds articles 1 and 17 (query run,
+    Evidence). The fix covers a call with `issueIds` alone: one with
+    `submissionIds` too fails with or without it, since line 98's
+    `isset(…) ?? []` hands line 108's `array_intersect()` a boolean
+    (93f5ba4e59, 2021; code).
+  - OJS's sitemap, which listed no article of a published issue. It
+    was fixed on `main` by
+    [af99b1d4c1](https://github.com/pkp/ojs/commit/af99b1d4c15199f9d4000892457cd5988a4b530c)
+    (`pkp/pkp-lib#13789`), with the call this fix uses.
+- The filter's two remaining callers use it as meant, for the home
+  page's latest publications: `pages/index/IndexHandler.php` line 92 and
+  `classes/view/HomepageBlocksRegistry.php` line 52 (code).
 - No other caller of `getBySymbolic()` on `main` turns the result into
   text (code). `PKPMetadataForm` and the Native XML export read the
   entry data, as the change intended. OMP and OPS do not ship this
@@ -152,12 +177,20 @@ Reach:
   4155f5be39 (`pkp/pkp-lib#13106` for `pkp/pkp-lib#13080`,
   2026-07-30), the collector's search needs every
   word of the phrase to match. Before, any one word was enough
-  (`pkp/pkp-lib#8710`, which moved this plugin onto the collector).
-  So with the fix, only articles that hold every word of the article's
-  keywords are listed. On screen, an article with only "Social
-  Transformation" was not listed under article 1. On 3.5 a single
-  shared keyword is enough (code). It is a separate fault with its own
-  fix in pkp-lib, and is left out of this one.
+  (`pkp/pkp-lib#8710`, which moved this plugin onto the collector),
+  and on 3.5 it still is (code). On screen, article 15, with only
+  "Social Transformation", was not listed under article 1. This is
+  tracked as the open question U13 [OJS13](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs13); it has no report
+  and no issue of its own, here or on pkp's trackers, and no fix for it
+  is written.
+- Keywords in more than one language: line 89
+  (`$searchTerms += $localeSearchTerms;`) joins the languages' lists
+  with the array union, so a second language's keywords are dropped
+  wherever the first has one at the same position (en "A", "B" with
+  fr_CA "X", "Y", "Z" gives "A B Z"). It dates from 975ef869b0
+  (2025-07-30), so it is older than this regression, and it shows again
+  once the fix is in. Not walked: every keyword in the walks is English
+  only (code).
 - `getSimilarityTerms()` line 75 still checks the submission's status
   (`Submission::STATUS_PUBLISHED`) before it reads the keywords. It
   gates only the article being read, and for an article published the
@@ -170,11 +203,20 @@ Reach:
 
 ## Proposed fix
 
+With this fix, an article lists only the articles that hold every word
+of all its keywords: in practice, articles with the same keywords, as
+articles 1 and 5 in the Steps. An article with four or five keywords
+shows a list only when another published article holds every word of
+them. An empty list there is the every-word search (Cause, "Partial
+keyword matches"), not a failed fix. It is tracked as the open question
+U13 [OJS13](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs13),
+which has no report and no issue yet.
+
 Ask `getBySymbolic()` for the names, as it still offers, and filter on
-the current publication's status, as da7c68874e itself does in
-`DOIPubIdExportPlugin` (line 142) and the pkp-lib side of
-`pkp/pkp-lib#12245` does in `PKPDoiController` and
-`PKPStatsPublicationController`. Two lines in one OJS file
+the current publication's status in both callers, the plugin and the
+COUNTER report. OJS's sitemap does so since af99b1d4c1 (line 70), and
+the pkp-lib side of `pkp/pkp-lib#12245` does in `PKPDoiController` and
+`PKPStatsPublicationController`
 ([`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/fix.diff)):
 
 ```diff
@@ -207,16 +249,43 @@ the current publication's status, as da7c68874e itself does in
              ->searchPhrase($searchPhrase, static::MAX_SEARCH_KEYWORDS);
  
          $offset = ($rangeInfo->getPage() - 1) * $rangeInfo->getCount();
+--- a/plugins/reports/counter/classes/reports/CounterReportAR1.php
++++ b/plugins/reports/counter/classes/reports/CounterReportAR1.php
+@@ -26,6 +26,7 @@
+ use PKP\db\DAORegistry;
+ use PKP\db\DBResultRange;
+ use PKP\plugins\PluginRegistry;
++use PKP\publication\PKPPublication;
+ 
+ class CounterReportAR1 extends CounterReport
+ {
+@@ -99,7 +100,7 @@
+             $issueIdsSubmissionIds = Repo::submission()
+                 ->getCollector()
+                 ->filterByContextIds([Application::get()->getRequest()->getContext()->getId()])
+-                ->filterByLatestPublished(true)
++                ->filterByCurrentPublicationStatus([PKPPublication::STATUS_PUBLISHED])
+                 ->filterByIssueIds($validFilters['issueIds'])
+                 ->getIds()
+                 ->toArray();
 ```
 
 Tried on `main`: with the fix, the Steps show the Expected lists on both
 pages. A wider check ran with the fix in and out. It added the same two
 keywords to submission 6, published with "Don't Assign To An Issue",
 and to submission 9, scheduled into the unpublished "Vol. 2 No. 1
-(2015)". Submission 2, in review, already holds both. With the fix,
+(2015)". It gave submission 15 "Social Transformation" alone and
+published it in "Vol. 1 No. 2 (2014)". Submission 2, in review, already
+holds both keywords. With the fix,
 article 1 lists articles 6 (without an issue link) and 5, and never 9
 or 2; article 17 still lists nothing. Without it, no page shows a list,
 article 6's included.
+
+The COUNTER line was checked through its query, run on the wider
+check's data. With the fix's filter it returns articles 1,
+5, 15 and 17 for "Vol. 1 No. 2 (2014)", as the filter da7c68874e
+replaced does, and none for "Vol. 2 No. 1 (2015)", where article 9 is
+only scheduled. With today's filter it returns none for either issue.
 
 **Alternatives**
 
@@ -226,48 +295,72 @@ article 6's included.
 - Take the names from the publication's `keywords`, as 3.5's
   `ArticleSearch::getSimilarityTerms()` does with `pluck('name')`. It
   also works, but it reads every language, where the plugin asks for
-  the reader's, the submission's and the journal's primary one.
+  the reader's, the submission's and the journal's primary one (and
+  joins them as line 89 does, Cause).
 
 **What goes with it**
 
-- Left out: the sitemap and COUNTER AR1 calls of the same filter
-  (Cause), which belong to their own features and their own fixes; the
-  same one-line change fits them.
-- Left out: whether a partial keyword match should count again (Cause)
-  is a separate decision. It would need an "any word" option on the
-  collector's `searchPhrase()` in pkp-lib for this plugin.
+- `pkp/pkp-lib#13793` also asks for a docblock or a clearer name for
+  `filterByLatestPublished()`. Its docblock already says it keeps
+  issueless and continuous publications; a rename is the team's call,
+  and the fix leaves it.
+- Left out: partial keyword matches (U13 OJS13). Listing them again
+  would need an "any word" option on the collector's `searchPhrase()`
+  in pkp-lib for this plugin; not written, not tried.
+- Left out: line 89's join of the languages' keywords and
+  `CounterReportAR1` line 98 (Cause), both older than this regression.
 - Left out: line 75's status check (Cause). Moving it to
   `$submission->getCurrentPublication()->getData('status')` would cover
   the "publish manuscript under review" articles; not tried.
+  `pkp/pkp-lib#13793` asks for this line to be reviewed too.
 - Test: an e2e scenario in U13, an article page with the plugin on and
   published articles that share its keywords, one in an issue and one
-  outside any issue, beside a scheduled one that must stay out.
+  outside any issue, beside a scheduled one that must stay out. For
+  the COUNTER call, a unit test of
+  `CounterReportAR1::getReportItems()` with an `issueIds` filter alone.
 
-A proposal. Small: two lines in one plugin file, tried.
+A proposal. Small: three lines in two OJS files, following one pattern.
 
 ## Evidence
 
 - Kept script, which takes the Steps through the screens on an install
-  freshly loaded from PKP's default test dataset (pkp/datasets 38ab955,
-  the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade needed):
+  freshly loaded from PKP's default test dataset (pkp/datasets 4442b7e2,
+  2026-12-08, the `main` and `stable-3_5_0` PostgreSQL dumps, no upgrade
+  needed):
   [`shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js),
   with its helpers in `lib.js` beside it, run with
-  `PROBE_FEATURE=issues-ir8 PROBE_AGENT=ir8 node bin/probe.js ojs shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js`.
-  It records each article page's status, the list's items and links,
-  the advanced-search link and the error lines the server logged while
-  it ran. With `neighbour` as its argument it adds the wider check of
-  the Proposed fix and an article with only "Social Transformation"
-  (submission 15, published in "Vol. 1 No. 2 (2014)").
-- The fix: `node bin/try-fix.js apply shared/playwright/checks/issues/recommend-similar-list-never-shown/fix.diff ojs`, then `walk.js` and `walk.js neighbour` (the latter also without the fix).
-- Tips: OJS `main` bade233f73 (2026-09-30) with pkp-lib 2e377d27fc;
-  OJS `stable-3_5_0` 92b9a16b48 (2026-09-30) with pkp-lib a9c76aed62;
-  `stable-3_4_0` 9571d8fde7 (2026-09-25); `stable-3_3_0` 9fdb9bcf9a
-  (2026-09-18).
+  `PROBE_FEATURE=issues-lv1208e PROBE_AGENT=lv1208e node bin/probe.js ojs shared/playwright/checks/issues/recommend-similar-list-never-shown/walk.js`.
+  `walk.js neighbour` runs after it, on the data it left: it adds the
+  wider check of the Proposed fix and reads the pages of articles 1, 5,
+  6, 15 and 17.
+- The fix: `node bin/try-fix.js apply shared/playwright/checks/issues/recommend-similar-list-never-shown/fix.diff ojs`,
+  then `walk.js` and `walk.js neighbour`; after the revert,
+  `walk.js neighbour read` on the same data showed no list on any page.
+- The filter apart from the keywords (Cause):
+  [`control-keywords-only.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/control-keywords-only.diff),
+  the fix's keywords hunk alone, applied the same way, then
+  `walk.js neighbour read` on the same data: articles 1, 5 and 15 each
+  listed article 6 alone, and article 6 listed nothing.
+- The COUNTER line:
+  [`ar1-issue-filter.php`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/recommend-similar-list-never-shown/ar1-issue-filter.php),
+  run from the OJS root with the install's config
+  (`PKP_CONFIG_FILE=$PWD/config.test.ds4.inc.php php <the file>`). For
+  each issue it prints the publications the issue holds and the
+  submission IDs the collector returns with the chain of line 102 as
+  written, as before da7c68874e and as the fix writes it. It was run on
+  the fresh dataset and on the wider check's data. With the fix
+  applied the file passes `php -l`.
+- Tips: OJS `main` 67511606bb (2026-12-08) with pkp-lib fdc4d352a9;
+  OJS `stable-3_5_0` de74352074 (2026-12-08) with pkp-lib ce61febf00;
+  `stable-3_4_0` 792fe5d38b (2026-12-04); `stable-3_3_0` 51f4b53f37
+  (2026-12-04). The walks ran on PostgreSQL.
 - 3.5 (walked, and read): the same script on the `stable-3_5_0`
   install, with the publish step taken through 3.5's "Issue" page; both
   pages showed the list. There the plugin takes the keywords from
   `ArticleSearch::getSimilarityTerms()`, which plucks each entry's
-  `name`, and filters with `filterByStatus([Submission::STATUS_PUBLISHED])`.
+  `name`, and filters with `filterByStatus([Submission::STATUS_PUBLISHED])`
+  (line 81), as its `CounterReportAR1` does (line 102); 3.5's collector
+  has no `filterByLatestPublished()`.
   Its collector ORs the words and orders by the number matched.
   3.5 carries the pkp-lib change to `getBySymbolic()` (51e256b560), but
   this plugin does not call it there.
@@ -275,10 +368,14 @@ A proposal. Small: two lines in one plugin file, tried.
   `plugins/generic/recommendBySimilarity/RecommendBySimilarityPlugin.php`
   takes the keywords from `ArticleSearch::getSimilarityTerms()`
   (`SubmissionKeywordDAO::getKeywords()`, names) and filters by
-  `Submission::STATUS_PUBLISHED`; `upstream/stable-3_3_0`
+  `Submission::STATUS_PUBLISHED`, as its `CounterReportAR1.php` does
+  (line 103); `upstream/stable-3_3_0`
   `RecommendBySimilarityPlugin.inc.php` builds its own query with
-  `filterByStatus(STATUS_PUBLISHED)` over the search index.
-- Introduced: `git blame` on the plugin's lines 81 and 122. Line 81
+  `filterByStatus(STATUS_PUBLISHED)` over the search index, and its
+  `CounterReportAR1.inc.php` passes the issue filter to the metrics
+  query without the collector.
+- Introduced: `git blame` on the plugin's lines 81 and 122, and on
+  `CounterReportAR1.php` line 102, which also gives da7c68874e. Line 81
   dates from 975ef869b0 (2025-07-30), when
   `getBySymbolic()` still returned names by default (pkp-lib 90918476a2,
   `$asEntryData = !Repository::AS_ENTRY_DATA`). `git log -S` on the
@@ -289,17 +386,22 @@ A proposal. Small: two lines in one plugin file, tried.
   `pkp/pkp-lib#13080`) over
   1d49d30e97 (`pkp/pkp-lib#8710`, "use a "OR" based search instead to
   bring more results").
-- Upstream search (2026-10-01), issues and pull requests, open and
-  closed, in pkp/pkp-lib, pkp/ojs and pkp/ui-library, for terms such as
-  "similar articles", "recommend similar", "recommendBySimilarity",
-  "getSimilarityTerms" and "filterByLatestPublished". Nearest:
-  `pkp/pkp-lib#9897` (open, caching the list), `pkp/pkp-lib#12141`
-  (open, pagination of the two recommendation plugins),
-  `pkp/pkp-lib#8633` (closed 2023, articles sharing one keyword missing,
-  before the collector was used) and `pkp/pkp-lib#13080` (closed, the
-  editorial search's relevance, the change behind the partial matches);
-  none is this fault.
+- Upstream search (2026-12-08), issues and pull requests, open and
+  closed, in pkp/pkp-lib, pkp/ojs and pkp/ui-library, for terms such
+  as "similar articles", "Recommend Similar Articles", "recommendBySimilarity", "getSimilarityTerms",
+  "getBySymbolic", "asEntryData", "CounterReportAR1" and
+  "filterByLatestPublished". `pkp/pkp-lib#13793` is the filter's fault;
+  no pull request names it. `pkp/pkp-lib#13789` (closed) and its
+  `pkp/ojs#6077` are the sitemap's fix. Nearest otherwise:
+  `pkp/pkp-lib#9897` (open, caching the list), `pkp/pkp-lib#13557`
+  (open, the list's search run several times a page),
+  `pkp/pkp-lib#12141` (open, pagination of the two recommendation
+  plugins), `pkp/pkp-lib#8633` (closed 2023, articles sharing one
+  keyword missing, before the collector was used) and
+  `pkp/pkp-lib#13080` (closed, the editorial search's relevance, the
+  change behind the partial matches); none is the keywords' fault.
 - Not driven: OMP and OPS (no such plugin); MySQL (the fault does not
-  depend on the database); the sitemap and COUNTER AR1 lines of the
-  Cause; the line 75 check; partial matches on 3.5, read in the code
-  only.
+  depend on the database); the COUNTER report class itself, called
+  with an issue filter; an article with keywords in two languages
+  (line 89); the line 75 check; partial matches on 3.5, read in the
+  code only.
