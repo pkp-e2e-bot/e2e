@@ -2673,6 +2673,7 @@ version page and the status readout rendered. The stage views'
 pressed live as a Section Editor (OJS) and as the Moderator (OPS): the
 page moved to the Publication area's "Title & Abstract", no dialog
 opened, and no publish controls appeared.
+Issue report: [docs/issues/pkp-lib-13808-section-editor-not-offered-publish.md](../issues/pkp-lib-13808-section-editor-not-offered-publish.md), filed as [pkp-e2e#1209](https://github.com/pkp/e2e/issues/1209).
 
 <a id="fn-a3"></a>
 **f-a3** — `getStatusByPublications()` requires a published/scheduled
