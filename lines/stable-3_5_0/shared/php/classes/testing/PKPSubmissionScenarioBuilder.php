@@ -831,6 +831,9 @@ abstract class PKPSubmissionScenarioBuilder
                             ->get()
                             ->all()
                     );
+                } else {
+                    // As the submissions API does on 3.5: without it the contributor form's Save is refused ("userGroupId").
+                    $author->setUserGroupId($submitAsUserGroup->id);
                 }
                 $authorId = Repo::author()->add($author);
                 Repo::publication()->edit($publication, ['primaryContactId' => $authorId]);
