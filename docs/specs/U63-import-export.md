@@ -595,16 +595,15 @@ Sync", "Error"), and a "Search" button. That "Search" narrows the list
     An unsaved change behaves as Rule 35a says. <sup>n</sup>
     <sup>td16</sup> <sup>f-ojs3</sup>
 31. **Exporting articles.** The list is the one of Rules 14 and 15.
-    "Export Articles" checks the file against PubMed's format, which the
-    installation fetches from NLM's site at each export. Where that site
-    cannot be reached, every export leaves the tool for a page listing
-    "Validation errors:" ("Could not load the external subset
-    "https://dtd.nlm.nih.gov/ncbi/pubmed/in/PubMed.dtd"") and, under
-    "Invalid XML:", the file's text; no file downloads, and nothing
-    skips the check ⚠ [OJS4](#ojs4). With nothing ticked, the file holds
-    no article. <sup>n</sup> <sup>td17</sup>
-    - Where NLM's site answers, the PubMed file of the ticked articles
-      downloads at once, with no results tab. <sup>x</sup>
+    "Export Articles" checks the file against PubMed's format, a copy of
+    which comes with the tool, so the check needs no other website; the
+    file still names NLM's address for the format. A file that passes
+    downloads at once, with no results tab. One that fails leaves the
+    tool for a page listing "Validation errors:" and, under "Invalid
+    XML:", the file's text; no file downloads, and nothing skips the
+    check. With nothing ticked, the file holds no article, and the check
+    refuses it ("Element ArticleSet content does not follow the DTD,
+    expecting (Article)+, got"). <sup>n</sup> <sup>td17</sup> <sup>x</sup>
 32. **Exporting issues.** The issue list is the one of Rule 18; "Export
     Issues" makes the PubMed file of every article assigned to the
     ticked issues, a scheduled article in an unpublished issue included,
@@ -1198,8 +1197,8 @@ journal to another) with throwaway accounts. <sup>sc</sup>
    - **"Export Articles"**: the tab lists "Axolotl limb memory" and
      "Okapi field notes". Press "Select All": both are ticked and the
      button reads "Select None". Press "Select None": both are unticked.
-     "Export Articles" sits under the list and is not pressed here ⚠
-     [OJS4](#ojs4) (Rules 15, 31).
+     "Export Articles" sits under the list and is not pressed here
+     (Rules 15, 31; Coverage, Planned).
    - **"Export Issues"**: the tab lists both issues under the columns
      "Select", "Issue" and "Items", the published one with 1 item and
      the unpublished one with 0, with "Export Issues" under the list,
@@ -1549,6 +1548,13 @@ Left out of the scenarios above, by reason:
     DOAJ "Articles" list's "Article Title" and "Authors" search
     finding an article typed in lower case; and its issue link opening
     the window headed with the issue's name {OJS} [report 2026-10-01]
+  - the PubMed file downloading from "Export Articles" and "Export
+    Issues" on a journal with an ISSN, which PubMed's format requires,
+    and the journal title it carries: the journal's name before "NLM
+    Title Abbreviation" is saved and after it is saved empty (retired
+    OJS3), the abbreviation after (Rules 30–32; Settings bullet 6), now
+    that the check needs no other website (retired OJS4) {OJS}
+    [upstream 2026-12-08]
   - scenario 4's "Contributors of three types", "A Person with no
     email" and "The copies exported" on a press and a preprint server,
     where an "Organization or group" with no email gets "The author
@@ -1633,8 +1639,6 @@ Left out of the scenarios above, by reason:
   - OJS1 (the DOAJ list's issue window heading; Rule 36)
   - OJS2 (the "DOAJ Export Plugin" row kept on the Plugins list while
     "DOAJ Plugin" is off; Rule 3)
-  - OJS4 (PubMed exports where NLM's site cannot be reached; Rules
-    31–32; scenario 7 marks it)
   - OJS5 (an unsaved Settings change and the forms' "Cancel"; Rule 35a)
   - OJS6 (the DOAJ list's search in another letter case; Rule 36a)
   - OJS7 (a validated DOAJ "Export" where DOAJ's site cannot be
@@ -1656,10 +1660,6 @@ Left out of the scenarios above, by reason:
   - OMP6 (a press's Native XML import from the command line, and its
     export there with the ONIX details filled; Rule 20b)
 - **No seed**:
-  - the PubMed file downloading, and the journal title it carries: the
-    journal's name before "NLM Title Abbreviation" is saved and after it
-    is saved empty (retired OJS3), the abbreviation after (Rules 30, 31;
-    Settings bullet 6), since the test installs cannot reach NLM's site
   - a deposit DOAJ answers: "Registered", or "Failed" with DOAJ's
     message (Rule 37), since the test installs cannot reach DOAJ
   - the daily automatic deposit (Rule 43; Settings bullet 4), for the
@@ -1717,7 +1717,6 @@ unless an entry notes otherwise; the team settles them on spec review.
 | [A28](#a28) | Users XML Plugin: after "Import Users", the "Export Users" list leaves out the accounts just imported | 🐞 | low | issues (claude), 2026-11-16 — re-verified |
 | [OJS1](#ojs1) | DOAJ export list's issue link opens the issue's window headed "DOI Plugin Settings" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OJS2](#ojs2) | With "DOAJ Plugin" switched off, the Plugins list still shows its export tool as on | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
-| [OJS4](#ojs4) | Where NLM's site cannot be reached, every PubMed export fails with a "Validation errors:" page | 🐞 | medium · crash: server | issues (claude), 2026-10-01 — re-verified |
 | [OJS5](#ojs5) | "Cancel" on the PubMed and DOAJ tools' Settings tabs does nothing, and both forms announce required fields | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OJS6](#ojs6) | DOAJ export list's title and author search finds nothing unless the letter case matches | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OJS7](#ojs7) | Where DOAJ's site cannot be reached, every validated DOAJ export fails with a "Validation errors:" page | 🐞 | medium · crash: server | issues (claude), 2026-10-01 — re-verified |
@@ -2090,15 +2089,6 @@ stray row. The switch came with a 2025 change that is not yet in any
 release.
 Basis: probe, 2026-10-01. <sup>f-ojs2</sup>
 
-<a id="ojs4"></a>
-**OJS4 — PubMed exports depend on NLM's site** · 🐞 · medium · crash: server.
-"Export Articles" and "Export Issues" should download the PubMed file.
-Each export fetches PubMed's format from NLM's site to check the file;
-where that site cannot be reached, the server fails and the export
-leaves the tool for a page of "Validation errors:" and the file's text,
-with no download and no way to skip the check.
-Basis: probe, 2026-10-01. <sup>f-ojs4</sup>
-
 <a id="ojs5"></a>
 **OJS5 — "Cancel" on the PubMed and DOAJ tools' Settings tabs does nothing, and both forms announce required fields** · 🐞 · low.
 On the "Settings" tab of the PubMed XML Export Plugin and of the DOAJ
@@ -2308,6 +2298,9 @@ Basis: probe, 2026-10-21. <sup>f-omp6</sup>
 
 <a id="omp7"></a>
 **OMP7 — Users XML Plugin: after "Import Users", the "Export Users" list leaves out the accounts just imported** · ✅ · retired. Duplicate of A28.
+
+<a id="ojs4"></a>
+**OJS4 — PubMed exports depended on NLM's site** · ✅ · retired. Fixed upstream (pkp/ojs#6208, for pkp/pkp-lib#13970).
 
 ---
 
@@ -2911,10 +2904,34 @@ since pkp/ojs#5897, so a saved empty string falls back too; `??` before
 it, OJS3). Each export validates the
 file against the DOCTYPE's `https://dtd.nlm.nih.gov/ncbi/pubmed/in/PubMed.dtd`
 and on errors goes through `displayXMLValidationErrors()` (note r).
-Live-probed 2026-09-27 (Rules 29–32; Fields; Settings bullet 6): every
+`PubMedExportPlugin::executeExportFilter()` runs both exports' filter
+under a `libxml_set_external_entity_loader()` that serves every
+address under `ArticlePubMedXmlFilter::DTD_URL`
+(`https://dtd.nlm.nih.gov/ncbi/pubmed/in/`) from the plugin's `dtd/`
+folder (NLM's 26 files, `realpath()` kept inside it) and passes any
+other address to the loader set before, which it puts back afterwards
+(pkp/ojs#6208, for pkp/pkp-lib#13970; before it, libxml fetched the 26
+files from NLM at each export, and where NLM could not be reached every
+export failed with "Could not load the external subset", the retired
+OJS4). Driven 2026-12-08 at the PR head `dd6d453fae`, before its merge,
+on PKP's default test dataset with `[proxy]` at a dead port (kept
+script
+`shared/playwright/checks/issues/pubmed-doaj-export-needs-outside-sites/walk.js`):
+"Export Articles" with "Signalling Theory Dividends" ticked and "Export
+Issues" with "Vol. 1 No. 2 (2014)" ticked each answered 200 in 0.2 s
+and downloaded `pubmed-{date}-articles-1.xml` /
+`pubmed-{date}-issues-1.xml`, nothing in the server's log; "Export
+Articles" with nothing ticked answered 500 with the "Validation
+errors:" page reading "Element ArticleSet content does not follow the
+DTD, expecting (Article)+, got". The same walk on 3.5 at pkp/ojs#6209's
+head `155c6daa48` gave the same. A file with no `Issn` (a journal with
+no ISSN) is refused the same way: the DTD's `Journal` requires one
+(a command-line export at the PR head, 2026-12-08).
+Live-probed 2026-09-27 (Rules 29–32; Fields; Settings bullet 6), before
+that PR: every
 "Export Articles" and "Export Issues" press answered 500 with the
 "Validation errors:" page and no download, nothing ticked included (its
-file text an empty `<ArticleSet/>`), 7 presses (OJS4); from that page's
+file text an empty `<ArticleSet/>`), 7 presses; from that page's
 file text, `JournalTitle` read the journal's name before any save, "J
 Pub Knowl" after saving it, and was empty after the box was saved empty
 (OJS3); an issue's file held its two published articles, and the
@@ -3139,10 +3156,11 @@ answered 200 with the plugin list printed as raw JSON. Live-probed
 line of JSON, no heading, no navigation, no link.
 
 <a id="fn-x"></a>
-**x** — Read from the code; no screen on the test installs shows it,
-because they cannot reach NLM's or DOAJ's sites (notes n, r, s, u).
-PubMed: with the DTD loaded and no validation error, `display()`
-streams `pubmed-{date}-articles|issues-{contextId}.xml`. DOAJ:
+**x** — PubMed: with no validation error, `display()` streams
+`pubmed-{date}-articles|issues-{contextId}.xml`, as driven 2026-12-08
+at pkp/ojs#6208's head with the DTD served from the plugin's copy (note
+n). DOAJ: read from the code; no screen on the test installs shows it,
+because they cannot reach DOAJ's site (notes r, s, u).
 `registerObject()` sets `registered` on success, and on an answer with
 an error status `error` with DOAJ's body, kept as the message the
 "Failed" link's window shows (`getStatusActions()`,
@@ -3463,7 +3481,11 @@ three times each: the same 500 and blank page.
 <a id="fn-td17"></a>
 **td17** — Live-probed 2026-09-27 (OJS): both exports with nothing
 ticked gave the "Validation errors:" page with an empty `<ArticleSet/>`,
-no download and no message (note n, OJS4).
+no download and no message (note n). Driven again 2026-12-08 at
+pkp/ojs#6208's head, NLM unreachable: "Export Articles" with nothing
+ticked gave the same page, its error now the DTD's own "Element
+ArticleSet content does not follow the DTD, expecting (Article)+, got"
+(note n).
 
 <a id="fn-td18"></a>
 **td18** — Live-probed 2026-09-27: the unknown issue {OJS}: note f; the
@@ -3978,20 +4000,6 @@ abbreviation still `J Pub Knowl`; control at the `main` tip
 `d7cf416029` on the same reset dataset: both `<JournalTitle></JournalTitle>`.
 The same at pkp/ojs#5896's head on `stable-3_5_0`.
 Issue report: pkp-e2e#273, closed at the merge (the report and its walk deleted; git keeps them).
-
-<a id="fn-f-ojs4"></a>
-**f-ojs4** — Note n. Live-probed 2026-09-27: `POST
-…/PubMedExportPlugin/exportSubmissions` answered 500 four times and
-`…/exportIssues` three times, each with "Could not load the external
-subset "https://dtd.nlm.nih.gov/ncbi/pubmed/in/PubMed.dtd"".
-Live-probed again 2026-10-01, OJS main, NLM unreachable, two runs:
-"Export Issues" with one issue ticked and "Export Articles" with one
-article ticked, three times each per run, 12 of 12 presses answered
-500 in about 0.2 s with the "Validation errors:" page and no download;
-the log each time "DOMDocument::validate(…PubMed.dtd): Failed to open
-stream: Connection refused", "Filter output validation failed" and
-"Uncaught Exception: Could not convert selected objects.".
-Issue report: [pkp-e2e#274](https://github.com/pkp/e2e/issues/274) ([docs/issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md](../issues/U63-OJS4-OJS7-pubmed-doaj-export-needs-outside-sites.md)).
 
 <a id="fn-f-ojs5"></a>
 **f-ojs5** — Note p. Live-probed 2026-09-27 on both Settings tabs.

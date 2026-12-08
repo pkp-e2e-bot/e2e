@@ -22,7 +22,6 @@
  * - A22: S12 reads "Export Users" only for accounts with a current role.
  * - A27: S12 presses the "Confirm" window's "Cancel" after "OK" while the
  *   window is open; that it stays open is not asserted.
- * - OJS4: S7 never presses a PubMed export.
  * - OJS8: S9 unticks "Validate XML…" before "Register".
  * - OJS9: S9 does not await DOAJ's answer.
  * - OJS12: S8 reads only the "Articles" list after an unpublish.
@@ -1127,7 +1126,7 @@ test.describe('Import & export', () => {
         await expectToolNotice(page, SAVED);
 
         // "Export Articles": both articles; "Select All" / "Select None";
-        // "Export Articles" not pressed (OJS4) (Rules 15, 31).
+        // "Export Articles" not pressed (Rules 15, 31; Coverage, Planned).
         await pubmed.openExportTab();
         const list = pubmed.list;
         await list.expectTitles([AXOLOTL, OKAPI]);
