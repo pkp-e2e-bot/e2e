@@ -886,9 +886,10 @@ passwords and the tooling recipe are in the footnote. <sup>sc</sup>
 
 2. **The fonts, the header's colour and the favicon, from the journal and from the Settings Wizard**
 
-   Given: Journal Manager and the Site Administrator, on a scratch
-   journal, a visitor, signed out, in a second browser, and two files:
-   "icon.png", a PNG picture, and "photo.jpg", a JPEG picture.
+   Given: Journal Manager and the Site Administrator (their accounts in
+   footnote [sc](#fn-sc)), on a scratch journal, a visitor, signed out,
+   in a second browser, and two files: "icon.png", a PNG picture, and
+   "photo.jpg", a JPEG picture.
 
    - **Kept across side tabs**: on Settings › Website › "Appearance" ›
      "Theme" choose "Lora/Open Sans: A complimentary pairing with serif
@@ -908,6 +909,9 @@ passwords and the tooling recipe are in the footnote. <sup>sc</sup>
      menu) is yellow and its text dark (Rule 6).
    - **"Colour", dark**: type "#000080" and press "Save": the visitor's
      reloaded header is navy blue (Rule 6).
+   - **A three-digit code**: type "#fff" over "#000080" in the colour
+     box and press "Save": "Saved" shows, and the visitor's reloaded
+     header stays navy blue (Rule 6).
    - **A code the box cannot read**: type "red" in the colour box and
      press "Save": "Saved" shows, and the visitor's reloaded header stays
      navy blue (Rule 6).
@@ -935,8 +939,10 @@ passwords and the tooling recipe are in the footnote. <sup>sc</sup>
    - **Saved in the wizard**: type "#1B5E20" again and press "Save". The
      visitor reloads: the header is dark green. The Journal Manager
      reloads the "Theme" tab: the colour box reads "#1B5E20" (Rule 34).
-     On a journal with no issue the same save also stores "Include the
-     current issue's table of contents" [OJS4](#ojs4).
+     On a journal (OJS), whose scratch copy has no issue, the wizard's
+     "Appearance" tab shows "Include the current issue's table of
+     contents" ticked under "Journal Content Organization", and this
+     save stores that choice [OJS4](#ojs4).
    - **Control**: through every save, the Journal Manager's Dashboard
      kept its own header colour and fonts (Rule 4).
 
@@ -1313,7 +1319,6 @@ Left out of the scenarios above, by reason:
   - a French upload box's drop area reading the French text (A12; the guard its issue report names) [report 2026-10-03]
   - a journal's home page with "Latest Publications" showing each article title as a heading one level below the list's heading {OJS} (OJS6; the guard its issue report names) [report 2026-10-03]
   - a press category holding more books than "Items per page" showing page links, its page 2 listing the next book {OMP} (OMP2; the guard its issue report names) [report 2026-10-03]
-  - a three-digit code ("#fff") typed over "#000080" in the colour box and saved: "Saved" shows, and the visitor's reloaded header stays navy blue (Rule 6; scenario 2's "A code the box cannot read") [incidental 2026-12-08]
 - **Nothing new to test**:
   - a role newly considered for the masthead on a preprint server, before and after the tab's first save {OPS} (Rule 28; Settings bullet 24)
   - the Editor and the Production Editor on the same tabs: the same fields and saves as the Journal Manager in scenarios 1 to 10 (Actors row 1)

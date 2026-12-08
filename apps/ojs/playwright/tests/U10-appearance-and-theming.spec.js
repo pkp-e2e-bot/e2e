@@ -427,6 +427,16 @@ test.describe('appearance & theming', () => {
         await home.goto();
         expect((await home.headerLook()).background).toBe('rgb(0, 0, 128)');
 
+        // A three-digit code typed over "#000080": "Saved", and the header
+        // stays navy blue (Rule 6); the yellow-to-navy change above is the
+        // control that a save reaches the visitor's header.
+        await expect(theme.colourBox).toHaveValue(/^#000080$/i);
+        await theme.typeColour('#fff');
+        await expect(theme.colourBox).toHaveValue('#fff');
+        await theme.save();
+        await home.reload();
+        expect((await home.headerLook()).background).toBe('rgb(0, 0, 128)');
+
         // A code the box cannot read: "Saved", and the header stays navy blue
         // (Rule 6).
         await theme.typeColour('red');

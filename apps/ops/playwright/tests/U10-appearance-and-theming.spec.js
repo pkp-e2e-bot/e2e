@@ -440,6 +440,15 @@ test.describe('appearance & theming', () => {
         await home.goto();
         expect((await home.headerLook()).background).toBe('rgb(0, 0, 128)');
 
+        // A three-digit code over "#000080": "Saved", and the header stays
+        // navy (Rule 6; the box keeps the typed code and sends the previous
+        // colour, screen notes ccI08E).
+        await theme.typeColour('#fff');
+        await expect(theme.colourBox).toHaveValue('#fff');
+        await theme.save();
+        await home.reload();
+        expect((await home.headerLook()).background).toBe('rgb(0, 0, 128)');
+
         // A code the box cannot read: "Saved", and the header stays navy (Rule 6).
         await theme.typeColour('red');
         await expect(theme.colourBox).toHaveValue('red');
