@@ -1,0 +1,13 @@
+--- a/lib/pkp/pages/workflow/PKPWorkflowHandler.php
++++ b/lib/pkp/pages/workflow/PKPWorkflowHandler.php
+@@ -224,7 +224,9 @@
+         $stageId = $args[1];
+ 
+         // Translate the operation to a workflow stage identifier.
+-        assert(WorkflowStageDAO::getPathFromId($stageId) !== null);
++        if (WorkflowStageDAO::getPathFromId($stageId) === null) {
++            $request->getDispatcher()->handle404();
++        }
+         return $stageId;
+     }
+ 

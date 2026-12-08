@@ -1,0 +1,19 @@
+--- a/lib/pkp/pages/workflow/PKPWorkflowHandler.php
++++ b/lib/pkp/pages/workflow/PKPWorkflowHandler.php
+@@ -220,12 +220,10 @@
+         }
+ 
+         // Finally, retrieve the requested operation, if the stage id is
+-        // passed in via an argument in the URL, like index/submissionId/stageId
+-        $stageId = $args[1];
+-
+-        // Translate the operation to a workflow stage identifier.
+-        assert(WorkflowStageDAO::getPathFromId($stageId) !== null);
+-        return $stageId;
++        // passed in via an argument in the URL, like index/submissionId/stageId.
++        // A missing or unknown stage becomes 0 or a number the application does not have,
++        // which WorkflowStageAccessPolicy refuses (WorkflowStageRequiredPolicy).
++        return (int) ($args[1] ?? 0);
+     }
+ 
+     /**
