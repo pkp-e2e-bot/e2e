@@ -148,18 +148,27 @@ Name" carries "* Required"; what each accepts and refuses is
 **Every page**
 
 5. **The page frame.** Every page Eidos draws, apart from the panels of
-   Rule 47, has a header, the page's content and a footer. A row of skip
-   links, shown when the keyboard reaches them, comes first: "Skip to main
-   content", "Skip to main navigation menu", "Skip to login and user
-   account menu" and "Skip to site footer". On an article's page the
-   first press of Tab lands on an invisible stop with no name, and the
-   skip links come with the second ⚠ [A54](#a54). The browser's tab
-   reads the page's title, " | " and the journal's name. The home page's
-   reads "{journal} | {journal}" when it is opened at the journal's own
-   address, and the journal's name alone when it is reached through the
-   header's logo or "Home" ⚠ [A53](#a53). A title holding "&" or "<"
+   Rule 47 and the galley viewers of Rule 38, has a header, the page's
+   content and a footer. A row of skip links, shown when the keyboard
+   reaches them, comes first: "Skip to main content", "Skip to main
+   navigation menu", "Skip to login and user account menu" and "Skip to
+   site footer". On an article's page the first press of Tab lands on an
+   invisible stop with no name, and the skip links come with the second
+   ⚠ [A54](#a54). The browser's tab reads the page's title, " | " and
+   the journal's name. The home page's reads "{journal} | {journal}"
+   when it is opened at the journal's own address, and the journal's
+   name alone when it is reached through the header's logo or "Home"
+   ⚠ [A53](#a53). A title holding "&" or "<"
    shows that character as its code in the tab (`&amp;`, `&lt;`), and an
    announcement's heading does too ⚠ [A13](#a13). <sup>w</sup>
+   - 5a. **The description for search engines.** An issue's page gives
+     search engines and link previews the issue's description, the home
+     page the "Journal Summary", where one is set, and a category's page
+     the category's description. Each holds the text's formatting tags
+     as text (`<p>…</p>`, `<strong>`), and on an issue's page and the
+     home page an apostrophe reads `&#039;` ⚠ [A67](#a67). An issue
+     with no description gives none. The Default Theme gives the issue
+     page and the home page no such description. <sup>w</sup>
 6. **The header's layouts.** From 1200 px wide the header follows
    "Header" (in a narrower window, Rule 9): <sup>e</sup>
    - "Default": the logo, or the journal's name where no logo is set, at
@@ -290,10 +299,11 @@ Name" carries "* Required"; what each accepts and refuses is
     name, with no "View All Issues" link under it ⚠ [A19](#a19); the
     "Issue Table of Contents" choice applies to it too.
     The second shows the issue's cover, or a drawn placeholder where it
-    has none, its "Vol. {n} No. {n}", year and title, its description as
-    plain text cut to a few lines with a fade at the bottom, and the
-    buttons "View Latest Issue" and "View All Issues". A one-line
-    description sits inside the fade and is hard to read ⚠ [A17](#a17).
+    has none, its "Vol. {n} No. {n}", year and title, its description,
+    where it has one, as plain text cut to a few lines with a fade at the
+    bottom, and the buttons "View Latest Issue" and "View All Issues". A
+    one-line description sits inside the fade and is hard to read
+    ⚠ [A17](#a17).
     Both show nothing on a journal with no published issue.
     <sup>i</sup>
 18. **"Latest Publications" and "Latest Publications by Category".** The
@@ -348,8 +358,9 @@ Name" carries "* Required"; what each accepts and refuses is
     "PDF", which a screen reader announces with the issue's name ("PDF of
     Vol. 1 No. 2 (2025)"), then "Published: {date}", its description cut
     after about ten lines with "Read More" (a shorter one shows whole,
-    with no "Read More"), then the articles grouped
-    under their sections' names, each article with its title and authors.
+    with no "Read More"; an issue with no description shows neither),
+    then the articles grouped under their sections' names, each article
+    with its title and authors.
     The issue page shows no "DOI" line for an issue that has one
     ⚠ [A20](#a20). <sup>j</sup>
 23. **The articles in a listing.** In an issue's table of contents, on the
@@ -564,9 +575,8 @@ Name" carries "* Required"; what each accepts and refuses is
     any; "Showing {start}-{end} of {total} articles in this category." over
     the list, with page links when there are more. A category with
     nothing published reads "Nothing has been published in this category
-    yet." with "Browse the full archive". The page's description for
-    search engines and link previews carries the category description's
-    formatting tags as text (`<p>…</p>`) ⚠ [A67](#a67). Which
+    yet." with "Browse the full archive". What the page gives search
+    engines is Rule 5a's [A67](#a67). Which
     articles a category lists is [Categories](U16-categories.md)'s.
     <sup>o</sup>
 41. **Announcements.** "Announcements" heads the list, with the
@@ -1549,6 +1559,12 @@ account. The footnote holds the accounts, passwords and tooling recipe.
 
 Left out of the scenarios above, by reason:
 
+- **Planned**:
+  - an issue with no description: no description and no "Read More" on
+    its page or in either current-issue block (Rules 17, 22)
+    [incidental 2026-12-08]
+  - a PDF galley's viewer page: its own bar and the file, with no site
+    header, skip links or footer (Rules 5, 38) [incidental 2026-12-08]
 - **Rarely met**:
   - menus placed in the "homepage" and "policy" areas, shown in the
     "About the Journal with Homepage Menu" block and the footer
@@ -1604,7 +1620,8 @@ Left out of the scenarios above, by reason:
     37)
   - A66 (an earlier version's "PDF" or "HTML" pressed on its page; Rule
     38; scenario 6 passes the page)
-  - A67 (a category's description for search engines; Rule 40)
+  - A67 (the description an issue's page, the home page and a
+    category's page give search engines; Rules 5a, 40)
   - A71 (Login and "Reset Password" with the spam check on; Settings
     bullet 23; Rule 51)
   - A72 ("Reset Password" on a journal closed to registration; Rule 49)
@@ -1693,7 +1710,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A64](#a64) | "Cite this peer review" leads to "404 Not Found" | 🐞 | user-visible | — |
 | [A65](#a65) | On an "Author's Original" article the "Comments" tab never appears | 🐞 | user-visible · crash: script | — |
 | [A66](#a66) | An earlier version's "PDF" and "HTML" open the current version's article page | 🐞 | user-visible | — |
-| [A67](#a67) | A category page's description for search engines carries formatting tags | 🐞 | minor | — |
+| [A67](#a67) | A page's description for search engines shows formatting tags and `&#039;` | 🐞 | minor | — |
 | [A68](#a68) | Signed in, the "Submissions" box offers "Login" to make a submission | 🐞 | minor | — |
 | [A69](#a69) | Signed out, the "Submissions" box's "Register" leads to "404 Not Found" | 🐞 | user-visible | — |
 | [A71](#a71) | With the spam check on, nobody can sign in or reset a password | 🐞 | user-visible | — |
@@ -2306,11 +2323,16 @@ from that page.
 Since: 2026-12-01 (new) · Basis: probe. <sup>f-a66</sup>
 
 <a id="a67"></a>
-**A67 — A category page's description for search engines carries formatting tags** · 🐞 · minor.
-The description a category's page gives search engines and link
-previews holds the category description's formatting tags as text
-(`<p>…</p>`), so a search result or a shared link shows them. The
-announcements page's description is plain text.
+**A67 — A page's description for search engines shows formatting tags and `&#039;`** · 🐞 · minor.
+The description an issue's page, the home page and a category's page
+give search engines and link previews holds the text's formatting tags
+as text (`<p>…</p>`, `<strong>`), so a search result or a shared link
+shows them. On an issue's page and the home page an apostrophe also
+reads `&#039;`: an issue whose description opens "The editors' choice
+of this issue.", with "choice" in bold, gives
+`<p>The editors&#039; <strong>choice</strong> of this issue. …`. The
+announcements page's description is plain text, and the Default Theme
+gives the issue page and the home page none.
 Since: 2026-12-01 (new) · Basis: probe. <sup>f-a67</sup>
 
 <a id="a68"></a>
@@ -2745,7 +2767,10 @@ issues, the list holding the slides "1 / 2" and "2 / 2" and no
 2026-12-03 (two runs; Rule 20) at 1280 px with eleven issues: ten
 slides, newest first, a little over five covers in view, "Next slide"
 at the row's right, no "Previous slide" or dots on screen, and "Next
-slide" pressed moving the row.
+slide" pressed moving the row. Live-probed 2026-12-08 (two runs; Rule
+17): for a current issue with no description "Current Issue (Summary)"
+draws no description, and the table of contents block neither a
+description nor "Read More" (note j).
 
 <a id="fn-j"></a>
 **j — issues.** OJS `IssueHandler` with Eidos
@@ -2786,7 +2811,21 @@ screen reader, no "Full Issue PDF" on the page. Live-probed
 2026-12-08 (two runs): the home page's issue block logs "Undefined
 variable $pubIdPlugins" and "foreach() argument must be of type
 array|object, null given"; the issue page (seven articles, no galley
-links) logs neither.
+links) logs neither. Live-probed 2026-12-08 (two runs; Rules 17, 22):
+an issue with no description shows no description and no "Read More"
+on its page, at "Current" and in the home page's table of contents
+block, in the accessibility tree too; the markup keeps an empty
+`div.issue-toc-description` with a hidden `button.reveal-link`
+(0 × 0). The issue page logs nothing beyond "$labelledBy" per galley
+link. On a journal with no published issue the home page logs
+"Undefined variable $issue" from both current-issue blocks
+(`homepage-blocks/issue-summary.blade`, `issue-toc.blade`), and "No
+Current Issue" logs "$issue" (`frontend/pages/issue.blade`),
+"$description" twice, "$pageId" and "$subtitle"
+(`components/layout/basic.blade`, whose "$subtitle" "About the Journal"
+and an announcement's page log too); "All Issues" logs "$description"
+(`components/layout/index.blade`); each page answers 200 with nothing
+wrong on screen.
 
 <a id="fn-k"></a>
 **k — the article page.** OJS `ArticleHandler::view()` with Eidos
@@ -2913,7 +2952,10 @@ links read `article/view/{id}/{galleyId}`, without the Default Theme's
 with "Create New Version" and published; each galley's bar (the back
 arrow, read "Back to {title}", opening the article; the title; "Download"
 for the PDF alone, downloading the file), then the file; the notices as
-Rule 38 gives them.
+Rule 38 gives them. Live-probed 2026-12-08 (two runs): a PDF galley's
+viewer page logs "Undefined variable $description" and "$head"
+(`components/layout/galley.blade`), answering 200 with nothing wrong on
+screen.
 
 <a id="fn-o"></a>
 **o — search and categories.** lib/pkp `SearchHandler` and
@@ -3254,7 +3296,27 @@ pages pass `title="{{ … }}"` (escaped once) and the layouts print
 5): header, content and footer on the home, article, About,
 announcement, announcements and issue pages; the four skip links in
 order from the first Tab on all but the article page; inner pages titled
-"About the Journal | {journal}".
+"About the Journal | {journal}". Live-probed 2026-12-08 (two runs; Rule
+5): header, `main` and footer, and the four skip links from the first
+Tab, on the home page (at the journal's address and at `…/index`), an
+issue, "About the Journal", an announcement, "Announcements", "All
+Issues" and "No Current Issue"; a PDF galley's viewer page
+(`components/layout/galley.blade`) shows its bar ("Back to {title}",
+"Download"), the notice and the file in an `iframe`, with no site
+header, skip links or footer. The description for search engines (Rule
+5a): `frontend/pages/issue.blade`, `indexJournal.blade` and
+`catalogCategory.blade` pass the stored description escaped (`{{ }}`)
+as `description`, and the layouts print
+`ViewHelper::html2text($description)` in
+`<meta name="description">`, escaped again; `html2text()` decodes with
+`ENT_COMPAT`, so the tags come back and `&#039;` stays. Live-probed
+2026-12-08 (two runs; Rule 5a): an issue's page gives
+`<p>The editors&#039; <strong>choice</strong> for spring &amp; "notes" from the field.</p>`
+(sent as `&lt;p&gt;The editors&amp;#039; …`), and a one-line
+description `<p>A one-line description of the issue.</p>`; the home
+page gives the "Journal Summary" the same way, and nothing on a journal
+with none; an issue with no description gives none; the Default Theme's
+issue page and home page carry no `<meta name="description">`.
 
 <a id="fn-x"></a>
 **x — screen readers.** `indexJournal.blade` uses a
@@ -3360,7 +3422,11 @@ main region on each page.
 <a id="fn-f-a13"></a>
 **f-a13** — Note w. Live-probed 2026-12-03 (two runs): both titles
 stored as typed; the article's tab and the announcement's tab and heading
-as the entry quotes them.
+as the entry quotes them. Live-probed 2026-12-08 (two runs): the same
+for an article titled "I08J Networks & species" and the announcement
+"News & Events <2026>"; an issue titled "Tides & <Reefs>" reads
+`Vol. 1 No. 1 (2025): Tides &amp; &lt;Reefs&gt; | {journal}` in the
+tab, its heading as typed.
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note d: `HOMEPAGE_BLOCKS_DEFAULT` lacks `highlights`; the
@@ -3741,7 +3807,11 @@ the same page carry the version and open the viewer.
 **f-a67** — Note o. Live-probed 2026-12-03 (two runs): a category whose
 description was stored as one paragraph has
 `<meta name="description" content="<p>…</p>">`, tags included; the
-announcements page's description is plain text.
+announcements page's description is plain text. Note w. Live-probed
+2026-12-08 (two runs): an issue's page and the home page give their
+descriptions with the tags and `&#039;` for an apostrophe, as note w
+quotes them; none for an issue with no description; none on either
+page under the Default Theme.
 
 <a id="fn-f-a68"></a>
 **f-a68** — Note q. Live-probed 2026-12-03 (two runs): as a Reader, an
