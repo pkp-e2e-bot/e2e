@@ -1,0 +1,13 @@
+--- a/lib/pkp/includes/functions.php
++++ b/lib/pkp/includes/functions.php
+@@ -52,7 +52,9 @@
+  */
+ function cleanFileVar($var)
+ {
+-    return preg_replace('/[^\w\-]/u', '', $var);
++    // A value that is not valid UTF-8 makes the /u pattern fail with null (PREG_BAD_UTF8_ERROR):
++    // remove what is not allowed byte by byte instead, so the result is always a string
++    return preg_replace('/[^\w\-]/u', '', $var) ?? preg_replace('/[^\w\-]/', '', $var);
+ }
+ 
+ /**
