@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11765` for `pkp/pkp-lib#857` · [52d3a0f8e7](https://github.com/pkp/pkp-lib/commit/52d3a0f8e70659ff8a1507068866a6abdeb8ec90) · 2025-11-20 · jyhein (jyhein)
-- **Upstream** none found (2026-10-01)
+- **Upstream** pkp/pkp-lib#12152 (open), a to-do list for contributor roles that names this fault among its items (found 2026-12-08 by the pkp-lib triage)
 - **Tracked in** spec U63 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a8) (the contributor-role line)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
