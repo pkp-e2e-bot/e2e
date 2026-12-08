@@ -2359,7 +2359,7 @@ refusal hit submissions holding no French text (by the code, one that
 holds French text saves; the dataset has none). On OJS, as the Section
 Editor, an add that got an Organization Name typed under "Organization
 or group" before switching back to "Person" saved.
-Issue report: [pkp-e2e#751](https://github.com/pkp/e2e/issues/751) ([docs/issues/U41-A20-add-contributor-refused-hidden-fields.md](../../../../docs/issues/U41-A20-add-contributor-refused-hidden-fields.md)).
+Issue report: [pkp-e2e#751](https://github.com/pkp/e2e/issues/751), closed 2026-12-08 when the fix (`pkp/pkp-lib#13879`) showed on `main`; `ore` has no port of it yet.
 
 <a id="fn-f-a21"></a>
 **f-a21 — A21 evidence.** Live-probed 2026-09-29 (OJS, OMP, OPS; two

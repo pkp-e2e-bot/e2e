@@ -74,7 +74,7 @@ Steps (OJS's values; the table gives the others):
    as step 1 read them. The roles alone give the 500; the affiliations
    are there so that a fixed edit keeps them, since an edit without them
    removes them
-   ([U41-A30](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
+   ([pkp-e2e#1042](https://github.com/pkp/e2e/issues/1042), fixed by `pkp/pkp-lib#13879`).
 
    ```
    curl -X PUT -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \

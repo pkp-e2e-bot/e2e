@@ -202,9 +202,9 @@ Reach:
   CRediT roles, and a new version copies the stored ones.
 - Neighbouring faults with fixes of their own: an edit that leaves out
   `contributorType` empties the contributor
-  ([U41-A31](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)),
+  ([pkp-e2e#1043](https://github.com/pkp/e2e/issues/1043), fixed by `pkp/pkp-lib#13879`),
   and one that leaves out the affiliations removes them
-  ([U41-A30](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A30-api-contributor-edit-drops-affiliations.md)).
+  ([pkp-e2e#1042](https://github.com/pkp/e2e/issues/1042), fixed by `pkp/pkp-lib#13879`).
 - An unknown CRediT role (`creditRoles.*.role`) is not part of this
   fault: `addCreditRoles()` skips an identifier it does not know and
   saves the rest, with no error. The fix leaves that as it is; refusing
@@ -258,8 +258,8 @@ alone when the type is not one it knows, so the affiliations do not
 depend on `validate()` running before `setAffiliations()`; a one-line
 guard worth adding with the rule, not a fix on its own, since the
 write would still fail. The fix proposed for
-[U41-A31](https://github.com/pkp/e2e/blob/main/docs/issues/U41-A31-api-contributor-edit-without-type-empties-contributor.md)
-(the stored type when a request sends none) touches other lines and a
+[pkp-e2e#1043](https://github.com/pkp/e2e/issues/1043)
+(the stored type when a request sends none; merged as `pkp/pkp-lib#13879`) touches other lines and a
 different case, so the two diffs do not collide.
 
 **Alternatives**:
