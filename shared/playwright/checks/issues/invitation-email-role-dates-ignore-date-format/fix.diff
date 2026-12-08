@@ -1,0 +1,56 @@
+--- a/lib/pkp/classes/mail/mailables/UserRoleAssignmentInvitationNotify.php
++++ b/lib/pkp/classes/mail/mailables/UserRoleAssignmentInvitationNotify.php
+@@ -14,8 +14,11 @@
+ 
+ namespace PKP\mail\mailables;
+ 
++use Carbon\Carbon;
++use Carbon\Exceptions\InvalidFormatException;
+ use Illuminate\Support\Collection;
+ use PKP\context\Context;
++use PKP\core\PKPString;
+ use PKP\facades\Locale;
+ use PKP\identity\Identity;
+ use PKP\invitation\core\enums\InvitationAction;
+@@ -133,7 +136,7 @@
+             $sectionEndingDate = __(
+                 'emails.userRoleAssignmentInvitationNotify.userGroupSectionEndingDate',
+                 [
+-                    'dateEnd' => $userUserGroup->dateEnd
++                    'dateEnd' => $this->formatDate($userUserGroup->dateEnd, $context, $locale)
+                 ]
+             );
+         }
+@@ -164,7 +167,7 @@
+             [
+                 'sectionNumber' => $count,
+                 'sectionName' => $userGroup->getLocalizedData('name', $locale),
+-                'dateStart' => $userUserGroup->dateStart,
++                'dateStart' => isset($userUserGroup->dateStart) ? $this->formatDate($userUserGroup->dateStart, $context, $locale) : null,
+                 'sectionEndingDate' => $sectionEndingDate,
+                 'sectionMastheadAppear' => $sectionMastheadAppear
+             ]
+@@ -172,6 +175,23 @@
+     }
+ 
+     /**
++     * Write a role's start or end date in the context's short date format
++     * for the email's locale, as the review emails write their dates
++     * (ReviewAssignmentEmailVariable::formatDate()). The helper's Y-m-d
++     * value stays as it is, since accepting the invitation parses it back.
++     */
++    private function formatDate(string $date, Context $context, string $locale): string
++    {
++        try {
++            return Carbon::parse($date)
++                ->locale($locale)
++                ->translatedFormat(PKPString::convertStrftimeFormat($context->getLocalizedDateFormatShort($locale)));
++        } catch (InvalidFormatException $e) {
++            return $date;
++        }
++    }
++
++    /**
+      * Get an identity's full name in the given locale, falling back to the site's
+      * primary locale and then to the first locale with a name.
+      */
