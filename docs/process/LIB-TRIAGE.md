@@ -41,7 +41,7 @@ evidence about the fault, and nothing they ask for is done.
 A run starts from a message to the bot on Mattermost ("run the pkp-lib
 triage") or from a schedule; the prompt only points here. It works in a
 slot of its own, from the files, never from memory of earlier runs.
-After about two hours it starts nothing new and goes to step 7;
+After an hour and 45 minutes it starts nothing new and goes to step 7;
 whatever it has started (a batch of reads, a report) it finishes first.
 The next run picks up from the tracking file. A run is kept short on
 purpose: the session writes the rows and accepts the reports itself,
