@@ -1,0 +1,85 @@
+diff -ru a/lib/pkp/classes/submissionFile/Repository.php b/lib/pkp/classes/submissionFile/Repository.php
+--- a/lib/pkp/classes/submissionFile/Repository.php	2026-12-08 22:10:20.253493430 +0000
++++ b/lib/pkp/classes/submissionFile/Repository.php	2026-12-08 22:10:32.721738124 +0000
+@@ -316,11 +316,33 @@
+      */
+     protected function handleRevisionUploaded(SubmissionFile $submissionFile, ?Submission $submission): void
+     {
++        $authorUserIds = $this->refreshReviewRoundRevisionState($submissionFile);
++        if ($authorUserIds === null) {
++            return;
++        }
++
++        // Notify editors if the file is uploaded by an author
++        if (in_array($submissionFile->getData('uploaderUserId'), $authorUserIds)) {
++            if (!$submission) {
++                throw new Exception('Submission file added to submission that does not exist.');
++            }
++
++            $this->notifyEditorsRevisionsUploaded($submissionFile);
++        }
++    }
++
++    /**
++     * Recompute the review round status and the authors' pending-revisions notifications for a
++     * file in a review round's revisions. Returns the round's author user ids, or null when the
++     * file is not a review revision.
++     */
++    public function refreshReviewRoundRevisionState(SubmissionFile $submissionFile): ?array
++    {
+         if (!in_array($submissionFile->getData('fileStage'), [
+             SubmissionFile::SUBMISSION_FILE_REVIEW_REVISION,
+             SubmissionFile::SUBMISSION_FILE_INTERNAL_REVIEW_REVISION,
+         ])) {
+-            return;
++            return null;
+         }
+ 
+         $reviewRoundDao = DAORegistry::getDAO('ReviewRoundDAO'); /** @var ReviewRoundDAO $reviewRoundDao */
+@@ -349,14 +371,7 @@
+             $submissionFile->getData('submissionId')
+         );
+ 
+-        // Notify editors if the file is uploaded by an author
+-        if (in_array($submissionFile->getData('uploaderUserId'), $authorUserIds)) {
+-            if (!$submission) {
+-                throw new Exception('Submission file added to submission that does not exist.');
+-            }
+-
+-            $this->notifyEditorsRevisionsUploaded($submissionFile);
+-        }
++        return $authorUserIds;
+     }
+ 
+     /** @copydoc DAO::update() */
+diff -ru a/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php b/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php
+--- a/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php	2026-12-08 22:10:20.289493763 +0000
++++ b/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php	2026-12-08 22:10:32.721620667 +0000
+@@ -141,6 +141,16 @@
+                 ],
+                 log: false
+             );
++
++            // The restore is not a new revision: keep the file's last change date, so the review
++            // round does not count it as revisions uploaded since the decision, and recompute the
++            // round the cancelled upload had already moved.
++            $restoredFile = Repo::submissionFile()->get($submissionFile->getId());
++            if (!empty($originalFile['updatedAt'])) {
++                $restoredFile->setData('updatedAt', $originalFile['updatedAt']);
++                Repo::submissionFile()->dao->update($restoredFile);
++            }
++            Repo::submissionFile()->refreshReviewRoundRevisionState($restoredFile);
+         }
+ 
+         // The cancelled upload should never became part of the file's history
+diff -ru a/lib/pkp/controllers/wizard/fileUpload/FileUploadWizardHandler.php b/lib/pkp/controllers/wizard/fileUpload/FileUploadWizardHandler.php
+--- a/lib/pkp/controllers/wizard/fileUpload/FileUploadWizardHandler.php	2026-12-08 22:10:20.323494077 +0000
++++ b/lib/pkp/controllers/wizard/fileUpload/FileUploadWizardHandler.php	2026-12-08 22:10:32.721560756 +0000
+@@ -451,6 +451,7 @@
+                     'fileId' => (int) $originalFile->getData('fileId'),
+                     'name' => $originalFile->getData('name'),
+                     'uploaderUserId' => (int) $originalFile->getData('uploaderUserId'),
++                    'updatedAt' => $originalFile->getData('updatedAt'),
+                 ]
+             );
+         }
