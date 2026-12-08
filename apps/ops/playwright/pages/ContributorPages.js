@@ -445,15 +445,21 @@ exports.ContributorsScreen = class ContributorsScreen {
      * @param {import('@playwright/test').Locator} panel from formDialog()
      */
     async saveForm(panel) {
+        // The answer is matched whatever its status and a failed one fails
+        // here with its status and body: a server failure (a database
+        // deadlock beside another worker's write, a 500) reads as what the
+        // server said, not as a 30 s wait for an OK that never comes
+        // (.reports/flake-1208/omp-u41s6/diagnosis.md).
         const saved = this.page.waitForResponse(
-            (r) =>
-                r.url().includes('/contributors') &&
-                r.request().method() === 'POST' &&
-                r.ok(),
+            (r) => r.url().includes('/contributors') && r.request().method() === 'POST',
             {timeout: 30_000}
         );
         await panel.getByRole('button', {name: 'Save', exact: true}).click();
-        await saved;
+        const response = await saved;
+        if (!response.ok()) {
+            const body = await response.text().catch(() => '');
+            throw new Error(`The contributor save answered ${response.status()}: ${body.slice(0, 600)}`);
+        }
         await expect(panel).toHaveCount(0, {timeout: 30_000});
     }
 

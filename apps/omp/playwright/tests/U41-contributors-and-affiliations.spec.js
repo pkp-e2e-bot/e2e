@@ -204,7 +204,12 @@ async function pinOrder(page, screen, firstName) {
     // ordering, redoes the move, saves with a freshly armed response wait,
     // and passes only when the screen — re-rendered from the response —
     // shows the pinned order. Repeated saveOrder POSTs are harmless
-    // (idempotent full-order persist).
+    // (idempotent full-order persist). A saveOrder the server fails (a
+    // 500: a database deadlock beside another worker's write) is no part
+    // of that race: its "Error" window covers the list, so no later
+    // attempt finds "Order"; it ends the retry and fails with the answer
+    // (.reports/flake-1208/omp-u41s6/diagnosis.md).
+    let refused = null;
     await expect(async () => {
         if (!(await screen.saveOrderButton().isVisible())) {
             await screen.orderButton().click({timeout: 2_000});
@@ -218,19 +223,26 @@ async function pinOrder(page, screen, firstName) {
         const saved = page.waitForResponse(
             (r) =>
                 r.url().includes('/contributors/saveOrder') &&
-                r.request().method() === 'POST' &&
-                r.ok(),
+                r.request().method() === 'POST',
             {timeout: 35_000}
         );
         saved.catch(() => {}); // consumed by the await below
         await screen.saveOrderButton().click({timeout: 2_000});
-        await saved;
+        const response = await saved;
+        if (!response.ok()) {
+            const body = await response.text().catch(() => '');
+            refused = `"Save Order" answered ${response.status()}: ${body.slice(0, 600)}`;
+            return;
+        }
         // The success handler re-renders the rows from the response —
         // this verifies the PERSISTED order, not the client echo.
         await expect(screen.rows().first()).toContainText(firstName, {
             timeout: 5_000,
         });
     }).toPass({intervals: [1_000, 2_000], timeout: 120_000});
+    if (refused !== null) {
+        throw new Error(refused);
+    }
 }
 
 /**

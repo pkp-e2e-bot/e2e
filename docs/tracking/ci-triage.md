@@ -1223,6 +1223,22 @@ trips.
   condition tripped** (2026-12-04, upstream session): a diagnosis is
   owed to the housekeeping session, reading both error contexts for
   what the panel shows and whether the POST left the browser.
+  **Diagnosed 2026-12-08** (housekeeping, slot s2;
+  `.reports/flake-1208/omp-u41s6/diagnosis.md` there): both POSTs left the
+  browser and answered 500. Red 1's `saveOrder` was MariaDB's 1213 deadlock
+  on `delete from credit_contributor_roles … not in (…)` (the "Error" dialog
+  then hid the list, so "Order" was never found); red 2's error text was
+  lost (no app log in the artifacts). A deadlock between S6's contributor
+  write and another worker's, the partner not identified (U41 S3's
+  contributor delete 175 ms earlier the one candidate; no scenario build
+  writes CRediT rows); 0 of 23 local S6 runs red on the `mariadb` line under
+  four levers. Not fixed: the save waits (`savePanel()` in OJS and OMP, OPS's
+  `saveForm()`, S6's `pinOrder()`) now match the request whatever its status
+  and fail at once with the status and body, so the next red names the
+  answer; the OPS U41 S7 entry above is very likely the same class.
+  **Watch condition**: the next red's message; a deadlock there wants the
+  database's deadlock report (proposed: CI uploading `logs/app-*.log` and,
+  on the MySQL/MariaDB legs, `innodb_print_all_deadlocks`).
 
 - **OMP U53 S6's Site Administrator row reads "Production editor"** (OMP,
   once, pkp-e2e branch `rev-2026-11-19` run

@@ -480,19 +480,25 @@ exports.ContributorsScreen = class ContributorsScreen {
     }
 
     /**
-     * Press the panel's Save, bounded by the contributors API answering OK
-     * (add and edit both travel as POST), and wait for the panel to close.
+     * Press the panel's Save, bounded by the contributors API's answer (add
+     * and edit both travel as POST), which must be OK, and wait for the
+     * panel to close. The answer is matched whatever its status and a
+     * failed one fails here with its status and body: a server failure
+     * (a database deadlock beside another worker's write, a 500) reads as
+     * what the server said, not as a 30 s wait for an OK that never comes
+     * (.reports/flake-1208/omp-u41s6/diagnosis.md).
      */
     async savePanel(dialog) {
         const saved = this.page.waitForResponse(
-            (r) =>
-                r.url().includes('/contributors') &&
-                r.request().method() === 'POST' &&
-                r.ok(),
+            (r) => r.url().includes('/contributors') && r.request().method() === 'POST',
             {timeout: 30_000}
         );
         await dialog.getByRole('button', {name: 'Save', exact: true}).click();
-        await saved;
+        const response = await saved;
+        if (!response.ok()) {
+            const body = await response.text().catch(() => '');
+            throw new Error(`The contributor save answered ${response.status()}: ${body.slice(0, 600)}`);
+        }
         await expect(dialog).toHaveCount(0, {timeout: 30_000});
     }
 
