@@ -1,0 +1,95 @@
+--- a/dbscripts/xml/upgrade.xml
++++ b/dbscripts/xml/upgrade.xml
+@@ -21,7 +21,6 @@
+ 
+ 	<!-- Install default NavigationMenus -->
+ 	<code function="installDefaultNavigationMenus" />
+-	<code function="migrateStaticPagesToNavigationMenuItems" />
+ 
+ 	<upgrade minversion="3.3.0.16" maxversion="3.4.0.7">
+ 		<migration class="PKP\migration\upgrade\v3_4_0\I10249_FixProfileImageDataLoss" />
+--- a/classes/install/Upgrade.php
++++ b/classes/install/Upgrade.php
+@@ -18,10 +18,7 @@
+ 
+ use APP\core\Application;
+ use APP\template\TemplateManager;
+-use Illuminate\Support\Facades\Schema;
+-use PKP\db\DAORegistry;
+ use PKP\install\Installer;
+-use PKP\navigationMenu\NavigationMenuItemDAO;
+ use PKP\submissionFile\SubmissionFile;
+ 
+ class Upgrade extends Installer
+@@ -72,36 +69,6 @@
+         return true;
+     }
+ 
+-    /**
+-     * If StaticPages table exists we should port the data as NMIs
+-     *
+-     * @return bool
+-     */
+-    public function migrateStaticPagesToNavigationMenuItems()
+-    {
+-        if (Schema::hasTable('static_pages')) {
+-            $contextDao = Application::getContextDAO();
+-            $navigationMenuItemDao = DAORegistry::getDAO('NavigationMenuItemDAO'); /** @var NavigationMenuItemDAO $navigationMenuItemDao */
+-
+-            $staticPagesDao = new \APP\plugins\generic\staticPages\classes\StaticPagesDAO();
+-
+-            $contexts = $contextDao->getAll();
+-            while ($context = $contexts->next()) {
+-                $contextStaticPages = $staticPagesDao->getByContextId($context->getId())->toAssociativeArray();
+-                foreach ($contextStaticPages as $staticPage) {
+-                    $retNMIId = $navigationMenuItemDao->portStaticPage($staticPage);
+-                    if ($retNMIId) {
+-                        $staticPagesDao->deleteById($staticPage->getId());
+-                    } else {
+-                        error_log('WARNING: The StaticPage "' . $staticPage->getLocalizedTitle() . '" uses a path (' . $staticPage->getPath() . ') that conflicts with an existing Custom Navigation Menu Item path. Skipping this StaticPage.');
+-                    }
+-                }
+-            }
+-        }
+-
+-        return true;
+-    }
+-
+     /**
+      * Get the directory of a file based on its file stage
+      *
+--- a/lib/pkp/classes/navigationMenu/NavigationMenuItemDAO.php
++++ b/lib/pkp/classes/navigationMenu/NavigationMenuItemDAO.php
+@@ -436,32 +436,4 @@
+             }
+         }
+     }
+-
+-    /**
+-     * Port static page as a Custom NMI
+-     */
+-    public function portStaticPage(\APP\plugins\generic\staticPages\classes\StaticPage $staticPage): ?int
+-    {
+-        $path = $staticPage->getPath();
+-        $contextId = $staticPage->getContextId();
+-
+-        $existingNMIWithPath = $this->getByPath($contextId, $path);
+-
+-        $retNavigationMenuItemId = null;
+-
+-        if (!isset($existingNMIWithPath)) {
+-            $navigationMenuItem = $this->newDataObject();
+-
+-            $navigationMenuItem->setPath($path);
+-            $navigationMenuItem->setContextId($contextId);
+-            $navigationMenuItem->setType(NavigationMenuItem::NMI_TYPE_CUSTOM);
+-
+-            $navigationMenuItem->setTitle($staticPage->getTitle(null), null);
+-            $navigationMenuItem->setContent($staticPage->getContent(null), null);
+-
+-            $retNavigationMenuItemId = $this->insertObject($navigationMenuItem);
+-        }
+-
+-        return $retNavigationMenuItemId;
+-    }
+ }
