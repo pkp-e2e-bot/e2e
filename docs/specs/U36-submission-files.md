@@ -1140,7 +1140,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A20](#a20) | Reviewer's "Review Files" list: "Search" keeps every file listed, whatever text is typed | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A21](#a21) | A file at the upload limit passes the size check, uploads, then fails on the server instead of being refused | 🐞 | medium · crash: server | issues (claude), 2026-10-02 — re-verified |
 | [A23](#a23) | Upload wizard: picking a second revision on step 1, then "Cancel", leaves the first pick as the file | 🐞 | medium | issues (claude), 2026-12-08 — re-verified |
-| [A24](#a24) | One file revised in two windows: the first window's "Cancel" does nothing, and the file keeps the upload cancelled there | 🐞 | minor | — |
+| [A24](#a24) | One file revised in two windows: one "Cancel" does nothing, and a cancelled upload stays as the file | 🐞 | medium | issues (claude), 2026-12-08 — re-verified |
 | [A25](#a25) | "Cancel upload" in the submission wizard, pressed once the file has been sent, keeps the file | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A26](#a26) | "Upload File" in the upload wizard cannot be reached with the keyboard, so no file can be chosen without a mouse | 🐞 | high | — |
 | [A27](#a27) | A refused "History" tab in a file's "More Information" shows a second alert that reads only "undefined" | 🐞 | low | issues (claude), 2026-10-15 — re-verified |
@@ -1528,21 +1528,23 @@ last upload.
 Since: 2026-09-27 · Basis: probe, 2026-12-08. <sup>[f-a23](#fn-a23)</sup>
 
 <a id="a24"></a>
-**A24 — One file revised in two windows: one "Cancel" does nothing, and a cancelled upload stays** · 🐞 · minor.
+**A24 — One file revised in two windows: one "Cancel" does nothing, and a cancelled upload stays as the file** · 🐞 · medium.
 The same person opens the upload wizard on the same file in two browser
-windows: the first uploads a revision, the second then uploads another
-revision of the same file. Each "Cancel" is expected to close its window
-and, once both are cancelled, leave the file as it was before either
-opened. Instead, "Cancel" in the first window does nothing and shows no
-message, and the window stays open, whichever window is cancelled first.
-Either way the list ends up showing the first window's revision, and
-the Activity Log & Notes window and the file's "History" both keep its
-line "A file revision "{file name}" was uploaded…", with a working
-"Download" behind its arrow. A regression: both cancels restored
-the original until the September 2026 change that made "Cancel" restore
-a renamed file too ([A1](#a1)).
-Since: 2026-09-27 · Basis: probe. <sup>[f-a24](#fn-a24)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1162 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+windows. Window A uploads a revision; window B then uploads another
+revision of the same file. They expect each "Cancel" to close its
+window and, once both are cancelled, the file to be as it was before
+either opened.
+
+Instead, window A's "Cancel" does nothing and shows no message, and
+window A stays open, in whichever order the two are cancelled. Either
+way the file ends up as window A's cancelled upload, under that
+person's name, and nothing says so. On a published galley that is the
+file readers download.
+
+When window B is cancelled first, this worked until the September 2026
+change that moved what "Cancel" restores from the browser to the
+server.
+Since: 2026-09-27 · Basis: probe, 2026-12-08. <sup>[f-a24](#fn-a24)</sup>
 
 <a id="a25"></a>
 **A25 — "Cancel upload" in the submission wizard, pressed once the file has been sent, keeps the file** · 🐞 · low.
