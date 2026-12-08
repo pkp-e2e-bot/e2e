@@ -7,8 +7,8 @@
  * absence scenario, in those trees).
  * Spec: docs/specs/U30-author-response-to-reviews.md
  *
- * Deliberately NOT covered (Findings register): A1, A2, A3, A6, A7, A8, A13,
- * A14, OMP1.
+ * Deliberately NOT covered (Findings register): A1, A2, A3, A6, A7, A8, A14,
+ * OMP1.
  *
  * Seeding: scenario endpoints only. publicknowledge and the 18 seeded users
  * are read-only; scenarios 1–4, 6 and 8 use scratch submissions on the seeded
@@ -690,6 +690,12 @@ test.describe('author response to reviews', () => {
             {subject: REQUEST_SUBJECT, body: 'Please respond to the reviews.', locale: 'en'}
         );
         expect(again.status, `a request while one stands answered ${again.status}`).toBe(409);
+
+        // A stale delete (Rule 11): a delete naming the response already
+        // deleted, as a second editor's unreloaded table sends it, is refused
+        // and leaves the new request standing; the card below is the proof.
+        const stale = await consoleRequest(managerPage, 'DELETE', responsePath);
+        expect(stale.status, `a delete of the deleted response answered ${stale.status}`).toBe(404);
 
         // The card is back, and the author answers again.
         await gotoReady(authorPage, () => authorWorkflow.gotoAuthor(submissionId));
