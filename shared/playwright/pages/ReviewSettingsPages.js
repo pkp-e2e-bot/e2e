@@ -50,6 +50,7 @@ const {expect} = require('@playwright/test');
 const {BasePage} = require('./BasePage.js');
 const {waitForJQueryIdle} = require('../support/legacy.js');
 const {motionEnded} = require('../support/motion.js');
+const {waitForEditorReady, editorIdOf} = require('../support/richtext.js');
 
 /** The side tabs, by on-screen name, and the panel id each writes. */
 const SIDE_TABS = {
@@ -82,7 +83,13 @@ exports.UNSAVED_QUESTION = UNSAVED_QUESTION;
 /** Select-all on the platform's key (TinyMCE ignores the other modifier). */
 const SELECT_ALL = process.platform === 'darwin' ? 'Meta+A' : 'Control+A';
 
-/** Replace a TinyMCE box's content by typing through the editor. */
+/**
+ * Replace a TinyMCE box's content by typing through the editor. The caller
+ * has waited for the editor's `initialized` first (`waitForEditorReady`,
+ * or the item window's `awaitItemWindowReady()`): keys typed before it are
+ * put back by the editor's init and never reach the form (patterns.md "UI
+ * realities", every TinyMCE box ready before the first key).
+ */
 async function typeRichText(page, body, text) {
     await body.click();
     await page.keyboard.press(SELECT_ALL);
@@ -275,12 +282,28 @@ class ReviewerGuidanceForm extends VueSettingsForm {
      * `internalReviewGuidelines`).
      */
     richBody(setting) {
-        // The first editor is the primary language's: a bilingual journal shows one per language.
-        return this.page.frameLocator(`iframe[id^="reviewerGuidance-${setting}-control"]`).first().locator('body');
+        return this.richFrame(setting).contentFrame().locator('body');
     }
 
-    /** Replace a rich-text box's content. */
+    /** A rich-text box's TinyMCE iframe (`{editor id}_ifr`) by its setting name. */
+    richFrame(setting) {
+        // The first editor is the primary language's: a bilingual journal shows one per language.
+        return this.page.locator(`iframe[id^="reviewerGuidance-${setting}-control"]`).first();
+    }
+
+    /**
+     * Replace a rich-text box's content, once its editor is initialized.
+     * The body is visible and takes keys while the editor still loads its
+     * stylesheets (about a dozen editors start with the Workflow Settings
+     * page, each fetching through the worker's single-threaded server);
+     * its init then puts the saved value back over what was typed and
+     * binds the form only after, so "Save" posted the box unchanged (U29
+     * S4's reviewer saw no guidance, `.reports/flake-1208/u29s4/diagnosis.md`).
+     */
     async typeInto(setting, text) {
+        const frame = this.richFrame(setting);
+        await expect(frame).toBeVisible({timeout: 30_000});
+        await waitForEditorReady(this.page, await editorIdOf(frame));
         await typeRichText(this.page, this.richBody(setting), text);
     }
 

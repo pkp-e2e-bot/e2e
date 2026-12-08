@@ -1414,7 +1414,7 @@ trips.
   `apps/omp/playwright/tests/U29-review-setup-and-review-forms.spec.js:450`), this time step 2:
   `#reviewStep2Form` read "This publisher has not set any reviewer guidelines." where the press's
   guidelines were expected. Both reads: the reviewer's wizard rendered without the guidance S4 set up
-  just before it (whether the settings save landed before the reviewer's page loaded is the first question).
+  just before it (whether the settings save landed before the reviewer's page loaded is the first question). **Diagnosed 2026-12-08** (housekeeping, `.reports/flake-1208/u29s4/`): a race in the shared page object. `ReviewerGuidanceForm.typeInto()` (`shared/playwright/pages/ReviewSettingsPages.js`) typed as soon as a guidance box's frame showed; when that box's TinyMCE editor was still initializing, its init put the empty value back and the save sent that box empty (OJS lost the second box typed, OMP the first; the save itself landed before the reviewer's page in both reds). Lever `PLAYWRIGHT_IFRAME_HOLD` on one box's editor frame, 8 s: red 20/20 before, 0/20 after. Fix: `typeInto()` waits for the editor (`waitForEditorReady`, patterns.md "UI realities") through a new `richFrame(setting)`; OJS and OMP U29 at `--repeat-each 5`, eight workers: S4 5/5 each (two S6 reds were Chromium page crashes with the VM out of memory, S6 green 5/5 alone), OJS U27 S21 green once. **Watch condition**: a U29 S4 red after the fix.
 
 - **OMP U03 S13's refused password save without its "Errors occurred processing this form" notice in 10 s** (OMP,
   solo project, once, pkp-e2e push run
