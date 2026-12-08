@@ -5697,6 +5697,8 @@ for every type but `default`. Neither `AssignDOIs`, `VersionDois` nor
 check either; only the new immediate paths require `default`, note
 q39). Live-probed 2026-09-26
 (q13, q14), all three apps and a journal's peer review.
+Upstream: `pkp/pkp-lib#12941` (open) reports the Crossref deposit refused
+for an issue's unfinished DOI under "None" (2026-12-08, the pkp-lib triage).
 Issue report: [pkp-e2e#213](https://github.com/pkp/e2e/issues/213) ([docs/issues/U45-A2-A9-unfinished-doi-assigned.md](../issues/U45-A2-A9-unfinished-doi-assigned.md)).
 
 <a id="fn-f-a3"></a>
