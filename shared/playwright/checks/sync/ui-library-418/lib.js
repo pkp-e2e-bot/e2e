@@ -104,4 +104,48 @@ async function setDisabled(page, app, username, email, disable) {
     return out;
 }
 
-module.exports = {T, flat, old, loc, sleep, user, assignments, openWorkflow, panel, discussion, setDisabled};
+/**
+ * Settings › Users & Roles: the user's row (found by typing `name` in the search box) › "Options" ›
+ * "Remove User" › "OK". Returns the menu's labels, the window's text and the request's status.
+ * (main and stable-3_5_0: the Vue "Current Users" list.)
+ */
+async function removeUser(page, app, name, email) {
+    const {UsersListPage, RemoveUserDialog} = require('../../../pages/UsersManagementPages.js');
+    const list = new UsersListPage(page, app.contextPath);
+    await list.goto();
+    await idle(page);
+    await list.search(name);
+    await idle(page);
+    const row = list.row(email).first();
+    await row.waitFor({timeout: T});
+    const out = {menu: await list.menuLabels(row)};
+    await list.chooseAction(row, 'Remove User');
+    const dlg = new RemoveUserDialog(page);
+    await dlg.expectOpen();
+    out.window = flat(await dlg.dialog.innerText(), 300);
+    const response = await dlg.ok();
+    out.status = response.status();
+    await idle(page);
+    await sleep(1000);
+    return out;
+}
+
+/** The user's roles in the context: [{userGroupId, dateEnd}] (read to show what "Remove User" stored). */
+function roles(app, username) {
+    const out = sql(app, `select uug.user_group_id, coalesce(to_char(uug.date_end, 'YYYY-MM-DD HH24:MI'), '-') from user_user_groups uug join users u on u.user_id = uug.user_id where u.username = '${username}' order by 1`);
+    return out ? out.split('\n').map((l) => { const [g, end] = l.split('|'); return {userGroupId: Number(g), dateEnd: end}; }) : [];
+}
+
+/** OJS `main`: the "Author Response" table's rows on the open Review stage (null when the stage has none). */
+async function authorResponseRows(page) {
+    const table = page.getByRole('table', {name: 'Author Response'});
+    if (!(await table.isVisible({timeout: 15_000}).catch(() => false))) return null;
+    for (let i = 0; i < 20; i++) {
+        const t = flat(await table.locator('tbody').innerText().catch(() => ''));
+        if (t && !/No Items/i.test(t)) break;
+        await sleep(500);
+    }
+    return table.locator('tbody tr').evaluateAll((trs) => trs.map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()));
+}
+
+module.exports = {T, flat, old, loc, sleep, user, assignments, openWorkflow, panel, discussion, setDisabled, removeUser, roles, authorResponseRows};

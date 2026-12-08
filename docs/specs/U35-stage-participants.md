@@ -1127,7 +1127,7 @@ entry notes otherwise; the team settles them on spec review.
 | [A15](#a15) | The Submission stage's "Assign Editor" message ends "This is an automated message from…" instead of the editor's signature | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A16](#a16) | A message sent with "Notify" is emailed to a participant who opted out of emails for new discussions | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A18](#a18) | After "Cancel" closes "Assign Participant", reloading or leaving the page raises the browser's leave-page box | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
-| [A19](#a19) | A participant whose account is disabled, or whose role ended, drops off the Participants panel while still assigned | 🐞 | medium | regression report (claude), 2026-12-03 |
+| [A19](#a19) | A disabled or removed participant drops off the workflow's Participants panel but stays assigned | 🐞 | medium | issues (claude), 2026-12-08 — re-verified |
 | [OJS1](#ojs1) | A journal's "Editor Assigned" email tells the editor to select "Send to Review"; the button reads "Send for Review" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OMP1](#omp1) | A press's Internal Review offers no "Assign Editor" message in "Assign Participant" and "Notify" | 🐞 | low | issues (claude), 2026-10-06 — re-verified |
 | [OPS2](#ops2) | On a preprint server, choosing the predefined message "Assign Editor" leaves "Message" unfilled | 🐞 | low · crash: server | issues (claude), 2026-10-06 — re-verified |
@@ -1369,18 +1369,22 @@ hold, and "OK" showed the window's form again before "Cancel" closed it.
 Basis: probe, 2026-10-21. <sup>[f-a18](#fn-a18)</sup>
 
 <a id="a19"></a>
-**A19 — A participant whose account is disabled, or whose role ended, drops off the Participants panel while still assigned** · 🐞 · medium.
-A manager disables an account in Settings › Users & Roles ("Disable
-User"), or unticks the person's role there. The person is still
-assigned to the submissions they worked on, and an editor opening one
-expects to see them on the "Participants" panel, with "Edit", "Notify"
-and "Remove", as 3.4 showed them. Instead the panel leaves them out on
-every stage. The editor has no row to end the assignment with, and
-"Assign" does not offer the person either. The discussions they are in
-still name them. Enabling the account again brings the row back, so
-the way round is to enable, "Remove", and disable again.
-Since: 3.5.0 (pkp/ui-library#418, pkp/pkp-lib#7495) · Basis: probe, 2026-12-03. <sup>[f-a19](#fn-a19)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1152 from a regression report the sync wrote before regressions went through "Issue reports": re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads (2026-12-04)
+**A19 — A disabled or removed participant drops off the workflow's Participants panel but stays assigned** · 🐞 · medium.
+A manager disables a participant's account (Settings › Users & Roles ›
+"Disable User"), or removes the person from the journal ("Remove
+User"). From then on the submission's "Participants" panel no longer
+lists that person, on any stage, although they are still assigned.
+
+The editor cannot see who is still assigned, and has no row to "Edit",
+"Notify" or "Remove", the only place where an assignment is ended. The
+discussions the person is in still name them, so the panel and the
+discussions disagree.
+
+Taking away a role hides the row only when it was the person's last
+role in the journal; with another role left, the row stays. People
+removed from a journal while it ran 3.4 drop off the same way after the
+upgrade.
+Since: 3.5.0 (pkp/ui-library#418, pkp/pkp-lib#7495) · Basis: probe, 2026-12-08. <sup>[f-a19](#fn-a19)</sup>
 
 ### OJS
 
