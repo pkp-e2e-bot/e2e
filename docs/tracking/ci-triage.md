@@ -1448,6 +1448,14 @@ trips.
   (2026-12-01, omp 2/3). Not diagnosed. **Watch condition**: a second
   sighting on CI; then a diagnostician (whether the press landed, or the
   wizard's last request was slow to answer).
+  Second sighting, OPS: pkp-e2e push run
+  [48071707158](https://github.com/pkp/e2e/actions/runs/48071707158)
+  (2026-12-08, `main` `417d4774`, ops 3/3, green on the retry), U21 S2:
+  `addGalleyFile()` (`apps/ops/playwright/pages/SubmissionWizardPages.js:397`,
+  from `U21-submission-wizard.spec.js:584`) waited 30 s for the
+  `fileUploadWizard` dialog to go after "Complete" and it stayed (63
+  polls). **Watch condition tripped** (upstream session, 2026-12-08): a
+  diagnosis owed to the housekeeping session.
 
 - **U29 S4's reviewer wizard without the guidance S4 set** (OJS step 1's "Competing Interests" block, OMP step 2's guidelines; first
   pkp-e2e push run
