@@ -1,0 +1,19 @@
+--- a/lib/pkp/classes/core/PKPContainer.php
++++ b/lib/pkp/classes/core/PKPContainer.php
+@@ -87,11 +87,15 @@
+             return new class () implements ExceptionHandler {
+                 public function shouldReport(Throwable $exception)
+                 {
+-                    return true;
++                    return !$exception instanceof \Illuminate\Validation\ValidationException;
+                 }
+ 
+                 public function report(Throwable $exception)
+                 {
++                    if (!$this->shouldReport($exception)) {
++                        return;
++                    }
++
+                     error_log($exception->__toString());
+                 }
+ 
