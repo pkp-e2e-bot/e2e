@@ -81,7 +81,7 @@ nothing typed into its own fields clears, so Save stays disabled
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
-| **Contributor Type** | Yes | Radio choice: **"Person"** (preselected), **"Organization or group"** or **"Anonymous"**. An Anonymous contributor has no name of its own and is shown everywhere as "Anonymous" (Rule 3). For it, only Email, Country, Contributor Roles, CRediT roles and Publication Lists remain; there are no name fields, ROR ID, Homepage URL, Bio Statement or Affiliations. Of those, only Contributor Roles is required, and on an install with pkp-lib#11972 (Fields "Email") only it is marked "* Required". Without it, Email and Country keep their "* Required" markers for an Anonymous contributor, yet a save with both empty goes through. Switching types leaves what you typed on screen. On save, the other type's entries are discarded, as the guidance warns. The exception is a typed ROR ID, which silently stays in the saved record ⚠ [A4](#a4). <sup>c</sup> |
+| **Contributor Type** | Yes | Radio choice: **"Person"** (preselected), **"Organization or group"** or **"Anonymous"**. An Anonymous contributor has no name of its own and is shown everywhere as "Anonymous" (Rule 3). For it, only Email, Country, Contributor Roles, CRediT roles and Publication Lists remain; there are no name fields, ROR ID, Homepage URL, Bio Statement or Affiliations. Of those, only Contributor Roles is required, and on an install with pkp-lib#11972 (Fields "Email") only it is marked "* Required". Without it, Email and Country keep their "* Required" markers for an Anonymous contributor, yet a save with both empty goes through. Switching types leaves what you typed on screen. On save, the other type's entries are discarded, as the guidance warns. The exception is a typed ROR ID, which silently stays in the saved record ⚠ [A4](#a4). After a refused save, choosing another type keeps "This field is required." under each flagged field the new type still shows, even one it does not require ("Anonymous": Email and Country; "Organization or group": Email), and Save stays disabled until each such field is typed into ⚠ [A34](#a34). <sup>c</sup> |
 | **Given Name** | Yes (Person) | Text, multilingual. Person only. |
 | **Family Name** | No | Text, multilingual. Person only. |
 | **Preferred Public Name** | No | Text, multilingual. Person only. Guidance: "Please provide the full name as the author should be identified on the published work. Example: Dr. Alan P. Mwandenga" |
@@ -1153,6 +1153,9 @@ Left out of the scenarios above, by reason:
     on `main` with a server error; Rule 4a)
   - A33 (a program's edit on `main` naming a contributor type the
     install does not have failing and deleting the affiliations; Rule 4a)
+  - A34 (after a refused save, another contributor type keeping "This
+    field is required." under Email and Country, Save disabled until
+    each is typed into; Fields)
   - OPS2 (the Competing Interests label rendering raw on a preprint
     server; Fields)
 - **No seed**:
@@ -1223,6 +1226,7 @@ badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A31](#a31) | A script's REST API edit of a contributor without its type empties an organization and breaks its submission and public pages | 🐞 | medium · crash: server | issues (claude), 2026-12-01 — re-verified |
 | [A32](#a32) | A program that sends a contributor back as it read it gets a server error on `main`, a refusal in 3.5, and nothing is saved | 🐞 | low · crash: server | issues (claude), 2026-10-21 — re-verified |
 | [A33](#a33) | A program that names a contributor type the install does not have gets a server error, and the contributor's affiliations are deleted | 🐞 | low · crash: server | issues (claude), 2026-10-29 — re-verified |
+| [A34](#a34) | After a refused save, another contributor type keeps "This field is required." under Email and Country, and Save stays disabled until each is typed into | 🐞 | minor | — |
 | [A2](#a2) | Deleting the primary contact silently leaves the publication with none | ❓ | user-visible | — |
 | [A16](#a16) | The auto-created contributor can arrive without a Country — every later edit is then refused until one is supplied | ❓ | user-visible | — |
 | [A4](#a4) | The organization contributor's "ROR ID" box accepts any text without a shape check | ❓ | minor | — |
@@ -1742,6 +1746,25 @@ request resends them.
 Version 3.5 has no contributor types (read from the code).
 Basis: probe, 2026-10-29; issue report walk, 2026-10-29. <sup>f-a33</sup>
 
+<a id="a34"></a>
+**A34 — After a refused save, another contributor type keeps "This field is required." under Email and Country, and Save stays disabled** · 🐞 · minor.
+In "Add Contributor" or "Edit", in the workflow and on the wizard's
+Contributors step, a "Person" saved with Email and Country empty is
+refused, with "This field is required." under both. Choosing
+"Anonymous" then keeps that message under Email and Country, and
+choosing "Organization or group" keeps it under Email, though neither
+type marks those fields "* Required" and either saves with them empty.
+The foot keeps counting them ("Please correct 2 errors."), and Save
+stays disabled until each such field is typed into; emptied again, the
+field no longer holds Save back. So a user adding an anonymous
+contributor or an organization without an email is told the email is
+required, and cannot save until they type into it. A field the new
+type hides, Given Name for one, loses its message, and choosing
+"Person" again does not bring it back. Choosing the type before the
+first save avoids all of this.
+A field a plugin requires for some contributor types only keeps its message the same way (read from the code).
+Basis: probe, 2026-12-08. <sup>f-a34</sup>
+
 ### OMP
 
 <a id="omp1"></a>
@@ -2050,6 +2073,10 @@ Organization → Person; a saved organization's "Edit" switched to
 Person showed Given Name empty; "u41s-not-a-ror-id" typed as an
 organization and saved as a Person was stored and back under "ROR ID"
 on switching to Organization (A4).
+A type switch after a refused save, live-probed 2026-12-08 (row
+Contributor Type, its last sentence; OJS, OMP and OPS `main`, the
+wizard's step and the workflow): the messages kept and Save held
+disabled, with the runs and the mechanism, are f-a34.
 
 <a id="fn-d"></a>
 **d — affiliations.** Model `PKP\affiliation\*` + `author_affiliations`
@@ -3562,6 +3589,42 @@ written. A31's fix (the stored type when none is sent) does not reach
 it, since the type is sent. Kept script
 `shared/playwright/checks/U41/H29/h29.js` (steps N4, N4b).
 Issue report: [pkp-e2e#978](https://github.com/pkp/e2e/issues/978) ([docs/issues/U41-A29-contributor-unknown-credit-degree-server-error.md](../issues/U41-A29-contributor-unknown-credit-degree-server-error.md)), A29's report.
+
+<a id="fn-f-a34"></a>
+**f-a34 — A34 evidence.** Live-probed 2026-12-08 (Fields "Contributor
+Type"; A34): OJS, OMP and OPS `main` (lib/pkp `33a47e07db`, ui-library
+`45fea10b`), two runs each, on scratch contexts: a throwaway Author's
+"Add Contributor" on a draft's Contributors step and a throwaway
+Journal Manager's (Press, Server Manager) in a submitted item's
+workflow; kept script `shared/playwright/checks/U41/I08A/i08a.js`,
+part `switch`. A Person with Given Name and "Author" but Email and
+Country empty was refused in the form, no request sent, with "This
+field is required." under both, "Please correct 2 errors." and Save
+`disabled`. On "Anonymous" both fields showed as "Email address" and
+"Country" with no "* Required" and no `required` attribute, each still
+invalid with its message, the foot unchanged, Save `disabled` and a
+trial click "not actionable"; "Canada" picked left "Please correct one
+error." on Email alone; Email typed enabled Save. Email and Country
+typed and emptied again left Save enabled, and the Anonymous
+contributor saved with neither (200). "Organization or group" kept
+Email's message the same way, with "Please correct one error." once
+Organization Name and Country were filled. An empty Person save
+("Please correct 4 errors.") switched to "Anonymous" read "Please
+correct 3 errors." with no Given Name entry, and back on "Person"
+still 3, Given Name with no message. "Anonymous" chosen before the
+first save flagged Contributor Roles alone. Every case ended in a
+save answered 200; identical in the wizard and the workflow, on all
+three apps. Mechanism: `Form.vue` `submit()` merges the client-side
+`validate()` (`validateRequired()`) result over the existing `errors`
+(`{...this.errors, ...errors}`); nothing removes a field's error when
+its `requireWhen()` turns false, only the field's own input does
+(`removeError()`), and the footer disables Save while `errors` holds
+any key (fn c), so no later `submit()` re-checks it. The switch drops
+the error of a field it hides, not of one it only stops requiring. A plugin's field made required per
+contributor type takes the same `requireWhen()` path (a reading of
+the code: the plugin is on none of the test installs); pkp-lib#13993's example plugin
+(backendUiExample, CRediT roles required for some types), walked at
+that PR's heads on 2026-12-07, kept its error the same way.
 
 <a id="fn-f-omp1"></a>
 **f-omp1 — OMP1 evidence.** OMP
