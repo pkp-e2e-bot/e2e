@@ -288,11 +288,13 @@ September 2026 at 3:05 in the afternoon. <sup>j</sup> <sup>td7</sup>
 6. **"Colour".** After "Save", the header of every public page (the band
    holding the logo or the journal's name and the primary menu) takes the
    chosen colour on its next load; a browser that opened the journal's
-   pages before may show it late (Rule 6a). With a light colour the
-   header's text turns dark so it stays readable. A code the colour box
-   cannot read as a colour ("red", "#12345") stays in the box but changes
-   nothing: "Save" shows "Saved" and keeps the colour chosen before.
-   <sup>l</sup> <sup>td11</sup>
+   pages before may show it late (Rule 6a). With a light colour chosen
+   in the box the header's text turns dark so it stays readable; a light
+   colour that a program stores through the REST API as a three-digit
+   code ("#fff") leaves the text white ⚠ [A27](#a27). A code the colour
+   box cannot read as a colour ("red", "#12345", or a three-digit code
+   such as "#fff") stays in the box but changes nothing: "Save" shows
+   "Saved" and keeps the colour chosen before. <sup>l</sup> <sup>td11</sup>
 
 6a. **A browser that opened the journal before.** After a "Colour" save,
     a browser that never opened the journal's pages shows the new colour
@@ -1311,6 +1313,7 @@ Left out of the scenarios above, by reason:
   - a French upload box's drop area reading the French text (A12; the guard its issue report names) [report 2026-10-03]
   - a journal's home page with "Latest Publications" showing each article title as a heading one level below the list's heading {OJS} (OJS6; the guard its issue report names) [report 2026-10-03]
   - a press category holding more books than "Items per page" showing page links, its page 2 listing the next book {OMP} (OMP2; the guard its issue report names) [report 2026-10-03]
+  - a three-digit code ("#fff") typed over "#000080" in the colour box and saved: "Saved" shows, and the visitor's reloaded header stays navy blue (Rule 6; scenario 2's "A code the box cannot read") [incidental 2026-12-08]
 - **Nothing new to test**:
   - a role newly considered for the masthead on a preprint server, before and after the tab's first save {OPS} (Rule 28; Settings bullet 24)
   - the Editor and the Production Editor on the same tabs: the same fields and saves as the Journal Manager in scenarios 1 to 10 (Actors row 1)
@@ -1339,6 +1342,7 @@ Left out of the scenarios above, by reason:
   - A24 (the site's "Default Theme" switched off, a programming-interface read of the site's theme failing with a server error; Rule 4a)
   - A25 (a chosen theme's home page shown once in two tries on a press or preprint server; Rule 4)
   - A26 (the theme in use unticked, "Save" under "Theme" failing with a server error, on a journal and on the site; Rule 4b)
+  - A27 (a light colour stored as a three-digit code through the REST API, the header's text left white; Rule 6)
   - OJS2 (a first issue created on a journal that never saved "Theme", the home page switching by itself {OJS}; Rule 10)
   - OJS3 (a published issue's articles absent from "Latest Publications", the list ordered by submission {OJS}; Rule 13)
   - OJS4 (the Settings Wizard showing another organization for a journal with no issue {OJS}; Rule 34; scenario 2 marks it)
@@ -1367,7 +1371,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-09-24; A10–A12
-2026-09-28; A13, A14 2026-09-29; A15–A20 2026-10-05; A21 2026-10-14; A22 2026-10-21; A23–A26 2026-10-23; OMP3 2026-11-04), unreviewed unless an entry notes
+2026-09-28; A13, A14 2026-09-29; A15–A20 2026-10-05; A21 2026-10-14; A22 2026-10-21; A23–A26 2026-10-23; OMP3 2026-11-04; A27 2026-12-08), unreviewed unless an entry notes
 otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
@@ -1390,6 +1394,7 @@ otherwise; the team settles them on spec review.
 | [A23](#a23) | A program reading a journal's, press's or server's switched-off theme gets "{$themePluginPath}" for its name | 🐞 | low | issues (claude), 2026-10-23 — re-verified |
 | [A24](#a24) | A REST API client reading the site's theme gets a server error while "Default Theme" is switched off on the site | 🐞 | low · crash: server | issues (claude), 2026-10-26 — re-verified |
 | [A26](#a26) | "Save" under "Theme" fails with a server error while the theme in use is unticked | 🐞 | low · crash: server | issues (claude), 2026-10-27 — re-verified |
+| [A27](#a27) | A light "Colour" stored as three digits leaves the header's text white on every public page | 🐞 | minor | — |
 | [OJS5](#ojs5) | Unticking every "Journal Content Organization" box says "Saved", but the home page keeps the current issue | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
 | [OJS6](#ojs6) | On a journal's home page, each "Latest Publications" title is a heading at the section's own level | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [OMP2](#omp2) | A press's category page shows only its first page of books, with no way to the rest | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
@@ -1837,6 +1842,21 @@ the list offers it, and choosing it and pressing "Save" switches the
 journal (or the site) to it.
 Basis: probe, 2026-10-27. <sup>f-a26</sup>
 
+<a id="a27"></a>
+**A27 — A light "Colour" stored as three digits leaves the header's text white on every public page** · 🐞 · minor.
+A program that stores the header's colour through the REST API may
+send a three-digit code ("#fff" for white, "#ff0" for yellow); the API
+accepts it, and the header of every public page takes that colour. But
+its text, the journal's name and the menu links, stays white instead
+of turning dark: white on white for "#fff", white on yellow for "#ff0".
+The same colours stored as six digits ("#FFFFFF", "#FFFF00") turn the
+text dark (Rule 6). The "Theme" tab then shows the colour in six digits
+("#FFFFFF", "#FFFF00"), and pressing "Save" there without touching the
+box keeps the three-digit code, so nothing on the tab shows the manager
+why the header cannot be read. The colour box itself never stores a
+three-digit code (Rule 6).
+Basis: probe, 2026-12-08. <sup>f-a27</sup>
+
 ### OJS
 
 <a id="ojs1"></a>
@@ -2215,13 +2235,17 @@ merged tips.
 **l — typography and colour.** `DefaultThemePlugin::init()` adds the font
 stylesheet for the chosen `typography` and LESS variables `@font` /
 `@font-heading`; a `baseColour` other than `#1E6292` sets `@bg-base`, and
-when `isColourDark()` is false (contrast 130 or more) also
-`@text-bg-base: rgba(0,0,0,0.84)`. `saveOption()` stores `null` for a
+when `isColourDark()` is false (brightness over 130) also
+`@text-bg-base: rgba(0,0,0,0.84)`; the brightness is misread for a
+three-digit code (note f-a27). `saveOption()` stores `null` for a
 value not matching `/^#[0-9a-fA-F]{1,6}$/` (pkp/pkp-lib#11974), and
 `init()` falls back to `#1E6292` for such a value; on screen that
 fallback is not reached, because the colour box sends the colour chosen
 before when the typed code is not one it can read (live-probed
-2026-09-24, "red" and "#12345"). The compiled
+2026-09-24, "red" and "#12345"; 2026-12-08, also "#fff" and "#ff0",
+all three apps, two runs each: the box kept the typed text, "Save"
+sent the colour chosen before and showed "Saved", and the stored colour
+and the header were unchanged). The compiled
 stylesheet is served by `PKP\controllers\page\PageHandler::css()`
 (`$$$call$$$/page/page/css?name=stylesheet`), cached per context as
 `cache/{contextId}-stylesheet-{hash}.css` and cleared on every theme save.
@@ -2989,6 +3013,26 @@ after a reload, which showed the empty list again. Ticked again (notice
 while it was unticked (no style sheet, "Times New Roman"), loaded the
 theme's four style sheets again.
 Issue report: [pkp-e2e#1074](https://github.com/pkp/e2e/issues/1074) ([docs/issues/U10-A26-theme-save-server-error-theme-switched-off.md](../issues/U10-A26-theme-save-server-error-theme-switched-off.md)).
+
+<a id="fn-f-a27"></a>
+**f-a27** — `ThemePlugin::isColourDark()` takes a colour as dark when
+`getColourBrightness()` gives 130 or less; that method reads two hex
+digits per channel, so a three-digit code is misread ("#fff" as
+`ff`, `f` and nothing: 125.8; "#ff0": 125.2) and
+`DefaultThemePlugin::init()` (each app's own) adds no
+`@text-bg-base`. `DefaultThemePlugin::saveOption()` admits
+`/^#[0-9a-fA-F]{1,6}$/`, one to six digits, so the theme save
+`PUT api/v1/contexts/{id}/theme` stores one. Live-probed 2026-12-08
+(Rule 6; OJS, OMP and OPS `main`, two runs each), as the manager with
+the "Theme" tab's own request body and `baseColour` "#fff": the answer
+was 200 with "#fff", `plugin_settings` held "#fff", the compiled sheet
+held `.pkp_structure_head{background-color:#fff;…}`, and a fresh
+visitor's header on the home page and "About" was white with the name
+and menu links `rgb(255, 255, 255)` (contrast 1:1). "#ff0" gave a
+yellow header with white text (1.07:1); "#FFFFFF" stored the same way
+gave a white header with `rgba(0, 0, 0, 0.84)` text (21:1). The tab
+then showed "#FFFFFF" ("#FFFF00" after "#ff0") in the colour box; "Save"
+pressed untouched sent "#fff" back, showed "Saved" and changed nothing.
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — `journalContentOrganization` is added by OJS's
