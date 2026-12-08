@@ -1,0 +1,51 @@
+--- a/lib/ui-library/src/pages/workflow/composables/useWorkflowPermissions.js
++++ b/lib/ui-library/src/pages/workflow/composables/useWorkflowPermissions.js
+@@ -22,6 +22,8 @@
+ 		let canAccessEditorialHistory = false;
+ 		// Changing submission language
+ 		let canChangeSubmissionLanguage = false;
++		// A manager or administrator on the production stage, not "recommend only"
++		let isManagerOnProduction = false;
+ 
+ 		let accessibleStages = [];
+ 
+@@ -63,14 +65,20 @@
+ 			) {
+ 				canAccessProduction = true;
+ 			}
+-			if (
+-				!productionStage.currentUserCanRecommendOnly &&
+-				hasIntersection(productionStage.currentUserAssignedRoles, [
+-					pkp.const.ROLE_ID_SITE_ADMIN,
+-					pkp.const.ROLE_ID_MANAGER,
+-				])
+-			) {
+-				canPublish = true;
++			// Managers and administrators publish, and so does an editor assigned
++			// to the submission (section editor, series editor, moderator) unless
++			// the assignment is "recommend only": the rule of 3.4, and the one the
++			// publish, unpublish and version endpoints authorize
++			if (!productionStage.currentUserCanRecommendOnly) {
++				isManagerOnProduction = hasIntersection(
++					productionStage.currentUserAssignedRoles,
++					[pkp.const.ROLE_ID_SITE_ADMIN, pkp.const.ROLE_ID_MANAGER],
++				);
++				canPublish =
++					isManagerOnProduction ||
++					productionStage.currentUserAssignedRoles.includes(
++						pkp.const.ROLE_ID_SUB_EDITOR,
++					);
+ 			}
+ 		}
+ 
+@@ -84,7 +92,9 @@
+ 			canAccessEditorialHistory = true;
+ 		}
+ 
+-		if (canPublish || canEditPublication) {
++		// Unchanged by the wider canPublish: an assigned editor changes the
++		// language only when they may edit the publication
++		if (isManagerOnProduction || canEditPublication) {
+ 			canChangeSubmissionLanguage = true;
+ 		}
+ 
