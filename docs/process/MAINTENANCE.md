@@ -269,7 +269,10 @@ from"). Each command prints only what needs action:
   `closed` line: the report goes as "A report's life" says (only the
   maintainer can label or close there). A `body` line: the issue's
   text is not the report's, and the command the line names posts the
-  report over it. A `no issue`, `title` or
+  report over it. A `related` line: the issue lacks the "Related to"
+  link to the pkp issue that is the same bug (REPORT.md "As a GitHub
+  issue"), and `npm run hk -- related --post` adds it; a link GitHub
+  refuses goes to the maintainer in the summary. A `no issue`, `title` or
   `no footnote` line is put right through "Issue reports" step 6; a
   `no report` line goes to the maintainer in the summary.
 - **New copies.** `npm run hk -- copies` reads the pkp repos for

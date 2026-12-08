@@ -852,6 +852,25 @@ Mailpit and API key. Only Postgres, the cores and `origin` are shared.
   for every line, `npm run fetch-apps -- --line ore ojs` for the `ore`
   line, then add the clone to `~/.pkp-e2e-slots/slots.json`.
 
+### The bot's GitHub logins
+
+On the VM `gh` and `git` act as the GitHub account `pkp-e2e-bot`, which
+has two tokens, each in its own `gh` folder:
+
+- `~/.config/gh`, the default. It writes to `pkp/e2e` and `pkp/e2e-sec`
+  (pushes, issues, pull requests) and reads pkp's public repos. Every
+  `gh` and `git` call uses it.
+- `~/.config/gh-pkp-lib`, for issues on `pkp/pkp-lib` and `pkp/e2e`.
+  It exists for one thing: the "Related to" link between a pkp-e2e
+  issue and the pkp-lib issue that is the same bug (REPORT.md "As a
+  GitHub issue"). GitHub writes that link on both issues, so the
+  default token, which covers one of them, is refused. Only
+  `bin/hk.mjs` uses it (`hk file --post` and `hk related --post`), and
+  nothing else is written on pkp/pkp-lib with it.
+
+A machine without the second folder (the workstation) adds the link
+with the session's own login.
+
 ## Runtime model
 
 - **One `php -S` server per Playwright worker**, at

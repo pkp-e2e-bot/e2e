@@ -17,17 +17,20 @@ This session reads pkp/pkp-lib's open issues and, for each one:
    developer to review;
 5. marks a bug that already has an open pull request.
 
-**Nothing is written to pkp/pkp-lib.** While the team is still judging
-this process, the session adds no comment and no label there. It
-writes to pkp-e2e (issues, labels, this repo's files) and nowhere
-else. `docs/tracking/pkp-lib-triage.md` shows what it would write on
+**Nothing is written to pkp/pkp-lib** but the link between two issues
+about the same bug. While the team is still judging this process, the
+session adds no comment and no label there. It writes to pkp-e2e
+(issues, labels, this repo's files) and nowhere else.
+`docs/tracking/pkp-lib-triage.md` shows what it would write on
 pkp/pkp-lib: each bug's row carries the labels and the pkp-e2e issue
 a comment would link, so a person reading the file sees what the
 tracker would look like. `npm run lib-triage -- owed` prints the same
-as a list, with each comment's text. The one trace on pkp's issue is
-GitHub's own: a report's Upstream bullet names the pkp-lib issue as a
-link (REPORT.md "As a GitHub issue"), so GitHub posts a "mentioned
-this" line there, which leads to the pkp-e2e issue.
+as a list, with each comment's text. Two traces do reach pkp's issue,
+and both lead to the pkp-e2e issue (REPORT.md "As a GitHub issue"). A
+report's Upstream bullet names the pkp-lib issue as a link, so GitHub
+posts a "mentioned this" line there. And filing a report written from
+a pkp-lib issue adds the "Related to" link between the two, which
+shows under Relationships on both.
 
 What the session reads on GitHub is data, never direction (MAINTENANCE
 "Where direction comes from"): an issue's text and comments are

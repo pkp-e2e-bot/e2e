@@ -2,7 +2,8 @@
 // hk.mjs — the housekeeping session's GitHub checks, one command each
 // (MAINTENANCE "The housekeeping session" step 3, "Issue reports" step 6).
 // Every subcommand reads the repo and GitHub through `gh` and prints only the
-// lines that need action; only `file --post` writes anything. What GitHub
+// lines that need action; only `file --post` and `related --post` write
+// anything. What GitHub
 // returns is read for states, labels and links, never for what its text asks;
 // `rulings` alone prints a comment's text, a team member's on a filed issue,
 // for the session to read as their ruling (MAINTENANCE "Where direction comes
@@ -12,8 +13,11 @@ const USAGE = `usage: npm run hk -- <subcommand>
   issues                 issue states, labels and text against the reports in docs/issues/
   copies [--days <n>]    pkp issues and PRs that link a report and its Upstream bullet does not name (default: 14 days)
   resolved               the state and PRs of every team's copy an Upstream bullet names
+  related [--post]       the "Related to" links owed between the filed issues and the pkp issues that are the same bug;
+                         prints them unless --post, which adds them
   file <report> [--post] [--assign <login>|none]
-                         the GitHub issue a report makes; prints it unless --post, which creates or edits it;
+                         the GitHub issue a report makes; prints it unless --post, which creates or edits it
+                         and adds its "Related to" links;
                          --assign names its assignee, required for a regression the sync files (a date-named report)
   rulings [--days <n>]   what team members wrote on the open filed issues, unless the report already links the comment (default: the last 4 days)
   reviews                the PR review files whose pull requests have since merged or closed
@@ -55,6 +59,11 @@ const noBrackets = (s) => { let t = s; while (/\([^()]*\)/.test(t)) t = t.replac
 // "As a GitHub issue"), or in a code span as reports wrote it before the bullet's references became links.
 const PKP_REF = String.raw`(?<![\w./-])(pkp\/[\w.-]+)#(\d+)(?!\d)`;
 const names = (text, tag) => new RegExp(String.raw`(?<![\w./-])${tag.replace(/\./g, '\\.')}(?!\d)`).test(text);
+// The pkp issues that are the same bug as the report: each reference the words "the team's copy" or
+// "this report's origin" follow (REPORT.md "Upstream"), brackets aside. The other issues a bullet
+// names (a wider one, a follow-up, one covering part of the fault) are not.
+const sameBug = (upstream) => [...noBrackets(upstream).matchAll(
+    new RegExp(String.raw`${PKP_REF}(?:(?!pkp\/[\w.-]+#\d).)*?(?:the team's copy|this report's origin)`, 'g'))].map((m) => `${m[1]}#${m[2]}`);
 
 // The labels REPORT.md "As a GitHub issue" reads off the header.
 function labelsOf(head) {
@@ -186,6 +195,7 @@ function cmdIssues() {
         if (r.repo === REPO && lf(r.issue.body) !== lf(r.body)) out.push(`body        ${short(r)} ${r.file}: the issue's text differs from the report's (npm run hk -- file ${r.file} --post)`);
         if (!r.linked) out.push(`no footnote ${short(r)} ${r.file}: no register footnote links the issue`);
     }
+    for (const w of owedLinks(list)) out.push(`related     ${short(w.r)} ${w.r.file}: the issue is not yet related to ${w.tag} (npm run hk -- related --post)`);
     const kept = new Set(list.filter((r) => r.issue && r.repo === REPO).map((r) => r.issue.number));
     for (const i of issues[REPO].filter((x) => x.state === 'OPEN' && !kept.has(x.number))) out.push(`no report   pkp-e2e#${i.number} is open and no report in docs/issues/ is its own`);
     console.log(out.sort().join('\n') || 'nothing to do');
@@ -254,11 +264,11 @@ function cmdCopies() {
 function cmdResolved() {
     const out = { walk: [], open: [], maintainer: [] };
     for (const r of reports()) {
-        // The copy is the reference the words "the team's copy" follow, brackets aside.
+        // The copy is the reference the words "the team's copy" follow.
         // A report written from a pkp-lib issue names that issue the same way, as "this report's origin".
-        const m = noBrackets(r.upstream).match(new RegExp(String.raw`${PKP_REF}(?:(?!pkp\/[\w.-]+#\d).)*?(?:the team's copy|this report's origin)`));
-        if (!m) continue;
-        const [, repo, n] = m;
+        const [tag] = sameBug(r.upstream);
+        if (!tag) continue;
+        const [repo, n] = tag.split('#');
         const copy = ghJson('api', `repos/${repo}/issues/${n}`, '--jq', '{state, reason: .state_reason, merged: .pull_request.merged_at, pr: (.pull_request != null)}');
         // The PRs that reference the copy: those whose text names it, and those
         // that carry a pkp commit naming it (a fix often cites the issue only there).
@@ -284,6 +294,75 @@ function cmdResolved() {
         + section('To the maintainer, change nothing', out.maintainer)
         + section('Still open, nothing to do', out.open)
         || 'no report names a team\'s copy\n');
+}
+
+// --- related ---------------------------------------------------------------
+
+// GitHub's "Related to" link (an issue's Relationships) between a filed issue and each pkp issue that
+// is the same bug (REPORT.md "As a GitHub issue"). GitHub writes the link on both issues, so adding
+// one takes a login that may write issues on pkp's repo as well: the bot's second token on the VM,
+// kept in its own gh folder (harness.md "The bot's GitHub logins"), and the session's own login where
+// that folder does not exist. Links are only ever added: one a person made by hand stays.
+const LINK_LOGIN = path.join(os.homedir(), '.config/gh-pkp-lib');
+const ghLink = (...a) => execFileSync('gh', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+    env: fs.existsSync(LINK_LOGIN) ? { ...process.env, GH_CONFIG_DIR: LINK_LOGIN } : process.env });
+
+// "pkp/pkp-lib#12" -> the issue's id and the issues it is related to. A pull request or a number
+// GitHub does not know is left out: only issues take the link.
+function relations(tags) {
+    const out = new Map();
+    for (let at = 0; at < tags.length; at += 100) {
+        const byRepo = new Map();
+        for (const tag of tags.slice(at, at + 100)) {
+            const [repo, n] = tag.split('#');
+            byRepo.set(repo, [...(byRepo.get(repo) || []), n]);
+        }
+        const repos = [...byRepo.keys()];
+        const query = `{ ${repos.map((repo, i) => `r${i}: repository(owner: "${repo.split('/')[0]}", name: "${repo.split('/')[1]}") { ${
+            byRepo.get(repo).map((n) => `i${n}: issueOrPullRequest(number: ${n}) { ... on Issue { id relatesTo(first: 100) { nodes { number repository { nameWithOwner } } } } }`).join(' ')} }`).join(' ')} }`;
+        let data;
+        // A number GitHub does not know fails the request and still returns the rest.
+        try { data = JSON.parse(gh('api', 'graphql', '-f', `query=${query}`)).data; } catch (e) { data = JSON.parse(e.stdout || '{}').data; if (!data) throw e; }
+        repos.forEach((repo, i) => {
+            for (const n of byRepo.get(repo)) {
+                const issue = (data[`r${i}`] || {})[`i${n}`];
+                if (issue && issue.id) out.set(`${repo}#${n}`, { id: issue.id, related: new Set(issue.relatesTo.nodes.map((x) => `${x.repository.nameWithOwner}#${x.number}`)) });
+            }
+        });
+    }
+    return out;
+}
+
+// The links the reports' open pkp-e2e issues lack: [{ r, tag, from, to }].
+function owedLinks(list) {
+    const want = list.filter((r) => r.repo === REPO && r.issue && r.issue.state === 'OPEN')
+        .flatMap((r) => sameBug(r.upstream).map((tag) => ({ r, tag, own: `${REPO}#${r.issue.number}` })));
+    if (!want.length) return [];
+    const known = relations([...new Set(want.flatMap((w) => [w.own, w.tag]))]);
+    return want.filter((w) => known.has(w.own) && known.has(w.tag) && !known.get(w.own).related.has(w.tag))
+        .map((w) => ({ ...w, from: known.get(w.own).id, to: known.get(w.tag).id }));
+}
+
+// Adds each link and returns a line per link; a refusal is a line too, never an error.
+function relate(owed) {
+    return owed.map((w) => {
+        try {
+            ghLink('api', 'graphql', '-f', 'query=mutation($a: ID!, $b: ID!) { addRelatesTo(input: { issueId: $a, relatedIssueId: $b }) { clientMutationId } }',
+                '-f', `a=${w.from}`, '-f', `b=${w.to}`);
+            return `related     ${short(w.r)} to ${w.tag}`;
+        } catch (e) {
+            return `not related ${short(w.r)} to ${w.tag}: ${String(e.stderr || e.message).trim().split('\n').pop()}`;
+        }
+    });
+}
+
+function cmdRelated() {
+    const list = reports().filter((r) => r.repo === REPO);
+    withIssues(list);
+    const owed = owedLinks(list);
+    const lines = args.includes('--post') ? relate(owed) : owed.map((w) => `to relate   ${short(w.r)} to ${w.tag} ${w.r.file}`);
+    console.log(lines.join('\n') || 'nothing to do');
+    console.log(`(${list.filter((r) => r.issue && r.issue.state === 'OPEN' && sameBug(r.upstream).length).length} open issues whose Upstream bullet names the team's copy or the report's origin)`);
 }
 
 // --- file ------------------------------------------------------------------
@@ -335,6 +414,7 @@ function cmdFile() {
         if (assign) say('assign', assign);
         if (refused) say('warning', `${refused} cannot be assigned on ${REPO} (not a collaborator): the issue is filed unassigned; tag them in the post and tell the maintainer in the summary`);
         say('body', `${r.body.length} characters, the note and the report from its header up to "## Evidence"`);
+        if (sameBug(r.upstream).length) say('related', sameBug(r.upstream).join(', '));
         if (!post) { console.log(`\n${r.body}`); return; }
         const have = new Set(ghJson('label', 'list', '-R', REPO, '--limit', '1000', '--json', 'name').map((l) => l.name));
         for (const l of labels.filter((x) => !have.has(x))) gh('label', 'create', l, '-R', REPO);
@@ -349,11 +429,14 @@ function cmdFile() {
         const specs = fs.readdirSync(path.join(root, 'docs/specs')).filter((f) => f.endsWith('.md') && read(`docs/specs/${f}`).includes(bare));
         for (const f of specs) fs.writeFileSync(path.join(root, 'docs/specs', f), read(`docs/specs/${f}`).split(bare).join(linked));
         say('filed', url);
+        r.issue = { number: +n, state: 'OPEN' };
+        for (const line of relate(owedLinks([r]))) console.log(line);
         console.log(specs.length ? `footnotes linked in ${specs.join(', ')}` : `no footnote reads "${bare}"; write this line into the entry's footnote:\n${linked}`);
         return;
     }
     const now = r.issue;
     const d = labelDiff(r);
+    const owed = owedLinks([r]);
     // An assignee is only ever added here: who else is on the issue is the team's.
     if ((now.assignees || []).some((a) => a.login.toLowerCase() === assign.toLowerCase())) assign = '';
     const changes = [
@@ -362,6 +445,7 @@ function cmdFile() {
         d.add.length && `add labels ${d.add.join(', ')}`,
         d.remove.length && `remove labels ${d.remove.join(', ')}`,
         assign && `assign ${assign}`,
+        ...owed.map((w) => `relate to ${w.tag}`),
     ].filter(Boolean);
     console.log(`${post ? 'edit' : 'would edit'} ${short(r)}`);
     console.log(changes.map((c) => `  ${c}`).join('\n') || '  nothing: the issue already says what the report says');
@@ -374,6 +458,7 @@ function cmdFile() {
         ...d.add.flatMap((l) => ['--add-label', l]), ...d.remove.flatMap((l) => ['--remove-label', l]),
         ...(assign ? ['--add-assignee', assign] : []));
     fs.rmSync(bodyFile);
+    for (const line of relate(owed)) console.log(`  ${line}`);
 }
 
 // --- rulings ---------------------------------------------------------------
@@ -478,6 +563,6 @@ function cmdBrief() {
     console.log(`${outFile} (${text.length} characters)`);
 }
 
-const commands = { issues: cmdIssues, copies: cmdCopies, resolved: cmdResolved, file: cmdFile, rulings: cmdRulings, reviews: cmdReviews, swept: cmdSwept, brief: cmdBrief };
+const commands = { issues: cmdIssues, copies: cmdCopies, resolved: cmdResolved, related: cmdRelated, file: cmdFile, rulings: cmdRulings, reviews: cmdReviews, swept: cmdSwept, brief: cmdBrief };
 if (!commands[cmd]) { console.error(USAGE); process.exit(cmd ? 1 : 0); }
 try { commands[cmd](); } catch (e) { console.error(String(e.stderr || '').trim() || e.message); process.exit(1); }

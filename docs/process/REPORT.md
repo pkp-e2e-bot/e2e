@@ -499,6 +499,12 @@ fault never becomes an issue report: "The header" above.) The filing:
   text, a comment) it stays text in a code span (`pkp/pkp-lib#13288`):
   those name the fault's history, and a line for each would crowd
   pkp's issues. The team decides whom to ask.
+- The pkp issue that is the same bug also gets GitHub's "Related to"
+  link, which shows under Relationships on both issues. It is the
+  issue the Upstream bullet calls "the team's copy of this issue" or
+  "this report's origin". `hk file --post` adds the link when it files
+  or updates the issue. The other issues the bullet names (a wider
+  one, a follow-up, one covering part of the fault) get no such link.
 
 ## One report, one finding
 
