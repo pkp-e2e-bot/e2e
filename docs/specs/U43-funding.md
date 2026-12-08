@@ -188,6 +188,18 @@ Please correct these errors and try again."
   and the export plugins' features). On a journal it also feeds the
   Publication Facts Label plugin's "funders" fact when that plugin is
   enabled. Those surfaces belong to their own features.
+- Before 3.6, funders were recorded with the separate Funding plugin,
+  each identified by its number in Crossref's Funder Registry (its
+  Funder Registry ID). Upgrading an install to 3.6 moves each
+  submission's funders from that plugin into the submission's funders
+  list, each funder's award numbers becoming its grants. A funder whose
+  Funder Registry ID matches a ROR registry record becomes a
+  registry-backed funder; one whose ID matches none keeps its name as a
+  hand-named funder. On an install whose database is PostgreSQL the
+  upgrade fails at this step ⚠ [A19](#a19). Where the step completes, a
+  submission can receive the same registry funder twice, or a registry
+  funder in place of the one the journal named ⚠ [A20](#a20). No screen
+  runs this step, and only `main`, the coming 3.6, has it. <sup>j</sup>
 
 ## Settings that modify behavior
 
@@ -549,6 +561,11 @@ Left out of the scenarios above, by reason:
     the chosen funder; Fields; scenario 1 passes it)
   - A17 (the keyboard focus left on the page after a failed search's
     window closes; Fields; scenario 1 passes it)
+  - A19 (the 3.6 upgrade failing on PostgreSQL at the step that moves
+    the Funding plugin's funders; Side effects)
+  - A20 (that step giving a submission the same registry funder twice,
+    or a registry funder in place of the one the journal named; Side
+    effects)
 - **No seed**:
   - a hand-named funder's grants never checked against a grant registry
     (Fields): the checked case needs a server that reaches the registry,
@@ -557,6 +574,9 @@ Left out of the scenarios above, by reason:
     effects): the same server limit, so the pick saves nameless (A3)
   - "Enable Grant ID validation." on: an unknown number for a supported
     registry funder refused (Settings; A11)
+  - the 3.6 upgrade moving the Funding plugin's funders into each
+    submission's list (Side effects): the test installs are never
+    upgraded
 - **Owned by another feature**:
   - an assigned Assistant kept off the current stage seeing no
     Publication entries, "Funding" included (Actors row 1; *Workflow
@@ -584,7 +604,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-08-28; additions
-2026-08-29, 2026-09-30, 2026-10-05, 2026-11-23, 2026-12-01 and 2026-12-07), unreviewed unless an entry notes otherwise; the team settles
+2026-08-29, 2026-09-30, 2026-10-05, 2026-11-23, 2026-12-01, 2026-12-07 and 2026-12-08), unreviewed unless an entry notes otherwise; the team settles
 them on spec review. The summary is sorted 🐞 → ❓ → ✅ and the entries below
 are the source; badges, Impact and Basis:
 [Reading a spec](GLOSSARY.md#reading-a-spec).
@@ -595,6 +615,8 @@ are the source; badges, Impact and Basis:
 | [A4](#a4) | On a press or preprint server the wizard's funders table and Review step still read empty after a successful save | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A5](#a5) | Ordering arrows and the typed-name boxes are broken for assistive technology | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [A15](#a15) | A grant row deleted or added in "Edit Funder" and left with "Close" is kept, and the next "Save" stores it, so a deleted grant is lost | 🐞 | medium | — |
+| [A19](#a19) | Upgrading a PostgreSQL install to 3.6 fails at the step that moves the Funding plugin's funders | 🐞 | user-visible | — |
+| [A20](#a20) | Where the 3.6 upgrade moves the Funding plugin's funders, a submission can get the same registry funder twice, or a registry funder in place of the one the journal named | 🐞 | user-visible | — |
 | [A2](#a2) | Every publication version shows and edits the same funders list, though the screen presents funding per version | ❓ | minor | — |
 | [A6](#a6) | The typed-text suggestion looks like a registry match, so real funders get saved unlinked without anyone noticing | ❓ | user-visible | — |
 | [A7](#a7) | A funder added after ordering jumps to the top of the saved order | ❓ | minor | — |
@@ -810,6 +832,33 @@ of their own. The issue and the mockups ask for one display of the
 same metadata, and a data citation entered on a press or a preprint
 server is otherwise shown to no reader.
 Basis: read and probe, 2026-12-07. <sup>f-a18</sup>
+
+<a id="a19"></a>
+**A19 — Upgrading a PostgreSQL install to 3.6 fails at the step that moves the Funding plugin's funders** · 🐞 · user-visible.
+The system administrator upgrading to 3.6 an install whose database is
+PostgreSQL, and whose Funding plugin holds at least one funder, expects
+those funders moved into the submissions' funders lists (Side effects).
+Instead the upgrade fails at that step with a database error saying a
+column does not exist, and does not finish. On MySQL and MariaDB the
+same step completes (read from the code). No release has it: only
+`main`, the coming 3.6.
+Basis: probe, 2026-12-08, on PostgreSQL; code for MySQL and MariaDB. <sup>f-a19</sup>
+
+<a id="a20"></a>
+**A20 — The 3.6 upgrade can give a submission the same registry funder twice, or a registry funder in place of the one the journal named** · 🐞 · user-visible.
+Where the upgrade step that moves the Funding plugin's funders completes
+(on MySQL and MariaDB; on PostgreSQL it fails first, [A19](#a19)), each
+funder the journal recorded is expected once, as the journal named it.
+Instead, two funders on one submission whose Funder Registry IDs lead
+to the same ROR registry record arrive as two identical registry
+funders, each with its own grants, and a grant number both held is
+listed under each. And a funder whose Funder Registry ID leads to two
+registry records arrives as one of them, picked without regard to the
+name the journal recorded, and that name is dropped.
+The upgrade reports neither, and every surface that presents the list
+(Rule 1) carries the duplicate or the substitute until someone corrects
+it by hand. No release has it: only `main`, the coming 3.6.
+Basis: probe, 2026-12-08, with A19's step corrected so it completes on PostgreSQL; code for MySQL and MariaDB. <sup>f-a20</sup>
 
 ### OPS
 
@@ -1131,6 +1180,30 @@ Mechanism: none of the `submission.funders.*` keys has an entry in lib/pkp
 `locale/fr_CA/common.po`; the client prints the key in place of the text.
 The frame's `##submission.funding##` (menu entry, page heading) is
 *Workflow screen & stage access*' A11.
+
+<a id="fn-j"></a>
+**j — the 3.6 upgrade step.** `PKP\migration\upgrade\v3_6_0\I12392_Funders`
+(pkp-lib#12392), registered in each app's `dbscripts/xml/upgrade.xml`;
+no screen or API runs it, and the test installs are installed fresh,
+never upgraded. `up()` renames the Funding plugin's `funders`,
+`funder_settings`, `funder_awards` and `funder_award_settings` tables to
+`*_legacy`, creates the core `funders` (`funder_id`, `submission_id`,
+`ror`, `seq`; no publication column, so the list is submission-wide,
+Rule 12) and `funder_settings`, maps each legacy `funder_identification`
+(a Funder Registry address, its last path segment the ID) to a ROR
+through `lib/rorFundrefData/data/ror_fundref.csv`, and writes one
+`funders` row per legacy funder: a mapped one with its `ror` and no name
+of its own (the name comes from the install's registry copy, fn d), an
+unmapped one with `name` in the submission's language and `fundrefId`,
+and the legacy awards as `grants` (`grantNumber` only). A legacy funder
+with neither a mapping nor a name is skipped with a warning in the
+upgrade log (read from the code). Live-probed 2026-12-08 (f-a19,
+f-a20), the step corrected for PostgreSQL: an unmapped funder kept its
+name ("Unmapped funder") and `fundrefId` `999999999999`; a mapped one
+its ROR and its grant numbers. The 3.5 line has no such step:
+`stable-3_5_0` `lib/pkp` (`c9944f479a`) has no `v3_6_0` upgrade folder
+and creates no core `funders` table, and on 3.5 Funding is the plugin
+gallery's Funding plugin, not bundled with the app.
 
 <a id="fn-s1"></a>
 **s1 — scenario 1 seeding.** One scratch submission (any stage before
@@ -1468,6 +1541,59 @@ theme's stylesheet and its English locale. At the tips, OMP's
 in the sidebar and never read `dataCitations`. The new OJS sections were
 read on the OJS dataset fleet at the PR head with
 `shared/playwright/checks/sync/ojs-6197/walk.js`.
+
+<a id="fn-f-a19"></a>
+**f-a19 — A19 evidence.** Live-probed 2026-12-08 on main, OJS
+`baf7bfcec1`, OMP `8ce492d9bc` and OPS `8302ec2302`, all three with
+`lib/pkp` `33a47e07db` (pkp-lib `main` `c1aef3350a` carries the same
+`I12392_Funders.php`), PostgreSQL, two runs per app, identical: the kept
+driver `shared/playwright/checks/sync/pkp-lib-13917/migrate-driver.php`
+planted the Funding plugin's legacy tables on six submissions of each
+fresh install and ran `I12392_Funders::up()` directly, inside a
+transaction rolled back after (the funder tables read back empty and
+with no `*_legacy` table every time); no screen runs the step. As
+shipped it exited 255 with
+`PHP Fatal error:  Uncaught PDOException: SQLSTATE[42703]: Undefined column: 7 ERROR:  column "id" does not exist`,
+thrown by the first `DB::table('funders')->insertGetId([...])`
+inside the `chunkById()` closure. The insert names no key column, so
+Laravel's (v12.65.0) `PostgresGrammar::compileInsertGetId` appends
+`returning "id"` and `PostgresProcessor::processInsertGetId` reads
+`id`, while the new table's key is `funder_id`. `Installer::executeAction()`
+catches a migration's exception, records it as the upgrade's database
+error and returns false, so the upgrade stops there (read from the
+code). With `'funder_id'` as the insert's second argument (`PG_SHIM=1`)
+`up()` completed on all three apps (exit 0) and logged no warning.
+MySQL and MariaDB, read from the code and not driven (DDL commits
+implicitly there, so the driver's rollback would not hold):
+`MySqlProcessor::processInsertGetId` runs a plain insert and reads
+`getLastInsertId()`; `MariaDbProcessor` and `MariaDbGrammar` extend the
+MySQL ones, which keep the base `compileInsertGetId` with no
+`returning`. First seen 2026-12-07 on OJS (`lib/pkp` `0b62383932`) in
+the PR review of pkp-lib#13436, which told the developer; its
+`fix.diff` carries the argument. pkp-lib#13917 (open) keeps the same
+insert at its head `ddee357262` (read on GitHub 2026-12-08, not driven).
+Not driven: what a failed upgrade leaves behind for a second attempt.
+
+<a id="fn-f-a20"></a>
+**f-a20 — A20 evidence.** Live-probed 2026-12-08 with A19's argument
+added (`PG_SHIM=1`, the step as MySQL and MariaDB run it unmodified,
+read from the code), the same refs and driver as f-a19, two runs per
+app, identical on OJS, OMP and OPS: legacy funders under Funder
+Registry IDs `501100001780` and `100008690` on one submission, both
+mapped by `ror_fundref.csv` to `https://ror.org/04ttjf776`, became two
+`funders` rows with that ROR, grants `A-1`, `SHARED` and `A-2`,
+`SHARED`; the same pair 600 legacy rows apart, across the
+`chunkById(500)` boundary, was duplicated too. `100005956`, which the
+CSV maps to two RORs, became `https://ror.org/02t274463` with its
+legacy name "Ambiguous funder" gone; `501100018965` (two RORs, no
+legacy name) became `https://ror.org/008d63v91`. A mapped funder kept
+no `fundrefId`; every row got `seq` 0; the upgrade log held no line.
+Mechanism: the CSV scan keeps one ROR per Funder Registry ID (a later
+row overwrites), and nothing merges rows by submission and ROR. Tracked
+upstream as pkp-lib#13436; pkp-lib#13917 (open) merges a shared ROR
+into one funder with the grants unioned and leaves an ambiguous ID
+unmapped, with its name kept and a warning, at its head `ddee357262`
+(driven in the PR review of 2026-12-07).
 
 <a id="fn-f-ops1"></a>
 **f-ops1 — OPS1 evidence.** Live-probed 2026-08-28: the OPS submitting

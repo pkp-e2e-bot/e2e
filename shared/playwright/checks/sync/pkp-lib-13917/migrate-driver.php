@@ -7,7 +7,9 @@
  * Funding plugin's legacy tables are created and seeded with the cases below on
  * the install's existing submissions, `up()` runs with a logging stub installer,
  * and the resulting `funders`/`funder_settings` rows are printed as JSON.
- * Nothing persists. Run from the app root with the test config:
+ * Nothing persists on PostgreSQL only: on MySQL and MariaDB every DDL statement commits
+ * implicitly, so the rollback would leave the install's funder tables replaced; never run
+ * it on those lines without a reset after. Run from the app root with the test config:
  *   PKP_CONFIG_FILE=$PWD/config.test.inc.php php <this file>
  * Run it with lib/pkp at the PR head and at the base to compare. On PostgreSQL the
  * migration fails at its first insert into `funders` (insertGetId without the
