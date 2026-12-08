@@ -188,7 +188,9 @@ not defined" ⚠ [A23](#a23). <sup>f</sup>
 <a id="html-view"></a>
 **The HTML view page.** Opened from a free HTML file while "HTML
 Monograph File" is on (Rule 13). The browser tab reads as the PDF view
-page's ("HTML view of the file {file name}"). A bar across the top holds
+page's, "{format name} view of the file {file name}" ("HTML view of the
+file article.html"; "Web view of the file article.html" for a format
+named "Web"). <sup>td28</sup> A bar across the top holds
 only a return arrow, which opens the book's page and whose name for a
 screen reader is a raw code, "##monograph.return##" ⚠ [A10](#a10), and
 the title of the file's version as a link that opens the book's current
@@ -198,10 +200,20 @@ on an older version's file the outdated-version notice (Rule 13a) sits
 between them. <sup>f</sup>
 <sup>td21</sup>
 A link in the file written "omp://press", the plugin's shorthand for
-the press, opens the press's home page. In a file that also holds a
-link to another book, written "omp://monograph/{number}", the file
-shows but none of its "omp://" links works: each keeps its written
-address, and pressing it does nothing ⚠ [A25](#a25). <sup>td26</sup>
+the press, opens the press's home page in the file's place under the
+bar; the browser's address stays the HTML view page's. Where the
+file is written with the plugin's placeholders "{$pressTitle}",
+"{$siteTitle}" or "{$currentUrl}", the page shows in their place the
+press's name, the site's "Site Name" (nothing while the site has none)
+and the address the file is served from: the press's address followed
+by "catalog/download/" and the book's, the format's and the file's
+numbers. In a file that also holds a link to another book, written
+"omp://monograph/{number}", the file shows but none of its "omp://"
+links works: each keeps its written address, and pressing it does
+nothing; its placeholders show as written ⚠ [A25](#a25). <sup>td26</sup>
+While the site has no "Site Name", each opening of any other HTML file,
+with placeholders or without, writes a PHP deprecation notice to the
+server's error log, which no screen shows ⚠ [A30](#a30). <sup>td28</sup>
 
 **The payment page.** A buyer's "Purchase" link leads to the payment page
 of the press's method. With "Manual Fee Payment" it is headed "Manual
@@ -939,7 +951,8 @@ tooling recipe are in the footnote. <sup>s</sup>
      the HTML view page).
    - **"omp://press"**: press "Press link": the HTML view page of
      press.html opens. Press "Visit the press" in it: the press's home
-     page opens (Fields, the HTML view page).
+     page opens in the file's place under the bar (Fields, the HTML view
+     page).
    - **A Markdown file**: open "Shorelines"' page again and press
      "Notes": the browser saves notes.md under its file name and stays
      on the book's page (Rule 13).
@@ -1216,6 +1229,10 @@ Left out of the scenarios above, by reason:
     `docs/issues/U13-OPS1-new-version-preview-called-outdated.md`): a new
     version's preview showing the preview notice alone, and an older
     published version's page keeping the outdated notice [report 2026-10-01]
+  - an HTML file written with "{$pressTitle}", "{$siteTitle}" and
+    "{$currentUrl}" showing the press's name, the site's "Site Name"
+    and the file's address in their place (Fields, the HTML view page)
+    [incidental 2026-12-08]
 - **Nothing new to test**:
   - an unassigned Series editor or assistant role opening the preview
     (Actors row 2)
@@ -1287,6 +1304,9 @@ Left out of the scenarios above, by reason:
   - A29 (the empty chart of a book first published on the first day
     of a month, that day; Rule 20a; scenario 2 meets it when run on
     the first of a month)
+  - A30 (the deprecation notice in the server's error log at each
+    opening of an HTML file while the site has no "Site Name"; Fields,
+    the HTML view page)
 - **No seed**:
   - a purchase completed through PayPal (Rule 14)
   - the "Downloads" chart keeping the figures of the page's first
@@ -1356,6 +1376,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A26](#a26) | A review made public never shows on the published book's page | 🐞 | medium | issues (claude), 2026-11-10 — re-verified |
 | [A24](#a24) | On a press, every file link on a book's preview opens "404 Not Found" | 🐞 | medium | issues (claude), 2026-10-13 — re-verified |
 | [A29](#a29) | An item published on the 1st of a month, or dated in a later month, shows an empty "Downloads" chart | 🐞 | low | issues (claude), 2026-12-02 — re-verified |
+| [A30](#a30) | On a press, opening a book's HTML file writes a PHP deprecation notice to the server's error log while the site has no Site Name | 🐞 | low | — |
 | [A11](#a11) | A buyer who pays by hand never gets the file | ❓ | user-visible | — |
 | [A2](#a2) | A book published only as an Author's Original has no page | ❓ | minor | — |
 | [A21](#a21) | On a preview, "How to Cite" works only for the roles assigned to the book | ❓ | minor | — |
@@ -1765,6 +1786,24 @@ manager picks a bar or line chart under Settings › Website › Appearance
 › Theme, "Usage statistics display options".
 Basis: test run, 2026-12-02. <sup>f-a29</sup>
 
+<a id="a30"></a>
+**A30 — On a press, opening a book's HTML file writes a PHP deprecation notice to the server's error log while the site has no Site Name** · 🐞 · low.
+On a server whose PHP logs deprecation notices, each opening of a
+published book's HTML file in the HTML view page, other than one that
+links another book ([A25](#a25)), adds one notice to the error log:
+"str_replace(): Passing null to parameter #2 ($replace) of
+type array|string is deprecated". It comes while the site has no "Site
+Name" (Administration › "Site Settings"), as on every fresh
+installation ([Site settings A1](U60-site-settings.md#a1)); once a name
+is set, nothing is logged. A visitor's visit and a signed-in reader's
+write it alike, every time: a press keeps no stored copy of the file's
+page, unlike a journal's HTML galley ([Galleys
+OJS4](U46-galleys.md#ojs4)). The file shows normally, its images
+included, and no screen shows the notice. The cause: the page fills in
+the site's name wherever the file asks for it, and uses the empty name
+unchecked. Expected a clean log; observed one notice per visit.
+Basis: probe, 2026-12-08. <sup>f-a30</sup>
+
 ### Retired
 
 <a id="a3"></a>
@@ -1816,6 +1855,9 @@ Basis: test run, 2026-12-02. <sup>f-a29</sup>
 
 <a id="fn-td26"></a>
 **td26** — Live-probed 2026-10-05 (Fields, the HTML view page; A25; two runs): on a scratch press, the Press manager uploaded two HTML files into one "HTML" format of an unpublished book ("Change File", "Set Terms" "Open Access") and published it; the book's page listed both for a visitor, a Reader and the Press manager. The file holding only a link `omp://press` opened under the tab "HTML view of the file …" with its frame reading "Press link Visit the press.", the link's address the press's home page, followed inside the frame to the press's home page. `HtmlGalleyHelper::handleOmpUrl()` rewrites `omp://press` and `omp://monograph/{id}` links; the second fails (f-a25).
+
+<a id="fn-td28"></a>
+**td28** — Live-probed 2026-12-08 on OMP `main` (omp `8ce492d9b`, lib/pkp `33a47e07db`; Fields, the HTML view page; A30; two runs; a visitor, a Reader and the Press manager): a format named "Web" holding article.html opened under the tab "Web view of the file article.html", the "HTML" format's under "HTML view of the file article.html" (template note f, `{$type}` the format's name). The file's frame `iframe[name="htmlFrame"]` carries the title "{format name} of {book title}" ("HTML of I08H a1 book", `submission.representationOfTitle`), the name a screen reader gives it. press.html's "Visit the press" (`omp://press`), pressed inside the frame, loaded the press's home page in the frame while the page's address stayed `catalog/view/…`, with no new tab. A file holding `{$siteTitle}`, `{$pressTitle}` and `{$currentUrl}` read "Site: [] Press: [{press name}] Here: [{press}/catalog/download/{book id}/{format id}/{file id}]" with no Site Name and "Site: [I08H Site Name]" with one: `HtmlGalleyHelper::getHTMLContents()` replaces the three with `str_replace()`, `currentUrl` being `PKPRequest::getRequestUrl()`, the frame's address without its `?inline=1`. A file holding an `omp://monograph/` link kept `{$pressTitle}` as written (A25). The deprecation notice: f-a30.
 
 <a id="fn-g"></a>
 **g** — `CatalogBookHandler::book()`: `version/{publicationId}` picks that publication from the submission's publications into the typed property `public Publication $publication` (no default), so an id matching none leaves it uninitialized and the following `!$this->publication` throws "must not be accessed before initialization" (a server error); an unpublished publication without `canPreview()` throws not found; a non-numeric first argument that is not the version's `urlPath` and has no sub-path is meant to redirect to the current `urlPath` (or id), but passes a string path to `PKPRequest::redirect()`, which takes `?array $path` since lib/pkp bee9547b49 (2024-06-26), so the redirect throws a TypeError, a server error (A16); a numeric one is never redirected. The URL Path resolves through `Repo::submission()->getByUrlPath()`. An unknown number or path fails `OmpPublishedSubmissionRequiredPolicy` with `user.authorization.invalidPublishedSubmission` "An invalid published submission was specified." (OMP `locale/en/locale.po`), and `PKPPageRouter::handleAuthorizationFailure()` sends a signed-out user to Login and a signed-in one to `user/authorizationDenied`. Submission status: `Repo::submission()->getStatusByPublications()` returns published only for a published publication whose `versionStage` is the final stage (Version of Record); the current publication is the last published one in version order (`getCurrentPublicationIdByPublications()`). Notices: `submission.viewingPreview` (link `dashboard/editorial?workflowSubmissionId={id}`) when the shown publication is not published, and `submission.outdatedVersion` whenever it is not the current publication, with `datePublished|date_format:$dateFormatShort`. Incidentals: the URL Path (U70 claim check K5, 2026-09-27: `catalog/book/{path}` opens, catalog links use the path, `catalog/book/{id}` still opens); the Author's Original only (U68 claim check K2, 2026-09-27: the book's page answered 404); the unknown number (U16 claim check K4, 2026-09-25: `catalog/book/999999` landed a visitor on Login). Live-probed 2026-09-28: see td2–td8.
@@ -2115,6 +2157,9 @@ Issue report: [pkp-e2e#962](https://github.com/pkp/e2e/issues/962) ([docs/issues
 <a id="fn-f-a29"></a>
 **f-a29** — `ThemePlugin::downloadStatsCacheMiss()` passes the first version's `datePublished` as `dateStart` to `getTimeline()`, whose `dateEnd` defaults to yesterday (`PKPStatsPublicationService::getDefaultArgs()`, `date('Y-m-d', strtotime('yesterday'))`); on the 1st, `getEmptyTimelineIntervals()` from that day to the last day of the previous month gives no month, so the server returns no months and `lib/pkp/js/usage-stats-chart.js`, which builds its months from January of the years in the data, builds none. The result is kept by `Cache::remember("downloadStats-{id}", 86400)` (note n). On any other day the start and the end share a month. Code read on OMP `main` (lib/pkp 3e56836292). Test runs 2026-12-01: pkp-e2e CI push runs 46569799270 (main caec7f9a) and 46575045146, OMP scenario 2 red at both tries on "Tidepools", published that day, its chart's month labels empty where "Jan 2026" … "Dec 2026" was expected; green on every run of 2026-11-30. The same day on a reset local OMP install: the same empty labels, the page showing the "Downloads" heading and "Published" "December 1, 2026". The article and preprint pages run the same code (Article landing page & reading, its Rule 17a).
 Issue report: [pkp-e2e#1134](https://github.com/pkp/e2e/issues/1134) ([docs/issues/U13-A18-downloads-chart-empty-on-first-of-month.md](../issues/U13-A18-downloads-chart-empty-on-first-of-month.md)).
+
+<a id="fn-f-a30"></a>
+**f-a30** — OMP `plugins/generic/htmlMonographFile/classes/HtmlGalleyHelper::getHTMLContents()` (on `stable-3_5_0` the same `str_replace()` in `HtmlMonographFilePlugin.php`, its `siteTitle` entry; read, not driven) fills `{$pressTitle}`, `{$siteTitle}` and `{$currentUrl}` with `str_replace()`; `siteTitle` is `$site->getLocalizedTitle()`, null while `site_settings` holds no `title`, as on a fresh install, and PHP 8.1 and later raise `E_DEPRECATED`. The replacement runs after the `omp://` rewrite, so a file whose `omp://monograph/` link throws (A25) never reaches it (code). Neither `HtmlMonographFilePlugin` nor `HtmlGalleyHelper` caches the prepared file, where OJS's twin keeps a signed-out reader's copy in `Cache::remember()` (Galleys OJS3, OJS4). Live-probed 2026-12-08 on OMP `main` (omp `8ce492d9b`, lib/pkp `33a47e07db`; two runs): the fleet's own server logs with `E_ALL & ~E_DEPRECATED` and showed no deprecation during any browser read; the frame's request `catalog/download/{book}/{format}/{file}?inline=1`, replayed through `index.php` in the PHP CLI with `E_ALL`, wrote one "PHP Deprecated: str_replace(): Passing null to parameter #2 ($replace) of type array|string is deprecated in …/plugins/generic/htmlMonographFile/classes/HtmlGalleyHelper.php" per replay, signed out and in a Reader's session, twice in a row each, on a file with an image and on a file holding the placeholders; the view page's own address `catalog/view/…` replayed wrote nothing. With a Site Name set ("I08H Site Name", "I08H Nom du site") the same replays wrote nothing; emptied again, one per replay. In the browser the file rendered in every state, its image loaded, signed out and as the Reader.
 
 ## Reference — entry points & surfaces
 
