@@ -97,6 +97,8 @@ a long day's context. More work is more runs, never a longer one.
    `close-candidate` on the pkp-e2e issues the rows name, takes them
    off where they no longer hold, and writes each row's "Owed on
    pkp-lib" cell. It writes to pkp-e2e and the tracking file only.
+   Then `npm run hk -- related --post` adds the "Related to" link for
+   every `linked` row the run wrote (REPORT.md "As a GitHub issue").
 7. **End pushed.** Commit and push to pkp-e2e `main`, and post a
    one-paragraph summary to the channel: issues read and how they fell
    (bugs, not bugs, for a person), how many the two reads disagreed on,
@@ -276,10 +278,10 @@ there than on `main`. The Conclusion then names that code and says
   a bug is called new, `docs/issues/` and the specs' registers are
   grepped for the class and method the reads name and for the
   symptom's words. When a report already covers it, that report's
-  Upstream bullet gains the pkp-lib issue (REPORT.md "Upstream"), the
-  row's pkp-e2e cell names its issue, and then
-  `npm run hk -- file <report> --post` updates the issue and adds the
-  "Related to" link, which it reads from the row.
+  Upstream bullet gains the pkp-lib issue (REPORT.md "Upstream"), its
+  issue is updated with `npm run hk -- file <report> --post`, and the
+  row's pkp-e2e cell names it. The "Related to" link between the two
+  issues is added at the end of the run (step 6).
 - **A bug nobody can walk** (a plugin the installs do not carry, a
   live outside service, a database far larger than the dataset, an
   upgrade from old data the dataset does not have) still gets its
