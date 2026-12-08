@@ -21,7 +21,16 @@
  * - PluginUploadWindow — the "Upload A New Plugin" / "Upgrade Plugin"
  *   window: the file field, "Upload File" / "Change File", "Save",
  *   "Cancel", "Close".
- * - WebsitePluginsPage — a context's Settings › Website › "Plugins".
+ * - GalleryList — the "Plugin Gallery" list (a staged list,
+ *   shared/playwright/support/pluginGallery.js): its title, header links,
+ *   column headings, rows by plugin name with their "Description" and
+ *   "Status", the filter (category drop-down, text box, "Search") and a
+ *   name's details.
+ * - GalleryDetailsWindow — a gallery plugin's details window: the status
+ *   sentence or "Install" / "Upgrade", the release line and its notes, the
+ *   maintainer, the home page, the description.
+ * - WebsitePluginsPage — a context's Settings › Website › "Plugins", with
+ *   `openGallery()` for its "Plugin Gallery" tab.
  * - SitePluginsPage — Administration › "Site Settings" › "Plugins" (U60's
  *   SiteSettingsPage for the shell).
  * - WizardPluginsPage — Administration › Hosted Journals › a context's
@@ -51,8 +60,22 @@
  *   `save-upload-plugin`; "Delete" opens a confirmation whose "OK" posts
  *   `delete-plugin`; component calls are hyphenated in the address;
  * - every landing on these pages also fetches the Plugin Gallery's list,
- *   which answers 500 on the test installs (spec A1): nothing here waits
- *   on it.
+ *   which answers 500 on the test installs (spec A1) unless a test has
+ *   staged one in the application's cache: nothing for the installed list
+ *   waits on it;
+ * - the gallery is a legacy grid too, `plugingallerygrid`, fetched as the
+ *   page opens (`plugin-gallery-grid/fetch-grid`); its rows are
+ *   `tr.gridRow` with the name a link (`view-plugin?rowId=<n>`, the row's
+ *   place in the list), the summary and the status cell; its filter form
+ *   `#pluginGallerySearchForm` (`category`, `pluginText`) is hidden at
+ *   landing behind the header's "Search" and hidden again after each
+ *   search, the box keeping its text (U62 S6 test author, 2026-12-08);
+ * - a name opens the details in a side window headed with the name
+ *   (`view-plugin`), `.pkp_plugin_details`: `.status` holds "Install" /
+ *   "Upgrade" (`.action_button`, a link) or the sentence (`.status_notice`)
+ *   and, unless incompatible, `.release` and `.release_description`; then
+ *   `.maintainer .author` (a mail link when an address is given),
+ *   `.institution`, `.url a`, `.description`.
  */
 const {expect} = require('@playwright/test');
 const {BasePage} = require('./BasePage.js');
@@ -70,6 +93,12 @@ const exactText = (s) => new RegExp(`^\\s*${escapeRegExp(s)}\\s*$`);
 const GRID =
     '.pkp_controllers_grid[id^="component-grid-settings-plugins-settingsplugingrid-"]:visible, ' +
     '.pkp_controllers_grid[id^="component-grid-admin-plugins-adminplugingrid-"]:visible';
+
+/** The Plugin Gallery's grid, whichever page shows it. */
+const GALLERY_GRID = '.pkp_controllers_grid[id^="component-grid-plugins-plugingallerygrid-"]:visible';
+
+/** A response of the gallery's own component call (`op` hyphenated). */
+const isGalleryCall = (op) => (response) => new RegExp(`/plugin-gallery-grid/${op}(\\?|$)`).test(response.url());
 
 /** A response of the installed list's own component call (`op` hyphenated). */
 const isGridCall = (op) => (response) => new RegExp(`/(settings|admin)-plugin-grid/${op}(\\?|$)`).test(response.url());
@@ -527,6 +556,164 @@ async function pastModalCloseWindow(page) {
 }
 
 // ---------------------------------------------------------------------------
+// "Plugin Gallery"
+// ---------------------------------------------------------------------------
+
+class GalleryDetailsWindow extends BasePage {
+    /**
+     * @param {import('@playwright/test').Page} page
+     * @param {string} name the plugin's name (the window's heading)
+     */
+    constructor(page, name) {
+        super(page);
+        this.name = name;
+        this.dialog = page.getByRole('dialog', {name, exact: true});
+        this.heading = this.dialog.getByRole('heading', {name, exact: true, level: 1});
+        this.details = this.dialog.locator('.pkp_plugin_details');
+        /** The block at the top: the button or the status sentence, then the release. */
+        this.statusBlock = this.details.locator('.status').first();
+        this.installButton = this.statusBlock.locator('.action_button').getByRole('link', {name: 'Install', exact: true});
+        this.upgradeButton = this.statusBlock.locator('.action_button').getByRole('link', {name: 'Upgrade', exact: true});
+        /** The status sentence (shown in place of the button). */
+        this.statusSentence = this.statusBlock.locator('.status_notice');
+        /** "v{version} released on {date}". */
+        this.release = this.statusBlock.locator('.release');
+        /** The release's notes, under the release line. */
+        this.releaseNotes = this.statusBlock.locator('.release_description');
+        this.maintainer = this.details.locator('.maintainer .author');
+        this.institution = this.details.locator('.maintainer .institution');
+        this.homepage = this.details.locator('.url a');
+        this.description = this.details.locator('.description');
+        this.closeButton = this.dialog.getByRole('button', {name: 'Close', exact: true});
+    }
+
+    /** The window is up with its details loaded. */
+    async ready() {
+        await expect(this.heading).toBeVisible({timeout: T});
+        await expect(this.details).toBeVisible({timeout: T});
+        await waitForJQueryIdle(this.page);
+    }
+
+    /**
+     * The vertical order of the given parts as shown (each one's top), for
+     * "at its top" and "under it" claims; every part must be visible.
+     *
+     * @param {import('@playwright/test').Locator[]} parts
+     */
+    async tops(parts) {
+        const out = [];
+        for (const part of parts) {
+            await expect(part).toBeVisible({timeout: T});
+            const box = await part.boundingBox();
+            if (!box) throw new Error('GalleryDetailsWindow.tops: a part has no box');
+            out.push(box.y);
+        }
+        return out;
+    }
+
+    /** Close the window with its "Close". */
+    async close() {
+        await this.closeButton.click();
+        await expect(this.dialog).toHaveCount(0, {timeout: T});
+        await pastModalCloseWindow(this.page);
+    }
+}
+
+class GalleryList extends BasePage {
+    /** @param {import('@playwright/test').Page} page */
+    constructor(page) {
+        super(page);
+        this.grid = page.locator(GALLERY_GRID).first();
+        this.title = this.grid.locator('.header h4');
+        this.headerLinks = this.grid.locator('.header .actions a:visible');
+        this.searchLink = this.grid.locator('.header .actions a').filter({hasText: 'Search'}).first();
+        this.columns = this.grid.locator('thead th');
+        this.table = this.grid.locator('table').first();
+        this.rows = this.grid.locator('tbody:not(.empty) > tr.gridRow');
+        /** Every listed plugin's name (the link in its "Name" cell). */
+        this.names = this.rows.locator('td:first-child a');
+        this.emptyLine = this.grid.locator('tbody.empty');
+        this.filterForm = this.grid.locator('form#pluginGallerySearchForm, form.filter').first();
+        this.categorySelect = this.filterForm.locator('select[name="category"]');
+        this.textBox = this.filterForm.locator('input[name="pluginText"]');
+        this.filterButton = this.filterForm.getByRole('button', {name: 'Search', exact: true});
+    }
+
+    /** The list is up: its title and its header (the grid arrives with the page's own fetch). */
+    async ready() {
+        await expect(this.title).toBeVisible({timeout: T});
+        await expect(this.columns.first()).toBeVisible({timeout: T});
+        await waitForJQueryIdle(this.page);
+    }
+
+    /** A plugin's row by its name. */
+    row(name) {
+        return this.rows.filter({has: this.page.getByRole('link', {name, exact: true})});
+    }
+
+    /** A row's name link. */
+    nameLink(name) {
+        return this.row(name).getByRole('link', {name, exact: true});
+    }
+
+    /** A row's "Description" cell (the plugin's summary). */
+    rowDescription(name) {
+        return this.row(name).locator('td').nth(1);
+    }
+
+    /** A row's "Status" cell. */
+    rowStatus(name) {
+        return this.row(name).locator('td').nth(2);
+    }
+
+    /** Show the filter with the header's "Search" (when it is hidden). */
+    async openFilter() {
+        if (!(await this.filterForm.isVisible())) {
+            await this.searchLink.click();
+        }
+        await expect(this.textBox).toBeVisible({timeout: T});
+    }
+
+    /**
+     * Search: the filter shown, the drop-down set to `category` (a label)
+     * when given, the box set to `text` when given ('' clears it), then the
+     * filter's "Search" pressed; returns once the list's fetch has answered
+     * and the grid has redrawn.
+     *
+     * @param {{text?: string, category?: string}} options
+     */
+    async search({text, category} = {}) {
+        await this.openFilter();
+        if (category !== undefined) {
+            await this.categorySelect.selectOption({label: category});
+        }
+        if (text !== undefined) {
+            await this.textBox.fill(text);
+        }
+        const fetched = this.page.waitForResponse(isGalleryCall('fetch-grid'), {timeout: T});
+        await this.filterButton.click();
+        expect((await fetched).status()).toBe(200);
+        await waitForJQueryIdle(this.page);
+        await expect(this.title).toBeVisible({timeout: T});
+    }
+
+    /**
+     * Press a plugin's name: its details window, ready (the details' own
+     * fetch answered 200).
+     *
+     * @param {string} name
+     */
+    async openDetails(name) {
+        const fetched = this.page.waitForResponse(isGalleryCall('view-plugin'), {timeout: T});
+        await this.nameLink(name).click();
+        expect((await fetched).status(), `the details of "${name}" (view-plugin)`).toBe(200);
+        const win = new GalleryDetailsWindow(this.page, name);
+        await win.ready();
+        return win;
+    }
+}
+
+// ---------------------------------------------------------------------------
 // The three pages
 // ---------------------------------------------------------------------------
 
@@ -546,7 +733,9 @@ class WebsitePluginsPage extends BasePage {
         this.topTabs = page.getByRole('main').getByRole('tablist').first().getByRole('tab');
         this.pluginsTab = this.topTabs.filter({hasText: exactText('Plugins')});
         this.innerTabs = pluginsInnerTabs(page);
+        this.galleryTab = this.innerTabs.filter({hasText: exactText('Plugin Gallery')});
         this.list = new PluginsList(page);
+        this.gallery = new GalleryList(page);
     }
 
     url() {
@@ -560,6 +749,14 @@ class WebsitePluginsPage extends BasePage {
         await this.pluginsTab.click();
         await expect(this.pluginsTab).toHaveAttribute('aria-selected', 'true', {timeout: T});
         await this.list.ready();
+    }
+
+    /** Press the inner "Plugin Gallery" tab (on "Plugins"): the gallery's list, ready. */
+    async openGallery() {
+        await this.galleryTab.click();
+        await expect(this.galleryTab).toHaveAttribute('aria-selected', 'true', {timeout: T});
+        await this.gallery.ready();
+        return this.gallery;
     }
 
     /** Reload the page (it lands on "Appearance") and open "Plugins" again. */
@@ -626,6 +823,8 @@ class WizardPluginsPage extends BasePage {
 module.exports = {
     PluginsList,
     PluginUploadWindow,
+    GalleryList,
+    GalleryDetailsWindow,
     WebsitePluginsPage,
     SitePluginsPage,
     WizardPluginsPage,

@@ -70,13 +70,15 @@ window of the same name:
 |------------------|-----------|-------|
 | "Select plugin file" | Yes (marked with an asterisk; "Required fields are marked with an asterisk: *" under the window's "Save") | "Upload File" opens the computer's file picker, or a file is dropped on "Drag and drop a file here to begin upload"; once a file is up the button reads "Change File". The package must be a ".tar.gz" archive holding the plugin's "version.xml", in a folder or at the archive's root (Rules 16, 17) <sup>k</sup> <sup>td10</sup> <sup>td11</sup> |
 
-**"Plugin Gallery"** (Rules 22–26), top to bottom: a filter (a
-drop-down reading "All Categories", a text box, and "Search"); the list
-titled "Plugin Gallery" with the columns "Name" (each name a link to the
-plugin's details), "Description" and "Status". "Status" reads "Up to
-date", "Can be upgraded", "Newer than available version", "Not
-Available", or nothing for a plugin not installed. <sup>o</sup>
-<sup>td22</sup>
+**"Plugin Gallery"** (Rules 22–26), top to bottom: a filter, hidden
+until "Search" at the list's top right is pressed: a drop-down reading
+"All Categories", a text box and a "Search" button; after each search it
+is hidden again, and the box keeps the text typed in it. Then the list
+titled "Plugin Gallery", with "Search" at its right and the columns
+"Name" (each name a link to the plugin's details), "Description" and
+"Status". "Status" reads "Up to date", "Can be upgraded", "Newer than
+available version", "Not Available", or nothing for a plugin not
+installed. <sup>o</sup> <sup>td22</sup>
 
 **A gallery plugin's details** (Rule 25), a window headed with the
 plugin's name, top to bottom: the status sentence or the "Install" /
@@ -86,10 +88,12 @@ Project team."; "Reviewed": "This plugin has been reviewed and approved
 by the Public Knowledge Project team."; "Partner": "This plugin is
 provided by one of our development partners."); for an installed plugin
 "Installed version: {version}"; "v{version} released on {date}" and the
-release's notes; the maintainer's name (a mail link when an address is
-given) and institution; the plugin's home page as a link opening a new
-tab; the description and, when given, the installation instructions.
-None of these is shown for a plugin with no compatible version.
+release's notes; the maintainer's name, as a mail link to their
+address, and their institution (a plugin whose maintainer has no
+address or no institution in the gallery's list opens no details,
+Rule 25a); the plugin's home page as a link opening a new tab; the
+description and, when given, the installation instructions. None of
+these is shown for a plugin with no compatible version.
 <sup>p</sup> <sup>td22</sup>
 
 ## Rules & state
@@ -363,8 +367,8 @@ None of these is shown for a plugin with no compatible version.
     versions; "Status" is empty for a plugin not installed (Fields).
     <sup>td22</sup>
 
-    Searching the gallery (Rule 24), the details' status sentences
-    (Rule 25), installing from it (Rule 26) and Actors row 10 are read
+    Installing from the gallery (Rule 26) and every status sentence of
+    Rule 25 except "The plugin has not yet been installed." are read
     from the code, since the test installs cannot download a package
     from PKP's site. <sup>o</sup> <sup>p</sup>
 23. **Without a connection.** When the installation cannot reach PKP's
@@ -380,7 +384,8 @@ None of these is shown for a plugin with no compatible version.
     release notes (the notes a plugin's details show under its version
     line, Fields): the tab stays on "Loading", though every other entry
     is complete ⚠ [A19](#a19). <sup>f-a19</sup>
-24. **Searching the gallery.** The category drop-down and "Search" leave
+24. **Searching the gallery.** "Search" at the list's top right shows
+    the filter (Fields). The category drop-down and "Search" leave
     that category's plugins; typed text leaves the plugins whose entry
     (name, summary, description, maintainer and the rest) contains it,
     in any case. <sup>o</sup>
@@ -394,6 +399,16 @@ None of these is shown for a plugin with no compatible version.
     installs through the Plugin Gallery are disabled by the Site
     Administrator." or "Plugin upgrades through the Plugin Gallery are
     disabled by the Site Administrator." <sup>p</sup>
+
+25a. **A maintainer with no address.** When a plugin's maintainer
+    has no email address in the gallery's list, the plugin is listed
+    as usual, but pressing its name makes the application fail on the
+    server: a window headed "Error" reading "An unexpected error has
+    occurred. Please reload the page and try again." opens with "OK",
+    in place of the details, for the Site Administrator and the
+    Journal Manager alike ⚠ [A20](#a20). A maintainer with no
+    institution does the same, read from the code. <sup>f-a20</sup>
+
 26. **Installing from the gallery.** For the Site Administrator, a
     plugin not yet installed shows "Install" and an older installed one
     "Upgrade" in place of the sentence. Pressing it asks "Are you sure
@@ -488,7 +503,7 @@ name in quotes, where "on" reads "1"; the second has no row there
 
 Every scenario runs on a scratch journal with throwaway accounts, signed
 in as its Journal Manager or as the Site Administrator (a ready
-account); scenarios 3 to 5 change the whole installation, so they run
+account); scenarios 3 to 6 change the whole installation, so they run
 one at a time and put back what they changed. <sup>sc</sup>
 
 1. **A journal's installed plugins**
@@ -737,6 +752,52 @@ one at a time and put back what they changed. <sup>sc</sup>
      "Plugins": "Generic Plugins" still has no "Harbour Test Plugin" row
      (Rule 21). <sup>sc</sup>
 
+6. **The Plugin Gallery with a list in place**
+
+   Given: Site Administrator, on a scratch journal's Settings › Website
+   › "Plugins", with the scratch journal's Journal Manager signed in in
+   a second browser and the gallery reading a list of the scenario's
+   own, in which "Beacon Gallery Plugin", a generic plugin, and
+   "Lantern Gallery Plugin", a block plugin, each have a release
+   1.0.0.0 for this application's version, dated 2026-12-07 and with
+   release notes ([A19](#a19)), and "Anchor Gallery Plugin", a generic
+   plugin, has one release, for the application's version 3.1.0.0
+   alone; "Beacon Gallery
+   Plugin" has the summary "Sends a beacon.", the description "A plugin
+   of the gallery tests.", the release notes "First release.", the
+   maintainer "Beacon Maintainer" and the home page
+   "https://beacon.example.org"; every maintainer has an email address
+   and the institution "Harbour Institute" (Rule 25a); only "Lantern
+   Gallery Plugin"'s entry holds the word "lantern", and none of the
+   three is installed.
+
+   - **The list**: press the "Plugin Gallery" tab: the list titled
+     "Plugin Gallery", with "Search" at its right and the columns
+     "Name", "Description" and "Status". "Beacon Gallery Plugin" is
+     listed with "Sends a beacon." under "Description", and "Lantern
+     Gallery Plugin" is listed too, each with an empty "Status"; "Anchor
+     Gallery Plugin" is not listed (Rule 22; Fields). Press "Search": a
+     drop-down reading "All Categories", a text box and "Search" stand
+     above the list (Rule 24; Fields).
+   - **Searching by text**: type LANTERN in the box and press "Search":
+     "Lantern Gallery Plugin" alone remains, and the drop-down and the
+     box are hidden again (Rule 24; Fields).
+   - **Searching by category**: press "Search" at the list's top right
+     again: the box still reads "LANTERN". Clear it, choose "Generic
+     Plugins" in the drop-down and press "Search": "Beacon Gallery
+     Plugin" alone remains (Rule 24).
+   - **A plugin's details**: press "Beacon Gallery Plugin": a window
+     headed "Beacon Gallery Plugin" opens with "Install" at its top
+     where a status sentence would be, then "v1.0.0.0 released on
+     2026-12-07" with "First release." under it, "Beacon Maintainer",
+     "https://beacon.example.org" as a link, and "A plugin of the
+     gallery tests." "Install" is not pressed (Rules 25, 26; Fields).
+   - **Control**: the Journal Manager opens the scratch journal's
+     Settings › Website › "Plugins" › "Plugin Gallery" and presses
+     "Beacon Gallery Plugin": the window reads "The plugin has not yet
+     been installed." at its top and offers no "Install" (Rules 25, 26;
+     Actors row 10). <sup>sc</sup>
+
 ## Coverage
 
 Left out of the scenarios above, by reason:
@@ -752,10 +813,14 @@ Left out of the scenarios above, by reason:
   - the guard for A14: an upgrade through a row's "Upgrade" whose new release makes its own installation step create one more table (Rule 18) leaves that table in the database [incidental 2026-11-23]
   - the guard for A16: after a row's "Upgrade" of a journal's theme with a ".less" style (Rule 18a), the journal's public pages show the new styles at their next load, with no "Delete Template Cache" or "Save"; waits for the fix [incidental 2026-11-30]
   - the guard for A17: the command-line tool on "Dublin Core 1.1 metadata" ends without an error (Rule 18b); waits for the fix [incidental 2026-11-30]
-  - the Plugin Gallery with a list in place: the plugins with a release for this version listed with their summary and "Status", one with none left out, a search narrowing the list, and a name opening its details with "Install" for the Site Administrator (Actors row 9; Rules 22, 24, 25; Fields) [incidental 2026-12-07]
   - the guard for A18: on an installation upgraded from 3.4, opening a public page writes no "Acron" error to the server's log (Rule 21); waits for the fix [incidental 2026-12-07]
   - the guard for A19: a gallery list in which one plugin's release has no release notes still lists every plugin (Rule 23); waits for the fix [incidental 2026-12-07]
+  - the guard for A20: a gallery plugin whose maintainer has no email address opens its details, the maintainer's name as plain text (Rule 25a); waits for the fix [other 2026-12-08]
 - **Rarely met**:
+  - the Plugin Gallery's statuses for an installed plugin: "Up to
+    date", "Can be upgraded", "Newer than available version" and "Not
+    Available" in "Status", and the details' matching status sentences
+    (Rule 25; Fields)
   - "Delete" when the server cannot remove the plugin's files: an
     installation whose plugins folder the web server cannot write
     (Rule 21)
@@ -808,6 +873,8 @@ Left out of the scenarios above, by reason:
     page for a plugin this version no longer ships; Rule 21)
   - A19 (one gallery entry with no release notes leaving the whole
     gallery on "Loading"; Rule 23)
+  - A20 (a gallery plugin whose maintainer has no email address
+    opening an "Error" window instead of its details; Rule 25a)
 - **No seed**:
   - installing or upgrading from the Plugin Gallery, since the test
     installs cannot download a package from PKP's site (Actors row 10;
@@ -862,6 +929,7 @@ unless an entry notes otherwise; the team settles them on spec review.
 | [A17](#a17) | Server administrator: the command-line plugin installer stops with a PHP fatal error on plugins that ship with the application | 🐞 | low · crash: server | issues (claude), 2026-12-01 — re-verified |
 | [A18](#a18) | After an upgrade from 3.4, every page writes an error to the server's log for a plugin the application no longer ships | 🐞 | low | — |
 | [A19](#a19) | One gallery entry with no release notes leaves the whole "Plugin Gallery" on "Loading" | 🐞 | low · crash: server | — |
+| [A20](#a20) | A gallery plugin whose maintainer has no email address opens an "Error" window instead of its details | 🐞 | low · crash: server | — |
 | [A4](#a4) | "Delete" is offered on plugins nobody can switch off, and on the theme in use | ❓ | minor | — |
 | [A6](#a6) | A Site Administrator with no manager role in a journal cannot switch its plugins | ❓ | minor | — |
 | [A8](#a8) | The theme a journal uses can be switched off | ❓ | user-visible · crash: server | — |
@@ -1206,6 +1274,25 @@ so only a malformed entry, in PKP's list or in another gallery source
 (Settings bullet 2), reaches it, but one such entry costs the whole
 gallery.
 Basis: probe, 2026-12-07. <sup>f-a19</sup>
+
+<a id="a20"></a>
+**A20 — A gallery plugin whose maintainer has no email address opens an "Error" window instead of its details** · 🐞 · low · crash: server.
+When a plugin's maintainer has no email address in the gallery's
+list, the "Plugin Gallery" tab lists the plugin as usual, but pressing
+its name makes the application fail on the server: a window headed
+"Error" reads "An unexpected error has occurred. Please reload the
+page and try again." with "OK", and the details never open, for the
+Site Administrator and the Journal Manager alike. Expected: the
+details, with the maintainer's name as plain text. Read from the code,
+a maintainer with no institution does the same. PKP's own list gives
+every maintainer both, so only an entry of another shape, in PKP's
+list or in another gallery source (Settings bullet 2), meets it; that
+plugin's details, and its "Install" or "Upgrade", are then out of
+reach. It broke when the code was tidied up in 2024: a regression,
+not a choice. Seen
+on a journal; a press and a preprint server open the details with the
+same code (read from their files, not driven).
+Since: 2024-06-27 (3.5.0 and later) · Basis: test run, 2026-12-08. <sup>f-a20</sup>
 
 ### OMP
 
@@ -1587,10 +1674,15 @@ does not store null); `_getDocument()` then calls
 `GuzzleHttp\Exception\TransferException` only). The test installs'
 `config.test.inc.php` routes outbound HTTP to a dead proxy
 (`http://127.0.0.1:9`), so PKP's list never loads there (A1), and a
-list put into the application's own cache does (td22): Rule 24, the
-gallery's filter and Settings bullet 2 are read from the code. The tab
-itself was live-probed 2026-09-27 as the second inner tab of all three
-screens, three apps. The cache key is the same default address on OJS,
+list put into the application's own cache does (td22): Settings
+bullet 2, and Rule 24's match on the parts of an entry other than the
+name, are read from the code. Test run 2026-12-08 (Rule 24; Fields;
+scenario 6 on OJS, OMP and OPS `main`): the gallery's filter was hidden
+at first, with "Search" alone at the list's top right; "Search" showed
+it above the list; after the search for LANTERN it was hidden again,
+and "Search" pressed again showed the box still reading "LANTERN".
+The tab itself was live-probed 2026-09-27 as the second inner tab of
+all three screens, three apps. The cache key is the same default address on OJS,
 OMP and OPS (seen 2026-12-07). Filter `pluginGalleryGridFilter.tpl`
 (`category`, `pluginText`, "Search"). Columns: `common.name` with a
 `moreInformation` link (`viewPlugin`), `common.description` (the
@@ -1801,11 +1893,13 @@ scratch context and on the site's list, "Custom Block Manager"
 unticked on the site's list, "Web Feed Plugin" ticked with "Settings"
 in its row. Scenarios 1 and 2 run with the rest of the suite; 3 ticks
 plugins on the site's list, which every test shares, and 4 and 5 put
-plugin folders into the checkout that every fleet of the app serves, so
-these three run alone (`@solo`) and put back what they changed: 3
-unticks the site's "Google Analytics Plugin" after its control, 4
-deletes its two plugins (through the row's "Delete" or the tooling), 5
-deletes its own through the scenario. The packages are built by the
+plugin folders into the checkout that every fleet of the app serves,
+and 6 puts a gallery list into the application's cache, which every
+test of the app reads, so these four run alone (`@solo`) and put back
+what they changed: 3 unticks the site's "Google Analytics Plugin"
+after its control, 4 deletes its two plugins (through the row's
+"Delete" or the tooling), 5 deletes its own through the scenario, 6
+removes its list in the teardown. The packages are built by the
 test from files kept with the tests, the way
 `shared/playwright/checks/U62/K2/pkg.js` builds its scratch plugins
 (`u62k2test` at three versions, `u62k2on` packed at the archive's root
@@ -1845,6 +1939,24 @@ on the first scratch journal and a
 submission published into that issue through the submission
 scenario's `issue` key, titled "Tides of the Harbour"; the journal is
 left with "Default Theme" unticked, which no other test reads.
+Scenario 6's list is a gallery XML the test writes: the three
+plugins of its given, each a
+`<plugin category="generic|block" product="…">` with `<name>`,
+`<homepage>`, `<summary>`, `<description>` and `<maintainer>` (its
+`<name>`, `<institution>` "Harbour Institute" and an `<email>` at
+`mail.test`, f-a20), and one
+`<release date="2026-12-07" version="1.0.0.0">` whose
+`<compatibility>` names the running application and its version, or
+`3.1.0.0` for "Anchor Gallery Plugin", every release with its
+`<description>` (f-a19). It is put into the application's cache under
+the key `PluginGalleryDAO::getCachedDocument()` reads by the kept
+script `shared/playwright/checks/U62/I07B/gallery-cache.php`
+(`put <xml file>` before the page opens, `forget` in the teardown;
+run in the app checkout's root with the fleet's `PKP_CONFIG_FILE`; the
+entry lasts 10 minutes), as td22's probe staged it; without it the tab
+stays on "Loading" (A1). The product names are run-tagged and match no
+installed plugin, so every "Status" is empty. "Install" is never
+pressed: the test installs cannot download a package (fn-o, fn-p).
 Live-probed 2026-09-27: on each scratch context Users & Roles
 lists `admin` as "Journal manager" ("Press manager", "Preprint Server
 manager"), and "Google Analytics Plugin" arrives unticked.
@@ -2245,6 +2357,32 @@ second's compatible release had no `<description>` made
 `manager.maya`, and on Administration › Site Settings; the tab held
 "Loading" with its spinner and no notice. The same list with the
 release's `<description>` in place listed the plugins (td22).
+
+<a id="fn-f-a20"></a>
+**f-a20** — `GalleryPlugin::getContactEmail(): string` returns
+`getData('contactEmail')`, which `PluginGalleryDAO` leaves null when
+the entry's `<maintainer>` has no `<email>`; `viewPlugin.tpl`'s
+`{if $plugin->getContactEmail()}` (which prints the plain name when the
+address is empty) then throws `TypeError: PKP\plugins\GalleryPlugin::getContactEmail(): Return value must be of type string, null returned`,
+which `PluginGalleryGridHandler::viewPlugin()` does not catch.
+`getContactInstitutionName(): string` is the same for a missing
+`<institution>` (read from the code, not driven). The return types
+came with "Coding standards: constants, typehints, etc" (pkp/pkp-lib
+`58b127b62a`, 2024-06-27, in every 3.5.0 tag and on `main`), so the
+behavior is a modernization-window decay (multi-app rule 6); `?string`
+returns, or `?? ''`, would keep the details. `GalleryPlugin` and
+`viewPlugin.tpl` are lib/pkp's, with no override in OJS, OMP or OPS.
+Test run 2026-12-08 (Rule 25a; OJS `main`, scenario 6's list with
+each `<maintainer>` holding `<name>` and `<institution>` only; the
+test's first run and a probe the same day), on a scratch journal's Settings › Website › "Plugins" › "Plugin Gallery"
+as `admin` and as the journal's Journal Manager: the list showed the
+plugins, and pressing "Beacon Gallery Plugin" made
+`GET …/$$$call$$$/grid/plugins/plugin-gallery-grid/view-plugin?rowId=1`
+answer 500 (four times in the probe) and opened the dialog "Error", "An
+unexpected error has occurred. Please reload the page and try again.",
+"OK"; the server log held the `TypeError` above, from the compiled
+`viewPlugin.tpl`. The same list with `<email>` added opened the
+details (scenario 6, as it now runs, on OJS, OMP and OPS).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn-i. Live-probed 2026-09-27 (OJS, two runs): with

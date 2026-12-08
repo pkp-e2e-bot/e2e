@@ -2,7 +2,7 @@
 /**
  * @file playwright/tests/serial/U62-plugins-management.spec.js
  *
- * Plugins management — OPS suite: scenarios 1–5 (all common), on scratch
+ * Plugins management — OPS suite: scenarios 1–6 (all common), on scratch
  * preprint servers ("journal" in the spec's scenario titles).
  * Spec: docs/specs/U62-plugins-management.md
  *
@@ -10,16 +10,18 @@
  * which every test shares, and S4 and S5 upload, upgrade and delete
  * plugins, which lands in `plugins/generic/<name>` of the app checkout
  * that every worker server reads, so every server's and the site's list
- * shows them; the three carry `@solo` and run alone in the `ops-solo`
- * project (harness.md "Project chain"; spec footnote sc). S1 and S2 read
- * and tick on scratch servers of their own and run in `ops-serial`.
- * S3 puts back the site's ticks in a `finally`; S4 and S5 remove what they
- * uploaded through the row's "Delete", and the `afterAll` removes any
- * folder their own packages created that is still there.
+ * shows them, and S6 puts a gallery list into the application's cache,
+ * which every test of the app reads; the four carry `@solo` and run alone
+ * in the `ops-solo` project (harness.md "Project chain"; spec footnote
+ * sc). S1 and S2 read and tick on scratch servers of their own and run in
+ * `ops-serial`. S3 puts back the site's ticks in a `finally`; S4 and S5
+ * remove what they uploaded through the row's "Delete", and the
+ * `afterAll` removes any folder their own packages created that is still
+ * there. S6 forgets its gallery list in a `finally`.
  *
  * Not covered here, by register ID: A1, A2, A3, A4, A5, A6, A7, A8, A9,
- * A10, A11, A12, A13 (the spec's Coverage section is the record of the
- * rest).
+ * A10, A11, A12, A13, A14, A15, A16, A17, A18, A19 (the spec's Coverage
+ * section is the record of the rest).
  *
  * Seeding (footnote sc): scratch preprint servers from `POST
  * scenarios/context` with a throwaway Preprint Server manager (the
@@ -44,6 +46,14 @@
  * the worker server reads), as that script's part `cli` does; the
  * recorded version is read through the app's query builder
  * (`versionsOf()`); the 1.0.2.0 table stays in the test database too.
+ * S6's gallery list is a gallery XML the test writes
+ * (`shared/playwright/support/pluginGallery.js`), put into the
+ * application's cache by the kept script
+ * `shared/playwright/checks/U62/I07B/gallery-cache.php` before the page
+ * opens and forgotten in the teardown (footnotes sc, td22); its product
+ * names carry the run tag, so none is installed and every "Status" is
+ * empty; "Install" is never pressed (the test installs cannot download a
+ * package).
  */
 const fs = require('fs');
 const path = require('path');
@@ -64,6 +74,12 @@ const {
     buildNotAPlugin,
     removePluginFolders,
 } = require('../../../../../shared/playwright/support/pluginPackages.js');
+const {
+    galleryApplication,
+    galleryXml,
+    stageGallery,
+    forgetGallery,
+} = require('../../../../../shared/playwright/support/pluginGallery.js');
 
 const T = 30_000;
 
@@ -122,6 +138,13 @@ const HARBOUR_BLOCK = 'Harbour Block Plugin';
 const HARBOUR_OTHER = 'Harbour Other Plugin';
 const HARBOUR_TABLE = 'Harbour Table Plugin';
 
+/** S6's gallery: its three plugins (Given of S6). */
+const BEACON = 'Beacon Gallery Plugin';
+const LANTERN = 'Lantern Gallery Plugin';
+const ANCHOR = 'Anchor Gallery Plugin';
+const GALLERY_COLUMNS = ['Name', 'Description', 'Status'];
+const NOT_INSTALLED = 'The plugin has not yet been installed.';
+
 /** Every product name a package of this run may have installed (the afterAll's list). */
 const products = [];
 
@@ -147,6 +170,9 @@ async function signedIn(asUser, username) {
 function esc(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+
+/** A whole text, white space around it allowed. */
+const exact = (s) => new RegExp(`^\\s*${esc(s)}\\s*$`);
 
 /** A list outline with each category's names sorted (the grid's order is not the claim). */
 const sorted = (outline) => outline.map((c) => ({...c, names: [...c.names].sort()}));
@@ -991,5 +1017,137 @@ test.describe('plugins management', () => {
         await website.goto();
         await expect(list.rowIn('Generic Plugins', GA.id)).toBeVisible();
         await expect(list.row(testPlugin.id)).toHaveCount(0);
+    });
+
+    test('S6: the Plugin Gallery with a list in place @solo', async ({asUser, opsApi}, testInfo) => {
+        test.slow();
+        const tag = makeTag(6, testInfo);
+        const mgr = `m${tag}`;
+        await opsApi.createContext({tag, users: [manager(mgr)]});
+
+        // The gallery's list (footnotes sc, td22): two plugins with a release
+        // for this application's version, one with a release for 3.1.0.0
+        // alone; product names of this run, so none is installed. Every
+        // maintainer carries an address and an institution: without one the
+        // details answer 500 (T-ojs-2).
+        const {application, version} = galleryApplication();
+        const release = (compatible, notes) => [{version: '1.0.0.0', date: '2026-12-07', compatible, notes}];
+        const xml = galleryXml(application, [
+            {
+                category: 'generic',
+                product: `beacon${tag}`,
+                name: BEACON,
+                homepage: 'https://beacon.example.org',
+                summary: 'Sends a beacon.',
+                description: 'A plugin of the gallery tests.',
+                maintainer: {name: 'Beacon Maintainer', institution: 'Harbour Institute', email: 'beacon@mail.test'},
+                releases: release(version, 'First release.'),
+            },
+            {
+                category: 'blocks',
+                product: `lantern${tag}`,
+                name: LANTERN,
+                homepage: 'https://lantern.example.org',
+                summary: 'Lights a lantern.',
+                description: 'A block of the gallery tests.',
+                maintainer: {name: 'Lantern Maintainer', institution: 'Harbour Institute', email: 'lantern@mail.test'},
+                releases: release(version, 'The first lantern release.'),
+            },
+            {
+                category: 'generic',
+                product: `anchor${tag}`,
+                name: ANCHOR,
+                homepage: 'https://anchor.example.org',
+                summary: 'Drops an anchor.',
+                description: 'An old plugin of the gallery tests.',
+                maintainer: {name: 'Anchor Maintainer', institution: 'Harbour Institute', email: 'anchor@mail.test'},
+                releases: release('3.1.0.0', 'An old release.'),
+            },
+        ]);
+        try {
+            stageGallery(testInfo.outputPath('gallery'), xml);
+            const ap = await signedIn(asUser, 'admin');
+            const website = new WebsitePluginsPage(ap, tag);
+
+            // The list: the "Plugin Gallery" tab; the filter above the list
+            // titled "Plugin Gallery"; the columns; "Beacon Gallery Plugin"
+            // with its summary, "Lantern Gallery Plugin", each with an empty
+            // "Status"; "Anchor Gallery Plugin" not listed (Rule 22; Fields).
+            await website.goto();
+            const gallery = await website.openGallery();
+            await expect(website.innerTabs).toHaveText(INNER_TABS);
+            await expect(gallery.title).toHaveText('Plugin Gallery');
+            // The filter is hidden at first behind the list's "Search"
+            // (T-ojs-1, the "Installed Plugins" shape); "Search" shows it.
+            await expect(gallery.headerLinks).toHaveText([SEARCH]);
+            await expect(gallery.filterForm).toBeHidden();
+            await gallery.openFilter();
+            await expect(gallery.categorySelect.locator('option:checked')).toHaveText('All Categories');
+            await expect(gallery.textBox).toBeVisible();
+            await expect(gallery.filterButton).toBeVisible();
+            const formBox = await gallery.filterForm.boundingBox();
+            const tableBox = await gallery.table.boundingBox();
+            expect(formBox && tableBox && formBox.y + formBox.height <= tableBox.y + 1, 'the filter stands above the list').toBe(true);
+            await expect(gallery.columns).toHaveText(GALLERY_COLUMNS);
+            await expect(gallery.row(BEACON)).toBeVisible();
+            await expect(gallery.rowDescription(BEACON)).toHaveText(exact('Sends a beacon.'));
+            await expect(gallery.rowStatus(BEACON)).toHaveText(/^\s*$/);
+            await expect(gallery.row(LANTERN)).toBeVisible();
+            await expect(gallery.rowStatus(LANTERN)).toHaveText(/^\s*$/);
+            // The absence, bounded by the list the same fetch drew (M4).
+            await expect(gallery.row(ANCHOR)).toHaveCount(0);
+            await expect.poll(async () => (await gallery.names.allInnerTexts()).map((n) => n.trim()).sort(), {timeout: T}).toEqual([BEACON, LANTERN]);
+
+            // Searching by text: LANTERN leaves "Lantern Gallery Plugin" alone
+            // (Rule 24).
+            await gallery.search({text: 'LANTERN'});
+            await expect(gallery.names).toHaveText([exact(LANTERN)]);
+            await expect(gallery.filterForm).toBeHidden();
+
+            // Searching by category: "Search" again, the box (still LANTERN,
+            // T-ojs-1) cleared, "Generic Plugins" leaves
+            // "Beacon Gallery Plugin" alone (Rule 24).
+            await gallery.openFilter();
+            await expect(gallery.textBox).toHaveValue('LANTERN');
+            await gallery.search({text: '', category: 'Generic Plugins'});
+            await expect(gallery.names).toHaveText([exact(BEACON)]);
+
+            // A plugin's details: the window headed with the name; "Install" at
+            // its top where a status sentence would be, then the release line
+            // with its notes under it, the maintainer, the home page as a link
+            // and the description. "Install" is not pressed (Rules 25, 26;
+            // Fields).
+            const details = await gallery.openDetails(BEACON);
+            await expect(details.heading).toHaveText(BEACON);
+            await expect(details.installButton).toBeVisible();
+            await expect(details.statusSentence).toHaveCount(0);
+            await expect(details.release).toHaveText(exact('v1.0.0.0 released on 2026-12-07'));
+            await expect(details.releaseNotes).toHaveText(exact('First release.'));
+            const [installTop, releaseTop, notesTop] = await details.tops([details.installButton, details.release, details.releaseNotes]);
+            expect(installTop < releaseTop && releaseTop < notesTop, '"Install" first, then the release line, its notes under it').toBe(true);
+            await expect(details.maintainer).toHaveText(exact('Beacon Maintainer'));
+            await expect(details.homepage).toHaveText(exact('https://beacon.example.org'));
+            await expect(details.homepage).toHaveAttribute('href', 'https://beacon.example.org');
+            await expect(details.description).toHaveText(exact('A plugin of the gallery tests.'), {useInnerText: true});
+            await details.close();
+
+            // Control: the scratch server's Preprint Server manager reads the
+            // status sentence at the top of the same plugin's details and is
+            // offered no "Install" (Rules 25, 26; Actors row 10).
+            const mp = await signedIn(asUser, mgr);
+            const managerSite = new WebsitePluginsPage(mp, tag);
+            await managerSite.goto();
+            const managerGallery = await managerSite.openGallery();
+            await expect(managerGallery.row(BEACON)).toBeVisible();
+            const managerDetails = await managerGallery.openDetails(BEACON);
+            await expect(managerDetails.heading).toHaveText(BEACON);
+            await expect(managerDetails.statusSentence).toHaveText(exact(NOT_INSTALLED));
+            await expect(managerDetails.installButton).toHaveCount(0);
+            await expect(managerDetails.dialog.getByText('Install', {exact: true})).toHaveCount(0);
+            const [sentenceTop, managerReleaseTop] = await managerDetails.tops([managerDetails.statusSentence, managerDetails.release]);
+            expect(sentenceTop < managerReleaseTop, 'the status sentence at the top').toBe(true);
+        } finally {
+            forgetGallery();
+        }
     });
 });
