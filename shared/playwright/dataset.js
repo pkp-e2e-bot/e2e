@@ -103,8 +103,9 @@ function datasetFleet(name, n) {
     const basePort = parseInt(env.PLAYWRIGHT_BASE_PORT || String(app.basePort), 10);
     const port = basePort + DATASET_PORT_OFFSET + n;
     // PKP_E2E_DATASET_BRANCH loads another branch's dataset (pkp's own
-    // loaddb.sh DATA_BRANCH): an older one exercises the app's upgrade.
-    const branch = process.env.PKP_E2E_DATASET_BRANCH || (line ? line.branch : 'main');
+    // loaddb.sh DATA_BRANCH): an older one exercises the app's upgrade. A line
+    // with no dataset branch of its own names the one it loads (`ore`: main).
+    const branch = process.env.PKP_E2E_DATASET_BRANCH || (line ? line.dataset || line.branch : 'main');
     const campaignConfigFile = env.PKP_CONFIG_FILE || path.join(app.root, 'config.test.inc.php');
     return {
         name,

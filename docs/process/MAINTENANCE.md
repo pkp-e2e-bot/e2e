@@ -499,8 +499,9 @@ same model: a false positive's piece goes to a narrow rerun
    `exclusive`, as one command that puts them back. Requests are served in the order asked,
    app by app, and the lock goes when the command ends, so a locked run
    is kept to minutes and to one app per call: a trial waiting behind it
-   holds every later request for its apps. The brief names the lock and
-   every reporter of the slot.
+   holds every later request for its apps (`bin/app-lock.sh status`
+   shows the queue). The brief names the lock and every reporter of the
+   slot.
    A refresh
    goes to its reporter with the brief's `{{refresh}}` slot naming the
    report and what changed; it is accepted like a written report, and

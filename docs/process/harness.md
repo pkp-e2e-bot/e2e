@@ -441,9 +441,11 @@ node bin/try-fix.js status [ojs] [omp] [ops]    # exits 1 while a named app (def
 - A diff's unit test (REPORT.md "Proposed fix", the guard) runs in the
   app checkout against a dataset fleet's install:
   `PKP_CONFIG_FILE=$PWD/config.test.ds<n>.inc.php php lib/pkp/lib/vendor/bin/phpunit -c lib/pkp/tests/phpunit.xml --do-not-cache-result --filter <Test> <file>`
-  (`--do-not-cache-result` keeps the checkout clean). The result line
-  comes first; a fatal at shutdown reading `config.inc.php` after it is
-  the queue provider's, not the test's. To show the test fails on
+  (`--do-not-cache-result` keeps the checkout clean).
+  `PKPTestCase::setUp()` points `Config` at the absent `config.inc.php`
+  whatever `PKP_CONFIG_FILE` says, so a test that reads `Config`
+  (`PKPString::stripUnsafeHtml()` does) cannot run here; after a result
+  line, that fatal is the queue provider's. To show the test fails on
   today's code, apply the diff and put the code file back from
   `git show HEAD:<path>` for that run, all under the exclusive lock.
 

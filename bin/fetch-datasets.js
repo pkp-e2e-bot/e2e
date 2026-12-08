@@ -42,7 +42,7 @@ for (let i = 0; i < args.length; i++) {
             console.error(`fetch-datasets: unknown line "${name}" — one of ${Object.keys(LINES).join(', ')}\n${USAGE}`);
             process.exit(1);
         }
-        extra.push(LINES[name].branch);
+        extra.push(LINES[name].dataset || LINES[name].branch);
         continue;
     }
     console.error(`fetch-datasets: unknown argument "${arg}"\n${USAGE}`);

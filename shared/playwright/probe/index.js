@@ -3,7 +3,7 @@
  *
  * The probe kit: what a throwaway spec-verification script needs, as a thin
  * wrapper over the harness modules tests already use (LoginPage, users.js,
- * PkpApi, PkpMail, waitForJQueryIdle, disableMotion, bin/apps.js). It holds
+ * PkpApi, PkpMail, disableMotion, bin/apps.js). It holds
  * no assertions and no test-runner coupling; tests never import it
  * (`npm run lint:probe-imports`). The rules and an example are in
  * docs/process/patterns.md "Probe kit".
@@ -27,7 +27,6 @@ const {request} = require('@playwright/test');
 const {APPS, REPO_ROOT, resolveApp, resolveLine, resolveSlot} = require('../../../bin/apps.js');
 const {PkpApi, API_BASE} = require('../support/api.js');
 const {PkpMail} = require('../support/mail.js');
-const {waitForJQueryIdle} = require('../support/legacy.js');
 const {disableMotion} = require('../support/motion.js');
 const {LoginPage} = require('../pages/LoginPage.js');
 const {readEnvFile} = require('../support/env.js');
@@ -1103,10 +1102,11 @@ function trackTraffic(page) {
  * callback (a non-JSON answer to a legacy upload or form) leaves
  * `jQuery.active` above 0 for good: after the 30 s jQuery wait the read
  * goes on and the run record's `warnings` gets `{jqueryIdle: false}`,
- * never a throw (U09, U21 issue walks).
+ * never a throw (U09, U21 issue walks). The stuck count is kept on the
+ * document, so later calls on it wait only for requests above it.
  */
 async function idle(page) {
-    await waitForJQueryIdle(page).catch((error) => {
+    await page.waitForFunction(() => !window.jQuery || window.jQuery.active <= (window.__probeJqueryStuck || 0)).catch(async (error) => {
         if (page.isClosed()) {
             throw error;
         }
@@ -1114,7 +1114,8 @@ async function idle(page) {
         if (record) {
             record.warnings.push({at: new Date().toISOString(), jqueryIdle: false, url: page.url()});
         }
-        console.warn(`[probe] idle: jQuery.active stayed above 0 for 30 s on ${page.url()}; reading on`);
+        const stuck = await page.evaluate(() => (window.jQuery ? (window.__probeJqueryStuck = window.jQuery.active) : 0)).catch(() => '?');
+        console.warn(`[probe] idle: jQuery.active stayed above 0 for 30 s on ${page.url()}; reading on, and this page's later idle() calls wait only for requests above ${stuck}`);
     });
     await page.waitForLoadState('networkidle', {timeout: 5_000}).catch(() => {});
     const traffic = trackTraffic(page);

@@ -81,6 +81,33 @@ for (const name of apps) {
         process.exit(1);
     }
 }
+// A dataset fleet number is one set of databases: when another feature prepared the same
+// number on the same line for one of these apps after this feature did, the databases are
+// that feature's now, and a run here would drive (and change) its agent's fleet.
+if (process.env.PKP_E2E_DATASET && fs.existsSync(fleetFile)) {
+    const line = process.env.PKP_E2E_LINE || 'main';
+    const mine = fs.statSync(fleetFile).mtimeMs;
+    const reports = path.join(REPO_ROOT, '.reports');
+    for (const other of fs.readdirSync(reports)) {
+        const file = path.join(reports, other, 'fleet.json');
+        if (other === process.env.PROBE_FEATURE || !fs.existsSync(file) || fs.statSync(file).mtimeMs <= mine) continue;
+        let held;
+        try {
+            held = JSON.parse(fs.readFileSync(file, 'utf8'));
+        } catch {
+            continue;
+        }
+        const shared = apps.filter((name) => held.apps && held.apps[name]);
+        if (String(held.dataset) === process.env.PKP_E2E_DATASET && (held.line || 'main') === line && shared.length) {
+            console.error(
+                `probe: dataset fleet ${held.dataset} (${line}, ${shared.join(', ')}) was prepared for ${other} at ` +
+                    `${new Date(fs.statSync(file).mtimeMs).toTimeString().slice(0, 5)}, after this feature's fleet.json: it is that feature's now. ` +
+                    `Prepare another number (npm run fleet-prep -- --feature ${process.env.PROBE_FEATURE} --dataset <n> --reset; it names the free ones), or --take this one back once that agent is done`,
+            );
+            process.exit(1);
+        }
+    }
+}
 // A fix tried with bin/try-fix.js is served by every fleet of the slot: say
 // so, so a walk knows which code it drove (harness.md "Trying a fix"). The
 // markers are read again every two seconds: a fix applied, reverted or

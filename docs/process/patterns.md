@@ -784,7 +784,8 @@ script.
   Playwright's `networkidle` does not. It hangs in a session the server
   has just ended (after a password change or a sign-out elsewhere): use a
   bounded wait there. When a script error leaves `jQuery.active` up it
-  reads on after 30 s with `{jqueryIdle: false}` in `warnings`.
+  reads on after 30 s with `{jqueryIdle: false}` in `warnings`, and
+  later calls on that page wait only for requests above the stuck count.
 - `rawKeys(page, {scope})`: every raw locale key (`##key##`) on a
   translated page, in text, `<option>`s and attributes, with where each
   sits and whether it is rendered.
