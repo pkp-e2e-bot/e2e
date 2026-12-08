@@ -24,7 +24,9 @@
  * - RequestAuthorResponsePage — the full "Request Author Response" email
  *   page reached from "Request Response" or by its typed address: the "To"
  *   recipients, "Subject", the TinyMCE "Message", "Cancel"/"Submit Request"
- *   and the "Request for review response sent" dialog.
+ *   and the "Request for review response sent" dialog with its one link
+ *   ("View Submission Summary", or "View Submission" on a typed address
+ *   without `ret`) and Escape.
  *
  * The OMP and OPS absence suites and later features (U34 editorial
  * decisions, U26 maintenance) reuse these. Labels are the live locale
@@ -385,6 +387,35 @@ exports.RequestAuthorResponsePage = class RequestAuthorResponsePage extends Base
     /** The sent dialog's link when the page had a `ret` (Rule 4). */
     viewSubmissionSummaryLink() {
         return this.sentDialog().getByRole('link', {name: 'View Submission Summary'});
+    }
+
+    /** The sent dialog's link when the page was typed without `ret` (Rule 14). */
+    viewSubmissionLink() {
+        return this.sentDialog().getByRole('link', {name: 'View Submission', exact: true});
+    }
+
+    /** Every link the sent dialog offers (Rule 4: one). */
+    sentDialogLinks() {
+        return this.sentDialog().getByRole('link');
+    }
+
+    /** Escape on the open sent dialog (Rule 4: it has no close button). */
+    async closeSentDialogWithEscape() {
+        await expect(this.sentDialog()).toBeVisible();
+        await this.page.keyboard.press('Escape'); // lint-ok: escape the spec's Escape on the sent dialog (Rules 4, 14)
+    }
+
+    /**
+     * The page has handed over to the editorial workflow screen (after
+     * "Cancel", the sent dialog's link or Escape): the address has left
+     * `reviewResponse/` for `dashboard/editorial`. The caller reads the
+     * workflow panel itself through WorkflowPage.
+     */
+    async waitForWorkflow() {
+        await this.page.waitForURL((url) => url.pathname.includes('/dashboard/editorial'), {
+            waitUntil: 'commit',
+            timeout: 30_000,
+        });
     }
 
     /**

@@ -9,11 +9,12 @@
  *
  * Deliberately NOT covered (register IDs from the spec's Findings register —
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap): A1 🐞,
- * A2 ❓, A3 🐞, A4 🐞, A5 ✅ (retired), A6 ❓, A7 🐞, A8 ❓, OMP1 🐞. Where a test
+ * A2 ❓, A3 🐞, A5 ✅ (retired), A6 ❓, A7 🐞, A8 ❓, OMP1 🐞. Where a test
  * passes through one (S1 and S8 send a request, S2 reads the editor's side
- * after a response, S6 walks the Funding Coordinator and the typed address,
- * S5 reads the minimum's email) it asserts the effect the spec states and
- * leaves the finding's own claim unasserted either way.
+ * after a response, S6 walks the Funding Coordinator, S5 reads the
+ * minimum's email) it asserts the effect the spec states and leaves the
+ * finding's own claim unasserted either way. S6 asserts the typed address's
+ * ways out, the guard of the retired A4 (Rule 14).
  *
  * Seeding: scenario endpoints only. publicknowledge and the 18 seeded users
  * are read-only; scenarios 1–4, 6 and 8 use scratch submissions on the seeded
@@ -840,7 +841,8 @@ test.describe('author response to reviews', () => {
     });
 
     test('S6: who may request', async ({asUser, ojsApi, pkpMail}, testInfo) => {
-        test.slow();
+        // Three submissions, the first asked through the page twice more.
+        test.setTimeout(300_000);
         const tag = makeTag('s6', testInfo);
         const {submissionId, reviewRoundId, title} = await seedReviewedRound(ojsApi, tag, {
             reviewers: [{username: 'reviewer.julia', status: 'completed'}],
@@ -849,6 +851,18 @@ test.describe('author response to reviews', () => {
                 {username: 'assistant.rita', role: 'funding'},
                 {username: 'author.bea', role: 'author'},
             ],
+        });
+        // A second and a third submission of the Author's, each with its one
+        // review in and never asked, for the typed address's ways out.
+        const second = await seedReviewedRound(ojsApi, `${tag}d`, {
+            title: `Second ${tag}`,
+            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+            participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}],
+        });
+        const third = await seedReviewedRound(ojsApi, `${tag}e`, {
+            title: `Third ${tag}`,
+            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+            participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}],
         });
         const DENIED = 'The current role does not have access to this operation.';
 
@@ -916,6 +930,55 @@ test.describe('author response to reviews', () => {
         const managerRequest = new RequestAuthorResponsePage(managerPage, JOURNAL);
         await managerRequest.goto(submissionId, 99999);
         await expect(managerPage.locator('body')).toContainText('Invalid review round.');
+
+        // The typed address, its three ways out (Rule 14, the guard of the
+        // retired A4). The Journal Manager types the address without `ret`:
+        // "Cancel" opens the second submission's workflow with its round open.
+        const managerTable = new AuthorResponseTable(managerPage);
+        const workflowOf = new WorkflowPage(managerPage, JOURNAL);
+        const expectWorkflowOf = async (seeded, {roundOpen = false} = {}) => {
+            await managerRequest.waitForWorkflow();
+            await expect(workflowOf.titleLine()).toHaveText(seeded.title, {timeout: 30_000});
+            expect(workflowOf.submissionIdFromUrl()).toBe(String(seeded.submissionId));
+            if (roundOpen) {
+                await workflowOf.expectHeading(ROUND_1_HEADING);
+                await expect.poll(() => workflowOf.menuKeyFromUrl()).toBe(`workflow_3_${seeded.reviewRoundId}`);
+                await managerTable.expectVisible();
+                await managerTable.expectStatus(ALEX, STATUS.ready);
+            }
+        };
+        await managerRequest.goto(second.submissionId, second.reviewRoundId);
+        await managerRequest.expectLoaded();
+        expect(managerPage.url()).not.toContain('ret=');
+        await managerRequest.cancelButton().click();
+        await expectWorkflowOf(second, {roundOpen: true});
+
+        // Typed again, "Submit Request": the sent dialog's one link reads
+        // "View Submission", not "View Submission Summary", and opens the
+        // second submission's workflow.
+        await managerRequest.goto(second.submissionId, second.reviewRoundId);
+        await managerRequest.expectLoaded();
+        await managerRequest.submit();
+        await expect(managerRequest.viewSubmissionLink()).toBeVisible();
+        await expect(managerRequest.sentDialogLinks()).toHaveCount(1);
+        await expect(managerRequest.viewSubmissionSummaryLink()).toHaveCount(0);
+        await managerRequest.viewSubmissionLink().click();
+        await expectWorkflowOf(second);
+
+        // The third submission's address, "Submit Request", then Escape on
+        // the sent dialog: the third submission's workflow.
+        await managerRequest.goto(third.submissionId, third.reviewRoundId);
+        await managerRequest.expectLoaded();
+        expect(managerPage.url()).not.toContain('ret=');
+        await managerRequest.submit();
+        await managerRequest.closeSentDialogWithEscape();
+        await expectWorkflowOf(third);
+
+        // The Author's mailbox: one request for the second, one for the third.
+        for (const seeded of [second, third]) {
+            await pkpMail.find({to: alexMail, contains: seeded.title, subject: REQUEST_SUBJECT});
+            expect(await pkpMail.count({to: alexMail, contains: seeded.title, subject: REQUEST_SUBJECT})).toBe(1);
+        }
 
         // Control: the Journal Manager by the real round gets the page.
         await managerRequest.goto(submissionId, reviewRoundId);

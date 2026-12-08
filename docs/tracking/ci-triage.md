@@ -1131,7 +1131,12 @@ trips.
   (2026-12-04, PHP 8.2 MariaDB, all green on the retry): OJS U04 S8
   (`DELETE FROM journal_…`), OMP U04 S11 (`DELETE FROM press_…`), OPS
   U04 S11 (`DELETE FROM server_…`), all serial, and OJS U17 S4
-  outside a serial file (`UPDATE journals`). The run's "Database log" step holds both sides of each
+  outside a serial file (`UPDATE journals`); again in the configurations run
+  [47457341977](https://github.com/pkp/e2e/actions/runs/47457341977)
+  (2026-12-05, PHP 8.2 MariaDB, all green on the retry): OJS U04 S12
+  (`DELETE FROM journal_settings`), OMP U04 S11 (`DELETE FROM press_settings`),
+  OPS U04 S12 (`DELETE FROM server_settings`), all serial, and OPS U65 S3
+  outside a serial file (`UPDATE servers`). The run's "Database log" step holds both sides of each
   deadlock. **Watch condition**: a red on both tries, or a sighting on
   the usual configuration.
 
@@ -1223,6 +1228,12 @@ trips.
   condition tripped** (2026-12-04, upstream session): a diagnosis is
   owed to the housekeeping session, reading both error contexts for
   what the panel shows and whether the POST left the browser.
+  Third sighting, OJS: configurations run [47457341977](https://github.com/pkp/e2e/actions/runs/47457341977)
+  (2026-12-05, PHP 8.2 MariaDB, ojs 3/3, green on the retry), U41 S5
+  ("manage the journal's contributor roles"): `ContributorsPanel.savePanel()`'s
+  `waitForResponse` timed out at 30 s
+  (`apps/ojs/playwright/pages/ContributorPages.js:231`, from the spec's
+  line 1201), the same step as the second; the diagnosis owed covers it.
   **Diagnosed 2026-12-08** (housekeeping, slot s2;
   `.reports/flake-1208/omp-u41s6/diagnosis.md` there): both POSTs left the
   browser and answered 500. Red 1's `saveOrder` was MariaDB's 1213 deadlock
@@ -1474,6 +1485,16 @@ trips.
   showed, and no successful `POST …/publications/{id}/version` came within 30 s. Not diagnosed. **Watch
   condition**: a second sighting.
 
+- **OMP U49 S3's "Create New Version" answer not seen in 30 s** (OMP,
+  PHP 8.2 MariaDB, configurations run
+  [47457341977](https://github.com/pkp/e2e/actions/runs/47457341977),
+  2026-12-05, omp 1/3; green on the retry). `confirmCreateVersion()`'s
+  `page.waitForResponse` timed out at 30 s
+  (`U49-publish-schedule-and-versions.spec.js:298`, from its line 702,
+  "S3: unpublish takes the book down, clears the author notice, and an
+  earlier version unpublishes alone"). Not diagnosed. **Watch
+  condition**: a second sighting.
+
 - **OJS U76 S6 and S4: an Eidos page answering 500 while another worker saves a theme** (OJS; S6 seven
   first-attempt reds 2026-12-03, S4 three to 2026-12-04, all green on the retry; the CI tally of 2026-12-04).
   Diagnosed 2026-12-04 (housekeeping, slot s1; `.reports/flake-1204/u76-eidos/diagnosis.md` there). Three
@@ -1486,7 +1507,7 @@ trips.
   click. (2) and (3) fixed in the test and `EidosSite.openMenuTrigger()` (patterns.md "An Eidos page's
   interactive parts are raw markup until its script mounts them"); (1) left to the app, no workaround (a
   separate Blade compile folder for the test installs would hide it in every suite). **Watch condition**: a
-  U76 first-attempt red whose worker log lacks the `t_compile` `FileNotFoundException`, or any red at both tries. Seen since the fixes: S4 once in [47338599645](https://github.com/pkp/e2e/actions/runs/47338599645) (2026-12-04, branch `rev-1204c`), the `t_compile` 500, so (1); S6 once in [47473129469](https://github.com/pkp/e2e/actions/runs/47473129469) (2026-12-05, scheduled, ojs 2/3; the article page's 500 with the `t_compile` `FileNotFoundException` at 03:42:52), so (1); S6 once in [47981609955](https://github.com/pkp/e2e/actions/runs/47981609955) (2026-12-08, the pkp-lib#13997 review, ojs 2/3; the article page's 500 with the `t_compile` `FileNotFoundException` at 04:05:24), so (1). S4 once in [47994512776](https://github.com/pkp/e2e/actions/runs/47994512776) (2026-12-08, branch `rev-2026-12-08b`, ojs 2/3; "Tidal Patterns"'s page with an empty title, the article view's 500 with the `t_compile` `FileNotFoundException` at 05:44:40), so (1). S5 once in [48002152714](https://github.com/pkp/e2e/actions/runs/48002152714) (2026-12-08, branch `rev-2026-12-08c`, ojs 2/3; the article page's highlighted metadata not found, its view answering 500 with the `t_compile` `FileNotFoundException` at 06:43:56), so (1).
+  U76 first-attempt red whose worker log lacks the `t_compile` `FileNotFoundException`, or any red at both tries. Seen since the fixes: S4 once in [47338599645](https://github.com/pkp/e2e/actions/runs/47338599645) (2026-12-04, branch `rev-1204c`), the `t_compile` 500, so (1); S6 once in [47473129469](https://github.com/pkp/e2e/actions/runs/47473129469) (2026-12-05, scheduled, ojs 2/3; the article page's 500 with the `t_compile` `FileNotFoundException` at 03:42:52), so (1); S6 once in [47981609955](https://github.com/pkp/e2e/actions/runs/47981609955) (2026-12-08, the pkp-lib#13997 review, ojs 2/3; the article page's 500 with the `t_compile` `FileNotFoundException` at 04:05:24), so (1). S4 once in [47994512776](https://github.com/pkp/e2e/actions/runs/47994512776) (2026-12-08, branch `rev-2026-12-08b`, ojs 2/3; "Tidal Patterns"'s page with an empty title, the article view's 500 with the `t_compile` `FileNotFoundException` at 05:44:40), so (1). S5 once in [48002152714](https://github.com/pkp/e2e/actions/runs/48002152714) (2026-12-08, branch `rev-2026-12-08c`, ojs 2/3; the article page's highlighted metadata not found, its view answering 500 with the `t_compile` `FileNotFoundException` at 06:43:56), so (1). S6 once in the configurations run [47457341977](https://github.com/pkp/e2e/actions/runs/47457341977) (2026-12-05, PHP 8.2 PostgreSQL, ojs 2/3; the earlier version's page `…/article/view/259/version/265` 500 with the `t_compile` `FileNotFoundException` at 01:07:49), so (1).
 
 ## Companion branches — pkp-e2e branches waiting on app PRs
 
