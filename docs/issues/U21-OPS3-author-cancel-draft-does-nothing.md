@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** issue `pkp/pkp-lib#10874`, OPS PR `pkp/ops#858` · [012e900283](https://github.com/pkp/ops/commit/012e9002836356a50769792eb1368b36e98aacaf) · 2025-02-11 · Vitalii Bezsheiko (Vitaliy-1)
-- **Upstream** `pkp/pkp-lib#13410` (open, no fix PR found)
+- **Upstream** `pkp/pkp-lib#13410` (fix in PR `pkp/pkp-lib#13853`, not yet in main)
 - **Tracked in** spec U21 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops3), spec U22 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U22-my-submissions.md#ops2)
 - **Checked** 2026-10-04 (steps 5–7), 2026-10-01 (the rest), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -1,0 +1,20 @@
+--- a/lib/pkp/classes/submissionFile/Repository.php
++++ b/lib/pkp/classes/submissionFile/Repository.php
+@@ -783,6 +783,9 @@
+     /**
+      * Check if a submission file supports dependent files
+      *
++     * A reviewer's attachment never does: it is only downloaded, and the
++     * reviewer who uploads it has no access to the dependent files list.
++     *
+      * @hook SubmissionFile::supportsDependentFiles [[&$result, $submissionFile]]
+      */
+     public function supportsDependentFiles(SubmissionFile $submissionFile): bool
+@@ -791,6 +794,7 @@
+         $excludedFileStages = [
+             SubmissionFile::SUBMISSION_FILE_DEPENDENT,
+             SubmissionFile::SUBMISSION_FILE_QUERY,
++            SubmissionFile::SUBMISSION_FILE_REVIEW_ATTACHMENT,
+         ];
+         $allowedMimetypes = [
+             'text/html',
