@@ -1,0 +1,23 @@
+--- a/lib/pkp/classes/template/PKPTemplateResource.php
++++ b/lib/pkp/classes/template/PKPTemplateResource.php
+@@ -38,6 +38,20 @@
+     }
+ 
+     /**
++     * @copydoc Smarty_Resource_Custom::populate()
++     *
++     * Identify the template by the file its name resolves to in this
++     * request, as Smarty's own file resource does. A plugin's override
++     * (TemplateResource::getFilename) makes one name resolve to different
++     * files, and each of them needs a compiled copy of its own.
++     */
++    public function populate(\Smarty_Template_Source $source, ?\Smarty_Internal_Template $_template = null)
++    {
++        parent::populate($source, $_template);
++        $source->uid = sha1($source->type . ':' . $source->name . ':' . $this->_getFilename($source->name));
++    }
++
++    /**
+      * Resource function to get a template.
+      *
+      * @param string $name Template name
