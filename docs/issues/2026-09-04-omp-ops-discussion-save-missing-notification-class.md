@@ -10,7 +10,7 @@
   - 3.4: none (code; OMP and OPS ship the class)
   - 3.3: none (code; OMP and OPS ship the class)
 - **Introduced** `pkp/pkp-lib#12323` for `pkp/pkp-lib#12322` · [139bde1e65](https://github.com/pkp/pkp-lib/commit/139bde1e6574f8a55e8c27c4e250d41e7b6bfa1f) · 2026-02-11 · Vitaliy (Vitaliy-1)
-- **Upstream** none found (2026-12-04)
+- **Upstream** `pkp/pkp-lib#13072` (open)
 - **Tracked in** spec U37 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a1) · app-changes row 12
 - **Checked** 2026-09-04 (walked on `main`), 2026-09-10 (code); the Cause's code re-read at `main` on 2026-12-04 (the commits in Evidence)
 - **Model** claude-fable-5-1, parts on claude-opus-5-5
