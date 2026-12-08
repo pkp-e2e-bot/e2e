@@ -1,0 +1,37 @@
+--- a/plugins/generic/recommendBySimilarity/RecommendBySimilarityPlugin.php
++++ b/plugins/generic/recommendBySimilarity/RecommendBySimilarityPlugin.php
+@@ -123,12 +123,19 @@
+             ->searchPhrase($searchPhrase, static::MAX_SEARCH_KEYWORDS);
+ 
+         $offset = ($rangeInfo->getPage() - 1) * $rangeInfo->getCount();
+-        $submissionCount = $collector->getCount();
+ 
+-        $submissions = $collector
+-            ->limit($rangeInfo->getCount())
+-            ->offset($offset)
+-            ->getMany();
++        // Run the search only once: its ids provide both the total and the current page
++        $submissionIds = $collector->getIds();
++        $submissionCount = $submissionIds->count();
++
++        // Load the current page by id, keeping the search order, as a non-lazy collection
++        $pageIds = $submissionIds->slice($offset, $rangeInfo->getCount())->values()->all();
++        $pageSubmissions = $pageIds
++            ? Repo::submission()->getCollector()->filterByContextIds([$context->getId()])->filterBySubmissionIds($pageIds)->getMany()->collect()
++            : collect();
++        $submissions = collect($pageIds)
++            ->mapWithKeys(fn ($submissionId) => [$submissionId => $pageSubmissions->get($submissionId)])
++            ->filter();
+ 
+         // Load the linked issues
+         $issues = Repo::issue()->getCollector()
+@@ -138,7 +145,8 @@
+                     ->unique()
+                     ->toArray()
+             )
+-            ->getMany();
++            ->getMany()
++            ->collect();
+ 
+         $nextPage = $rangeInfo->getPage() * $rangeInfo->getCount() < $submissionCount
+             ? $request->getDispatcher()->url($request, PKPApplication::ROUTE_PAGE, path: [$submissionId], params: ['articlesBySimilarityPage' => $rangeInfo->getPage() + 1], urlLocaleForPage: '')
