@@ -975,16 +975,27 @@ each scenario's seeding are in its footnote.
       "Production Ready Files" list, so it has no such action.
       <sup>s18</sup>
 
+19. **A verified ORCID iD on a member-API journal, published without an issue** {OJS}
+
+    Given: Journal Manager, on a scratch journal with ORCID enabled under
+    the "Member Sandbox" API and one published back issue, with a scratch
+    submission in Production whose contributor, the submitting Author,
+    holds a verified ORCID iD.
+
+    - **"Don't Assign To An Issue"**: press "Schedule For Publication",
+      choose "Version of Record (VoR)" and "Major Revision", tick "Don't
+      Assign To An Issue" and Confirm: the window reads "…published
+      immediately without any issue association…" (Rule 5).
+    - **Published**: press "Publish": the window closes and the head reads
+      "Status: Published" with "Unpublish", and no "An unexpected error
+      has occurred." notice shows (Rule 5; Side effects).
+    - **The author is told**: the Author's mailbox receives "Publication
+      Published" (Side effects). <sup>s19</sup>
+
 ## Coverage
 
 Left out of the scenarios above, by reason:
 
-- **Planned**:
-  - the guard for OJS4 (retired): with ORCID on under the member API, an
-    article published with "Don't Assign To An Issue" whose contributor
-    holds a verified iD reaching "Status: Published" without an error,
-    and its author receiving "Publication Published" (Side effects)
-    [report 2026-12-08]
 - **Rarely met**:
   - two contributors holding the same verified iD, warned about with
     "Duplicate ORCiDs for contributors detected.", and two sharing one
@@ -2831,6 +2842,19 @@ seeded press too, where the Word row's menu then offers no "Send to Text
 Editor" (fn-v, at the PR head `e28a1de30d`). The picker opens with no
 selection (fn-v). The preprint server's absence rests on fn-v: the
 OPS workflow mounts no file manager.
+
+<a id="fn-s19"></a>
+**s19 — scenario 19 seeding.** One scratch journal created with
+`orcid: {apiType: 'memberSandbox'}` (scenarios.md: dummy credentials) and
+`issues: [{volume: 1, number: 1, year: 2020, published: true}]`, one
+submission moved to Production with the submission scenario's `author`
+key `{orcid: '0000-0002-1825-0097', orcidIsVerified: true}`, which on a
+member-API journal stores a live token with the member scope, the state
+in which publishing queues the contributor's ORCID deposit (note ac).
+The deposit job itself is not read: no test install reaches ORCID. The
+scenario guards OJS4 (retired, pkp/pkp-lib#13997, on `ore` by
+pkp/ojs#6213): before that fix the publish answered 500 and no
+"Publication Published" went out.
 
 ## Reference — entry points & surfaces
 

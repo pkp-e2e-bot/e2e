@@ -1602,4 +1602,70 @@ test.describe('publish, schedule & versions', () => {
         await expect(mdItems.filter({hasText: 'Send to Text Editor'})).toHaveCount(0);
         await pub.closeMenu();
     });
+
+    test('S19: a verified ORCID iD on a member-API journal, published without an issue', async ({asUser, ojsApi, pkpMail}, testInfo) => {
+        test.slow();
+        const tag = makeTag('s19', testInfo);
+        // A scratch journal under the "Member Sandbox" API with one
+        // published back issue; one submission in Production whose
+        // contributor holds a verified iD with the member scope (fn-s19).
+        // The context first, so the seeded token takes its API's scope.
+        await ojsApi.createContext({
+            tag,
+            orcid: {apiType: 'memberSandbox'},
+            issues: [{volume: 1, number: 1, year: 2020, published: true}],
+            users: [
+                {username: `${tag}mg`, givenName: 'Mona', familyName: 'Manager', email: `${tag}mg@mail.test`, roles: ['manager']},
+                {username: `${tag}au`, givenName: 'Ada', familyName: 'Author', email: `${tag}au@mail.test`, roles: ['author']},
+            ],
+        });
+        const {submissionId} = await ojsApi.createSubmission({
+            tag: `${tag}s`,
+            context: tag,
+            submitter: `${tag}au`,
+            title: `Submission ${tag}s`,
+            decisions: ['skipExternalReview', 'sendToProduction'],
+            author: {orcid: '0000-0002-1825-0097', orcidIsVerified: true},
+        });
+
+        const managerPage = await (await asUser(`${tag}mg`)).newPage();
+        const pub = new PublishScreen(managerPage, tag);
+
+        // "Don't Assign To An Issue": the window reads the issue-less
+        // sentence (Rule 5).
+        await pub.gotoWorkflow(submissionId);
+        await pub.openEntry('Title & Abstract');
+        const panel = await pub.openPublishPanelExpectingIssueFields();
+        await pub.fillVersionDetails(panel);
+        const dontAssign = panel.getByRole('radio', {name: "Don't Assign To An Issue"});
+        await expect(dontAssign).toBeVisible({timeout: 30_000});
+        await dontAssign.check();
+        await panel.getByRole('button', {name: 'Confirm', exact: true}).click();
+        const confirmation = pub.confirmationDialog(
+            'published immediately without any issue association'
+        );
+        await expect(
+            confirmation.getByRole('button', {name: 'Publish', exact: true})
+        ).toBeVisible({timeout: 30_000});
+
+        // Published: the publish request succeeds (confirmPublish waits for
+        // its OK answer; before pkp/pkp-lib#13997 it was a 500), the window
+        // closes, the head reads "Status: Published" with "Unpublish", and
+        // no error notice shows.
+        await pub.confirmPublish(confirmation, 'Publish');
+        await expect(confirmation).toHaveCount(0, {timeout: 30_000});
+        await pub.expectStatus('Published');
+        await expect(
+            pub.rightControls().getByRole('button', {name: 'Unpublish', exact: true})
+        ).toBeVisible({timeout: 30_000});
+        await expect(managerPage.getByText('An unexpected error has occurred.')).toHaveCount(0);
+
+        // The author is told: "Publication Published" reaches the Author.
+        const mail = await pkpMail.find({
+            to: `${tag}au@mail.test`,
+            subject: 'Publication Published',
+            contains: `Submission ${tag}s`,
+        });
+        expect(mail).toBeTruthy();
+    });
 });
