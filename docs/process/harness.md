@@ -172,8 +172,8 @@ PKP_E2E_LINE=ore-site PROBE_FEATURE=ore-site PROBE_AGENT=<id> node bin/probe.js 
 ```
 
 `setup.js` resets the line's database each time, so it is also the
-reset. The theme is cloned with the bot's GitHub login, which the
-maintainer gave read access to it. Its ports sit above the plugin
+reset. It clones the theme with the bot's second GitHub login ("The
+bot's GitHub logins"). The line's ports sit above the plugin
 sandbox's (slot 0: 23000, the probe server 23050).
 
 | Line | Checkouts | Base ports ojs/omp/ops (slot 0) | Test DBs | PHP | Node (JS build) | Overlays |
@@ -892,7 +892,9 @@ has two tokens, each in its own `gh` folder:
   GitHub issue"). GitHub writes that link on both issues, so the
   default token, which covers one of them, is refused. Only
   `bin/hk.mjs` uses it (`hk file --post` and `hk related --post`), and
-  nothing else is written on pkp/pkp-lib with it.
+  nothing else is written on pkp/pkp-lib with it. It also reads the
+  private theme of the ORE site ("The ORE site"), which that line's
+  `setup.js` clones with it and nothing else does.
 
 A machine without the second folder (the workstation) adds the link
 with the session's own login.
