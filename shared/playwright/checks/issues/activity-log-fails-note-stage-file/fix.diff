@@ -1,0 +1,11 @@
+--- a/lib/pkp/classes/submissionFile/Repository.php
++++ b/lib/pkp/classes/submissionFile/Repository.php
+@@ -777,7 +777,7 @@
+             return $query?->stageId;
+         }
+ 
+-        throw new Exception('Could not determine the workflow stage id from submission file ' . $submissionFile->getId() . ' with file stage ' . $submissionFile->getData('fileStage'));
++        return null;
+     }
+ 
+     /**
