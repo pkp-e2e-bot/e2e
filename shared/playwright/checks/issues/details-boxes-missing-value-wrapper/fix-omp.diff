@@ -1,0 +1,117 @@
+--- a/templates/frontend/objects/monograph_full.tpl
++++ b/templates/frontend/objects/monograph_full.tpl
+@@ -420,15 +420,19 @@
+ 			{if $publication->getLocalizedData('dataAvailability')}
+ 				<div class="item dataAvailability">
+ 					<h2 class="label">{translate key="submission.dataAvailability"}</h2>
+-					{$publication->getLocalizedData('dataAvailability')|strip_unsafe_html}
++					<div class="value">
++						{$publication->getLocalizedData('dataAvailability')|strip_unsafe_html}
++					</div>
+ 				</div>
+ 			{/if}
+ 
+ 			{* Funding Statement *}
+ 			{if $publication->getLocalizedData('fundingStatement')}
+-				<div class="item fundingStatement"">
++				<div class="item fundingStatement">
+ 					<h2 class="label">{translate key="submission.fundingStatement"}</h2>
+-					{$publication->getLocalizedData('fundingStatement')|strip_unsafe_html}
++					<div class="value">
++						{$publication->getLocalizedData('fundingStatement')|strip_unsafe_html}
++					</div>
+ 				</div>
+ 			{/if}
+ 
+@@ -467,7 +471,9 @@
+ 			{* Copyright statement *}
+ 			{if $publication->getData('copyrightYear') && $publication->getLocalizedData('copyrightHolder')}
+ 				<div class="item copyright">
+-					{translate|escape key="submission.copyrightStatement" copyrightYear=$publication->getData('copyrightYear') copyrightHolder=$publication->getLocalizedData('copyrightHolder')}
++					<div class="value">
++						{translate|escape key="submission.copyrightStatement" copyrightYear=$publication->getData('copyrightYear') copyrightHolder=$publication->getLocalizedData('copyrightHolder')}
++					</div>
+ 				</div>
+ 			{/if}
+ 
+@@ -477,14 +483,16 @@
+ 					<h2 class="label">
+ 						{translate key="submission.license"}
+ 					</h2>
+-					{if $ccLicenseBadge}
+-						{$ccLicenseBadge}
+-					{else}
+-						<a href="{$publication->getData('licenseUrl')|escape}">
+-							{translate key="submission.license"}
+-						</a>
+-					{/if}
+-					{$currentContext->getLocalizedData('licenseTerms')}
++					<div class="value">
++						{if $ccLicenseBadge}
++							{$ccLicenseBadge}
++						{else}
++							<a href="{$publication->getData('licenseUrl')|escape}">
++								{translate key="submission.license"}
++							</a>
++						{/if}
++						{$currentContext->getLocalizedData('licenseTerms')}
++					</div>
+ 				</div>
+ 			{/if}
+ 
+--- a/templates/frontend/objects/chapter.tpl
++++ b/templates/frontend/objects/chapter.tpl
+@@ -296,7 +296,9 @@
+ 			{* Copyright statement *}
+ 			{if $publication->getData('copyrightYear') && $publication->getLocalizedData('copyrightHolder')}
+ 				<div class="item copyright">
+-					{translate|escape key="submission.copyrightStatement" copyrightYear=$publication->getData('copyrightYear') copyrightHolder=$publication->getLocalizedData('copyrightHolder')}
++					<div class="value">
++						{translate|escape key="submission.copyrightStatement" copyrightYear=$publication->getData('copyrightYear') copyrightHolder=$publication->getLocalizedData('copyrightHolder')}
++					</div>
+ 				</div>
+ 			{/if}
+ 
+@@ -306,17 +308,19 @@
+ 					<h2 class="label">
+ 						{translate key="submission.license"}
+ 					</h2>
+-					{if $ccLicenseBadge}
+-						{$ccLicenseBadge}
+-					{elseif $chapter->getData('licenseUrl')}
+-						<a href="{$chapter->getData('licenseUrl')|escape}">
+-							{translate key="submission.license"}
+-						</a>
+-					{else}
+-						<a href="{$publication->getData('licenseUrl')|escape}">
+-							{translate key="submission.license"}
+-						</a>
+-					{/if}
++					<div class="value">
++						{if $ccLicenseBadge}
++							{$ccLicenseBadge}
++						{elseif $chapter->getData('licenseUrl')}
++							<a href="{$chapter->getData('licenseUrl')|escape}">
++								{translate key="submission.license"}
++							</a>
++						{else}
++							<a href="{$publication->getData('licenseUrl')|escape}">
++								{translate key="submission.license"}
++							</a>
++						{/if}
++					</div>
+ 				</div>
+ 			{/if}
+ 
+--- a/plugins/themes/default/styles/objects/monograph_full.less
++++ b/plugins/themes/default/styles/objects/monograph_full.less
+@@ -106,7 +106,8 @@
+ 			&:extend(.pkp_unstyled_list);
+ 		}
+ 
+-		.label + p {
++		.label + p,
++		.label + .value > p:first-child {
+ 			margin-top: 0;
+ 		}
+ 	}

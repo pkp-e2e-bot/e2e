@@ -1,0 +1,17 @@
+--- a/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php
++++ b/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php
+@@ -147,7 +147,13 @@
+         Repo::submissionFile()->deleteRevisionLogEntries($submissionFile, $fileIdToCancel);
+ 
+         // Remove uploaded file
+-        app()->get('file')->delete($fileIdToCancel);
++        if ($previousRevision) {
++            app()->get('file')->delete($fileIdToCancel);
++        } else {
++            // A first upload: delete the submission file through the repository, which also
++            // detaches a journal's galley (publication_galleys_submission_file_id_foreign).
++            Repo::submissionFile()->delete($submissionFile);
++        }
+ 
+         $this->setupTemplate($request);
+         return \PKP\db\DAO::getDataChangedEvent();

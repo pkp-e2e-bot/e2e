@@ -1,0 +1,77 @@
+--- a/templates/frontend/objects/article_details.tpl
++++ b/templates/frontend/objects/article_details.tpl
+@@ -408,7 +408,9 @@
+ 			{if $publication->getLocalizedData('dataAvailability')}
+ 				<section class="item dataAvailability" id="data-availability-statement">
+ 					<h2 class="label">{translate key="submission.dataAvailability"}</h2>
+-					{$publication->getLocalizedData('dataAvailability')|strip_unsafe_html}
++					<div class="value">
++						{$publication->getLocalizedData('dataAvailability')|strip_unsafe_html}
++					</div>
+ 				</section>
+ 			{/if}
+ 
+@@ -416,7 +418,9 @@
+ 			{if $publication->getLocalizedData('fundingStatement')}
+ 				<section class="item fundingStatement" id="funding-statement">
+ 					<h2 class="label">{translate key="submission.fundingStatement"}</h2>
+-					{$publication->getLocalizedData('fundingStatement')|strip_unsafe_html}
++					<div class="value">
++						{$publication->getLocalizedData('fundingStatement')|strip_unsafe_html}
++					</div>
+ 				</section>
+ 			{/if}
+ 
+@@ -547,23 +551,25 @@
+ 					<h2 class="label">
+ 						{translate key="submission.license"}
+ 					</h2>
+-					{if $publication->getData('licenseUrl')}
+-						{if $ccLicenseBadge}
+-							{if $publication->getLocalizedData('copyrightHolder')}
+-								<p>{translate|escape key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}</p>
+-							{/if}
+-							{$ccLicenseBadge}
+-						{else}
+-							<a href="{$publication->getData('licenseUrl')|escape}" class="copyright">
++					<div class="value">
++						{if $publication->getData('licenseUrl')}
++							{if $ccLicenseBadge}
+ 								{if $publication->getLocalizedData('copyrightHolder')}
+-									{translate|escape key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}
+-								{else}
+-									{translate key="submission.license"}
++									<p>{translate|escape key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}</p>
+ 								{/if}
+-							</a>
++								{$ccLicenseBadge}
++							{else}
++								<a href="{$publication->getData('licenseUrl')|escape}" class="copyright">
++									{if $publication->getLocalizedData('copyrightHolder')}
++										{translate|escape key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}
++									{else}
++										{translate key="submission.license"}
++									{/if}
++								</a>
++							{/if}
+ 						{/if}
+-					{/if}
+-					{$currentContext->getLocalizedData('licenseTerms')}
++						{$currentContext->getLocalizedData('licenseTerms')}
++					</div>
+ 				</div>
+ 			{/if}
+ 
+--- a/plugins/themes/default/styles/objects/article_details.less
++++ b/plugins/themes/default/styles/objects/article_details.less
+@@ -192,6 +192,10 @@
+ 				font-weight: @normal;
+ 				color: @text-light;
+ 			}
++
++			> .label + .value > p:first-child {
++				margin-top: 0;
++			}
+ 		}
+ 	}
+ 
