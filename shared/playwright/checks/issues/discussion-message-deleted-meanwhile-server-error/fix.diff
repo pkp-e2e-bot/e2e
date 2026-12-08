@@ -1,0 +1,16 @@
+--- a/lib/pkp/controllers/grid/queries/form/QueryNoteForm.php
++++ b/lib/pkp/controllers/grid/queries/form/QueryNoteForm.php
+@@ -138,6 +138,13 @@
+         $user = $request->getUser();
+ 
+         $note = Note::find($this->_noteId);
++        if (!$note) {
++            // The empty message "Add Message" created was deleted while this form was
++            // open (in another tab, for example): save the text as a new message.
++            $note = new Note();
++            $note->assocType = Application::ASSOC_TYPE_QUERY;
++            $note->assocId = $this->getQuery()->id;
++        }
+         $note->userId = $request->getUser()->getId();
+         $note->contents = $this->getData('comment');
+         $note->save();
