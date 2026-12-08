@@ -1,0 +1,63 @@
+--- a/lib/pkp/pages/decision/DecisionHandler.php
++++ b/lib/pkp/pages/decision/DecisionHandler.php
+@@ -138,6 +138,8 @@
+             $this->reviewRound
+         );
+ 
++        $decisionLabel = $this->decisionType->getLabel(submission: $this->submission);
++
+         $templateMgr = TemplateManager::getManager($request);
+ 
+         $templateMgr->setState([
+@@ -185,14 +187,15 @@
+         ]);
+ 
+         $templateMgr->assign([
+-            'breadcrumbs' => $this->getBreadcrumb($this->submission, $context, $request, $dispatcher),
++            'breadcrumbs' => $this->getBreadcrumb($this->submission, $context, $request, $dispatcher, $decisionLabel),
++            'decisionLabel' => $decisionLabel,
+             'decisionType' => $this->decisionType,
+             'pageComponent' => 'DecisionPage',
+             'pageWidth' => TemplateManager::PAGE_WIDTH_WIDE,
+             'pageTitle' => join(
+                 __('common.titleSeparator'),
+                 [
+-                    $this->decisionType->getLabel(submission: $this->submission),
++                    $decisionLabel,
+                     $this->submission->getCurrentPublication()->getShortAuthorString()
+                         ? $this->submission->getCurrentPublication()->getShortAuthorString()
+                         : $this->submission->getCurrentPublication()->getLocalizedFullTitle(),
+@@ -205,7 +208,7 @@
+         $templateMgr->display('decision/record.tpl');
+     }
+ 
+-    protected function getBreadcrumb(Submission $submission, Context $context, Request $request, Dispatcher $dispatcher)
++    protected function getBreadcrumb(Submission $submission, Context $context, Request $request, Dispatcher $dispatcher, string $decisionLabel)
+     {
+         $currentPublication = $submission->getCurrentPublication();
+         $submissionTitle = Str::of(
+@@ -246,7 +249,7 @@
+             ],
+             [
+                 'id' => 'decision',
+-                'name' => $this->decisionType->getLabel(submission: $submission),
++                'name' => $decisionLabel,
+             ]
+         ];
+     }
+--- a/lib/pkp/templates/decision/record.tpl
++++ b/lib/pkp/templates/decision/record.tpl
+@@ -13,11 +13,11 @@
+ 	<div class="app__page--decision">
+ 		<h1 class="app__pageHeading" ref="pageTitle">
+ 			<template v-if="steps.length > 1">
+-				{translate|escape key="semicolon" label=$decisionType->getLabel()}
++				{translate|escape key="semicolon" label=$decisionLabel}
+ 				{{ currentStep.name }}
+ 			</template>
+ 			<template v-else>
+-				{$decisionType->getLabel()}
++				{$decisionLabel}
+ 			</template>
+ 		</h1>
+ 		<p class="app__pageDescription">

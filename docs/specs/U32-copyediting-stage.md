@@ -699,7 +699,7 @@ entry notes otherwise; the team settles them on spec review.
 |----|-----------------------------|------|--------|--------|
 | [A6](#a6) | No "Assign a copyeditor" notice on Copyediting after skipped review, a press's Internal Review or a return from Production | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A7](#a7) | Deleting the last copyedited file brings no notice back | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
-| [A13](#a13) | The page "Move to Review" opens is headed "Move to Submission", also on a submission going back to review | 🐞 | minor | — |
+| [A13](#a13) | "Move to Review" from Copyediting opens a decision page headed "Move to Submission", even after a review round | 🐞 | low | issues (claude), 2026-12-08 — re-verified |
 | [A1](#a1) | "Move to Review" sends a submission accepted without review back to the Submission stage; the decision page says so, the button and the author's email still say review | ❓ | user-visible | claim check (claude), 2026-09-26 — reworded: the decision page now names the Submission stage |
 | [A3](#a3) | The "Assign a copyeditor" notice flips on a discussion, not on the assignment | ❓ | minor | claim check (claude), 2026-09-18 — holds |
 | [A4](#a4) | The Copyeditor's "You have been asked to review copyedits" task is never cleared by the copyedits | ❓ | minor | claim check (claude), 2026-09-18 — holds |
@@ -874,17 +874,21 @@ added on each stage and which one the panel lists after the menu switch.
 Basis: test run. <sup>[f-a12](#fn-a12)</sup>
 
 <a id="a13"></a>
-**A13 — The page "Move to Review" opens is headed "Move to Submission"** · 🐞 · minor.
-A deciding editor who presses "Move to Review" on a submission that has had
-a review round expects the decision page to be headed "Move to Review", like
-the button, the last item of the breadcrumb above the heading and the
-browser tab. The heading reads "Move to Submission" on every submission,
-although recording the decision sends this one back to review. Nothing is
-lost, but the page contradicts the button at the moment the editor confirms
-the email to the authors. Until 2026-09-25 the heading read "Move to
-Review"; a regression, not a choice.
-Since: 2026-09-25 (1 day) · Basis: probe. <sup>[f-a13](#fn-a13)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1158 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**A13 — "Move to Review" from Copyediting opens a decision page headed "Move to Submission", even after a review round** · 🐞 · low.
+A journal or press editor presses "Move to Review" on a submission in
+Copyediting that has had a review round. The decision page opens headed
+"Move to Submission", although recording the decision sends the
+submission back to review. The breadcrumb's last item and the browser
+tab read "Move to Review", as the button does.
+
+The heading reads "Move to Submission" whether or not the submission
+was reviewed, so on a reviewed one it names the wrong destination. The
+email the editor confirms on that page is right; only the heading is
+wrong.
+
+The fault is on `main` alone and in no release. The fix is a few lines
+in the decision page's handler and its template.
+Since: 2026-09-25 (1 day) · Basis: probe, 2026-12-08. <sup>[f-a13](#fn-a13)</sup>
 
 ### OMP
 
@@ -1033,7 +1037,7 @@ Fixed by pkp/pkp-lib#13385 (merged 2026-10-05; `createdBy` the sender), with U35
 **f-a12** — Test run 2026-09-19 on OMP (scenario 6, one run) and on OJS the same day: after "Send To Production", the "Copyediting" entry's main column read "Status" ("The submission is currently in the Production stage."), "Draft Files", "Production Tasks & Discussions", "Copyedited Files", with "Participants" on the right and no button; no discussion existed on either stage. Note a's `getDiscussionTitleByStage()` in `useDiscussionManagerHelpers.js` names the heading by a stage id; which id the entry passes after the move was not read. Live-probed 2026-09-26 on OJS and OMP (Rule 10, scenario 6), on two submissions sent to production: selecting "Copyediting" in the workflow menu headed the panel "Production Tasks & Discussions"; reloading the same address (`workflowMenuKey=workflow_4`) headed it "Copyediting Tasks & Discussions", as did a fresh load of that address in a separate run; the "Status" box, the two lists, no button and no notice either way.
 
 <a id="fn-a13"></a>
-**f-a13** — pkp/pkp-lib#12798 (PR #12959, lib/pkp `8240fbe6cc`, and PR #13398, `1ad4a14bb2`, 2026-09-25; all three apps' pointers): `BackFromCopyediting::getLabel()` now takes the submission and answers "Move to Submission" when none is passed (note h). `DecisionHandler` passes it for the breadcrumb and the page title, but `lib/pkp/templates/decision/record.tpl` prints the `h1.app__pageHeading` from `{$decisionType->getLabel()}` with no argument, so the `match` falls to `….toSubmission`. Before the change `getLabel()` returned "Move to Review" unconditionally. Live-probed 2026-09-26 on OJS and OMP, in four separate runs, as the manager, the Editor and the assigned Section Editor: after a review round (with and without a completed review, email sent or skipped) and, on the press, after an internal round only and after internal and external rounds, the heading read "Move to Submission" while the breadcrumb's last item and the browser title read "Move to Review"; recording the decision landed on the review round each time. The same heading turned the suites' "Move to Review" scenarios 7 and 9 red on CI from the day of the change. Issue report: [pkp-e2e#1158](https://github.com/pkp/e2e/issues/1158) ([docs/issues/2026-09-26-pkp-lib-12798.md](../issues/2026-09-26-pkp-lib-12798.md)).
+**f-a13** — pkp/pkp-lib#12798 (PR #12959, lib/pkp `8240fbe6cc`, and PR #13398, `2fc5dd3a0a`, 2026-09-25; all three apps' pointers): `BackFromCopyediting::getLabel()` now takes the submission and answers "Move to Submission" when none is passed (note h). `DecisionHandler` passes it for the breadcrumb and the page title, but `lib/pkp/templates/decision/record.tpl` prints the `h1.app__pageHeading` from `{$decisionType->getLabel()}` with no argument, so the `match` falls to `….toSubmission`. Before the change `getLabel()` returned "Move to Review" unconditionally. Live-probed 2026-09-26 on OJS and OMP, in four separate runs, as the manager, the Editor and the assigned Section Editor: after a review round (with and without a completed review, email sent or skipped) and, on the press, after an internal round only and after internal and external rounds, the heading read "Move to Submission" while the breadcrumb's last item and the browser title read "Move to Review"; recording the decision landed on the review round each time. The same heading turned the suites' "Move to Review" scenarios 7 and 9 red on CI from the day of the change. Issue report: [pkp-e2e#1158](https://github.com/pkp/e2e/issues/1158) ([docs/issues/2026-09-26-pkp-lib-12798.md](../issues/2026-09-26-pkp-lib-12798.md)).
 
 <a id="fn-omp1"></a>
 **f-omp1** — Note h: the external-then-internal-then-submission order of `BackFromCopyediting::getNewStageId()`; OMP's `Schema.php` uses the shared class unchanged, and OMP's `Application::getApplicationStages()` lists both review stages. Live-probed 2026-09-18 on OMP: an internal round only → "Internal Review (Round 1)"; internal then external → External Review, the internal entry reading "The submission is currently in the External Review stage."; an external round only → External Review; neither → Submission.
