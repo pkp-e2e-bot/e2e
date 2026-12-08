@@ -356,22 +356,11 @@ Fields "Email"). <sup>e</sup>
   not yet published the landing adds "The submission will be added to
   your ORCID record during publication." (on a press too). On a
   public-API journal the landing has no deposit line. <sup>f</sup>
-- **On completing it for an article published without an issue** {OJS},
-  on a member-API journal with DOIs on: ⚠ [OJS2](#ojs2) the landing is a
-  blank page because the app fails. The iD is stored verified all the
-  same, and the link opened again says "An ORCID iD was already stored
-  for this submission." <sup>f</sup>
 - **On publication**: work deposits to every eligible contributor (Rule 11)
   and, on a journal, review deposits for the article's completed reviews
   (Rule 12). They run in the background, with no notice on the publishing
-  screen. Under the member API, with DOIs on (a new journal's default),
-  publishing a journal article without an issue (on a journal with no
-  issues, or with "Don't Assign To An Issue" ticked) fails with "An
-  unexpected error has occurred. Please reload the page and try again."
-  for a contributor with a verified iD: a reload shows the article
-  published, and nothing reaches their ORCID record
-  ⚠ [→ Publish, schedule & versions OJS4](U49-publish-schedule-and-versions.md#ojs4).
-  With DOIs off the same publish succeeds and the deposit goes out. <sup>j</sup>
+  screen. A journal article published without an issue deposits the
+  same way. <sup>j</sup>
 - **On removing an iD** (own profile or a contributor's): a background
   request, which no screen shows, asks ORCID to cancel the iD's token,
   for a contributor's unauthenticated iD too [A20](#a20). The iD removed
@@ -852,7 +841,6 @@ Left out of the scenarios above, by reason:
   - A26 (a contributor asked to verify while being added, then given another type, refused on "Save"; Rule 8b)
   - A27 (a Person with a pending request changed to another type, keeping the request; Rule 8c)
   - OJS1 (a review deposit failing in the background on a journal with no country; Rule 12)
-  - OJS2 (the blank page after verifying for an article published without an issue; Side effects)
 - **No seed**:
   - the Site Administrator enabling ORCID site-wide (Actors row 2, Rule 2): Site Settings → ORCID is one setting shared by every test running at once, so it stays off
   - the journal tab's switch, API type and credentials locked under the site-wide configuration, and its own values back once the box is unticked (Rule 3): the same site-wide setting
@@ -881,7 +869,6 @@ Left out of the scenarios above, by reason:
   - the invitation wizard's "Verify ORCID iD" step, present only while ORCID is enabled (Rule 15; *User invitations*)
   - the reviewer-suggestion form's plain "ORCID iD" field (Rule 15; *Reviewer suggestions*)
   - the reviewer lists' verified and unauthenticated icons (Rule 15; *Reviewer assignment & management*)
-  - publishing without an issue failing for a contributor with a verified iD (Side effects; *Publish, schedule & versions*, its register entry OJS4)
   - an unauthenticated or duplicate iD listed as a warning in the final publish window, the publication still published (Cross-feature interactions; *Publish, schedule & versions*, Rule 4)
   - the "ORCID" side tab listed among the Site Settings side tabs of a site hosting several journals (Rule 2; *Site settings*, scenario 1)
   - the site tab's "Save" and a change left unsaved (Cross-feature interactions; *Site settings*, Rule 4)
@@ -914,7 +901,6 @@ are the source; badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a
 | [A29](#a29) | The "What is ORCID?" page loads its ORCID iD icon from ORCID's web site, and shows a broken image where that site cannot be reached | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
 | [A31](#a31) | Anyone typing the site-level "ORCID Authorization" address gets a blank page | 🐞 | low · crash: server | issues (claude), 2026-12-01 — re-verified |
 | [OJS1](#ojs1) | A review sent to ORCID by a journal with no country fails in the background instead of being skipped | 🐞 | low · crash: server | issues (claude), 2026-10-19 — re-verified |
-| [OJS2](#ojs2) | Verifying from the email for an article published without an issue ends on a blank page, though the iD is stored | 🐞 | medium · crash: server | issues (claude), 2026-10-19 — re-verified |
 | [OPS2](#ops2) | The ORCID request emails have no rows on the preprint server's Emails screen | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [A3](#a3) | An iD connected while registering lands on the account unverified | ❓ | minor | — |
 | [A6](#a6) | The author-email toggle's label misdescribes when it fires | ❓ | minor | — |
@@ -1382,19 +1368,6 @@ afterwards fails this way. (Rule 12; the editor's silent "OK" is
 [A1](#a1))
 Basis: probe, 2026-10-19. <sup>[f-ojs1](#fn-ojs1)</sup>
 
-<a id="ojs2"></a>
-**OJS2 — Verifying from the email for an article published without an issue ends on a blank page** · 🐞 · medium · crash: server.
-On a journal using the member API with DOIs on, a contributor of an
-article published without an issue who completes the emailed
-authorization gets a blank page instead of the "ORCID Authorization"
-page, because the app fails. Their iD is stored verified all the same,
-but their work is never sent to their ORCID record, and opening the
-link again says "An ORCID iD was already stored for this submission."
-The same cause makes the publish itself fail
-([→ Publish, schedule & versions OJS4](U49-publish-schedule-and-versions.md#ojs4)).
-(Side effects)
-Basis: probe, 2026-10-19. <sup>[f-ojs2](#fn-ojs2)</sup>
-
 ### OMP
 
 <a id="omp1"></a>
@@ -1454,6 +1427,9 @@ Basis: probe, issue report walk, 2026-10-02. <sup>[f-ops2](#fn-ops2)</sup>
 
 <a id="ops3"></a>
 **OPS3 — Legacy ORCID Profile plugin ships alongside the built-in feature** · ✅ · retired. Gone: the plugin was removed upstream (pkp/pkp-lib#9771).
+
+<a id="ojs2"></a>
+**OJS2 — Verifying from the email for an article published without an issue ended on a blank page** · ✅ · retired. Fixed upstream (pkp/ojs#6212, for pkp/pkp-lib#13997).
 
 ---
 
@@ -1781,8 +1757,15 @@ showed the success sentence and "You will now be automatically directed
 back to {context name}." only, with `DepositOrcidSubmission` queued (OJS,
 OPS; none on OMP); an unpublished one's added "The submission will be
 added to your ORCID record during publication." (OMP too); under Public
-Sandbox no deposit line. An article published without an issue: finding
-OJS2. Config kill-switch: `[general] sandbox` makes
+Sandbox no deposit line. An article published without an issue, driven
+2026-12-08 at the PR head `fd167acdd8` of pkp/ojs#6212
+(pkp/pkp-lib#13997), before its merge, on PKP's default test dataset
+with the same stand-in (kept script
+`shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/verify-walk.js`):
+the same success page as for one published into "Vol. 1 No. 2 (2014)",
+the iD stored verified, and the link opened again "An ORCID iD was
+already stored for this submission."; at the PR's base the landing was
+a blank page (500). Config kill-switch: `[general] sandbox` makes
 verify/authorizeOrcid/updateScope return blank (not set on the test
 installs). Live-probed 2026-08-07: about and verify render by URL inside
 the journal chrome with the stated headings and failure text (OJS; URL
@@ -1936,23 +1919,12 @@ the `updateScope` landing, which fails before it can resume the deposit
 `getOrcidWork()` null, with `FIXME: OMP cannot deposit submissions
 currently. Check can be removed once added` — finding OMP1. Author-verify
 deposits: `VerifyIdentityWithOrcid::depositOrcidItem()`. Publishing
-without an issue (Side effects): live-probed 2026-09-28 by the Publish,
-schedule & versions check (OJS, "Member Sandbox", a contributor with a
-verified iD and token, a journal with no issues): the publish request
-failed on the server in the OJS work builder's issue read
-(`OrcidWork::getAppDoiExternalIds`), the publication was published after
-a reload, and no `DepositOrcidSubmission` was queued; the evidence and
-its controls are that spec's note f-ojs4. Live-probed 2026-10-16 (OJS,
-two runs, Member Sandbox, a contributor with a verified iD): on a
-journal with no issues and DOIs on (a new context's default), and on a
-journal with issues with "Don't Assign To An Issue" ticked, the final
-window read "…will be published immediately without any issue
-association…", "Publish" answered 500 `{"error":"Call to a member
-function getData() on null"}`, the page notice read "An unexpected error
-has occurred. Please reload the page and try again.", the reload showed
-"Published" and nothing was queued; with DOIs off (`enableDois: false`)
-and no issues the same publish answered 200 with no notice and the
-deposit was queued and tried. Rule 11, live-probed 2026-10-16 (OJS into
+without an issue (Side effects): driven 2026-12-08 at the PR head
+`fd167acdd8` of pkp/ojs#6212 (pkp/pkp-lib#13997), before its merge, on
+PKP's default test dataset (DOIs on, "Member Sandbox", "Don't Assign To
+An Issue", a contributor with a verified iD and token): "Publish"
+answered 200 and `DepositOrcidSubmission` was queued, as into an issue;
+*Publish, schedule & versions* note ac has the run. Rule 11, live-probed 2026-10-16 (OJS into
 an issue, OPS; Member Sandbox; two runs each): before the publish no
 ORCID job; after it `DepositOrcidSubmission` for the contributor with a
 live member-scope token (tried `…/v3.0/<iD>/work`) and for one holding a
@@ -2301,8 +2273,7 @@ email follows from the API switch alone; on OJS the context carries one
 `issues[]` entry and the submissions reach Production through
 `decisions: ['skipExternalReview', 'sendToProduction']`, the first
 published into that issue on its publication's screen (DOIs stay on, a
-new context's default, so publishing without an issue would fail, Side
-effects), and on OPS the first is posted. The API switch is the tab's
+new context's default), and on OPS the first is posted. The API switch is the tab's
 own "Save". The drain runs the deposit job, which queues the email, and
 then the email; the email's links are read, never followed (A14).
 Scenario 12's journal is `orcid: {}` (Public Sandbox); its
@@ -2810,25 +2781,6 @@ string and returns the journal's unset `country`; the same on
 `stable-3_5_0` (read, not driven there). The A1 issue report lists this
 failure among the job's outcomes.
 Issue report: [pkp-e2e#1010](https://github.com/pkp/e2e/issues/1010) ([docs/issues/U04-OJS1-orcid-review-no-country-fails-in-background.md](../issues/U04-OJS1-orcid-review-no-country-fails-in-background.md)).
-
-<a id="fn-ojs2"></a>
-**f-ojs2** — Live-probed 2026-10-16 with a local stand-in for ORCID's
-token answer (OJS on `main`, two runs; DOIs on, a new journal's
-default): a member-API journal's article published without an issue,
-its contributor asked by "Request verification", the email's link
-returned with a code: GET
-`{journal}/orcid/verify?token=…&state=…&author_id=…&code=…` answered 500
-with a blank page, the server log reading "Uncaught Error: Call to a
-member function getData() on null" in `OrcidWork::getAppDoiExternalIds()`
-(via `VerifyIdentityWithOrcid::depositOrcidItem()` →
-`SendSubmissionToOrcid::getOrcidWork()`). The contributor then held
-`orcid`, `orcidIsVerified=1` and a token, and the link returned again
-answered "An ORCID iD was already stored for this submission.". Control:
-the same journal's article published into its issue landed on the
-success page. The publish side is *Publish, schedule & versions*' OJS4
-(note j). Re-walked 2026-10-19 on OJS `main` 6b4323ced7 by the issue
-reporter, on PKP's default dataset: the same 500 and stored iD.
-Issue report: [pkp-e2e#549](https://github.com/pkp/e2e/issues/549) ([docs/issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md](../issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md)).
 
 <a id="fn-omp1"></a>
 **f-omp1** — `omp-main/classes/orcid/actions/SendSubmissionToOrcid`:

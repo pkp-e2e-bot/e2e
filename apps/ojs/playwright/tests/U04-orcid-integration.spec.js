@@ -11,7 +11,7 @@
  * Spec: docs/specs/U04-orcid-integration.md
  *
  * Deliberately NOT covered (register IDs): A1, A3, A4, A5, A6, A7, A8,
- * A11, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, OJS1, OJS2.
+ * A11, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, OJS1.
  *
  * Every test seeds its own scratch journal via the scenario endpoints
  * (publicknowledge and the seeded roster stay untouched); ORCID enablement

@@ -424,9 +424,7 @@ In French most of its headings and descriptions are raw codes
     so it has no such button. <sup>u</sup>
 15. **A journal with no issues {OJS}.** With not a single issue created,
     the publish flow shows no issue fields at all and publishes
-    immediately, without an issue. Scheduling is unreachable. With ORCID
-    on under the member API, that publish fails when a contributor holds
-    a verified iD ⚠ [OJS4](#ojs4). <sup>m</sup>
+    immediately, without an issue. Scheduling is unreachable. <sup>m</sup>
 16. **Send to Text Editor {OJS}.** The action lives on the workflow's
     Production stage, in its "Production Ready Files" list. A file row's
     "More Actions" menu offers "Send to Text Editor" only on a Word file,
@@ -507,10 +505,10 @@ In French most of its headings and descriptions are raw codes
 - **Passed along to other features**: publishing marks DOIs for deposit or
   update (*DOIs*), deposits the work to verified contributors' ORCID
   records on a journal or preprint server (scheduled counts as published
-  for this; a press deposits nothing, see
-  [ORCID integration](U04-orcid-integration.md#omp1); on a journal, a
-  publish without an issue fails instead when such a contributor is
-  listed [OJS4](#ojs4)), refreshes the search index, and on a press swaps
+  for this, and a journal article published without an issue deposits
+  the same way; a press deposits nothing, see
+  [ORCID integration](U04-orcid-integration.md#omp1)), refreshes the
+  search index, and on a press swaps
   the catalog availability records (*Catalog management*). <sup>ac</sup>
 
 ## Settings that modify behavior
@@ -1161,12 +1159,11 @@ Left out of the scenarios above, by reason:
     `docs/issues/U49-A5-amendment-notice-shown-to-no-reader.md`): a version
     published with Update Type "Correction" and a Summary of Changes showing
     that summary on its own reader page, in every app [report 2026-10-02]
-  - the guard for OJS4 (issue report
-    `docs/issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md`):
-    with ORCID on under the member API, an article published with "Don't
-    Assign To An Issue" whose contributor holds a verified iD reaching
-    "Status: Published" without an error, and its author receiving
-    "Publication Published" [report 2026-10-02]
+  - the guard for OJS4 (retired): with ORCID on under the member API, an
+    article published with "Don't Assign To An Issue" whose contributor
+    holds a verified iD reaching "Status: Published" without an error,
+    and its author receiving "Publication Published" (Side effects)
+    [report 2026-12-08]
   - the guard for A6 (issue report
     `docs/issues/U49-A6-new-version-draft-rewrites-published-date.md`): an
     item published before today keeping its "Published {date}" line
@@ -1250,8 +1247,6 @@ Left out of the scenarios above, by reason:
   - OJS2's second half (where only future issues exist, a Publication
     Settings save for another field recording "Don't Assign To An
     Issue"; Fields)
-  - OJS4 (a publish without an issue failing for a contributor with a
-    verified ORCID iD under the member API; Rule 15)
   - OJS5 (a Confirm the server refuses opening a second panel over the
     first, and two panels at the next "Schedule For Publication" after
     one "Cancel"; Rule 3e)
@@ -1335,7 +1330,6 @@ badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A17](#a17) | A program creating a version is refused unless it sends a version number the app throws away | 🐞 | low | issues (claude), 2026-10-23 — re-verified |
 | [A18](#a18) | "Create New Version" logs a file upload nobody made, under the editor's name | 🐞 | minor | — |
 | [OJS2](#ojs2) | Editor's "Schedule Only" publishes the article at once when the journal has no published issue | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
-| [OJS4](#ojs4) | Editor publishing an article without an issue gets an error when a contributor has a verified ORCID iD | 🐞 | medium · crash: server | issues (claude), 2026-10-19 — re-verified |
 | [OJS5](#ojs5) | Editor's refused "Confirm" in "Review Publishing Details" opens a second, emptied copy of the panel that keeps coming back | 🐞 | low | issues (claude), 2026-12-02 — re-verified |
 | [OPS1](#ops1) | A preprint posted with a future "Date Posted" stays "Scheduled" for good and never goes public | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [OPS4](#ops4) | Every post, the first included, sends "New Version Posted Acknowledgement"; the first-post acknowledgement never goes out | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1680,24 +1674,6 @@ field, such as "Pages", on a version with no issue choice yet, records
 "Don't Assign To An Issue", which nobody chose. Basis: probe,
 2026-10-02. <sup>[f-ojs2](#fn-ojs2)</sup>
 
-<a id="ojs4"></a>
-**OJS4 — Editor publishing an article without an issue gets an error when a contributor has a verified ORCID iD** · 🐞 · medium · crash: server.
-An editor publishes an article with "Don't Assign To An Issue" while one
-of its contributors holds a verified ORCID iD, on a journal with ORCID
-on under the member API. The publish answers with "An unexpected error
-has occurred. Please reload the page and try again.", although the
-article is in fact published. The contributor's work is never sent to
-their ORCID record, and depending on the install the article's author
-never receives "Publication Published". The editor has nothing on screen
-to resend either. A contributor who verifies their iD after such an
-article is published meets the same fault: the page they return to from
-ORCID is blank, their iD is stored, and their work is never sent to
-their ORCID record. Publishing without an issue is new on `main`. The
-fault needs that, the member API, a contributor with a verified iD, and
-DOIs turned on for the journal; with DOIs off the same publish works and
-the deposit goes out. Basis: probe, 2026-10-19.
-<sup>[f-ojs4](#fn-ojs4)</sup>
-
 <a id="ojs5"></a>
 **OJS5 — Editor's refused "Confirm" in "Review Publishing Details" opens a second, emptied copy of the panel that keeps coming back** · 🐞 · low.
 When an editor presses "Confirm" in a journal's "Review Publishing
@@ -1859,6 +1835,9 @@ Basis: probe, 2026-10-15. <sup>[f-ops6](#fn-ops6)</sup>
 
 <a id="ojs8"></a>
 **OJS8 — No screen is known to lead to the refused "Confirm" behind OJS5** · ✅ · retired. Answered: deleting the issue chosen in the panel before "Confirm" leads there (Rule 3d).
+
+<a id="ojs4"></a>
+**OJS4 — Editor publishing an article without an issue got an error when a contributor had a verified ORCID iD** · ✅ · retired. Fixed upstream (pkp/ojs#6212, for pkp/pkp-lib#13997).
 
 ---
 
@@ -2636,7 +2615,18 @@ unreachable ORCID sandbox ("cURL error 7"); OMP queued none under
 "Member Sandbox" or "Public Sandbox", only `UpdateSubmissionSearchJob`
 (*ORCID integration* records the press's missing deposit as intended);
 OJS under "Public Sandbox" with no issue queued none. The issueless
-member-API publish on OJS is fn-ojs4's.
+member-API publish on OJS, driven 2026-12-08 at the PR head `fd167acdd8`
+of pkp/ojs#6212 (pkp/pkp-lib#13997), before its merge, on PKP's default
+test dataset (DOIs on; "Member Sandbox"; submission 5 published with
+"Don't Assign To An Issue" as `dbarnes`, its contributor holding a
+verified iD and token; kept script
+`shared/playwright/checks/issues/publish-without-issue-orcid-contributor-error/walk.js`):
+"Publish" answered 200, the window closed on "Status: Published", the
+jobs queue gained `DepositOrcidSubmission` (failed at the unreachable
+sandbox, "cURL error 7") and the Author's mailbox "Publication
+Published", as the same walk into "Vol. 1 No. 2 (2014)" did. At the
+PR's base the publish answered 500 ("Call to a member function getData()
+on null"), with no job and no email.
 
 <a id="fn-a1"></a>
 **f-a1** — Send loop over `Repo::user()->getCollector()
@@ -3140,27 +3130,6 @@ An Issue" checked, the panel's untouched Confirm offering issueless
 publication.
 Issue report: [pkp-e2e#546](https://github.com/pkp/e2e/issues/546) ([docs/issues/U49-OJS2-future-issue-schedule-only-publishes-now.md](../issues/U49-OJS2-future-issue-schedule-only-publishes-now.md)).
 
-<a id="fn-ojs4"></a>
-**f-ojs4** — Live-probed 2026-09-28, two runs and two debug runs, the
-same each time (scratch journal with no issues; ORCID on, "Member
-Sandbox"; a contributor seeded with a verified iD and an access token):
-panel with "Version of Record" › Confirm › "This will be published
-immediately without any issue association…" › "Publish": `POST
-…/api/v1/submissions/{id}/publications/{id}/publish` answered 500, "Call
-to a member function getData() on null" — the journal's ORCID work
-builder reads the issue's DOI with no issue
-(`classes/orcid/OrcidWork.php` `getAppDoiExternalIds`). After a reload
-the publication was published (status 3, dated that day); the jobs
-queue gained no `DepositOrcidSubmission`, and the Author's mailbox no
-"Publication Published". Controls, same runs: an article without an iD
-on the same journal published and emailed its author; the same kind of
-contributor published into a back issue on another scratch journal
-published normally and queued the deposit; under "Public Sandbox" with
-no issue the publish succeeded; OMP and OPS published such a
-contributor normally under "Member Sandbox" (fn-ac). The no-issue path
-on a journal with issues ("Don't Assign To An Issue") was not driven.
-Issue report: [pkp-e2e#549](https://github.com/pkp/e2e/issues/549) ([docs/issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md](../issues/U49-OJS4-publish-without-issue-orcid-contributor-error.md)).
-
 <a id="fn-ojs5"></a>
 **f-ojs5** — ui-library `useWorkflowVersionForm()`
 (`src/pages/workflow/composables/useWorkflowVersionForm.js`, at
@@ -3528,9 +3497,7 @@ submitted), the first with the submission scenario's `author` key,
 example iD; the iD alone, the typed-in unauthenticated state), the
 second with none. The window's list and its lines are fn-l's
 (live-probed on all three apps); the reader page is fetched signed out
-after the confirm. Under the member API with a verified iD an
-issue-less journal publish fails instead (OJS4), which is why the iD
-here is unauthenticated and the API the default.
+after the confirm.
 
 ## Reference — entry points & surfaces
 

@@ -20,9 +20,8 @@
  * - OJS2 🐞 (the first "Schedule Only" pick): S11 and S12 schedule on a
  *   journal with a published back issue or through the
  *   Publication-Settings-first route.
- * - OJS4 🐞 (S19's iD is unauthenticated under the default API), OJS5 🐞
- *   (S1's empty Confirm is refused in the panel, never by the server; its
- *   "Cancel" follows no refusal, so no second panel is read).
+ * - OJS5 🐞 (S1's empty Confirm is refused in the panel, never by the
+ *   server; its "Cancel" follows no refusal, so no second panel is read).
  * - A10 🐞, A12 🐞, A14–A17 🐞, A13 ❓: French, the programming interface and
  *   cover pictures; nothing here drives them.
  * - A1 ❓ (S4 asserts the participating editor's receipt and the reviewer's
