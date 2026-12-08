@@ -1176,7 +1176,7 @@ test.describe('JATS & Body Text', () => {
             citationsRaw: [REF_ALPHA, REF_BETA],
             decisions: PRODUCTION,
         });
-        const {page, frame, body} = await pageAs(asUser, MANAGER, JOURNAL);
+        const {frame, body} = await pageAs(asUser, MANAGER, JOURNAL);
         const styleOf = () => body.citationStyle().locator('option:checked');
         const citeOf = (ref) => body.citeButton(body.referenceItems().filter({hasText: ref}));
 
@@ -1185,7 +1185,7 @@ test.describe('JATS & Body Text', () => {
         await frame.gotoEditorial(submission.submissionId);
         await body.openFromMenu();
         await body.typeAtEnd('First sentence.');
-        await page.keyboard.press('ControlOrMeta+Home');
+        await body.moveCaret('start');
         await citeOf(REF_BETA).click();
         await expect(body.citations()).toHaveText(['[1]']);
         await body.focusEnd();

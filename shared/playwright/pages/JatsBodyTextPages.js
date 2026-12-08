@@ -548,13 +548,60 @@ exports.BodyTextPage = class BodyTextPage extends BasePage {
     /** Click into the editor and put the cursor at the end of its text. */
     async focusEnd() {
         await this.editor().click();
-        await this.page.keyboard.press('ControlOrMeta+End');
+        await this.moveCaret('end');
     }
 
     /** Click into the editor and put the cursor at the start of its text. */
     async focusStart() {
         await this.editor().click();
-        await this.page.keyboard.press('ControlOrMeta+Home');
+        await this.moveCaret('start');
+    }
+
+    /**
+     * Press Ctrl+Home (`start`) or Ctrl+End (`end`) in the editor and return
+     * once the editor's own selection holds the caret there. ProseMirror
+     * reads a caret the browser moved in its selectionchange handler, after
+     * the key's keyup, and puts back one that lands on the document's start
+     * within 200 ms of the editor's focus event and more than 300 ms after
+     * the last click (its guard against the browser's reset on focus,
+     * prosemirror-view `DOMObserver.flush`): a Ctrl+Home typed at machine
+     * speed after a click whose focus came late is undone without a sound,
+     * and "Cite" then inserts at the old caret (U48 S11,
+     * `.reports/flake-1208/ojs-u48s11/diagnosis.md`). The press is repeated,
+     * bounded, until the caret stays.
+     *
+     * @param {'start'|'end'} where
+     */
+    async moveCaret(where) {
+        const key = where === 'start' ? 'ControlOrMeta+Home' : 'ControlOrMeta+End';
+        await expect(async () => {
+            await this.page.keyboard.press(key);
+            await expect.poll(() => this.caretIs(where), {intervals: [50], timeout: 1_000}).toBe(true);
+        }).toPass({intervals: [100, 250, 500], timeout: 10_000});
+    }
+
+    /**
+     * Whether the editor's selection (`editorView.state`, where "Cite" and
+     * typing act) is a caret at the start or the end of the text. The DOM
+     * selection is not read: it shows a moved caret before the editor has
+     * taken or refused it.
+     *
+     * @param {'start'|'end'} where
+     */
+    async caretIs(where) {
+        return this.editor().evaluate((el, at) => {
+            const view = el.closest('sciflow-editor')?.editorView;
+            if (!view) {
+                return false;
+            }
+            const {doc, selection} = view.state;
+            if (!selection.empty) {
+                return false;
+            }
+            return at === 'start'
+                ? doc.textBetween(0, selection.from, '\n', '\n') === ''
+                : doc.textBetween(selection.to, doc.content.size, '\n', '\n') === '';
+        }, where);
     }
 
     /** Press Tab until `target` has the focus (at most 40 presses). */

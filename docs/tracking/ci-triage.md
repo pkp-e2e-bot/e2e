@@ -1374,6 +1374,16 @@ trips.
   [47981854006](https://github.com/pkp/e2e/actions/runs/47981854006)
   (pkp-lib#9358's `main` heads, which move the Body Text editor's
   headings but not its insert path; ojs 1/3).
+  **Diagnosed 2026-12-08** (housekeeping, slot s2;
+  `.reports/flake-1208/ojs-u48s11/diagnosis.md` there): the test's Ctrl+Home
+  lands inside ProseMirror's 200 ms focus guard (a key moving the caret to
+  the start within 200 ms of focus is undone as a browser reset), so the
+  first "Cite" goes to the end; the second then meets an app fault, "Cite"
+  with the caret after a trailing citation nesting the new one inside it
+  and the label correction deleting it (U48's register). Fixed in the test:
+  `BodyTextPage.moveCaret()` presses again until the editor's own selection
+  holds the caret; 7/8 red before and 0/16 after under a lever that forces
+  the window. **Watch condition**: a red at `:1193` after the fix lands.
 
 - **OJS U48 S6's "Confirm" of a new version not answered in 30 s** (OJS,
   PHP 8.2 MariaDB, the configurations run). `PublishScreen.confirmVersionDialog()`
