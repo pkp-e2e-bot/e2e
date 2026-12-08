@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** PR `pkp/ui-library#20` for `pkp/pkp-lib#3594` · [7496b3c2](https://github.com/pkp/ui-library/commit/7496b3c2c4b7872373bc2f2fef0e572bb8301059) · 2018-10-23 · Nate Wright (NateWr)
-- **Upstream** fix in PR `pkp/ui-library#934` (open, not yet in main), for `pkp/pkp-lib#12599` (open), covering more: it also moves the focus to the error list and leaves `aria-invalid` off valid fields instead of writing `"false"`
+- **Upstream** fix in PR pkp/ui-library#934 (open, not yet in main), for pkp/pkp-lib#12599 (open), covering more: it also moves the focus to the error list and leaves `aria-invalid` off valid fields instead of writing `"false"`
 - **Tracked in** spec U42 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a24)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

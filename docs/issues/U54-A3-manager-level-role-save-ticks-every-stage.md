@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3018` for `pkp/pkp-lib#2849` · [60858b8df8](https://github.com/pkp/pkp-lib/commit/60858b8df8161876cb774fa425e9c94518557927) · 2017-11-04 · Antti-Jussi Nygård (ajnyga)
-- **Upstream** none found for this fault (2026-10-02); `pkp/pkp-lib#10387` (closed, deferred; PRs `pkp/pkp-lib#11731` and `pkp/pkp-lib#12040` open on `stable-3_5_0`) discusses whether an assigned Production editor should be held to its stages at all
+- **Upstream** none found for this fault (2026-10-02); pkp/pkp-lib#10387 (closed, deferred; PRs pkp/pkp-lib#11731 and pkp/pkp-lib#12040 open on `stable-3_5_0`) discusses whether an assigned Production editor should be held to its stages at all
 - **Tracked in** spec U54 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

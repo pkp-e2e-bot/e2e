@@ -9,7 +9,7 @@
   - 3.4: OJS, OPS (code; through the ORCID Profile plugin, which only these two bundle, when it is on)
   - 3.3: none (code; the list names each email by its subject)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2023-10-06 · Erik Hanson (ewhanson); the third name with `pkp/pkp-lib#10872` for `pkp/pkp-lib#10819` · [5fafc6ffbb](https://github.com/pkp/pkp-lib/commit/5fafc6ffbb5412b47dfeda38706faedb468e76ca) · 2025-01-23 · Erik Hanson (ewhanson)
-- **Upstream** `pkp/pkp-lib#13207` (open PR, not yet in main), covering the English strings only
+- **Upstream** pkp/pkp-lib#13207 (open PR, not yet in main), covering the English strings only
 - **Tracked in** spec U56 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U56-emails-management.md#a2)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced; present since at least [e0d3f3bc68](https://github.com/pkp/ojs/commit/e0d3f3bc68afab5920c167773999c219595b4b1c) (2013-01-29, OJS) and [0d396f4769](https://github.com/pkp/omp/commit/0d396f4769cb2dad6992f08da53de015d8aced61) (2011-07-05, OMP)
-- **Upstream** `pkp/pkp-lib#5962` (open), covering the journal manager's row only; `pkp/pkp-lib#10929` (open, milestone 3.6, waiting for a decision), whose third option, every stage for every manager-level role, this fix takes for the manager role alone; `pkp/pkp-lib#2849` (closed) set the rule and asked for an upgrade that was never written
+- **Upstream** pkp/pkp-lib#5962 (open), covering the journal manager's row only; pkp/pkp-lib#10929 (open, milestone 3.6, waiting for a decision), whose third option, every stage for every manager-level role, this fix takes for the manager role alone; pkp/pkp-lib#2849 (closed) set the rule and asked for an upgrade that was never written
 - **Tracked in** spec U54 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

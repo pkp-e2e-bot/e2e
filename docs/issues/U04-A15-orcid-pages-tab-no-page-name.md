@@ -9,7 +9,7 @@
   - 3.4: OJS, OPS (code; the bundled ORCID Profile plugin, when enabled; OMP bundles none)
   - 3.3: OJS, OPS (code; the bundled ORCID Profile plugin, when enabled; OMP bundles none)
 - **Introduced** not traced; in the ORCID Profile plugin since at least [0d4b7a6555](https://github.com/pkp/orcidProfile/commit/0d4b7a65552be2917dc468b61e9dcb7db9811f34) (2019-02-14). Moved into pkp-lib by [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · 2023-10-06 · Erik Hanson (ewhanson)
-- **Upstream** `pkp/pkp-lib#13656` (fix in PR, not yet in main, covering the "What is ORCID?" page at the journal and the site level, not "ORCID Authorization")
+- **Upstream** pkp/pkp-lib#13656 (fix in PR, not yet in main, covering the "What is ORCID?" page at the journal and the site level, not "ORCID Authorization")
 - **Tracked in** spec U04 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a15)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

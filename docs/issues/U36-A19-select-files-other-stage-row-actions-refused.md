@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** a commit for `pkp/pkp-lib#6206`, made without a pull request · [e7697a8626](https://github.com/pkp/pkp-lib/commit/e7697a8626422d66ce889edf07a7ca8eac492613) · 2020-08-25 · Alec Smecher (asmecher), for manager-level roles; `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 · Nate Wright (NateWr), for Section Editors and assistants
-- **Upstream** `pkp/pkp-lib#11320` (open), covering "More Information" in the "Files for Review" window; this report adds "Edit", "Delete" and the file name, the two Copyediting windows, the cause and a tried fix
+- **Upstream** pkp/pkp-lib#11320 (open), covering "More Information" in the "Files for Review" window; this report adds "Edit", "Delete" and the file name, the two Copyediting windows, the cause and a tried fix
 - **Tracked in** spec U36 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a19)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

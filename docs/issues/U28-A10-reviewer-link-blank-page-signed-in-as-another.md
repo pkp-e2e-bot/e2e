@@ -10,7 +10,7 @@
   - 3.4: none (code; the link opens the review page's own refusal)
   - 3.3: none (code; the link opens the review page's own refusal)
 - **Introduced** `pkp/pkp-lib#10013` for `pkp/pkp-lib#9887` · [011ebb8c2e](https://github.com/pkp/pkp-lib/commit/011ebb8c2ea29a01729e1420723cb39fd70180b2) · 2024-06-04 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#12807` (open; fix in PR `pkp/pkp-lib#13272` for `stable-3_5_0`, not yet merged, none yet for `main`)
+- **Upstream** pkp/pkp-lib#12807 (open; fix in PR pkp/pkp-lib#13272 for `stable-3_5_0`, not yet merged, none yet for `main`)
 - **Tracked in** spec U28 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

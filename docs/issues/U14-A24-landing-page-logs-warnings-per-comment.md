@@ -9,7 +9,7 @@
   - 3.4: none (code; no reader comments)
   - 3.3: none (code; no reader comments)
 - **Introduced** PR `pkp/pkp-lib#12421` for `pkp/pkp-lib#12420` · [2d0ff65aed](https://github.com/pkp/pkp-lib/commit/2d0ff65aed8d3c2fc4bd5526e45d847056c7d32a) · 2026-03-12 · Taslan A. Graham (taslangraham)
-- **Upstream** `pkp/pkp-lib#12705` (open; fix in PR `pkp/pkp-lib#13586`, not yet in main). The issue covers every query that selects only some columns of a model with settings; this page's comment count is one, and a comment on the PR reports its warning. Merging the PR ends the warnings on this page (its `select()` part, tried here), so no separate fix is needed
+- **Upstream** pkp/pkp-lib#12705 (open; fix in PR pkp/pkp-lib#13586, not yet in main). The issue covers every query that selects only some columns of a model with settings; this page's comment count is one, and a comment on the PR reports its warning. Merging the PR ends the warnings on this page (its `select()` part, tried here), so no separate fix is needed
 - **Tracked in** spec U14 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a24)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

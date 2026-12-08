@@ -9,7 +9,7 @@
   - 3.4: none (code; the block passes the page's path)
   - 3.3: none (code; the same)
 - **Introduced** `pkp/ojs#4869`, `pkp/omp#1982`, `pkp/ops#973` (with `pkp/pkp-lib#11370`) for `pkp/pkp-lib#11339` · [5ba4d5090a](https://github.com/pkp/ojs/commit/5ba4d5090ac634bb6ada5144271c02687d232c47) · 2025-04-29 · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#13463` (open)
+- **Upstream** pkp/pkp-lib#13463 (open)
 - **Tracked in** spec U57 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

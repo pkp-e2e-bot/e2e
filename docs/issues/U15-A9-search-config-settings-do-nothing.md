@@ -9,7 +9,7 @@
   - 3.4: none (code; both settings in force)
   - 3.3: none (code; both settings in force)
 - **Introduced** `pkp/pkp-lib#11578` with `pkp/ojs#4963`, `pkp/omp#2081` and `pkp/ops#1067` for `pkp/pkp-lib#8920` · [b44cf27793](https://github.com/pkp/pkp-lib/commit/b44cf2779332947932c22bc3e3131d2c1ab09f1e) · 2025-08-01 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#11711` (open): the 3.6.0 release-notes checklist, which will tell administrators that both settings are no longer supported; no issue asks for the lines to be taken out of the configuration file
+- **Upstream** pkp/pkp-lib#11711 (open): the 3.6.0 release-notes checklist, which will tell administrators that both settings are no longer supported; no issue asks for the lines to be taken out of the configuration file
 - **Tracked in** spec U15 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

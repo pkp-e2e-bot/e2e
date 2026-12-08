@@ -9,7 +9,7 @@
   - 3.4: OPS (code)
   - 3.3: OPS (code)
 - **Introduced** [9cbfcc323c](https://github.com/pkp/ops/commit/9cbfcc323c74f2ff54e9ecdd53cc1791424464c1) · 2019-06-05 · ajnyga (ajnyga), no PR: OPS kept only the production stage, while the task's shared link (pkp-lib, since 2013) names the submission stage
-- **Upstream** `pkp/pkp-lib#5738` (closed; its fix, `pkp/ops#12`, sent only the new-submission notice to the production stage and left this task's link)
+- **Upstream** pkp/pkp-lib#5738 (closed; its fix, pkp/ops#12, sent only the new-submission notice to the production stage and left this task's link)
 - **Tracked in** spec U05 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U05-notifications-center-and-email-preferences.md#ops3)
 - **Checked** 2026-10-20, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

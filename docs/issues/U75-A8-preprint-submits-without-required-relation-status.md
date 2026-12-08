@@ -9,7 +9,7 @@
   - 3.4: OPS (code)
   - 3.3: none (code; no relation question in the submission form)
 - **Introduced** `pkp/ops#411` for `pkp/pkp-lib#7191` · [8fd2c6d834](https://github.com/pkp/ops/commit/8fd2c6d8341aef30ca36115520f399af1e45494e) · 2022-10-19 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#9441` (open; labelled Bug:1:Minor, assigned to pkp-dev-distribution)
+- **Upstream** pkp/pkp-lib#9441 (open; labelled Bug:1:Minor, assigned to pkp-dev-distribution)
 - **Tracked in** spec U75 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a8)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

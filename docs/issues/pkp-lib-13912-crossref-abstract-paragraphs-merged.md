@@ -10,7 +10,7 @@
   - 3.4: OJS, OPS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#726` for `pkp/pkp-lib#1097` · [91758e994a](https://github.com/pkp/ojs/commit/91758e994ac16ebae41c936df4b5983ebe9df6d7) · 2016-01-27 · Clinton Graham (ctgraham); OPS: `pkp/crossref-ops#5` for `pkp/pkp-lib#7302` · [ffcc8383f8](https://github.com/pkp/crossref-ops/commit/ffcc8383f84a108f8bbd1083e8bef6fb294f4049) · 2021-09-25 · Antti-Jussi Nygård (ajnyga)
-- **Upstream** `pkp/pkp-lib#13912` (open), this report's origin, which also reports the reviewer's competing interests statement ([its own report](https://github.com/pkp/e2e/blob/main/docs/issues/pkp-lib-13912-crossref-competing-interests-tags-as-text.md)). Fix for `main`: PRs `pkp/crossref-ojs#128` and `pkp/crossref-ops#85` (open), with the submodule updates `pkp/ojs#6148` and `pkp/ops#1538`. Fix for `ore`: `pkp/pkp-lib#13932` with `pkp/ojs#6150`. `pkp/pkp-lib#13915` (open), a checklist of how each export sends stored HTML, names it too
+- **Upstream** pkp/pkp-lib#13912 (open), this report's origin, which also reports the reviewer's competing interests statement ([its own report](https://github.com/pkp/e2e/blob/main/docs/issues/pkp-lib-13912-crossref-competing-interests-tags-as-text.md)). Fix for `main`: PRs pkp/crossref-ojs#128 and pkp/crossref-ops#85 (open), with the submodule updates pkp/ojs#6148 and pkp/ops#1538. Fix for `ore`: pkp/pkp-lib#13932 with pkp/ojs#6150. pkp/pkp-lib#13915 (open), a checklist of how each export sends stored HTML, names it too
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13912`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

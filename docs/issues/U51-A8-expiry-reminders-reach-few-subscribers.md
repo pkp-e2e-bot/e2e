@@ -15,7 +15,7 @@
   [b795decf26](https://github.com/pkp/ojs/commit/b795decf26cecc39b7b54aa0cf2ed916dd3dd201)
   · 2025-08-13 · Touhidur Rahman (touhidurabir), after 3.5's
   development had made it daily
-- **Upstream** `pkp/pkp-lib#9143` (open), reported on 3.3, covering the
+- **Upstream** pkp/pkp-lib#9143 (open), reported on 3.3, covering the
   monthly schedule; the date arithmetic below is not in it
 - **Tracked in** spec U51 [A8](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a8)
 - **Checked** 2026-10-01 and 2026-10-02, each branch's tip (the commits in Evidence)

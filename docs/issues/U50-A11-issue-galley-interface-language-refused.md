@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2686` for `pkp/pkp-lib#5643` · [8280863150](https://github.com/pkp/ojs/commit/82808631503348ab30edc5c62cca2f5cf9da24db) · 2020-03-19 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#3593` (closed, fixed in 2018 by [43bbd2f62e](https://github.com/pkp/ojs/commit/43bbd2f62ef0ca7c32f473c999e1d4145bd1919c); the change under Introduced undid that fix)
+- **Upstream** pkp/pkp-lib#3593 (closed, fixed in 2018 by [43bbd2f62e](https://github.com/pkp/ojs/commit/43bbd2f62ef0ca7c32f473c999e1d4145bd1919c); the change under Introduced undid that fix)
 - **Tracked in** spec U50 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a11)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

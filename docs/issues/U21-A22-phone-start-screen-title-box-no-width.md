@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code; the start form is not a Vue form)
 - **Introduced** `pkp/ui-library#680` for `pkp/pkp-lib#11291` · [86d3eb89b](https://github.com/pkp/ui-library/commit/86d3eb89beec93fb2cd1c5b21fab399277051cc3) · 2025-08-14 · Blesilda Biazon (blesildaramirez)
-- **Upstream** `pkp/pkp-lib#7497` (open), covering the side menu's width on tablets and phones, not the form losing its width on `main`
+- **Upstream** pkp/pkp-lib#7497 (open), covering the side menu's width on tablets and phones, not the form losing its width on `main`
 - **Tracked in** spec U21 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a22)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

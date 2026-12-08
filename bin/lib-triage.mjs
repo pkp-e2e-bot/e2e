@@ -79,7 +79,8 @@ function copies() {
     for (const f of fs.readdirSync(path.join(root, 'docs/issues')).filter((x) => x.endsWith('.md'))) {
         const head = read(`docs/issues/${f}`).split('\n## ')[0];
         const up = (head.match(/^- \*\*Upstream\*\*(.*(?:\n(?!- \*\*).+)*)/m)?.[1] || '').replace(/\s+/g, ' ');
-        for (const m of up.matchAll(/`pkp\/pkp-lib#(\d+)`(?:(?!`pkp\/).)*?the team's copy/g)) {
+        // The issue is a link (plain text), or sits in a code span as older reports wrote it.
+        for (const m of up.matchAll(/(?<![\w./-])pkp\/pkp-lib#(\d+)(?!\d)(?:(?!pkp\/[\w.-]+#\d).)*?the team's copy/g)) {
             out.set(+m[1], [...(out.get(+m[1]) || []), { file: f, issue: issueOf.get(f) }]);
         }
     }

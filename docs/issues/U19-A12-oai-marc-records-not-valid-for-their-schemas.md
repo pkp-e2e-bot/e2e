@@ -16,7 +16,7 @@
   (2015-01-29). The journal and issue field on main: `pkp/ojs#5056` ·
   [328db851de](https://github.com/pkp/ojs/commit/328db851de8724ccd68427f65e9e8949b1fbe9df)
   · 2025-08-19 · Horacio Degiorgi (horaciod)
-- **Upstream** `pkp/ojs#4349` (open PR, not in main), covering only
+- **Upstream** pkp/ojs#4349 (open PR, not in main), covering only
   field 773 of the `marcxml` record; the proposed fix includes that
   change, written for today's template, and replaces the PR
 - **Tracked in** spec U19 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a12)

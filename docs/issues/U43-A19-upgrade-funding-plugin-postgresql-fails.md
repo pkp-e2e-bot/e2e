@@ -11,7 +11,7 @@
   - 3.3: none (code; no 3.6 upgrade step)
 - **Environment** only on PostgreSQL (walked on 18.6); not on MySQL 8.0 or MariaDB 10.11 (read in the code, not walked)
 - **Introduced** `pkp/pkp-lib#12397` for `pkp/pkp-lib#12392` · [d50c812aaf](https://github.com/pkp/pkp-lib/commit/d50c812aafac618e68553843b09c4dddb86fda4e) · 2026-07-06 · Antti-Jussi Nygård (ajnyga)
-- **Upstream** `pkp/pkp-lib#13436` (open), about how the same step maps Funder Registry IDs to ROR records; there, on 2026-12-07, bozana asked for this fix to go into its open PR `pkp/pkp-lib#13917`, which does not carry it yet
+- **Upstream** pkp/pkp-lib#13436 (open), about how the same step maps Funder Registry IDs to ROR records; there, on 2026-12-07, bozana asked for this fix to go into its open PR pkp/pkp-lib#13917, which does not carry it yet
 - **Tracked in** spec U43 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U43-funding.md#a19)
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

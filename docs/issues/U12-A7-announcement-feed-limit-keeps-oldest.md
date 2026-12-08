@@ -9,7 +9,7 @@
   - 3.4: none (code; the feed is sorted newest first)
   - 3.3: none (code; the feed is sorted newest first)
 - **Introduced** `pkp/ojs#4433` for `pkp/pkp-lib#10328` · [e9fbcb1](https://github.com/pkp/ojs/commit/e9fbcb14362dded768faab4331ca2f49289b8ec7) · 2024-09-10 · Vitalii Bezsheiko (Vitaliy-1)
-- **Upstream** `pkp/pkp-lib#11551` (closed with a fix for the Announcements page, the home page, the management list and the API; the issue names the feed plugin, which the fix left out)
+- **Upstream** pkp/pkp-lib#11551 (closed with a fix for the Announcements page, the home page, the management list and the API; the issue names the feed plugin, which the fix left out)
 - **Tracked in** spec U12 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a7)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

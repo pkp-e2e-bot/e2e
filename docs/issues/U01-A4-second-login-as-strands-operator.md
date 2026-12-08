@@ -9,7 +9,7 @@
   - 3.4: none (code; the older user grids hide "Login As" during a Login As)
   - 3.3: none (code; the older user grids hide "Login As" during a Login As)
 - **Introduced** `pkp/pkp-lib#10477` for `pkp/pkp-lib#10290` · [67ffa3ee0f](https://github.com/pkp/pkp-lib/commit/67ffa3ee0f341f2118f0c4f7a78617698916473e) · 2025-02-03 · Hafsa Naeem (Hafsa-Naeem)
-- **Upstream** `pkp/pkp-lib#10731` (closed without a fix for this part, covering the Participants panel only)
+- **Upstream** pkp/pkp-lib#10731 (closed without a fix for this part, covering the Participants panel only)
 - **Tracked in** spec U01 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a4)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

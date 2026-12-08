@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#5978` for `pkp/pkp-lib#5963` · [fd98557035](https://github.com/pkp/pkp-lib/commit/fd985570357049a986aeb8d33652092fbe5b88e2) · 2020-06-09 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#10018` (closed). Its fix, `pkp/pkp-lib#10028`, covers only the newer-release notice, and a comment after the merge names "Check for updates" as still failing on 3.3 and 3.4
+- **Upstream** pkp/pkp-lib#10018 (closed). Its fix, pkp/pkp-lib#10028, covers only the newer-release notice, and a comment after the merge names "Check for updates" as still failing on 3.3 and 3.4
 - **Tracked in** spec U61 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U61-system-administration.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

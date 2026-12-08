@@ -9,7 +9,7 @@
   - 3.4: OJS (code read, not walked)
   - 3.3: none (code read; sorted by current issue, then date published)
 - **Introduced** `pkp/ojs#3162` for `pkp/pkp-lib#7129` · [88aaa6b49f](https://github.com/pkp/ojs/commit/88aaa6b49f818e53145bc0cfa5068542a7b2e1e7) · authored 2021-07-14, merged 2021-08-31 · Erik Hanson (ewhanson)
-- **Upstream** `pkp/pkp-lib#7732` (open): the same list, reported on 3.3, where it was sorted and only issues sharing a publication date came in the order they were entered; it asks for volume and number order, which the fix here does not give
+- **Upstream** pkp/pkp-lib#7732 (open): the same list, reported on 3.3, where it was sorted and only issues sharing a publication date came in the order they were entered; it asks for volume and number order, which the fix here does not give
 - **Tracked in** spec U63 [OJS10](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#ojs10)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

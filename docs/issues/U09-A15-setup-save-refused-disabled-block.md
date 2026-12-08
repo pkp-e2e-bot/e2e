@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · committed 2018-10-23, merged 2019-01-09 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#11859` (open), covering a block plugin that was uninstalled rather than turned off; it is a sub-issue of `pkp/pkp-lib#11863`
+- **Upstream** pkp/pkp-lib#11859 (open), covering a block plugin that was uninstalled rather than turned off; it is a sub-issue of pkp/pkp-lib#11863
 - **Tracked in** spec U09 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a15) · spec U10 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U10-appearance-and-theming.md#a4)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

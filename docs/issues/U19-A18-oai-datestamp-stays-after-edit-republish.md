@@ -9,7 +9,7 @@
   - 3.4: OMP, OPS (code; the publish-again half)
   - 3.3: none (code; unpublishing and publishing stamp the submission)
 - **Introduced** `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr), for the publish-again half; the edit half not traced, present since published versions can be edited (3.5)
-- **Upstream** `pkp/pkp-lib#12958` (open), the same symptom stated without steps or an app; this report adds to it the apps, the steps, the cause and a tried fix
+- **Upstream** pkp/pkp-lib#12958 (open), the same symptom stated without steps or an app; this report adds to it the apps, the steps, the cause and a tried fix
 - **Tracked in** spec U19 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a18)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

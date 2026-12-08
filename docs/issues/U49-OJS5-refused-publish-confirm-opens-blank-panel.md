@@ -9,7 +9,7 @@
   - 3.4: none (code; no "Review Publishing Details" panel)
   - 3.3: none (code; no "Review Publishing Details" panel)
 - **Introduced** `pkp/ui-library#621` for `pkp/pkp-lib#11296`, `pkp/pkp-lib#11366`, `pkp/pkp-lib#11387` · [68972cca81](https://github.com/pkp/ui-library/commit/68972cca811525acfde402dfb675ed2053fd0a9c) · 2025-06-10 · Blesilda Ramirez (blesildaramirez)
-- **Upstream** none found (2026-12-02); `pkp/pkp-lib#13584`, about the plain language summary refusal, names the reopening in passing and was closed with only that refusal fixed
+- **Upstream** none found (2026-12-02); pkp/pkp-lib#13584, about the plain language summary refusal, names the reopening in passing and was closed with only that refusal fixed
 - **Tracked in** spec U49 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs5)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

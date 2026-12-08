@@ -9,7 +9,7 @@
   - 3.4: none (read in the code: no author response to reviews)
   - 3.3: none (read in the code: the same)
 - **Introduced** `pkp/ui-library#767` for `pkp/pkp-lib#12048` · [8d29739f](https://github.com/pkp/ui-library/commit/8d29739f60c4f2fd21417a8c68f74e42efed8cbf) · 2026-01-23 · Taslan A. Graham (taslangraham)
-- **Upstream** `pkp/pkp-lib#13525` (open; fix in PR `pkp/ui-library#1023` with its strings in `pkp/pkp-lib#13588`, both open, not yet in main). That issue is wider: it also asks for status lines for the author and on the editorial dashboard (2026-12-07)
+- **Upstream** pkp/pkp-lib#13525 (open; fix in PR pkp/ui-library#1023 with its strings in pkp/pkp-lib#13588, both open, not yet in main). That issue is wider: it also asks for status lines for the author and on the editorial dashboard (2026-12-07)
 - **Tracked in** spec U30 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U30-author-response-to-reviews.md#a1)
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

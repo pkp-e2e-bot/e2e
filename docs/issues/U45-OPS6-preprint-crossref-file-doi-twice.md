@@ -9,7 +9,7 @@
   - 3.4: OPS (code; as 3.5)
   - 3.3: OPS (code)
 - **Introduced** not traced; present since at least [383acb2e76](https://github.com/pkp/ops/commit/383acb2e76a26dcf90941db437570edd7e9701bd) (2020-02-06)
-- **Upstream** `pkp/pkp-lib#12553` (closed): the "No" case, fixed on `stable-3_4_0` and `stable-3_5_0` only (`pkp/crossref-ops#63`, `#64`); fix in PR `pkp/crossref-ops#67` (for `pkp/pkp-lib#11590`), not yet in main: it covers "No" and "Minor Revision", not two major versions on one DOI
+- **Upstream** pkp/pkp-lib#12553 (closed): the "No" case, fixed on `stable-3_4_0` and `stable-3_5_0` only (pkp/crossref-ops#63, `#64`); fix in PR pkp/crossref-ops#67 (for pkp/pkp-lib#11590), not yet in main: it covers "No" and "Minor Revision", not two major versions on one DOI
 - **Tracked in** spec U45 [OPS6](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ops6)
 - **Checked** 2026-10-20, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

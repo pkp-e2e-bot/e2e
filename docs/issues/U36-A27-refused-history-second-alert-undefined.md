@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** bug 7247 of pkp's old Bugzilla tracker (no pull request) · [90c85781c0](https://github.com/pkp/pkp-lib/commit/90c85781c0a557ae398c5b072022d2cc2652e70b) · 2012-04-11 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#11320` (open), covering the refusal in "Upload/Select Files" and naming this "undefined" alert as part of its symptom; this report's fix removes that alert there as well (the fault is in the loader both cases share), while the refusal stays #11320's subject. `pkp/pkp-lib#4074` (closed): a 2019 comment shows the same two alerts on another screen; that refusal was fixed, the second alert was not
+- **Upstream** pkp/pkp-lib#11320 (open), covering the refusal in "Upload/Select Files" and naming this "undefined" alert as part of its symptom; this report's fix removes that alert there as well (the fault is in the loader both cases share), while the refusal stays #11320's subject. pkp/pkp-lib#4074 (closed): a 2019 comment shows the same two alerts on another screen; that refusal was fixed, the second alert was not
 - **Tracked in** spec U36 [A27](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a27)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

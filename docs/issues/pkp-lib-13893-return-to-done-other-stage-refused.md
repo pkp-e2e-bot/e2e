@@ -10,7 +10,7 @@
   - 3.3: none (code; no Done stage)
   - ore: OJS (code)
 - **Introduced** `pkp/pkp-lib#13804` for `pkp/pkp-lib#13803` · [e9d749cb30](https://github.com/pkp/pkp-lib/commit/e9d749cb3057817a84a2019b37cddedd7dec05b2) · 2026-11-13 · Erik Hanson (ewhanson)
-- **Upstream** `pkp/pkp-lib#13893` (open), this report's origin; no pull request names it
+- **Upstream** pkp/pkp-lib#13893 (open), this report's origin; no pull request names it
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13893`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OMP (code)
   - 3.3: OMP (code)
 - **Introduced** no PR, for `pkp/pkp-lib#1279` · [720d9c957f](https://github.com/pkp/omp/commit/720d9c957f31567419958bac7b18d6d02f095210) · 2016-03-18 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#8406` (closed without a fix for this point), whose PRs changed other tags of the same plugin
+- **Upstream** pkp/pkp-lib#8406 (closed without a fix for this point), whose PRs changed other tags of the same plugin
 - **Tracked in** spec U20 [OMP5](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#omp5)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

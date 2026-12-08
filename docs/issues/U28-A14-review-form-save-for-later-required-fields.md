@@ -11,9 +11,9 @@
 - **Introduced** `pkp/pkp-lib#12515` for `pkp/pkp-lib#11760` · [21941ebcc2](https://github.com/pkp/pkp-lib/commit/21941ebcc204f470d6bff39c7d1e0aa6ed8a40cc)
   on 3.5, forward-ported to `main` as [93f6c0bf44](https://github.com/pkp/pkp-lib/commit/93f6c0bf44259c5d59554e294336b8c5596cd347) · 2026-04-02 · Blesilda Biazon (blesildaramirez)
 - **Upstream** no issue reports this fault (2026-10-02); the QA
-  sign-off on `pkp/pkp-lib#11760`, the introducing issue, lists the
-  behaviour as expected. `pkp/pkp-lib#12534` (open; PR
-  `pkp/pkp-lib#12561`, not yet in main) rebuilds the step in Vue on
+  sign-off on pkp/pkp-lib#11760, the introducing issue, lists the
+  behaviour as expected. pkp/pkp-lib#12534 (open; PR
+  pkp/pkp-lib#12561, not yet in main) rebuilds the step in Vue on
   `main` and deletes the script at fault, which ends this fault on
   `main` when it lands (the rebuilt step itself was not read); 3.5
   keeps the script

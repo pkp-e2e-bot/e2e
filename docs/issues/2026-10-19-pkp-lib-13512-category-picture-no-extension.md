@@ -9,7 +9,7 @@
   - 3.4: none (code; the same form)
   - 3.3: none (code; the same form)
 - **Introduced** `pkp/pkp-lib#13512` (direct commits, no PR) · [07bc43fe67](https://github.com/pkp/pkp-lib/commit/07bc43fe6732e0da9d486cea432ac9898d0603ab) and [042726ebf6](https://github.com/pkp/pkp-lib/commit/042726ebf6da656b4d3485644d644a0a6fc3b48f) · 2026-10-16 · Alec Smecher (asmecher)
-- **Upstream** none found (2026-12-07); `pkp/pkp-lib#13512` (closed) is the change's own issue
+- **Upstream** none found (2026-12-07); pkp/pkp-lib#13512 (closed) is the change's own issue
 - **Tracked in** spec U16 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a25) · [ci-triage](https://github.com/pkp/e2e/blob/main/docs/tracking/ci-triage.md) "Open regressions" row
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

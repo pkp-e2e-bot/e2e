@@ -9,7 +9,7 @@
   - 3.4: none (code; no role invitation pages)
   - 3.3: none (code; no role invitation pages)
 - **Introduced** `pkp/ui-library#362` for `pkp/pkp-lib#9658` · [88070798](https://github.com/pkp/ui-library/commit/88070798fdf145ca1313acc1d5b4354e385a8942) · 2024-06-13 · Ipula Indeewara (ipula); the acceptance page copied it in `pkp/ui-library#358` · [6940ab2b](https://github.com/pkp/ui-library/commit/6940ab2b96774c406178b25c94961091d86d506d) · 2024-06-27
-- **Upstream** `pkp/pkp-lib#12874` (its pull requests, merged 2026-10-27, gave the list of steps its name, the other half of this report; the button's text is untouched)
+- **Upstream** pkp/pkp-lib#12874 (its pull requests, merged 2026-10-27, gave the list of steps its name, the other half of this report; the button's text is untouched)
 - **Tracked in** spec U06 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a7)
 - **Checked** 2026-10-10, at the heads of the pull requests of pkp/pkp-lib#12874 (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: none (code; no Body Text editor)
   - 3.3: none (code; no Body Text editor)
 - **Introduced** `pkp/pkp-lib#13545` for `pkp/pkp-lib#13543` · [d830a2a01b](https://github.com/pkp/pkp-lib/commit/d830a2a01b4f51c913803d39a61bfbf6cb62dfc4) · 2026-10-20 · Vitaliy (Vitaliy-1); merged 2026-11-07 as [b793c1688b](https://github.com/pkp/pkp-lib/commit/b793c1688b989cfdd2f75021dd7ada725a7e101d)
-- **Upstream** none found (2026-12-04); `pkp/pkp-lib#13543` (closed 2026-11-07) is the change's own issue
+- **Upstream** none found (2026-12-04); pkp/pkp-lib#13543 (closed 2026-11-07) is the change's own issue
 - **Tracked in** spec U48 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a24); ci-triage row
 - **Checked** 2026-11-09, the merged tips (earlier walk 2026-11-03 at the reviewed head); the Cause's code re-read at `main` on 2026-12-04
 - **Model** claude-opus-5-5

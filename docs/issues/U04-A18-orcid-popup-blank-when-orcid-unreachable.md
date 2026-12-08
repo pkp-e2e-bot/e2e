@@ -10,7 +10,7 @@
   - 3.4: OJS, OPS (code)
   - 3.3: OJS, OPS (code)
 - **Introduced** not traced; present since at least [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) (2023-10-06), `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771`, Erik Hanson (ewhanson), which moved the ORCID Profile plugin's code into pkp-lib
-- **Upstream** none found (2026-10-19); `pkp/pkp-lib#13283` (closed) made the profile show ORCID's refusal of the journal's credentials, and covers no other failure
+- **Upstream** none found (2026-10-19); pkp/pkp-lib#13283 (closed) made the profile show ORCID's refusal of the journal's credentials, and covers no other failure
 - **Tracked in** spec U04 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a18)
 - **Checked** 2026-10-19, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5, parts on claude-fable-5-2

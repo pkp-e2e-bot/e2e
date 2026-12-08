@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP (code; from 3.4.0-8)
   - 3.3: OJS, OMP (code; no error: the add completes and the email holds only the journal's signature)
 - **Introduced** `pkp/pkp-lib#10229` for `pkp/pkp-lib#9991` · [9b0f74a086](https://github.com/pkp/pkp-lib/commit/9b0f74a086a28ac0d1f2d22158fc42e3bc9a5d2c) · 2024-09-26 · Taslan A. Graham (taslangraham); on `stable-3_4_0` `pkp/pkp-lib#10230`, [c5b6af1b57](https://github.com/pkp/pkp-lib/commit/c5b6af1b57d49e647653535793cf3538db3434ca). The blank email is older: `pkp/pkp-lib#7221` for `pkp/pkp-lib#7141` · [875de4a8f3](https://github.com/pkp/pkp-lib/commit/875de4a8f3855882ea2a26506e935ce85282dc3d) · 2021-06-21 · Vitaliy Bezsheiko (Vitaliy-1)
-- **Upstream** `pkp/pkp-lib#13666` (open)
+- **Upstream** pkp/pkp-lib#13666 (open)
 - **Tracked in** spec U27 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a18)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

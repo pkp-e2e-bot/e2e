@@ -11,8 +11,8 @@
   - 3.3: OJS, OMP, OPS (code; "&" is not affected there)
 - **Introduced** the name taken from the interface language's box: `pkp/customBlockManager#66` for `pkp/pkp-lib#5619` · [0d29bdac28](https://github.com/pkp/customBlockManager/commit/0d29bdac28eeb4dfbc2b04da8fe1f2e8ce759f0b) · committed 2020-11-12, merged 2020-11-17 · Nate Wright (NateWr). The strip that removes nothing: no PR · [d45c192238](https://github.com/pkp/customBlockManager/commit/d45c192238a8719ff380da703ad45bd5cf601b64) · 2024-02-08 · Alec Smecher (asmecher)
 - **Upstream**
-  - `pkp/pkp-lib#11863` (open). Its third scenario reports a "." in the name refused under "Sidebar"; it does not cover "Edit" and "Delete" or the language.
-  - `pkp/customBlockManager#17` (open). It proposes generated block names, which would cover this too.
+  - pkp/pkp-lib#11863 (open). Its third scenario reports a "." in the name refused under "Sidebar"; it does not cover "Edit" and "Delete" or the language.
+  - pkp/customBlockManager#17 (open). It proposes generated block names, which would cover this too.
 - **Tracked in** spec U09 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a4), [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a13)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

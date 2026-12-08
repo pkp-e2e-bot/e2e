@@ -10,7 +10,7 @@
   - 3.3: none (code; no automatic assignment email)
 - **Introduced** `pkp/ops#858` and `pkp/pkp-lib#10883` for `pkp/pkp-lib#10874` · [012e900283](https://github.com/pkp/ops/commit/012e9002836356a50769792eb1368b36e98aacaf) · 2025-02-03 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** nothing found about this email (2026-10-01). A related
-  open issue, `pkp/pkp-lib#13410`, covers another symptom of the same
+  open issue, pkp/pkp-lib#13410, covers another symptom of the same
   change (an author cannot cancel an incomplete submission on a preprint
   server)
 - **Tracked in** spec U35 [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#ops3)

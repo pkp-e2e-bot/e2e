@@ -10,7 +10,7 @@
   - 3.4: none (code; 3.4 has no review download)
   - 3.3: none (code; 3.3 has no review download)
 - **Introduced** `pkp/pkp-lib#10226` for `pkp/pkp-lib#9873` · [d5d08a789a](https://github.com/pkp/pkp-lib/commit/d5d08a789a7d2a1b0defe13e643c500b828409b8) · 2024-07-01 · RobA (MrRob100)
-- **Upstream** none found (2026-11-30); `pkp/pkp-lib#13606` (open) is another fault of the same lines (wrong radio and checkbox answers when the option keys have gaps)
+- **Upstream** none found (2026-11-30); pkp/pkp-lib#13606 (open) is another fault of the same lines (wrong radio and checkbox answers when the option keys have gaps)
 - **Tracked in** U27 [A58](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a58)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

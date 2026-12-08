@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: none (code; its search compares the field loosely)
 - **Introduced** `pkp/ojs#3870` for `pkp/pkp-lib#8700` · [5283e8ae00](https://github.com/pkp/ojs/commit/5283e8ae00e6f6f64e1a2a2afba02a4a8633729a), on `main` as the cherry-pick [60867c2d74](https://github.com/pkp/ojs/commit/60867c2d744fcad5c5cdc3a632c63a1c5d770c42) · 2024-05-29 · Jonas Raoni Soares da Silva (jonasraoni)
-- **Upstream** `pkp/pkp-lib#11027` (open), covering one symptom: "Institution name" on the institutional list, on 3.4
+- **Upstream** pkp/pkp-lib#11027 (open), covering one symptom: "Institution name" on the institutional list, on 3.4
 - **Tracked in** spec U51 [A22](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a22)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: none (code; the window lists the format's files to replace)
   - 3.3: none (code; the window lists the format's files to replace)
 - **Introduced** `pkp/pkp-lib#12351` for `pkp/pkp-lib#12349` · [3ea21e5071](https://github.com/pkp/pkp-lib/commit/3ea21e50719c4a8409f78bf68160b0d9366e929d) · 2026-02-18 (UTC) · Touhidur Rahman (touhidurabir)
-- **Upstream** `pkp/pkp-lib#13416` (open; fix in PR `pkp/pkp-lib#13419` with `pkp/omp#2485` for `stable-3_5_0`, open and not yet reviewed; no PR for main)
+- **Upstream** pkp/pkp-lib#13416 (open; fix in PR pkp/pkp-lib#13419 with pkp/omp#2485 for `stable-3_5_0`, open and not yet reviewed; no PR for main)
 - **Tracked in** spec U73 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U73-publication-formats-proof-terms.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

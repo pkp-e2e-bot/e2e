@@ -9,7 +9,7 @@
   - 3.4: none (code; a published version cannot be edited)
   - 3.3: none (code; a published version cannot be edited)
 - **Introduced** `pkp/pkp-lib#11578` for `pkp/pkp-lib#8920` · [b44cf27793](https://github.com/pkp/pkp-lib/commit/b44cf2779332947932c22bc3e3131d2c1ab09f1e) · 2025-08-01 · Alec Smecher (asmecher); contributors: since `pkp/pkp-lib#11225` (3.5, [315d04e935](https://github.com/pkp/pkp-lib/commit/315d04e93508960079f7057b4f90fdc183f3cc85), 2025-05-01) and `pkp/pkp-lib#11431` (`main`, [9b866bac4d](https://github.com/pkp/pkp-lib/commit/9b866bac4d9b0607a3a80ba240977e7990cf6f7a), 2025-11-09) for `pkp/pkp-lib#10263` · Hafsa-Naeem (Hafsa-Naeem)
-- **Upstream** none found (2026-10-03); `pkp/pkp-lib#8435` (open) is related: it asks where the change event should be fired, not why nothing hears it
+- **Upstream** none found (2026-10-03); pkp/pkp-lib#8435 (open) is related: it asks where the change event should be fired, not why nothing hears it
 - **Tracked in** spec U15 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

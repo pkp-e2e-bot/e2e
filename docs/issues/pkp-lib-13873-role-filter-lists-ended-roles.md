@@ -9,7 +9,7 @@
   - 3.4: none (read in the code; roles carry no end dates)
   - 3.3: none (read in the code; roles carry no end dates)
 - **Introduced** `pkp/pkp-lib#10557`, a pull request with no issue behind it · [730cc7f4aa](https://github.com/pkp/pkp-lib/commit/730cc7f4aaf5a38ae55e79934d1586eb5e136ff6) · 2024-10-25 · Dulip Withanage (withanage)
-- **Upstream** `pkp/pkp-lib#13873` (open), this report's origin; fix in PRs `pkp/pkp-lib#13875` (main) and `pkp/pkp-lib#13874` (stable-3_5_0), open, not yet merged; this report recommends a narrower change (Proposed fix)
+- **Upstream** pkp/pkp-lib#13873 (open), this report's origin; fix in PRs pkp/pkp-lib#13875 (main) and pkp/pkp-lib#13874 (stable-3_5_0), open, not yet merged; this report recommends a narrower change (Proposed fix)
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13873`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

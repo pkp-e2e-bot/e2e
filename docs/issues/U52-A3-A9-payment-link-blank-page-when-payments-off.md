@@ -10,7 +10,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1624` for `pkp/pkp-lib#1816` · [a0be5199b0](https://github.com/pkp/ojs/commit/a0be5199b0b53ec26faafc7722b97f4eaf6906ae) · 2017-10-23 · Alec Smecher (asmecher); the membership page's crash: no PR, also for `pkp/pkp-lib#1816` · [4ac6daeac9](https://github.com/pkp/ojs/commit/4ac6daeac98ff7920a3a7a87c80ea6b6bea57cfc) · 2017-10-06 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#9033` (open PR, which would not fix this: it turns `PaymentManager::getPaymentForm()`'s `false` into an exception, still a server error, and leaves the pages that call it unchanged) (2026-12-01)
+- **Upstream** pkp/pkp-lib#9033 (open PR, which would not fix this: it turns `PaymentManager::getPaymentForm()`'s `false` into an exception, still a server error, and leaves the pages that call it unchanged) (2026-12-01)
 - **Tracked in** spec U52 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a3), [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a9)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

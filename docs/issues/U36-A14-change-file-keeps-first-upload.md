@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6292` for `pkp/pkp-lib#6057` · [5f383f87c3](https://github.com/pkp/pkp-lib/commit/5f383f87c30496e3de612aeb1bb2f4f5f80f4629) · 2020-10-19 · Nate Wright (NateWr)
-- **Upstream** none found (2026-11-30); history: `pkp/pkp-lib#2794` reported the same symptom in 2017 and was closed with a fix, which the Introduced change undid
+- **Upstream** none found (2026-11-30); history: pkp/pkp-lib#2794 reported the same symptom in 2017 and was closed with a fix, which the Introduced change undid
 - **Tracked in** spec U36 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a14)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

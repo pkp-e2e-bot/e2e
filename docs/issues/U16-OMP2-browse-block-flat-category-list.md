@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11243` for `pkp/pkp-lib#10404` · [198595800a](https://github.com/pkp/pkp-lib/commit/198595800a0bd40db5db4d41d1a7b34556894719) · 2025-05-12 · Taslan Graham (taslangraham)
-- **Upstream** none found (2026-10-02); `pkp/pkp-lib#11443` nested the journal's and the server's block after the same change, not the press's
+- **Upstream** none found (2026-10-02); pkp/pkp-lib#11443 nested the journal's and the server's block after the same change, not the press's
 - **Tracked in** spec U16 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#omp2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

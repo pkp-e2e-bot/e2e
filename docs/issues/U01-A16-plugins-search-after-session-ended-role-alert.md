@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** [31106b7537](https://github.com/pkp/pkp-lib/commit/31106b7537751974abf937a3a8996fd9132046c8) · 2010-09-07 · jerico.dev, a commit with no PR
-- **Upstream** `pkp/pkp-lib#1576` (closed without a fix in 2021, for a settings tab); its PR `pkp/pkp-lib#4531` (open since 2019) would change the alert's words, not lead to the Login page
+- **Upstream** pkp/pkp-lib#1576 (closed without a fix in 2021, for a settings tab); its PR pkp/pkp-lib#4531 (open since 2019) would change the alert's words, not lead to the Login page
 - **Tracked in** U01 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U01-login-and-sessions.md#a16)
 - **Checked** 2026-11-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

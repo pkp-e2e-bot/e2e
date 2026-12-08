@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code): the disabled plugin only; the 3.3 plugin's name matches
 - **Introduced** `pkp/ojs#2548` for `pkp/pkp-lib#5329` · [5a8d1fc8f5](https://github.com/pkp/ojs/commit/5a8d1fc8f5db39a3be44b5e1edbd91a2b422736b) · 2019-12-11 · Nate Wright (NateWr); before it the box showed for any installed plugin. The enabled plugin's box came back before 3.2.0 shipped and was lost again with `pkp/pln#84` for `pkp/pln#57` · [12a26eb993](https://github.com/pkp/pln/commit/12a26eb993bf37c20e831e4a3af7b21ac47131b2) · merged 2024-04-07, first released in pln 3.0.0.0 · Jonas Raoni Soares da Silva (jonasraoni)
-- **Upstream** `pkp/pln#116` (closed without a fix, in favour of `pkp/pln#117`, which did not change the plugin's name), covering the enabled plugin only
+- **Upstream** pkp/pln#116 (closed without a fix, in favour of pkp/pln#117, which did not change the plugin's name), covering the enabled plugin only
 - **Tracked in** spec U67 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U67-archiving-preservation.md#a3)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

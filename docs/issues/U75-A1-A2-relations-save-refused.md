@@ -9,7 +9,7 @@
   - 3.4: none (code; the relation saves through its own address)
   - 3.3: none (code; the relation saves through its own address)
 - **Introduced** `pkp/ui-library#445` for `pkp/pkp-lib#7495` · [e88d2d20](https://github.com/pkp/ui-library/commit/e88d2d20dbf9d28b2f707c8fa062aa6f32167882) · 2024-11-06 · Jarda Kotěšovec (jardakotesovec); the Author meets it since [de140dc6](https://github.com/pkp/ui-library/commit/de140dc663ab8e3266a75d118256aef03ae115ec) for `pkp/pkp-lib#11157` (2025-04-23, the same author), which gave the Author the panel
-- **Upstream** `pkp/pkp-lib#11157` (closed 2025-04-28), which brought "Relations" to the Author's view on 3.5 and `main`; it covered showing the panel, not its save
+- **Upstream** pkp/pkp-lib#11157 (closed 2025-04-28), which brought "Relations" to the Author's view on 3.5 and `main`; it covered showing the panel, not its save
 - **Tracked in** spec U75 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a1), [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

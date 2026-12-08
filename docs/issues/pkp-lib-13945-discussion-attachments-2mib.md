@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#749` for `pkp/pkp-lib#11825` · [5dac6df4](https://github.com/pkp/ui-library/commit/5dac6df4f92c7e1adfc3b17267d718a4e62bd170) · 2025-12-17 · Blesilda Biazon (blesildaramirez)
-- **Upstream** `pkp/pkp-lib#13945` (open), this report's origin; fix in PR `pkp/ui-library#1073`, not yet in main
+- **Upstream** pkp/pkp-lib#13945 (open), this report's origin; fix in PR pkp/ui-library#1073, not yet in main
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13945`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

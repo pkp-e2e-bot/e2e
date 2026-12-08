@@ -10,7 +10,7 @@
   - 3.4: OJS, OPS (code; another cause)
   - 3.3: OJS, OPS (code; another cause)
 - **Introduced** `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` · [c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff) · 2023-10-06 · Erik Hanson (ewhanson)
-- **Upstream** `pkp/pkp-lib#13976` (open), this report's origin; fix in PRs `pkp/pkp-lib#13978` (main) and `pkp/pkp-lib#13977` (stable-3_5_0), both open, not yet merged
+- **Upstream** pkp/pkp-lib#13976 (open), this report's origin; fix in PRs pkp/pkp-lib#13978 (main) and pkp/pkp-lib#13977 (stable-3_5_0), both open, not yet merged
 - **Tracked in** [`docs/tracking/pkp-lib-triage.md`](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13976`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

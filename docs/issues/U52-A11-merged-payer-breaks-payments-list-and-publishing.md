@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: none (code; no foreign keys)
 - **Introduced** `pkp/pkp-lib#6093` (foreign keys) · [5092948e08](https://github.com/pkp/ojs/commit/5092948e08ce45808b9ec4c17f8cb06ca91db8c6) in OJS (no PR), 2022-09-29, and [2a2e94e94c](https://github.com/pkp/omp/commit/2a2e94e94cd12c6ecf9d43d7cf7d2e9e44136ab6) in OMP (`pkp/omp#1216`), 2022-10-13 · Alec Smecher (asmecher). The menu and publishing have failed too since a later change: PR `pkp/pkp-lib#10877` (for issue `pkp/pkp-lib#10834`) · [9ad8c699ea](https://github.com/pkp/pkp-lib/commit/9ad8c699ea2e9fec240a1321655914440474e0c1) · 2025-02-12 · Touhidur Rahman (touhidurabir)
-- **Upstream** none open (2026-10-01); `pkp/pkp-lib#5843` (closed 2021) fixed the same symptom for 3.3, before the 3.4 foreign keys brought it back
+- **Upstream** none open (2026-10-01); pkp/pkp-lib#5843 (closed 2021) fixed the same symptom for 3.3, before the 3.4 foreign keys brought it back
 - **Tracked in** spec U52 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a11)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

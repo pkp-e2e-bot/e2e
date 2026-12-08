@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP, OPS (code; DOIs too)
 - **Introduced** `pkp/omp#498` for `pkp/pkp-lib#1692` (chapters) · [83dd274bc](https://github.com/pkp/omp/commit/83dd274bc17a7313d396d4b02962248fa742bcc4) · 2018-02-07, and with no PR [219dea05d0](https://github.com/pkp/ojs/commit/219dea05d07d5caa6c59707f496dc8f8193f4c20) for `pkp/pkp-lib#1457` (galleys) · 2016-06-09 · Bozana Bokan (bozana). The issue's tab: `pkp/pkp-lib#6665` and `pkp/ojs#3012` for `pkp/pkp-lib#6444` · [956c34fca9](https://github.com/pkp/pkp-lib/commit/956c34fca93511f3133f43a38ed3868b33c5da6d) · 2021-01-21 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#6444` (closed; its fix redraws only the issue's tab, and not in a subscription journal)
+- **Upstream** pkp/pkp-lib#6444 (closed; its fix redraws only the issue's tab, and not in a subscription journal)
 - **Tracked in** spec U44 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a14)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

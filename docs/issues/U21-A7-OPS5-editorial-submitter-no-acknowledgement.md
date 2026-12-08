@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: none (code; the confirmation goes to whoever submits)
 - **Introduced** `pkp/pkp-lib#8495` for `pkp/pkp-lib#7191` · [e79fc21e20](https://github.com/pkp/pkp-lib/commit/e79fc21e20f7c47c194d87e25b23897bbc036e77) · 2022-10-18 · Nate Wright (NateWr), in a PR opened by Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#11723` (open): co-authors' emails show a blank submitter name, another symptom of the same cause
+- **Upstream** pkp/pkp-lib#11723 (open): co-authors' emails show a blank submitter name, another symptom of the same cause
 - **Tracked in** U21 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a7), [OPS5](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#ops5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

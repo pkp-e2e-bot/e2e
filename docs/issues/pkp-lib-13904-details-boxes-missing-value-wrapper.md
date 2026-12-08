@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code; the license and copyright boxes only)
 - **Introduced** not traced; present since at least [b58489aaf](https://github.com/pkp/omp/commit/b58489aafda519c16dd816aadee681b99b2d749a) (2015-11-10), the OMP commit that set out the markup pattern
-- **Upstream** `pkp/pkp-lib#13904` (open), this report's origin; no pull request names it
+- **Upstream** pkp/pkp-lib#13904 (open), this report's origin; no pull request names it
 - **Tracked in** [`docs/tracking/pkp-lib-triage.md`](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13904`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** a direct commit (no PR), for PKP bug 8705 · [45e983c0dd](https://github.com/pkp/pkp-lib/commit/45e983c0dd4d906c23235349a0df29a59e90b566) · 2014-05-07 · Jason Nugent (jnugent); on top of [c6c54d1d74](https://github.com/pkp/pkp-lib/commit/c6c54d1d74f322bcbfda9e32b3cd1b9405faf2aa) (2014-03-24, Alec Smecher, asmecher)
-- **Upstream** none found (2026-12-01); `pkp/pkp-lib#12822` (open, "Remove ListBuilder code") would replace the options list but does not mention this fault
+- **Upstream** none found (2026-12-01); pkp/pkp-lib#12822 (open, "Remove ListBuilder code") would replace the options list but does not mention this fault
 - **Tracked in** spec U29 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U29-review-setup-and-review-forms.md#a17)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

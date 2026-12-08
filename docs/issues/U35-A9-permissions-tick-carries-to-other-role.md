@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code; OPS as above)
   - 3.3: OJS, OMP, OPS (code; OPS as above)
 - **Introduced** `pkp/pkp-lib#4753` for `pkp/pkp-lib#3758` · [8484a16aff](https://github.com/pkp/pkp-lib/commit/8484a16affc13b7d0d0830c73522d53f31c542d4) · 2018-10-30 · Dimitris Efstathiou (defstat)
-- **Upstream** none found for this box (2026-10-01); `pkp/pkp-lib#11236` (closed, fixed) covers the same fault on the "Assignment privileges" box only
+- **Upstream** none found for this box (2026-10-01); pkp/pkp-lib#11236 (closed, fixed) covers the same fault on the "Assignment privileges" box only
 - **Tracked in** spec U35 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#a9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

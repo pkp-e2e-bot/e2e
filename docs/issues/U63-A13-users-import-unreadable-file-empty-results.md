@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: none (code; the tab lists the validation errors)
 - **Introduced** `pkp/pkp-lib#6960` for `pkp/pkp-lib#6490` · [049f5f85f3](https://github.com/pkp/pkp-lib/commit/049f5f85f34c602d0feeabd7e5de72ad00a095a5) · 2021-04-19 · Dimitris Efstathiou (defstat)
-- **Upstream** `pkp/pkp-lib#11628` (open)
+- **Upstream** pkp/pkp-lib#11628 (open)
 - **Tracked in** spec U63 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a13)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** present since the web-based plugin upgrade arrived in OJS, [ab8022c5d0](https://github.com/pkp/ojs/commit/ab8022c5d04720932bd02778ee182b06c8e7df08) (2008-10-20); no later change brought it in
-- **Upstream** `pkp/pkp-lib#9545` reported this fault; it was closed without a fix on 2023-12-06, the team preferring to replace `upgrade.xml` later rather than change it
+- **Upstream** pkp/pkp-lib#9545 reported this fault; it was closed without a fix on 2023-12-06, the team preferring to replace `upgrade.xml` later rather than change it
 - **Tracked in** spec U62 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a11)
 - **Checked** 2026-10-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

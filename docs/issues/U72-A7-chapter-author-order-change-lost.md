@@ -9,10 +9,10 @@
   - 3.4: OMP (code; as on 3.5)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#6850` · [17d6bcdad5](https://github.com/pkp/omp/commit/17d6bcdad54b0df56f4af85452191ebec4c689b1) · 2021-08-30 · Dimitris Efstathiou (defstat)
-- **Upstream** `pkp/pkp-lib#10570` (open), covering two other effects of
+- **Upstream** pkp/pkp-lib#10570 (open), covering two other effects of
   the same cause and not the "Order" save: "Create New Version" and the
   native export give a chapter's authors their Contributors-list order;
-  `pkp/pkp-lib#10526` (closed, fix in PR `pkp/omp#1754`) fixed the order
+  pkp/pkp-lib#10526 (closed, fix in PR pkp/omp#1754) fixed the order
   the list reads the authors in (searched 2026-10-08)
 - **Tracked in** spec U72 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U72-chapters-work-type.md#a7)
 - **Checked** 2026-10-08, each branch's tip (the commits in Evidence)

@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code; the journal's tab only, no site tab)
 - **Introduced** `pkp/pkp-lib#6342` for `pkp/pkp-lib#6264` · [5d3d79cae2](https://github.com/pkp/pkp-lib/commit/5d3d79cae2bce90229d8f9b0756560d69ea6309b) · 2020-11-06 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#6798` (closed without a fix for "Edit"): it reported the same 500 after "Remove", which the change for `pkp/pkp-lib#6791` mended by redrawing the whole table before the issue closed; "Edit" kept the row refresh
+- **Upstream** pkp/pkp-lib#6798 (closed without a fix for "Edit"): it reported the same 500 after "Remove", which the change for pkp/pkp-lib#6791 mended by redrawing the whole table before the issue closed; "Edit" kept the row refresh
 - **Tracked in** spec U12 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

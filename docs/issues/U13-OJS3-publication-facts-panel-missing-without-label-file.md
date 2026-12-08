@@ -9,7 +9,7 @@
   - 3.4: none (code; the plugin is not bundled)
   - 3.3: none (code; the plugin is not bundled)
 - **Introduced** `pkp/pflPlugin#58` · [fb289dd811](https://github.com/pkp/pflPlugin/commit/fb289dd8114c64931e96abea740bc43f9c0c9882) · 2025-07-07 · Jarda Kotěšovec (jardakotesovec)
-- **Upstream** `pkp/pflPlugin#41` (open), asking for English labels where a language has no translation; written before the labels moved to files, when such a page showed the panel with raw keys
+- **Upstream** pkp/pflPlugin#41 (open), asking for English labels where a language has no translation; written before the labels moved to files, when such a page showed the panel with raw keys
 - **Tracked in** spec U13 [OJS3](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs3)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

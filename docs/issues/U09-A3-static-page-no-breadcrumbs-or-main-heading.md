@@ -14,7 +14,7 @@
   · 2019-10-22, 2019-10-23 · Clinton Graham (ctgraham), Nate Wright
   (NateWr); it gave every core page breadcrumbs and an `<h1>` title, and
   left the Static Pages plugin's page out
-- **Upstream** `pkp/pkp-lib#4273` (closed in 2019 with the change above,
+- **Upstream** pkp/pkp-lib#4273 (closed in 2019 with the change above,
   which did not reach the plugin)
 - **Tracked in** spec U09 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a3)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)

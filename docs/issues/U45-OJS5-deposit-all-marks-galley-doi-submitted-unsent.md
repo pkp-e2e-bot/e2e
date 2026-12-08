@@ -10,7 +10,7 @@
   - 3.4: OJS (code; as 3.5)
   - 3.3: none (code; no DOIs page and no "Deposit All")
 - **Introduced** `pkp/pkp-lib#7014` · [81664e1421](https://github.com/pkp/ojs/commit/81664e142122e18afc5333eb9602d3e1ea48b2a3) · 2022-02-15 · Erik Hanson (ewhanson) wrote the DataCite plugin's list of what a deposit sends, which takes the article without asking for its DOI
-- **Upstream** none found for this fault (2026-11-30). The older "Deposit All" fault of 3.5 and 3.4 is `pkp/pkp-lib#13253` (closed, fixed on `main` only, no backport)
+- **Upstream** none found for this fault (2026-11-30). The older "Deposit All" fault of 3.5 and 3.4 is pkp/pkp-lib#13253 (closed, fixed on `main` only, no backport)
 - **Tracked in** spec U45 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs5)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

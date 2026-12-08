@@ -9,7 +9,7 @@
   - 3.4: none (code; no "Invite to a role")
   - 3.3: none (code; no "Invite to a role")
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
-- **Upstream** `pkp/pkp-lib#13906` (open), this report's origin; no pull request names it
+- **Upstream** pkp/pkp-lib#13906 (open), this report's origin; no pull request names it
 - **Tracked in** [`docs/tracking/pkp-lib-triage.md`](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13906`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

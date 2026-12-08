@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code; the older "Revisions" grid)
   - 3.3: OJS, OMP (code; the older "Revisions" grid)
 - **Introduced** not traced; the older grid offered the upload on every round since at least [baad1adb92](https://github.com/pkp/pkp-lib/commit/baad1adb92d3c7924f2529af9fc4b939a0cc6330) (2016-03-07). The table that carries it on `main` and 3.5 came with `pkp/ui-library#386` for `pkp/pkp-lib#7495` · [6e950268](https://github.com/pkp/ui-library/commit/6e95026819e8a3d0852f2168341b8675807d1b1a) · 2024-07-18 · Jarda Kotěšovec (jardakotesovec)
-- **Upstream** `pkp/pkp-lib#13048` (open) reports this as the third of three refusals (the other two are not covered here) and asks that the upload be allowed; `pkp/pkp-lib#8976` (open) reports it on 3.4 as the first of three remarks and suggests hiding the button
+- **Upstream** pkp/pkp-lib#13048 (open) reports this as the third of three refusals (the other two are not covered here) and asks that the upload be allowed; pkp/pkp-lib#8976 (open) reports it on 3.4 as the first of three remarks and suggests hiding the button
 - **Tracked in** spec U36 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a7)
 - **Checked** 2026-11-16, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS (code; OMP and OPS have no preview)
 - **Introduced** `pkp/ojs#2892` for `pkp/pkp-lib#5565` · [af7cb999ab](https://github.com/pkp/ojs/commit/af7cb999ab229cc6a1cbe82469897a6f0ca22e6e) · 2020-10-29 · Vitaliy Bezsheiko (Vitaliy-1); copied to OMP and OPS by `pkp/pkp-lib#5299` (ajnyga, 2022)
-- **Upstream** `pkp/pkp-lib#13047` (open, no PR), covering the author on OJS only
+- **Upstream** pkp/pkp-lib#13047 (open, no PR), covering the author on OJS only
 - **Tracked in** spec U13 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a5); spec U69 Rule 5a ([U69](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md), the book's Author)
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

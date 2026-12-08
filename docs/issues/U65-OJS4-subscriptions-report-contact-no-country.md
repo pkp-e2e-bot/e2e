@@ -10,7 +10,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** commit without a PR, for `pkp/pkp-lib#5453` · [e5f9a25bf6](https://github.com/pkp/ojs/commit/e5f9a25bf6f473dc881a8bf4e92ba036707a93d3) · 2020-01-29 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#8086` (closed; its fix, `pkp/ojs#3459`, guards individual subscriptions only), covering the same fault for individual subscribers
+- **Upstream** pkp/pkp-lib#8086 (closed; its fix, pkp/ojs#3459, guards individual subscriptions only), covering the same fault for individual subscribers
 - **Tracked in** spec U65 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U65-editorial-statistics.md#ojs4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

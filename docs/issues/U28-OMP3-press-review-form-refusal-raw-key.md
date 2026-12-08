@@ -10,8 +10,8 @@
   - 3.3: OMP (code; no box there, the top-right notice shows it)
 - **Introduced** the press has lacked this text since 2013 ([95936e46d0](https://github.com/pkp/pkp-lib/commit/95936e46d0c531777ae760a7b5e998e3eb35dfee));
   the box that shows it on 3.5 and `main` came with `pkp/pkp-lib#12515` for `pkp/pkp-lib#11760` · [21941ebcc2](https://github.com/pkp/pkp-lib/commit/21941ebcc204f470d6bff39c7d1e0aa6ed8a40cc) · 2026-04-02 · Blesilda Biazon (blesildaramirez)
-- **Upstream** none found (2026-10-02). `pkp/pkp-lib#12534` (open; PR
-  `pkp/pkp-lib#12561`, not yet in main) rebuilds the step in Vue on
+- **Upstream** none found (2026-10-02). pkp/pkp-lib#12534 (open; PR
+  pkp/pkp-lib#12561, not yet in main) rebuilds the step in Vue on
   `main`: the box and its line go, so on `main` the fault as walked
   ends when it lands, while the server's check still names the
   undefined text; whether the rebuilt screen can reach that check

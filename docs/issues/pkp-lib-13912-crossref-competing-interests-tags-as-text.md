@@ -10,7 +10,7 @@
   - 3.4: none (code; no peer review DOIs)
   - 3.3: none (code; no peer review DOIs)
 - **Introduced** `pkp/crossref-ojs#93` for `pkp/pkp-lib#12509` · [8e2a12d756](https://github.com/pkp/crossref-ojs/commit/8e2a12d756d057373669d5a6f4b58a9f32d765a8) · 2026-04-20 · Taslan A. Graham (taslangraham)
-- **Upstream** `pkp/pkp-lib#13912` (open), this report's origin, which also reports the abstract ([its own report](https://github.com/pkp/e2e/blob/main/docs/issues/pkp-lib-13912-crossref-abstract-paragraphs-merged.md)). Fix for `main`, for this field and the abstract: PR `pkp/crossref-ojs#128` (open), with the submodule update `pkp/ojs#6148`. Fix for `ore`: `pkp/pkp-lib#13932` with `pkp/ojs#6150`
+- **Upstream** pkp/pkp-lib#13912 (open), this report's origin, which also reports the abstract ([its own report](https://github.com/pkp/e2e/blob/main/docs/issues/pkp-lib-13912-crossref-abstract-paragraphs-merged.md)). Fix for `main`, for this field and the abstract: PR pkp/crossref-ojs#128 (open), with the submodule update pkp/ojs#6148. Fix for `ore`: pkp/pkp-lib#13932 with pkp/ojs#6150
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13912`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** OJS: `pkp/pkp-lib#1457` (no PR) · [dba6c9d597](https://github.com/pkp/ojs/commit/dba6c9d5978b12ecd65fae02ab34e0229d3d8272) · 2015-12-06 · Bozana Bokan (bozana); OMP: `pkp/omp#306` for `pkp/pkp-lib#1527` · [825986f471](https://github.com/pkp/omp/commit/825986f471eeb933c5dd3a3dfec0f773efcdecd9) · 2016-07-12 · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#10927` (open) reports these codes under the box on OJS, and the window's intro line shown twice; it has no cause or fix
+- **Upstream** pkp/pkp-lib#10927 (open) reports these codes under the box on OJS, and the window's intro line shown twice; it has no cause or fix
 - **Tracked in** spec U44 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U44-identifiers.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: none (code; the email falls back to the principal contact)
 - **Introduced** `pkp/pkp-lib#7221` for `pkp/pkp-lib#7141` · [875de4a8f3](https://github.com/pkp/pkp-lib/commit/875de4a8f3855882ea2a26506e935ce85282dc3d) · 2021-06-21 · Vitaliy Bezsheiko (Vitaliy-1)
-- **Upstream** `pkp/pkp-lib#13130` (open; fix in PR `pkp/pkp-lib#13150` for `main` and `pkp/pkp-lib#13131` for 3.5, neither merged yet; the fix does nothing for accounts already locked)
+- **Upstream** pkp/pkp-lib#13130 (open; fix in PR pkp/pkp-lib#13150 for `main` and pkp/pkp-lib#13131 for 3.5, neither merged yet; the fix does nothing for accounts already locked)
 - **Tracked in** spec U02 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a6)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

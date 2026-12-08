@@ -10,7 +10,7 @@
   - 3.4: none (code; no review download)
   - 3.3: none (code; no review download)
 - **Introduced** `pkp/pkp-lib#11601` · [1810f38f34](https://github.com/pkp/pkp-lib/commit/1810f38f34c3fc0fb22640ac9fbc4e303fc6b942) · 2025-07-07 · Alec Smecher (asmecher)
-- **Upstream** none found (2026-11-30); `pkp/pkp-lib#13606` (open) is another fault of the same PDF export (wrong checkbox and radio answers)
+- **Upstream** none found (2026-11-30); pkp/pkp-lib#13606 (open) is another fault of the same PDF export (wrong checkbox and radio answers)
 - **Tracked in** U27 [A55](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#a55)
 - **Checked** 2026-11-30, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

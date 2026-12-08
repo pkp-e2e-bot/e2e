@@ -9,7 +9,7 @@
   - 3.4: OJS, OPS (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#6093` · [7e038550e5](https://github.com/pkp/browse/commit/7e038550e5167501e0b25c4133029827b7d6bbf8) (pkp/browse) · 2021-12-07 · Alec Smecher (asmecher)
-- **Upstream** none found (2026-10-02); `pkp/pkp-lib#924` (closed 2015) fixed the same line on a press's block
+- **Upstream** none found (2026-10-02); pkp/pkp-lib#924 (closed 2015) fixed the same line on a press's block
 - **Tracked in** spec U16 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U16-categories.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

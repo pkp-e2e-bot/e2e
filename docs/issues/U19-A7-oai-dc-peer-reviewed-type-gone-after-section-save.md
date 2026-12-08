@@ -11,7 +11,7 @@
 - **Introduced** not traced; present since at least
   [8ac04ca1c7](https://github.com/pkp/ojs/commit/8ac04ca1c71bbfd0a4c27cf974e7409a468aece2)
   (2007-08-29), which made the section's type a value per language
-- **Upstream** `pkp/pkp-lib#10839` (open), covering more: it asks
+- **Upstream** pkp/pkp-lib#10839 (open), covering more: it asks
   whether "Peer-reviewed Article" should be the default at all, and
   notes that the default is skipped for a section whose type is stored
   empty

@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: none (code)
 - **Introduced** `pkp/ojs#3279` for `pkp/pkp-lib#7265` · [db30d9df0a](https://github.com/pkp/ojs/commit/db30d9df0a5534f9ce5277283242f29265be792d) · 2022-02-21 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#13171` (open; fix in PR `pkp/ojs#5740`, not yet in main)
+- **Upstream** pkp/pkp-lib#13171 (open; fix in PR pkp/ojs#5740, not yet in main)
 - **Tracked in** spec U34 [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U34-editorial-decision-recording.md#ojs1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

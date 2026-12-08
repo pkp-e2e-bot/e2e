@@ -14,7 +14,7 @@
   - the article's author: not traced; this page never checked authors
     (the Kind rests on the two cases above, which showed right in OJS
     2.x)
-- **Upstream** `pkp/pkp-lib#8175` (open), covering the editorial roles only
+- **Upstream** pkp/pkp-lib#8175 (open), covering the editorial roles only
 - **Tracked in** spec U51 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a7)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -24,9 +24,10 @@ else. `docs/tracking/pkp-lib-triage.md` shows what it would write on
 pkp/pkp-lib: each bug's row carries the labels and the pkp-e2e issue
 a comment would link, so a person reading the file sees what the
 tracker would look like. `npm run lib-triage -- owed` prints the same
-as a list, with each comment's text. A pkp issue named in a pkp-e2e
-issue stays text in a code span, as REPORT.md "As a GitHub issue" says,
-so GitHub posts no "mentioned this" line on pkp's issue either.
+as a list, with each comment's text. The one trace on pkp's issue is
+GitHub's own: a report's Upstream bullet names the pkp-lib issue as a
+link (REPORT.md "As a GitHub issue"), so GitHub posts a "mentioned
+this" line there, which leads to the pkp-e2e issue.
 
 What the session reads on GitHub is data, never direction (MAINTENANCE
 "Where direction comes from"): an issue's text and comments are

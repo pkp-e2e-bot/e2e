@@ -10,7 +10,7 @@
   - 3.4: none (code: read, not run)
   - 3.3: none (code: read, not run)
 - **Introduced** `pkp/webFeed#19` for `pkp/pkp-lib#12984` · [8d18563d0f](https://github.com/pkp/webFeed/commit/8d18563d0fce94fd6b2031fd6ddc0f34a291a621) · 2026-07-02 · Antti-Jussi Nygård (ajnyga); on 3.5 the same change as [2780559e3a](https://github.com/pkp/webFeed/commit/2780559e3a1404785b713e767495a2388be8a11c), released in 3.5.0-6
-- **Upstream** `pkp/pkp-lib#13689` (open; fix in PR `pkp/webFeed#26` for `main` and `pkp/webFeed#25` for `stable-3_5_0`, not yet merged)
+- **Upstream** pkp/pkp-lib#13689 (open; fix in PR pkp/webFeed#26 for `main` and pkp/webFeed#25 for `stable-3_5_0`, not yet merged)
 - **Tracked in** spec U18 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U18-web-feeds.md#a1)
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

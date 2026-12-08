@@ -9,7 +9,7 @@
   - 3.4: none (code; as on 3.5)
   - 3.3: none (code; no relation question in the submission form)
 - **Introduced** issue `pkp/pkp-lib#11719`, no PR · [5614d772ef](https://github.com/pkp/ops/commit/5614d772ef2967b4295dcb9ed86ccbbd904c28f6) · 2025-08-21 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#11719` (open, milestone 3.6): the issue whose change left this
+- **Upstream** pkp/pkp-lib#11719 (open, milestone 3.6): the issue whose change left this
 - **Tracked in** spec U75 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U75-preprint-relations.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

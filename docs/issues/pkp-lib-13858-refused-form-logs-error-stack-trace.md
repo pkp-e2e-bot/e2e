@@ -9,7 +9,7 @@
   - 3.4: none (code; no Laravel form requests in the API)
   - 3.3: none (code; no Laravel form requests in the API)
 - **Introduced** `pkp/pkp-lib#10497` for `pkp/pkp-lib#4787` · [08d4cf9c89](https://github.com/pkp/pkp-lib/commit/08d4cf9c89dbf559f3a3becb5af86f13d48fb849) · 2025-02-26 · Touhidur Rahman (touhidurabir)
-- **Upstream** `pkp/pkp-lib#13858` (open), this report's origin; fix in PR `pkp/pkp-lib#13859` (open, for `main` only)
+- **Upstream** pkp/pkp-lib#13858 (open), this report's origin; fix in PR pkp/pkp-lib#13859 (open, for `main` only)
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13858`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

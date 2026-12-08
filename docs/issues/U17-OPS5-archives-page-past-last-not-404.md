@@ -9,7 +9,7 @@
   - 3.4: OPS (code)
   - 3.3: OPS (code)
 - **Introduced** a commit with no PR: [273334899e](https://github.com/pkp/ops/commit/273334899e1743f43c58c6e2033eddf70c740b74) · 2019-09-26 · ajnyga (ajnyga)
-- **Upstream** `pkp/pkp-lib#10596` (closed, fixed for OJS's issue archive only in `pkp/ojs#4514`, `pkp/ojs#4515` and `pkp/ojs#4516`; the preprint archive was not covered)
+- **Upstream** pkp/pkp-lib#10596 (closed, fixed for OJS's issue archive only in pkp/ojs#4514, pkp/ojs#4515 and pkp/ojs#4516; the preprint archive was not covered)
 - **Tracked in** spec U17 [OPS5](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#ops5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

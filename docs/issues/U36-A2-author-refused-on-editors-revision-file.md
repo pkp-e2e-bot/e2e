@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: none (code; the author is allowed there)
 - **Introduced** `pkp/pkp-lib#7631` for `pkp/pkp-lib#7265` · [f75706ba57](https://github.com/pkp/pkp-lib/commit/f75706ba57d498fe981584edb2f999a0ac4aaefa) · 2022-01-18 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#13048` (open), covering these two refusals and leaving open whether the author should be allowed. This report adds the cause and both ways to settle it. The issue also covers an "Upload" refusal that is not part of this report
+- **Upstream** pkp/pkp-lib#13048 (open), covering these two refusals and leaving open whether the author should be allowed. This report adds the cause and both ways to settle it. The issue also covers an "Upload" refusal that is not part of this report
 - **Tracked in** spec U36 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

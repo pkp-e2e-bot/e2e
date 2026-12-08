@@ -9,7 +9,7 @@
   - 3.4: OMP (code)
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#1753` for `pkp/pkp-lib#10561` · [dca0635](https://github.com/pkp/omp/commit/dca0635188557f6feb0d1e4092d013ba1618ae73) · 2024-11-08 · Kaitlin Newson (kaitlinnewson); on 3.4 and 3.3 `pkp/omp#1742` and `pkp/omp#1741` for `pkp/pkp-lib#10560` (2024-10-25)
-- **Upstream** `pkp/pkp-lib#10105` (open), asking for the tax percentage and amount fields the market lacks; it does not mention the export failing
+- **Upstream** pkp/pkp-lib#10105 (open), asking for the tax percentage and amount fields the market lacks; it does not mention the export failing
 - **Tracked in** spec U74 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a17)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

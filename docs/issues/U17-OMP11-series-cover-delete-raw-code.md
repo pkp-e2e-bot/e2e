@@ -9,7 +9,7 @@
   - 3.4: none (code; no cover "Delete")
   - 3.3: none (code; no cover "Delete")
 - **Introduced** `pkp/omp#2157` for `pkp/pkp-lib#6002` · [7901cde3d3](https://github.com/pkp/omp/commit/7901cde3d3eed336b446fd6132853607497ceee0) · 2025-10-31 · Kaitlin Newson (kaitlinnewson)
-- **Upstream** `pkp/pkp-lib#13635` (open), the same fault on `main` in English; it does not cover 3.5
+- **Upstream** pkp/pkp-lib#13635 (open), the same fault on `main` in English; it does not cover 3.5
 - **Tracked in** spec U17 [OMP11](https://github.com/pkp/e2e/blob/main/docs/specs/U17-sections.md#omp11)
 - **Checked** 2026-11-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

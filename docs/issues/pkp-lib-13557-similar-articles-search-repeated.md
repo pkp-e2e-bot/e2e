@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11715` and `pkp/ojs#5054` (main), `pkp/pkp-lib#11714` and `pkp/ojs#5053` (3.5), for `pkp/pkp-lib#11682` · [c5c583d415](https://github.com/pkp/pkp-lib/commit/c5c583d415163dbadf60926aa84f0dd2c9776fd6), [cdf6d04bc8](https://github.com/pkp/pkp-lib/commit/cdf6d04bc8dc5339386de4874918b6d1e957ee14) · 2025-08-20 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#13557` (open), this report's origin; fix in PR `pkp/ojs#5950` (open, against `stable-3_5_0` only; it does not apply to main as written), covering the search but not the issue lookup
+- **Upstream** pkp/pkp-lib#13557 (open), this report's origin; fix in PR pkp/ojs#5950 (open, against `stable-3_5_0` only; it does not apply to main as written), covering the search but not the issue lookup
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13557`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

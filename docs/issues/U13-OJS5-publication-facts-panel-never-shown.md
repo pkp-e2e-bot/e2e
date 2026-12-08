@@ -10,7 +10,7 @@
   - 3.4: none (code; the plugin is not bundled)
   - 3.3: none (code; the plugin is not bundled)
 - **Introduced** `pkp/pkp-lib#11601` · [1810f38f34](https://github.com/pkp/pkp-lib/commit/1810f38f34c3fc0fb22640ac9fbc4e303fc6b942) · 2025-07-07 · Alec Smecher (asmecher)
-- **Upstream** none found (2026-10-01); `pkp/pkp-lib#13098` (open), about another symptom, quotes this failure in its server log
+- **Upstream** none found (2026-10-01); pkp/pkp-lib#13098 (open), about another symptom, quotes this failure in its server log
 - **Tracked in** spec U13 [OJS5](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ojs5)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

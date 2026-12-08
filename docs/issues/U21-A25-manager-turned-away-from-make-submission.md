@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#11435`, a temporary workaround while `pkp/pkp-lib#10929` stays open · [24e9ca169e](https://github.com/pkp/pkp-lib/commit/24e9ca169e39b8edcabaf8ce80f84ee37f117aac) · 2025-05-28 · Taslan A. Graham (taslangraham); on `stable-3_5_0` `pkp/pkp-lib#11075`
-- **Upstream** `pkp/pkp-lib#10929` (open): a Production editor's refused file upload, and the decision still owed on how manager-level roles submit; it does not name this page
+- **Upstream** pkp/pkp-lib#10929 (open): a Production editor's refused file upload, and the decision still owed on how manager-level roles submit; it does not name this page
 - **Tracked in** spec U21 [A25](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a25)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

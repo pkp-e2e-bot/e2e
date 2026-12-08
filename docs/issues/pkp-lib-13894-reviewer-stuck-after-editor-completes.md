@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#1065` for `pkp/pkp-lib#788` · [3f98a28905](https://github.com/pkp/pkp-lib/commit/3f98a28905e494f469a3bb0fda12ac1f64f77bc5) · 2016-02-04 · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#13894` (open), this report's origin; no pull request names it. `pkp/pkp-lib#10544` (closed as its duplicate). `pkp/pkp-lib#13337` and `pkp/pkp-lib#13653` (closed) fixed new completions on `main` only, covering neither the reviews stored before nor 3.5
+- **Upstream** pkp/pkp-lib#13894 (open), this report's origin; no pull request names it. pkp/pkp-lib#10544 (closed as its duplicate). pkp/pkp-lib#13337 and pkp/pkp-lib#13653 (closed) fixed new completions on `main` only, covering neither the reviews stored before nor 3.5
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13894`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced to one change. The workflow's file lists of 3.5 and `main` carry it since `pkp/ui-library#412` · [f77229c3](https://github.com/pkp/ui-library/commit/f77229c3bf383292c840fe98c77dba66cac6402b) · 2024-09-19 · Jarda Kotěšovec (jardakotesovec); the file grids of 3.4 and 3.3 show it since at least [9ac9b65283](https://github.com/pkp/pkp-lib/commit/9ac9b65283a8019f167253a3cc01534e3ee831a5) (2014-12-03)
-- **Upstream** `pkp/pkp-lib#13048` (open), covering the refused "Update File Details" and "Delete" on "Revisions Uploaded" after an editor's upload, and asking whether the author should be allowed. This report adds "Submission Files", the cause in the menu, and a fix that stops offering the entries
+- **Upstream** pkp/pkp-lib#13048 (open), covering the refused "Update File Details" and "Delete" on "Revisions Uploaded" after an editor's upload, and asking whether the author should be allowed. This report adds "Submission Files", the cause in the menu, and a fix that stops offering the entries
 - **Tracked in** spec U36 [A2](https://github.com/pkp/e2e/blob/main/docs/specs/U36-submission-files.md#a2)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

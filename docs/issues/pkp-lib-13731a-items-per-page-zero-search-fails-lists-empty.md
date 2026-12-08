@@ -11,7 +11,7 @@
   - 3.3: OJS, OMP (code)
 - **Walked** no: no version since 3.2 lets a manager store the value, so the Steps cannot be taken through the screens; the failures were seen in a staged check, on test installs given the value by SQL
 - **Introduced** not traced; present since at least [14a4ba4c73](https://github.com/pkp/pkp-lib/commit/14a4ba4c73b748c7823641b8c09b9387ed10f1ff) (2009-04-17)
-- **Upstream** `pkp/pkp-lib#13731` (open), this report's origin, which lists five other faults beside this one; PR `pkp/pkp-lib#13732` (open, `stable-3_3_0` only) fixes this fault on 3.3 (read in the code, not tried), and ported to `main` it would fix it only in part (Proposed fix)
+- **Upstream** pkp/pkp-lib#13731 (open), this report's origin, which lists five other faults beside this one; PR pkp/pkp-lib#13732 (open, `stable-3_3_0` only) fixes this fault on 3.3 (read in the code, not tried), and ported to `main` it would fix it only in part (Proposed fix)
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13731a`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

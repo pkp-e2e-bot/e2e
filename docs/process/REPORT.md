@@ -63,8 +63,8 @@ never dropped.
 - **Introduced** `<repo>#<pr>` for `<repo>#<issue>` · [<sha>](<commit
   URL>) · <date> · <name> (<github handle>) | not traced; present since
   at least [<sha>](<commit URL>) (<date>)
-- **Upstream** none found (<date>) | `<repo>#<n>` (open | closed
-  without a fix | fix in PR `<repo>#<n>`, not yet in main)[, covering
+- **Upstream** none found (<date>) | <repo>#<n> (open | closed
+  without a fix | fix in PR <repo>#<n>, not yet in main)[, covering
   <what it covers when that differs>][, the team's copy of this issue]
 - **Tracked in** <spec Ux [An](<entry URL>), [Am](<entry URL>) |
   ci-triage row | app-changes row n>[ · Temporary: delete once acted on]
@@ -178,7 +178,8 @@ the copy with "the team's copy of this issue", and the pkp-e2e issue
 closes once the copy is resolved and a walk on `main` shows the fix
 (MAINTENANCE "The housekeeping session"). A report written from a
 pkp-lib issue names that issue first, with "this report's origin", and
-closes the same way.
+closes the same way. This bullet's pkp issues and PRs are links, written
+without a code span ("As a GitHub issue").
 
 **Affects.** Which apps on which versions show the fault, so the team
 can see what a fix must reach and what a backport would cover: a header
@@ -486,10 +487,14 @@ fault never becomes an issue report: "The header" above.) The filing:
   is assigned by a session.
 - Filing notifies no one else, and neither does the note that
   closes an issue (MAINTENANCE "A report's life"). A GitHub handle is written
-  without an `@`, and a pkp issue or PR as text in a code span
-  (`pkp/pkp-lib#13288`), not as a link: GitHub would otherwise post a
-  "mentioned this" line on pkp's own issue for every report. The team
-  decides whom to ask and where to link.
+  without an `@`.
+- A pkp issue or PR in the Upstream bullet is a link: plain text with
+  no code span (pkp/pkp-lib#13288), which GitHub links and answers with
+  a "mentioned this" line on pkp's own issue, so a person reading that
+  issue finds the report. Everywhere else (Introduced, the report's
+  text, a comment) it stays text in a code span (`pkp/pkp-lib#13288`):
+  those name the fault's history, and a line for each would crowd
+  pkp's issues. The team decides whom to ask.
 
 ## One report, one finding
 

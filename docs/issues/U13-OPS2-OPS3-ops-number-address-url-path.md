@@ -9,7 +9,7 @@
   - 3.4: OPS (code)
   - 3.3: OPS (code)
 - **Introduced** `pkp/pkp-lib#5430` · [c38bc57418](https://github.com/pkp/ops/commit/c38bc5741808db7118b4e68db1d6e549d2190ac5) · 2020-02-13 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#5575`, `pkp/pkp-lib#5954` and `pkp/pkp-lib#7138` (closed, each fixed in OJS only; the fixes never reached OPS)
+- **Upstream** pkp/pkp-lib#5575, pkp/pkp-lib#5954 and pkp/pkp-lib#7138 (closed, each fixed in OJS only; the fixes never reached OPS)
 - **Tracked in** spec U13 [OPS2](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops2), [OPS3](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#ops3); spec U20 [OPS1](https://github.com/pkp/e2e/blob/main/docs/specs/U20-search-engine-metadata-and-analytics.md#ops1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

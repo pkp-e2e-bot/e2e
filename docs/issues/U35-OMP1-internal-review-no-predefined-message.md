@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: OMP (code; Internal Review never offered "Assign Editor" there)
 - **Introduced** `pkp/pkp-lib#12842` and `pkp/omp#2423` for `pkp/pkp-lib#12593` · [b3b882bec9](https://github.com/pkp/pkp-lib/commit/b3b882bec95e2d328799f0a3d36724042ff246c4), [914b392b10](https://github.com/pkp/omp/commit/914b392b106862c2a3ed7d3af6a6a4bc25f26d7a) · the pkp-lib PR merged 2026-08-21 · Vitaliy Bezsheiko (Vitaliy-1)
-- **Upstream** `pkp/pkp-lib#12593` (closed 2026-10-05), covering "Discussion (Review)" only
+- **Upstream** pkp/pkp-lib#12593 (closed 2026-10-05), covering "Discussion (Review)" only
 - **Tracked in** spec U35 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U35-stage-participants.md#omp1)
 - **Checked** 2026-10-06, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

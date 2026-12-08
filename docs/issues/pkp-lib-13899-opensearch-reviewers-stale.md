@@ -11,7 +11,7 @@
   - 3.3: none (code; no reviewer search)
 - **Walked** no: the steps need an OpenSearch server, which no test install has
 - **Introduced** [f68d98d24c](https://github.com/pkp/pkp-lib/commit/f68d98d24c80ad2b437a5307ac491792ef30f83d) for `pkp/dev-team#273`, committed directly (no pull request) · 2026-07-16 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#13899` (open), this report's origin, which also asks for two new search filters; PR `pkp/pkp-lib#13900` (open, not merged) names it and carries a fix
+- **Upstream** pkp/pkp-lib#13899 (open), this report's origin, which also asks for two new search filters; PR pkp/pkp-lib#13900 (open, not merged) names it and carries a fix
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13899`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

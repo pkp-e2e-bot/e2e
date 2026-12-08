@@ -10,7 +10,7 @@
   - 3.4: none (code; publishing needs an issue)
   - 3.3: none (code; publishing needs an issue)
 - **Introduced** `pkp/ojs#4875` for `pkp/pkp-lib#9295` · [ada320fd81](https://github.com/pkp/ojs/commit/ada320fd81d1f78c9bad0f80c58b502a29498a55) · 2025-05-12 · Touhidur Rahman (touhidurabir)
-- **Upstream** `pkp/pkp-lib#13997` (fix in PR `pkp/ojs#6212`, not yet in main; `pkp/ojs#6213` into `ore`)
+- **Upstream** pkp/pkp-lib#13997 (fix in PR pkp/ojs#6212, not yet in main; pkp/ojs#6213 into `ore`)
 - **Tracked in** U49 [OJS4](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#ojs4) · U04 [OJS2](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#ojs2)
 - **Checked** 2026-10-19 (verifying after publication), 2026-10-02 (publishing), each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

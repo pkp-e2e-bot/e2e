@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [b615d0e4ce](https://github.com/pkp/pkp-lib/commit/b615d0e4ce9c377280858b585d88b51725f57959) (2018-11-15)
-- **Upstream** `pkp/pkp-lib#4646` (open; asks for a way for managers to resend the validation email, which would give these accounts a way out, but would not change what the registrant is told)
+- **Upstream** pkp/pkp-lib#4646 (open; asks for a way for managers to resend the validation email, which would give these accounts a way out, but would not change what the registrant is told)
 - **Tracked in** spec U02 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a6)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

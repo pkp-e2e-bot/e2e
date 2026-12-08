@@ -51,6 +51,10 @@ function bullet(head, name) {
     return m ? m[1].trim() : '';
 }
 const noBrackets = (s) => { let t = s; while (/\([^()]*\)/.test(t)) t = t.replace(/\([^()]*\)/g, ''); return t; };
+// A pkp issue or PR as the Upstream bullet names it: a link (`pkp/pkp-lib#13288` as plain text, REPORT.md
+// "As a GitHub issue"), or in a code span as reports wrote it before the bullet's references became links.
+const PKP_REF = String.raw`(?<![\w./-])(pkp\/[\w.-]+)#(\d+)(?!\d)`;
+const names = (text, tag) => new RegExp(String.raw`(?<![\w./-])${tag.replace(/\./g, '\\.')}(?!\d)`).test(text);
 
 // The labels REPORT.md "As a GitHub issue" reads off the header.
 function labelsOf(head) {
@@ -74,7 +78,7 @@ function labelsOf(head) {
     }
     // A bullet that opens "none found" and then names a related pkp issue is not tracked.
     const up = bullet(head, 'Upstream');
-    if (/`pkp\/[\w.-]+#\d+`/.test(up) && !/^none\b/.test(up)) L.add('tracked upstream');
+    if (new RegExp(PKP_REF).test(up) && !/^none\b/.test(up)) L.add('tracked upstream');
     // A report written from a pkp-lib issue (LIB-TRIAGE.md "A report from a pkp-lib issue").
     if (bullet(head, 'Tracked in').includes('pkp-lib-triage.md')) L.add('from pkp-lib');
     // Its fault was confirmed in the code and its steps never taken on an install.
@@ -230,7 +234,7 @@ function cmdCopies() {
         }
         const kind = `${hit.pr ? 'PR' : 'issue'}, ${hit.state}, ${hit.created}`;
         for (const r of found) {
-            if (!r.upstream.includes(`\`${tag}\``)) out.push(`new copy    ${tag} (${kind}) links ${r.issue ? short(r) : 'the report'} ${r.file}`);
+            if (!names(r.upstream, tag)) out.push(`new copy    ${tag} (${kind}) links ${r.issue ? short(r) : 'the report'} ${r.file}`);
         }
     }
     console.log(out.join('\n') || 'nothing to do');
@@ -244,7 +248,7 @@ function cmdResolved() {
     for (const r of reports()) {
         // The copy is the reference the words "the team's copy" follow, brackets aside.
         // A report written from a pkp-lib issue names that issue the same way, as "this report's origin".
-        const m = noBrackets(r.upstream).match(/`(pkp\/[\w.-]+)#(\d+)`(?:(?!`pkp\/).)*?(?:the team's copy|this report's origin)/);
+        const m = noBrackets(r.upstream).match(new RegExp(String.raw`${PKP_REF}(?:(?!pkp\/[\w.-]+#\d).)*?(?:the team's copy|this report's origin)`));
         if (!m) continue;
         const [, repo, n] = m;
         const copy = ghJson('api', `repos/${repo}/issues/${n}`, '--jq', '{state, reason: .state_reason, merged: .pull_request.merged_at, pr: (.pull_request != null)}');

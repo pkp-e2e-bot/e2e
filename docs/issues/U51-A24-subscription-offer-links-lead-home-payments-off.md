@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#1832` for `pkp/pkp-lib#3206` · [e0b84f6317](https://github.com/pkp/ojs/commit/e0b84f6317a31df6f5eb514f36cd118d9c3b0439) · 2018-02-12 · Dimitris Efstathiou (defstat)
-- **Upstream** `pkp/pkp-lib#6515` (open), covering "View Available Subscription Types" only
+- **Upstream** pkp/pkp-lib#6515 (open), covering "View Available Subscription Types" only
 - **Tracked in** spec U51 [A24](https://github.com/pkp/e2e/blob/main/docs/specs/U51-subscriptions.md#a24)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

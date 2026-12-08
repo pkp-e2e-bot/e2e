@@ -10,7 +10,7 @@
   - 3.3: OJS, OMP (code)
 - **Introduced** not traced; present since at least [669d0aba9b](https://github.com/pkp/pkp-lib/commit/669d0aba9b7caaffe6df4acebaa9580394ed4e14) (2013-03-11). On a preprint server since `pkp/ops#858` for `pkp/pkp-lib#10874`, which moved OPS's roles off stage 1 · [012e900283](https://github.com/pkp/ops/commit/012e9002836356a50769792eb1368b36e98aacaf) · 2025-02-03 · Vitalii Bezsheiko (Vitaliy-1)
 - **Upstream** none found (2026-10-07): no pkp issue or PR reports this
-  fault. `pkp/pkp-lib#13432` (open; commits titled "Ensure consistent
+  fault. pkp/pkp-lib#13432 (open; commits titled "Ensure consistent
   library file policy checks") is other work on the same method, which
   left this check as it was (Cause); the fix proposed here fits its
   theme and could go in under it

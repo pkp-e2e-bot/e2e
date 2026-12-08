@@ -9,7 +9,7 @@
   - 3.4: none (code; there the link expires after `validation_timeout` days)
   - 3.3: none (code; there the link expires after `validation_timeout` days)
 - **Introduced** `pkp/pkp-lib#10013` for `pkp/pkp-lib#9887` · [011ebb8c2e](https://github.com/pkp/pkp-lib/commit/011ebb8c2ea29a01729e1420723cb39fd70180b2) · 2024-06-04 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#10351` (closed without a fix), about how `validation_timeout` is described. A comment there notes that `main` no longer reads `validation_timeout`.
+- **Upstream** pkp/pkp-lib#10351 (closed without a fix), about how `validation_timeout` is described. A comment there notes that `main` no longer reads `validation_timeout`.
 - **Tracked in** spec U02 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U02-registration-and-account-validation.md#a1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

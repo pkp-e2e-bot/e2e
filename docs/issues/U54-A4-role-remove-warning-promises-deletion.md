@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR (PKP's earlier tracker, bug 8637) · [d8f96f4249](https://github.com/pkp/pkp-lib/commit/d8f96f4249c18749e5bbd7bc20361332779c33af) · 2014-03-20 · Bruno Beghelli (beghelli)
-- **Upstream** `pkp/pkp-lib#11513` (open), which goes further: it asks for a "Disable" that ends the members' roles; `pkp/pkp-lib#1574` (closed in 2022 as outdated, without a fix)
+- **Upstream** pkp/pkp-lib#11513 (open), which goes further: it asks for a "Disable" that ends the members' roles; pkp/pkp-lib#1574 (closed in 2022 as outdated, without a fix)
 - **Tracked in** spec U54 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a4)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

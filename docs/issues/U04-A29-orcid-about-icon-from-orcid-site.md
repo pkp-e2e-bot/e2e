@@ -9,7 +9,7 @@
   - 3.4: OJS, OPS (code; OMP ships no ORCID plugin)
   - 3.3: OJS, OPS (code; OMP ships no ORCID plugin)
 - **Introduced** `pkp/orcidProfile#57` for `pkp/pkp-lib#2818` · [1a4daf7949](https://github.com/pkp/orcidProfile/commit/1a4daf79497ccebb79d14d19e34143a190a4fe12) · 2018-12-20 · Nils Weiher (nils-stefan-weiher), in the ORCID Profile plugin; brought into pkp-lib unchanged by `pkp/pkp-lib#9818` for `pkp/pkp-lib#9771` ([c79f538c51](https://github.com/pkp/pkp-lib/commit/c79f538c51e8300366732f993edcd84fa18a18ff), merged 2024-06-21)
-- **Upstream** none found (2026-12-01); `pkp/orcidProfile#230` (closed 2023-02-27) is an earlier time the same image broke on every install, when ORCID moved it; that fix updated the address and kept loading the image from ORCID's site
+- **Upstream** none found (2026-12-01); pkp/orcidProfile#230 (closed 2023-02-27) is an earlier time the same image broke on every install, when ORCID moved it; that fix updated the address and kept loading the image from ORCID's site
 - **Tracked in** spec U04 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U04-orcid-integration.md#a29)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

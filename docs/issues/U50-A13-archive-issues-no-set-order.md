@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2059` for `pkp/pkp-lib#3705` · [ca17e94c27](https://github.com/pkp/ojs/commit/ca17e94c271368043a33e07b92f3b50c321b7925) · 2018-07-11 · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#4523` and `pkp/pkp-lib#4065` (both closed without a fix in 2022 as outdated, asking for steps on a recent version): the same fault, reported on 3.1.1
+- **Upstream** pkp/pkp-lib#4523 and pkp/pkp-lib#4065 (both closed without a fix in 2022 as outdated, asking for steps on a recent version): the same fault, reported on 3.1.1
 - **Tracked in** spec U50 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a13)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

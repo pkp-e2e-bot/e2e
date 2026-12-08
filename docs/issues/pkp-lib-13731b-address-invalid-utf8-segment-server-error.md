@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code; the journal part of the address)
   - 3.3: OJS, OMP, OPS (code; only with `zend.assertions = 1`: a stock production `php.ini` sets -1, and the address answers "404 Not Found")
 - **Introduced** not traced; present since at least [a82d22d38c](https://github.com/pkp/pkp-lib/commit/a82d22d38c58f0098561c132a4d7e2329dc77402) (2008-06-25)
-- **Upstream** `pkp/pkp-lib#13731` (open), this report's origin; PR `pkp/pkp-lib#13732` (open, `stable-3_3_0` only) changes only the 3.3 case with assertions on
+- **Upstream** pkp/pkp-lib#13731 (open), this report's origin; PR pkp/pkp-lib#13732 (open, `stable-3_3_0` only) changes only the 3.3 case with assertions on
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13731b`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

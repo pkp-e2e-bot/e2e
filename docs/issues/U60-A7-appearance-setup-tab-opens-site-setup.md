@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6339` for `pkp/pkp-lib#2773` · [451766dfd7](https://github.com/pkp/pkp-lib/commit/451766dfd7f3538524a3545c23751de5617d9c86) · 2020-11-16 · Nate Wright (NateWr)
-- **Upstream** none found (2026-10-04); `pkp/pkp-lib#6209` fixed the same clash on Settings › Website only
+- **Upstream** none found (2026-10-04); pkp/pkp-lib#6209 fixed the same clash on Settings › Website only
 - **Tracked in** spec U60 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#a7)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -10,7 +10,7 @@
   - 3.4: OJS, OPS (code)
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/ojs#2457` for `pkp/pkp-lib#2072` · [88aba9a0cb](https://github.com/pkp/ojs/commit/88aba9a0cb9a46881fdb0c2b46c3f311d98be7d5) · 2019-06-26 (merged 2019-09-05) · Nate Wright (NateWr); OPS carries the same commit
-- **Upstream** `pkp/pkp-lib#11900` (open; fix in PR `pkp/pkp-lib#12846`, not yet in main), covering the failed delete of a whole submission that the shared file causes; the PR stops a galley delete from removing a file another galley still uses, so "Change File" on either version still changes both
+- **Upstream** pkp/pkp-lib#11900 (open; fix in PR pkp/pkp-lib#12846, not yet in main), covering the failed delete of a whole submission that the shared file causes; the PR stops a galley delete from removing a file another galley still uses, so "Change File" on either version still changes both
 - **Tracked in** spec U46 [A4](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#a4), [OJS1](https://github.com/pkp/e2e/blob/main/docs/specs/U46-galleys.md#ojs1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

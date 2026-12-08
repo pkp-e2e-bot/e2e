@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/pkp-lib#1191` (no issue linked) · [d608dee64e](https://github.com/pkp/pkp-lib/commit/d608dee64e246788664b9ecfe5406edcb1916cce) · 2016-02-23 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#11418` (open), covering the journal's
+- **Upstream** pkp/pkp-lib#11418 (open), covering the journal's
   sentence, which its acceptance criteria settle by rewording "must"
   to "should", and also the editor confirming a review that has no
   recommendation

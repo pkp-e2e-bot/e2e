@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#6374` and `pkp/ui-library#129` for `pkp/pkp-lib#4017` · [eda42e5626](https://github.com/pkp/ui-library/commit/eda42e56265399f875ff64353a9a159bee6630a1) · 2020-11-25 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#12548` (open), covering the double count, reported on 3.3; this report adds the left-out copy, steps on today's code and a tried fix
+- **Upstream** pkp/pkp-lib#12548 (open), covering the double count, reported on 3.3; this report adds the left-out copy, steps on today's code and a tried fix
 - **Tracked in** spec U55 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U55-notify-users.md#a3)
 - **Checked** main and 3.5 on 2026-10-14, 3.4 and 3.3 on 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

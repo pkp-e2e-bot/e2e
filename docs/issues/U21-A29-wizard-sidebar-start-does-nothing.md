@@ -9,7 +9,7 @@
   - 3.4: none (code; the side menu is plain links)
   - 3.3: none (code; the side menu is plain links)
 - **Introduced** `pkp/ui-library#418` for `pkp/pkp-lib#7495` · [619f90a9a3](https://github.com/pkp/ui-library/commit/619f90a9a38cf0e88aab74bd0b081ea4b7ed9f70) · 2024-10-03 · Jarda Kotěšovec (jardakotesovec)
-- **Upstream** `pkp/pkp-lib#11579` (open), the same dead entry on the "Submission complete" page that follows "Submit": the same cause, which the fix below also resolves, so this report can go there as a comment
+- **Upstream** pkp/pkp-lib#11579 (open), the same dead entry on the "Submission complete" page that follows "Submit": the same cause, which the fix below also resolves, so this report can go there as a comment
 - **Tracked in** spec U21 [A29](https://github.com/pkp/e2e/blob/main/docs/specs/U21-submission-wizard.md#a29)
 - **Checked** 2026-12-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

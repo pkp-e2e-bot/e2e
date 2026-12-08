@@ -9,7 +9,7 @@
   - 3.4: none (code; the announcements are kept and lose their type)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** no PR · [6bfef785aa](https://github.com/pkp/pkp-lib/commit/6bfef785aa7c1512dc37eba17ca79b394638d347) · 2024-07-05 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#10060` (open); its PR `pkp/pkp-lib#10064`, against `stable-3_4_0`, keeps the announcements like this fix and was never merged; `pkp/pkp-lib#10096` (open) proposes refusing the removal instead (searched 2026-10-03)
+- **Upstream** pkp/pkp-lib#10060 (open); its PR pkp/pkp-lib#10064, against `stable-3_4_0`, keeps the announcements like this fix and was never merged; pkp/pkp-lib#10096 (open) proposes refusing the removal instead (searched 2026-10-03)
 - **Tracked in** spec U12 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a1)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

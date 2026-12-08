@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#12112` for `pkp/pkp-lib#12100` · [7fb65fc5a1](https://github.com/pkp/pkp-lib/commit/7fb65fc5a1d6bb3d116053e9b52bbef7d57a6eab) · 2025-12-17 · Hafsa Naeem (Hafsa-Naeem)
-- **Upstream** `pkp/pkp-lib#4656` (closed with a fix in 2019; the change above removed that fix from the list the window opens with, not from its search)
+- **Upstream** pkp/pkp-lib#4656 (closed with a fix in 2019; the change above removed that fix from the list the window opens with, not from its search)
 - **Tracked in** spec U27 [OMP2](https://github.com/pkp/e2e/blob/main/docs/specs/U27-reviewer-assignment-and-management.md#omp2)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

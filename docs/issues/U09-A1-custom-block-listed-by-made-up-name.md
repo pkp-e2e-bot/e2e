@@ -10,8 +10,8 @@
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/customBlockManager#66` for `pkp/pkp-lib#5619` · [0d29bdac28](https://github.com/pkp/customBlockManager/commit/0d29bdac28eeb4dfbc2b04da8fe1f2e8ce759f0b) · committed 2020-11-12, merged 2020-11-17 · Nate Wright (NateWr)
 - **Upstream**
-  - `pkp/pkp-lib#11863` (open). Its second scenario is the rename.
-  - `pkp/customBlockManager#17` (open). It asks for the title in the list.
+  - pkp/pkp-lib#11863 (open). Its second scenario is the rename.
+  - pkp/customBlockManager#17 (open). It asks for the title in the list.
 - **Tracked in** spec U09 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: none (code; no tasks)
   - 3.3: none (code; no tasks)
 - **Introduced** the overdue line: [b641a430ff](https://github.com/pkp/pkp-lib/commit/b641a430ff56ad33ef89351e3f0ce5baf06cb5d3), PR `pkp/pkp-lib#12244` for `pkp/pkp-lib#12243`, 2026-01-26, Vitaliy Bezsheiko (Vitaliy-1). The badge: [c3bd2bc256](https://github.com/pkp/ui-library/commit/c3bd2bc2561fdc7b9a1e9b9a55d356243a54fd48), PR `pkp/ui-library#699` for `pkp/pkp-lib#11291`, 2025-09-15, Blesilda Biazon (blesildaramirez)
-- **Upstream** `pkp/pkp-lib#12570` (open), covering the closed task only, not the due date
+- **Upstream** pkp/pkp-lib#12570 (open), covering the closed task only, not the due date
 - **Tracked in** spec U37 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a16), [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U37-tasks-and-discussions.md#a17)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

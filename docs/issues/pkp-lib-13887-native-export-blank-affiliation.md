@@ -9,7 +9,7 @@
   - 3.4: none (code; an empty affiliation is left out of the file)
   - 3.3: none (code; an empty affiliation is left out of the file)
 - **Introduced** `pkp/pkp-lib#10880` for `pkp/pkp-lib#7135` · [d7c67a46fe](https://github.com/pkp/pkp-lib/commit/d7c67a46fee724dfc003eb4b650021b5edb8e915) · 2025-02-06 (merged) · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#13887` (open), this report's origin; no pull request names it
+- **Upstream** pkp/pkp-lib#13887 (open), this report's origin; no pull request names it
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13887`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

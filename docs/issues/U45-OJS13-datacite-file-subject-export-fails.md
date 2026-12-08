@@ -10,7 +10,7 @@
   - 3.4: none (code; keywords were plain text, like a file's "Subject")
   - 3.3: none (code; the same)
 - **Introduced** `pkp/ojs#5266` (`main`) and `pkp/ojs#5073` (`stable-3_5_0`) for `pkp/pkp-lib#11557` · [07a47a4117](https://github.com/pkp/ojs/commit/07a47a41178a34431c49fce1422165249f1cf0e0) and [e4c2e79cca](https://github.com/pkp/ojs/commit/e4c2e79cca5e7c4b0bb2e9342794a2cf01edf354) · 2026-01-12 · Antti-Jussi Nygård (ajnyga); the OJS half of the change, adapting the plugins to lib/pkp's new keyword format
-- **Upstream** `pkp/pkp-lib#13680` (open; fix in PR `pkp/ojs#5867`, not yet in main), covering `main` only: that PR adds multilingual DataCite records for `pkp/pkp-lib#9170` and rewrites these lines on the way; no PR for `stable-3_5_0`
+- **Upstream** pkp/pkp-lib#13680 (open; fix in PR pkp/ojs#5867, not yet in main), covering `main` only: that PR adds multilingual DataCite records for pkp/pkp-lib#9170 and rewrites these lines on the way; no PR for `stable-3_5_0`
 - **Tracked in** spec U45 [OJS13](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#ojs13)
 - **Checked** 2026-11-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

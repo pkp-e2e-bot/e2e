@@ -9,7 +9,7 @@
   - 3.4: none (code; no ROR affiliations in core)
   - 3.3: none (code; no ROR affiliations in core)
 - **Introduced** `pkp/ojs#2912` for `pkp/pkp-lib#5912` · [40a20117b9](https://github.com/pkp/ojs/commit/40a20117b9600a3612778eed5d5237cbccb15b7f) · 2020-11-26 · Dulip Withanage (withanage); the same link moved into core on the three apps with `pkp/pkp-lib#7135` (2025)
-- **Upstream** `pkp/pkp-lib#12597` (open): the same missing label, reported for OPS affiliations. This report widens it to OJS, OMP and funders, and leaves that issue's other requests (a larger click area, the name as the link) to it.
+- **Upstream** pkp/pkp-lib#12597 (open): the same missing label, reported for OPS affiliations. This report widens it to OJS, OMP and funders, and leaves that issue's other requests (a larger click area, the name as the link) to it.
 - **Tracked in** spec U41 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U41-contributors-and-affiliations.md#a9)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

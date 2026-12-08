@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code; until a gallery list has been fetched once, with another error)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#7508` for `pkp/pkp-lib#5998` · [30fc760610](https://github.com/pkp/pkp-lib/commit/30fc760610e2475b26546d753491c6eb82561f7b) · 2021-11-30 · Henrique Ramos (henriqueramos)
-- **Upstream** `pkp/pkp-lib#10036` (closed). Its fix catches the HTTP client's exception in the gallery's list, which works on 3.3; on 3.4 and later that exception no longer reaches the list, so the fix does nothing there; `pkp/pkp-lib#13518` (open), the same fault on 3.4 and later
+- **Upstream** pkp/pkp-lib#10036 (closed). Its fix catches the HTTP client's exception in the gallery's list, which works on 3.3; on 3.4 and later that exception no longer reaches the list, so the fix does nothing there; pkp/pkp-lib#13518 (open), the same fault on 3.4 and later
 - **Tracked in** spec U62 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a1)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

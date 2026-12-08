@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code; no locale metadata class)
 - **Introduced** `pkp/pkp-lib#10569` for `pkp/pkp-lib#9707` · [60c828b0c2](https://github.com/pkp/pkp-lib/commit/60c828b0c23b44b0b4534ce658c09eb2b1490198) · 2024-09-05 · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#13763` (open), this report's origin; fix in PR `pkp/pkp-lib#13764` (open); `pkp/defaultTranslation#18` (open), the Default Translation plugin's users reporting this fault on 3.5
+- **Upstream** pkp/pkp-lib#13763 (open), this report's origin; fix in PR pkp/pkp-lib#13764 (open); pkp/defaultTranslation#18 (open), the Default Translation plugin's users reporting this fault on 3.5
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13763`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

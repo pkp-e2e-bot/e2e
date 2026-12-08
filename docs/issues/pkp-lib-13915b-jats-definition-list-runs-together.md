@@ -9,7 +9,7 @@
   - 3.4: none (code; no abstract in the generated XML)
   - 3.3: none (code; no JATS template plugin)
 - **Introduced** `pkp/jatsTemplate#116` for `pkp/pkp-lib#12356` · [bf9aebd](https://github.com/pkp/jatsTemplate/commit/bf9aebd83bd167ec3206c199b4a6f2a3bd9029d3) · 2026-09-10 · Kaitlin Newson (kaitlinnewson)
-- **Upstream** `pkp/pkp-lib#13915` (open), this report's origin, which names this fault among other exports to check; no pull request names it
+- **Upstream** pkp/pkp-lib#13915 (open), this report's origin, which names this fault among other exports to check; no pull request names it
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13915b`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

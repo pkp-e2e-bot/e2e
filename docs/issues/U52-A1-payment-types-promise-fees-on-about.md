@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/pkp-lib#1816`, no PR · [6d3fa52e52](https://github.com/pkp/ojs/commit/6d3fa52e5264a2e45e5b51453c1a93d8813a6076) · 2017-09-28 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#4701` (closed without a fix), covering the membership sentence only
+- **Upstream** pkp/pkp-lib#4701 (closed without a fix), covering the membership sentence only
 - **Tracked in** spec U52 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U52-payments-and-apcs.md#a1)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

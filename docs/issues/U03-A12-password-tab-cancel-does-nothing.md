@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#491` for `pkp/pkp-lib#478` · [90a749ab58](https://github.com/pkp/pkp-lib/commit/90a749ab58dfc4a7d1195b275f641e9b126e6384) · 2015-04-21 · Alec Smecher (asmecher)
-- **Upstream** none found (2026-10-03); `pkp/pkp-lib#6654` (closed, fixed) removed the same dead "Cancel" from the forced "Change Password" page only
+- **Upstream** none found (2026-10-03); pkp/pkp-lib#6654 (closed, fixed) removed the same dead "Cancel" from the forced "Change Password" page only
 - **Tracked in** spec U03 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U03-user-profile.md#a12)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

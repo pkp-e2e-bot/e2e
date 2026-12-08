@@ -10,7 +10,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS, OMP, OPS (code; every new file's cancelled upload, not only a galley's)
 - **Introduced** `pkp/pkp-lib#10811` for `pkp/pkp-lib#10705` · [c76f5d47bf](https://github.com/pkp/pkp-lib/commit/c76f5d47bf3c9e254989a3a126050e1eb04e3bd6) · 2025-01-15 · Taslan A. Graham (taslangraham); on 3.4 its twin `pkp/pkp-lib#10812` ([6725503176](https://github.com/pkp/pkp-lib/commit/6725503176f6b04ef0faf56e2dc7fe84d25b476f)); on 3.3 `pkp/pkp-lib#10836` for `pkp/pkp-lib#10660` · [f8eee017de](https://github.com/pkp/pkp-lib/commit/f8eee017dee65a4ad3af80f9a6ad1771644ee0bb) · 2025-02-28 · Taslan A. Graham (taslangraham)
-- **Upstream** `pkp/pkp-lib#13825` (open), this report's origin, which describes the 3.3 form of the fault; fix in PRs `pkp/pkp-lib#13829` (main), `pkp/pkp-lib#13828` (stable-3_5_0), `pkp/pkp-lib#13827` (stable-3_4_0) and `pkp/pkp-lib#13826` (stable-3_3_0), open, not yet merged. `pkp/pkp-lib#12942` (open) reports the same fault on OJS 3.3 as a reviewer's file listed after "Cancel" whose download fails
+- **Upstream** pkp/pkp-lib#13825 (open), this report's origin, which describes the 3.3 form of the fault; fix in PRs pkp/pkp-lib#13829 (main), pkp/pkp-lib#13828 (stable-3_5_0), pkp/pkp-lib#13827 (stable-3_4_0) and pkp/pkp-lib#13826 (stable-3_3_0), open, not yet merged. pkp/pkp-lib#12942 (open) reports the same fault on OJS 3.3 as a reviewer's file listed after "Cancel" whose download fails
 - **Tracked in** [`docs/tracking/pkp-lib-triage.md`](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13825`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** not traced; present since at least [16ca116f6f](https://github.com/pkp/ojs/commit/16ca116f6fec11654764bdfc1c973777c1544a0a) (2008-06-09)
-- **Upstream** `pkp/pkp-lib#9081` (open), covering more: it asks to align the date types of an issue's and a publication's Date Published, and names this loss of the time of day as one reason
+- **Upstream** pkp/pkp-lib#9081 (open), covering more: it asks to align the date types of an issue's and a publication's Date Published, and names this loss of the time of day as one reason
 - **Tracked in** spec U50 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a19)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

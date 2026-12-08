@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code; Escape only)
   - 3.3: OJS, OMP, OPS (code; Escape only)
 - **Introduced** for the click beside the window: `pkp/ui-library#668` (3.5) and `pkp/ui-library#671` (main) for `pkp/pkp-lib#11258` · [c5f8466652](https://github.com/pkp/ui-library/commit/c5f8466652b3de58c8310ae5ddf6073b2cd5c385) (2025-07-17) and [39ebe864f9](https://github.com/pkp/ui-library/commit/39ebe864f98f11b81e9baddfc50cd11032eed723) (2025-07-22) · Jarda Kotěšovec (jardakotesovec). For Escape: not traced; present since at least [3cdf1f20b7](https://github.com/pkp/pkp-lib/commit/3cdf1f20b7e2fe8ee4a48ce1b9ec5eb9b537d425) (2015-08-05)
-- **Upstream** `pkp/pkp-lib#10217` (open), a design issue asking that a click outside a window or Escape close it only when nothing was edited and ask otherwise; it does not name this fault
+- **Upstream** pkp/pkp-lib#10217 (open), a design issue asking that a click outside a window or Escape close it only when nothing was edited and ask otherwise; it does not name this fault
 - **Tracked in** spec U58 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U58-submission-intake-configuration.md#a15),
   spec U09 [A21](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a21)
 - **Checked** 2026-10-21; the custom block window 2026-11-16; each branch's tip (the commits in Evidence)

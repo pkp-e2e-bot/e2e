@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/ui-library#660` for `pkp/pkp-lib#11556` · [993573b439](https://github.com/pkp/ui-library/commit/993573b4395d23a629532676e3f60206e1631cf9) (3.5), forward-ported to main as [af709efd6d](https://github.com/pkp/ui-library/commit/af709efd6dbda7935b3089a36fc8bf369b6f69c1) · 2025-07-09 · Taslan A. Graham (taslangraham)
-- **Upstream** `pkp/pkp-lib#11556`, closed; its fix is the Introduced change, which mends only part of it
+- **Upstream** pkp/pkp-lib#11556, closed; its fix is the Introduced change, which mends only part of it
 - **Tracked in** spec U12 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U12-announcements.md#a3)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

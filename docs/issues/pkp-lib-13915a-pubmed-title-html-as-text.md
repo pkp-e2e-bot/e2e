@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: none (code; plain-text "Title" box)
 - **Introduced** `pkp/ojs#3731` for `pkp/pkp-lib#2564` · [f84e8ddd69](https://github.com/pkp/ojs/commit/f84e8ddd69bfd8fd70f3e2eeed57e2f4f7075ef6) · 2023-02-07 · Touhidur Rahman (touhidurabir)
-- **Upstream** `pkp/pkp-lib#13915` (open), this report's origin, which names this fault among other exports to check; no pull request names it. `pkp/pkp-lib#13807` (closed): the same double escaping in the Crossref export, fixed there only; its report listed this PubMed export as having it too
+- **Upstream** pkp/pkp-lib#13915 (open), this report's origin, which names this fault among other exports to check; no pull request names it. pkp/pkp-lib#13807 (closed): the same double escaping in the Crossref export, fixed there only; its report listed this PubMed export as having it too
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13915a`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

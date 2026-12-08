@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code; no DOI statuses)
 - **Introduced** `pkp/pkp-lib#11625` for `pkp/pkp-lib#10553` · [9070e1f3c4](https://github.com/pkp/pkp-lib/commit/9070e1f3c4c3855976e7e4c90ddf6fd0e3637133) · 2025-07-02 (merged 2025-09-16) · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#11853` (open), which is not a report of this fault. It asks whether earlier versions should be marked "Needs Sync" at all, and its author believes `main` marks them. Recommendation: raise this finding there and fix it with that decision, not ahead of it
+- **Upstream** pkp/pkp-lib#11853 (open), which is not a report of this fault. It asks whether earlier versions should be marked "Needs Sync" at all, and its author believes `main` marks them. Recommendation: raise this finding there and fix it with that decision, not ahead of it
 - **Tracked in** spec U45 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a17)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

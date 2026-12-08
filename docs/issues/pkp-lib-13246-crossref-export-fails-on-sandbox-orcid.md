@@ -10,7 +10,7 @@
   - 3.4: OJS, OPS (code)
   - 3.3: OJS, OPS (code)
 - **Introduced** not traced; present since at least [40a3480fe4](https://github.com/pkp/ojs/commit/40a3480fe4edd1f71e6e87bbd5f796524b21c228) (2014-09-04)
-- **Upstream** `pkp/pkp-lib#13246` (open), this report's origin; fix in PR `pkp/crossref-ojs#105` (open), not yet in main, covering OJS only
+- **Upstream** pkp/pkp-lib#13246 (open), this report's origin; fix in PR pkp/crossref-ojs#105 (open), not yet in main, covering OJS only
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13246`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

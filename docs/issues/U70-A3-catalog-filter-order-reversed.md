@@ -9,7 +9,7 @@
   - 3.4: OMP (code)
   - 3.3: none (code; 3.3 stores the direction as `1`, which the check matches until an upgrade to 3.5 or `main` rewrites it)
 - **Introduced** `pkp/omp#979` for `pkp/pkp-lib#5328` · [928796ee85](https://github.com/pkp/omp/commit/928796ee85006797b535312e07e7792f7c5ca740) · 2021-06-08 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#11743` (closed with a fix, `pkp/omp#2109` and `pkp/pkp-lib#11746`, covering the readers' catalog, series and category pages; the Catalog page's filters were left out)
+- **Upstream** pkp/pkp-lib#11743 (closed with a fix, pkp/omp#2109 and pkp/pkp-lib#11746, covering the readers' catalog, series and category pages; the Catalog page's filters were left out)
 - **Tracked in** spec U70 [A3](https://github.com/pkp/e2e/blob/main/docs/specs/U70-catalog-management.md#a3), together with [U70-A3-catalog-press-order-lost-after-filter.md](https://github.com/pkp/e2e/blob/main/docs/issues/U70-A3-catalog-press-order-lost-after-filter.md): both faults sit in OMP `CatalogListPanel::getConfig()` and can be fixed in one change, though each has its own cause and diff
 - **Checked** 2026-10-29, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

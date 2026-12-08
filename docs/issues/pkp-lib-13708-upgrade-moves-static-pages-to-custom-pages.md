@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/ojs#1790` and `pkp/omp#495` with `pkp/pkp-lib#3270`, for `pkp/pkp-lib#3056` · [86fc4de703](https://github.com/pkp/ojs/commit/86fc4de7036e732279811489b4d84df076c78ecc) (OJS), [5089759497](https://github.com/pkp/omp/commit/5089759497aad607d54aebe9805cd385097c3a79) (OMP), [f1fdf62f7d](https://github.com/pkp/pkp-lib/commit/f1fdf62f7d21d9a19aa55585c7026e206d5afa8c) (pkp-lib) · 2018-01 · Dimitris Efstathiou (defstat)
-- **Upstream** `pkp/pkp-lib#13708` (open), this report's origin; fix in PRs `pkp/ojs#6019`, `pkp/omp#2548` and `pkp/pkp-lib#13710` (main) and `pkp/ojs#6018`, `pkp/omp#2547` (3.5), not yet merged. `pkp/pkp-lib#5946` (closed without a fix) reported the same symptom after an upgrade from 3.1.2 to 3.2
+- **Upstream** pkp/pkp-lib#13708 (open), this report's origin; fix in PRs pkp/ojs#6019, pkp/omp#2548 and pkp/pkp-lib#13710 (main) and pkp/ojs#6018, pkp/omp#2547 (3.5), not yet merged. pkp/pkp-lib#5946 (closed without a fix) reported the same symptom after an upgrade from 3.1.2 to 3.2
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13708`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

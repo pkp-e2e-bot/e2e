@@ -9,7 +9,7 @@
   - 3.4: none (code; no invitation wizard)
   - 3.3: none (code; no invitation wizard)
 - **Introduced** `pkp/pkp-lib#10558` for `pkp/pkp-lib#9658` · [e8bdca4673](https://github.com/pkp/pkp-lib/commit/e8bdca46737fb77d39a7a041cec5f7526dd07835) · 2024-10-24 · Ipula Indeewara (ipula)
-- **Upstream** none found as an issue (2026-10-23); a reviewer of the open PR `pkp/pkp-lib#12518` (2026-04-06) noted the same missing check as an older bug, and the PR does not fix it
+- **Upstream** none found as an issue (2026-10-23); a reviewer of the open PR pkp/pkp-lib#12518 (2026-04-06) noted the same missing check as an older bug, and the PR does not fix it
 - **Tracked in** spec U06 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a17)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

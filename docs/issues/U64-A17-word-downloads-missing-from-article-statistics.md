@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code; "Other" alone: there "File Views" and "Total" count Word downloads)
 - **Introduced** `pkp/pkp-lib#8109` for `pkp/pkp-lib#6782` · [86acb07066](https://github.com/pkp/pkp-lib/commit/86acb0706615cf3217756418176987e8a599c4ac) · 2021-07-16 · Bozana Bokan (bozana)
-- **Upstream** `pkp/pkp-lib#13600` (open)
+- **Upstream** pkp/pkp-lib#13600 (open)
 - **Tracked in** spec U64 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U64-usage-statistics.md#a17)
 - **Checked** 2026-10-27, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

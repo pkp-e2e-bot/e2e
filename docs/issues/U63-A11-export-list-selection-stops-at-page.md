@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP (code; OPS 3.3 has no Native XML tool)
 - **Introduced** `pkp/ui-library#88` and `pkp/ojs#2746` for `pkp/pkp-lib#5865` · [d0ffc05ab4](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3), [8420969872](https://github.com/pkp/ojs/commit/842096987251d154cc6d3c0f7c3f010e091f8aef) · 2020-05-13 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#11716` (open), covering only "Select All" never turning into "Select None", reported on OMP 3.4
+- **Upstream** pkp/pkp-lib#11716 (open), covering only "Select All" never turning into "Select None", reported on OMP 3.4
 - **Tracked in** spec U63 [A11](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a11)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

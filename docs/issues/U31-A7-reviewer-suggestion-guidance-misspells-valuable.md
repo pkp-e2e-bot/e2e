@@ -9,7 +9,7 @@
   - 3.4: none (code; no reviewer suggestions)
   - 3.3: none (code; no reviewer suggestions)
 - **Introduced** `pkp/pkp-lib#10497` for `pkp/pkp-lib#4787` · [08d4cf9c89](https://github.com/pkp/pkp-lib/commit/08d4cf9c89dbf559f3a3becb5af86f13d48fb849) · 2025-02-26 · Touhidur Rahman (touhidurabir)
-- **Upstream** `pkp/pkp-lib#13420` (open, 3.6 milestone, no PR), which reports this misspelling and a missing "the" in the "Reviewer Suggestion at Submission" setting's description; the fix here covers both
+- **Upstream** pkp/pkp-lib#13420 (open, 3.6 milestone, no PR), which reports this misspelling and a missing "the" in the "Reviewer Suggestion at Submission" setting's description; the fix here covers both
 - **Tracked in** spec U31 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U31-reviewer-suggestions.md#a7)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: none (code; no reader comments)
   - 3.3: none (code; no reader comments)
 - **Introduced** PR `pkp/pkp-lib#12258` for `pkp/pkp-lib#12205` · [85afa0b822](https://github.com/pkp/pkp-lib/commit/85afa0b8226abb435aafb0fc5ff8c60eb19964f5) · 2026-01-30 · Taslan A. Graham (taslangraham)
-- **Upstream** none open (2026-10-04); `pkp/pkp-lib#12401` (closed) fixed the same symptom for a comment deleted on its own, not for one that goes with its submission or its writer's account
+- **Upstream** none open (2026-10-04); pkp/pkp-lib#12401 (closed) fixed the same symptom for a comment deleted on its own, not for one that goes with its submission or its writer's account
 - **Tracked in** spec U14 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U14-reader-comments-and-moderation.md#a10)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

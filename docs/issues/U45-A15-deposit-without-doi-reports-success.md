@@ -10,7 +10,7 @@
   - 3.4: OJS, OPS (code; as 3.5)
   - 3.3: none (code; no DOIs page, and the agencies' export pages list only works with a DOI)
 - **Introduced** [75f5c71339](https://github.com/pkp/pkp-lib/commit/75f5c713391f663bef74c309242ff38d40e10c74) (`pkp/pkp-lib#7014`, 2021-06-08, Erik Hanson, ewhanson) wrote the deposit endpoint's check, which has never asked for a DOI. PR `pkp/pkp-lib#12098` for issue `pkp/pkp-lib#11590` ([c01b8adb80](https://github.com/pkp/pkp-lib/commit/c01b8adb807f6dbafbb92cee025e398afa5d2dfd), 2025-12-02, Bozana Bokan, bozana) made the deposit job refuse a work without a DOI, which is why `main` fails in the job where 3.5 and 3.4 send the record
-- **Upstream** none found (2026-10-12). `pkp/pkp-lib#13252` (open) asks whether peer-review DOIs can be deposited without article DOIs and names the same refusal in the deposit job, for that setup only
+- **Upstream** none found (2026-10-12). pkp/pkp-lib#13252 (open) asks whether peer-review DOIs can be deposited without article DOIs and names the same refusal in the deposit job, for that setup only
 - **Tracked in** spec U45 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U45-dois.md#a15)
 - **Checked** 2026-10-12, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

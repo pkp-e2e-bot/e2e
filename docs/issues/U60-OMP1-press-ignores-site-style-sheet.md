@@ -9,7 +9,7 @@
   - 3.4: OMP (code)
   - 3.3: OMP (code)
 - **Introduced** `pkp/omp#614` for `pkp/pkp-lib#3594` · [88d8a48125](https://github.com/pkp/omp/commit/88d8a481256c2b8904647bba4694ad665614f087) · 2018-12-21 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#12753` (open), which reports this fault and a second one: the press's own style sheet linked twice
+- **Upstream** pkp/pkp-lib#12753 (open), which reports this fault and a second one: the press's own style sheet linked twice
 - **Tracked in** spec U60 [OMP1](https://github.com/pkp/e2e/blob/main/docs/specs/U60-site-settings.md#omp1)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

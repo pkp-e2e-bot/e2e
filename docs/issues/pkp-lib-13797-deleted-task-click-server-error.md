@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#115` for PKP bug 8814 · [beeb5bb6a1](https://github.com/pkp/pkp-lib/commit/beeb5bb6a13ffd07d3b6e6587e8a7b8548a2c8b8) · 2014-06-23 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#13797` (open), this report's origin; fix in PRs `pkp/pkp-lib#13801` (`main`), `pkp/pkp-lib#13800` (`stable-3_5_0`), `pkp/pkp-lib#13799` (`stable-3_4_0`) and `pkp/pkp-lib#13798` (`stable-3_3_0`), all open, none merged
+- **Upstream** pkp/pkp-lib#13797 (open), this report's origin; fix in PRs pkp/pkp-lib#13801 (`main`), pkp/pkp-lib#13800 (`stable-3_5_0`), pkp/pkp-lib#13799 (`stable-3_4_0`) and pkp/pkp-lib#13798 (`stable-3_3_0`), all open, none merged
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13797`
 - **Checked** 2026-12-08, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

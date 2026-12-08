@@ -9,7 +9,7 @@
   - 3.4: none (code; no Summary of Changes field)
   - 3.3: none (code; no Summary of Changes field)
 - **Introduced** `pkp/pkp-lib#12622` for `pkp/pkp-lib#12584` · [de26641811](https://github.com/pkp/pkp-lib/commit/de2664181146787103afbf094a8d6c8105bbe7b6) · 2026-05-28 · Blesilda Biazon (blesildaramirez), with the app sides in [ojs eb14c0b9d3](https://github.com/pkp/ojs/commit/eb14c0b9d3ee07e512423fd87708544ff3e9e752), [omp 187598aa5](https://github.com/pkp/omp/commit/187598aa5b2e15bb0b6a8f2adf1570cc90ec268e) and [ops 84c0e0c06b](https://github.com/pkp/ops/commit/84c0e0c06b5f2e4417871367185bb041c0437d39)
-- **Upstream** `pkp/pkp-lib#12624` (open, the amendment notice's umbrella issue): of its to-do items only "Consider exact placement of Amendment notice for OPS/OMP" concerns the reader page, still open, and none names OJS
+- **Upstream** pkp/pkp-lib#12624 (open, the amendment notice's umbrella issue): of its to-do items only "Consider exact placement of Amendment notice for OPS/OMP" concerns the reader page, still open, and none names OJS
 - **Tracked in** spec U49 [A5](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a5)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

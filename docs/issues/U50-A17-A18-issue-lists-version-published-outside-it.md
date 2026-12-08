@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code)
 - **Introduced** `pkp/ojs#2457` for `pkp/pkp-lib#2072` · [88aba9a0cb](https://github.com/pkp/ojs/commit/88aba9a0cb9a46881fdb0c2b46c3f311d98be7d5) · 2019-06-26 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#10015` (open), covering the "Items" count and the article showing in two issues when a newer version is assigned to another issue. This report adds the "Don't Assign To An Issue" path, "Remove" taking the issue's version offline, the root cause and a tried fix.
+- **Upstream** pkp/pkp-lib#10015 (open), covering the "Items" count and the article showing in two issues when a newer version is assigned to another issue. This report adds the "Don't Assign To An Issue" path, "Remove" taking the issue's version offline, the root cause and a tried fix.
 - **Tracked in** spec U50 [A17](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a17), [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a18)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: none (code; the first version is taken by list order, not by date)
 - **Introduced** `pkp/ojs#3131`, `pkp/omp#979`, `pkp/ops#158` for `pkp/pkp-lib#5328` · [9fcf842157](https://github.com/pkp/ojs/commit/9fcf84215758ec5d22128d2cb40574bb3a4b4378) · 2021-05-04 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#13245` (open) reports this fault on OJS's article page and names this cause; it also asks about versions published out of order. Its fix, PR `pkp/ojs#5929` (open, not yet in main), changes the OJS handler on `stable-3_5_0` alone and has no fallback when no version is published. This report adds OMP, OPS and `main` (where OJS's Eidos theme also reads the wrong date), the saved-date behaviour, and a fix for all three apps with that fallback
+- **Upstream** pkp/pkp-lib#13245 (open) reports this fault on OJS's article page and names this cause; it also asks about versions published out of order. Its fix, PR pkp/ojs#5929 (open, not yet in main), changes the OJS handler on `stable-3_5_0` alone and has no fallback when no version is published. This report adds OMP, OPS and `main` (where OJS's Eidos theme also reads the wrong date), the saved-date behaviour, and a fix for all three apps with that fallback
 - **Tracked in** spec U49 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a6)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

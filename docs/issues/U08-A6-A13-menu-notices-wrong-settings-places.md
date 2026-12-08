@@ -9,7 +9,7 @@
   - 3.4: OJS (the two notices only), OMP, OPS (code)
   - 3.3: OJS (the two notices only), OMP, OPS (code)
 - **Introduced** no single change: the texts went wrong in several (traced in Evidence); present since at least [7f8282b139](https://github.com/pkp/pkp-lib/commit/7f8282b139f3501222a493ea577022fdb70e83d5) (2017-09-28)
-- **Upstream** `pkp/pkp-lib#11346` (open, an enhancement to when the "Privacy Statement" item shows, which notes in passing that its notice names the wrong place); `pkp/pkp-lib#2949` (closed without a fix, asking that pkp-lib texts stop naming a journal, with the "About" notice as its example)
+- **Upstream** pkp/pkp-lib#11346 (open, an enhancement to when the "Privacy Statement" item shows, which notes in passing that its notice names the wrong place); pkp/pkp-lib#2949 (closed without a fix, asking that pkp-lib texts stop naming a journal, with the "About" notice as its example)
 - **Tracked in** spec U08 [A6](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a6), [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U08-navigation-menus-and-site-chrome.md#a13)
 - **Checked** 2026-10-03, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

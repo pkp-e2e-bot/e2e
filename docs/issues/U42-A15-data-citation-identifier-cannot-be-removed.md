@@ -9,7 +9,7 @@
   - 3.4: none (code; no Data Citations table)
   - 3.3: none (code; no Data Citations table)
 - **Introduced** the type list without an empty entry: `pkp/pkp-lib#12079` for `pkp/pkp-lib#6278` · [bd6bebd1fa](https://github.com/pkp/pkp-lib/commit/bd6bebd1faa00435910c67ee46fb1d7eb7298f00) · 2026-02-13 · Antti-Jussi Nygård (ajnyga); the rule that refuses a cleared identifier: `pkp/pkp-lib#12455` for `pkp/pkp-lib#12354` · [6be6b501c1](https://github.com/pkp/pkp-lib/commit/6be6b501c1817cec29efdd1e4aa072f3e4340ae2) · 2026-04-01 · the same author; the save that keeps a cleared field: `pkp/pkp-lib#10542` for `pkp/pkp-lib#10292` · [88ab86bb99](https://github.com/pkp/pkp-lib/commit/88ab86bb9930b4f3872dcb8f0d523b5d75c50c96) · 2024-11-12 · Vitalii Bezsheiko (Vitaliy-1)
-- **Upstream** `pkp/pkp-lib#12658` (closed): the same fault, a cleared setting kept on save, fixed in the shared code for settings stored per language only; a field with one value, like these, is still kept
+- **Upstream** pkp/pkp-lib#12658 (closed): the same fault, a cleared setting kept on save, fixed in the shared code for settings stored per language only; a field with one value, like these, is still kept
 - **Tracked in** spec U42 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U42-citations-and-references.md#a15)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

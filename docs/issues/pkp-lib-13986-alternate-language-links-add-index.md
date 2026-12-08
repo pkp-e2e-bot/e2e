@@ -9,7 +9,7 @@
   - 3.4: none (code; no alternate language links)
   - 3.3: none (code; no alternate language links)
 - **Introduced** `pkp/pkp-lib#9628` for `pkp/pkp-lib#699` · [101a0978d3](https://github.com/pkp/pkp-lib/commit/101a0978d3ccef52855916017d95bbaf75eef018) · 2024-04-25 · jyhein (jyhein)
-- **Upstream** `pkp/pkp-lib#13986` (open), this report's origin; fix in PRs `pkp/pkp-lib#13989` (main) and `pkp/pkp-lib#13988` (stable-3_5_0), both open, not yet merged
+- **Upstream** pkp/pkp-lib#13986 (open), this report's origin; fix in PRs pkp/pkp-lib#13989 (main) and pkp/pkp-lib#13988 (stable-3_5_0), both open, not yet merged
 - **Tracked in** [`docs/tracking/pkp-lib-triage.md`](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#13986`
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

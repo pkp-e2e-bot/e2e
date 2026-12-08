@@ -10,7 +10,7 @@
   - 3.4: OJS, OPS (code; the tab reads "The import completed successfully." and lists the errors, with no server error)
   - 3.3: none (code; an import that records an error deletes what it added)
 - **Introduced** `pkp/pkp-lib#7918` for `pkp/pkp-lib#5960` · [c27d476af7](https://github.com/pkp/pkp-lib/commit/c27d476af76d7faf2fb8c5b9947fce5a14d166f6) · 2022-05-10 · Dimitris Efstathiou (defstat)
-- **Upstream** `pkp/pkp-lib#5960` (closed with a fix that reports the missing publication but still keeps the submission)
+- **Upstream** pkp/pkp-lib#5960 (closed with a fix that reports the missing publication but still keeps the submission)
 - **Tracked in** spec U63 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a9)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

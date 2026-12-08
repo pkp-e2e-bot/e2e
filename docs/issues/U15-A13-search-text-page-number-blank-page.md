@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code; on PHP 8)
 - **Introduced** not traced; present since at least [99344aa68b](https://github.com/pkp/pkp-lib/commit/99344aa68bdc107ccb463f0397f70b0b04687d36) (2008-10-16)
-- **Upstream** `pkp/pkp-lib#13982` (fix in PR `pkp/pkp-lib#13984`, not yet in main; PR `pkp/pkp-lib#13983` for 3.5)
+- **Upstream** pkp/pkp-lib#13982 (fix in PR pkp/pkp-lib#13984, not yet in main; PR pkp/pkp-lib#13983 for 3.5)
 - **Tracked in** spec U15 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U15-search.md#a13)
 - **Checked** 2026-12-07, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

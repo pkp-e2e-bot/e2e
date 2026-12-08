@@ -9,7 +9,7 @@
   - 3.4: none (code; no invitation wizard)
   - 3.3: none (code; no invitation wizard)
 - **Introduced** `pkp/pkp-lib#12462` for `pkp/pkp-lib#11803` · [cff680634e](https://github.com/pkp/pkp-lib/commit/cff680634ef0c36c567b30cef00f1fb3de8ee12b) · merged 2026-03-19 · Dimitris Efstathiou (defstat); on 3.5 by `pkp/pkp-lib#12431` ([58d31da09d](https://github.com/pkp/pkp-lib/commit/58d31da09d0021e3bef73287591c4b85c1e23e94)), first released in 3.5.0-4
-- **Upstream** `pkp/pkp-lib#13049` (open; fix in PR `pkp/pkp-lib#13230`, not yet in main: merging it is the whole fix for `main`, and 3.5 needs the same one-line change)
+- **Upstream** pkp/pkp-lib#13049 (open; fix in PR pkp/pkp-lib#13230, not yet in main: merging it is the whole fix for `main`, and 3.5 needs the same one-line change)
 - **Tracked in** spec U06 [A14](https://github.com/pkp/e2e/blob/main/docs/specs/U06-user-invitations.md#a14)
 - **Checked** 2026-10-23, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

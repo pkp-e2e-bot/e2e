@@ -9,7 +9,7 @@
   - 3.4: none (code; no Done stage)
   - 3.3: none (code; no Done stage)
 - **Introduced** `pkp/pkp-lib#13312` with `pkp/ojs#5816`, `pkp/omp#2459` and `pkp/ops#1398`, for `pkp/pkp-lib#13109` · [65901c4f7a](https://github.com/pkp/pkp-lib/commit/65901c4f7ab46daeeb4767571245177722e35bec), [0dbb274a45](https://github.com/pkp/ojs/commit/0dbb274a45da3ca3f1b90a8220cb465aef7f623d) · 2026-09-10 · Vitaliy Bezsheiko (Vitaliy-1)
-- **Upstream** none found (2026-11-13); `pkp/pkp-lib#13109` (closed) gave the roles the Done stage this save takes away
+- **Upstream** none found (2026-11-13); pkp/pkp-lib#13109 (closed) gave the roles the Done stage this save takes away
 - **Tracked in** spec U54 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U54-roles-configuration.md#a15)
 - **Checked** 2026-11-13, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

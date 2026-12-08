@@ -9,7 +9,7 @@
   - 3.4: OJS, OPS (code)
   - 3.3: OJS, OPS (code)
 - **Introduced** `pkp/pkp-lib#2279` for `pkp/pkp-lib#2265` · [ff7f606182](https://github.com/pkp/pkp-lib/commit/ff7f606182d746eaee090924fb278b35ef538e5e) · 2017-02-09 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#1346` (closed without a fix). In 2016 OMP showed the same raw key, because its admin plugins page did not load the OMP locale file that holds the key. OJS and OPS have never had the key.
+- **Upstream** pkp/pkp-lib#1346 (closed without a fix). In 2016 OMP showed the same raw key, because its admin plugins page did not load the OMP locale file that holds the key. OJS and OPS have never had the key.
 - **Tracked in** spec U62 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

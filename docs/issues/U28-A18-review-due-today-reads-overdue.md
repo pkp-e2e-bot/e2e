@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP (code)
   - 3.3: OJS, OMP (code)
 - **Introduced** `pkp/pkp-lib#3995` for `pkp/pkp-lib#3894` · [7e2115fe48](https://github.com/pkp/pkp-lib/commit/7e2115fe485d6ed5d533e29bae4fe2597246646e) · 2018-08-16 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#3500` (closed; its fix, `pkp/pkp-lib#3524`, gave reviewers the whole due date, and the Introduced change took that back for the review date four months later)
+- **Upstream** pkp/pkp-lib#3500 (closed; its fix, pkp/pkp-lib#3524, gave reviewers the whole due date, and the Introduced change took that back for the review date four months later)
 - **Tracked in** spec U28 [A18](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a18)
 - **Checked** 2026-10-15, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

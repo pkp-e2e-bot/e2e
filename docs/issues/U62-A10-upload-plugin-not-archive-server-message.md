@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: none (code; the refusal reads "Files of this type can not be uploaded.")
 - **Introduced** `pkp/pkp-lib#7075` for `pkp/pkp-lib#6092` and `pkp/pkp-lib#6077` · [b0bf4d766f](https://github.com/pkp/pkp-lib/commit/b0bf4d766f66cf24516d4bdd635d2b7a52872dfa) · 2021-05-21 · Alec Smecher (asmecher)
-- **Upstream** `pkp/pkp-lib#4243` (closed), the same request for the code before `pkp/pkp-lib#7075` replaced it
+- **Upstream** pkp/pkp-lib#4243 (closed), the same request for the code before pkp/pkp-lib#7075 replaced it
 - **Tracked in** spec U62 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a10)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

@@ -10,7 +10,7 @@
   - 3.4: none (code; discussions record no creator)
   - 3.3: none (code; discussions record no creator)
 - **Introduced** PR `pkp/pkp-lib#11587` for `pkp/pkp-lib#10406` · [134f6f077b](https://github.com/pkp/pkp-lib/commit/134f6f077b893e139675ed3fedc2cb4645df4c3a) · 2025-04-01 (merged 2025-08-05) · Vitalii Bezsheiko (Vitaliy-1)
-- **Upstream** none found (2026-10-02); `pkp/pkp-lib#4073` (closed 2023) listed discussion participants among the records a merge leaves behind, and its fix covered other tables
+- **Upstream** none found (2026-10-02); pkp/pkp-lib#4073 (closed 2023) listed discussion participants among the records a merge leaves behind, and its fix covered other tables
 - **Tracked in** spec U53 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U53-users-management.md#a15)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

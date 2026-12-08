@@ -9,7 +9,7 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10472` for `pkp/pkp-lib#10459` · [7e3a26ea83](https://github.com/pkp/pkp-lib/commit/7e3a26ea83db5428a8747b7dba574259e749cf98) · 2024-09-26 · Dimitris Efstathiou (defstat)
-- **Upstream** `pkp/pkp-lib#11154` (open; fix in PR `pkp/pkp-lib#13259`, open against `stable-3_5_0`, not yet in main)
+- **Upstream** pkp/pkp-lib#11154 (open; fix in PR pkp/pkp-lib#13259, open against `stable-3_5_0`, not yet in main)
 - **Tracked in** spec U28 [A9](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a9)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5

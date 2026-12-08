@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code; a "Forms" tick against a "Submissions" or "Metadata" tick)
   - 3.3: OJS, OMP, OPS (code; the same)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · 2019-01-09 · Nate Wright (NateWr)
-- **Upstream** `pkp/pkp-lib#13756` (closed 2026-11-23 with a change to PKP's test setup only; pkp-lib's code is unchanged), the same race met by PKP's own Cypress data build
+- **Upstream** pkp/pkp-lib#13756 (closed 2026-11-23 with a change to PKP's test setup only; pkp-lib's code is unchanged), the same race met by PKP's own Cypress data build
 - **Tracked in** spec U57 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U57-languages-and-locales.md#a16)
 - **Checked** 2026-12-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
