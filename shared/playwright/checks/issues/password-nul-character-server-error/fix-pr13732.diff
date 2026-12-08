@@ -1,0 +1,12 @@
+--- a/lib/pkp/classes/security/Validation.php
++++ b/lib/pkp/classes/security/Validation.php
+@@ -270,6 +270,9 @@
+             }
+         } else {
+             // Use cost 12 to match Laravel's BcryptHasher default, see pkp/pkp-lib#11933
++            if (is_string($password) && strpos($password, "\0") !== false) {
++                $password = str_replace("\0", '', $password);
++            }
+             return password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+         }
+     }

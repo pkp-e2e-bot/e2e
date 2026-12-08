@@ -1,0 +1,44 @@
+--- a/lib/pkp/classes/core/PKPUserProvider.php
++++ b/lib/pkp/classes/core/PKPUserProvider.php
+@@ -147,7 +147,7 @@
+             return false;
+         }
+ 
+-        return $this->hasher->check($plain, $user->getAuthPassword());
++        return $this->hasher->check(Validation::withoutNulBytes($plain), $user->getAuthPassword());
+     }
+ 
+     /**
+--- a/lib/pkp/classes/security/Validation.php
++++ b/lib/pkp/classes/security/Validation.php
+@@ -99,7 +99,20 @@
+             }
+         }
+ 
+-        return password_verify($password, $hash);
++        return password_verify(self::withoutNulBytes((string) $password), $hash);
++    }
++
++    /**
++     * Drop the NUL bytes of a plaintext password before it meets bcrypt.
++     *
++     * PHP 8's password_hash() throws a ValueError on a NUL byte, and
++     * password_verify() reads a password only up to the first one, so the
++     * hash and every check of it must see the same string. No key types a
++     * NUL; one arrives in a pasted text or a caller's raw bytes.
++     */
++    public static function withoutNulBytes(string $password): string
++    {
++        return str_replace("\0", '', $password);
+     }
+ 
+     /**
+@@ -270,7 +283,7 @@
+             }
+         } else {
+             // Use cost 12 to match Laravel's BcryptHasher default, see pkp/pkp-lib#11933
+-            return password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
++            return password_hash(self::withoutNulBytes((string) $password), PASSWORD_BCRYPT, ['cost' => 12]);
+         }
+     }
+ 
