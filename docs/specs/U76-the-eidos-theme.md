@@ -406,17 +406,37 @@ Name" carries "* Required"; what each accepts and refuses is
       browser shows an empty page. Loading it again shows the article
       ⚠ [A76](#a76). <sup>k</sup>
 29. **"Download" and "Cite".** With a single galley and nothing else to
-    download, "Download" opens that galley; with more (several galleys,
-    a "JATS XML" file, supplementary galleys) it opens a list of them by
-    label. A galley the reader may not open shows a padlock beside
-    "Download" and nothing else, where the Default Theme shows "Requires
+    download, "Download" opens that galley. With anything more (several
+    galleys, a "JATS XML" file, supplementary galleys), or a "JATS XML"
+    file alone, it opens a list of them by label. An article with
+    nothing to download shows no "Download". A galley the reader may not
+    open carries a padlock in place of its file icon (beside "Download"
+    when it is the one galley, beside its label in the list otherwise)
+    and nothing else, where the Default Theme shows "Requires
     Subscription or Fee" with the galley's label and price ⚠ [A24](#a24).
-    "Cite"
-    opens a "How to Cite" window with the citation in the journal's
-    chosen style, a "Selected format" list of the other styles (ABNT to
-    Vancouver) that rewrites the citation in place, and "Copy to
-    clipboard", which copies the citation and reads "Copied". "Cite"
-    shows only while the citation plugin offers a citation. <sup>k</sup>
+    "Cite" shows only while the "Citation Style Language" plugin is on
+    (Settings bullet 26). <sup>k</sup>
+    - 29a. **"How to Cite".** "Cite" opens a "How to Cite" window with
+      the citation in the journal's "Primary Citation Format" (APA until
+      one is chosen), whether or not that format is ticked under
+      "Additional Citation Formats" (both in the plugin's "Settings"
+      window, Settings bullet 26). The citation's address is not
+      wrapped: a long one runs past the window's right edge
+      ⚠ [A84](#a84). The window offers no citation download
+      ⚠ [A82](#a82). Escape leaves it open; only its "Close" (×) closes
+      it ⚠ [A83](#a83). <sup>k</sup>
+    - 29b. **"Selected format".** The window's list holds the formats
+      ticked under "Additional Citation Formats" (all eleven, "ABNT" to
+      "Vancouver", on a new journal), the citation's own format shown as
+      chosen; with any of them unticked the list opens showing no format
+      ⚠ [A80](#a80). Choosing one rewrites the citation in place. Closed
+      and opened again on the same page, the window keeps the format
+      last chosen and its citation. <sup>k</sup>
+    - 29c. **"Copy to clipboard".** It copies the citation and shows
+      "Copied" beside the button, gone again within three seconds; the
+      button's own text stays. A numbered format's copy, such as
+      "Vancouver"'s, carries a number the window does not show
+      ⚠ [A81](#a81). <sup>k</sup>
 30. **"Share".** "Share" opens a list of the boxes ticked under "Social
     Share Options", in their order: each service opens its own sharing
     page in a new tab with the article's title and address, "Email" opens
@@ -838,8 +858,8 @@ of other screens that change its pages.
     "Setup" › "Announcements"; off, empty). On with a number: Rule 21.
     *Announcements* owns them. <sup>v</sup>
 22. **"Publishing Mode"** (Settings › Distribution › "Access"; open
-    access). Subscriptions: a locked galley shows a padlock beside
-    "Download", Rule 29.
+    access). Subscriptions: a locked galley shows a padlock in place of
+    its file icon, Rule 29.
     *Subscriptions & open access control* owns it. <sup>v</sup>
 23. **The spam check** (the installation's configuration file; off on a
     stock install). On, it guards registration, Login and "Reset
@@ -851,6 +871,15 @@ of other screens that change its pages.
     › "Site Setup" › "Information"; empty). Written: site-level
     registration on Eidos, Rule 56a. *Site settings* owns it.
     <sup>v</sup>
+26. **"Citation Style Language"** (Settings › Website › "Plugins"; off
+    on a new journal) and its "Settings" window's "Primary Citation
+    Format" (none chosen, the citation in APA) and "Additional Citation
+    Formats" (all eleven ticked). On: "Cite", Rule 29. Another primary
+    format: the citation "Cite" opens on, Rule 29a. Fewer additional
+    formats: a shorter "Selected format" list that opens showing no
+    format, Rule 29b [A80](#a80).
+    [Article landing page & reading](U13-article-landing-page-and-reading.md)
+    owns the plugin's window. <sup>k</sup>
 
 ## Cross-feature interactions
 
@@ -1161,7 +1190,8 @@ account. The footnote holds the accounts, passwords and tooling recipe.
      [A23](#a23).
    - **"Cite"**: "Cite" opens "How to Cite" with the citation; choosing
      "Vancouver" in "Selected format" rewrites it in place, and "Copy to
-     clipboard" reads "Copied" (Rule 29).
+     clipboard" shows "Copied" beside it (Rule 29); what the copy holds
+     is not read [A81](#a81).
    - **"Share"**: "Share" lists "Email", "LinkedIn", "WhatsApp",
      "Facebook", "Reddit", "X / Twitter", "Telegram" and "Copy to
      clipboard", in that order; "Copy to clipboard" reads "Copied" (Rule
@@ -1505,6 +1535,14 @@ account. The footnote holds the accounts, passwords and tooling recipe.
 
 Left out of the scenarios above, by reason:
 
+- **Planned**:
+  - "Download" with a "JATS XML" file alone, a list of that one file,
+    and on an article with nothing to download, absent (Rule 29)
+    [incidental 2026-12-08]
+  - "How to Cite" closed and opened again on the same page, still on
+    the format last chosen (Rule 29b) [incidental 2026-12-08]
+  - an article's page with the "Citation Style Language" plugin off,
+    without "Cite" (Settings bullet 26; Rule 29) [incidental 2026-12-08]
 - **Rarely met**:
   - menus placed in the "homepage" and "policy" areas, shown in the
     "About the Journal with Homepage Menu" block and the footer
@@ -1525,6 +1563,8 @@ Left out of the scenarios above, by reason:
     11)
   - "Recent Issues" with every issue in its row, where no arrow shows:
     the row scenario 2 reads, less its "Next slide" (Rule 20)
+  - another "Primary Citation Format", which changes only the citation
+    "How to Cite" opens on (Settings bullet 26; Rule 29a)
 - **Register carries it**:
   - A1 (the block lists before Eidos's first save and after a return to
     the Default Theme; Rules 3, 4; scenario 1 passes both)
@@ -1571,6 +1611,13 @@ Left out of the scenarios above, by reason:
   - A78 (the drop-downs standing open while a page loads; Rule 9a)
   - A79 (the "Comments" panel before its comments arrive; Rule 37a;
     scenario 6 passes it)
+  - A80 (a journal with any of "Additional Citation Formats" unticked;
+    Settings bullet 26; Rule 29b)
+  - A81 (a numbered format's copy pasted; Rule 29c; scenario 4 copies a
+    "Vancouver" citation without reading the copy)
+  - A82 (a citation download under Eidos; Rule 29a)
+  - A83 (Escape pressed in "How to Cite"; Rule 29a)
+  - A84 (a long address in "How to Cite"; Rule 29a)
 - **No seed**:
   - "Publicly Show Reviewer Comments" on, with public reviews, open and
     anonymous, on the "Peer Review" tab: a review confirmed with "Mark
@@ -1650,6 +1697,11 @@ an entry notes otherwise; the team settles them on spec review.
 | [A76](#a76) | An article's page opened during any journal's "Theme" save comes back empty | 🐞 | user-visible · crash: server | — |
 | [A78](#a78) | The header's drop-downs stand open while a page loads | 🐞 | minor | — |
 | [A79](#a79) | "Comments 2" opens on "There are no comments on this publication yet." until the comments arrive | 🐞 | minor | — |
+| [A80](#a80) | With any citation format unticked, "How to Cite"'s "Selected format" opens showing no format | 🐞 | minor | — |
+| [A81](#a81) | A copied "Vancouver" citation starts with a "1." the window does not show | 🐞 | minor | — |
+| [A82](#a82) | "How to Cite" offers no RIS or BibTeX download | 🐞 | user-visible | — |
+| [A83](#a83) | Escape does not close "How to Cite" | 🐞 | minor | — |
+| [A84](#a84) | A long article address runs past the "How to Cite" window's edge | 🐞 | minor | — |
 | [A2](#a2) | The homepage image shows in the header of every page | ❓ | minor | — |
 | [A6](#a6) | Crossref's "Cited by" and other plugin additions to the Default Theme's pages do not show | ❓ | user-visible | — |
 | [A7](#a7) | The "Sidebar" blocks stand in the footer of every page | ❓ | minor | — |
@@ -1884,10 +1936,12 @@ Since: 2026-12-01 (new) · Basis: probe. <sup>f-a23</sup>
 
 <a id="a24"></a>
 **A24 — A locked galley shows neither its price nor that it needs a subscription or fee** · 🐞 · minor.
-On a journal that sells articles, a galley the reader may not open shows
-a padlock beside "Download" and nothing else: no price and, on screen or
-for a screen reader, no "Requires Subscription or Fee", where the
-Default Theme shows "Requires Subscription or Fee PDF (CAD 5)".
+On a journal that sells articles, a galley the reader may not open
+carries a padlock in place of its file icon (beside "Download" when it
+is the one galley, beside its label in the "Download" list otherwise)
+and nothing else: no price and, on screen or for a screen reader, no
+"Requires Subscription or Fee", where the Default Theme shows "Requires
+Subscription or Fee PDF (CAD 5)".
 Since: 2026-12-01 (new) · Basis: probe. <sup>f-a24</sup>
 
 <a id="a25"></a>
@@ -2368,6 +2422,48 @@ replace the message and the link shows once. On a slow connection the
 visitor is told there is nothing to read where there is.
 Since: 2026-12-01 (new) · Basis: test run. <sup>f-a79</sup>
 
+<a id="a80"></a>
+**A80 — With any citation format unticked, "How to Cite"'s "Selected format" opens showing no format** · 🐞 · minor.
+On a journal that unticks any of "Additional Citation Formats", the
+"How to Cite" window's "Selected format" list holds the ticked formats
+but opens showing none of them, though the citation is in one of them;
+with all eleven ticked it opens on the citation's format. Choosing one
+still rewrites the citation and shows it. The reader cannot tell which format
+the citation is in.
+Since: 2026-12-01 (new) · Basis: probe. <sup>f-a80</sup>
+
+<a id="a81"></a>
+**A81 — A copied "Vancouver" citation starts with a "1." the window does not show** · 🐞 · minor.
+"Copy to clipboard" on a "Vancouver" citation pastes as plain text
+"1.Author A. …": the list number, which the window does not show,
+glued to the citation's first word, where the reader expects the text
+the window shows. The pasted citation needs editing.
+Since: 2026-12-01 (new) · Basis: probe. <sup>f-a81</sup>
+
+<a id="a82"></a>
+**A82 — "How to Cite" offers no RIS or BibTeX download** · 🐞 · user-visible.
+The citation plugin's "Downloadable Formats" ("Endnote/Zotero/Mendeley
+(RIS)" and "BibTeX", both ticked on a new journal) are offered by the
+Default Theme's "More Citation Formats"; under Eidos the "How to Cite"
+window has no "Download Citation" and no page offers them. A reader
+cannot download the citation for a reference manager.
+Since: 2026-12-01 (new) · Basis: probe. <sup>f-a82</sup>
+
+<a id="a83"></a>
+**A83 — Escape does not close "How to Cite"** · 🐞 · minor.
+With the focus in the "How to Cite" window, Escape leaves it open,
+where a reader expects Escape to close a window; only its "Close" (×)
+closes it.
+Since: 2026-12-01 (new) · Basis: probe. <sup>f-a83</sup>
+
+<a id="a84"></a>
+**A84 — A long article address runs past the "How to Cite" window's edge** · 🐞 · minor.
+The citation's address is not wrapped: in a window 1280 px wide, on a
+journal whose path is 20 characters long, the address runs past the
+window's right edge onto the page behind, where the reader expects it
+to wrap inside the window.
+Since: 2026-12-01 (new) · Basis: probe. <sup>f-a84</sup>
+
 ---
 
 <a id="footnotes"></a>
@@ -2649,8 +2745,10 @@ slide" pressed moving the row.
 **j — issues.** OJS `IssueHandler` with Eidos
 `frontend/pages/issue.blade` (`current.noCurrentIssue`,
 `current.noCurrentIssueDesc`) and `components/issue-toc.blade` (cover,
-identification, `$issueGalleys`, a loop over `$pubIdPlugins`, which the
-handler no longer assigns, so no DOI line; `submissions.published`;
+identification, `$issueGalleys`, a loop over `$pubIdPlugins`, which
+holds no DOI since DOIs left the pub-id plugins in 3.4, so no DOI line;
+`IssueHandler::view()` and `current()` assign `pubIdPlugins`,
+`IndexHandler` does not; `submissions.published`;
 description in a `reveal` with `common.readMore`);
 `components/article-summary.blade` (title, `getAuthorString(true)`
 whatever the section's `hideAuthor`, no pages);
@@ -2671,16 +2769,18 @@ pages, the search results with "Download" under every "Issue Table of
 Contents" choice; "No Current Issue" on a journal with none; the
 archive's 27 issues on two pages of 25; each "Issue Archives" and "Issue
 Table of Contents" choice as Rules 26–27 give them, one galley's
-"Download" opening the viewer and two galleys' opening a list. Every page
-with an issue's contents logs "Undefined variable $pubIdPlugins" and
-"foreach() argument must be of type array|object, null given", and every
-galley link "Undefined variable $labelledBy", the page answering 200
-with nothing wrong on screen (same runs). The full-issue button's text
+"Download" opening the viewer and two galleys' opening a list. Every
+galley link logs "Undefined variable $labelledBy", the page answering
+200 with nothing wrong on screen (same runs). The full-issue button's text
 is `getGalleyLabel()`, its `aria-label` `submission.representationOfTitle`
 with the issue's identification. Test run 2026-12-03 (Rule 22; scenario
 4), confirmed on a second run: the full-issue galley labelled "PDF"
 showing as the button "PDF", named "PDF of Vol. 1 No. 2 (2025)" for a
-screen reader, no "Full Issue PDF" on the page.
+screen reader, no "Full Issue PDF" on the page. Live-probed
+2026-12-08 (two runs): the home page's issue block logs "Undefined
+variable $pubIdPlugins" and "foreach() argument must be of type
+array|object, null given"; the issue page (seven articles, no galley
+links) logs neither.
 
 <a id="fn-k"></a>
 **k — the article page.** OJS `ArticleHandler::view()` with Eidos
@@ -2703,6 +2803,37 @@ notice with its own date; "Download" as a link for one galley and a list
 APA and a "Selected format" list from ABNT to Vancouver, absent with the
 citation plugin off; "Share" in the field's order, each service in a new
 tab, "Email" a new email, "Copy to clipboard" reading "Copied".
+Live-probed 2026-12-08 (two runs; Rule 29, Settings bullet 26), on a
+journal with the `citationstylelanguageplugin` on and on one where it
+was never on: one galley's "Download" a link with the PDF icon, the
+same with an unpublished JATS file; a public JATS file and no galley a
+"Download" button listing "JATS XML" alone, which downloads
+`submission-{id}-publication-{id}-jats.xml`; no galley and no JATS file
+no "Download", "Cite" and "Share" remaining; on a subscription journal
+(article fee CAD 5) the one locked galley's "Download" link with the
+padlock (`galley-locked`) in place of the PDF icon, two locked galleys'
+"Download" button with its arrow and the padlock beside "PDF" and
+"HTML" in the list, the PDF icon for a subscriber and the Journal
+Manager. "Cite" (`button.article-sidebar-cite-button`) on APA on a new
+journal, on MLA after "MLA" was chosen as "Primary Citation Format",
+on IEEE after "IEEE" was chosen while unticked, the list then without
+IEEE; the list (accessible name "More Citation Formats") holding the
+ticked formats, the current one among them; Vancouver, MLA and back to
+APA each rewriting the citation through
+`citationstylelanguage/get/{style}`; the window closed and reopened
+showing Vancouver again; "Copied" (role alert) beside the button,
+disabled meanwhile, the alert gone and the button enabled within
+2.75 s, the button's text unchanged; the clipboard holding the citation
+as HTML and plain text, APA's plain text the shown citation between a
+newline with an indent and a newline. With the plugin unticked in its
+Plugins list, no "Cite"; ticked again, "Cite" back with the style
+settings kept. Every article page of a journal whose plugin is off logs
+"Undefined variable $citation" (`components/article/sidebar.blade`),
+with it on none; each galley link in the "Download" list logs
+"Undefined variable $class", each locked galley link "Undefined
+variable $galleyContext" (`components/galley-link.blade`), every galley
+link "Undefined variable $labelledBy"; the page answers 200 with
+nothing wrong on screen.
 
 <a id="fn-l"></a>
 **l — metadata blocks.** lib/pkp
@@ -3264,7 +3395,7 @@ ends after its last article; the Default Theme's home page ends with
 "View All Issues".
 
 <a id="fn-f-a20"></a>
-**f-a20** — Note j (`$pubIdPlugins` unassigned since DOIs left the
+**f-a20** — Note j (`$pubIdPlugins` holds no DOI since DOIs left the
 pub-id plugins in 3.4); the Default Theme's `issue_toc.tpl` reads the
 issue's `doiObject`. Live-probed 2026-12-03 (two runs): an issue with a
 stored DOI shows "DOI: https://doi.org/10.1234/…" under the Default
@@ -3299,7 +3430,17 @@ opened at their version address, none.
 2026-12-03 (two runs): on a subscription journal, signed out, the one
 galley shows "Download" with the padlock icon and no hidden text, and
 opens Login when pressed; the Default Theme's article and issue pages
-show "Requires Subscription or Fee PDF (CAD 5)".
+show "Requires Subscription or Fee PDF (CAD 5)". Live-probed 2026-12-08
+(two runs): two locked galleys give the "Download" button with its
+arrow and the padlock beside "PDF" and "HTML" in its list, no price;
+the Default Theme shows "Requires Subscription or Fee PDF (CAD 5)" and
+"… HTML (CAD 5)" signed out and for a Reader without a subscription,
+"PDF" and "HTML" for a subscriber and the Journal Manager. The locked
+"Download" pressed signed out opens Login with "Subscription or
+article purchase required to access item. To verify subscription,
+access previous purchase, or purchase article, log in to journal.";
+pressed by a signed-in Reader without a subscription it opens "Manual
+Fee Payment" with "Purchase Article Fee" and "5.00 (CAD)".
 
 <a id="fn-f-a25"></a>
 **f-a25** — Notes l and m: both test the context's
@@ -3712,6 +3853,47 @@ comment" links in the panel; with the comments request held 1.5 s,
 three runs in three; probed the same day with it held 3 s:
 "Comments 2", "There are no comments on this publication yet." and two
 sign-in links, then the two comments and one link.
+
+<a id="fn-f-a80"></a>
+**f-a80** — Note k. `CitationStyleLanguagePlugin::getEnabledCitationStyles()`
+filters the styles with `array_filter`, which keeps their keys, so with
+any style unticked `citationStyles` reaches `PkpCiteBody` as a JSON
+object (keys 4, 8, 10) instead of an array, and its store never sets
+the active style. Live-probed 2026-12-08 (two runs): "MLA" as "Primary
+Citation Format" with "APA", "MLA" and "Vancouver" ticked: an MLA
+citation, the list holding the three with none shown, choosing one
+still rewriting the citation; the same journal with all eleven ticked:
+the list showing "MLA"; the same blank list after the plugin was
+unticked and ticked again.
+
+<a id="fn-f-a81"></a>
+**f-a81** — Note k. The copy carries the citation's HTML, in which the
+number stands in its own `csl-left-margin` element beside
+`csl-right-inline`, and a plain text with the two run together.
+Live-probed 2026-12-08 (two runs): the "Vancouver" copy's plain text
+"1.Author A. I08C One Galley. I8A [Internet]. …" between a newline with
+an indent and a newline, its HTML `<div class="csl-left-margin">1.</div>`
+before the citation; the window showing the citation from "Author A.".
+
+<a id="fn-f-a82"></a>
+**f-a82** — Note k: `sidebar.blade` hands `PkpCiteBody` the plugin's
+`citationDownloads`, which the window does not draw. Live-probed
+2026-12-08 (two runs): on the Default Theme "More Citation Formats"
+lists "Endnote/Zotero/Mendeley (RIS)" and "BibTeX" under "Download
+Citation", the RIS link downloading `I08C+Paid+One.ris`; under Eidos
+the window holds the citation, "Selected format" and "Copy to
+clipboard" alone; the plugin's "Downloadable Formats" both ticked.
+
+<a id="fn-f-a83"></a>
+**f-a83** — Note k. Live-probed 2026-12-08 (two runs): the window
+opened by "Cite", focus on its "Close" (×), Escape pressed: the window
+still shown; "Close" pressed: the window gone.
+
+<a id="fn-f-a84"></a>
+**f-a84** — Note k. Live-probed 2026-12-08 (two runs, 1280 px wide):
+the "APA" and "MLA" citations' address
+"http://127.0.0.1:8650/index.php/{a 20-character path}/article/view/181"
+running past the window's right edge over the page behind.
 
 ## Reference — entry points & surfaces
 
