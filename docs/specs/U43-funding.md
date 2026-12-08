@@ -198,8 +198,10 @@ Please correct these errors and try again."
   hand-named funder. On an install whose database is PostgreSQL the
   upgrade fails at this step ⚠ [A19](#a19). Where the step completes, a
   submission can receive the same registry funder twice, or a registry
-  funder in place of the one the journal named ⚠ [A20](#a20). No screen
-  runs this step, and only `main`, the coming 3.6, has it. <sup>j</sup>
+  funder in place of the one the journal named ⚠ [A20](#a20). On an
+  install where no funder has a Funder Registry ID, the upgrade moves
+  none of them and deletes them all ⚠ [A21](#a21). No screen runs this
+  step, and only `main`, the coming 3.6, has it. <sup>j</sup>
 
 ## Settings that modify behavior
 
@@ -566,6 +568,8 @@ Left out of the scenarios above, by reason:
   - A20 (that step giving a submission the same registry funder twice,
     or a registry funder in place of the one the journal named; Side
     effects)
+  - A21 (that step deleting every funder on an install where none has a
+    Funder Registry ID; Side effects)
 - **No seed**:
   - a hand-named funder's grants never checked against a grant registry
     (Fields): the checked case needs a server that reaches the registry,
@@ -615,8 +619,9 @@ are the source; badges, Impact and Basis:
 | [A4](#a4) | On a press or preprint server the wizard's funders table and Review step still read empty after a successful save | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A5](#a5) | Ordering arrows and the typed-name boxes are broken for assistive technology | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [A15](#a15) | A grant row deleted or added in "Edit Funder" and left with "Close" is kept, and the next "Save" stores it, so a deleted grant is lost | 🐞 | medium | — |
-| [A19](#a19) | Upgrading a PostgreSQL install to 3.6 fails at the step that moves the Funding plugin's funders | 🐞 | user-visible | — |
+| [A19](#a19) | Upgrading a PostgreSQL install to 3.6 stops at the Funding plugin's funders, leaving the database half-upgraded | 🐞 | high | issues (claude), 2026-12-08 — re-verified |
 | [A20](#a20) | Where the 3.6 upgrade moves the Funding plugin's funders, a submission can get the same registry funder twice, or a registry funder in place of the one the journal named | 🐞 | user-visible | — |
+| [A21](#a21) | Where no Funding plugin funder has a Funder Registry ID, the 3.6 upgrade deletes them all and reports nothing | 🐞 | user-visible | — |
 | [A2](#a2) | Every publication version shows and edits the same funders list, though the screen presents funding per version | ❓ | minor | — |
 | [A6](#a6) | The typed-text suggestion looks like a registry match, so real funders get saved unlinked without anyone noticing | ❓ | user-visible | — |
 | [A7](#a7) | A funder added after ordering jumps to the top of the saved order | ❓ | minor | — |
@@ -834,14 +839,23 @@ server is otherwise shown to no reader.
 Basis: read and probe, 2026-12-07. <sup>f-a18</sup>
 
 <a id="a19"></a>
-**A19 — Upgrading a PostgreSQL install to 3.6 fails at the step that moves the Funding plugin's funders** · 🐞 · user-visible.
-The system administrator upgrading to 3.6 an install whose database is
-PostgreSQL, and whose Funding plugin holds at least one funder, expects
-those funders moved into the submissions' funders lists (Side effects).
-Instead the upgrade fails at that step with a database error saying a
-column does not exist, and does not finish. On MySQL and MariaDB the
-same step completes (read from the code). No release has it: only
-`main`, the coming 3.6.
+**A19 — Upgrading a PostgreSQL install to 3.6 stops at the Funding plugin's funders, leaving the database half-upgraded** · 🐞 · high.
+On an install whose database is PostgreSQL, the upgrade to 3.6 fails
+when the Funding plugin holds funders, at least one of them with a
+Funder Registry ID. The administrator expects each
+submission's funders moved into its new funders list. Instead the
+upgrade stops at that step with the database error
+`column "id" does not exist`.
+
+The install is left half-upgraded: still marked 3.5, with the later
+3.6 steps not run, and a second upgrade run fails too. The funders are
+still in the database, in the plugin's tables under new names, but no
+screen shows them. The way out is to restore the backup and stay on 3.5.
+
+3.6 is not released: only `main` has the step, so no install meets it
+yet. When 3.6 comes out, every PostgreSQL install that used the
+Funding plugin with a registry funder will meet it, upgrading from
+3.3, 3.4 or 3.5, whether or not the plugin is still enabled.
 Basis: probe, 2026-12-08, on PostgreSQL; code for MySQL and MariaDB. <sup>f-a19</sup>
 
 <a id="a20"></a>
@@ -859,6 +873,25 @@ The upgrade reports neither, and every surface that presents the list
 (Rule 1) carries the duplicate or the substitute until someone corrects
 it by hand. No release has it: only `main`, the coming 3.6.
 Basis: probe, 2026-12-08, with A19's step corrected so it completes on PostgreSQL; code for MySQL and MariaDB. <sup>f-a20</sup>
+
+<a id="a21"></a>
+**A21 — Where no Funding plugin funder has a Funder Registry ID, the 3.6 upgrade deletes them all** · 🐞 · user-visible.
+The system administrator upgrading to 3.6 expects every funder the
+Funding plugin recorded to be moved into its submission's funders list
+(Side effects). Instead, on an install where no funder has a Funder
+Registry ID (each was saved with a name alone), the upgrade moves none
+of them and deletes them all, with their grant numbers. It ends
+"Successfully upgraded to version 3.6.0.0" and warns of nothing, and
+the submission's "Funding" screen reads "No funders have been added."
+It happens on every database: with nothing to move, PostgreSQL's
+failure ([A19](#a19)) does not occur. A single funder with an ID
+anywhere on the install is enough for the move to run. The plugin's
+"Add funder" window refuses a funder typed rather than picked from
+Crossref's registry, with "Only funders from the Crossref registry are
+allowed", but the plugin does not repeat that check when it saves, so a
+funder with a name alone can be stored. No release has it: only `main`,
+the coming 3.6.
+Basis: probe, 2026-12-08, on OMP with PostgreSQL; code for OJS, OPS, MySQL and MariaDB. <sup>f-a21</sup>
 
 ### OPS
 
@@ -1197,7 +1230,9 @@ of its own (the name comes from the install's registry copy, fn d), an
 unmapped one with `name` in the submission's language and `fundrefId`,
 and the legacy awards as `grants` (`grantNumber` only). A legacy funder
 with neither a mapping nor a name is skipped with a warning in the
-upgrade log (read from the code). Live-probed 2026-12-08 (f-a19,
+upgrade log (read from the code). All of this runs only when at least
+one legacy funder has a Funder Registry ID; the `*_legacy` tables are
+dropped either way (f-a21). Live-probed 2026-12-08 (f-a19,
 f-a20), the step corrected for PostgreSQL: an unmapped funder kept its
 name ("Unmapped funder") and `fundrefId` `999999999999`; a mapped one
 its ROR and its grant numbers. The 3.5 line has no such step:
@@ -1594,6 +1629,33 @@ upstream as pkp-lib#13436; pkp-lib#13917 (open) merges a shared ROR
 into one funder with the grants unioned and leaves an ambiguous ID
 unmapped, with its name kept and a warning, at its head `ddee357262`
 (driven in the PR review of 2026-12-07).
+
+<a id="fn-f-a21"></a>
+**f-a21 — A21 evidence.** Live-probed 2026-12-08, one run, on OMP `main`
+(`8ce492d9bc`, `lib/pkp` `33a47e07db`), PostgreSQL 18.6, with
+`shared/playwright/checks/issues/upgrade-funding-plugin-postgresql-fails/walk.js`
+(`IR_MODE=noid`): a 3.5 dataset install holding the Funding plugin's
+four tables, its `versions` row and its enabled setting, written as the
+plugin's own code writes them, and one funder, "National Science
+Foundation", with an empty `funder_identification` and the grant
+`u43ir1208f-1` on submission 4; then `php tools/upgrade.php upgrade` on
+the `main` code. It ended "Successfully upgraded to version 3.6.0.0"
+(exit 0), left no `funders` row and no `*_legacy` table, and logged no
+warning; signed in as `dbarnes`, with funder metadata on, the
+submission's Publication › "Funding" read "No funders have been added."
+Mechanism (read from the code): `I12392_Funders::up()` fills
+`$neededIds` with the non-empty Funder Registry IDs (the last path
+segment of `funder_identification`) and runs the whole move inside
+`if (!empty($neededIds))`; the four `*_legacy` tables are then dropped
+whatever happened, with nothing logged. The step runs no statement that
+differs by database, so OJS, OPS, MySQL and MariaDB take the same path
+(read from the code, not walked). The plugin (gallery release
+3.5.0.3): `FunderForm` validates only that `funderNameIdentification`
+is filled, and `FunderForm::execute()` stores an empty
+`funder_identification` when the value carries no bracketed registry
+address; the refusal "Only funders from the Crossref registry are
+allowed" (`plugins.generic.funding.funderNameIdentificationRequired.registry`)
+is `editFunderForm.tpl`'s page script alone.
 
 <a id="fn-f-ops1"></a>
 **f-ops1 — OPS1 evidence.** Live-probed 2026-08-28: the OPS submitting
