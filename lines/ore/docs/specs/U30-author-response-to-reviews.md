@@ -270,11 +270,12 @@ form.
     Response" is enabled again. The delete also forgets the round's request:
     on a round whose card came from a request (Rule 6), the author's card is
     gone, and the author may answer again only once an editor sends a new
-    request, which is accepted (Rule 4a). The request is forgotten even
-    when "OK" removes nothing: if one editor deletes the response and
-    sends a new request, a second editor whose table still shows the old
-    response (not reloaded) cancels the new request with "…" › "Delete" ›
-    "OK" on it, and the author's card goes ⚠ [A13](#a13). On a round
+    request, which is accepted (Rule 4a). A "Delete" that removes nothing
+    is refused and changes nothing: if one editor deletes the response
+    and sends a new request, a second editor whose table still shows the
+    old response (not reloaded) gets the dialog "Error" / "The requested
+    resource was not found." on "OK", and the new request stands, the
+    author's card with it. On a round
     whose status brings the card (revisions requested, or accepted) it
     returns to "Respond to Reviews" with "Submit Response". "Cancel"
     changes nothing. A delete, an edit or a "Request Response" request
@@ -351,8 +352,9 @@ form.
 - **The round is marked as asked.** After "Submit Request" the round
   remembers the request, with the date and time it was sent: the
   author's card shows meanwhile (Rule 6), and a second request is
-  refused (Rule 4a). An editor's "Delete" › "OK" on the round clears
-  both, even one that removes no response (Rule 11) [A13](#a13). No
+  refused (Rule 4a). An editor's "Delete" › "OK" that removes the
+  round's response clears both; one that removes nothing is refused and
+  clears neither (Rule 11). No
   screen shows the date yet; it comes with the round in the
   submission's data to everyone who may read that data. <sup>h</sup>
 - **No task, no notification.** The author gets no task and no in-app
@@ -549,6 +551,9 @@ the footnote. <sup>s</sup>
      opens, and the Author's mailbox holds a second request email. A
      second "Request Response" request for the round typed into the
      browser's console is refused, and no third email arrives.
+   - **A stale delete**: in the browser's console, a delete of the
+     response deleted above, as a second editor's unreloaded table sends
+     it, is refused as not found.
    - **A second response**: Author: the card reads "Respond to Reviews"
      with "Submit Response"; press it, type "We have reworked the
      analysis." in "Author Response", tick the box and press "Submit
@@ -746,7 +751,6 @@ Left out of the scenarios above, by reason:
   - A3 (the Funding Coordinator's "View" window and refused "Delete")
   - A7 (revisions uploaded before responding)
   - A8 (a cancelled request beside a completed review)
-  - A13 (a "Delete" on a response another editor already deleted and asked for again)
 - **No seed**:
   - "Notify All Authors" at its default, the copy to other contributors (needs a contributor with an email and no account)
   - "Notify All Authors" off (no scenario key)
@@ -765,7 +769,6 @@ an entry notes otherwise; the team settles them on spec review.
 | [A1](#a1) | Editors' "Author Response" table still reads "Ready to invite author" after the request was sent | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A3](#a3) | A Funding coordinator is offered "Request Response" and "Delete" on "Author Response", then refused | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A7](#a7) | Author who uploads revisions first can no longer respond to the reviewers, as the decision email asks | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
-| [A13](#a13) | A "Delete" that removes no author response still cancels the round's open request | 🐞 | low | — |
 | [OMP1](#omp1) | Press author's "Submit Author Response" email button opens a review round with nothing to respond in | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A2](#a2) | Nobody is told when the author's response arrives | ❓ | user-visible | — |
 | [A6](#a6) | Under a minimum, the request email says every review is in while one is still due | ❓ | minor | — |
@@ -864,26 +867,6 @@ request of such a round leave the cell at "Ready to invite author" and the
 request page with one reviewer block? Lean: yes; the app drops a cancelled
 request wherever it drops a declined one. Basis: code. <sup>f-a8</sup>
 
-<a id="a13"></a>
-**A13 — A "Delete" that removes no author response still cancels the round's open request** · 🐞 · low.
-A Journal Manager and the submission's Section Editor have the same
-round open, its "Author Response" table showing the author's response.
-The Journal Manager presses "…" › "Delete" › "OK", then sends a new
-request ("Request Response" › "Submit Request"), and the author's
-"Author Response" card comes back with "Submit Response". The Section
-Editor, whose table still shows the old response, presses "…" ›
-"Delete" › "OK" on it. That response is already gone, so nothing is
-deleted and nothing should change; instead the new request is
-cancelled, with no message.
-
-The author's card is gone although their "Notifications" list holds
-both request emails, so they cannot answer the request just sent. Both
-editors' tables then read "Ready to invite author", as they do while a
-request stands [A1](#a1), so neither editor can tell the request was
-cancelled. Only a further request brings the card back, and it sends
-the author a third request email.
-Since: 2026-12-03 · Basis: probe, 2026-12-04. <sup>f-a13</sup>
-
 ### OMP
 
 <a id="omp1"></a>
@@ -925,6 +908,9 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 <a id="a12"></a>
 **A12 — Confirming a response again clears the date its confirmation was reverted** · ✅ · retired. Ruled intended.
 
+<a id="a13"></a>
+**A13 — A "Delete" that removed no author response still cancelled the round's open request** · ✅ · retired. Fixed upstream (pkp/pkp-lib#13990, for pkp/pkp-lib#13985).
+
 ---
 
 <a id="footnotes"></a>
@@ -952,7 +938,7 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **g** — `PKP\mail\mailables\RequestReviewRoundAuthorResponse` (`REQUEST_REVIEW_ROUND_AUTHOR_RESPONSE`, `GROUP_REVIEW`, from `ROLE_ID_SUB_EDITOR` to `ROLE_ID_AUTHOR`, `Configurable`, `supportsTemplates`): built by `AuthorResponseManager::getMailable()` with `getCompletedReviewAssignments()` (`filterByCompleted(true)` on the round). Template `emails.reviewRound.requestAuthorResponse.subject` / `.body` (`lib/pkp/locale/en/emails.po`): greeting `{$recipientName}`, the "Submit Author Response" anchor on `{$reviewRoundAuthorResponseUrl}`, `<hr>`, "The following comments were received from reviewers." and `{$allReviewerComments}`. `PKP\mail\traits\ReviewerComments::setupReviewerCommentsVariable()`: per assignment `<strong>` = reviewer full name when `getReviewMethod() == SUBMISSION_REVIEW_METHOD_OPEN`, else `submission.comments.importPeerReviews.reviewerLetter` "Reviewer {$reviewerLetter}:" (A, B…), then `submission.recommendation` "Recommendation: {$recommendation}", the `SubmissionComment` rows with `getViewable()` (the "For author and editor" text), then `getReviewFormComments()` for elements with `getIncluded()`. Live-probed 2026-09-06 (Rule 5; Coverage settings rows 5–6): the block is `<p><strong>Reviewer 1:</strong><br>Recommendation: Revisions Required</p><p>{comment}</p>` (a digit, on the page, in the email and in the author's "Notifications" window; a round with two anonymous reviews showed "Reviewer 1:" and "Reviewer 2:", once with each review first, 2026-09-06); an open review on a scratch journal (`defaultReviewMode: 'open'`) is headed `<strong>Rowan Openreviewer</strong>` with no colon; a review form (`reviewForms: [{elements: [{included: true}, {included: false}]}]`) gives `<p>Is the method sound?</p><p>Sound.</p>` on the page, while in the sent email the question sits outside any `<p>` with the answer as the paragraph under it, and omits the not-included question; no attachments; on OMP the same block reads "Recommendation:" with nothing after it.
 
 <a id="fn-h"></a>
-**h** — `isAuthorResponseRequested` is a review-round setting (`ReviewRoundDAO::getAdditionalFieldNames()`), set true by `PKPReviewController::requestAuthorResponse()` after the send, beside `dateAuthorResponseRequested` (`Core::getCurrentDate()`), and both set to null by `deleteAuthorResponse()` (pkp/pkp-lib#13925 for pkp/pkp-lib#13876; before it the flag was never cleared); exposed per round by `PKP\submission\maps\Schema::getPropertyReviewRounds()` together with `authorResponse` (`ReviewRoundAuthorResponseResource`). Card `AuthorResponseManager.vue`: heading `submission.reviewRound.authorResponse`, text `editor.submission.reviewRound.responseWasSubmitted` when `reviewRound.authorResponse` else `submission.reviewRound.respondToReviews` "Respond to Reviews", button `…viewSubmittedResponse` "View Submitted Response" / `…authorReviewResponse.submit` "Submit Response". The Request Revisions email: `PKP\mail\mailables\DecisionRequestRevisionsNotifyAuthor` uses `ReviewRoundAuthorResponse::setupReviewAuthorResponseVariable()` and the template `emails.editorDecisionRevisions.body` carries the same "Submit Author Response" anchor. Live-probed 2026-09-06 (Rule 6; Coverage states rows 8–9): the card on a requested round, on a `requestRevisions` round without a request, and on an `accept` round without a request, whose "Status" box reads "The submission is currently in the Copyediting stage." for `author.alex` and `manager.maya` alike; after a delete the card read "Respond to Reviews" again and a second response was accepted (before pkp/pkp-lib#13925; re-driven 2026-12-03 at pkp/ojs#6143 `0667e5d940`, lib/pkp `050d39c39b`: after the delete the requested round shows the author no card, and a new request brings it back, scenario 3); on the `requestRevisions` round with no request, the card was gone once the author uploaded a revision (status "Revisions have been submitted and a decision is needed."), note f-a7.
+**h** — `isAuthorResponseRequested` is a review-round setting (`ReviewRoundDAO::getAdditionalFieldNames()`), set true by `PKPReviewController::requestAuthorResponse()` after the send, beside `dateAuthorResponseRequested` (`Core::getCurrentDate()`), and both set to null by `deleteAuthorResponse()` when the delete removed a response of the round (pkp/pkp-lib#13925 for pkp/pkp-lib#13876, before which the flag was never cleared; the condition since pkp/pkp-lib#13990 for pkp/pkp-lib#13985, note l); exposed per round by `PKP\submission\maps\Schema::getPropertyReviewRounds()` together with `authorResponse` (`ReviewRoundAuthorResponseResource`). Card `AuthorResponseManager.vue`: heading `submission.reviewRound.authorResponse`, text `editor.submission.reviewRound.responseWasSubmitted` when `reviewRound.authorResponse` else `submission.reviewRound.respondToReviews` "Respond to Reviews", button `…viewSubmittedResponse` "View Submitted Response" / `…authorReviewResponse.submit` "Submit Response". The Request Revisions email: `PKP\mail\mailables\DecisionRequestRevisionsNotifyAuthor` uses `ReviewRoundAuthorResponse::setupReviewAuthorResponseVariable()` and the template `emails.editorDecisionRevisions.body` carries the same "Submit Author Response" anchor. Live-probed 2026-09-06 (Rule 6; Coverage states rows 8–9): the card on a requested round, on a `requestRevisions` round without a request, and on an `accept` round without a request, whose "Status" box reads "The submission is currently in the Copyediting stage." for `author.alex` and `manager.maya` alike; after a delete the card read "Respond to Reviews" again and a second response was accepted (before pkp/pkp-lib#13925; re-driven 2026-12-03 at pkp/ojs#6143 `0667e5d940`, lib/pkp `050d39c39b`: after the delete the requested round shows the author no card, and a new request brings it back, scenario 3); on the `requestRevisions` round with no request, the card was gone once the author uploaded a revision (status "Revisions have been submitted and a decision is needed."), note f-a7.
 
 <a id="fn-i"></a>
 **i** — `PKP\mail\traits\ReviewRoundAuthorResponse::setupReviewAuthorResponseVariable()`: `{$reviewRoundAuthorResponseUrl}` = `dashboard/mySubmissions?workflowSubmissionId={id}&workflowMenuKey=workflow_{stageId}_{reviewRoundId}&reviewResponseAction=respond`. `AuthorResponseManager.vue` watches `isReady` (round, publication and submission loaded) and, when `queryParamsUrl.reviewResponseAction === 'respond'`, calls `openReviewResponseFormModal()`; `cleanQueryParams()` nulls the parameter on success and on close. The `workflowMenuKey` handling is the dashboard's (`dashboardPageStore.js`). Live-probed 2026-09-06 (Rule 7): signed in, the href lands with the window open; "Cancel" drops `reviewResponseAction` from the address and a reload opens the round without the window; signed out, Login shows with `source=` carrying the address and the sign-in lands on the same screen with the window open. Seen once, not re-driven in a fresh session: the href still opened the window after a response existed, in its "cannot be edited" state.
@@ -964,7 +950,7 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **k** — `useReviewRoundAuthorResponseConfig::getAuthorItemActions()`: no actions without a response; with one, `common.view` "View" (`responseView`) and `common.delete` "Delete" (`responseDelete`, warnable), each `disabled: submittingUser.id !== authorUser.id`; rendered by `AuthorResponseRequestManagerCellMoreActions.vue` (`DropdownActions` labelled `common.moreActions` "More Actions", ellipsis). Editor window: title `submission.reviewRound.authorResponseToReviews` "Author Response to Reviews", description `submission.reviewRound.authorResponse.noteForEditor` (`{$userFullName}`), submit label `common.save` when `isEditor`; `PUT reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` → `PKPReviewController::editAuthorResponse()` updates `authorResponse` and re-associates the authors; `userId` (the submitter) is untouched, hence the unchanged name. Live-probed 2026-09-06 (Rule 10; Actors rows 5–6): "More Actions" on both author rows, "View" and "Delete" `aria-disabled` on the non-submitter's, "Delete" styled `text-negative`; the editor's "Save" greys with the box unticked; the saved text is what the author's window then shows; `assistant.rita` gets the same title and note with a `disabled` "Submit Response" and no "Save".
 
 <a id="fn-l"></a>
-**l** — `AuthorResponseRequestManagerStore::responseDelete()`: `openDialog({title: common.delete, message: common.confirmDelete, modalStyle: 'negative', actions: [common.ok (warnable) → DELETE reviews/{id}/{roundId}/authorResponse/{responseId}, common.cancel]})`, then `triggerDataChange()`. `PKPReviewController::deleteAuthorResponse()` deletes by round and response id, after checking (since `pkp/pkp-lib#13510`, 2026-10-20) that the round belongs to the authorized submission; Since pkp/pkp-lib#13925 it also sets `isAuthorResponseRequested` and `dateAuthorResponseRequested` to null and saves the round, so a requested round's card goes (the author's config, note c, reads the flag) and a new `POST …/requestResponse` is accepted; a round shown by its status (`REVISIONS_REQUESTED`, `ACCEPTED`) keeps the card, by code. Live-probed 2026-09-06 (Rule 11; Actors row 7): the dialog's "OK" is `text-negative` and precedes "Cancel"; after "OK" the settled read still shows the old cell and the table changes by itself within 15 s (a test polls for "Ready to invite author"); after a reload no row has "…"; the Funding Coordinator's `DELETE` answers 401 and the dialog turns into "Error" / "The current role does not have access to this operation." with the response intact for `manager.maya`.
+**l** — `AuthorResponseRequestManagerStore::responseDelete()`: `openDialog({title: common.delete, message: common.confirmDelete, modalStyle: 'negative', actions: [common.ok (warnable) → DELETE reviews/{id}/{roundId}/authorResponse/{responseId}, common.cancel]})`, then `triggerDataChange()`. `PKPReviewController::deleteAuthorResponse()` deletes by round and response id, after checking (since `pkp/pkp-lib#13510`, 2026-10-20) that the round belongs to the authorized submission; Since pkp/pkp-lib#13925 it also sets `isAuthorResponseRequested` and `dateAuthorResponseRequested` to null and saves the round; since pkp/pkp-lib#13990 (for pkp/pkp-lib#13985) only when the delete removed a row, else it answers 404 `api.404.resourceNotFound` and saves nothing (from pkp/pkp-lib#13925 to it the round was cleared and 200 answered whatever the delete removed: retired A13), so a requested round's card goes (the author's config, note c, reads the flag) and a new `POST …/requestResponse` is accepted; a round shown by its status (`REVISIONS_REQUESTED`, `ACCEPTED`) keeps the card, by code. Live-probed 2026-09-06 (Rule 11; Actors row 7): the dialog's "OK" is `text-negative` and precedes "Cancel"; after "OK" the settled read still shows the old cell and the table changes by itself within 15 s (a test polls for "Ready to invite author"); after a reload no row has "…"; the Funding Coordinator's `DELETE` answers 401 and the dialog turns into "Error" / "The current role does not have access to this operation." with the response intact for `manager.maya`. A delete that removes nothing, driven 2026-12-08 at the PR head `910e080f24` of pkp/pkp-lib#13990 (pkp/ojs#6199 `68931349d9`), before its merge, on a scratch journal (`shared/playwright/checks/sync/pkp-lib-13905/stray-delete.js`): `DELETE …/authorResponse/999999` and a second `DELETE` of a response already deleted and asked for again each answered 404 `{"error":"The requested resource was not found."}`, `isAuthorResponseRequested` stayed true with its date, the author's card kept "Submit Response" and the author's answer was accepted (200), while the first, real delete still cleared both (200). The two-editor path's dialog "Error" / "The requested resource was not found." was walked on `main` at its twin pkp/pkp-lib#13987 (the same lines); the store calls `triggerDataChange()` only on success, so the stale row stays until a reload (by code).
 
 <a id="fn-m"></a>
 **m** — One `AuthorResponse` per round (`AddResponse::passedValidation()` 409 on an existing one; `Schema::getPropertyReviewRounds()` maps `first()` per round). The editorial config pushes `AuthorResponseRequestManager` for whichever round is selected (note c), and `canRequestReviewRoundAuthorResponse` reads that round's assignments, so a past round's button follows Rule 3. Live-probed 2026-09-06 (Rule 12; Coverage states row 15): two rounds seeded as `decisions: ['sendExternalReview']` with two `reviewRounds[]` entries (round 1 completed, round 2 accepted): round 1 ready and requested, its response readable under "View" after "Review Round 1" is chosen in the workflow menu, round 2 "Awaiting reviews" with no card for the author; the author's round 1 status box reads "The submission has been advanced to the next round of review."; an accepted submission's Copyediting and Production stages show nothing of the response.
@@ -1013,9 +999,6 @@ Issue report: [pkp-e2e#816](https://github.com/pkp/e2e/issues/816) ([docs/issues
 <a id="fn-f-a8"></a>
 **f-a8** — Note e: `getActiveReviewAssignments()` drops declined and cancelled assignments alike, and `ReviewerComments::setupReviewerCommentsVariable()` iterates the completed assignments only, so a cancelled request should count like a declined one on both the cell and the email. Not driven: the scenario API seeds no `cancelled` reviewer status. The settling read: on a round with one completed review and one accepted request, the editor takes the accepted reviewer's "…" › "Cancel Reviewer", then reads the cell (expected "Ready to invite author", "Request Response" enabled) and opens the request page (expected one reviewer block).
 
-<a id="fn-f-a13"></a>
-**f-a13** — Note l. pkp/pkp-lib#13905 (squash `04cdcf19ae` on pkp-lib `main`, 2026-12-03, taken by pkp/ojs#6130, pkp/omp#2598 and pkp/ops#1532) made `PKPReviewController::deleteAuthorResponse()` run, after `AuthorResponse::withReviewRoundIds([$reviewRoundId])->where('response_id', '=', $responseId)->delete()` and whatever it removed, `setData('isAuthorResponseRequested', null)`, `setData('dateAuthorResponseRequested', null)` and `ReviewRoundDAO::updateObject()`, then answer 200; at its parent `466066d7f8` a delete naming no response of the round changed nothing. That contradicts the stated intention of its issue, pkp/pkp-lib#13876, "When a response is deleted, clear the requested status": here nothing is deleted. The round then reads as never asked: the author's config (note c) drops the card, `AddResponse` refuses the author's answer (403 "You are not authorized to access the requested resource."), and `RequestAuthorResponse::passedValidation()` no longer answers 409, so a further request is accepted and mailed (by code: the round is in the state a real delete leaves, which scenario 3 drives). The stale table's "…" › "Delete" › "OK" sends `DELETE reviews/{submissionId}/{reviewRoundId}/authorResponse/{the old id}` (note l), and the 200 brings no dialog. `ore` carries the same lines: the port pkp/pkp-lib#13925 (`5d1ac666f8`, OJS `ore` by pkp/ojs#6143). Live-probed 2026-12-04 on OJS `main` (ojs `7e5d178d9d`, lib/pkp `14be02ceee`), a scratch journal with a Section Editor and an Author, each with an API key, and two submissions each with one completed review, the requests sent with the keys: (1) a request (200) set `isAuthorResponseRequested` true and `dateAuthorResponseRequested` "2026-12-04 12:27:27", a second request answered 409, and the author's card showed "Submit Response"; `DELETE …/authorResponse/999999` answered 200, both settings read null, the card was gone and the author's `POST …/authorResponse/` answered 403. (2) A request, the author's response (id 1), its delete (200, both null), a new request (200, true, the card back with "Submit Response"); then the stale `DELETE …/authorResponse/1` answered 200, both read null, the author's stage showed no card under a "Notifications" list of two "Request For Author Response To Reviewer Feedback" rows, and the author's answer to the new request answered 403. No server error in either. The two-editor path was not driven in two browsers; its "Delete" sends the request driven here. OMP reaches the same controller on both review stages (by code); OPS has no round.
-Team report: `docs/issues/2026-12-04-pkp-lib-13905.md`.
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — Note a for the missing components; note h for the shared `DecisionRequestRevisionsNotifyAuthor` and template. Seen 2026-07-31 on a press during the review-stage probes (recorded in the review stage spec's note a: no Author Response panel in either view, console clean, while the author still received the letter inviting a response). Re-observed 2026-09-06 on the current build: no table on `workflow_3_{round}` or `workflow_2_{round}`; the typed page renders, `POST …/requestResponse` 200, the email's anchor `…mySubmissions?workflowSubmissionId={id}&workflowMenuKey=workflow_3_{round}&reviewResponseAction=respond`; the Request Revisions wizard's "Notify Authors" message and the "Your submission has been reviewed and we encourage you to submit revisions" email carry the same anchor; the author lands on External Review with the headings "Round 1 Status", "Notifications", "Revisions Uploaded", "Review Tasks & Discussions", no "Author Response" and no window, console clean (own console listeners; the kit's `screen()` does not capture it).
