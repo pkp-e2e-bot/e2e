@@ -1272,6 +1272,12 @@ trips.
   branch's change (U24's suites) seeds nothing in that press. **Watch
   condition**: a second sighting; then a diagnostician (which of the
   administrator's groups in a new press the cell shows, and in what order).
+  **Second sighting 2026-12-08** (tripped, now on OJS): dispatch run
+  [48163555265](https://github.com/pkp/e2e/actions/runs/48163555265)
+  at the heads of the PR review of pkp/pkp-lib#13945 (an upload-limit
+  constant, nothing near roles), ojs 3/3, green on the retry: the cell
+  expected "Journal manager" and received "Production editor". The
+  diagnostician is the housekeeping session's.
 
 - **OJS U40 S2's term suggestions still open after the typed text is
   cleared** (OJS, once, pkp-e2e push run
