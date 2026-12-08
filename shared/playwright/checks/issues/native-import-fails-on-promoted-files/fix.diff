@@ -1,0 +1,58 @@
+--- a/lib/pkp/plugins/importexport/native/filter/NativeXmlSubmissionFileFilter.php
++++ b/lib/pkp/plugins/importexport/native/filter/NativeXmlSubmissionFileFilter.php
+@@ -150,9 +150,9 @@
+             $submissionFile->setData('salesType', $salesType);
+         }
+ 
+-        if ($sourceSubmissionFileId = $node->getAttribute('source_submission_file_id')) {
+-            $submissionFile->setData('sourceSubmissionFileId', $sourceSubmissionFileId);
+-        }
++        // source_submission_file_id names a file of the exporting install: it is mapped to
++        // the imported copy of that file once all the submission's files are in
++        // (NativeXmlSubmissionFilter::linkSourceSubmissionFiles())
+ 
+         if ($terms = $node->getAttribute('terms')) {
+             $submissionFile->setData('terms', $terms);
+--- a/lib/pkp/plugins/importexport/native/filter/NativeXmlSubmissionFilter.php
++++ b/lib/pkp/plugins/importexport/native/filter/NativeXmlSubmissionFilter.php
+@@ -103,6 +103,8 @@
+             }
+         }
+ 
++        $this->linkSourceSubmissionFiles($node);
++
+         $submission = Repo::submission()->get($submission->getId());
+ 
+         $deployment->addImportedRootEntity(Application::ASSOC_TYPE_SUBMISSION, $submission);
+@@ -114,6 +116,31 @@
+     }
+ 
+     /**
++     * Link each imported submission file to the imported copy of the file it was
++     * made from. The XML's source_submission_file_id is an ID of the exporting
++     * install, and the export lists the newest files first, so the source is
++     * mapped only once every file of the submission has been imported. A source
++     * the XML does not carry (a review file, which the export leaves out) is
++     * left unset.
++     */
++    protected function linkSourceSubmissionFiles(\DOMElement $node): void
++    {
++        $deployment = $this->getDeployment();
++        for ($n = $node->firstChild; $n !== null; $n = $n->nextSibling) {
++            if (!($n instanceof \DOMElement) || $n->tagName !== 'submission_file' || !$n->getAttribute('source_submission_file_id')) {
++                continue;
++            }
++            $submissionFileId = $deployment->getSubmissionFileDBId($n->getAttribute('id'));
++            $sourceSubmissionFileId = $deployment->getSubmissionFileDBId($n->getAttribute('source_submission_file_id'));
++            if (!$submissionFileId || !$sourceSubmissionFileId) {
++                continue;
++            }
++            $submissionFile = Repo::submissionFile()->get($submissionFileId);
++            Repo::submissionFile()->edit($submissionFile, ['sourceSubmissionFileId' => $sourceSubmissionFileId], false);
++        }
++    }
++
++    /**
+      * Populate the submission object from the node
+      *
+      * @param Submission $submission
