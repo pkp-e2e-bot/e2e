@@ -1608,6 +1608,7 @@ the PR review of pkp-lib#13436, which told the developer; its
 `fix.diff` carries the argument. pkp-lib#13917 (open) keeps the same
 insert at its head `ddee357262` (read on GitHub 2026-12-08, not driven).
 Not driven: what a failed upgrade leaves behind for a second attempt.
+Issue report: [pkp-e2e#1187](https://github.com/pkp/e2e/issues/1187) ([docs/issues/U43-A19-upgrade-funding-plugin-postgresql-fails.md](../issues/U43-A19-upgrade-funding-plugin-postgresql-fails.md)).
 
 <a id="fn-f-a20"></a>
 **f-a20 — A20 evidence.** Live-probed 2026-12-08 with A19's argument
