@@ -9,9 +9,14 @@
 const path = require('path');
 
 module.exports = (lineDir, appName) => {
-    // Before bin/apps.js resolves anything.
-    process.env.PKP_E2E_LINE = path.basename(lineDir);
-    const {resolveApp} = require('../../bin/apps.js');
+    // Before bin/apps.js resolves anything. A line that borrows this folder
+    // (`folder` in LINES: the ORE site uses `ore`'s) keeps its own name, and
+    // with it its own checkout, ports and database.
+    const {resolveApp, LINES} = require('../../bin/apps.js');
+    const current = LINES[process.env.PKP_E2E_LINE];
+    if (!(current && current.folder === path.basename(lineDir))) {
+        process.env.PKP_E2E_LINE = path.basename(lineDir);
+    }
     const {definePkpConfig} = require('./config-factory.js');
     const app = resolveApp(appName);
     return definePkpConfig({

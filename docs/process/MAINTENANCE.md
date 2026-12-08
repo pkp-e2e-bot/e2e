@@ -1022,6 +1022,43 @@ The daily step, after `main` and the stable line (upstream session step
    there; it leaves when `ore` takes the fix or the pointer. The day's
    summary says what the check found ("shared submodules: none ahead",
    or the cases).
+6. **The ORE site.** ORE's readers meet `ore` through ORE's own
+   theme, and its editors through ORE's plugins; the suite in
+   `lines/ore/` runs on the default theme with none of them, so a port
+   that breaks ORE alone leaves it green. The ORE site install
+   (harness.md "The ORE site"; what it holds and every command:
+   `../pkp-e2e-sec/ore-site/README.md`) is where a port is read and
+   walked as ORE has it. On a day `ore` moved, after step 4:
+   `npm run fetch-apps -- --line ore-site --update ojs`, then
+   `node ../pkp-e2e-sec/ore-site/setup.js` and the health crawl the
+   README names, which says whether the install is sound (a page that
+   answers 500 after the update is the day's first suspicion). Then
+   `node ../pkp-e2e-sec/ore-site/surface.js --ojs <baseline>..<tip>`
+   lists the day's commits that touch something the theme or the
+   plugins use: a template the theme replaces, a class or hook they
+   call, the handler behind one of their pages. A commit it does not
+   list is done. Each one it lists gets the regression reader
+   (`briefs/regression-read.md`, `{{line}}` `ore-site`, the commit's
+   flags in the brief), whichever class step 1 gave it: an `=main`
+   port's verdict on `main` never looked at the theme. What the reader
+   reproduces, the session repeats with the checkout at the previous
+   `ore` tip (`setup.js` again, then back): the same page there is
+   the comparison.
+   **Only what a port changed counts.** Nobody here maintains the
+   theme or hunts its bugs: a fault the theme or a plugin already had
+   at the previous tip is no finding, and neither is one the theme's
+   or a plugin's own commit brought (their pins move only by the
+   README's bump). A confirmed regression takes "Findings on `ore`"
+   below, its report saying that it shows with ORE's theme or plugins
+   and what a visitor or editor sees; the report quotes no code of the
+   private theme, and what needs it stays in
+   `../pkp-e2e-sec/ore-site/notes/`. A theme template that misses a
+   fix the port made to the core template it replaces is told the
+   same way, as a note for whoever ported it. The day's summary says
+   "ORE site: n of m commits read, " and what they showed. The MySQL
+   server and the line's probe server are stopped when the step ends
+   (`PKP_E2E_LINE=ore-site npm run probe-servers -- --stop`, then
+   `npm run db -- stop`).
 
 **Findings on `ore`.** Bugs are pursued on `main`. A regression `main`
 shows too is `main`'s finding and takes the usual path, its report
@@ -1539,7 +1576,9 @@ merge.
    comes at step 7, once the findings are settled.
 4. **Hunt regressions** as sync loop step 5: the regression reader
    (`briefs/regression-read.md`) on the app whose checkout holds the
-   change, plus direct drives for what the fleets cannot reach (an upgrade
+   change (a PR into `ore` is read a second time on the ORE site, at
+   the PR's ref, when `surface.js` lists it: "The ore version" step
+   6), plus direct drives for what the fleets cannot reach (an upgrade
    migration is driven through a PHP driver against the fresh install's
    tables; see `checks/sync/pkp-lib-13317/`). Kept checks go under
    `shared/playwright/checks/sync/<repo>-<pr>/` on `main`, with the

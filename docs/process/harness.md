@@ -151,10 +151,36 @@ and every command above takes `PKP_E2E_LINE=ore`. Its ports sit where
 slots 6 to 8 would (slot 0: 16000), so those slots stay unused while the
 line exists.
 
+**The ORE site** (`ore-site`) is `ore` a second time, set up the way
+the ORE project runs it: on MySQL ("Other databases and PHP versions":
+the same container, started and stopped the same way), with the site's
+own theme and plugins laid over the checkout and a journal configured
+like ORE's beside the campaign's `publicknowledge`. It exists so a
+change to `ore` can be read and walked where ORE's readers and editors
+meet it (MAINTENANCE "The ore version", step 6); no suite runs on it
+and CI never sees it, because the theme is a private repository.
+The line has no folder of its own: `folder` in LINES gives it
+`lines/ore/`'s seeding code and setup project. What is laid over the
+checkout, where the configuration comes from and every command are
+the private repo's, `../pkp-e2e-sec/ore-site/README.md`, and nothing
+about the site's make-up is written in this repo:
+
+```bash
+npm run fetch-apps -- --line ore-site ojs [--update]   # the checkout on `ore`, built; the MySQL database
+node ../pkp-e2e-sec/ore-site/setup.js                  # theme and plugins at their pins, reset, install, the ORE journal and its content
+PKP_E2E_LINE=ore-site PROBE_FEATURE=ore-site PROBE_AGENT=<id> node bin/probe.js ojs <script>   # a walk; the journal's path is `ore`
+```
+
+`setup.js` resets the line's database each time, so it is also the
+reset. The theme is cloned with the bot's GitHub login, which the
+maintainer gave read access to it. Its ports sit above the plugin
+sandbox's (slot 0: 23000, the probe server 23050).
+
 | Line | Checkouts | Base ports ojs/omp/ops (slot 0) | Test DBs | PHP | Node (JS build) | Overlays |
 |---|---|---|---|---|---|---|
 | `stable-3_5_0` | `checkouts/stable-3_5_0/<app>` | 9000/9100/9200 | `<app>_test_3_5` | system `php` (8.3) | system (22) | the line folder's own copy (`lines/stable-3_5_0/`) |
 | `ore` | `checkouts/ore/ojs` (OJS only) | 16000 | `ojs_test_ore` | system `php` (8.3) | system (22) | the line folder's own copy (`lines/ore/`) |
+| `ore-site` | `checkouts/ore-site/ojs` (OJS only) | 23000 | `ojs_test_ores` (MySQL) | system `php` (8.3) | system (22) | `lines/ore/`'s copy |
 | `stable-3_4_0` | `checkouts/stable-3_4_0/<app>` | 10000/10100/10200 | `<app>_test_3_4` | `/usr/bin/php8.2` | 16.20.2 | install and user tools only |
 | `stable-3_3_0` | `checkouts/stable-3_3_0/<app>` | 11000/11100/11200 | `<app>_test_3_3` | `/usr/bin/php8.2` | 12.22.12 | install and user tools only |
 

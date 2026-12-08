@@ -51,7 +51,7 @@
  */
 const path = require('path');
 const {spawn} = require('child_process');
-const {APPS, REPO_ROOT} = require('./apps.js');
+const {APPS, LINES, REPO_ROOT} = require('./apps.js');
 
 const USAGE = 'usage: node bin/test-app.js <ojs|omp|ops> [playwright args…]';
 const CLI = require.resolve('@playwright/test/cli');
@@ -66,7 +66,7 @@ if (!appName || !APPS[appName]) {
 require('../shared/playwright/test-lock.js').acquire(`test:${appName} ${callerArgs.join(' ')}`, {app: appName});
 // A stable version with a suite of its own (lines/<branch>/, selected by
 // PKP_E2E_LINE) runs from its folder's config.
-const lineConfig = `lines/${process.env.PKP_E2E_LINE}/${appName}.config.js`;
+const lineConfig = `lines/${(LINES[process.env.PKP_E2E_LINE] || {}).folder || process.env.PKP_E2E_LINE}/${appName}.config.js`;
 const config =
     process.env.PKP_E2E_LINE && require('fs').existsSync(path.join(REPO_ROOT, lineConfig))
         ? lineConfig

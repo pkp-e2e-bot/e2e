@@ -46,6 +46,12 @@ const LINES = {
     // every slot's lines (slot 0: 16000, slots 3–5: 20000…). pkp/datasets has no
     // `ore` branch: its dataset fleets load `main`'s (`dataset`, shared/playwright/dataset.js).
     'ore': {branch: 'ore', portShift: 8000, dbSuffix: '_ore', overlays: 'main', dataset: 'main'},
+    // The ORE site (harness.md "The ORE site"): `ore` once more, on MySQL as
+    // the ORE project runs it, with the site's theme and plugins laid over
+    // the checkout by the private repo's ore-site/setup.js. `folder` names
+    // the lines/ folder whose seeding code and setup it uses (`ore`'s: the
+    // same branch). Ports above the plugin sandbox's 19000 (slot 0: 23000).
+    'ore-site': {branch: 'ore', portShift: 15000, dbSuffix: '_ores', overlays: 'main', dataset: 'main', db: 'mysql', folder: 'ore'},
     'stable-3_4_0': {branch: 'stable-3_4_0', portShift: 2000, dbSuffix: '_3_4', overlays: 'install', php: '8.2', node: '16.20.2'},
     // 3.3 names its locales en_US-style (3.4 moved to `en`).
     'stable-3_3_0': {branch: 'stable-3_3_0', portShift: 3000, dbSuffix: '_3_3', overlays: 'install', php: '8.2', node: '12.22.12', locales: 'en_US,fr_CA'},
@@ -94,6 +100,11 @@ function resolveSlot() {
         smtpPort: 1025 + n,
         apiKey: n ? `playwright-test-key-s${n}` : 'playwright-test-key',
     };
+}
+
+/** The lines/ folder a line takes its seeding code, setup and suite from: its own name unless it names another's (`folder`). */
+function lineFolder(line = resolveLine()) {
+    return line ? path.join(REPO_ROOT, 'lines', line.folder || line.name) : null;
 }
 
 /** The test DB name of an app on this slot and line. */
@@ -246,4 +257,4 @@ function configuredApps() {
     return Object.keys(APPS).filter((name) => !!process.env[`${name.toUpperCase()}_ROOT`]);
 }
 
-module.exports = {APPS, LINES, DB_SERVERS, DB_USER, REPO_ROOT, RUNTIMES_DIR, SLOT_PORT_STEP, slotPortShift, resolveApp, resolveLine, resolveSlot, dbName, configuredApps};
+module.exports = {APPS, LINES, DB_SERVERS, DB_USER, REPO_ROOT, RUNTIMES_DIR, SLOT_PORT_STEP, slotPortShift, resolveApp, resolveLine, resolveSlot, lineFolder, dbName, configuredApps};

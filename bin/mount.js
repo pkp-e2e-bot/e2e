@@ -24,7 +24,7 @@
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
-const {REPO_ROOT, resolveApp, resolveLine, configuredApps} = require('./apps.js');
+const {REPO_ROOT, resolveApp, resolveLine, lineFolder, configuredApps} = require('./apps.js');
 
 const EXCLUDE_BEGIN = '# >>> pkp-e2e mount (managed block — do not edit)';
 const EXCLUDE_END = '# <<< pkp-e2e mount';
@@ -55,7 +55,7 @@ function overlayFiles(appName) {
     // mounts its own copy of the overlays where it holds one; main's serve
     // the rest (an app the version folder does not cover yet).
     const own = (...parts) => {
-        const dir = line && path.join(REPO_ROOT, 'lines', line.name, ...parts);
+        const dir = line && path.join(lineFolder(line), ...parts);
         return dir && fs.existsSync(dir) ? dir : path.join(REPO_ROOT, ...parts);
     };
     const appPhp = own('apps', appName, 'php');

@@ -36,7 +36,7 @@
 const fs = require('fs');
 const path = require('path');
 const {spawnSync} = require('child_process');
-const {APPS, REPO_ROOT} = require('./apps.js');
+const {APPS, LINES, REPO_ROOT} = require('./apps.js');
 const {resolveProbeApp} = require('../shared/playwright/probe/index.js');
 const {parseDatasetFlag, resetDataset, datasetFleet, query} = require('../shared/playwright/dataset.js');
 
@@ -262,7 +262,7 @@ let ok = true;
         const setupLog = path.join(reportDir, `setup-${name}.log`);
         // A stable version with a folder of its own (docs/process/VERSIONS.md)
         // is set up from that folder's config: its seed roster, its test library.
-        const lineConfig = `lines/${process.env.PKP_E2E_LINE}/${name}.config.js`;
+        const lineConfig = `lines/${(LINES[process.env.PKP_E2E_LINE] || {}).folder || process.env.PKP_E2E_LINE}/${name}.config.js`;
         const config =
             process.env.PKP_E2E_LINE && fs.existsSync(path.join(REPO_ROOT, lineConfig)) ? lineConfig : `configs/${name}.config.js`;
         const setupArgs = ['playwright', 'test', '-c', config, '--project=setup', '--reporter=list'];
