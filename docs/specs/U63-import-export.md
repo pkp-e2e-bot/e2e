@@ -1181,10 +1181,11 @@ journal to another) with throwaway accounts. <sup>sc</sup>
 7. **PubMed: the NLM title and the lists** {OJS}
 
    Given: Journal Manager of a scratch journal whose "NLM Title
-   Abbreviation" was never saved (a new journal's state), holding
-   "Axolotl limb memory", published in its published issue, beside an
-   unpublished issue with nothing in it, and "Okapi field notes",
-   submitted.
+   Abbreviation" was never saved (a new journal's state) and whose
+   "Online ISSN" is 1234-5679 (PubMed's format requires an ISSN),
+   holding "Axolotl limb memory", published in its published issue,
+   beside an unpublished issue with nothing in it, and "Okapi field
+   notes", submitted.
 
    - **The page**: open Tools › "PubMed XML Export Plugin": its tabs are
      "Settings" (open), "Export Articles" and "Export Issues" (Rule 29).
@@ -1197,14 +1198,21 @@ journal to another) with throwaway accounts. <sup>sc</sup>
    - **"Export Articles"**: the tab lists "Axolotl limb memory" and
      "Okapi field notes". Press "Select All": both are ticked and the
      button reads "Select None". Press "Select None": both are unticked.
-     "Export Articles" sits under the list and is not pressed here
-     (Rules 15, 31; Coverage, Planned).
+     Tick "Axolotl limb memory" and press "Export Articles":
+     `pubmed-{date}-articles-{journal id}.xml` downloads, holding one
+     article, "Axolotl limb memory", under the journal title "J Pub
+     Knowl" and the ISSN 1234-5679 (Rules 15, 30, 31).
    - **"Export Issues"**: the tab lists both issues under the columns
      "Select", "Issue" and "Items", the published one with 1 item and
-     the unpublished one with 0, with "Export Issues" under the list,
-     not pressed here (Rules 18, 32).
+     the unpublished one with 0, with "Export Issues" under the list.
+     Tick the published issue and press "Export Issues":
+     `pubmed-{date}-issues-{journal id}.xml` downloads, holding
+     "Axolotl limb memory" (Rules 18, 32).
    - **Control**: reload the page: it opens on "Settings" again, and
      "NLM Title Abbreviation" reads "J Pub Knowl" (Rule 30).
+   - **The abbreviation saved empty**: empty the box and press "Save",
+     then export "Axolotl limb memory" again from "Export Articles": the
+     file's journal title is the journal's name (Settings bullet 6).
      <sup>sc</sup>
 
    A press and a preprint server have no PubMed tool (scenario 1).
@@ -1548,13 +1556,6 @@ Left out of the scenarios above, by reason:
     DOAJ "Articles" list's "Article Title" and "Authors" search
     finding an article typed in lower case; and its issue link opening
     the window headed with the issue's name {OJS} [report 2026-10-01]
-  - the PubMed file downloading from "Export Articles" and "Export
-    Issues" on a journal with an ISSN, which PubMed's format requires,
-    and the journal title it carries: the journal's name before "NLM
-    Title Abbreviation" is saved and after it is saved empty (retired
-    OJS3), the abbreviation after (Rules 30–32; Settings bullet 6), now
-    that the check needs no other website (retired OJS4) {OJS}
-    [upstream 2026-12-08]
   - scenario 4's "Contributors of three types", "A Person with no
     email" and "The copies exported" on a press and a preprint server,
     where an "Organization or group" with no email gets "The author
@@ -1562,6 +1563,9 @@ Left out of the scenarios above, by reason:
     ORCID iD (Rules 10a, 12b, 20c): waits for OMP and OPS `main` to
     take pkp-lib#11972 [upstream 2026-11-24]
 - **Nothing new to test**:
+  - the PubMed file of a journal whose "NLM Title Abbreviation" was
+    never saved: the journal's name, the same fallback as the box saved
+    empty in scenario 7 (Settings bullet 6)
   - "Import" pressed with no file up, and with a file that is not XML
     (Rule 13)
   - "Import Users" pressed with no file up, and pressed again with the
@@ -2129,6 +2133,7 @@ of that format from DOAJ's site; where the site cannot be reached, the
 server fails and every export is refused with a "Validation errors:"
 page, whatever the file holds.
 Basis: probe, 2026-10-01. <sup>f-ojs7</sup>
+Report: refresh owed — pkp/ojs#6208 (`main`, `67511606bb`) and #6209 (3.5, `de74352074`), for pkp/pkp-lib#13970, fixed the PubMed half of the shared report (OJS4, retired): `PubMedExportPlugin` gained `executeExportFilter()` and `getBundledDtdPath()`, `ArticlePubMedXmlFilter` the `DTD_URL` constant its DOCTYPE uses, and the plugin's `dtd/` folder holds NLM's 26 files; the report narrows to DOAJ (its title, Summary, Steps 1–4, Cause, Proposed fix, Affects, Tracked in) and pkp/pkp-lib#13970 leaves its Upstream line for the "Fixed" history (2026-12-08)
 
 <a id="ojs8"></a>
 **OJS8 — "Register" skips the XML check** · ❓ · minor.
@@ -3331,7 +3336,9 @@ the masthead"; 12's "rook" is a `users[]` `sectionEditor` and its
 files name rook's own username and email. The day of the import is
 the server's, in UTC (`seed-facts.md`). nutmeg's sign-in goes through
 the login form. Scenarios 7 to 10: `issues[]` with one `published`
-issue (7 also an unpublished one) and `POST scenarios/submission` with
+issue (7 also an unpublished one, and `onlineIssn: '1234-5679'`, set
+before the publish, which stamps it on the publication) and `POST
+scenarios/submission` with
 `published` and `issue` for each article, 8's submitted by a throwaway
 `author` named Ada Lovelace; 10 adds `enableDois: true`, `doiPrefix:
 '10.1234'` and `doiVersioning: true`. The new versions of scenarios 8

@@ -32,7 +32,7 @@
  * other scenario seeds its own scratch journals with `POST
  * scenarios/context` (a principal contact, a throwaway Journal Manager
  * named in both journals of S1, S4 and S6; S4's `metadata`, S6's
- * `masthead`) and `POST scenarios/submission` (`files[]`, `reviewRounds[]`,
+ * `masthead`, S7's `onlineIssn`) and `POST scenarios/submission` (`files[]`, `reviewRounds[]`,
  * `decisions[]`, `published`, `issue`, `author`). Three test-side workarounds the
  * footnote names: S4's three statements put through the publications API
  * (`putPublication`), S4's "Organization or group" and "Anonymous"
@@ -173,6 +173,20 @@ function user(username, givenName, familyName, roles) {
 
 /** A scratch journal's principal contact (footnote sc). */
 const contact = (tag) => ({contactName: 'Pat Contact', contactEmail: mailOf(`${tag}pc`), country: 'CA'});
+
+/** S7's journal ISSN: PubMed's format requires one (`Journal` holds `Issn`). */
+const PUBMED_ISSN = '1234-5679';
+
+/** Tick Axolotl on the PubMed "Export Articles" tab and read the file "Export Articles" downloads. */
+async function exportPubMedArticle(page, pubmed) {
+    await pubmed.list.box(AXOLOTL).check();
+    return downloadFrom(page, () => pubmed.list.exportButton().click());
+}
+
+/** The text of every `<field>` element of a PubMed file, in order. */
+function pubMedField(xml, field) {
+    return [...xml.matchAll(new RegExp(`<${field}>([^<]*)</${field}>`, 'g'))].map((m) => m[1]);
+}
 
 /** A page as `username`, recording the notices at the top right. */
 async function pageAs(asUser, username) {
@@ -1099,6 +1113,8 @@ test.describe('Import & export', () => {
         await ojsApi.createContext({
             tag,
             context: contact(tag),
+            // PubMed's format requires an ISSN; seeded before the publish, which stamps it.
+            onlineIssn: PUBMED_ISSN,
             users: [user(manager, 'Mona', 'Manager', ['manager']), user(ada, 'Ada', 'Lovelace', ['author'])],
             issues: [
                 {...PUBLISHED_ISSUE, published: true},
@@ -1126,7 +1142,7 @@ test.describe('Import & export', () => {
         await expectToolNotice(page, SAVED);
 
         // "Export Articles": both articles; "Select All" / "Select None";
-        // "Export Articles" not pressed (Rules 15, 31; Coverage, Planned).
+        // Axolotl exported under the saved abbreviation (Rules 15, 30, 31).
         await pubmed.openExportTab();
         const list = pubmed.list;
         await list.expectTitles([AXOLOTL, OKAPI]);
@@ -1136,15 +1152,24 @@ test.describe('Import & export', () => {
         await list.selectButton().click();
         for (const title of [AXOLOTL, OKAPI]) await expect(list.box(title), title).not.toBeChecked();
         await expect(list.exportButton()).toBeVisible();
+        const articles = await exportPubMedArticle(page, pubmed);
+        expect(articles.name).toMatch(/^pubmed-\d{8}-\d{6}-articles-\d+\.xml$/);
+        expect(pubMedField(articles.text, 'ArticleTitle')).toEqual([AXOLOTL]);
+        expect(pubMedField(articles.text, 'JournalTitle')).toEqual(['J Pub Knowl']);
+        expect(pubMedField(articles.text, 'Issn')).toEqual([PUBMED_ISSN]);
 
-        // "Export Issues": both issues, 1 item and 0, "Export Issues" not
-        // pressed (Rules 18, 32).
+        // "Export Issues": both issues, 1 item and 0; the published one
+        // exported holds Axolotl (Rules 18, 32).
         await pubmed.openIssuesTab();
         await expect(pubmed.issues.columns()).toHaveText(['Select', 'Issue', 'Items']);
         await expect(pubmed.issues.rows()).toHaveCount(2);
         await expect(pubmed.issues.itemsCell(ISSUE_1)).toHaveText(/^\s*1\s*$/);
         await expect(pubmed.issues.itemsCell(ISSUE_2)).toHaveText(/^\s*0\s*$/);
         await expect(pubmed.issues.exportButton()).toBeVisible();
+        await pubmed.issues.box(ISSUE_1).check();
+        const issues = await downloadFrom(page, () => pubmed.issues.exportButton().click());
+        expect(issues.name).toMatch(/^pubmed-\d{8}-\d{6}-issues-\d+\.xml$/);
+        expect(pubMedField(issues.text, 'ArticleTitle')).toEqual([AXOLOTL]);
 
         // Control: reloaded, the page opens on "Settings" with the saved
         // abbreviation (Rule 30).
@@ -1153,6 +1178,15 @@ test.describe('Import & export', () => {
         await pubmed.expectSelected('Settings');
         await pubmed.expectSettingsLoaded();
         await expect(pubmed.nlmBox()).toHaveValue('J Pub Knowl');
+
+        // The abbreviation saved empty: the file names the journal by its
+        // name (Settings bullet 6).
+        await pubmed.nlmBox().fill('');
+        await pubmed.save();
+        await expectToolNotice(page, SAVED);
+        await pubmed.openExportTab();
+        const unnamed = await exportPubMedArticle(page, pubmed);
+        expect(pubMedField(unnamed.text, 'JournalTitle')).toEqual([`Scratch context ${tag}`]);
     });
 
     test('S8: DOAJ: exporting and marking articles', async ({asUser, ojsApi}, testInfo) => {
