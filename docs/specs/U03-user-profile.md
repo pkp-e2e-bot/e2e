@@ -1229,7 +1229,7 @@ unless its Basis line says otherwise.
 | [A20](#a20) | After a newcomer registers with an existing reviewing interest, accounts that save their Roles tab list it twice | 🐞 | low | issues (claude), 2026-10-15 — re-verified |
 | [A25](#a25) | After a password change, a page left open in another browser drops its next save or tab press instead of going to the Login page | 🐞 | medium · crash: script | issues (claude), 2026-10-15 — re-verified |
 | [A27](#a27) | An API request with a malformed key is refused with "{$error}" where the reason should be | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
-| [A28](#a28) | An email change's "reject" link mailed before the upgrade ends on a blank page, and the request stays pending | 🐞 | medium · crash: server | — |
+| [A28](#a28) | An email-change "reject" link mailed before the upgrade ends on a blank error page, the request still pending | 🐞 | low · crash: server | issues (claude), 2026-12-08 — re-verified |
 | [OPS2](#ops2) | A preprint server sends the email-change message but its emails list has no "Change Email Address Invitation" row to edit | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [OPS3](#ops3) | On a preprint server, saving the Profile's Roles tab erases the account's reviewing interests | 🐞 | low | issues (claude), 2026-10-15 — re-verified |
 | [A5](#a5) | The "role scheduled to begin" banner shows in any journal where the user has no role, even when the waiting role is elsewhere, and gives the earliest waiting date on the site | ❓ | minor | claim check (claude), 2026-10-14 — widened |
@@ -1608,21 +1608,25 @@ with the key.
 Since: 2023-10-13 (3 years) · Basis: probe, 2026-10-21. <sup>[f-a27](#fn-a27)</sup>
 
 <a id="a28"></a>
-**A28 — An email change's "reject" link mailed before the upgrade ends on a blank page** · 🐞 · medium · crash: server.
-A user with a role in a one-language journal on a site with two
-languages requested an email change on the journal's Contact tab before
-the site moved to the code of 2026-09-16 (3.5 sites: the release that
-carries its backport). After the upgrade they open the message's
-"reject" link: the "Decline Invitation" page opens, but "Confirm Decline
-Invitation" gives a blank page with no title and no text, and Profile ›
-Contact still shows the request pending. The user expected the request
-to be discarded and to land on their Contact tab (Rule 6d). They cannot
-reject the change from that message; it stays pending until it expires.
-A "reject" link mailed after the upgrade declines normally, so the fault
-ends when the old messages' links expire. The same change moved the
-landing of [A18](#a18).
-Since: 2026-09-16 (pkp/pkp-lib#13181) · Basis: probe, 2026-09-18 (OJS, OMP, OPS); 2026-09-25 (OJS). <sup>[f-a28](#fn-a28)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1155 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**A28 — An email-change "reject" link mailed before the upgrade ends on a blank error page, the request still pending** · 🐞 · low · crash: server.
+When a user asks for a new email address on their Profile, the account's
+current address receives a message with two links: "confirm" makes the
+change, and "reject" turns it down. "Reject" opens a page headed
+"Decline Invitation". If the message was mailed before the site
+upgraded to a release with this change (on 3.5, 3.5.0-6 or later), its
+"Confirm Decline Invitation" button fails on the server: a blank page,
+and the request stays pending.
+
+Nothing changes on the account: the address changes only through that
+same message's "confirm" link, which still works after the failed
+reject. The request lapses after three days by default, and the account
+holder can discard it sooner with "Cancel" on Profile › Contact.
+
+It needs a journal, press or server with fewer interface languages than
+its site, such as an English-only journal on a site with English and
+French. Messages mailed after the upgrade are not affected, so a site
+is exposed only for the three days after its upgrade.
+Since: 2026-09-16 (pkp/pkp-lib#13181) · Basis: probe, 2026-09-18 (OJS, OMP, OPS); 2026-09-25 (OJS); 2026-12-08 (OJS, OMP, OPS, main and 3.5). <sup>[f-a28](#fn-a28)</sup>
 
 ### OMP
 

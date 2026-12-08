@@ -1,0 +1,11 @@
+--- a/lib/pkp/classes/invitation/core/InvitationActionRedirectController.php
++++ b/lib/pkp/classes/invitation/core/InvitationActionRedirectController.php
+@@ -49,7 +49,7 @@
+         $declineUrl = PKPApplication::get()->getDispatcher()->url(
+             PKPApplication::get()->getRequest(),
+             PKPApplication::ROUTE_PAGE,
+-            $this->invitation->getContextPath(),
++            null, // the context serving this page: the form posts back where it was opened
+             'invitation',
+             'confirmDecline',
+             null,
