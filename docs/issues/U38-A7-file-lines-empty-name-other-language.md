@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: none (code; the file name was stored as plain text)
 - **Introduced** `pkp/pkp-lib#9070` for `pkp/pkp-lib#9067` · [276ba73d4a](https://github.com/pkp/pkp-lib/commit/276ba73d4ae1c5767bb8c1f04d75b3a03c17e1c8) · 2023-06-06 · Vitalii Bezsheiko (Vitaliy-1)
-- **Upstream** none found (2026-10-04)
+- **Upstream** pkp/pkp-lib#11997 (open), the same empty name, reported with a literal `{$filename}` on lines carried over from 3.3, a second fault this report does not cover (found 2026-12-08 by the pkp-lib triage)
 - **Tracked in** spec U38 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U38-submission-activity-log-and-notes.md#a7)
 - **Checked** 2026-10-04, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
