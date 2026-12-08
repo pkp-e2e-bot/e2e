@@ -367,6 +367,17 @@ bottom, then "Save": <sup>q</sup>
     in all. With no row the table reads "No articles were found with usage
     statistics matching these parameters." A press's and a preprint
     server's wording of both lines is in Fields. <sup>f</sup>
+    - 12a. On "Articles", "Issues" {OJS} and "Journal", everything under
+      the chart is marked for screen readers as a *live region*: a part
+      of the page whose changes a screen reader reads out by itself,
+      once it has finished what it is saying. That part holds the
+      table's title with what sits at its right ("{n} of {total}
+      articles", "Download Report"), the table (its search box
+      included) and the page numbers; on "Journal", the title, "Download
+      Report" and the one-row table. Choosing a new range, a name under
+      "Filters" or another page, searching, or pressing "Total" rewrites
+      the rows inside it ⚠ [A22](#a22). The chart, the date range and
+      the "Filters" panel are outside it. <sup>y</sup>
 13. **Search.** The box in the "Title" heading ("Search by title, author
     and ID") applies on Enter: the chart and the table narrow to the
     published articles whose title, author or ID match. The "×" in the box
@@ -1259,6 +1270,8 @@ Left out of the scenarios above, by reason:
   - A20 (a title or the journal's name holding a backslash followed by
     a double quote in the spreadsheets; Fields)
   - A21 (a search phrase holding a backslash; Rule 13)
+  - A22 (the live region around the tables of "Articles", "Issues"
+    {OJS} and "Journal"; Rule 12a)
   - OJS1 (the Release 4 page beside "Counter R5"; Rule 25; scenario 12
     marks it)
   - OJS2 (one HTML galley view counted once more per missing file it
@@ -1322,6 +1335,7 @@ unless an entry notes otherwise; the team settles them on spec review.
 | [A12](#a12) | The date range list does not close on Escape | ❓ | minor | — |
 | [A13](#a13) | After a preset, the "Custom Range" boxes still show the page's first range, and "Apply" on them undoes the preset | ❓ | minor | — |
 | [A18](#a18) | Statistics › Articles: Word downloads may place an article in the list, and above others, with no figure showing them | ❓ | minor | — |
+| [A22](#a22) | Statistics tables sit in a live region, so each change of range, filter, search, page or order may have a screen reader read the rows out | ❓ | minor | — |
 | [OJS1](#ojs1) | A journal still offers the retired COUNTER Release 4 reports beside "Counter R5" | ❓ | minor | — |
 | [OJS3](#ojs3) | The "Issues" search finds no issue by a bare volume or number | ❓ | minor | — |
 | [OJS7](#ojs7) | "COUNTER Reports": the XML file's "Created" time may read twelve hours early for a file made after noon | ❓ | minor | — |
@@ -1674,6 +1688,27 @@ for the same phrase.
 The same article is found by `u64r1`, so leaving the backslash out is a
 way round. Nothing says the backslash was the cause.
 Basis: probe, 2026-12-02. <sup>f-a21</sup>
+
+<a id="a22"></a>
+**A22 — Statistics tables sit in a live region, so each change of range, filter, search, page or order may have a screen reader read the rows out** · ❓ · minor.
+On Statistics › "Articles" ("Monographs", "Preprints"), "Issues" {OJS}
+and "Journal" ("Press", "Server"), everything under the chart, the
+whole table included, is a live region (Rule 12a). Choosing "Last 90
+days", a name under "Filters" or page "2", searching with Enter, or
+pressing "Total" rewrites the text of up to 30 rows there. A screen reader may
+then read every changed row and the page numbers out, when the user
+has only changed a setting. The search box is inside the region, so
+that reading starts while the focus is still in the box. No screen
+reader was tried: the page's markup and Chromium's accessibility tree
+show the region as live.
+Question: should the table leave the live region, with only a short
+summary such as the "{n} of {total} articles" line read out? Lean:
+yes (🐞); the region reads out far more than what changed, and
+pkp/pkp-lib#12681 has just removed the same marking from the chart's
+table for screen readers.
+The "Trends" table of "Editorial Activity" is marked the same way:
+see [Statistics — editorial activity & reports](U65-editorial-statistics.md).
+Basis: probe, 2026-12-08. <sup>f-a22</sup>
 
 ### OJS
 
@@ -2395,6 +2430,33 @@ publication date on, by month. No Word file was among them:
 chart is expected to count a Word download that "File Views" leaves out
 (A17); not driven (code read 2026-10-23).
 
+<a id="fn-y"></a>
+**y** — Rule 12a. The element under the chart is
+`<div class="pkpStats__panel" role="region" aria-live="polite">` in
+`lib/pkp/templates/stats/publications.tpl` and `context.tpl` and OJS
+`templates/stats/issues.tpl`, with no `aria-atomic`, `aria-relevant`,
+`aria-busy` or name; the marking dates from the page's first version
+(pkp/pkp-lib#3673, 2019). pkp/pkp-lib#12681 (2026-12-04) removed the
+same attributes from the chart's screen-reader table, and no
+`[aria-live]` is left under the chart. Live-probed 2026-12-08, `main`,
+OJS, OMP and OPS, two runs each, the Journal Manager and the Section
+Editor (Series Editor, Moderator) on a scratch context with 31
+published works: the attributes as above on every page and level;
+Chromium's node for it is `generic`, unnamed (so no `region`
+landmark), live `polite`, atomic false, relevant "additions text"; the
+date range control and the "Filters" panel are outside it. A
+MutationObserver on the element saw the same node kept on every press,
+and: "Last 90 days" on "Articles" swapping the text of all 30 rows (60
+text nodes) and the count line ("30 of 31" to "30 of 32") and
+rebuilding the page buttons; page "2" removing 29 rows; "Total"
+pressed there adding 29 rows back on page 1; the search "Paged work
+07" with Enter removing 29 rows and the page numbers while the focus
+stayed in the box, its "Clear search phrase" adding them back; a
+section (series) under "Filters" leaving 15 rows rewritten and "15 of
+15"; the same on "Issues" {OJS} (search "Vol. 7"); on "Journal" the
+range rewriting the one total (5 to 45). No screen reader was driven.
+Kept script: `shared/playwright/checks/U64/I08F/i08f.js`.
+
 <a id="fn-sc"></a>
 **sc** — Scenarios. Scenarios 1 to 10 run on OJS, OMP and OPS, 11 to 13
 on OJS. Scenarios 1 and 2 read `publicknowledge`, whose usage is never
@@ -2890,6 +2952,16 @@ OPS on PostgreSQL, two runs each as the scratch context's manager:
 "preprints"); `I27H` gave "2 of 2", `",split` and `Plain "q", ok` "1
 of 1".
 Issue report: [pkp-e2e#1132](https://github.com/pkp/e2e/issues/1132) ([docs/issues/U64-A21-search-phrase-backslash-finds-nothing.md](../issues/U64-A21-search-phrase-backslash-finds-nothing.md)).
+
+<a id="fn-f-a22"></a>
+**f-a22** — fn-y. Live-probed 2026-12-08, three apps, two runs, both
+levels: the element under the chart is live, and every press listed
+there rewrote rows inside it; what a screen reader then speaks was not
+tried (no screen reader on the test machine). The "Trends" table of
+"Editorial Activity" (`lib/pkp/templates/stats/editorial.tpl`,
+`.pkpStats__table`) carries the same attributes; its range or filter
+rewrites only the cells whose figure changed and the date column's
+heading.
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn-p. Live-probed 2026-09-27: td11; the side menu offers
