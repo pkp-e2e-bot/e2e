@@ -642,6 +642,11 @@ sidebar, Settings bullet 13), headed "Subscription"; its lines are Rule
   is *Payments & APCs*'s.
 - **A new institution** is added to the journal's [Institutions](U66-institutions.md) list by
   every institutional purchase (Rule 29).
+- **In the server's log.** Each opening of "Purchase Individual
+  Subscription" for a new subscription (Rule 28) writes a PHP
+  deprecation notice to the server's log ⚠ [A34](#a34). The first
+  opening of "My Subscriptions" (Rule 27) on a new journal writes eleven
+  ⚠ [A35](#a35). <sup>f-a34</sup> <sup>f-a35</sup>
 - Nothing else sends email: creating, editing, renewing and deleting
   subscriptions and types, saving the policies and changing the
   publishing mode are silent. <sup>g</sup>
@@ -1537,6 +1542,12 @@ Left out of the scenarios above, by reason:
   - A32 (an article published with no issue that no screen can make
     open access; Rule 7)
   - A33 (a paid membership opening nothing; Settings bullet 7)
+  - A34 (the deprecation notice each opening of "Purchase Individual
+    Subscription" for a new subscription writes to the server's log;
+    Side effects; scenario 9 passes it)
+  - A35 (the eleven deprecation notices the first opening of "My
+    Subscriptions" on a new journal writes to the server's log; Side
+    effects)
   - OPS1 (a preprint server's "Posting Mode" not kept; Purpose;
     scenario 16 passes it)
 - **No seed**:
@@ -1593,6 +1604,8 @@ entry notes otherwise; the team settles them on spec review.
 | [A29](#a29) | Readers get the "Free to read" email twice for an issue opening on 1 March, May, July, October or December | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [A31](#a31) | In Uzbek (Latin), subscription screens print "{$ x}", "{$ price}" and "{$ date}" instead of the values | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A33](#a33) | A reader who has paid the "Association Membership" is refused restricted galleys like any other reader | 🐞 | medium | issues (claude), 2026-11-23 — re-verified |
+| [A34](#a34) | Each opening of "Purchase Individual Subscription" for a new subscription writes a PHP deprecation notice to the server's log | 🐞 | invisible | — |
+| [A35](#a35) | The first opening of "My Subscriptions" on a new journal writes eleven PHP deprecation notices to the server's log | 🐞 | invisible | — |
 | [OPS1](#ops1) | A preprint server's "Posting Mode" says "Saved" but keeps nothing, so the server goes on posting {OPS} | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [A1](#a1) | "Publishing Mode" shows no choice on a new journal, which publishes as open access | ❓ | minor | — |
 | [A5](#a5) | Without payments set up, a signed-in reader pressing a locked galley lands on the home page with no word | ❓ | user-visible | — |
@@ -2013,6 +2026,34 @@ page links to, so few readers reach this; a Journal Manager can give a
 member an individual subscription instead.
 Basis: probe + walk, 2026-11-23. <sup>f-a33</sup>
 
+<a id="a34"></a>
+**A34 — Each opening of "Purchase Individual Subscription" for a new subscription writes a PHP deprecation notice to the server's log** · 🐞 · invisible.
+Every opening of "Purchase Individual Subscription" through "Purchase
+New Subscription", or by its address, adds one line to the server's
+log: "rawurlencode(): Passing null to parameter #1 ($string) of type
+string is deprecated". It comes for Readers and the Journal Manager
+alike, and on a journal with no subscription type too. The page shows
+as usual, and "Save" works. Opening the page for an existing
+subscription ("Purchase" on "My Subscriptions"), and opening
+"Purchase Institutional Subscription", add none. The cause: the page
+builds the address its "Save" sends to from the subscription it is
+opened for, and uses the missing one unchecked. Expected a clean log;
+observed one notice per opening.
+Basis: probe, 2026-12-08. <sup>f-a34</sup>
+
+<a id="a35"></a>
+**A35 — The first opening of "My Subscriptions" on a new journal writes eleven PHP deprecation notices to the server's log** · 🐞 · invisible.
+A signed-in reader opens "My Subscriptions" for the first time on a
+newly created journal. The page shows as usual, but the server's log
+gains eleven lines "Using unregistered static method "…" in a template
+is deprecated and will be removed in a future release.", one for each
+place the page tests a subscription's status. Later openings, by that
+reader or others, write none. Expected a clean log; observed eleven
+notices. The notices announce that a later release of the template
+library drops what the page relies on. Site Settings writes the same
+kind of notice ([Site settings A13](U60-site-settings.md#a13)).
+Basis: probe, 2026-12-08. <sup>f-a35</sup>
+
 ### OPS
 
 <a id="ops1"></a>
@@ -2248,7 +2289,7 @@ Issue report: [pkp-e2e#398](https://github.com/pkp/e2e/issues/398) ([docs/issues
 Issue report: [pkp-e2e#400](https://github.com/pkp/e2e/issues/400) ([docs/issues/U51-A11-institutional-purchase-adds-institution-each-time.md](../issues/U51-A11-institutional-purchase-adds-institution-each-time.md)).
 
 <a id="fn-f-a12"></a>
-**f-a12** — `UserHandler::purchaseSubscription()` has no sign-in check: with no user, `$user->getId()` is called on nothing (the individual path in `subscriptionExistsByUserForJournal()`, the institutional path in the form's constructor). The page router authorises page requests by default. Live-probed 2026-09-25 (td19): signed out, `GET {journal}/user/purchaseSubscription/individual` and `GET …/institutional` answered HTTP 500 with an empty body. The membership address is typed, no page linking to it: `{journal}/user/payMembership` (note f-a33).
+**f-a12** — `UserHandler::purchaseSubscription()` has no sign-in check: with no user, `$user->getId()` is called on nothing as the handler builds its arguments: on the individual path the argument to `subscriptionExistsByUserForJournal()`, on the institutional path the argument to the `UserInstitutionalSubscriptionForm` constructor; `UserHandler::payMembership()` fails the same way on the argument to `createQueuedPayment()`. The page router authorises page requests by default. Live-probed 2026-09-25 (td19): signed out, `GET {journal}/user/purchaseSubscription/individual` and `GET …/institutional` answered HTTP 500 with an empty body. The membership address is typed, no page linking to it: `{journal}/user/payMembership` (note f-a33). Live-probed again 2026-12-08 (OJS `main` `baf7bfcec1`, two runs; kept script `shared/playwright/checks/U51/I08B/i08b.js`): signed out, both purchase addresses (on a journal with types and on one with payments set up and no type) and `{journal}/user/payMembership` answered HTTP 500 with an empty page, the log reading "Uncaught Error: Call to a member function getId() on null in …/pages/user/UserHandler.php" each time; the membership request added no queued payment.
 Issue report: [pkp-e2e#358](https://github.com/pkp/e2e/issues/358) ([docs/issues/U52-A9-membership-address-signed-out-blank-page.md](../issues/U52-A9-membership-address-signed-out-blank-page.md)).
 
 <a id="fn-f-a13"></a>
@@ -2334,6 +2375,12 @@ Issue report: [pkp-e2e#1054](https://github.com/pkp/e2e/issues/1054) ([docs/issu
 <a id="fn-f-a33"></a>
 **f-a33** — `dateEndMembership` is not a property of `lib/pkp/schemas/user.json`. `EntityDAO::_update()` passes the user through `PKPSchemaService::sanitize()`, which drops it, so `OJSPaymentManager::fulfillQueuedPayment()` (the PayPal path; note o) stores nothing; `EntityDAO::fromRow()` loads only the settings the schema names, so `ArticleHandler::userCanViewGalley()` and `IssueHandler::userCanViewGalley()` read null for it (note e). The manual method's `notify` fulfils nothing (note o). OJS 3.3 read and wrote it with `getSetting()`/`updateSetting()` on `user_settings`; the 3.4 entity DAOs (`getData()`) broke it, and stable-3_5_0 and main read `getData()`. Live-probed 2026-11-23 (Settings bullet 7; Rule 11; A33), OJS main, two runs on scratch journals requiring subscriptions with "Manual Fee Payment" set up, an "Association Membership" fee of 7 and one published issue with a "Full Issue" PDF and an article PDF. A Reader who typed the journal's address followed by `user/payMembership` got "Manual Fee Payment" for an "Individual Membership Fee" of "7.00 (USD)" and pressed "Send notification of payment" ("Payment notification sent"; the principal contact got the "Manual Payment Notification"). The "Payments" tab read "No Items" for the Journal Manager and the Subscription Manager, "Individual Subscriptions" did not list the Reader, and no `completed_payments` row or membership setting was written. Before and after, the article PDF sent the Reader to the "Subscriptions" page and the "Full Issue" to "Manual Fee Payment" for a "Purchase Issue Fee" with no "Fee" line. A second Reader with a `dateEndMembership` a year ahead written into `user_settings` by hand was refused the same way, and no Profile tab nor "My Subscriptions" showed the date. Controls: a Reader with an active individual subscription opened both PDFs in the viewer; a Reader who bought an individual type was refused while it read "Awaiting Manual Payment" and opened both once the Journal Manager edited it to "Active". The PayPal store end needs the outside service and rests on the code above.
 Issue report: [pkp-e2e#1111](https://github.com/pkp/e2e/issues/1111) ([docs/issues/U51-A33-paid-member-refused-restricted-galleys.md](../issues/U51-A33-paid-member-refused-restricted-galleys.md)).
+
+<a id="fn-f-a34"></a>
+**f-a34** — `templates/frontend/pages/purchaseIndividualSubscription.tpl` builds the form's action as `{url op="payPurchaseSubscription" path="individual"|to_array:$subscriptionId}`. Opened with no subscription in the address (`UserHandler::purchaseSubscription()` for a user without an individual subscription), `$subscriptionId` is null, so the path array holds a null and `PKPPageRouter::url()`'s `array_map(rawurlencode(...), $path)` raises `E_DEPRECATED`; the form's address ends in a slash (`…/payPurchaseSubscription/individual/`), which `payPurchaseSubscription()` accepts as no id. `purchaseInstitutionalSubscription.tpl` adds the id only under `{if $subscriptionId}`. The line reaches the test installs' server log because the render runs under the template manager's own error level (note f-a35), not the PHP setting that drops deprecations. First seen 2026-12-04 in a plugin-review sandbox's PHP log (OJS `stable-3_5_0` `e8084ea26d`, not driven since; the template and the router read the same on `main`). Live-probed 2026-12-08 (Side effects, "In the server's log"; Rules 28, 31; OJS `main` `baf7bfcec1`, scratch journals, two runs; kept script `shared/playwright/checks/U51/I08B/i08b.js`): `PHP Deprecated:  rawurlencode(): Passing null to parameter #1 ($string) of type string is deprecated in …/lib/pkp/classes/core/PKPPageRouter.php` came on each opening, by a Reader's "Purchase New Subscription", the address typed, a second Reader, the Journal Manager, and on a journal with payments set up and no type; the request replayed through the PHP CLI with `E_ALL` in the Reader's session printed the same and rendered the page. A Reader with an active subscription pressing "Purchase" opened `…/purchaseSubscription/individual/{id}`, whose form posts to `…/payPurchaseSubscription/individual/{id}`, and wrote nothing; "Purchase Institutional Subscription" wrote nothing, log and CLI alike. "Save" on the page posted to the slash address and showed "Manual Fee Payment", "Subscription Fee (I08B Individual)" and "10.00 (USD)"; the subscription was stored "Awaiting Manual Payment" with today as start and end.
+
+<a id="fn-f-a35"></a>
+**f-a35** — `templates/frontend/pages/userSubscriptions.tpl` compares each subscription's status with `\APP\subscription\Subscription::SUBSCRIPTION_STATUS_AWAITING_ONLINE_PAYMENT`, `…_AWAITING_MANUAL_PAYMENT`, `…_ACTIVE` and `…_NEEDS_APPROVAL`, eleven times, and the class is not registered with Smarty. Smarty's template parser (`smarty_internal_templateparser.php`) raises each as `E_USER_DEPRECATED` while it compiles the template, so the lines come only on the render that compiles it; `PKPTemplateManager` sets Smarty's level to `E_ALL & ~E_NOTICE & ~E_WARNING`. Compiled templates are kept site-wide (`cache/t_compile`) until the template cache is emptied, so which opening counts as the first follows that cache, as for Site Settings (U60 note f-a13); the runs saw it on each run's newly created journal and did not separate the two. The first line reads `PHP Deprecated:  Using unregistered static method "\APP\subscription\Subscription::SUBSCRIPTION_STATUS_AWAITING_ONLINE_PAYMENT" in a template is deprecated and will be removed in a future release. Use Smarty::registerClass to explicitly register a class for access.` Live-probed 2026-12-08 (Side effects, "In the server's log"; Rule 27; OJS `main` `baf7bfcec1`, two runs, each on a new scratch journal; kept script `shared/playwright/checks/U51/I08B/i08b.js`): a Reader's first opening wrote 11 lines; four later openings on the same journal, by that Reader, a second Reader and a Reader with an active subscription, wrote none; the page's text was the same each time.
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Live-probed 2026-09-23 by the Navigation menus claim check (its OPS2): "Saved" shown, the next load with neither choice marked, "Archives" still in the header; the Search claim check saw every role still reach the Search page. Live-probed 2026-09-25 (td1) on a scratch server: "OPS will not be used…" and "The server will provide open access…" each saved with "Saved" and came back unselected; with the second saved, the visitor and the Reader still saw "Archives", the preprint page and its PDF. OPS `schemas/context.json` has no `publishingMode`, so the context API drops the value (note b); OPS `OpsServerMustPublishPolicy` and the archive header still read it.
