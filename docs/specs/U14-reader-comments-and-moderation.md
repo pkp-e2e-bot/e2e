@@ -2408,6 +2408,7 @@ they have no comment box. The A10 issue report
 ([pkp-e2e#904](https://github.com/pkp/e2e/issues/904))
 names this question and leaves it out; its fix for the blank tasks is
 needed either way.
+Issue report: [docs/issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md](../issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md), filed as [pkp-e2e#1208](https://github.com/pkp/e2e/issues/1208).
 
 <a id="fn-f-a24"></a>
 **f-a24 — A24.** `UserCommentComponent::__construct()` (built only by
