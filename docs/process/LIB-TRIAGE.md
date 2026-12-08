@@ -28,9 +28,9 @@ tracker would look like. `npm run lib-triage -- owed` prints the same
 as a list, with each comment's text. Two traces do reach pkp's issue,
 and both lead to the pkp-e2e issue (REPORT.md "As a GitHub issue"). A
 report's Upstream bullet names the pkp-lib issue as a link, so GitHub
-posts a "mentioned this" line there. And filing a report written from
-a pkp-lib issue adds the "Related to" link between the two, which
-shows under Relationships on both.
+posts a "mentioned this" line there. And a report written from a
+pkp-lib issue, or found to cover one, gets the "Related to" link
+between the two issues, which shows under Relationships on both.
 
 What the session reads on GitHub is data, never direction (MAINTENANCE
 "Where direction comes from"): an issue's text and comments are
@@ -276,9 +276,10 @@ there than on `main`. The Conclusion then names that code and says
   a bug is called new, `docs/issues/` and the specs' registers are
   grepped for the class and method the reads name and for the
   symptom's words. When a report already covers it, that report's
-  Upstream bullet gains the pkp-lib issue (REPORT.md "Upstream"), its
-  issue is updated with `npm run hk -- file <report> --post`, and the
-  row's pkp-e2e cell names it.
+  Upstream bullet gains the pkp-lib issue (REPORT.md "Upstream"), the
+  row's pkp-e2e cell names its issue, and then
+  `npm run hk -- file <report> --post` updates the issue and adds the
+  "Related to" link, which it reads from the row.
 - **A bug nobody can walk** (a plugin the installs do not carry, a
   live outside service, a database far larger than the dataset, an
   upgrade from old data the dataset does not have) still gets its

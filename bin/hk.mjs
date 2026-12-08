@@ -299,7 +299,8 @@ function cmdResolved() {
 // --- related ---------------------------------------------------------------
 
 // GitHub's "Related to" link (an issue's Relationships) between a filed issue and each pkp issue that
-// is the same bug (REPORT.md "As a GitHub issue"). GitHub writes the link on both issues, so adding
+// is the same bug (REPORT.md "As a GitHub issue"): the team's copy, the report's origin, and a
+// pkp-lib issue the pkp-lib session found to be the same fault. GitHub writes the link on both issues, so adding
 // one takes a login that may write issues on pkp's repo as well: the bot's second token on the VM,
 // kept in its own gh folder (harness.md "The bot's GitHub logins"), and the session's own login where
 // that folder does not exist. Links are only ever added: one a person made by hand stays.
@@ -333,10 +334,32 @@ function relations(tags) {
     return out;
 }
 
+// The pkp-lib issues the pkp-lib session found to be the same fault as an issue filed earlier, each
+// side having met the bug on its own: the rows of its tracking file with the outcome `linked`
+// (LIB-TRIAGE.md "What a bug gets"). pkp-e2e issue number -> ["pkp/pkp-lib#12"].
+function triageLinks() {
+    const out = new Map();
+    let table = '';
+    for (const line of read('docs/tracking/pkp-lib-triage.md').split('\n')) {
+        const h = line.match(/^## (.+)$/);
+        if (h) { table = h[1].trim(); continue; }
+        const m = line.match(/^\| \[#(\d+)[a-z]?\]\(/);
+        if (!m || table !== 'Bugs') continue;
+        // A cell may hold an escaped pipe (a title). The columns are bin/lib-triage.mjs's.
+        const cells = line.replace(/\\\|/g, '\u0000').split('|').slice(1, -1).map((c) => c.trim());
+        if (cells[8] !== 'linked') continue;
+        for (const [, n] of cells[9].matchAll(/pkp-e2e#(\d+)/g)) out.set(+n, [...(out.get(+n) || []), `pkp/pkp-lib#${m[1]}`]);
+    }
+    return out;
+}
+// The pkp issues a filed report's issue is to be related to: the same bug by its Upstream bullet or by the pkp-lib session's row.
+const sameBugIssues = (r, linked = triageLinks()) => [...new Set([...sameBug(r.upstream), ...(r.issue ? linked.get(r.issue.number) || [] : [])])];
+
 // The links the reports' open pkp-e2e issues lack: [{ r, tag, from, to }].
 function owedLinks(list) {
+    const linked = triageLinks();
     const want = list.filter((r) => r.repo === REPO && r.issue && r.issue.state === 'OPEN')
-        .flatMap((r) => sameBug(r.upstream).map((tag) => ({ r, tag, own: `${REPO}#${r.issue.number}` })));
+        .flatMap((r) => sameBugIssues(r, linked).map((tag) => ({ r, tag, own: `${REPO}#${r.issue.number}` })));
     if (!want.length) return [];
     const known = relations([...new Set(want.flatMap((w) => [w.own, w.tag]))]);
     return want.filter((w) => known.has(w.own) && known.has(w.tag) && !known.get(w.own).related.has(w.tag))
@@ -362,7 +385,8 @@ function cmdRelated() {
     const owed = owedLinks(list);
     const lines = args.includes('--post') ? relate(owed) : owed.map((w) => `to relate   ${short(w.r)} to ${w.tag} ${w.r.file}`);
     console.log(lines.join('\n') || 'nothing to do');
-    console.log(`(${list.filter((r) => r.issue && r.issue.state === 'OPEN' && sameBug(r.upstream).length).length} open issues whose Upstream bullet names the team's copy or the report's origin)`);
+    const linked = triageLinks();
+    console.log(`(${list.filter((r) => r.issue && r.issue.state === 'OPEN' && sameBugIssues(r, linked).length).length} open issues with a pkp issue that is the same bug)`);
 }
 
 // --- file ------------------------------------------------------------------

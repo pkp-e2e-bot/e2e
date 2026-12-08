@@ -502,9 +502,12 @@ fault never becomes an issue report: "The header" above.) The filing:
 - The pkp issue that is the same bug also gets GitHub's "Related to"
   link, which shows under Relationships on both issues. It is the
   issue the Upstream bullet calls "the team's copy of this issue" or
-  "this report's origin". `hk file --post` adds the link when it files
-  or updates the issue. The other issues the bullet names (a wider
-  one, a follow-up, one covering part of the fault) get no such link.
+  "this report's origin", and a pkp-lib issue the pkp-lib session
+  found to be the same fault, met on pkp's side on its own (a `linked`
+  row of `docs/tracking/pkp-lib-triage.md`). `hk file --post` adds the
+  link when it files or updates the issue. The other issues the bullet
+  names (a wider one, a follow-up, one covering part of the fault) get
+  no such link.
 
 ## One report, one finding
 
