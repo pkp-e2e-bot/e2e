@@ -53,6 +53,9 @@ const SUMMARY = 'A journal of coastal studies.';
 const IMAGE = {file: 'profile-image-400.png'};
 const PDF = {label: 'PDF', file: 'article.pdf'};
 
+/** The four "Homepage Blocks" ticked by default, as `themeOptions.homepageBlocks` values (Rule 13). */
+const HOME_BLOCKS = ['homepage-blocks.announcement', 'homepage-blocks.about', 'homepage-blocks.how-to-submit', 'homepage-blocks.issue-toc'];
+
 /** "Homepage Blocks" after the first save of Eidos (Rule 13). */
 const DEFAULT_BLOCKS = [
     {label: 'Latest Announcement', checked: true},
@@ -631,14 +634,37 @@ test.describe('the Eidos theme', () => {
         await expect(site.tab('Article')).toHaveAttribute('data-state', 'active');
         await expect(visitor.locator('#authors')).toBeInViewport();
 
-        // The galley's viewer and back (Rules 29, 38).
+        // The galley's viewer (Rules 29, 38). Control for the page frame
+        // read on it below: the article's page has the header with the
+        // primary menu and the person icon, the footer and the skip links.
         const articleUrl = visitor.url().replace(/[?#].*$/, '');
+        await expect(site.primaryMenu).toBeVisible();
+        await expect(site.accountButton).toBeVisible();
+        await expect(site.footer).toBeVisible();
+        await expect(site.skipLinks.first()).toHaveText(whole('Skip to main content'));
         await site.downloadControl.click();
         await expect(site.galleyHeader).toBeVisible();
         await expect(site.galleyHeader).toContainText('Tidal Patterns');
         await expect(site.galleyHeader.locator('a.page-galley-download')).toHaveText(/Download/);
         await expect(site.galleyHeader.locator('a.page-galley-backlink')).toBeVisible();
-        await site.galleyHeader.locator('a.page-galley-backlink').click();
+        await expect(site.galleyFile).toBeVisible();
+
+        // The viewer's page, with no page frame: no header with the primary
+        // menu and the person icon above the bar, no footer under the PDF,
+        // and Tab brings up no "Skip to main content" but lands on the back
+        // arrow (Rules 5, 38).
+        await expect(site.desktopHeader).toHaveCount(0);
+        await expect(site.primaryMenu).toHaveCount(0);
+        await expect(site.accountButton).toHaveCount(0);
+        await expect(site.footer).toHaveCount(0);
+        await expect(visitor.getByRole('contentinfo')).toHaveCount(0);
+        await expect(site.skipLinks).toHaveCount(0);
+        await visitor.keyboard.press('Tab');
+        await expect(site.galleyBackLink).toBeFocused();
+        await expect(visitor.getByRole('link', {name: 'Skip to main content'})).toHaveCount(0);
+
+        // The back arrow returns to the article's page (Rules 29, 38).
+        await site.galleyBackLink.click();
         await expect(site.articleTitle).toHaveText(whole('Tidal Patterns'));
         expect(visitor.url().replace(/[?#].*$/, '')).toBe(articleUrl);
 
@@ -745,9 +771,12 @@ test.describe('the Eidos theme', () => {
         test.slow();
         const tag = makeTag('s5', testInfo);
         const ISSUE2 = {volume: 1, number: 2, year: 2025};
+        // "Homepage Blocks": the four defaults and "Current Issue (Summary)";
+        // both issues with a cover and no description (footnote s1).
         const {manager} = await seedJournal(ojsApi, tag, {
             ...EIDOS,
             context: {name: 'Coastal Studies'},
+            themeOptions: {homepageBlocks: [...HOME_BLOCKS, 'homepage-blocks.issue-summary']},
             users: [user(`${tag}au`, 'Ana', 'Ruiz', ['author'])],
             issues: [
                 {volume: 1, number: 1, year: 2025, published: true, coverImage: IMAGE},
@@ -771,6 +800,39 @@ test.describe('the Eidos theme', () => {
         await expect(site.issueToc.locator('.article-summary-galley-root')).toHaveCount(0);
         await expect(site.issueToc.locator('img.article-summary-cover')).toHaveCount(0);
 
+        // An issue with no description: between "Published:" with its date
+        // and the articles, no description and no "Read More" (Rule 22).
+        // The box stays in the markup, 0 px high, with a hidden "Read More"
+        // (screen notes ccI08J): judged by what shows.
+        const published = new RegExp(`^\\s*Vol\\. 1 No\\. 2\\s+2025\\s+Published:\\s+${todayLong()}\\s*$`);
+        await expect(site.issueToc.locator('.issue-toc-metadata-published')).toBeVisible();
+        await expect(site.issueTocHeader()).toHaveText(published, {useInnerText: true});
+        await expect(site.issueDescription()).toBeHidden();
+        await expect(site.readMore()).toBeHidden();
+        await expect(site.issueToc.getByRole('button', {name: 'Read More'})).toHaveCount(0);
+
+        // The visitor's home page: "Current Issue (Table of Contents)" with no
+        // description and no "Read More" either; "Current Issue (Summary)"
+        // with the cover, "Vol. 1 No. 2" and 2025, then "View Latest Issue"
+        // and "View All Issues", no description above them (Rule 17).
+        await site.goto('');
+        const homeToc = site.block('issue-toc');
+        await expect(tidalIn(homeToc)).toBeVisible();
+        await expect(site.issueTocHeader(homeToc)).toHaveText(published, {useInnerText: true});
+        await expect(site.issueDescription(homeToc)).toBeHidden();
+        await expect(site.readMore(homeToc)).toBeHidden();
+        await expect(homeToc.getByRole('button', {name: 'Read More'})).toHaveCount(0);
+        const summary = site.issueSummary;
+        await expect(summary.cover).toBeVisible();
+        await expect(summary.vol).toHaveText(whole('Vol. 1 No. 2'));
+        await expect(summary.year).toHaveText(whole('2025'));
+        await expect(summary.actions).toHaveText([whole('View Latest Issue'), whole('View All Issues')]);
+        await expect(summary.description).toHaveCount(0);
+        await expect(summary.inner).toHaveText(whole('Vol. 1 No. 2 2025 View Latest Issue View All Issues'), {useInnerText: true});
+        const [coverBox, innerBox] = [await site.box(summary.cover), await site.box(summary.inner)];
+        expect(leftOf(coverBox, innerBox) || coverBox.y + coverBox.height <= innerBox.y + 1, 'the cover before the heading').toBe(true);
+        expect((await site.box(summary.actions.first())).y, 'the buttons under the heading').toBeGreaterThan((await site.box(summary.vol)).y);
+
         // "Show a link to download galleys." (Rules 17, 27).
         let theme = await settings.goto();
         await theme.pick('issueToc', 'galleys');
@@ -786,7 +848,6 @@ test.describe('the Eidos theme', () => {
         await expect(site.galleyHeader).toBeVisible();
         await expect(site.galleyHeader).toContainText('Tidal Patterns');
         await site.goto('');
-        const homeToc = site.block('issue-toc');
         await expect(tidalIn(homeToc).locator('a.galley-link')).toHaveText([/Download/]);
         await expect(stormIn(homeToc).getByRole('button', {name: 'Download'})).toBeVisible();
 

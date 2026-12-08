@@ -1197,9 +1197,13 @@ account. The footnote holds the accounts, passwords and tooling recipe.
      Details" (Rule 28).
    - **A PDF galley's viewer**: "Download" opens the article's one
      galley on its own page: a bar with a back arrow, "Tidal Patterns"
-     and "Download", then the PDF; the back arrow returns to the
-     article's page (Rules 29, 38). The bar's version notice is not read
-     [A23](#a23).
+     and "Download", then the PDF (Rules 29, 38). The bar's version
+     notice is not read [A23](#a23).
+   - **The viewer's page, with no page frame**: above the bar there is
+     no header with the primary menu and the person icon, under the PDF
+     no footer, and pressing Tab brings up no "Skip to main content"
+     (Rules 5, 38). The back arrow returns to the article's page (Rules
+     29, 38).
    - **"Cite"**: "Cite" opens "How to Cite" with the citation; choosing
      "Vancouver" in "Selected format" rewrites it in place, and "Copy to
      clipboard" shows "Copied" beside it (Rule 29); what the copy holds
@@ -1236,15 +1240,24 @@ account. The footnote holds the accounts, passwords and tooling recipe.
 5. **Issue and article display options**
 
    Given: Journal Manager, and a visitor signed out in a second browser,
-   on a scratch journal on Eidos with two published issues, each with a
-   cover: "Vol. 1 No. 1 (2025)" and the current "Vol. 1 No. 2 (2025)",
-   which holds "Tidal Patterns", with a cover image of its own, the
-   keyword "tides" and a "PDF" galley, and "Storm Surges", with a "PDF"
-   and an "HTML" galley.
+   on a scratch journal on Eidos whose "Homepage Blocks" also tick
+   "Current Issue (Summary)", with two published issues, each with a
+   cover and no description: "Vol. 1 No. 1 (2025)" and the current
+   "Vol. 1 No. 2 (2025)", which holds "Tidal Patterns", with a cover
+   image of its own, the keyword "tides" and a "PDF" galley, and "Storm
+   Surges", with a "PDF" and an "HTML" galley.
 
    - **"Issue Table of Contents" on its default**: on the visitor's
      "Current" neither article has a "Download" or a cover beside it
      (Rule 27).
+   - **An issue with no description**: on the same page, between
+     "Published:" with its date and the two articles, there is no
+     description and no "Read More" (Rule 22). On the visitor's home
+     page "Current Issue (Table of Contents)" shows no description and
+     no "Read More" either, and "Current Issue (Summary)" shows the
+     cover, "Vol. 1 No. 2" and 2025, then the buttons "View Latest
+     Issue" and "View All Issues", with no description above them (Rule
+     17).
    - **"Issue Table of Contents" on galleys**: the Journal Manager
      chooses "Show a link to download galleys." under "Issue Table of
      Contents" on Settings › Website › "Appearance" › "Theme" and
@@ -1559,12 +1572,6 @@ account. The footnote holds the accounts, passwords and tooling recipe.
 
 Left out of the scenarios above, by reason:
 
-- **Planned**:
-  - an issue with no description: no description and no "Read More" on
-    its page or in either current-issue block (Rules 17, 22)
-    [incidental 2026-12-08]
-  - a PDF galley's viewer page: its own bar and the file, with no site
-    header, skip links or footer (Rules 5, 38) [incidental 2026-12-08]
 - **Rarely met**:
   - menus placed in the "homepage" and "policy" areas, shown in the
     "About the Journal with Homepage Menu" block and the footer
@@ -3137,7 +3144,9 @@ scratch journal, seed facts); "Vol. 1 No. 2 (2025)" with `coverImage`,
 `keywords: ['tides', 'estuaries']`, `citationsRaw` of two lines and
 `usage: [{daysAgo: 40, fileViews: [3]}, {daysAgo: 10, fileViews: [2]}]`;
 "Storm Surges" with no `galleys` and `jats: {file: 'article.xml', makePublic: true}`
-(scenarios.md `jats`). Scenario 5: both issues with `coverImage`;
+(scenarios.md `jats`). Scenario 5: both issues with `coverImage` and no `description`,
+`themeOptions.homepageBlocks` the four defaults and "Current Issue
+(Summary)";
 "Tidal Patterns" with the version's `coverImage` and
 `keywords: ['tides']`; "Storm Surges" with
 `galleys: [{label: 'PDF', file: 'article.pdf'}, {label: 'HTML', file: 'article.html'}]`.

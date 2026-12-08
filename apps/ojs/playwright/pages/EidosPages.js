@@ -519,6 +519,56 @@ class EidosSite extends BasePage {
         return this.page.locator('header.page-galley-header');
     }
 
+    /** The viewer bar's back arrow (its name "Back to {title}"). */
+    get galleyBackLink() {
+        return this.galleyHeader.locator('a.page-galley-backlink');
+    }
+
+    /** The viewer's file under the bar (the PDF's frame). */
+    get galleyFile() {
+        return this.page.locator('iframe.page-galley-iframe');
+    }
+
+    // -- the current issue's home blocks -------------------------------------
+
+    /**
+     * An issue's heading part, from its volume line through "Published:
+     * {date}" and the description where it has one: the `.issue-toc-header`
+     * of the issue page or of the home page's "Current Issue (Table of
+     * Contents)" (scope).
+     */
+    issueTocHeader(scope = this.issueToc) {
+        return scope.locator('.issue-toc-header');
+    }
+
+    /**
+     * An issue's description with its "Read More" (Rule 22), inside a scope.
+     * An issue with no description keeps the box in the markup, 0 px high,
+     * with a hidden "Read More": judge both by visibility, never by count.
+     */
+    issueDescription(scope = this.issueToc) {
+        return scope.locator('.issue-toc-description');
+    }
+
+    /** The description's "Read More", inside a scope. */
+    readMore(scope = this.issueToc) {
+        return this.issueDescription(scope).getByRole('button', {name: 'Read More'});
+    }
+
+    /** The home page's "Current Issue (Summary)" block's parts (Rule 17). */
+    get issueSummary() {
+        const block = this.block('issue-summary');
+        return {
+            block,
+            cover: block.locator('.issue-summary-cover img'),
+            vol: block.locator('.issue-summary-vol'),
+            year: block.locator('.issue-summary-year'),
+            description: block.locator('.issue-summary-description'),
+            inner: block.locator('.issue-summary-inner'),
+            actions: block.locator('.issue-summary-actions').getByRole('link'),
+        };
+    }
+
     // -- panels -------------------------------------------------------------
 
     /** A panel form box by its id ('username', 'password', 'email', 'givenName'). */
