@@ -1526,7 +1526,7 @@ an entry notes otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|-----------------------------|------|--------|--------|
-| [A1](#a1) | On a press and a preprint server as shipped, saving a discussion or a reply ends in an error dialog, and nobody is emailed or told | 🐞 | user-visible · crash: server | — |
+| [A1](#a1) | On a press or a preprint server, saving a discussion or a reply shows an error and nobody is notified | 🐞 | critical · crash: server | issues (claude), 2026-12-09 — re-verified |
 | [A2](#a2) | The "Add" and "Edit" windows for a task or discussion show "Open for What? Open to What? Beyond Content" under the title | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A3](#a3) | Whoever opens a discussion or replies gets their own message back by email and as a Tasks row | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A5](#a5) | Each template in the "Add" window says it fills "Participants", but choosing one never does | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1564,16 +1564,20 @@ an entry notes otherwise; the team settles them on spec review.
 ### All apps
 
 <a id="a1"></a>
-**A1 — A press and a preprint server fail on saving a discussion** · 🐞 · user-visible · crash: server.
-On a press and a preprint server, as the applications ship, "Save" on a
-new discussion or task or a reply on any stage, or on an edit on
-Copyediting or Production, shows an error dialog reading `Class
-"APP\notification\Notification" not found`. The item or message is
-stored and appears once the panel reloads, but no participant is emailed
-and no Tasks row is raised. A journal, or a test install (which adds
-that class), is not affected.
-Since: 2026-02-10 · Basis: probe. <sup>[f-a1](#fn-a1)</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1154 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**A1 — On a press or a preprint server, saving a discussion or a reply shows an error and nobody is notified** · 🐞 · critical · crash: server.
+On the development branch only (no released version has it), "Save" on
+a press or a preprint server, on a new discussion or task, on a reply,
+or on an edit that adds a participant, shows an error window reading
+`Class "APP\notification\Notification" not found`. The item, the reply
+or the new participant is stored and shows once the page is reloaded,
+but no participant gets an entry in their Tasks list or an email.
+
+A discussion opened this way goes unread until someone happens to look.
+There is no way round on screen: the writer has to tell the participants
+by other means. Only discussions and tasks are hit: the other
+notifications of a press or a preprint server do not use the missing
+class.
+Since: 2026-02-10 · Basis: probe, 2026-12-09. <sup>[f-a1](#fn-a1)</sup>
 
 <a id="a2"></a>
 **A2 — The "Add" and "Edit" windows for a task or discussion show "Open for What? Open to What? Beyond Content" under the title** · 🐞 · low.
