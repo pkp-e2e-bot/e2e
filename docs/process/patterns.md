@@ -410,7 +410,13 @@ over.
     - **14c. A list the app does not order** (no ORDER BY, or ties on a
       non-unique key) is compared as a set whatever the spec's wording,
       two reads of the same list included; a spec that claims an order
-      such a query does not give is a spec correction.
+      such a query does not give is a spec correction. One row the app
+      picks where several qualify (`first()`, `LIMIT 1` with no ORDER BY)
+      is the same fault: PostgreSQL returns a single table's rows in the
+      order they sit on disk under every plan, and a worker's kept
+      connection fills one disk page across requests, so the pick moves
+      when free space opens lower in the table. Such a red is the app's,
+      a register finding, not a test to loosen.
 15. **A file chooser opened from the keyboard needs interception already
     on.** `page.waitForEvent('filechooser')` alone can miss an Enter
     pressed right after it. Keep one `page.on('filechooser', () => {})`
@@ -546,14 +552,17 @@ no cleanup fixture.
   Drafts, seeded or started on screen, carry a submission date, so a
   date-ordered list places them by that date, not last.
 - **A legacy jQuery UI tab is selected before its panel is on screen.**
-  The reviewer wizard's steps (and any other remote-panel tab set) set
-  `aria-selected="true"` when the panel's fetch starts; until the answer
-  is in, the panel is empty or still shows the previous form, marked
-  `aria-busy="true"` with the tab `ui-tabs-loading`. A "step N is
+  The reviewer and file-upload wizards' steps (and any other remote-panel
+  tab set) set `aria-selected="true"` when the panel's fetch starts; until
+  the answer is in, the panel is empty or still shows the previous form,
+  marked `aria-busy="true"` with the tab `ui-tabs-loading`. A "step N is
   current" wait also waits for those marks to clear
-  (`ReviewWizardPage.expectStep`); nothing in the panel is counted, read
-  or pressed before, and no other tab is pressed before, since that
-  aborts the load and leaves the first panel empty for good.
+  (`legacyTabLoaded(scope, name)` in `support/legacy.js`); nothing in the
+  panel is counted, read or pressed before, nor the wizard's footer
+  ("Continue", "Complete"), which the arriving panel pushes down so a
+  press loses its click and the wizard stays on the step; and no other
+  tab is pressed before, since that aborts the load and leaves the first
+  panel empty for good.
 - **Server-rendered TinyMCE values never reach the backing textarea.** No
   helper reads them. Read the editor directly:
   `page.evaluate((id) => window.tinymce?.get(id)?.getContent(), fieldId)`,
@@ -569,9 +578,17 @@ no cleanup fixture.
   inside the page object that types. Editors of every wizard step and
   hidden tab start with the page, not when shown; one a choice reveals is
   waited for after that choice.
-- **Reviewer-select copies the email template into TinyMCE client-side.** An
-  uninitialized editor loses the body, and the save 500s on a null message.
-  `ReviewStagePages`'s `addReviewer` waits for the editor first.
+- **A choice that fills a TinyMCE box waits for the box's editor first.**
+  A legacy window's "Choose a predefined message…" (Notify, Assign
+  Participant) and the reviewer select put the template's text in with
+  `setContent`; an editor still starting loads its textarea's empty value
+  over it when its content stylesheets arrive, so a choice made as the
+  window shows leaves the box empty (or shows the text, then empties it)
+  and the save sends no message, or 500s on a null one. Wait with
+  `waitForEditorReady(page, id)` before the choice, inside the page object
+  that chooses (`StageParticipantsPages` `chooseTemplate()`,
+  `ReviewStagePages` `addReviewer`); a wait for the text after the choice
+  can see it before it is wiped.
 - **A legacy multilingual box's French twin** opens only while the English
   box is focused (the globe icon is decorative).
 - **A legacy save is judged by its JSON `status`**, never by the 200 or a
@@ -748,7 +765,9 @@ script.
 ### The helpers
 
 - `launch(app)`: a 1280×900 Chromium with animations off. It writes the
-  run record (below). A browser `fn` leaves open is closed by
+  run record (below). Its navigations (`goto`, `waitForURL`) and the
+  bag's `api` calls wait 90 s, not 30 s, so a busy slot's slow pages need
+  no timeout of a script's own. A browser `fn` leaves open is closed by
   `forEachApp`. `launch(app, {record: false})` keeps the record empty for
   a check that must leave nothing behind.
 - `screen(page)`: the screen as data, taken after the page's outstanding

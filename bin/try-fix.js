@@ -91,6 +91,19 @@ function clearEventCache(root) {
 }
 
 /**
+ * A theme's or core's LESS is compiled once into cache/*.css (every fleet's,
+ * TemplateManager::clearCssCache()); a fix touching a .less file is served
+ * only once those are gone, on apply and on revert alike.
+ */
+function clearCssCache(root, files) {
+    const cacheDir = path.join(root, 'cache');
+    if (!files.some((f) => f.endsWith('.less')) || !fs.existsSync(cacheDir)) return;
+    for (const css of fs.readdirSync(cacheDir).filter((f) => f.endsWith('.css'))) {
+        fs.rmSync(path.join(cacheDir, css), {force: true});
+    }
+}
+
+/**
  * PHP's opcache rechecks a file two seconds after it last looked, so a
  * request sent right after a patch can still run the old code. Wait that
  * out here, so the caller's next request sees what was applied or reverted.
@@ -124,6 +137,7 @@ function apply(diffPath, apps) {
         const after = Object.fromEntries(files.map((f) => [f, sha(path.join(app.root, f))]));
         fs.writeFileSync(marker, JSON.stringify({diff: diffAbs, files, before, after, line: app.line || 'main', appliedAt: new Date().toISOString()}, null, 2));
         clearEventCache(app.root);
+        clearCssCache(app.root, files);
         if (needsBuild(files)) {
             build(app);
         }
@@ -178,6 +192,7 @@ function revert(apps, diffPath = null) {
         }
         fs.unlinkSync(marker);
         clearEventCache(app.root);
+        clearCssCache(app.root, rec.files);
         if (needsBuild(rec.files)) {
             build(app);
         }

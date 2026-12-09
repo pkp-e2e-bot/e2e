@@ -23,13 +23,15 @@ mkdir -p "$dir"
 # (shared holders hold back only an exclusive caller).
 busy=0
 queue() {
-  local a f pid rest mins kind
+  local a f pid rest mins kind mtime
   busy=0; shown=0
   for a in ojs omp ops; do
     case ",$1," in *",$a,"*)
       for f in "$dir/$a.holder" "$dir/$a".shared.* "$dir/$a".waiting.*; do
-        # The pid leads the line; a killed caller leaves its file, which kill -0 skips.
-        [ -s "$f" ] && read -r pid rest < "$f" && kill -0 "$pid" 2>/dev/null || continue
+        # The pid leads the line; a killed caller leaves its file, which kill -0 skips,
+        # and a file its caller removed after the glob read is skipped too.
+        [ -s "$f" ] && read -r pid rest 2>/dev/null < "$f" && kill -0 "$pid" 2>/dev/null || continue
+        mtime=$(stat -c %Y "$f" 2>/dev/null) || continue
         kind=held
         case "$f" in *.shared.*) [ "$mode" = exclusive ] || busy=$((busy - 1));; esac
         case "$f" in *.waiting.*)
@@ -37,7 +39,7 @@ queue() {
           # Given its own file, only the callers that asked before it.
           if [ -n "${2:-}" ] && { [ "$f" = "$2" ] || [ "$f" -nt "$2" ]; }; then continue; fi;;
         esac
-        mins=$(( ($(date +%s) - $(stat -c %Y "$f")) / 60 ))
+        mins=$(( ($(date +%s) - mtime) / 60 ))
         echo "[applock] $a $kind ($mins min): $rest" >&2; busy=$((busy + 1)); shown=$((shown + 1))
       done;;
     esac

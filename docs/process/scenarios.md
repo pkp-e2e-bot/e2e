@@ -244,6 +244,9 @@ a key built later is deleted from this list.
 - An enriched second journal in the bootstrap fixture for the first
   reader-facing feature (article landing page, issues, catalog browse), rather
   than touching `publicknowledge` (maintainer).
+- Site: a language installed on the site and taken off again (Arabic for a
+  right-to-left read): installed on screen (Administration › Site Settings
+  › Languages › "Install Locale") and uninstalled in a `finally`.
 
 ## Decision behaviour worth knowing
 

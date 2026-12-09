@@ -13,6 +13,9 @@
  * one; then `probe-servers --start --app <app>`. Logs go to
  * .reports/<feature>/{reset,setup}-<app>.log and the result to
  * .reports/<feature>/fleet.json (apps, ports, probe ports, dates).
+ * `--reset` is refused while a run other than this one's own caller holds
+ * an app's lock (bin/app-lock.sh), since it drops `<app>_test` under it;
+ * `--take` overrides once those agents are done.
  *
  * The setup project brings the runner's own servers up and down (worker
  * ports and the config variants), so nothing must be listening on those
@@ -40,7 +43,7 @@ const {APPS, LINES, REPO_ROOT} = require('./apps.js');
 const {resolveProbeApp} = require('../shared/playwright/probe/index.js');
 const {parseDatasetFlag, resetDataset, datasetFleet, query} = require('../shared/playwright/dataset.js');
 
-const USAGE = 'usage: node bin/fleet-prep.js --feature <id> [--dataset [n] [--take]] [--notes <spec id>] [--reset] [--apps ojs,omp,ops]';
+const USAGE = 'usage: node bin/fleet-prep.js --feature <id> [--dataset [n]] [--take] [--notes <spec id>] [--reset] [--apps ojs,omp,ops]';
 
 function parseArgs(allArgs) {
     const {n: dataset, rest: argv} = parseDatasetFlag(allArgs);
@@ -148,6 +151,54 @@ if (dataset && reset && !take) {
         const free = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => !heldByOther(n));
         console.error(`fleet-prep: dataset fleet ${dataset} (${lineName}) was last prepared for ${last.other} ${Math.round((Date.now() - last.mtime) / 60000)} min ago; ` +
             `take a free number (${free.length ? free.join(', ') : 'none: every one was prepared for another feature under 4 h ago'}), or --take once its agent is done`);
+        process.exit(1);
+    }
+}
+// A campaign reset drops `<app>_test` under every agent driving that app on the slot.
+// The walks and drives hold the slot's app lock (bin/app-lock.sh) while they run, so
+// a reset is refused while anyone but this process's own lock holds one of its apps.
+if (!dataset && reset && !take) {
+    const lockDir = path.join(process.env.APPLOCK_DIR || path.join(REPO_ROOT, '.reports', 'locks'), lineName === 'main' ? '' : lineName);
+    const mine = new Set();
+    for (let pid = process.pid; pid > 1 && !mine.has(pid);) {
+        mine.add(pid);
+        try {
+            const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+            pid = Number(stat.slice(stat.lastIndexOf(')') + 2).split(' ')[1]);
+        } catch {
+            break;
+        }
+    }
+    const holders = [];
+    for (const name of apps) {
+        let files = [];
+        try {
+            files = fs.readdirSync(lockDir).filter((f) => f === `${name}.holder` || f.startsWith(`${name}.shared.`));
+        } catch {
+            // no lock taken on this line yet
+        }
+        for (const f of files) {
+            let text = '';
+            try {
+                text = fs.readFileSync(path.join(lockDir, f), 'utf8').trim();
+            } catch {
+                continue;
+            }
+            const pid = Number(text.split(' ')[0]);
+            let alive = false;
+            try {
+                process.kill(pid, 0);
+                alive = true;
+            } catch (error) {
+                alive = error.code === 'EPERM';
+            }
+            if (pid > 1 && alive && !mine.has(pid)) holders.push(`${name}: ${text}`);
+        }
+    }
+    if (holders.length) {
+        console.error(`fleet-prep: --reset would drop the databases under runs that hold the app lock (${lineName}):\n` +
+            holders.map((h) => `  ${h}`).join('\n') +
+            `\nwait for them (bin/app-lock.sh status), or --take once their agents are done`);
         process.exit(1);
     }
 }

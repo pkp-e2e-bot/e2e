@@ -41,6 +41,10 @@ const CONTEXT_TABLES = {
     ops: {table: 'servers', id: 'server_id', settings: 'server_settings'},
 };
 const WORKER_PORT_SPAN = 20; // basePort + 0 … + 19 belong to the runner's workers
+// A slot running several agents' walks and fix trials serves a page in 20 s or
+// more, so the kit's navigations and test-API calls wait 90 s, not Playwright's
+// 30 s (PROBE_NAV_TIMEOUT in ms overrides).
+const NAV_TIMEOUT = Number(process.env.PROBE_NAV_TIMEOUT) || 90_000;
 
 // ---------------------------------------------------------------------------
 // Where output goes
@@ -432,6 +436,7 @@ async function withApp(name, fn) {
     const apiContext = await request.newContext({
         baseURL: app.baseURL,
         extraHTTPHeaders: {'X-Test-Key': app.testApiKey},
+        timeout: NAV_TIMEOUT,
     });
     app.api = new PkpApi(apiContext);
     app.mail = new PkpMail({url: app.mailpitUrl});
@@ -544,6 +549,7 @@ async function launch(app, {storageState, headless = true, record: keepRecord = 
         storageState: storageState || {cookies: [], origins: []},
     });
     await disableMotion(context);
+    context.setDefaultNavigationTimeout(NAV_TIMEOUT);
     if (!keepRecord) {
         unrecordedContexts.add(context);
     }
@@ -732,7 +738,7 @@ async function signIn(page, username, {password, origin = '', contextPath, remem
             await box.setChecked(remember);
         }
         await Promise.all([
-            page.waitForURL((url) => !/\/login(\/|$)/.test(url.pathname), {timeout: 30_000, waitUntil: 'commit'}),
+            page.waitForURL((url) => !/\/login(\/|$)/.test(url.pathname), {timeout: NAV_TIMEOUT, waitUntil: 'commit'}),
             form.locator('button[type="submit"], input[type="submit"]').first().click(),
         ]);
         return;
@@ -788,7 +794,7 @@ async function switchLanguage(page, locale) {
     const link = page.locator(`a[href*="/user/setLocale/${locale}?"], a[href$="/user/setLocale/${locale}"]`).first();
     await link.waitFor({state: 'visible', timeout: 10_000});
     await Promise.all([
-        page.waitForURL(new RegExp(`/${locale}(/|$|\\?|#)`), {timeout: 30_000}),
+        page.waitForURL(new RegExp(`/${locale}(/|$|\\?|#)`), {timeout: NAV_TIMEOUT}),
         link.click(),
     ]);
     await idle(page);

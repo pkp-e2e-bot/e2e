@@ -472,7 +472,8 @@ node bin/try-fix.js status [ojs] [omp] [ops]    # exits 1 while a named app (def
   3). No server restart is needed: `try-fix` waits out opcache's 2 s
   revalidation before it returns, and it drops the listener map pkp-lib
   caches for a day in every `cache/opcache*`, so a listener method a fix
-  adds or removes is heard on the next request.
+  adds or removes is heard on the next request, and for a `.less` change
+  the compiled `cache/*.css`, so the next page serves the new style.
 - A fix to install-time data (a `registry/` file: email or task
   templates) does not show on a loaded dataset: replay its install step
   under the fleet's `PKP_CONFIG_FILE`
@@ -523,17 +524,17 @@ npm run dataset-facts -- --write                         # regenerate dataset.md
   one from the app tips) and prunes the old objects.
 - **What a dataset fleet is.** Dataset fleet `n` (1–9; `--dataset` alone
   is 1) of an app on a slot and line has its own server at **base port +
-  60 + n** (8061 for OJS on `main`, 9061 on 3.5, plus the slot's shift), database
-  `<campaign db>_ds<n>` (`ojs_test_ds1`, `ojs_test_3_5_ds1`), files dir
+  60 + n** (8061 for OJS on `main`, plus the slot's shift), database
+  `<campaign db>_ds<n>` (`ojs_test_ds1`), files dir
   `checkouts[/<line>]/files/<app>-test-ds<n>`, public dir
-  `<app root>/public-ds<n>` (relative in the config, since `php -S` serves
-  it), Laravel cache `cache/opcache-ds<n>` and config
-  `config.test.ds<n>.inc.php`. Only the checkout's code is shared with the
-  campaign fleet. Its server is one `php -S` process, which answers one
-  request at a time, so a race between two browsers cannot show on it:
-  a walk that needs two requests at once restarts it with
-  `PHP_CLI_SERVER_WORKERS=2` in front of
-  `npm run probe-servers -- --start --dataset <n>` (after `--stop`).
+  `<app root>/public-ds<n>`, Laravel cache `cache/opcache-ds<n>` and config
+  `config.test.ds<n>.inc.php`. Its server is one `php -S` process, which
+  answers one request at a time, under the VM's CLI php.ini
+  (`memory_limit` and `zend.assertions` -1). A walk needing two requests
+  at once or another php.ini value restarts it with
+  `PHP_CLI_SERVER_WORKERS=2` or `PHP_INI_SCAN_DIR=:<ini dir>` in front of
+  `npm run probe-servers -- --start --dataset <n>` (after `--stop`, and
+  plain again at the end; a reset keeps a running server).
 - **The reset** (`shared/playwright/dataset.js`): the config is the
   dataset's own `config.inc.php` with the harness's keys patched in
   (`base_url`, `allowed_hosts`, a session cookie of its own, the
@@ -721,11 +722,11 @@ node bin/plugin-sandbox.js canary                     # the acceptance test of t
   dataset's one-journal site Administration shows no site Plugins page
   (`AdminHandler::siteSettingsAvailability`): the site grid is fetched at
   `index/$$$call$$$/grid/admin/plugins/admin-plugin-grid/fetch-grid`, and
-  a plugin's "Delete" is offered to `admin` only. A theme's upgrade
-  leaves the replaced version's compiled stylesheet in
-  `cache/<context>-stylesheet-<hash>.css` (core clears it only on its
-  own triggers, U62), so a theme's "after" shots follow Administration ›
-  "Delete Template Cache", a button that asks through a native `confirm()`.
+  a plugin's "Delete" is offered to `admin` only. A theme's upgrade or
+  removal leaves its compiled stylesheet
+  (`cache/<context>-stylesheet-<hash>.css`) and templates behind (U62),
+  so a theme's "after" shots follow Administration › "Delete Template
+  Cache" (not "Delete Data Caches"), which asks through a `confirm()`.
 - **Allowing a host** opens it for a few hours (`--hours`, default 4):
   its public addresses go into the rule, its name into the pod's
   `/etc/hosts`, and the call into the log. `down` withdraws every
@@ -1223,8 +1224,8 @@ In a plain `npx playwright test` command:
 probe server per app, whatever `--feature` names (dataset fleets apart),
 so a `--reset` there or `reset:<app>` drops the data under every agent
 driving that app: prepare every fleet a session needs before its first
-agent starts, and never reset an app another agent is on (a probe in
-flight answers 500 "database … does not exist").
+agent starts, and never reset an app another agent is on
+(`fleet-prep --reset` refuses while another run holds its app lock).
 Probe servers may stay up during a
 run; nothing else may listen on a worker port, because the run adopts a
 server it finds there (`reuseExistingServer`).

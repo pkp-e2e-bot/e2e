@@ -92,7 +92,8 @@ a long day's context. More work is more runs, never a longer one.
    the issues opened in the last two weeks, then the bugs with an open
    pull request, then the rest by the reads' severity, the most severe
    first. Each is a unit of MAINTENANCE "Issue reports" ("A report from
-   a pkp-lib issue" below), one or two reporters at a time.
+   a pkp-lib issue" below), one or two reporters at a time. A row marked
+   `held` (its Conclusion names a paused report or a ruling) gets none.
 6. **Labels.** `npm run lib-triage -- labels --post` puts `has-pr` and
    `close-candidate` on the pkp-e2e issues the rows name, takes them
    off where they no longer hold, and writes each row's "Owed on
