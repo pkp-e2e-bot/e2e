@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced to one change. `Plugin::installFilters()` has overwritten the installation's result since [78ca0ce930](https://github.com/pkp/pkp-lib/commit/78ca0ce93012565a708aab5e26835a9e1a53d0be) (2010-10-13, jerico.dev, no PR). An installed plugin's install migration that runs again throws, where the ADOdb schema it replaced did not, since `pkp/pkp-lib#5861` for `pkp/pkp-lib#2493` · [c7e640593a](https://github.com/pkp/pkp-lib/commit/c7e640593a7eb513904949d86e68859f3bcb0e18) · 2020-05-12 · Alec Smecher (asmecher)
-- **Upstream** none found (2026-11-05)
+- **Upstream** pkp/pkp-lib#9706 (open), the migration error that never reaches the person installing (found 2026-12-09)
 - **Tracked in** spec U62 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U62-plugins-management.md#a12)
 - **Checked** 2026-11-05, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
