@@ -3427,7 +3427,7 @@ keywords and funders off, no empty heading. "Contributors": h2
 "Contributors", h2 "Contributors" on all three. "Upload Files": h2
 "Upload Files", h2 "Files" on OJS and OMP, h2 "Upload Files", h4
 "Files" on OPS.
-Issue report: [docs/issues/U21-A31-wizard-list-heading-skips-level.md](../issues/U21-A31-wizard-list-heading-skips-level.md).
+Issue report: [pkp-e2e#1226](https://github.com/pkp/e2e/issues/1226) ([docs/issues/U21-A31-wizard-list-heading-skips-level.md](../issues/U21-A31-wizard-list-heading-skips-level.md)).
 
 <a id="fn-omp1"></a>
 **fn-omp1** — OMP divergence points: `StartSubmission` (OMP) adds
