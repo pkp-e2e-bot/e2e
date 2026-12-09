@@ -722,8 +722,12 @@ catcher's address, background-jobs command and tooling recipe. <sup>s0</sup>
 
    Given: Journal Manager, and a visitor signed out in a second browser,
    on a scratch journal with the published, current issue "Vol. 1 No. 1
-   (2025)", dated 2025-03-01, and the unpublished issue "Vol. 1 No. 2
-   (2026)", neither with a title, a description or a cover.
+   (2025)", dated 2025-03-01, with no title, description or cover, and
+   the unpublished issue "Vol. 1 No. 2 (2026)", with no title or cover
+   and a description stored in other HTML than the box's own (an
+   imported one, say) that reads "Spring tides and neap tides: see the
+   tide tables", then on a second line "Updated yearly", with "Spring
+   tides" in bold, "neap tides" in italics and "the tide tables" a link.
 
    - **The window**: on "Issues" › "Back Issues", the "Vol. 1 No. 1
      (2025)" row's arrow › "Edit": a window titled "Issue Management:
@@ -776,6 +780,16 @@ catcher's address, background-jobs command and tooling recipe. <sup>s0</sup>
      cannot be undone."; press "OK": the image and its alternate text
      are gone. The visitor reloads the issue's page: it shows no cover
      (Rule 7; Fields).
+   - **The other issue's description, saved unchanged**: on "Future
+     Issues", "Vol. 1 No. 2 (2026)"'s arrow › "Edit" › "Issue Data":
+     press "Save" without changing anything: "Your changes have been
+     saved." (Rule 6). Close the window, then the row's arrow ›
+     "Preview": the issue's page opens in a new tab with the "Preview"
+     notice and shows the description as the given states it: "Spring
+     tides and neap tides: see the tide tables" with "Spring tides" in
+     bold, "neap tides" in italics and "the tide tables" a link, then
+     "Updated yearly" on a line of its own (Fields, "Description"; Rule
+     22).
    - **The other issue's path and cover**: on "Future Issues", "Vol. 1
      No. 2 (2026)"'s arrow › "Edit" › "Issue Data": type spring-2025 in
      "URL Path" and press "Save": refused with "The URL path has already
@@ -1190,11 +1204,6 @@ Left out of the scenarios above, by reason:
   - the guard for A26, once fixed (Side effects, the issue email): on a
     journal that gives issues DOIs, an issue's first "Publish Issue"
     sends the "Just published" email with the issue's "DOI:" line [incidental 2026-12-04]
-  - an issue whose description is stored in other HTML than the box's
-    own, with bold, italics, a link and line breaks: "Save" on "Issue
-    Data" with nothing changed, then the issue's page showing the same
-    text with its bold, italics, link and line breaks (Fields,
-    "Description") [incidental 2026-12-08]
 - **Nothing new to test**:
   - a cover saved for the journal's primary language, shown on the
     issue's page in another interface language while "Issue Data"
@@ -1754,7 +1763,7 @@ claim still read only in the code says so where it is made.
 **sc** — OJS `templates/controllers/grid/settings/sections/form/sectionForm.tpl` `hideTitle` (`manager.sections.hideTocTitle` "Omit the title of this section from issues' table of contents."); read by `setupIssueTemplate()` and `Repo::submission()->getInSections()` (reader side only; the editors' `TocGridCategoryRow::getCategoryLabel()` prints the title regardless).
 
 <a id="fn-s0"></a>
-**s0** — Scenario seeding. Scenario 7 runs on `publicknowledge` with `manager.maya` (the Journal Manager), `sectioneditor.ana`, `copyeditor.carla`, `author.alex` and `reader.rosa`, passwords as `docs/process/users.md` gives them; its issues are the seeded "Vol. 1 No. 2 (2014)" (published, current) and "Vol. 2 No. 1 (2015)" (unpublished), which it only reads; the controls of scenarios 9 and 11 read the same journal. Scenario 11 runs on OMP and OPS `publicknowledge` as `manager.maya` (the Press Manager, the Preprint Server Manager). Every other scenario runs on its own scratch journal from `POST scenarios/context`, with throwaway `users[]` (password: the username twice): `manager` in each, plus `author` and `reader` in scenario 1, `sectionEditor`, `subscriptionManager`, `reader`, `author` and `externalReviewer` in scenario 9, `reader` in scenario 10. Issues come from `issues[]` (`{volume, number, year}`, `published: true` for a published one, `datePublished` where a date is named, `galleys: [{label: 'PDF', file: 'article.pdf'}]` in scenario 10); the last published entry is the current issue, so scenario 5 lists 2024, 2026, then 2025. Articles are scratch submissions from `POST scenarios/submission` with `title`, `published: true` and `issue` (`{volume, number, year}`); into an unpublished issue that gives a scheduled article; `section` names the section by its abbrev. Scenario 1: the article's submitter is `author`. Scenario 3: `sections: [{abbrev: 'ART', title: 'Articles'}, {abbrev: 'REV', title: 'Reviews', hideTitle: true}]` (the journal's order, "Articles" first), the three published articles seeded in the order named, and "Storm Surges" (`ART`) and "A Review of Storms" (`REV`) scheduled into "Vol. 1 No. 2 (2026)"; every drag is a mouse drag, the row pressed, moved in steps and released on its target (note td18), and "Storm Surges"'s "Section" is changed on screen. Scenario 8: `publishingMode: 'subscription'`; scenario 9: `publishingMode: 'none'`. Scenario 10: `restrictArticleAccess: true` and `plugins: {pdfjsviewerplugin: {enabled: false}}`. Uploads are the fixtures `profile-image-400.png` (the cover), `article.pdf`, `replacement.pdf` and `notes.md`, and `cover.svg`, a small SVG image not yet among the fixtures. "Run the site's background jobs" is `runJobs()` (`shared/playwright/support/jobs.js`), so the tests that read the issue email belong in the serial project; the mail catcher is Mailpit at `MAILPIT_URL` (default `http://127.0.0.1:8025`), scoped by recipient address. The site's home page is `index.php/index` (seed facts: every enabled journal on one page). The visitor is a browser with no session.
+**s0** — Scenario seeding. Scenario 7 runs on `publicknowledge` with `manager.maya` (the Journal Manager), `sectioneditor.ana`, `copyeditor.carla`, `author.alex` and `reader.rosa`, passwords as `docs/process/users.md` gives them; its issues are the seeded "Vol. 1 No. 2 (2014)" (published, current) and "Vol. 2 No. 1 (2015)" (unpublished), which it only reads; the controls of scenarios 9 and 11 read the same journal. Scenario 11 runs on OMP and OPS `publicknowledge` as `manager.maya` (the Press Manager, the Preprint Server Manager). Every other scenario runs on its own scratch journal from `POST scenarios/context`, with throwaway `users[]` (password: the username twice): `manager` in each, plus `author` and `reader` in scenario 1, `sectionEditor`, `subscriptionManager`, `reader`, `author` and `externalReviewer` in scenario 9, `reader` in scenario 10. Issues come from `issues[]` (`{volume, number, year}`, `published: true` for a published one, `datePublished` where a date is named, `galleys: [{label: 'PDF', file: 'article.pdf'}]` in scenario 10); the last published entry is the current issue, so scenario 5 lists 2024, 2026, then 2025. Articles are scratch submissions from `POST scenarios/submission` with `title`, `published: true` and `issue` (`{volume, number, year}`); into an unpublished issue that gives a scheduled article; `section` names the section by its abbrev. Scenario 1: the article's submitter is `author`. Scenario 2: "Vol. 1 No. 2 (2026)" carries `description` `<p><b>Spring tides</b> and <i>neap tides</i>: see <a href="https://example.org/" target="_blank" rel="noopener">the tide tables</a><br/>Updated yearly</p>` (stored as given, since it starts with `<`; scenarios.md "`issues[]`"), and its bullet is the first "Save" on that issue. Scenario 3: `sections: [{abbrev: 'ART', title: 'Articles'}, {abbrev: 'REV', title: 'Reviews', hideTitle: true}]` (the journal's order, "Articles" first), the three published articles seeded in the order named, and "Storm Surges" (`ART`) and "A Review of Storms" (`REV`) scheduled into "Vol. 1 No. 2 (2026)"; every drag is a mouse drag, the row pressed, moved in steps and released on its target (note td18), and "Storm Surges"'s "Section" is changed on screen. Scenario 8: `publishingMode: 'subscription'`; scenario 9: `publishingMode: 'none'`. Scenario 10: `restrictArticleAccess: true` and `plugins: {pdfjsviewerplugin: {enabled: false}}`. Uploads are the fixtures `profile-image-400.png` (the cover), `article.pdf`, `replacement.pdf` and `notes.md`, and `cover.svg`, a small SVG image not yet among the fixtures. "Run the site's background jobs" is `runJobs()` (`shared/playwright/support/jobs.js`), so the tests that read the issue email belong in the serial project; the mail catcher is Mailpit at `MAILPIT_URL` (default `http://127.0.0.1:8025`), scoped by recipient address. The site's home page is `index.php/index` (seed facts: every enabled journal on one page). The visitor is a browser with no session.
 
 <a id="fn-td1"></a>
 **td1** — Live-probed 2026-09-25 (the absence paragraph), as Journal Manager and signed out: the OMP side menu reads "Content › Catalog" and the OPS menu has no "Content" group; neither has "Issues" (OJS: "Content › Issues"). The press's header has no "Current" and no "Archives"; the server's has "Archives" only, opening its preprints. On OMP and OPS, `issue/archive`, `issue/current`, `issue/view/1` and `manageIssues` answer the "404 Not Found" page.

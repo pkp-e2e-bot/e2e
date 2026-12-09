@@ -79,6 +79,15 @@ const PK = 'publicknowledge';
 const PK_PUBLISHED = 'Vol. 1 No. 2 (2014)';
 const PK_FUTURE = 'Vol. 2 No. 1 (2015)';
 
+/**
+ * S2's description on "Vol. 1 No. 2 (2026)", stored in other HTML than the
+ * box's own (`<b>`, `<i>`, a link with extra attributes, `<br/>`; footnote
+ * s0), and its first line as the page reads it.
+ */
+const TIDES_HTML =
+    '<p><b>Spring tides</b> and <i>neap tides</i>: see <a href="https://example.org/" target="_blank" rel="noopener">the tide tables</a><br/>Updated yearly</p>';
+const TIDES_LINE = 'Spring tides and neap tides: see the tide tables';
+
 /** Unique per-run tag: single alphanumeric token, feature + scenario + worker. */
 function makeTag(scenario, testInfo) {
     return `u50${scenario}ojw${testInfo.parallelIndex}${Math.random().toString(36).slice(2, 8)}`;
@@ -139,7 +148,7 @@ test.describe('issues', () => {
         test.setTimeout(360_000);
         const tag = makeTag('s2', testInfo);
         const {manager, context} = await seedJournal(ojsApi, tag, {
-            issues: [issue(1, 1, 2025, {published: true, datePublished: '2025-03-01'}), issue(1, 2, 2026)],
+            issues: [issue(1, 1, 2025, {published: true, datePublished: '2025-03-01'}), issue(1, 2, 2026, {description: TIDES_HTML})],
         });
         const issueId = context.issues[0].id;
         const {page, issues, dialogs} = await managerPage(asUser, manager, tag);
@@ -287,8 +296,31 @@ test.describe('issues', () => {
         await expect(win.dialog).toHaveCount(0);
         await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 500)));
 
-        // The other issue: a used path, a space, an SVG cover (Rules 7, 8).
+        // The other issue's description, seeded in other HTML than the
+        // box's own: "Save" with nothing changed, then its "Preview" shows
+        // the text with its bold, italics, link and line break (Rules 6,
+        // 22; Fields, "Description"). The first "Save" on that issue.
         const other = 'Vol. 1 No. 2 (2026)';
+        await issues.showTab('Future Issues');
+        win = await issues.openManagement('Future Issues', other);
+        form = await win.openData();
+        await form.save();
+        await expect(notice(page, TEXT.saved).first()).toBeVisible();
+        await expect(win.dialog).toHaveCount(0);
+        const preview = await issues.openInNewTab('Future Issues', other, 'Preview');
+        const previewReader = new IssueReader(preview, tag);
+        await expect(previewReader.heading()).toHaveText(other);
+        await expect(previewReader.previewNotice()).toHaveText(TEXT.preview);
+        const description = previewReader.description();
+        await expect(description).toHaveText(`${TIDES_LINE} Updated yearly`, {useInnerText: true});
+        expect(await previewReader.descriptionLines()).toEqual([TIDES_LINE, 'Updated yearly']);
+        await expect(description.locator('strong, b')).toHaveText(['Spring tides']);
+        await expect(description.locator('em, i')).toHaveText(['neap tides']);
+        await expect(description.getByRole('link')).toHaveText(['the tide tables']);
+        await expect(description.getByRole('link', {name: 'the tide tables'})).toHaveAttribute('href', 'https://example.org/');
+        await preview.close();
+
+        // The other issue: a used path, a space, an SVG cover (Rules 7, 8).
         await issues.showTab('Future Issues');
         win = await issues.openManagement('Future Issues', other);
         form = await win.openData();

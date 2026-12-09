@@ -1114,6 +1114,19 @@ class IssueReader extends BasePage {
         return this.toc().locator('.heading .description');
     }
 
+    /**
+     * The description's text as the page lays it out, one entry per line
+     * (a `<br>` or a block starts a new one), blank lines dropped.
+     */
+    async descriptionLines() {
+        await expect(this.description()).toBeVisible({timeout: T});
+        const text = await this.description().innerText();
+        return text
+            .split('\n')
+            .map((line) => line.replace(/\s+/g, ' ').trim())
+            .filter(Boolean);
+    }
+
     /** "Published: {date}". */
     publishedLine() {
         return this.toc().locator('.heading .published');
