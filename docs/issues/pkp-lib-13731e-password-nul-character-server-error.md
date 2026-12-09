@@ -69,7 +69,7 @@ Registering (signed out):
    "Username" `u1208jnul`.
 3. Put `abc`, a NUL character and `defgh` into "Password" and "Repeat
    password". No key types the NUL, so in the developer console run
-   `document.querySelectorAll('input[name=password], input[name=password2]').forEach((b) => { b.value = 'abc\u0000defgh'; })`.
+   `document.querySelectorAll('input[name=password], input[name=password2]').forEach((b) => { b.value = 'abc' + String.fromCharCode(0) + 'defgh'; })`.
    Check that `document.querySelector('input[name=password]').value.length`
    reads `9`.
 4. Tick "Yes, I agree to have my data collected and stored according to
