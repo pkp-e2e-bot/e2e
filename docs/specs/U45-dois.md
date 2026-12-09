@@ -2652,7 +2652,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A21](#a21) | "Save" on the DOI "Registration" tab with no agency plugin enabled logs a PHP "Undefined array key" warning | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A22](#a22) | The DOIs page's "Bulk Actions" menu stays open over the list when an action is confirmed at once | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A24](#a24) | The DOIs page's rows show a title's italic word as `<i>…</i>` and "&" as `&amp;` | 🐞 | low | issues (claude), 2026-10-09 — re-verified |
-| [A29](#a29) | A journal upgraded from 3.3 can come out with an old leftover DOI prefix, and new DOIs are made with it | 🐞 | user-visible | — |
+| [A29](#a29) | An upgrade from 3.3 can replace a journal's DOI prefix with an old leftover value, silently | 🐞 | medium | issues (claude), 2026-12-09 — re-verified |
 | [A32](#a32) | A "Custom DOI Suffix Pattern" box saves any character, and the DOIs made from it hold characters a typed DOI may not | 🐞 | minor | — |
 | [OJS3](#ojs3) | A journal's publish window lists the missing-ISSN warning for Crossref twice | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OJS4](#ojs4) | "Deposit DOIs" on the "Issues" tab queues the issues' deposits but they still read "Unregistered" | 🐞 | low | issues (claude), 2026-11-23 — re-verified |
@@ -3021,23 +3021,19 @@ shows the title right.
 Basis: probe, 2026-10-09. <sup>f-a24</sup>
 
 <a id="a29"></a>
-**A29 — A journal upgraded from 3.3 can come out with an old leftover DOI prefix, and new DOIs are made with it** · 🐞 · user-visible.
-A manager who upgrades a journal, press or preprint server from 3.3
-expects it to keep the DOI prefix set in 3.3's DOI plugin settings
-(Settings › Website › "Plugins" › "Public Identifier Plugins" › "DOI"
-› "Settings"). When the journal's own settings already hold another,
-older prefix value, which no 3.3 screen shows or uses, the upgrade
-keeps that value and drops the plugin's. The upgrade reports success,
-"DOI Prefix" on the "Setup" tab shows the old value, and "Assign DOIs"
-makes every new DOI with it, with no message. DOIs made before the
-upgrade keep their prefix. Where such a leftover value comes from is
-not known, nor how many installs hold one. The way round is to type
-the right prefix into "DOI Prefix", save, and correct by hand on the
-DOIs page any DOI made with the wrong one.
-That is `main`, and 3.5 since 3.5.0-2. An upgrade from 3.3 to 3.4
-stops on such an install with a database error instead.
-Since: 2026-10-09 (pkp/pkp-lib#13481; on 3.5 pkp/pkp-lib#12082) · Basis: probe, 2026-10-09. <sup>f-a29</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1163 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**A29 — An upgrade from 3.3 can replace a journal's DOI prefix with an old leftover value, silently** · 🐞 · medium.
+A journal, press or preprint server upgraded from 3.3 can come out
+with a DOI prefix that is not the one set in its DOI plugin. It happens
+when the journal's settings table already holds an old "doiPrefix"
+entry with another value: the upgrade keeps that entry and drops the
+plugin's prefix. The upgrade reports success, Settings › Distribution ›
+"DOIs" shows the old prefix, and every DOI assigned from then on is
+made with it. A journal that deposited automatically on 3.3 sends
+those DOIs to its agency once a manager chooses the agency again.
+
+What writes such an entry is not known, so neither is how many installs
+hold one with a different value.
+Since: 2026-10-09 (pkp/pkp-lib#13481; on 3.5 pkp/pkp-lib#12082) · Basis: probe, 2026-12-09. <sup>f-a29</sup>
 
 <a id="a32"></a>
 **A32 — A "Custom DOI Suffix Pattern" box saves any character, and the DOIs made from it hold characters a typed DOI may not** · 🐞 · minor.
