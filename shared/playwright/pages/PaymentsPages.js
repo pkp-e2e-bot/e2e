@@ -97,6 +97,7 @@ const TEXT = {
     notificationSent: 'Payment notification sent',
     continue: 'Continue',
     transactionError: 'A transaction error occurred. Please contact the journal manager for details.',
+    errorHeading: 'Error',
     feeDue: 'The publication fee is due for payment.',
     feeNotPaid: 'Publication Fee not paid. To schedule item for publication notify author to pay fee or waive fee.',
     requestFee: (amount, currency) => `Request publication fee (${amount} ${currency})`,
@@ -551,6 +552,11 @@ class PayerPage extends ManualPaymentPage {
     async sendNotification() {
         await this.notifyLink().click();
         await expect(this.notificationHeading()).toHaveText(TEXT.notificationHeading, {timeout: T});
+    }
+
+    /** A system message page's heading (the PayPal error page reads "Error"). */
+    pageHeading() {
+        return this.main().locator('.page > h1');
     }
 
     /** The PayPal method's error line. */

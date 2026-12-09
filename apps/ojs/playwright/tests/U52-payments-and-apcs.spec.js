@@ -12,8 +12,6 @@
  * spec's Coverage section is the record of everything else left out):
  * - A4 🐞: S2 never reads the "Required fields are marked with an
  *   asterisk: *" line nor the boxes' missing asterisks.
- * - A10 🐞: S5 reads the PayPal page's error sentence and that it is not
- *   the manual page; its missing heading is not asserted.
  * - A1 🐞: S2 never reads the "Reader Fees" and "General Fees" sentences
  *   (they promise About the Journal).
  * - A2, A3, A5–A9, A11, OMP1: not on these scenarios' paths.
@@ -835,10 +833,11 @@ test.describe('Payments & APCs', () => {
         await expectHeader(managerPage, tag, submissionId, ACCEPTED_WITH);
 
         // ── The Author's page ────────────────────────────────────────────
-        // The task opens the PayPal error sentence, not the manual page
-        // (Rules 3, 9).
+        // The task opens the PayPal error page, headed "Error", with its
+        // one sentence, not the manual page (Rules 3, 9).
         const paypal = await pressFeeTask(authorPage, tag);
         await expect(paypal.transactionError()).toBeVisible({timeout: 30_000});
+        await expect(paypal.pageHeading()).toHaveText(TEXT.errorHeading);
         await expect(paypal.manualHeading()).toHaveCount(0);
         await expect(paypal.notifyLink()).toHaveCount(0);
 

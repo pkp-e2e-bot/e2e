@@ -757,9 +757,6 @@ ready account. <sup>s0</sup>
 Left out of the scenarios above, by reason:
 
 - **Planned**:
-  - the guard for A10, retired: the PayPal error page of scenario 5
-    headed "Error", with the breadcrumb "Home / Error" and the browser
-    tab "Error | " and the journal's name (Rule 9) [report 2026-10-01]
   - the guard for A2 (issue report
     `docs/issues/U52-A2-fee-task-stays-after-fee-recorded.md`):
     after "Paid" and after "Waived" are saved in the "Payments" menu, the Author's Tasks panel holding no "The publication fee is due for payment." task [report 2026-10-01]
