@@ -202,6 +202,13 @@ test.describe('reader comments & moderation', () => {
             dialog.dismiss().catch(() => {});
         });
 
+        // The article's two blocks read whole before switching off, for
+        // "exactly as before" after switching on again.
+        await landing.goto(article.submissionId);
+        const blocksBefore = await landing.readBlocks();
+        expect(blocksBefore.parts).toEqual([`${VERSION_1} (2)`]);
+        expect(blocksBefore.comments).toHaveLength(2);
+
         // The "Comments" tab: the box ticked, "Save" enabled with nothing changed.
         await settings.goto();
         await expect(settings.box()).toBeChecked();
@@ -267,6 +274,8 @@ test.describe('reader comments & moderation', () => {
         await expect(landing.comments()).toHaveCount(2);
         await expect(landing.comment(commentText)).toHaveCount(1);
         await expect(landing.comment(reportedText)).toHaveCount(1);
+        // Exactly as before: the blocks read whole match the read taken before switching off.
+        expect(await landing.readBlocks()).toEqual(blocksBefore);
 
         // An unsaved tick: another tab of the same page keeps it, nothing asked;
         // leaving the page drops it.
@@ -311,7 +320,9 @@ test.describe('reader comments & moderation', () => {
         });
         await seedJournal(ojsApi, otherTag, ['au', 'ra'], {extraUsers: [{username: mg, roles: ['manager']}]});
 
-        const pendingText = `S2 pending comment ${tag}.`;
+        // The pending comment is longer than the "Comment" cell's line, so the
+        // cell has something to cut; the two others fit on it (the control).
+        const pendingText = `S2 pending comment ${tag}. ` + 'A reader writes at length about this article. '.repeat(4).trim();
         const approvedText = `S2 approved comment ${tag}.`;
         const reportedText = `S2 reported comment ${tag}.`;
         const otherText = `S2 other journal comment ${otherTag}.`;
@@ -348,9 +359,16 @@ test.describe('reader comments & moderation', () => {
         expect(await rowCells(comments, pendingText)).toEqual([article.submissionLine, pendingText, 'Vera Verified', 'Hidden/Needs Approval']);
         expect(await rowCells(comments, approvedText)).toEqual([article.submissionLine, approvedText, 'Rosa Reader', 'Approved']);
         expect(await rowCells(comments, reportedText)).toEqual([article.submissionLine, reportedText, 'Rob Reporter', 'Approved, Reported']);
+        // "Comment" cut to one line: the long text on one line, cut off; the
+        // short ones on one line, uncut.
+        expect(await comments.commentCellLayout(comments.row(pendingText))).toEqual({lines: 1, cut: true});
+        expect(await comments.commentCellLayout(comments.row(approvedText))).toEqual({lines: 1, cut: false});
+        expect(await comments.commentCellLayout(comments.row(reportedText))).toEqual({lines: 1, cut: false});
 
-        // The tabs: what each lists, and the address hash that a reload keeps.
+        // The tabs: what each lists, each written into the address after "#",
+        // and the hash a reload keeps.
         await comments.openTab('Approved');
+        await expect(manager).toHaveURL(/#approved$/);
         await expect(comments.rows()).toHaveCount(2);
         await expect(comments.row(approvedText)).toHaveCount(1);
         await expect(comments.row(reportedText)).toHaveCount(1);
@@ -358,6 +376,7 @@ test.describe('reader comments & moderation', () => {
             await expect(comments.statusCell(row)).toHaveText('Approved');
         }
         await comments.openTab('Hidden/Needs Approval');
+        await expect(manager).toHaveURL(/#needsApproval$/);
         await expect(comments.rows()).toHaveCount(1);
         await expect(comments.row(pendingText)).toHaveCount(1);
         await comments.openTab('Reported');
@@ -374,6 +393,7 @@ test.describe('reader comments & moderation', () => {
 
         // The comment panel on the pending row.
         await comments.openTab('All');
+        await expect(manager).toHaveURL(/#all$/);
         const panel = await comments.viewComment(comments.row(pendingText));
         await expect(comments.panelSubmissionLine(panel)).toHaveText(article.submissionLine);
         await expect(panel.getByRole('heading', {level: 1})).toHaveText('View comment details by');
@@ -392,6 +412,8 @@ test.describe('reader comments & moderation', () => {
         await expect(comments.note()).toHaveText(APPROVE_NOTE);
         await expect(comments.approveButton()).toBeEnabled();
         await expect(comments.hideButton()).toBeDisabled();
+        // "Approve Comment" highlighted: the one filled button of the three.
+        expect(await comments.highlightedActions()).toEqual(['Approve Comment']);
         await expect(manager).toHaveURL(/\?commentId=\d+/);
         const pendingId = Number(new URL(manager.url()).searchParams.get('commentId'));
         expect(pendingId).toBeGreaterThan(0);
@@ -441,6 +463,7 @@ test.describe('reader comments & moderation', () => {
         await expect(landing.orcidIcon(shown)).toHaveCount(1);
         await expect(landing.orcidIcon(shown, {verified: false})).toHaveCount(0);
         await expect(landing.affiliation(shown)).toHaveText(affiliation);
+        expect(await landing.affiliationBelowName(shown), 'the affiliation on the line below the name').toBe(true);
         await landing.expectAllComments(3);
 
         // A writer whose iD is not verified: the hollow icon, a link named
@@ -564,6 +587,9 @@ test.describe('reader comments & moderation', () => {
         const firstReason = (await comments.cells(firstRow))[1];
         expect(Object.keys(reporters)).toContain(firstReason);
         const report = await comments.viewReport(firstRow);
+        // Over the comment panel: the report panel lies across it, on top,
+        // and the comment panel stays on the page behind it.
+        expect(await comments.reportPanelPlacement()).toEqual({onTop: true, overComment: true, commentShown: true});
         await expect(report.getByRole('heading', {level: 1})).toHaveText('View report details by');
         await expect(comments.panelPerson(report)).toHaveText(reporters[firstReason]);
         await expect(report.getByText('Report preview')).toBeVisible();
@@ -804,6 +830,8 @@ test.describe('reader comments & moderation', () => {
         await comments.setApproval('Hide Comment');
         expect(await commentRowCounts(managerTasks, manager)).toEqual([1, 1]);
         expect(await commentRowCounts(editorTasks, editor)).toEqual([1, 1]);
+        // Control at this step: the Section Editor's panel still has no row about comments.
+        expect(await commentRowCounts(sectionEditorTasks, sectionEditor)).toEqual([0, 0]);
 
         // After "Delete Report": the "requires review" row leaves, the other stays.
         await comments.goto(`?commentId=${commentId}`);
@@ -812,6 +840,7 @@ test.describe('reader comments & moderation', () => {
         await expect(comments.noReports()).toBeVisible();
         expect(await commentRowCounts(managerTasks, manager)).toEqual([1, 0]);
         expect(await commentRowCounts(editorTasks, editor)).toEqual([1, 0]);
+        expect(await commentRowCounts(sectionEditorTasks, sectionEditor)).toEqual([0, 0]);
 
         // After "Delete Comment": the "pending review" row leaves every panel.
         await comments.goto(`?commentId=${commentId}`);
@@ -819,6 +848,7 @@ test.describe('reader comments & moderation', () => {
         await comments.deleteFromPanel();
         expect(await commentRowCounts(managerTasks, manager)).toEqual([0, 0]);
         expect(await commentRowCounts(editorTasks, editor)).toEqual([0, 0]);
+        expect(await commentRowCounts(sectionEditorTasks, sectionEditor)).toEqual([0, 0]);
 
         // Mailboxes: nothing to the writer, the reporter or either moderator,
         // each read after a control mail sent to the same address the same way.
@@ -932,7 +962,9 @@ test.describe('reader comments & moderation', () => {
         const landing = new ArticleCommentsPage(page, tag);
         await landing.goto(article.submissionId);
         await landing.expectPartCount(VERSION_1, 26);
-        await expect(landing.comments()).toHaveCount(25);
+        const firstPage = await landing.commentTexts(25);
+        const remaining = texts.filter((text) => !firstPage.includes(text));
+        expect(remaining).toHaveLength(1);
         await expect(landing.showMoreButton()).toHaveText('Show 1 more comments');
         const more = page.waitForResponse(
             (r) => /\/api\/v1\/comments\/public\?.*page=2/.test(r.url()) && r.request().method() === 'GET' && r.ok(),
@@ -940,7 +972,8 @@ test.describe('reader comments & moderation', () => {
         );
         await landing.showMoreButton().click();
         await more;
-        await expect(landing.comments()).toHaveCount(26);
+        // The remaining comment appended below the first 25, which keep their order.
+        expect(await landing.commentTexts(26)).toEqual([...firstPage, ...remaining]);
         await expect(landing.showMoreButton()).toHaveCount(0);
         for (const text of texts) {
             await expect(landing.comment(text)).toHaveCount(1);
@@ -986,6 +1019,15 @@ test.describe('reader comments & moderation', () => {
         await expect(landing.body(approved)).toHaveText(approvedText);
         await expect(landing.author(approved)).toHaveText('Rob Reporter');
         await expect(landing.menuButton(approved)).toHaveCount(0);
+        // Places and order: the section under the abstract and the article's
+        // other details (the last section of the article's column, every
+        // section before it ending above it), and in the part "Sign in to
+        // leave a comment" above the approved comment.
+        const placement = await landing.mainBlockPlacement();
+        expect(placement.before.map((item) => item.section)).toContain('item abstract');
+        expect(placement.before.filter((item) => !item.above)).toEqual([]);
+        expect(placement.last).toBe(true);
+        expect(await landing.isAbove(landing.loginButton(region), approved), '"Sign in to leave a comment" before the approved comment').toBe(true);
         await expect(landing.sidebarHeading()).toHaveText('Comments');
         await landing.expectAllComments(1);
         await expect(landing.sidebarLoginButton()).toBeVisible();
@@ -1013,6 +1055,8 @@ test.describe('reader comments & moderation', () => {
         await login.signIn(ra, getPassword(ra));
         await expect(page).toHaveURL(new RegExp(`/article/view/${article.submissionId}#public-comments$`));
         await expect(landing.mainBlock()).toBeVisible();
+        // The main block on screen: inside the window, not only on the page.
+        await landing.expectMainBlockInWindow();
         await expect(landing.box(region)).toBeVisible();
         await expect(landing.box(region)).toHaveAttribute('placeholder', BOX_PLACEHOLDER);
         await expect(landing.submitButton(region)).toBeVisible();
@@ -1034,6 +1078,7 @@ test.describe('reader comments & moderation', () => {
         await expect(landing.pendingNotice(own)).toHaveText(PENDING_NOTICE);
         await expect(landing.pendingIcon(own)).toHaveCount(1);
         await expect(landing.time(own)).toHaveText(DATE_TIME);
+        expect(await landing.isAbove(landing.pendingNotice(own), landing.time(own)), 'the notice above the date').toBe(true);
         await landing.expectPartCount(VERSION_1, 2);
         await landing.expectAllComments(1);
         await expect(page.locator('[role="status"], [role="alert"]').filter({hasText: /\S/})).toHaveCount(0);
@@ -1134,6 +1179,13 @@ test.describe('reader comments & moderation', () => {
         const landing = new ArticleCommentsPage(reader, tag);
         await landing.goto(article.submissionId);
         const comment = landing.comment(commentText);
+        // The comment read whole before the report (date and time, text,
+        // writer's name, its "…" menu), for "looks as before".
+        const before = await landing.readComment(comment);
+        expect(before.body).toBe(commentText);
+        expect(before.author).toBe('Rob Reporter');
+        expect(before.time).toMatch(DATE_TIME);
+        expect(before.menu).toEqual(['Report']);
         const dialog = await landing.openReportDialog(comment);
         await expect(dialog.getByRole('heading', {name: 'Report Comment'})).toBeVisible();
         await expect(
@@ -1159,8 +1211,9 @@ test.describe('reader comments & moderation', () => {
         await expect(comment).toHaveCount(1);
         await expect(landing.body(comment)).toHaveText(commentText);
         await landing.expectPartCount(VERSION_1, 1);
-        expect(await landing.openMenu(comment)).toEqual(['Report']);
-        await landing.closeMenu();
+        // The comment looks as before: read whole again, the same read; its
+        // menu offers "Report" again.
+        expect(await landing.readComment(comment)).toEqual(before);
 
         // The Comments page: "Reported", "Approved, Reported", the report's row, the note.
         const manager = await pageAs(asUser, mg);

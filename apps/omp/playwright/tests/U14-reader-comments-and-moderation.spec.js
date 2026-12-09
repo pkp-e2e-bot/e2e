@@ -256,11 +256,16 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(settings.saveButton()).toBeEnabled();
 
         // Switching off: "Saving", then the whole page reloads onto
-        // Appearance › Theme; the Content › Comments side tab reopened
-        // shows the box unticked.
+        // Appearance › Theme, and no "Saved" on the reloaded page (the
+        // statuses the form showed from the press to the reload, "Saving"
+        // among them, are the control). Before the reload "Saved" may show
+        // for a moment (A5, re-read 2026-12-09), so that read is recorded,
+        // not asserted.
         await settings.box().uncheck();
         const off = await settings.save();
-        expect(off.sawSaving, '"Saving" showed for a moment').toBe(true);
+        testInfo.annotations.push({type: 'statuses before the reload (off)', description: JSON.stringify(off.statuses)});
+        expect(off.sawSaving, `"Saving" showed for a moment (statuses ${JSON.stringify(off.statuses)})`).toBe(true);
+        expect(await settings.statusTexts(), 'no "Saved" after the reload').not.toContain('Saved');
         await settings.openCommentsTab();
         await expect(settings.box()).not.toBeChecked();
 
@@ -289,11 +294,16 @@ test.describe('Reader comments & moderation (U14)', () => {
         await tasks.openTask(taskRow(tasks, REPORT_TASK, reportNote));
         await comments.expectRefused();
 
-        // Switching on again: the same reload; Content › Comments is back.
+        // Switching on again: the same reload ("Saving", no "Saved" on the
+        // reloaded page; the statuses before it recorded, A5);
+        // Content › Comments is back.
         await settings.goto();
         await expect(settings.box()).not.toBeChecked();
         await settings.box().check();
-        await settings.save();
+        const on = await settings.save();
+        testInfo.annotations.push({type: 'statuses before the reload (on)', description: JSON.stringify(on.statuses)});
+        expect(on.sawSaving, `"Saving" showed for a moment (statuses ${JSON.stringify(on.statuses)})`).toBe(true);
+        expect(await settings.statusTexts(), 'no "Saved" after the reload').not.toContain('Saved');
         await settings.openCommentsTab();
         await expect(settings.box()).toBeChecked();
         await openDashboard(page, tag);
@@ -305,12 +315,17 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(comments.status(comments.row(text))).toHaveText('Approved');
 
         // An unsaved tick: untick, open "Appearance" and come back: still
-        // unticked and nothing was asked; leave the page and return: ticked.
+        // unticked and nothing was asked, neither by the browser nor by a
+        // dialog on the page (read once each tab has taken the press, the
+        // tab's own selection the control); leave the page and return: ticked.
         await settings.goto();
         await settings.box().uncheck();
         await settings.appearanceTab().click();
         await expect(settings.appearanceTab()).toHaveAttribute('aria-selected', 'true');
+        await expect(settings.pageDialogs()).toHaveCount(0);
         await settings.openCommentsTab();
+        await expect(settings.commentsTab()).toHaveAttribute('aria-selected', 'true');
+        await expect(settings.pageDialogs()).toHaveCount(0);
         await expect(settings.box()).not.toBeChecked();
         expect(asked, 'nothing was asked on the way').toEqual([]);
         await openDashboard(page, tag);
@@ -352,7 +367,11 @@ test.describe('Reader comments & moderation (U14)', () => {
         second.orcid = UNVERIFIED_ORCID;
         second.orcidIsVerified = false;
         const title = `Monograph ${tag}`;
-        const pendingText = `A pending comment on ${tag}.`;
+        // The pending comment runs past the "Comment" cell's width, so the
+        // cell has something to cut ("cut to one line").
+        const pendingText =
+            `A pending comment on ${tag}, long enough to run past the table's Comment column ` +
+            'and on over several lines in the comment panel, where the whole text is shown.';
         const approvedText = `An approved comment on ${tag}.`;
         const reportedText = `A reported comment on ${tag}.`;
         const reportNote = `Reported on ${tag}.`;
@@ -415,6 +434,18 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expectRow(pendingText, writer, 'Hidden/Needs Approval');
         await expectRow(approvedText, second, 'Approved');
         await expectRow(reportedText, third, 'Approved, Reported');
+        // "Comment" cut to one line: every row's text on a single line; the
+        // long pending text cut there with an ellipsis (its panel below
+        // shows the same text over several lines, read the same way: the
+        // control). Every row's "…" is the button "More Actions".
+        for (const text of [pendingText, approvedText, reportedText]) {
+            const layout = await comments.commentCellLayout(comments.row(text));
+            expect(layout.lines, `"${text.slice(0, 40)}…" on one line`).toBe(1);
+            await expect(comments.rowMenuButton(comments.row(text))).toHaveAccessibleName('More Actions');
+        }
+        const pendingCell = await comments.commentCellLayout(comments.row(pendingText));
+        expect(pendingCell.cut, 'the long text is cut in its cell').toBe(true);
+        expect(pendingCell.ellipsis).toBe('ellipsis');
 
         // The tabs, each written after "#" and kept on reload; the other
         // press's comment on no tab.
@@ -446,14 +477,21 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(comments.rows()).toHaveCount(3);
         await expect(comments.row(otherText)).toHaveCount(0);
 
-        // The comment panel on the pending comment.
+        // The comment panel on the pending comment: "View comment details by
+        // {writer}", the table's submission line above that title.
         await comments.viewComment(comments.row(pendingText));
         const panel = comments.commentPanel();
         await expect(comments.panelHeading()).toBeVisible();
-        await expect(panel.getByText(line)).toBeVisible();
+        await expect(comments.panelTitle()).toHaveText(/^\s*View comment details by\s*$/);
+        await expect(comments.panelTitleName()).toHaveText(fullName(writer));
+        await expect(panel).toHaveAccessibleDescription(fullName(writer));
+        await expect(comments.panelSubmissionLine()).toHaveText(line);
+        const place = await comments.submissionLineAndTitle();
+        expect(place.lineBottom, 'the submission line sits above the title').toBeLessThanOrEqual(place.titleTop);
         await expect(panel.getByText('Comment preview')).toBeVisible();
         await expect(panel).toContainText(DATE_TIME);
         await expect(panel.getByText(pendingText)).toBeVisible();
+        expect(await comments.panelTextLines(pendingText), 'the panel shows the long text whole, over several lines').toBeGreaterThan(1);
         await expect(panel.getByText(fullName(writer)).first()).toBeVisible();
         await expect(comments.orcidLink()).toHaveAttribute('href', VERIFIED_ORCID);
         await expect(comments.orcidLink()).toHaveText(VERIFIED_ORCID);
@@ -464,6 +502,15 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(comments.approvalNote()).toHaveText(APPROVING_NOTE);
         await expect(comments.approveButton()).toBeEnabled();
         await expect(comments.hideButton()).toBeDisabled();
+        // "Approve Comment" highlighted: filled, where "Delete Comment" and
+        // "Hide Comment", read the same way, are not.
+        const approveFill = await comments.background(comments.approveButton());
+        const deleteFill = await comments.background(comments.deleteButton());
+        const hideFill = await comments.background(comments.hideButton());
+        expect(approveFill, '"Approve Comment" is filled').not.toBe('rgba(0, 0, 0, 0)');
+        expect(approveFill, '"Approve Comment" stands out from "Delete Comment"').not.toBe(deleteFill);
+        expect(approveFill, '"Approve Comment" stands out from "Hide Comment"').not.toBe(hideFill);
+        expect(deleteFill, 'the two plain buttons share their fill').toBe(hideFill);
         await expect(page).toHaveURL(new RegExp(`commentId=${pendingId}\\b`));
 
         // "Approve Comment": the notice, the panel closes, the row is "Approved".
@@ -487,13 +534,13 @@ test.describe('Reader comments & moderation (U14)', () => {
         // The panel of a writer whose iD is not verified: after the name, the
         // hollow icon (no solid disc, which the verified writer's panel above
         // carried: the control) and the link reading the iD's address with
-        // " (unauthenticated)", opening in a new tab. Its address is read on
-        // OJS alone until OMP updates lib/ui-library past the fix (footnotes
-        // s2 and j); the text and the icon are read here.
+        // " (unauthenticated)", opening the iD's ORCID page in a new tab.
         await comments.viewComment(comments.row(approvedText));
         await expect(comments.panelHeading()).toBeVisible();
+        await expect(comments.panelTitleName()).toHaveText(fullName(second));
         await expect(comments.orcidLink()).toHaveCount(1);
         await expect(comments.orcidLink()).toHaveText(`${UNVERIFIED_ORCID} (unauthenticated)`);
+        await expect(comments.orcidLink()).toHaveAttribute('href', UNVERIFIED_ORCID);
         await expect(comments.orcidLink()).toHaveAttribute('target', '_blank');
         await expect(comments.orcidHollowIcon()).toHaveCount(1);
         await expect(comments.orcidSolidIcon()).toHaveCount(0);
@@ -564,6 +611,8 @@ test.describe('Reader comments & moderation (U14)', () => {
         });
         const reportedId = userComments[0].id;
         const reporterOf = {[notes.rob]: fullName(rob), [notes.rita]: fullName(rita)};
+        // Each report's own number, from the seed's answer (in the order given).
+        const reportIdOf = {[notes.rob]: userComments[0].reports[0], [notes.rita]: userComments[0].reports[1]};
 
         const page = await (await asUser(people.manager.username)).newPage();
         const comments = new CommentsPage(page, tag);
@@ -599,9 +648,10 @@ test.describe('Reader comments & moderation (U14)', () => {
             expect(cells[2]).toMatch(DATE);
         }
 
-        // "View Report" on the first row: the report panel over the comment
-        // panel, with the date and time, the reason, the reporter's name
-        // and "Delete Report"; the address carries both numbers.
+        // "View Report" on the first row: the report panel "View report
+        // details by {reporter}" over the comment panel, with the date and
+        // time, the reason, the reporter's name and "Delete Report"; the
+        // address carries that report's own number and the comment's.
         const firstRow = comments.reportRows().first();
         const firstNote = (await firstRow.locator('td').nth(1).innerText()).trim();
         await comments.viewReport(firstRow);
@@ -611,17 +661,21 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(report).toContainText(DATE_TIME);
         await expect(report.getByText(firstNote)).toBeVisible();
         await expect(report.getByText(reporterOf[firstNote]).first()).toBeVisible();
+        await expect(comments.panelTitle(report)).toHaveText(/^\s*View report details by\s*$/);
+        await expect(comments.panelTitleName(report)).toHaveText(reporterOf[firstNote]);
+        await expect(report).toHaveAccessibleDescription(reporterOf[firstNote]);
         await expect(comments.deleteReportButton()).toBeVisible();
-        await expect(page).toHaveURL(/reportId=\d+/);
+        expect(reportIdOf[firstNote], 'the opened report is one the seed made').toBeGreaterThan(0);
+        await expect(page).toHaveURL(new RegExp(`reportId=${reportIdOf[firstNote]}\\b`));
         await expect(page).toHaveURL(new RegExp(`commentId=${reportedId}\\b`));
 
         // The reporter's iD, not verified: in the same "Report preview", after
         // the reporter's name, the hollow icon (no solid disc) and the link
-        // reading the iD's address with " (unauthenticated)", opening in a
-        // new tab. Its address is read on OJS alone until OMP updates
-        // lib/ui-library past the fix (footnotes s3 and j).
+        // reading the iD's address with " (unauthenticated)", opening the
+        // iD's ORCID page in a new tab.
         await expect(comments.orcidLink(report)).toHaveCount(1);
         await expect(comments.orcidLink(report)).toHaveText(`${UNVERIFIED_ORCID} (unauthenticated)`);
+        await expect(comments.orcidLink(report)).toHaveAttribute('href', UNVERIFIED_ORCID);
         await expect(comments.orcidLink(report)).toHaveAttribute('target', '_blank');
         await expect(comments.orcidHollowIcon(report)).toHaveCount(1);
         await expect(comments.orcidSolidIcon(report)).toHaveCount(0);
@@ -948,7 +1002,7 @@ test.describe('Reader comments & moderation (U14)', () => {
 
         // The address at the site, with no journal: signed out, the Login
         // page; as the Site Administrator, the press's "no context" notice
-        // (the spec quotes a journal's words; the press says "press", T-omp-1).
+        // (the spec quotes a journal's words; the press says "press").
         await anonPage.goto(SITE_ADDRESS);
         await expect(anonPage).toHaveURL(/\/index\.php\/index\/(en\/)?login\?source=.*userComments/, {timeout: 30_000});
         await expect(anonPage.locator('form#login')).toBeVisible();
@@ -1196,9 +1250,11 @@ test.describe('Reader comments & moderation (U14)', () => {
         }
         await tasks.close();
 
-        // "Delete Comment" on the first comment's row: the notice, the table without the row.
+        // "Delete Comment" on the first comment's row, from its "…" ("More
+        // Actions"): the notice, the table without the row.
         await comments.goto();
         await expect(comments.rows()).toHaveCount(3);
+        await expect(comments.rowMenuButton(comments.row(texts.first))).toHaveAccessibleName('More Actions');
         await comments.deleteCommentFromRow(comments.row(texts.first));
         await comments.confirmDeleteComment();
         await expect(notice(page, NOTICE.deleted)).toBeVisible();
@@ -1220,7 +1276,8 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(tasks.rowsOpening(REPORT_TASK)).toHaveCount(1);
 
         // Control: the third comment's report's row opens the Comments page
-        // with the third comment's panel and the report panel on top.
+        // with the third comment's panel (its text) and the report panel on
+        // top (its reason); the comment panel under it is read by CSS.
         await tasks.openTask(taskRow(tasks, REPORT_TASK, notes.third));
         await page.waitForURL(/userComments/, {waitUntil: 'commit', timeout: 30_000});
         await expect(comments.reportPanel()).toBeVisible({timeout: 30_000});
@@ -1228,5 +1285,8 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(page).toHaveURL(new RegExp(`commentId=${third.id}\\b`));
         await expect(page).toHaveURL(new RegExp(`reportId=${third.reports[0]}\\b`));
         await expect(comments.reportPanel().getByText(notes.third)).toBeVisible();
+        await expect(comments.commentPanelUnder()).toHaveCount(1);
+        await expect(comments.commentPanelUnder()).toContainText(texts.third);
+        await expect(comments.commentPanelUnder()).not.toContainText(texts.second);
     });
 });

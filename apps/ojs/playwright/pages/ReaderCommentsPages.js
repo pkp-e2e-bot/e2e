@@ -34,7 +34,7 @@
  *   `X-Http-Method-Override` header (match `method !== 'GET'`);
  * - the "Comments" side tab's form is the one holding the box "Enable
  *   Public Comments"; its "Save" shows "Saving" and then RELOADS the whole
- *   Website Settings page onto Appearance › Theme, never "Saved"
+ *   Website Settings page onto Appearance › Theme, with no "Saved" on the reloaded page
  *   (patterns.md pitfall 14, register A5);
  * - the side menu is the PrimeVue panelmenu `navigation "Site Navigation"`:
  *   group headers `[role="button"][aria-controls]` with `aria-label`, the
@@ -58,7 +58,14 @@
  *   TinyMCE body in an iframe, "Send Email"); "Remove User" asks "Remove"
  *   with "OK"; "Merge user" opens the legacy grid window "Merge user"
  *   whose rows carry a "Settings" link revealing "Merge into this User" in
- *   the next `tr`, then a "Confirm" dialog with "OK".
+ *   the next `tr`, then a "Confirm" dialog with "OK";
+ * - layout (probe tojs14 of 2026-12-09): the main block is the last
+ *   section of the article's main column (`.main_entry`: "Authors",
+ *   "Abstract", then `#public-comments`); the affiliation is its own line
+ *   under the name at the same left edge; the Comments page's "Comment"
+ *   cell is `truncate` (nowrap, ellipsis); the panel's highlighted button
+ *   carries `bg-primary`, the others `bg-secondary`; the report panel is a
+ *   second fixed side panel, narrower, drawn over the comment panel.
  */
 const {expect} = require('@playwright/test');
 const {BasePage} = require('../../../../shared/playwright/pages/BasePage.js');
@@ -276,6 +283,121 @@ exports.ArticleCommentsPage = class ArticleCommentsPage extends BasePage {
             const time = el.querySelector('time');
             return !!notice && !!time && !!(notice.compareDocumentPosition(time) & Node.DOCUMENT_POSITION_FOLLOWING);
         });
+    }
+
+    /**
+     * Whether `upper` sits above `lower` on the rendered page: its bottom
+     * edge at or above the other's top edge (1 px of rounding allowed).
+     * Waits for both and for the theme's stylesheet (parallel lesson 16).
+     */
+    async isAbove(upper, lower) {
+        await expect(upper).toBeVisible({timeout: 30_000});
+        await expect(lower).toBeVisible({timeout: 30_000});
+        await this.stylesApplied();
+        const a = await upper.boundingBox();
+        const b = await lower.boundingBox();
+        return !!a && !!b && a.y + a.height <= b.y + 1;
+    }
+
+    /**
+     * Where the main block sits in the article's main column (Rule 3a): the
+     * sections before it in that column (class and whether each ends above
+     * the block's top) and whether it is the column's last section. Waits
+     * for the block and the stylesheet.
+     */
+    async mainBlockPlacement() {
+        await expect(this.mainBlock()).toBeVisible({timeout: 30_000});
+        await this.stylesApplied();
+        return this.mainBlock().evaluate((block) => {
+            const top = block.getBoundingClientRect().top;
+            const siblings = [...block.parentElement.children];
+            const index = siblings.indexOf(block);
+            return {
+                before: siblings.slice(0, index).map((section) => ({
+                    section: String(section.className).trim(),
+                    above: section.getBoundingClientRect().bottom <= top + 1,
+                })),
+                last: index === siblings.length - 1,
+            };
+        });
+    }
+
+    /** The main block is at least partly inside the window (Rule 4b's return). */
+    async expectMainBlockInWindow() {
+        await this.stylesApplied();
+        await expect(this.mainBlock()).toBeInViewport({timeout: 30_000});
+    }
+
+    /**
+     * The writer's affiliation sits on the line below the name (Rule 6b):
+     * its top at or below the name's bottom, both starting at the same left
+     * edge. Waits for both and for the stylesheet.
+     */
+    async affiliationBelowName(article) {
+        const name = this.author(article);
+        const affiliation = this.affiliation(article);
+        await expect(name).toBeVisible({timeout: 30_000});
+        await expect(affiliation).toBeVisible({timeout: 30_000});
+        await this.stylesApplied();
+        const n = await name.boundingBox();
+        const a = await affiliation.boundingBox();
+        return !!n && !!a && a.y >= n.y + n.height - 1 && Math.abs(a.x - n.x) <= 1;
+    }
+
+    /**
+     * The comments' texts in the scope, in the page's order, read once
+     * `count` of them are listed.
+     */
+    async commentTexts(count, scope = this.mainBlock()) {
+        await expect(this.comments(scope)).toHaveCount(count, {timeout: 30_000});
+        const texts = await this.comments(scope).locator('[class*="messageBody"]').allInnerTexts();
+        return texts.map((text) => text.replace(/\s+/g, ' ').trim());
+    }
+
+    /**
+     * A comment read whole, as a visitor sees it (Rules 6b, 7): its whole
+     * text, date and time, body, writer's name, the notice when it carries
+     * one, and its "…" menu's items (null with no "…"). The menu is opened
+     * and closed again after the texts are read (an open menu hides the
+     * rest of the page from role queries).
+     */
+    async readComment(article) {
+        await expect(article).toHaveCount(1, {timeout: 30_000});
+        await expect(this.time(article)).toBeVisible({timeout: 30_000});
+        const clean = (text) => text.replace(/\s+/g, ' ').trim();
+        const read = {
+            text: clean(await article.innerText()),
+            time: clean(await this.time(article).innerText()),
+            body: clean(await this.body(article).innerText()),
+            author: clean(await this.author(article).innerText()),
+            notice: (await this.pendingNotice(article).count()) ? clean(await this.pendingNotice(article).innerText()) : null,
+            menu: null,
+        };
+        if (await this.menuButton(article).count()) {
+            read.menu = await this.openMenu(article);
+            await this.closeMenu();
+        }
+        return read;
+    }
+
+    /**
+     * The two blocks read whole (Rule 3): the main block's heading, its
+     * part headings, every listed comment's whole text (sorted: a seeded
+     * batch shares one second and lists in no fixed order, parallel lesson
+     * 14c), and the sidebar block's text.
+     */
+    async readBlocks() {
+        await expect(this.mainHeading()).toBeVisible({timeout: 30_000});
+        await expect(this.comments().first()).toBeVisible({timeout: 30_000});
+        await expect(this.sidebarBlock()).toBeVisible({timeout: 30_000});
+        const clean = (text) => text.replace(/\s+/g, ' ').trim();
+        const comments = (await this.comments().allInnerTexts()).map(clean).sort();
+        return {
+            heading: clean(await this.mainHeading().innerText()),
+            parts: await this.partLabels(),
+            comments,
+            sidebar: clean(await this.sidebarBlock().innerText()),
+        };
     }
 
     /** The help icon inside the pending notice. */
@@ -746,6 +868,32 @@ exports.CommentsPage = class CommentsPage extends BasePage {
         return row.locator('td').nth(3);
     }
 
+    commentCell(row) {
+        return row.locator('td').nth(1);
+    }
+
+    /**
+     * How a row's "Comment" cell renders its text (Fields): `lines`, the
+     * number of lines the text takes (its text box's client rects), and
+     * `cut`, whether the text is longer than the cell and cut off with an
+     * ellipsis. Waits for the cell and the stylesheet.
+     */
+    async commentCellLayout(row) {
+        const cell = this.commentCell(row);
+        await expect(cell).toBeVisible({timeout: 30_000});
+        await this.stylesApplied();
+        return cell.evaluate((td) => {
+            const range = document.createRange();
+            range.selectNodeContents(td);
+            const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+            const style = getComputedStyle(td);
+            return {
+                lines: tops.size,
+                cut: td.scrollWidth > td.clientWidth && style.textOverflow === 'ellipsis' && style.whiteSpace === 'nowrap',
+            };
+        });
+    }
+
     submissionCell(row) {
         return row.locator('td').nth(0);
     }
@@ -856,6 +1004,60 @@ exports.CommentsPage = class CommentsPage extends BasePage {
 
     closeButton(panel) {
         return panel.getByRole('button', {name: 'Close', exact: true});
+    }
+
+    /**
+     * The names of the comment panel's action buttons ("Approve Comment",
+     * "Delete Comment", "Hide Comment") drawn as the highlighted one: the
+     * ui-library's primary button, filled with the primary colour
+     * (`bg-primary`), where the others are white (`bg-secondary`).
+     */
+    async highlightedActions() {
+        const names = ['Approve Comment', 'Delete Comment', 'Hide Comment'];
+        const highlighted = [];
+        for (const name of names) {
+            const button = this.commentPanel().getByRole('button', {name, exact: true});
+            await expect(button).toBeVisible({timeout: 30_000});
+            const cls = (await button.getAttribute('class')) || '';
+            if (/(^|\s)bg-primary(\s|$)/.test(cls)) {
+                highlighted.push(name);
+            }
+        }
+        return highlighted;
+    }
+
+    /**
+     * Where the report panel sits against the comment panel (Rule 15):
+     * `onTop`, the report panel is what the page shows at its own centre
+     * (nothing covers it); `overComment`, it lies across the comment
+     * panel's area; `commentShown`, the comment panel is still on the page
+     * behind it. Waits for both panels.
+     */
+    async reportPanelPlacement() {
+        await expect(this.reportPanel()).toBeVisible({timeout: 30_000});
+        await expect(this.commentPanelBehind()).toHaveCount(1, {timeout: 30_000});
+        await this.stylesApplied();
+        return this.page.evaluate(() => {
+            const dialogs = [...document.querySelectorAll('[role="dialog"]')];
+            const report = dialogs.find((d) => /View report details by/.test(d.textContent || ''));
+            const comment = dialogs.find(
+                (d) => d !== report && /View comment details by/.test(d.textContent || '') && !d.contains(report)
+            );
+            if (!report || !comment) {
+                return {onTop: false, overComment: false, commentShown: !!comment};
+            }
+            const r = report.getBoundingClientRect();
+            const c = comment.getBoundingClientRect();
+            const hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+            const overlapX = Math.min(r.right, c.right) - Math.max(r.left, c.left);
+            const overlapY = Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top);
+            const shown = getComputedStyle(comment);
+            return {
+                onTop: !!hit && report.contains(hit),
+                overComment: overlapX > 0 && overlapY > 0 && !!hit && !comment.contains(hit),
+                commentShown: c.width > 0 && c.height > 0 && shown.visibility !== 'hidden' && shown.display !== 'none',
+            };
+        });
     }
 
     /** The panel's note on the right (either of Rule 12's two texts). */

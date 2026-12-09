@@ -53,6 +53,15 @@
  *   GET `api/v1/comments?…`.
  * - The notice is `.app__notifications [role=status]` at the top right,
  *   its text and its "×" in one element (substring match, never exact).
+ * - (tomp14 probe, 2026-12-09) The "Comment" cell is `max-w-[25em]
+ *   truncate` (nowrap, ellipsis); each row's "…" and each report row's
+ *   "…" carry `aria-label="More Actions"`. A side panel's `h1` is the bare
+ *   title ("View comment details by"); the name follows in the next
+ *   element, the dialog's `aria-describedby`; the submission line is the
+ *   element before the `h1`. "Approve Comment" is the primary button
+ *   (filled `bg-primary`) while the comment is not approved, "Delete
+ *   Comment" and "Hide Comment" white. The Website settings' form status
+ *   is a `[role="status"]` span: "Saving" alone shows before the reload.
  */
 const {expect} = require('@playwright/test');
 const {BasePage} = require('../../../../shared/playwright/pages/BasePage.js');
@@ -92,6 +101,26 @@ async function headerTexts(locator) {
 
 function escapeRegExp(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * In the page: how many lines an element's text is laid out on (its text
+ * boxes grouped by their top edge), whatever the overflow hides.
+ */
+function linesOf(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0).sort((a, b) => a.top - b.top);
+    // A box more than half its own height below the line's first box starts a new line.
+    let lines = 0;
+    let top = -Infinity;
+    for (const r of rects) {
+        if (r.top > top + r.height / 2) {
+            lines += 1;
+            top = r.top;
+        }
+    }
+    return lines;
 }
 
 /** Anchored, whitespace-tolerant match of a cell's or tab's whole text. */
@@ -189,30 +218,53 @@ exports.CommentsSettingsTab = class CommentsSettingsTab extends BasePage {
         return this.page.locator('[role="tab"][aria-selected="true"]').first();
     }
 
+    /** Every in-page dialog on screen (a Vue confirm, an alert dialog): none while nothing is asked. */
+    pageDialogs() {
+        return this.page.locator('[role="dialog"]:visible, [role="alertdialog"]:visible');
+    }
+
+    /** The form statuses ("Saving", "Saved") on screen now, trimmed, empty ones dropped. */
+    async statusTexts() {
+        const texts = await this.page.locator('[role="status"]').allInnerTexts();
+        return texts.map((text) => text.trim()).filter(Boolean);
+    }
+
     /**
      * Press "Save" and wait for what follows (Rule 2a): the contexts POST
      * answers OK, "Saving" shows, and the whole page reloads (a full
-     * navigation) onto Appearance › Theme. Returns nothing; the caller
+     * navigation) onto Appearance › Theme. Returns `{sawSaving, statuses}`:
+     * every text a `role="status"` region showed from the press to the
+     * reload, recorded by a page observer into the tab's sessionStorage (it
+     * survives the reload; "Saving" lasts a beat, so a poll could miss it),
+     * the same read that would hold "Saved" had it shown. The caller
      * reopens the Content › Comments tab to read the box.
      */
     async save() {
+        const KEY = 'u14ompFormStatuses';
+        await this.page.evaluate((key) => {
+            sessionStorage.setItem(key, '[]');
+            const seen = () => {
+                const list = JSON.parse(sessionStorage.getItem(key) || '[]');
+                for (const el of document.querySelectorAll('[role="status"]')) {
+                    const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                    if (text && !list.includes(text)) {
+                        list.push(text);
+                    }
+                }
+                sessionStorage.setItem(key, JSON.stringify(list));
+            };
+            new MutationObserver(seen).observe(document.body, {subtree: true, childList: true, characterData: true});
+        }, KEY);
         const saved = this.page.waitForResponse(
             (r) =>
                 r.request().method() === 'POST' &&
                 /\/api\/v1\/contexts\/\d+/.test(r.url()),
             {timeout: T}
         );
-        const saving = this.page
-            .locator('.pkpFormPage__status', {hasText: 'Saving'})
-            .first()
-            .waitFor({state: 'visible', timeout: 10_000})
-            .then(() => true)
-            .catch(() => false);
         const reloaded = this.page.waitForEvent('load', {timeout: T});
         await this.saveButton().click();
         const response = await saved;
         expect(response.ok(), `the Comments tab's save answered ${response.status()}`).toBe(true);
-        const sawSaving = await saving;
         await reloaded;
         // The reloaded page lands on Appearance › Theme; the box is off screen.
         await expect(this.appearanceTab()).toHaveAttribute('aria-selected', 'true', {timeout: T});
@@ -222,7 +274,12 @@ exports.CommentsSettingsTab = class CommentsSettingsTab extends BasePage {
             {timeout: T}
         );
         await expect(this.box()).toBeHidden();
-        return {sawSaving};
+        const statuses = await this.page.evaluate((key) => {
+            const list = JSON.parse(sessionStorage.getItem(key) || '[]');
+            sessionStorage.removeItem(key);
+            return list;
+        }, KEY);
+        return {sawSaving: statuses.includes('Saving'), statuses};
     }
 };
 
@@ -438,6 +495,29 @@ exports.CommentsPage = class CommentsPage extends BasePage {
         return row.locator('td').nth(3);
     }
 
+    /** The "Comment" cell of a row (the second column). */
+    commentCell(row) {
+        return row.locator('td').nth(1);
+    }
+
+    /**
+     * How the "Comment" cell lays its text out (Fields: "cut to one line"):
+     * `lines`, the lines the text sits on; `cut`, whether the cell hides
+     * part of it (wider than the cell); `ellipsis`, the cell's
+     * `text-overflow`. Read once the stylesheets are in (pitfall 16).
+     */
+    async commentCellLayout(row) {
+        await this.stylesApplied();
+        const cell = this.commentCell(row);
+        await expect(cell).toBeVisible({timeout: T});
+        const lines = await cell.evaluate(linesOf);
+        const {cut, ellipsis} = await cell.evaluate((el) => ({
+            cut: el.scrollWidth > el.clientWidth,
+            ellipsis: getComputedStyle(el).textOverflow,
+        }));
+        return {lines, cut, ellipsis};
+    }
+
     /** The "No Items" row of the visible table. */
     noItems() {
         return this.rows().filter({hasText: exact('No Items')});
@@ -533,6 +613,52 @@ exports.CommentsPage = class CommentsPage extends BasePage {
         return this.commentPanel().locator('h1').locator('xpath=preceding-sibling::*').first();
     }
 
+    /** A side panel's title (its `h1`): the comment panel's by default. */
+    panelTitle(dialog = this.commentPanel()) {
+        return dialog.locator('h1');
+    }
+
+    /**
+     * The name the title goes on with ("View comment details by" {writer},
+     * "View report details by" {reporter}): the line right under the `h1`,
+     * which is also the panel's accessible description.
+     */
+    panelTitleName(dialog = this.commentPanel()) {
+        return this.panelTitle(dialog).locator('xpath=following-sibling::*[1]');
+    }
+
+    /**
+     * Where the comment panel's submission line sits against its title:
+     * `{lineBottom, titleTop}` in page pixels ("above its title": the line
+     * ends where the title starts or higher).
+     */
+    async submissionLineAndTitle() {
+        await this.stylesApplied();
+        await expect(this.panelSubmissionLine()).toBeVisible({timeout: T});
+        const line = await this.panelSubmissionLine().evaluate((el) => el.getBoundingClientRect().bottom);
+        const title = await this.panelTitle().evaluate((el) => el.getBoundingClientRect().top);
+        return {lineBottom: line, titleTop: title};
+    }
+
+    /**
+     * The lines the comment's text takes in the comment panel's "Comment
+     * preview" (the text block whose whole text is `text`), read the way
+     * `commentCellLayout` reads the table's cell.
+     */
+    async panelTextLines(text) {
+        await this.stylesApplied();
+        const block = this.commentPanel().locator('div', {hasText: exact(text)}).last();
+        await expect(block).toBeVisible({timeout: T});
+        return block.evaluate(linesOf);
+    }
+
+    /** A button's computed background colour (a highlighted button is filled). */
+    async background(button) {
+        await this.stylesApplied();
+        await expect(button).toBeVisible({timeout: T});
+        return button.evaluate((el) => getComputedStyle(el).backgroundColor);
+    }
+
     /** The "Reports" table inside the panel. */
     reportsTable() {
         return this.commentPanel().getByRole('table', {name: 'Reports'});
@@ -580,10 +706,9 @@ exports.CommentsPage = class CommentsPage extends BasePage {
 
     /**
      * The ORCID iD link inside a panel's preview: the comment panel's by
-     * default, or the report panel's when `dialog` is `reportPanel()`. On a
-     * press the address of an unverified iD carries the " (unauthenticated)"
-     * suffix as well (the pinned lib/ui-library before the fix, footnote j),
-     * so the prefix finds both.
+     * default, or the report panel's when `dialog` is `reportPanel()`. Its
+     * `href` is the iD's ORCID address (`userOrcid`), its text the address
+     * with " (unauthenticated)" after it when the iD is not verified.
      */
     orcidLink(dialog = this.commentPanel()) {
         return dialog.locator('a[href^="https://orcid.org/"]');
@@ -713,6 +838,14 @@ exports.CommentsPage = class CommentsPage extends BasePage {
     /** Every visible dialog (two while the report panel is over the comment panel). */
     visibleDialogs() {
         return this.page.locator('[role="dialog"]:visible');
+    }
+
+    /**
+     * The comment panel while the report panel is on top of it: hidden from
+     * the accessibility tree then, so read by CSS (screen-notes, tojs).
+     */
+    commentPanelUnder() {
+        return this.visibleDialogs().filter({hasText: 'View comment details by'});
     }
 
     deleteReportButton() {

@@ -57,6 +57,17 @@
  *   GET `api/v1/comments?…`.
  * - The notice is `.app__notifications [role=status]` at the top right,
  *   its text and its "×" in one element (substring match, never exact).
+ * - (tops14, 2026-12-09) The "Comment" cell is a `td` with `truncate`
+ *   (white-space nowrap, overflow hidden, text-overflow ellipsis) and a
+ *   25em cap: a long text is cut to one line with "…". The row's "…" is a
+ *   button named "More Actions". Each panel's `h1` reads "View comment
+ *   details by" / "View report details by" alone, with the writer or
+ *   reporter in the `p` right after it (`h1 + p`) and, on the comment
+ *   panel, the submission line in the element right before it. "Approve
+ *   Comment" is the panel's one primary-filled button. The Website
+ *   settings' save status words ("Saving", "Saved") are watched by a
+ *   MutationObserver installed with `addInitScript`, so the read survives
+ *   the reload the save triggers.
  */
 const {expect} = require('@playwright/test');
 const {BasePage} = require('../../../../shared/playwright/pages/BasePage.js');
@@ -131,6 +142,70 @@ function notice(page, text) {
 exports.notice = notice;
 
 /**
+ * Every dialog on screen (a Vue dialog or an alert dialog): the in-page
+ * "asked" read beside the native `dialog` event (Rule 2a's unsaved tick).
+ * The Tasks panel, a dialog, is its positive control.
+ */
+function openDialogs(page) {
+    return page.locator('[role="dialog"]:visible, [role="alertdialog"]:visible');
+}
+exports.openDialogs = openDialogs;
+
+/** The sessionStorage key the status watcher writes to. */
+const STATUS_KEY = 'u14StatusWords';
+/** Pages that already carry the status watcher. */
+const watched = new WeakSet();
+
+/**
+ * Install, once per page and before its next navigation, a
+ * MutationObserver that records every text node reading "Saving" or
+ * "Saved" into sessionStorage. The record survives the full reload the
+ * Comments tab's "Save" triggers (Rule 2a), so a brief "Saving" and the
+ * absence of "Saved" are read the same way, from the same record.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+async function watchStatusWords(page) {
+    if (watched.has(page)) {
+        return;
+    }
+    watched.add(page);
+    await page.addInitScript((key) => {
+        const words = ['Saving', 'Saved'];
+        const note = (text) => {
+            const value = (text || '').trim();
+            if (!words.includes(value)) {
+                return;
+            }
+            const seen = JSON.parse(sessionStorage.getItem(key) || '[]');
+            seen.push(value);
+            sessionStorage.setItem(key, JSON.stringify(seen));
+        };
+        const scan = (node) => {
+            const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+            let text;
+            while ((text = walker.nextNode())) {
+                note(text.textContent);
+            }
+        };
+        new MutationObserver((mutations) => {
+            for (const mutation of mutations) {
+                if (mutation.type === 'characterData') {
+                    note(mutation.target.textContent);
+                }
+                for (const added of mutation.addedNodes) {
+                    if (added.nodeType === Node.TEXT_NODE) {
+                        note(added.textContent);
+                    } else if (added.nodeType === Node.ELEMENT_NODE) {
+                        scan(added);
+                    }
+                }
+            }
+        }).observe(document, {subtree: true, childList: true, characterData: true});
+    }, STATUS_KEY);
+}
+
+/**
  * Settings › Website › the "Content" tab › the "Comments" side tab (Rule 2).
  */
 exports.CommentsSettingsTab = class CommentsSettingsTab extends BasePage {
@@ -174,8 +249,12 @@ exports.CommentsSettingsTab = class CommentsSettingsTab extends BasePage {
         return this.form().getByRole('button', {name: 'Save', exact: true});
     }
 
-    /** Open the Website settings by address and its Content › Comments side tab. */
+    /**
+     * Open the Website settings by address and its Content › Comments side
+     * tab; the status watcher is armed first (`watchStatusWords`).
+     */
     async goto() {
+        await watchStatusWords(this.page);
         await this.page.goto(this.url());
         await this.openCommentsTab();
     }
@@ -196,28 +275,27 @@ exports.CommentsSettingsTab = class CommentsSettingsTab extends BasePage {
 
     /**
      * Press "Save" and wait for what follows (Rule 2a): the contexts POST
-     * answers OK, "Saving" shows, and the whole page reloads (a full
-     * navigation) onto Appearance › Theme. Returns nothing; the caller
-     * reopens the Content › Comments tab to read the box.
+     * answers OK, and the whole page reloads (a full navigation) onto
+     * Appearance › Theme. Returns the status words the page showed from
+     * the press to the settled landing, in order (`words`), with
+     * `sawSaving` and `sawSaved` read from them, one record for both (on
+     * some saves "Saved" shows before the reload, A5). The caller reopens
+     * the Content › Comments tab to read the box. Needs `goto()` first
+     * (it arms the watcher).
      */
     async save() {
+        expect(watched.has(this.page), 'the status watcher is armed (goto() first)').toBe(true);
+        await this.page.evaluate((key) => sessionStorage.removeItem(key), STATUS_KEY);
         const saved = this.page.waitForResponse(
             (r) =>
                 r.request().method() === 'POST' &&
                 /\/api\/v1\/contexts\/\d+/.test(r.url()),
             {timeout: T}
         );
-        const saving = this.page
-            .locator('.pkpFormPage__status', {hasText: 'Saving'})
-            .first()
-            .waitFor({state: 'visible', timeout: 10_000})
-            .then(() => true)
-            .catch(() => false);
         const reloaded = this.page.waitForEvent('load', {timeout: T});
         await this.saveButton().click();
         const response = await saved;
         expect(response.ok(), `the Comments tab's save answered ${response.status()}`).toBe(true);
-        const sawSaving = await saving;
         await reloaded;
         // The reloaded page lands on Appearance › Theme; the box is off screen.
         await expect(this.appearanceTab()).toHaveAttribute('aria-selected', 'true', {timeout: T});
@@ -227,7 +305,8 @@ exports.CommentsSettingsTab = class CommentsSettingsTab extends BasePage {
             {timeout: T}
         );
         await expect(this.box()).toBeHidden();
-        return {sawSaving};
+        const words = await this.page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) || '[]'), STATUS_KEY);
+        return {words, sawSaving: words.includes('Saving'), sawSaved: words.includes('Saved')};
     }
 };
 
@@ -434,6 +513,36 @@ exports.CommentsPage = class CommentsPage extends BasePage {
         return texts.map((text) => text.replace(/\s+/g, ' ').trim());
     }
 
+    /** The "Comment" cell of a row (the second column). */
+    commentCell(row) {
+        return row.locator('td').nth(1);
+    }
+
+    /**
+     * How a cell lays its text out (Fields: "cut to one line"): the
+     * computed white-space, overflow and text-overflow, whether the text
+     * is wider than the cell (`cut`), its height and its count of line
+     * boxes. Read once the page's styles are in (patterns.md lesson 16).
+     */
+    async cellLayout(cell) {
+        await this.stylesApplied();
+        await expect(cell).toBeVisible({timeout: T});
+        return cell.evaluate((el) => {
+            const style = getComputedStyle(el);
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const tops = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+            return {
+                whiteSpace: style.whiteSpace,
+                overflow: style.overflowX,
+                textOverflow: style.textOverflow,
+                cut: el.scrollWidth > el.clientWidth,
+                height: el.getBoundingClientRect().height,
+                lines: tops.size,
+            };
+        });
+    }
+
     /** The "Status" cell of a row (the fourth column). */
     status(row) {
         return row.locator('td').nth(3);
@@ -532,6 +641,45 @@ exports.CommentsPage = class CommentsPage extends BasePage {
     /** The submission line above the title (the table's "Submission" cell text). */
     panelSubmissionLine() {
         return this.commentPanel().locator('h1').locator('xpath=preceding-sibling::*').first();
+    }
+
+    /** The panel's title, "View comment details by" (the `h1`, the dialog's name). */
+    panelTitle() {
+        return this.commentPanel().locator('h1');
+    }
+
+    /** The writer's name that completes the title ("… by {writer}"): the line right after the `h1`. */
+    panelWriter() {
+        return this.commentPanel().locator('h1 + p');
+    }
+
+    /**
+     * Whether `upper` sits wholly above `lower` on screen (its bottom at or
+     * above the other's top), read once the styles are in (lesson 16).
+     */
+    async isAbove(upper, lower) {
+        await this.stylesApplied();
+        await expect(upper).toBeVisible({timeout: T});
+        await expect(lower).toBeVisible({timeout: T});
+        const a = await upper.boundingBox();
+        const b = await lower.boundingBox();
+        return Boolean(a && b && a.y + a.height <= b.y);
+    }
+
+    /** A button's computed background colour (the "highlighted" read, Rule 13). */
+    async backgroundOf(button) {
+        await this.stylesApplied();
+        await expect(button).toBeVisible({timeout: T});
+        return button.evaluate((el) => getComputedStyle(el).backgroundColor);
+    }
+
+    /**
+     * The comment panel while the report panel is stacked on it: it is
+     * out of the accessibility tree then, so it is read by CSS (screen
+     * notes, tojs).
+     */
+    stackedCommentPanel() {
+        return this.page.locator('[role="dialog"]:visible').filter({hasText: 'View comment details by'});
     }
 
     /** The "Reports" table inside the panel. */
@@ -713,10 +861,21 @@ exports.CommentsPage = class CommentsPage extends BasePage {
         return this.reportPanel().getByRole('button', {name: 'Delete Report', exact: true});
     }
 
+    /** The report panel's title, "View report details by" (the `h1`). */
+    reportPanelTitle() {
+        return this.reportPanel().locator('h1');
+    }
+
+    /** The reporter's name that completes the title ("… by {reporter}"): the line right after the `h1`. */
+    reportPanelReporter() {
+        return this.reportPanel().locator('h1 + p');
+    }
+
     /**
-     * The ORCID iD link in "Report preview", after the reporter's name. On
-     * OPS's pinned lib/ui-library its `href` is the text, suffix included
-     * (footnote j), so only the address's start is matched here.
+     * The ORCID iD link in "Report preview", after the reporter's name;
+     * its `href` is the iD's address alone, the text adds
+     * " (unauthenticated)" when the iD is not verified (probe tops14,
+     * 2026-12-09).
      */
     reportOrcidLink() {
         return this.reportPanel().locator('a[href^="https://orcid.org/"]');

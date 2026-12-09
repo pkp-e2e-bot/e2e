@@ -69,7 +69,7 @@ Comments page is refused (Rule 2b).
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
-| "Comments" group: the box "Enable Public Comments" | no | Unticked on a fresh journal. "Save" is enabled whether or not the box changed and records it as it stands; "Saving" shows for a moment, then the whole page reloads on Appearance › Theme with no "Saved" [A5](#a5) (Rule 2a). Leaving the tab with an unsaved tick asks nothing: another tab of the same page keeps the tick, leaving the page drops it <sup>b</sup> |
+| "Comments" group: the box "Enable Public Comments" | no | Unticked on a fresh journal. "Save" is enabled whether or not the box changed and records it as it stands; "Saving" shows for a moment, then the whole page reloads on Appearance › Theme with no "Saved" on the reloaded page ("Saved" may show for a moment before the reload) [A5](#a5) (Rule 2a). Leaving the tab with an unsaved tick asks nothing: another tab of the same page keeps the tick, leaving the page drops it <sup>b</sup> |
 
 **The Comments page** (Rules 10 to 16). <sup>i</sup> <sup>j</sup> <sup>k</sup>
 
@@ -94,8 +94,8 @@ Comments page is refused (Rule 2b).
    - 2a. **Switching on.** Settings › Website › the "Content" tab › the
      "Comments" side tab; tick "Enable Public Comments" and press "Save":
      "Saving" shows for a moment, then the whole Website Settings page
-     reloads and lands on Appearance › Theme, and no "Saved" appears
-     ⚠ [A5](#a5); reopen the "Content" tab's "Comments" side tab to see
+     reloads and lands on Appearance › Theme with no "Saved" ("Saved"
+     may show for a moment before the reload) ⚠ [A5](#a5); reopen the "Content" tab's "Comments" side tab to see
      the box ticked. On
      that reload the editorial side menu of every moderator already
      carries the entry Content › Comments (Rule 3c), and from the next
@@ -457,7 +457,7 @@ scenario's footnote. <sup>s0</sup>
      and "Save" is enabled with nothing changed.
    - **Switching off**: untick the box and press "Save": "Saving" shows for
      a moment, then the whole Website Settings page reloads and lands on
-     Appearance › Theme, and no "Saved" appears ⚠ [A5](#a5); reopen the
+     Appearance › Theme, and the reloaded page shows no "Saved" ⚠ [A5](#a5); reopen the
      "Content" tab's "Comments" side tab: the box is unticked.
    - **The side menu after the reload**: the editorial side menu no longer
      offers Content › Comments (on a journal the "Content" group keeps
@@ -976,14 +976,6 @@ Left out of the scenarios above, by reason:
   - the guard for A14 (issue report `docs/issues/U14-A14-refused-comment-report-loses-reason.md`): once fixed, a reader whose report is refused because the session ended keeps "Report Comment" open with the typed reason under the "Error" window, and a report on a comment hidden meanwhile drops the comment from the list. [report 2026-10-26]
   - the Comments page's browser tab reading "Comments | {journal}" on each of its lists and after a reload (Rule 10; A13) [report 2026-10-04]
   - the guard for A16 (issue report `docs/issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md`): once fixed, scenario 13's "Merge user" finds B's comment still listed on the Comments page and shown on the landing page, under A's name (whether B's report on A's own comment stays is the team's call), and after a moderator's account is merged the comments that moderator approved stay listed under "All" and "Approved" and shown on the landing page, the panel's note naming the account merged into (Rule 18b) [report 2026-12-08]
-  - scenario 1 as written on every app: in "Switching off" and "Switching on again" on a press and a preprint server, "Saving" showing and no "Saved"; in "Switching on again" on a journal, the article's two blocks compared with a read taken before switching off, so that "exactly as before" is checked; in "An unsaved tick" on a press and a preprint server, "nothing was asked" read as no dialog on the page as well as no browser dialog (Rule 2a; Fields, the "Comments" tab) [sweep 2026-12-09]
-  - scenario 2 as written: on every app, the "Comment" cell cut to one line in "Content › Comments" and "Approve Comment" highlighted in "The comment panel"; on a journal, the address's "#" part read for every tab in "The tabs", not for "Reported" alone, and the affiliation on the line below the name in "The landing page after the approval"; on a press and a preprint server, the panel's title naming the writer, the submission line above that title and the row button's name "More Actions" in "The comment panel", and the address the iD's link opens in "The panel of a writer whose iD is not verified" (Rules 6b, 10, 12 and 13; Fields) [sweep 2026-12-09]
-  - scenario 3's "View Report" as written: on a journal, the report panel opening over the comment panel; on a press and a preprint server, the panel's title naming the reporter, the address carrying that report's own number rather than any number, and the address the iD's link opens in "The reporter's iD, not verified" (Rule 15; Fields) [sweep 2026-12-09]
-  - scenario 5's "Control" on a journal: the Section Editor's Tasks panel read after each step (the hide, the report's deletion, the comment's deletion), not only at the start and the end, so that "gained no row at any step" is checked (Side effects; Actors row 7) [sweep 2026-12-09]
-  - scenario 7's "The landing page": after "Show 1 more comments" is pressed, the 26th comment read as the last of the list, below the first 25, not only the count reaching 26 (Rule 6c) [sweep 2026-12-09]
-  - scenario 8's places and order: in "Signed out", the section "Comments on this publication" below the abstract and the details, and in its part "Sign in to leave a comment" before the approved comment; in "Sign in to leave a comment", the main block inside the window after the return, not only present on the page; in "Submitting", the notice above the new comment's date (Rules 3a, 4b and 5) [sweep 2026-12-09]
-  - scenario 9's "A filed report": the comment read whole after the report (its date and time, its text, the writer's name and its "…" menu) and compared with the read before it, not its text and the count alone, so that "the comment looks as before" is checked (Rule 8) [sweep 2026-12-09]
-  - scenario 15 on a press and a preprint server: the row button's name "More Actions" in "Delete Comment", and in "Control" the third comment's text in the comment panel and its report's reason in the report panel, not only the two panels open (Rules 11 and 16) [sweep 2026-12-09]
 - **Rarely met**:
   - an Editor whose role does not permit settings changes, refused the "Comments" tab and still opening the Comments page {OJS OMP} (Actors rows 5 and 6; a preprint server has no second manager-level role to untick): unticking "Permit changes to Settings" on a role is a setup few journals make, not a state an editor meets in an ordinary week
   - a Site Administrator holding no manager role in the journal, with no task row in their Tasks panel (Actors row 7): the state needs the Site Administrator's manager role ended on their own edit page, a setup no journal makes in an ordinary week
@@ -1081,7 +1073,10 @@ test run. <sup>f-a3</sup>
 **A5 — The Comments tab's "Save" reloads the page instead of confirming in place** · ❓ · minor.
 Pressing "Save" on the "Comments" tab shows "Saving" for a moment, then
 the whole Website Settings page reloads and lands on its Appearance ›
-Theme tab; "Saved" never appears and the box is off screen, so the
+Theme tab with no "Saved" ("Saved" may show for a moment before the
+reload: the confirmation's timer and the reload start from the same
+answer, so it shows when the reloaded page is slow to arrive; seen on
+about one save in three, 2026-12-09) and the box is off screen, so the
 manager reopens the "Content" tab's "Comments" side tab to see the tick
 kept. The other tabs
 of the same page (Setup › Information, Setup › Lists) show "Saving" then
@@ -2283,7 +2278,7 @@ and the Website Settings page opens on its first tab. Live-probed
 2026-09-16 on the three apps: "Saving" for a beat, then the reload landing
 on Appearance › Theme with no "Saved" within 6 s; the Setup › Information
 and Setup › Lists forms, the control, showing "Saving" then "Saved" in
-place.
+place. Re-read 2026-12-09 (the drift sweep's test authors, OMP and OPS): on 3 of 10 saves on OMP and in 1 of 3 probes on OPS "Saved" showed about 270 ms after "Saving" and before the reload; the form starts its 250 ms "Saved" timer and the reload from the same successful answer, so the word shows whenever the next page takes longer than that. The reloaded page never shows it.
 
 <a id="fn-f-a7"></a>
 **f-a7 — A7.** `PkpCommentsMessageActions` renders `PkpDropdownMenu` with

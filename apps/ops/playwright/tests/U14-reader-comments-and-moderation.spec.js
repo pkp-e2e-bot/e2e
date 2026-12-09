@@ -45,8 +45,10 @@
  * Moderator's panel is read after the manager's showed the effect; S15's
  * gone task rows beside the rows that stay; S1's and S14's missing
  * "Content" group is read beside the "Statistics" group the same menu
- * keeps; S14's absences sit beside the page's own headings and the
- * signed-in name. Waits are event-based (the approval, delete and list
+ * keeps; S1's unsaved tick's "nothing was asked" is read beside the Tasks
+ * panel the same dialog locator finds; S2's short "Comment" cell, shown
+ * whole, beside the long one that is cut; S14's absences sit beside the
+ * page's own headings and the signed-in name. Waits are event-based (the approval, delete and list
  * responses, the settings reload, web-first assertions) — no hard-coded
  * sleeps. Everything runs in the parallel `ops` project.
  */
@@ -62,6 +64,7 @@ const {
     ACCESS_DENIED,
     SiteCommentsAddress,
     notice,
+    openDialogs,
 } = require('../pages/ReaderCommentsPages.js');
 const {TasksPanel} = require('../../../../shared/playwright/pages/NotificationsPages.js');
 const {ProfilePage} = require('../../../../shared/playwright/pages/ProfilePage.js');
@@ -324,10 +327,13 @@ test.describe('Reader comments & moderation (U14)', () => {
 
         // Switching off: "Saving", then the whole page reloads onto
         // Appearance › Theme; the Content › Comments side tab reopened
-        // shows the box unticked.
+        // shows the box unticked. "Saved" may show for a moment before
+        // the reload (A5, re-read 2026-12-09), so only the reloaded page is
+        // read for it.
         await settings.box().uncheck();
         const off = await settings.save();
         expect(off.sawSaving, '"Saving" showed for a moment').toBe(true);
+        expect(off.words[0], '"Saving" is the first status word').toBe('Saving');
         await settings.openCommentsTab();
         await expect(settings.box()).not.toBeChecked();
 
@@ -361,12 +367,15 @@ test.describe('Reader comments & moderation (U14)', () => {
         await tasks.openTask(tasks.rowsOpening(REPORT_TASK));
         await comments.expectRefused();
 
-        // Switching on again: the same reload; the "Content" group is back
-        // with "Comments" as its only entry.
+        // Switching on again: the page reloads the same way ("Saving",
+        // then Appearance › Theme; "Saved" as above, A5); the
+        // "Content" group is back with "Comments" as its only entry.
         await settings.goto();
         await expect(settings.box()).not.toBeChecked();
         await settings.box().check();
-        await settings.save();
+        const on = await settings.save();
+        expect(on.sawSaving, '"Saving" showed for a moment').toBe(true);
+        expect(on.words[0], '"Saving" is the first status word').toBe('Saving');
         await settings.openCommentsTab();
         await expect(settings.box()).toBeChecked();
         await openDashboard(page, tag);
@@ -378,16 +387,26 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(comments.status(comments.row(text))).toHaveText('Approved');
 
         // An unsaved tick: untick, open "Appearance" and come back: still
-        // unticked and nothing was asked; leave the page and return: ticked.
+        // unticked and nothing was asked, neither by the browser nor by a
+        // dialog on the page; leave the page and return: ticked. The
+        // Tasks panel opened on the dashboard is the in-page read's
+        // positive control (the same locator finds it).
         await settings.goto();
         await settings.box().uncheck();
         await settings.appearanceTab().click();
         await expect(settings.appearanceTab()).toHaveAttribute('aria-selected', 'true');
+        await expect(openDialogs(page)).toHaveCount(0);
         await settings.openCommentsTab();
         await expect(settings.box()).not.toBeChecked();
+        await expect(openDialogs(page)).toHaveCount(0);
         expect(asked, 'nothing was asked on the way').toEqual([]);
         await openDashboard(page, tag);
+        await expect(openDialogs(page)).toHaveCount(0);
         expect(asked, 'nothing was asked on leaving the page').toEqual([]);
+        const control = new TasksPanel(page);
+        await control.open();
+        await expect(openDialogs(page).first()).toBeVisible();
+        await control.close();
         await settings.goto();
         await expect(settings.box()).toBeChecked();
         // The setting itself was not changed by the dropped tick.
@@ -429,7 +448,8 @@ test.describe('Reader comments & moderation (U14)', () => {
         second.orcid = UNVERIFIED_ORCID;
         second.orcidIsVerified = false;
         const title = `Preprint ${tag}`;
-        const pendingText = `A pending comment on ${tag}.`;
+        // Long enough to be cut in the "Comment" cell (Fields: "cut to one line").
+        const pendingText = `A pending comment on ${tag}, long enough that the Comments page's table cannot show it whole on a single line of its "Comment" column.`;
         const approvedText = `An approved comment on ${tag}.`;
         const reportedText = `A reported comment on ${tag}.`;
         const reportNote = `Reported on ${tag}.`;
@@ -485,6 +505,21 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expectRow(pendingText, writer, 'Hidden/Needs Approval');
         await expectRow(approvedText, second, 'Approved');
         await expectRow(reportedText, third, 'Approved, Reported');
+        // "Comment" cut to one line: every cell keeps its text on one line
+        // with an ellipsis; the long one is cut, a short one (the control)
+        // is not, and both stand one line high.
+        const long = await comments.cellLayout(comments.commentCell(comments.row(pendingText)));
+        const short = await comments.cellLayout(comments.commentCell(comments.row(approvedText)));
+        for (const layout of [long, short]) {
+            expect(layout).toMatchObject({whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lines: 1});
+        }
+        expect(long.cut, 'the long comment is cut').toBe(true);
+        expect(short.cut, 'the short comment shows whole').toBe(false);
+        expect(long.height).toBe(short.height);
+        // Each row's "…" is the button "More Actions".
+        for (const text of [pendingText, approvedText, reportedText]) {
+            await expect(comments.rowMenuButton(comments.row(text))).toHaveAccessibleName('More Actions');
+        }
 
         // The tabs, each written after "#" and kept on reload; the other
         // server's comment on no tab.
@@ -516,10 +551,15 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(comments.rows()).toHaveCount(3);
         await expect(comments.row(otherText)).toHaveCount(0);
 
-        // The comment panel on the pending comment.
+        // The comment panel on the pending comment: "View comment details
+        // by {writer}", the submission line above its title.
         await comments.viewComment(comments.row(pendingText));
         const panel = comments.commentPanel();
         await expect(comments.panelHeading()).toBeVisible();
+        await expect(comments.panelTitle()).toHaveText('View comment details by');
+        await expect(comments.panelWriter()).toHaveText(fullName(writer));
+        await expect(comments.panelSubmissionLine()).toHaveText(line);
+        expect(await comments.isAbove(comments.panelSubmissionLine(), comments.panelTitle()), 'the submission line is above the title').toBe(true);
         await expect(panel.getByText(line)).toBeVisible();
         await expect(panel.getByText('Comment preview')).toBeVisible();
         await expect(panel).toContainText(DATE_TIME);
@@ -533,6 +573,10 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(comments.approvalNote()).toHaveText(APPROVING_NOTE);
         await expect(comments.approveButton()).toBeEnabled();
         await expect(comments.hideButton()).toBeDisabled();
+        // "Approve Comment" highlighted: filled unlike the panel's other buttons.
+        const approveFill = await comments.backgroundOf(comments.approveButton());
+        expect(approveFill).not.toBe(await comments.backgroundOf(comments.deleteButton()));
+        expect(approveFill).not.toBe(await comments.backgroundOf(comments.hideButton()));
         await expect(page).toHaveURL(new RegExp(`commentId=${pendingId}\\b`));
 
         // "Approve Comment": the notice, the panel closes, the row is "Approved".
@@ -556,12 +600,13 @@ test.describe('Reader comments & moderation (U14)', () => {
         // The panel of a writer whose iD is not verified: after the name,
         // the hollow icon (no solid one, where the verified writer's panel
         // above carried it) and the iD's address with " (unauthenticated)",
-        // a link to a new tab. Its address is read on OJS alone until OPS
-        // updates lib/ui-library past the fix (footnotes s2, j).
+        // a link to the iD's ORCID page in a new tab (footnotes s2, j).
         await comments.viewComment(comments.row(approvedText));
+        await expect(comments.panelWriter()).toHaveText(fullName(second));
         await expect(panel.getByText(fullName(second)).first()).toBeVisible();
         await expect(comments.orcidLink()).toHaveCount(1);
         await expect(comments.orcidLink()).toHaveText(`${UNVERIFIED_ORCID} (unauthenticated)`);
+        await expect(comments.orcidLink()).toHaveAttribute('href', UNVERIFIED_ORCID);
         await expect(comments.orcidLink()).toHaveAttribute('target', '_blank');
         await expect(comments.orcidHollowIcon()).toHaveCount(1);
         await expect(comments.orcidSolidIcon()).toHaveCount(0);
@@ -627,6 +672,8 @@ test.describe('Reader comments & moderation (U14)', () => {
             ],
         });
         const reportedId = userComments[0].id;
+        // The seed answers each comment's report numbers in the order given.
+        const reportIdOf = {[notes.rob]: userComments[0].reports[0], [notes.rita]: userComments[0].reports[1]};
         const reporterOf = {[notes.rob]: fullName(rob), [notes.rita]: fullName(rita)};
         const orcidOf = {[notes.rob]: rob.orcid, [notes.rita]: rita.orcid};
 
@@ -664,29 +711,32 @@ test.describe('Reader comments & moderation (U14)', () => {
             expect(cells[2]).toMatch(DATE);
         }
 
-        // "View Report" on the first row: the report panel over the comment
-        // panel, with the date and time, the reason, the reporter's name
-        // and "Delete Report"; the address carries both numbers.
+        // "View Report" on the first row: the panel "View report details by
+        // {reporter}" over the comment panel, with the date and time, the
+        // reason, the reporter's name and "Delete Report"; the address
+        // carries that report's number as well as the comment's.
         const firstRow = comments.reportRows().first();
         const firstNote = (await firstRow.locator('td').nth(1).innerText()).trim();
         await comments.viewReport(firstRow);
         const report = comments.reportPanel();
         await expect(comments.visibleDialogs()).toHaveCount(2);
+        await expect(comments.reportPanelTitle()).toHaveText('View report details by');
+        await expect(comments.reportPanelReporter()).toHaveText(reporterOf[firstNote]);
         await expect(report.getByText('Report preview')).toBeVisible();
         await expect(report).toContainText(DATE_TIME);
         await expect(report.getByText(firstNote)).toBeVisible();
         await expect(report.getByText(reporterOf[firstNote]).first()).toBeVisible();
         await expect(comments.deleteReportButton()).toBeVisible();
-        await expect(page).toHaveURL(/reportId=\d+/);
+        await expect(page).toHaveURL(new RegExp(`reportId=${reportIdOf[firstNote]}\\b`));
         await expect(page).toHaveURL(new RegExp(`commentId=${reportedId}\\b`));
 
         // The reporter's iD, not verified: after the reporter's name the
         // hollow icon (no solid one) and the iD's address with
-        // " (unauthenticated)", a link to a new tab. Its address is read on
-        // OJS alone until OPS updates lib/ui-library past the fix
+        // " (unauthenticated)", a link to the iD's ORCID page in a new tab
         // (footnotes s3, j).
         await expect(comments.reportOrcidLink()).toHaveCount(1);
         await expect(comments.reportOrcidLink()).toHaveText(`${orcidOf[firstNote]} (unauthenticated)`);
+        await expect(comments.reportOrcidLink()).toHaveAttribute('href', orcidOf[firstNote]);
         await expect(comments.reportOrcidLink()).toHaveAttribute('target', '_blank');
         await expect(comments.reportOrcidHollowIcon()).toHaveCount(1);
         await expect(comments.reportOrcidSolidIcon()).toHaveCount(0);
@@ -1195,9 +1245,11 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(reportRow(tasks, notes.third)).toHaveCount(1);
         await tasks.close();
 
-        // "Delete Comment" on the first comment's row: the notice, the table without the row.
+        // "Delete Comment" on the first comment's row ("…", the button
+        // "More Actions"): the notice, the table without the row.
         await comments.goto();
         await expect(comments.rows()).toHaveCount(3);
+        await expect(comments.rowMenuButton(comments.row(texts.first))).toHaveAccessibleName('More Actions');
         await comments.deleteCommentFromRow(comments.row(texts.first));
         await expect(comments.confirmDialog('Delete Comment')).toBeVisible();
         await comments.confirmDeleteComment();
@@ -1227,6 +1279,9 @@ test.describe('Reader comments & moderation (U14)', () => {
         await expect(comments.visibleDialogs()).toHaveCount(2);
         await expect(page).toHaveURL(new RegExp(`commentId=${third.id}\\b`));
         await expect(page).toHaveURL(new RegExp(`reportId=${third.reports[0]}\\b`));
+        // The panel under it is the third comment's, the one on top its report's.
+        await expect(comments.stackedCommentPanel()).toHaveCount(1);
+        await expect(comments.stackedCommentPanel()).toContainText(texts.third);
         await expect(comments.reportPanel().getByText(notes.third)).toBeVisible();
     });
 });
