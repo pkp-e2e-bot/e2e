@@ -721,6 +721,10 @@ passwords and the tooling recipe are in the footnote. <sup>s</sup>
    - **Quinn Ash, in the second browser**: she opens her profile: the
      Login page shows, her session having ended. Signing in with Quinn
      Ash's username and password is refused (Rule 17).
+   - **Her roles page**: the Journal Manager types the address "Edit"
+     opened for Quinn Ash, `{journal}/management/settings/user/{user id}`
+     with her former account's number: a page reading only "404 Not
+     Found" shows, no account having that number now (Rule 8a).
    - **The second Journal Manager**: in another browser, signed in as
      the manager of both journals, open this journal's Settings › Users
      & Roles and press the "…" of Quinn Ashdown's row, then "Merge
@@ -874,8 +878,6 @@ Left out of the scenarios above, by reason:
     `docs/issues/U53-A4-user-search-example-journal-role.md`): on a press
     and a preprint server, searching the users box's own example lists at
     least one user [report 2026-10-02]
-  - a manager types the roles page's address with a number no account
-    has: a page reading only "404 Not Found" (Rule 8a) [incidental 2026-12-09]
 - **Nothing new to test**:
   - a "Username" outside the characters the Fields section allows, on
     "Add User", whose refusal the Fields section does not quote (Fields

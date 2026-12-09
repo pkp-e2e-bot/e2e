@@ -428,7 +428,7 @@ test.describe('users management', () => {
                 {username: lena, givenName: 'Lena', familyName: 'Ortiz', roles: ['author']},
             ],
         });
-        await ojsApi.createContext({
+        const seeded = await ojsApi.createContext({
             tag,
             users: [
                 {username: manager, givenName: 'Mara', familyName: 'Scratchmanager', roles: ['manager']},
@@ -528,6 +528,14 @@ test.describe('users management', () => {
         await login.gotoContext(tag);
         await login.submitCredentials(ash, pw(ash));
         await expect(qp.getByText('Invalid username/email or password. Please try again.')).toBeVisible();
+
+        // Her roles page: the address "Edit" opened, ending in the merged
+        // account's number, which no account has now, shows only "404 Not
+        // Found" (Rule 8a).
+        const ashId = seeded.users.find((u) => u.username === ash).id;
+        await mp.goto(`/index.php/${tag}/management/settings/user/${ashId}`);
+        await expect(mp.getByRole('heading', {level: 1})).toHaveText('404 Not Found');
+        await expect(mp.locator('body')).toHaveText('404 Not Found');
 
         // The second Journal Manager, who manages both journals: Lena's row
         // offers "Merge into this User" there (Rule 16a).
