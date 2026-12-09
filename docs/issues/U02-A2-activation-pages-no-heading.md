@@ -165,7 +165,7 @@ Reach:
 - Other `message.tpl` pages without a title have reports of their own:
   [U08-A3-access-denied-page-no-heading.md](https://github.com/pkp/e2e/blob/main/docs/issues/U08-A3-access-denied-page-no-heading.md)
   and
-  [U52-A10-paypal-error-page-no-heading.md](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A10-paypal-error-page-no-heading.md).
+  [pkp-e2e#352](https://github.com/pkp/e2e/issues/352) (closed: fixed by `pkp/pkp-lib#13242`).
   The two API-token messages of OJS's `ArticleHandler::authorize()`
   also have no title and are not covered here.
 

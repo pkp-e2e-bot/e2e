@@ -35,7 +35,7 @@ const neighbour = process.argv.includes("neighbour");
 
 forEachApp(async (app) => {
   if (!app.dataset) throw new Error("walk.js runs on a dataset fleet");
-  const { readPaymentPage: read } = require("../paypal-error-page-no-heading/lib");
+  const { readPaymentPage: read } = require("./lib");
   const { LoginPage } = require("../../../pages/LoginPage.js");
 
   const facts = { app: app.name, line: app.line || "main", mode: neighbour ? "neighbour" : "steps" };

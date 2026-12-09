@@ -268,17 +268,22 @@ page](U69-monograph-landing-page.md) (its Fields, "The payment page").
    - With "Paypal Fee Payment" the page sends the payer on to PayPal to
      pay there. <sup>n</sup>
    - On the test installs, which reach no PayPal account, a PayPal
-     payment page reads only "A transaction error occurred. Please
-     contact the journal manager for details.", whether "Test Mode" is
-     ticked or not ⚠ [A10](#a10). <sup>l</sup> <sup>td9</sup>
+     payment page, headed "Error", reads only "A transaction error
+     occurred. Please contact the journal manager for details.", whether
+     "Test Mode" is ticked or not. Its breadcrumb reads "Home / Error",
+     and the browser tab "Error | " and the journal's name. <sup>l</sup>
+     <sup>td9</sup>
    - An address naming no payment request shows the page "Payment" with
      "A payment has been requested, but the request has expired. Contact
      the Journal Manager for details.". <sup>td7</sup>
    - Once the chosen method is no longer set up (its instructions
      emptied), the link of an earlier request fails with a blank error
-     page ⚠ [A3](#a3). With "Enable" unticked but the method still set
-     up, the link still opens the manual page, and "Send notification of
-     payment" still emails the principal contact. <sup>td8</sup>
+     page ⚠ [A3](#a3). If that request's payment page was already open,
+     its "Send notification of payment" then ends on a bare "404 Not
+     Found" page ⚠ [A14](#a14). With "Enable" unticked but the method
+     still set up, the link still opens the manual page, and "Send
+     notification of payment" still emails the principal contact.
+     <sup>td8</sup>
 10. **"Send notification of payment".** Pressing it sends the "Manual
     Payment Notification" email (Side effects) and shows the page
     "Payment Notification" with "Payment notification sent" and
@@ -699,8 +704,8 @@ ready account. <sup>s0</sup>
      press "Save": "Saved". "Tidal Patterns"'s header offers "Payments"
      again (Rules 2, 5; Settings bullet 5).
    - **The Author's page**: the Author presses the task in the Tasks
-     panel: the page opened reads only "A transaction error occurred.
-     Please contact the journal manager for details." ⚠ [A10](#a10)
+     panel: the page opened, headed "Error", reads only "A transaction
+     error occurred. Please contact the journal manager for details."
      (Rules 3, 9).
    - **"Test Mode"**: the Journal Manager ticks "Enable" under "Test
      Mode" and presses "Save": "Saved". The Author presses the task
@@ -752,9 +757,9 @@ ready account. <sup>s0</sup>
 Left out of the scenarios above, by reason:
 
 - **Planned**:
-  - the guard for A10 (issue report
-    `docs/issues/U52-A10-paypal-error-page-no-heading.md`):
-    the PayPal error page of scenario 5 carrying the heading "Paypal Fee Payment" and that name in its breadcrumb and browser tab [report 2026-10-01]
+  - the guard for A10, retired: the PayPal error page of scenario 5
+    headed "Error", with the breadcrumb "Home / Error" and the browser
+    tab "Error | " and the journal's name (Rule 9) [report 2026-10-01]
   - the guard for A2 (issue report
     `docs/issues/U52-A2-fee-task-stays-after-fee-recorded.md`):
     after "Paid" and after "Waived" are saved in the "Payments" menu, the Author's Tasks panel holding no "The publication fee is due for payment." task [report 2026-10-01]
@@ -807,14 +812,15 @@ Left out of the scenarios above, by reason:
     effects)
   - A9 (the membership address signed out or with payments not set up;
     Actors row 6; Rule 7a)
-  - A10 (the PayPal error page with no heading; Rule 9; scenario 5 passes
-    it)
   - A11 (a payer's account merged after the APC is recorded "Paid"; Rule
     17)
   - A12 (the side menu's "Institutions" right after "Enable" is saved
     unticked; Rule 1; scenario 1 passes it)
   - A13 (a membership paid through PayPal, and the reader's return to the
     journal; Rules 7a, 12)
+  - A14 (a payment address naming no payment method that is set up, such
+    as "Send notification of payment" after the instructions are
+    emptied; Rule 9)
 - **No seed**:
   - a payment completed through PayPal, its hand-over to PayPal and its
     row in the list of payments (Rules 9, 12, 17; no test install reaches
@@ -842,10 +848,10 @@ an entry notes otherwise; the team settles them on spec review.
 | [A3](#a3) | An author's payment link gives a blank error page, or still collects the fee, after the journal stops payments | 🐞 | medium · crash: server | issues (claude), 2026-12-01 — re-verified |
 | [A4](#a4) | "Payment Types" says required fields are marked with an asterisk, but no field is marked or required | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A9](#a9) | The membership address gives a blank error page signed out or with payments not set up | 🐞 | medium · crash: server | issues (claude), 2026-12-01 — re-verified |
-| [A10](#a10) | The PayPal error page has no heading, and the browser tab shows only the journal's name | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A11](#a11) | Merging a payer's account breaks the journal's list of payments and the paid article's publishing | 🐞 | medium · crash: server | issues (claude), 2026-10-01 — re-verified |
 | [A12](#a12) | After a journal switches payments off, the side menu keeps "Institutions" until the page is reloaded | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A13](#a13) | A reader who pays the membership fee through PayPal gets a server error and the journal records no payment | 🐞 | medium · crash: server | issues (claude), 2026-11-27 — re-verified |
+| [A14](#a14) | A payment address naming no payment method that is set up ends on a bare "404 Not Found" page | 🐞 | low | — |
 | [A5](#a5) | Payments save and ask for fees with no currency, and a saved currency cannot be removed | ❓ | minor | — |
 | [A6](#a6) | An assigned assistant role can record the APC as paid or waived | ❓ | user-visible | — |
 | [A7](#a7) | No page offers the "Association Membership" the tab prices | ❓ | user-visible | — |
@@ -977,22 +983,6 @@ same blank page on a journal whose payments are not set up (Rule 2):
 "Enable" unticked, the method not set up, or a fresh journal.
 Basis: probe, 2026-12-01; 2026-11-27. <sup>f-a9</sup>
 
-<a id="a10"></a>
-**A10 — The PayPal error page has no heading, and the browser tab shows only the journal's name** · 🐞 · low.
-On a journal or press that takes payments through "Paypal Fee Payment",
-a payment starts with the journal's own call to PayPal, made before the
-payer leaves the site. When that call fails, the payer gets a page that
-reads only "A transaction error occurred. Please contact the journal
-manager for details." (on a press, "… the press manager …"). The page's
-heading is empty, its breadcrumb ends "Home /" with nothing after it,
-and the browser tab shows only the journal's or press's name. The call
-fails while the "Client ID" or "Secret" on Settings › Distribution ›
-"Payments" is wrong, and when PayPal cannot be reached. The same page is
-shown when the payer comes back from PayPal and the payment cannot be
-confirmed: PayPal does not report it approved, its amount or currency
-differs from the one requested, or the payment request no longer exists.
-Basis: probe, 2026-10-01. <sup>f-a10</sup>
-
 <a id="a11"></a>
 **A11 — Merging a payer's account breaks the journal's list of payments and the paid article's publishing** · 🐞 · medium · crash: server.
 A manager merges the account of an Author whose article's publication
@@ -1045,6 +1035,21 @@ an install with PHP's assertions on, the default of a development
 install, the membership page itself already fails, before PayPal.
 Basis: probe, 2026-11-27. <sup>f-a13</sup>
 
+<a id="a14"></a>
+**A14 — A payment address naming no payment method that is set up ends on a bare "404 Not Found" page** · 🐞 · low.
+A payer who presses "Send notification of payment" on a payment page
+opened before the journal emptied "Manual Payment Instructions" gets a
+page reading only "404 Not Found": no header, menu or footer, and
+nothing in the browser tab's title. The same bare page answers any
+payment address that names no payment method set up on the journal: a
+misspelt or missing method name, as in a link that names the method
+wrongly, or the PayPal method while no "Account Name" is saved.
+It happens on a journal and on a press, signed out and signed in. The
+payer expects a page of the journal's site saying the payment cannot be
+made, as an address naming no payment request gets (Rule 9); instead
+the page says nothing about the payment and offers no way back.
+Basis: probe, 2026-12-09. <sup>f-a14</sup>
+
 ### OMP
 
 <a id="omp1"></a>
@@ -1053,6 +1058,11 @@ On a new press "Payment Plugins" already reads "Manual Fee Payment"; on a
 new journal it reads nothing until a method is chosen. Payments stay off
 on both until "Enable" is saved.
 Basis: probe, 2026-09-27. <sup>f-omp1</sup>
+
+### Retired
+
+<a id="a10"></a>
+**A10 — The PayPal error page has no heading, and the browser tab shows only the journal's name** · ✅ · retired. Fixed upstream (pkp/pkp-lib#13242); 3.5 still shows it.
 
 ---
 
@@ -1072,6 +1082,9 @@ re-probe of 2026-09-29 on OMP and OJS scoped Rule 9's sign-in and the
 manual page's layout to a journal (note td16). A re-probe of 2026-11-27
 on OJS main, two runs, re-read the membership address and corrected
 Rule 7a, A7 and A9 and added A13 (notes m, td13, f-a7, f-a9, f-a13).
+A re-probe of 2026-12-09 on OJS and OMP main, two runs each, re-read
+Rules 9 and 10, found A10 fixed and added A14 (notes h, l, td8, td9,
+f-a14).
 
 <a id="fn-a"></a>
 **a** — OJS `classes/payment/ojs/OJSPaymentManager.php` (extends lib/pkp `classes/payment/PaymentManager.php`): `isConfigured()` is `PaymentManager::isConfigured()` (a chosen plugin exists and its own `isConfigured($context)` holds) and `paymentsEnabled`; `publicationEnabled()` adds `publicationFee > 0`, `purchaseArticleEnabled()`, `purchaseIssueEnabled()` and `membershipEnabled()` their own fee `> 0`, `onlyPdfEnabled()` `restrictOnlyPdf`. The APC's three consumers: OJS `classes/decision/types/Accept.php` and `SkipExternalReview.php` `getSteps()` prepend `RequestPayment::getPaymentForm()` when `publicationEnabled()`; `pages/dashboard/DashboardHandler.php` sets `pageInitConfig.publicationSettings.submissionPaymentsEnabled` from `publicationEnabled()`, which `workflowConfigEditorialOJS.js::getHeaderItems()` reads; `classes/publication/Repository.php::validatePublish()` (note j). Live-probed 2026-09-02 (the workflow-screen spec's probe; Rule 5): the header's "Payments" absent with payments enabled, a fee of 50 and no instructions, present once the instructions were saved, absent again at a fee of 0. Live-probed 2026-09-20 (seed facts; Rule 5): with no instructions "Accept Submission" had no "Request Payment" page. Live-probed 2026-09-27 (Rule 5; note td2): the three consumers came and went together at every end of the rule.
@@ -1095,7 +1108,7 @@ Rule 7a, A7 and A9 and added A13 (notes m, td13, f-a7, f-a9, f-a13).
 **g** — ui-library `src/pages/workflow/components/header/WorkflowPaymentDropdown.vue` (`Dropdown` labelled `common.payments` "Payments", holding the form fetched from `…/_components/submissionPayment`), pushed first by `workflowConfigEditorialOJS.js::getHeaderItems()` when `publicationSettings.submissionPaymentsEnabled`, on every stage; the author configs never add it. OJS `classes/components/forms/publication/SubmissionPaymentsForm.php`: `publicationFeeStatus` `FieldRadioInput` (`payment.type.publication` "Publication Fee"; `payment.waived` "Waived", `payment.paid` "Paid", `payment.unpaid` "Unpaid"), value "paid" when a completed `PAYMENT_TYPE_PUBLICATION` with an amount exists for the submission, "waived" when its amount is 0, else "unpaid"; PUT to `_submissions/{id}/payment`. `BackendSubmissionsController::payment()`: 404 unless `publicationEnabled()`; "waived" does nothing over a waiver, else deletes a paid record and creates and fulfils a queued payment of 0 and currency '' for the saving user (method name `ManualPayment`); "paid" does nothing over a paid record, else deletes a waiver and creates and fulfils one of `publicationFee` and `currency` for the submission's first Author stage assignment (method name `Waiver`); "unpaid" deletes the record; answers `[]`. `OJSPaymentManager::fulfillQueuedPayment()` writes `completed_payments` and deletes that queued payment. No `SubmissionLog` call, no mail, no notification. Live-probed 2026-09-27 (Fields, the menu; Rules 13, 14; note td10): "Save" answered 200 and showed "Saved", the panel staying open; the button sits first in the header row, before "Preview", "Activity Log" and "Library".
 
 <a id="fn-h"></a>
-**h** — OJS `pages/payment/PaymentHandler.php`: `pay()` (sign-in first; `QueuedPaymentDAO::getById()`; none → `frontend/pages/message.tpl` with `common.payment` "Payment" and `payment.notFound`; else `PaymentManager::getPaymentForm()->display()`, the form built by the method chosen at that moment); `plugin()` loads the named paymethod plugin, sends to the index unless it `isConfigured()`, then `handle()`. `ManualPaymentPlugin::getPaymentForm()` → `plugins/paymethod/manual/templates/paymentForm.tpl` (`plugins.paymethod.manual` "Manual Fee Payment"; `.purchase.title` "Title"; `.purchase.fee` "Fee" `{if $itemAmount}` with `%.2f` and " (CODE)" `{if $itemCurrencyCode}`; `manualInstructions|strip_unsafe_html|nl2br`; `.sendNotificationOfPayment` to `payment/plugin/ManualPayment/notify/{id}`). `handle('notify')`: sends `ManualPaymentNotify` (note k) and shows `message.tpl` with `plugins.paymethod.manual.paymentNotification` "Payment Notification", `.notificationSent` "Payment notification sent", and `common.continue` "Continue" to `QueuedPayment::getRequestUrl()`, which `OJSPaymentManager::createQueuedPayment()` set: the APC `dashboard/mySubmissions?workflowSubmissionId={id}` (the wizard while the submission is incomplete); a subscription bought `issue/current`; renewed `user/subscriptions`; an article `article/view/{id}`; an issue `issue/view/{id}`. It records nothing (`fulfillQueuedPayment()` is not called). Live-probed 2026-09-27 (Fields, the manual page; Rules 3, 9–11; notes td6, td7, td9).
+**h** — OJS `pages/payment/PaymentHandler.php`: `pay()` (sign-in first; `QueuedPaymentDAO::getById()`; none → the page `common.payment` "Payment" with `payment.notFound`; else `PaymentManager::getPaymentForm()->display()`, the form built by the method chosen at that moment). `plugin()` redirects to `payment/index` (an operation `PaymentHandler` does not have: "404 Not Found", note f-a14) when the name is empty or names no paymethod plugin, and when the plugin is not `isConfigured()` (Manual: instructions empty; PayPal: "Account Name" empty); otherwise `handle()`, where the manual plugin sends a missing request to the journal's home page and an operation other than `notify` throws. `ManualPaymentPlugin::getPaymentForm()` → `plugins/paymethod/manual/templates/paymentForm.tpl` (`plugins.paymethod.manual` "Manual Fee Payment"; `.purchase.title` "Title"; `.purchase.fee` "Fee" `{if $itemAmount}` with `%.2f` and " (CODE)" `{if $itemCurrencyCode}`; `manualInstructions|strip_unsafe_html|nl2br`; `.sendNotificationOfPayment` to `payment/plugin/ManualPayment/notify/{id}`). `handle('notify')`: sends `ManualPaymentNotify` (note k) and shows the page `plugins.paymethod.manual.paymentNotification` "Payment Notification", `.notificationSent` "Payment notification sent", and `common.continue` "Continue" to `QueuedPayment::getRequestUrl()`, which `OJSPaymentManager::createQueuedPayment()` set: the APC `dashboard/mySubmissions?workflowSubmissionId={id}` (the wizard while the submission is incomplete); a subscription bought `issue/current`; renewed `user/subscriptions`; an article `article/view/{id}`; an issue `issue/view/{id}`. It records nothing (`fulfillQueuedPayment()` is not called). On `main`, `pay()`'s not-found page, the notify page and the PayPal error (note l) use `TemplateManager::displaySystemMessage()` (pkp/pkp-lib#13242); `stable-3_5_0` displays `frontend/pages/message.tpl`. OMP's `PaymentHandler::plugin()` is the same. Live-probed 2026-09-27 (Fields, the manual page; Rules 3, 9–11; notes td6, td7, td9). Live-probed 2026-12-09, OJS main, two runs (Fields, the manual page; Rules 9, 10; notes td8, td9, f-a14): signed out, the email's link led to the Login page and signing in there to "Manual Fee Payment"; the task's link, a co-author's task and the four reader purchases opened the same page, laid out as Fields says; "Send notification of payment" showed "Payment Notification", "Payment notification sent" and "Continue", and each press sent one "Manual Payment Notification" to the principal contact; "Continue" led where Rule 10 says; `payment/pay/999999` showed "Payment" for the Author, the Reader, the Journal Manager and the Section Editor, and sent a visitor to the Login page. On OMP main the press's notification page and email were the same.
 
 <a id="fn-i"></a>
 **i** — OJS `classes/decision/types/traits/RequestPayment.php`: `getPaymentForm()` is the step `editor.article.payment.requestPayment` "Request Payment" with `classes/components/forms/decision/RequestPaymentDecisionForm.php` (`common.payment` "Payment": `payment.requestPublicationFee` "Request publication fee ({$feeAmount})", `feeAmount` = `publicationFee . ' ' . currency`; `payment.waive` "Waive"); `requestPayment()` queues a `PAYMENT_TYPE_PUBLICATION` payment of `publicationFee`/`currency` under the editor's own user id, then for each `getAssignedAuthorIds()` a `NOTIFICATION_TYPE_PAYMENT_REQUIRED` task (`NOTIFICATION_LEVEL_TASK`, assoc `ASSOC_TYPE_QUEUED_PAYMENT`) and a `PaymentRequest` email (note k); `Accept::runAdditionalActions()` and `SkipExternalReview::runAdditionalActions()` call it for the `payment` action whatever `requestPayment` holds. The task: lib/pkp `PKPNotificationManager` `payment.type.publication.required` "The publication fee is due for payment.", URL `payment/pay/{queuedPaymentId}`; the line under it `NotificationsGridCellProvider::_getTitle()`, the submission's current title. A queued payment and its task are deleted only by `QueuedPaymentDAO::deleteById()`, which `fulfillQueuedPayment()` of that same payment calls (an online payment); requests carry no expiry date, so `deleteExpired()` never takes them. Live-probed 2026-09-20 (the decision-recording spec's probe; Rule 8): after "Accept and Skip Review" with the fee, the Author's Tasks panel read "The publication fee is due for payment." and the mailbox held "Payment Request Notification" from the principal contact, with "Waive" chosen too. Live-probed 2026-09-27 (Rule 8; note td5).
@@ -1107,7 +1120,7 @@ Rule 7a, A7 and A9 and added A13 (notes m, td13, f-a7, f-a9, f-a13).
 **k** — OJS `classes/mail/mailables/PaymentRequest.php` (key `PAYMENT_REQUEST_NOTIFICATION`, name `mailable.paymentRequest.name` "Payment Request"; variables `queuedPaymentUrl` → `payment/pay/{id}`, `submissionGuidelinesUrl` → `about/submissions`; footer `emails.paymentRequestNotification.footer`), `locale/en/emails.po` `emails.paymentRequestNotification.subject|body`; sent by `RequestPayment::requestPayment()` `from(contactEmail, contactName)` to each assigned Author. `plugins/paymethod/manual/mailables/ManualPaymentNotify.php` (`MANUAL_PAYMENT_NOTIFICATION`, installed from the plugin's `emailTemplates.xml`; `emails.manualPaymentNotification.subject|body` in the plugin's `locale/en/emails.po`; `senderUsername`, and `paymentName`, `paymentAmount`, `paymentCurrencyCode` from lib/pkp `classes/mail/variables/QueuedPaymentEmailVariable.php`), sent by `ManualPaymentPlugin::handle('notify')` with `sender($user)` and `to(contactEmail, contactName)` in the primary language. OMP's body reads "…for the press {$contextName} and the user {$senderName} (username "{$senderUsername}")… Open Monograph Press Manual Payment plugin.". `PKPBackendPaymentsSettingsController::edit()`, `PaymentsHandler::savePaymentTypes()` (its toast aside), `BackendSubmissionsController::payment()` and `PaymentHandler::pay()` send no mail and create no notification. Live-probed 2026-09-25 (the Subscriptions spec's check; Side effects, A8): a reader's "Send notification of payment" for a subscription delivered "Manual Payment Notification" from the reader's own address to the principal contact. Live-probed 2026-09-27 (Side effects; notes td5, td6, td14): the manual notification prints the amount as "The cost is 50 (USD)." where the page shows "50.00 (USD)"; saving either settings tab, recording the fee and opening a payment page moved no mailbox count, while a control notification sent afterwards arrived.
 
 <a id="fn-l"></a>
-**l** — `plugins/paymethod/paypal/PaypalPaymentForm.php::display()`: in sandbox mode `common.sandbox`; otherwise an Omnipay `PayPal_Rest` purchase with `clientId`, `secret` and `testMode` (PayPal's sandbox when set), redirecting to PayPal, and any failure shows `plugins.paymethod.paypal.error` "A transaction error occurred. Please contact the journal manager for details."; PayPal returns to `payment/plugin/PaypalPayment/return?queuedPaymentId=…`, where `PaypalPaymentPlugin::handle()` confirms the amount and calls `fulfillQueuedPayment()` (records the payment, deletes the request and its task, activates or renews a subscription) and sends to the request URL. The test installs run `sandbox = Off` (`config.test.inc.php`) with no PayPal account. Live-probed 2026-09-27 (Rules 3, 9; Settings bullet 5; note td9): with "Account Name" "test" and "Client ID" and "Secret" empty or "x", the page answered 200 with no redirect and showed the error, "Test Mode" ticked or not; the server logged "PayPal transaction exception: Authentication failed due to invalid authentication credentials or a missing Authorization header.".
+**l** — `plugins/paymethod/paypal/PaypalPaymentForm.php::display()`: in sandbox mode `common.sandbox`; otherwise an Omnipay `PayPal_Rest` purchase with `clientId`, `secret` and `testMode` (PayPal's sandbox when set), redirecting to PayPal, and any failure shows `plugins.paymethod.paypal.error` "A transaction error occurred. Please contact the journal manager for details.", titled `common.error` "Error" on `main` and with no title on `stable-3_5_0` (note h); PayPal returns to `payment/plugin/PaypalPayment/return?queuedPaymentId=…`, where `PaypalPaymentPlugin::handle()` confirms the amount (a payment not approved, of another amount or currency, or whose request is gone shows the same error) and calls `fulfillQueuedPayment()` (records the payment, deletes the request and its task, activates or renews a subscription) and sends to the request URL. The test installs run `sandbox = Off` (`config.test.inc.php`) with no PayPal account. Live-probed 2026-09-27 (Rules 3, 9; Settings bullet 5; note td9): with "Account Name" "test" and "Client ID" and "Secret" empty or "x", the page answered 200 with no redirect and showed the error, "Test Mode" ticked or not; the server logged "PayPal transaction exception: Authentication failed due to invalid authentication credentials or a missing Authorization header.".
 
 <a id="fn-m"></a>
 **m** — OJS `pages/user/UserHandler.php::payMembership()` queues `PAYMENT_TYPE_MEMBERSHIP` for `membershipFee` (even at 0) and shows the method's page, with no check of its own; `PaymentManager::queuePayment()` queues nothing unless payments are set up (note f-a9). No template links to it. `OJSPaymentManager::createQueuedPayment()` treats the type as deprecated (`error_log` "Invalid payment type "1"" on every visit, `assert(false)`, no request URL). `fulfillQueuedPayment()` (PayPal's return, note l) stops in `createCompletedPayment()` with a `TypeError` from `Payment::getAssocId(): int` (pkp/pkp-lib#10834) before it records a payment (note f-a13). The `dateEndMembership` it would set is not in `lib/pkp/schemas/user.json`, so it is not stored, and `ArticleHandler`/`IssueHandler`, which ask for it, read null (the Subscriptions spec's note f-a33). Nothing on the screens shows or edits it. Live-probed 2026-09-27 (Actors row 6; Rule 7a; note td13). Live-probed 2026-11-27, OJS main, two runs (Rule 7a; A7, A9, A13; note td13): every visit to the page logged "Invalid payment type "1""; with no "Association Membership" set a row of amount 0 was queued; `user_settings` held no end date and `getData('dateEndMembership')` read null after a fresh load. stable-3_5_0 has the same `payMembership()`, `createQueuedPayment()`, `fulfillQueuedPayment()`, `createCompletedPayment()` and typed `Payment` (read).
@@ -1140,10 +1153,10 @@ Rule 7a, A7 and A9 and added A13 (notes m, td13, f-a7, f-a9, f-a13).
 **td7** — Live-probed 2026-09-27 (Rule 9): the Author and the Journal Manager at `payment/pay/999999`, and at `payment/pay` with no number, got the page "Payment" with "A payment has been requested, but the request has expired. Contact the Journal Manager for details."; a signed-out visitor got the Login page. OMP and OPS answered "404 Not Found".
 
 <a id="fn-td8"></a>
-**td8** — Live-probed 2026-09-27 (Rule 9; A3), on scratch journals after a request: with "Enable" saved unticked the header's "Payments" was gone, yet the Author's task and email link still opened "Manual Fee Payment", and "Send notification of payment" still reached the principal contact (0 to 1). With "Enable" ticked and "Manual Payment Instructions" emptied, the link gave a blank page (note f-a3). Once a method is chosen, "Payment Plugins" offers only "Paypal Fee Payment" and "Manual Fee Payment", with no empty choice, on a journal and on a press.
+**td8** — Live-probed 2026-09-27 (Rule 9; A3), on scratch journals after a request: with "Enable" saved unticked the header's "Payments" was gone, yet the Author's task and email link still opened "Manual Fee Payment", and "Send notification of payment" still reached the principal contact (0 to 1). With "Enable" ticked and "Manual Payment Instructions" emptied, the link gave a blank page (note f-a3). Live-probed 2026-12-09, OJS main, two runs (Rule 9; A3, A14): the same, the email's link answering 500 with an empty page once the instructions were emptied; that request's "Send notification of payment" address then ended on "404 Not Found", on OMP too (note f-a14). Once a method is chosen, "Payment Plugins" offers only "Paypal Fee Payment" and "Manual Fee Payment", with no empty choice, on a journal and on a press.
 
 <a id="fn-td9"></a>
-**td9** — Live-probed 2026-09-27 (Rules 3, 9; A10): after a request under "Manual Fee Payment", the journal switched to "Paypal Fee Payment" with "Account Name" "test" and "Client ID" and "Secret" empty or "x": the Author's task opened a page reading only "A transaction error occurred. Please contact the journal manager for details.", with "Test Mode" ticked or not; switched back to "Manual Fee Payment" with instructions, the same task opened the manual page again.
+**td9** — Live-probed 2026-09-27 (Rules 3, 9; A10): after a request under "Manual Fee Payment", the journal switched to "Paypal Fee Payment" with "Account Name" "test" and "Client ID" and "Secret" empty or "x": the Author's task opened a page reading only "A transaction error occurred. Please contact the journal manager for details.", with "Test Mode" ticked or not; switched back to "Manual Fee Payment" with instructions, the same task opened the manual page again. Live-probed 2026-12-09, OJS main, two runs (Rule 9): on a journal requiring subscriptions with "Paypal Fee Payment" chosen, "Account Name" "test" and "Client ID" and "Secret" "x" typed on screen by the Journal Manager, the Reader's "Purchase Article" galley link opened a page headed "Error", breadcrumb "Home / Error", reading only the error sentence, in a browser tab titled "Error | " and the journal's name, "Test Mode" ticked or not; the method's own address typed with no request showed the same page.
 
 <a id="fn-td10"></a>
 **td10** — Live-probed 2026-09-27 (Rules 11, 13, 14, 16; A2) on scratch journals: after the request and after two notifications the menu read "Unpaid" and the list "No Items". The menu arrived on "Unpaid" on every submission never requested, and on the record after reopening and after a reload; it was offered at the Submission, Review, Copyediting and Production stages and on a published article. "Paid" recorded the submitting Author (not the co-author) at the fee and currency of that moment ("75 USD", then "75 EUR"); "Waived" recorded the person who saved, "0"; "Unpaid" removed the row. Saving "Paid" again kept one row with the same timestamp; "Paid" to "Waived" replaced it. No email reached the Author, co-author, Section Editor, Journal Manager or principal contact, and the Activity Log kept its 18 rows. After "Paid" and after "Waived" the Author's task still opened the manual page with "50.00 (USD)", and a further notification reached the principal contact. "Paid" chosen without "Save" still showed after the menu was closed and opened again; leaving the workflow raised no question, and the menu then read "Unpaid".
@@ -1199,10 +1212,6 @@ Issue report: [pkp-e2e#356](https://github.com/pkp/e2e/issues/356) ([docs/issues
 Issue report: [pkp-e2e#357](https://github.com/pkp/e2e/issues/357) ([docs/issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md](../issues/U52-A3-A9-payment-link-blank-page-when-payments-off.md)).
 Issue report: [pkp-e2e#358](https://github.com/pkp/e2e/issues/358) ([docs/issues/U52-A9-membership-address-signed-out-blank-page.md](../issues/U52-A9-membership-address-signed-out-blank-page.md)).
 
-<a id="fn-f-a10"></a>
-**f-a10** — `PaypalPaymentForm::display()` shows `plugins.paymethod.paypal.error` through `frontend/pages/message.tpl` with no `pageTitle` (note l). Live-probed 2026-09-27 (note td9): the page's `h1` empty, the breadcrumb "Home /", the browser title "| {journal}".
-Issue report: [pkp-e2e#352](https://github.com/pkp/e2e/issues/352) ([docs/issues/U52-A10-paypal-error-page-no-heading.md](../issues/U52-A10-paypal-error-page-no-heading.md)).
-
 <a id="fn-f-a11"></a>
 **f-a11** — `completed_payments.user_id` references `users` with `onDelete('set null')` (OJS `OJSMigration`), and neither lib/pkp nor OJS `Repository::mergeUsers()` moves completed payments, so the merge leaves the record with no user; `OJSCompletedPaymentDAO::_fromRow()` then passes `null` to `Payment::setUserId(int)`. Every read of the journal's completed payments fails: the list's `PaymentsGridHandler::loadData()`, the menu's `SubmissionPaymentsForm` and `Repository::validatePublish()` (notes f, g, j). The grid's "[Nonexistent user]" is never reached. Live-probed 2026-09-27 (note td15), two journals, five runs: server 500 on `GET {journal}/$$$call$$$/grid/subscriptions/payments-grid/fetch-grid` and on `GET {journal}/$$$call$$$/modals/publish/publish/publish?submissionId={id}&publicationId={id}` (logged "Uncaught TypeError: PKP\payment\Payment::setUserId(): Argument #1 ($userId) must be of type int, null given, called in classes/payment/ojs/OJSCompletedPaymentDAO.php"), and on `GET {journal}/api/v1/submissions/{id}/publications/{id}/_components/submissionPayment`; another submission's waiver still read "Waived".
 Issue report: [pkp-e2e#359](https://github.com/pkp/e2e/issues/359) ([docs/issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md](../issues/U52-A11-merged-payer-breaks-payments-list-and-publishing.md)).
@@ -1214,6 +1223,9 @@ Issue report: [pkp-e2e#354](https://github.com/pkp/e2e/issues/354) ([docs/issues
 <a id="fn-f-a13"></a>
 **f-a13** — PayPal returns to `payment/plugin/PaypalPayment/return` (note l), where `PaypalPaymentPlugin::handle()` calls `OJSPaymentManager::fulfillQueuedPayment()`; its `createCompletedPayment()` reads `Payment::getAssocId()`, typed `int` since pkp/pkp-lib#10834 (9ad8c699ea, 2025-02-12). A membership payment has no assoc id, so the call throws a `TypeError` before the completed payment is written, the queued payment deleted or the end date set (note m). `handle()` catches `\Exception` only, so the `TypeError` escapes and the request ends in a server error. stable-3_5_0 has the same code (read). Live-probed 2026-11-27, OJS main, two runs, on a scratch journal requiring subscriptions, with "Paypal Fee Payment" chosen and "Account Name" typed on screen by the Journal Manager, and "Association Membership" 20: the Reader's typed membership address showed "A transaction error occurred. Please contact the journal manager for details." (Rule 9; A10) and queued a payment, the server logging "PayPal transaction exception: Authentication failed…". `fulfillQueuedPayment()`, the call `handle()` makes once PayPal confirms a payment, run from PHP on that queued payment with the gateway left out, stopped with "TypeError: PKP\payment\Payment::getAssocId(): Return value must be of type int, null returned at lib/pkp/classes/payment/Payment.php:168", thrown in `createCompletedPayment()`; the queued payment stayed, `completed_payments` stayed empty, the Journal Manager's "Payments" tab read "No Items", and `getData('dateEndMembership')` read null after a fresh load. The PayPal round trip itself cannot be made from a test install (note n).
 Issue report: [pkp-e2e#1114](https://github.com/pkp/e2e/issues/1114) ([docs/issues/U52-A13-paypal-membership-payment-never-recorded.md](../issues/U52-A13-paypal-membership-payment-never-recorded.md)).
+
+<a id="fn-f-a14"></a>
+**f-a14** — `PaymentHandler::plugin()` redirects to `payment/index` (`$request->redirect(null, null, 'index')`) when the name is empty or names no paymethod plugin, and when the named plugin is not `isConfigured()` (note h); `PaymentHandler` has no `index` operation, so the router answers its bare "404 Not Found". OMP's `PaymentHandler::plugin()` is the same; OPS has no payment pages, and its `payment/…` addresses answer "404 Not Found" directly. stable-3_5_0 has the same `plugin()` and `ManualPaymentPlugin::handle()` (read). Live-probed 2026-12-09, OJS and OMP main, two runs each: `{journal}/payment/plugin/NoSuchPayment`, `…/Array`, `…/manualpayment`, `…/plugin/` with no name, `…/PaypalPayment` with no "Account Name" saved, and an earlier request's `…/ManualPayment/notify/{id}` after "Manual Payment Instructions" was emptied each answered 302 to `{journal}/payment/index`, then 404 with the page "404 Not Found" (an empty title, no site header or footer), for a signed-out visitor, a Reader and the Journal Manager (OMP: a signed-out visitor, a Reader and the Press Manager). The "Send notification of payment" button is a link to that notify address. By contrast, `…/ManualPayment/notify/999999` on a journal still set up answered 302 to the journal's home page.
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — OMP `schemas/context.json` `paymentPluginName` default `ManualPayment`, applied when a press is created; OJS gives no default (note b). Live-probed 2026-09-27 (note td1): the press arrived with "Manual Fee Payment" chosen and "Enable" unticked, the journal with none chosen.

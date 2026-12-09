@@ -877,6 +877,7 @@ for new accounts (`require_validation` in the install's configuration
 file, off by default), on every journal, press or server of that
 install.
 Basis: probe, 2026-10-04. <sup>[f-a2](#fn-a2)</sup>
+Report: refresh owed — pkp/pkp-lib#13242 (lib/pkp `7c9ea6c85a`, 2026-12-01, the Eidos theme) renamed `templates/frontend/pages/message.tpl` to `system-message.tpl` and added `PKPTemplateManager::displaySystemMessage()`; `RegistrationHandler::activateUser()` now calls it for both activation pages where it displayed `message.tpl` and `error.tpl`, and the PayPal error page it also serves now reads "Error" (retired in Payments & APCs 2026-12-09, pkp-e2e#352 closed); walk whether both pages have their heading on `main` (3.5 unchanged) (2026-12-09)
 
 <a id="a3"></a>
 **A3 — Registering on the site-wide Register page ignores an unticked "notify me" box: announcement emails stay on** · 🐞 · medium.

@@ -41,7 +41,7 @@ const generic = process.argv.includes("generic");
 
 forEachApp(async (app) => {
   if (!app.dataset) throw new Error("walk.js runs on a dataset fleet");
-  const { readPaymentPage } = require("../paypal-error-page-no-heading/lib");
+  const { readPaymentPage } = require("./lib");
   const read = readPaymentPage; // status, tab title, every h1, breadcrumb, text
 
   const facts = { app: app.name, line: app.line || "main", mode: generic ? "generic" : neighbour ? "neighbour" : "steps" };

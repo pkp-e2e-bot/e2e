@@ -151,7 +151,7 @@ Reach:
   activated; the two API-token messages of OJS's
   `ArticleHandler::authorize()`; and the PayPal payment method's error
   page in OJS and OMP, which has its own report,
-  [U52-A10-paypal-error-page-no-heading.md](https://github.com/pkp/e2e/blob/main/docs/issues/U52-A10-paypal-error-page-no-heading.md).
+  [pkp-e2e#352](https://github.com/pkp/e2e/issues/352) (closed: fixed by `pkp/pkp-lib#13242`).
   Each names its page differently, so each is its own fix.
 
 ## Proposed fix
