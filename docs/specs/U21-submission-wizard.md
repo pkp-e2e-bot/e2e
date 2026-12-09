@@ -283,19 +283,20 @@ itself enforces before submission is Rule 13.
 7a. **The steps' headings for a screen reader.** A screen reader lists
     a step's headings under the page's level-1 "Make a Submission:
     {step}", the step's sections at level 2 ("Upload Files", "Submission
-    Details", "Contributors"). On four screens that list has a skipped
-    level, a repeat or empty entries ⚠ [A30](#a30):
+    Details", "Contributors"). On two screens that list has empty
+    entries or a repeat ⚠ [A30](#a30):
+    - *Details*: the references box, and a data availability statement
+      or funding statement that follows data citations or Funders
+      (Rule 7), each sits under a level-2 heading with no text.
+    - *Contributors*: two level-2 "Contributors" headings follow each
+      other.
+    On two more it skips a level ⚠ [A31](#a31):
     - *Upload Files* on a preprint server: the "Files" list's heading is
       level 4, straight under the level-2 "Upload Files", with no level
       3 between. On a journal or press "Files" is level 2, like "Upload
       Files".
-    - *Details*: the references box, and a data availability statement
-      or funding statement that follows data citations or Funders
-      (Rule 7), each sits under a level-2 heading with no text.
     - *Details* on a press: a level-2 "Chapters" is followed directly by
       a level-4 "Chapters".
-    - *Contributors*: two level-2 "Contributors" headings follow each
-      other.
     <sup>[fn-a30](#fn-a30)</sup>
 8. **Moving between steps.** "Continue" advances one step. "Back" returns
    one step and is absent on the first step. Completed and current steps
@@ -1276,6 +1277,7 @@ Left out of the scenarios above, by reason:
   - A28 (a reload while the wizard is resending a save)
   - A29 (the sidebar's "Start A New Submission" pressed on the open wizard)
   - A30 (the steps' headings in a screen reader's heading list)
+  - A31 (the level of a legacy list's heading in a screen reader's heading list, on a preprint server's "Upload Files" and a press's "Details")
   - OMP2 (a second copy address on a press)
   - OMP4 (a submission made as "Chapter Author" on a press, its refused saves and the hang)
   - OPS2 (a Moderator with no other role opening the start screen on a preprint server)
@@ -1339,7 +1341,8 @@ are the source; badges, Impact and Basis:
 | [A25](#a25) | A journal or press manager is turned away from "Make a Submission" once no author role allows self-registration | 🐞 | medium | issues (claude), 2026-11-23 — re-verified |
 | [A27](#a27) | After signing in again in another tab, the submission wizard keeps resending a refused save behind "An unexpected error" | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
 | [A29](#a29) | On the open submission wizard, the side menu's "Start A New Submission" does nothing | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
-| [A30](#a30) | A screen reader's list of the wizard's headings has empty entries on "Details", "Contributors" listed twice, and a skipped level on a preprint server's "Upload Files" | 🐞 | minor | — |
+| [A30](#a30) | A screen reader's list of the wizard's headings has empty entries on "Details" and "Contributors" listed twice | 🐞 | minor | — |
+| [A31](#a31) | A screen reader's list of the wizard's headings skips from level 2 to level 4 on a preprint server's "Upload Files" and a press's "Details" | 🐞 | minor | — |
 | [OMP2](#omp2) | A press refuses the comma-separated "Notify Anyone" list its own help text asks for | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OMP4](#omp4) | On a press, a submission made as "Chapter Author" cannot be saved: the title is lost, every save is refused and the wizard hangs | 🐞 | user-visible · crash: script | — |
 | [OPS3](#ops3) | A preprint author cannot delete their own draft: the wizard's "Cancel" does nothing and My Submissions refuses it | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
@@ -1828,18 +1831,25 @@ there opens the start form, but the page gives no hint of that.
 Basis: test run, 2026-12-01 (OJS, OMP); code (OPS). <sup>[fn-a29](#fn-a29)</sup>
 
 <a id="a30"></a>
-**A30 — A screen reader's list of the wizard's headings has empty entries, repeats and a skipped level** · 🐞 · minor.
+**A30 — A screen reader's list of the wizard's headings has empty entries and repeats** · 🐞 · minor.
 An author who moves through a step by its headings, as screen-reader
-users do, expects each heading to name a section, once, one level below
-the heading it sits under. Instead, on "Details" the references box, and
-a data availability statement or funding statement that follows data
-citations or Funders, each sits under a level-2 heading with no text,
-which the list offers as an empty entry. On "Contributors" two level-2
-"Contributors" headings follow each other, and on a press's "Details" a
-level-2 "Chapters" is followed by a level-4 "Chapters". On a preprint
-server's "Upload Files" the "Files" list's heading jumps from level 2 to
-level 4. Nothing is missing from the page; only finding one's way
-through it by headings is harder.
+users do, expects each heading to name a section, once. Instead, on
+"Details" the references box, and a data availability statement or
+funding statement that follows data citations or Funders, each sits
+under a level-2 heading with no text, which the list offers as an empty
+entry. On "Contributors" two level-2 "Contributors" headings follow each
+other. Nothing is missing from the page; only finding one's way through
+it by headings is harder.
+Basis: probe, 2026-12-09. <sup>[fn-a30](#fn-a30)</sup>
+
+<a id="a31"></a>
+**A31 — A screen reader's list of the wizard's headings skips from level 2 to level 4** · 🐞 · minor.
+An author who moves through a step by its headings expects each heading
+one level below the heading it sits under. On a preprint server's
+"Upload Files" the "Files" list's heading is level 4, straight under the
+level-2 "Upload Files"; on a press's "Details" a level-2 "Chapters" is
+followed by a level-4 "Chapters". The list shows no level 3 between, so
+the list reads as if a section were missing.
 Basis: probe, 2026-12-09. <sup>[fn-a30](#fn-a30)</sup>
 
 ### OMP
@@ -3375,7 +3385,7 @@ Submissions. The run logs record no server error and no page error.
 Issue report: [pkp-e2e#1128](https://github.com/pkp/e2e/issues/1128) ([docs/issues/U21-A29-wizard-sidebar-start-does-nothing.md](../issues/U21-A29-wizard-sidebar-start-does-nothing.md)).
 
 <a id="fn-a30"></a>
-**fn-a30** — Rule 7a, A30. `templates/submission/wizard.tpl` writes an
+**fn-a30** — Rule 7a, A30, A31. `templates/submission/wizard.tpl` writes an
 `<h2>` with each step section's name, and `PKPSubmissionHandler::getDetailsStep()`
 names the citations section `''` and every data or funding section after
 the first of its group `''` (note g). The step section's `<h2>` sits
@@ -3388,7 +3398,13 @@ grid's `<h4>` "Chapters". The double "Contributors" is the complaint of
 pkp/pkp-lib#9358, whose fix PRs (pkp/ui-library#1039, pkp/pkp-lib#13673
 and the app PRs) were open, not merged, on 2026-12-09: they move the
 contributors panel's heading, and the file panel's on OJS and OMP, to
-level 3, and leave the empty headings and OPS's grid alone. Live-probed
+level 3, and leave the empty headings and OPS's grid alone; at their
+round-2 heads (pkp/pkp-lib#13673 `001a690322`, 2026-12-09) `wizard.tpl`
+also leaves out the `<h2>` of a section with no name, which takes A30's
+empty entries too (pkp/pkp-lib#9356), and the developer asked for A31
+to be filed on its own. A31's `<h4>` is
+`lib/pkp/templates/controllers/grid/gridHeader.tpl`'s, the header every
+legacy grid writes whatever page it sits on. Live-probed
 2026-12-09, two runs per app on OJS, OMP and OPS `main` (OPS
 `309f8eef78`, lib/pkp `ec9b4fe8c2`, ui-library `33d2f897`), the
 accessibility tree's heading list read through the browser's DevTools
