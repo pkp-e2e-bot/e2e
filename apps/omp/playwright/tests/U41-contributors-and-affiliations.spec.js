@@ -62,7 +62,8 @@
  * `contributors[]`; everywhere else the add/edit panel IS the surface
  * under test, so contributors beyond the auto-created submitter are
  * recorded through it. S13's French pages are read signed out at
- * `/fr_CA/` and the English ones at `/en/`. Every absence is a settled
+ * `/fr_CA/` and the English ones at `/en/`; its "Add Contributor" leg runs
+ * on a second, submitted and unpublished monograph of its scratch press. Every absence is a settled
  * read paired with a positive control taken the same way; a mailbox
  * silence is bounded by a discussion email the test itself sends to a
  * second throwaway author (A8, `pkpMail.expectNone`); an Activity Log
@@ -2247,9 +2248,23 @@ test.describe('Contributors & affiliations (U41)', () => {
         await readEdit('Kim Okafor', {email: 'robin@example.test', institution: true});
         await expect(screen.row('Dana Okafor')).toHaveCount(0);
 
+        // The type left out: "Lee" as the given name alone, no type; the
+        // answer is a success; after a reload the row reads "Lee Okafor",
+        // its "Edit" still "Person" chosen, "robin@example.test", "Canada"
+        // and the institution (Rule 4a "The contributor type left out").
+        answer = await apiInSession(page, 'PUT', contributor, {
+            givenName: {en: 'Lee'},
+        });
+        expect(answer.status(), `the untyped edit answered ${await answer.text()}`).toBe(200);
+        await readEdit('Lee Okafor', {email: 'robin@example.test', institution: true, type: 'Person'});
+        await expect(screen.row('Kim Okafor')).toHaveCount(0);
+
+        // The email sent empty is {OJS}: OMP `main` lacks pkp-lib#11972
+        // (footnote s12), so the press sends no such edit.
+
         // The type sent empty, with "kim@example.test" as the email: the
         // answer refuses it with "This field is required." for the type;
-        // after a reload the row still reads "Kim Okafor" and its "Edit"
+        // after a reload the row still reads "Lee Okafor" and its "Edit"
         // the old email (Rule 4a).
         answer = await apiInSession(page, 'PUT', contributor, {
             contributorType: null,
@@ -2257,28 +2272,17 @@ test.describe('Contributors & affiliations (U41)', () => {
         });
         expect(answer.status()).toBe(400);
         expect(await answer.json()).toEqual({contributorType: ['This field is required.']});
-        await readEdit('Kim Okafor', {email: 'robin@example.test'});
+        await readEdit('Lee Okafor', {email: 'robin@example.test'});
 
         // Control: the same edit naming the type `PERSON` goes through:
         // after a reload the "Edit" shows "kim@example.test" and the row
-        // still reads "Kim Okafor" (Rule 4a).
+        // still reads "Lee Okafor" (Rule 4a).
         answer = await apiInSession(page, 'PUT', contributor, {
             contributorType: 'PERSON',
             email: 'kim@example.test',
         });
         expect(answer.status(), `the control edit answered ${await answer.text()}`).toBe(200);
-        await readEdit('Kim Okafor', {email: 'kim@example.test'});
-
-        // The type left out: "Lee" as the given name alone, no type; the
-        // answer is a success; after a reload the row reads "Lee Okafor",
-        // its "Edit" still "Person" chosen, "kim@example.test", "Canada"
-        // and the institution (Rule 4a "The contributor type left out").
-        answer = await apiInSession(page, 'PUT', contributor, {
-            givenName: {en: 'Lee'},
-        });
-        expect(answer.status(), `the untyped edit answered ${await answer.text()}`).toBe(200);
-        await readEdit('Lee Okafor', {email: 'kim@example.test', institution: true, type: 'Person'});
-        await expect(screen.row('Kim Okafor')).toHaveCount(0);
+        await readEdit('Lee Okafor', {email: 'kim@example.test'});
     });
 
     test("S13: role names in the reader's language", async ({asUser, ompApi, page}, testInfo) => {
@@ -2301,6 +2305,13 @@ test.describe('Contributors & affiliations (U41)', () => {
             title: `Submission ${tag}`,
             decisions: ['skipExternalReview', 'sendToProduction'],
             published: true,
+        });
+        // The second monograph, submitted and not published (footnote s13).
+        const second = await ompApi.createSubmission({
+            tag: `${tag}t`,
+            context: tag,
+            submitter: `${tag}au`,
+            title: `Second ${tag}`,
         });
 
         /**
@@ -2330,11 +2341,64 @@ test.describe('Contributors & affiliations (U41)', () => {
         // Control, before the save: the English pages read the same.
         await readPages('en', 'Author');
 
+        // "Add Contributor" with French under "Forms" alone (the press
+        // has French under "UI" and "Forms", English alone under
+        // "Metadata"): as the Press Manager, the second monograph's
+        // workflow, Publication, "Contributors"; a Person "Claire", an
+        // "Organization or group" "Forms Org" and an "Anonymous" (on a
+        // press with "anon@example.test" and "Canada") each save, the
+        // panel closing and the row showing with its "Author" badge;
+        // after a reload the list reads the submitting author, then the
+        // three, each with its "Author" badge (Settings "A 'Forms'
+        // language not ticked under 'Metadata'"; Fields "Contributor
+        // Type"; Rules 3, 4, 6).
+        const managerPage = await (await asUser(`${tag}mg`)).newPage();
+        const screen = await openContributors(managerPage, tag, second.submissionId);
+        await expect(screen.rows()).toHaveCount(1, {timeout: 30_000});
+        await expect(screen.row('Ada Author')).toBeVisible();
+        let dialog = await screen.openAdd();
+        await expect(screen.typeRadio(dialog, 'Person')).toBeChecked();
+        await screen.fillPersonFields(dialog, {
+            given: 'Claire',
+            email: 'claire@example.test',
+            country: 'Canada',
+        });
+        await screen.setRole(dialog, 'Author', true);
+        await screen.savePanel(dialog);
+        await expect(screen.row('Claire')).toBeVisible({timeout: 30_000});
+        await expect(screen.roleBadge('Claire', 'Author')).toBeVisible();
+
+        dialog = await screen.openAdd();
+        await screen.typeRadio(dialog, 'Organization or group').check();
+        await dialog.locator('input[name^="organizationName"]').first().fill('Forms Org');
+        await screen.fillPersonFields(dialog, {email: 'org@example.test', country: 'Canada'});
+        await screen.setRole(dialog, 'Author', true);
+        await screen.savePanel(dialog);
+        await expect(screen.row('Forms Org')).toBeVisible({timeout: 30_000});
+        await expect(screen.roleBadge('Forms Org', 'Author')).toBeVisible();
+
+        dialog = await screen.openAdd();
+        await screen.typeRadio(dialog, 'Anonymous').check();
+        await screen.fillPersonFields(dialog, {email: 'anon@example.test', country: 'Canada'});
+        await screen.setRole(dialog, 'Author', true);
+        await screen.savePanel(dialog);
+        await expect(screen.row('Anonymous')).toBeVisible({timeout: 30_000});
+        await expect(screen.roleBadge('Anonymous', 'Author')).toBeVisible();
+
+        await screen.reload();
+        await expect(screen.rows()).toHaveCount(4, {timeout: 30_000});
+        const order = ['Ada Author', 'Claire', 'Forms Org', 'Anonymous'];
+        for (const [i, name] of order.entries()) {
+            await expect(screen.rows().nth(i)).toContainText(name);
+        }
+        for (const name of order.slice(1)) {
+            await expect(screen.roleBadge(name, 'Author')).toBeVisible();
+        }
+
         // "Edit Role" on the "Author" row: "Role Name" holds "Author" with
         // "1/2 languages completed" under it; "French" adds "Role Name in
         // French", empty, with its own "1/2 languages completed"
         // (Fields "Role Name"; A21).
-        const managerPage = await (await asUser(`${tag}mg`)).newPage();
         await openContributorRolesSettings(managerPage, tag);
         await openRoleRowAction(managerPage, 'Author', 'Edit');
         let editRole = managerPage.getByRole('dialog', {name: 'Edit Role'});

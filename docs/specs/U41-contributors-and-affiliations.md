@@ -955,33 +955,34 @@ Common to every application:
       name: after a reload the row reads "Kim Okafor", and its "Edit"
       still shows "robin@example.test", "Canada" and "Probe Institute"
       (Rule 4a "Fields left out").
-    - **The email sent empty** {OJS}: the program sends an edit that
-      names the type `PERSON` and carries an empty email: its answer
-      refuses it with "This field is required." for the email; after a
-      reload the row still reads "Kim Okafor" and its "Edit" still shows
-      "robin@example.test" and "Canada" (Rule 4a "An email sent empty").
-    - **The type sent empty**: the program sends an edit with the
-      contributor type empty and "kim@example.test" as the email: its
-      answer refuses it with "This field is required." for the
-      contributor type; after a reload the row still reads "Kim Okafor"
-      and its "Edit" still shows "robin@example.test" (Rule 4a).
-    - **Control**: the same edit naming the type `PERSON` goes through:
-      after a reload the contributor's "Edit" shows "kim@example.test",
-      and the row still reads "Kim Okafor" (Rule 4a).
     - **The type left out**: the program sends an edit that names no
       type and carries only "Lee" as the given name: its answer is a
       success; after a reload the row reads "Lee Okafor", and its
       "Edit" still has "Person" chosen under "Contributor Type" and
-      shows "kim@example.test", "Canada" and "Probe Institute" (Rule 4a
-      "The contributor type left out"). <sup>s12</sup>
+      shows "robin@example.test", "Canada" and "Probe Institute" (Rule 4a
+      "The contributor type left out").
+    - **The email sent empty** {OJS}: the program sends an edit that
+      names the type `PERSON` and carries an empty email: its answer
+      refuses it with "This field is required." for the email; after a
+      reload the row still reads "Lee Okafor" and its "Edit" still shows
+      "robin@example.test" and "Canada" (Rule 4a "An email sent empty").
+    - **The type sent empty**: the program sends an edit with the
+      contributor type empty and "kim@example.test" as the email: its
+      answer refuses it with "This field is required." for the
+      contributor type; after a reload the row still reads "Lee Okafor"
+      and its "Edit" still shows "robin@example.test" (Rule 4a).
+    - **Control**: the same edit naming the type `PERSON` goes through:
+      after a reload the contributor's "Edit" shows "kim@example.test",
+      and the row still reads "Lee Okafor" (Rule 4a). <sup>s12</sup>
 
 13. **Role names in the reader's language**
 
     Given: a Reader and the Journal Manager, on a scratch journal whose
     primary language is English, with French ticked under "UI" and
-    "Forms" on its "Languages" tab, holding a published scratch
-    submission whose one contributor, its submitting author, holds the
-    "Author" role.
+    "Forms" on its "Languages" tab but not under "Metadata", holding a
+    published scratch submission whose one contributor, its submitting
+    author, holds the "Author" role, and a second scratch submission,
+    submitted and not published.
 
     - **The French pages before**: browse in French (the address with
       "fr_CA" after the journal's path,
@@ -990,6 +991,25 @@ Common to every application:
       the role name "Author"; the item's listing (an issue's table of
       contents, a press's catalog, a preprint server's archive) reads the
       contributor's name followed by "(Author)" (Rule 15a; ⚠ [A21](#a21)).
+    - **"Add Contributor" with French under "Forms" alone**: as the
+      Journal Manager, open the second submission's workflow, then the
+      Publication area, then "Contributors", and press "Add
+      Contributor": with "Person" chosen, type "Claire" as Given Name and
+      "claire@example.test" as Email, pick "Canada" as Country, tick
+      "Author" and press Save: the panel closes and the row shows
+      "Claire" with an "Author" badge; press "Add Contributor" again,
+      choose "Organization or group", type "Forms Org" as Organization
+      Name and "org@example.test" as Email, pick "Canada", tick "Author"
+      and press Save: the panel closes and the row shows "Forms Org"
+      with an "Author" badge; press "Add Contributor" once more and
+      choose "Anonymous": on a journal {OJS} leave Email and Country
+      empty, on a press or a preprint server type "anon@example.test" as
+      Email and pick "Canada"; tick "Author" and press Save: the panel
+      closes and the row is titled "Anonymous" with an "Author" badge;
+      reload the page: the list reads the submitting author first, then
+      "Claire", "Forms Org" and "Anonymous", each of the three with its
+      "Author" badge (Settings "A 'Forms' language not ticked under
+      'Metadata'"; Fields "Contributor Type"; Rules 3, 4, 6).
     - **"Edit Role"**: as the Journal Manager, on Settings → Workflow →
       Submission → "Contributor Roles", open "Edit" behind the "Author"
       row's "…" menu: the "Role Name" box shows "Author", with "1/2
@@ -1061,19 +1081,11 @@ Left out of the scenarios above, by reason:
   - a contributor whose hand-entered institution is named in a language
     then unticked under "Metadata" saved with nothing changed, the save
     going through ([A28](#a28)): the guard the issue report proposes [report 2026-10-13]
-  - a journal or press upgraded from 3.5 offering its roles' French
-    names ("Auteur-e", "Traducteur-trice", on a press also "Auteur du
-    chapitre" and "Rédacteur/Rédactrice en chef du volume") (Rule 11);
-    waits for a seed of a context upgraded from 3.5 [sweep 2026-11-20]
   - on a press and a preprint server, the organization added with Email
     empty, the Anonymous contributor's Email and Country without "*
     Required" and the person's email sent empty by a program (Fields
     "Email", "Contributor Type"; Rule 4a): waits for OMP and OPS
     `main` to take pkp-lib#11972 [upstream 2026-11-24]
-  - the guard for A20: on a journal with a language ticked under
-    "Forms" but not under "Metadata", the workflow's "Add Contributor"
-    saves a Person, an Organization and an Anonymous contributor, each
-    listed after a reload (Settings) [report 2026-11-25]
 - **Nothing new to test**:
   - a fresh hand-entered institution's status on a journal with English
     alone under "Metadata", "All translations available" (Fields
@@ -1150,6 +1162,10 @@ Left out of the scenarios above, by reason:
   - OPS2 (the Competing Interests label rendering raw on a preprint
     server; Fields)
 - **No seed**:
+  - a journal or press upgraded from 3.5 offering its roles' French
+    names ("Auteur-e", "Traducteur-trice", on a press also "Auteur du
+    chapitre" and "Rédacteur/Rédactrice en chef du volume") (Rule 11):
+    the harness builds no context upgraded from 3.5
   - the install storing a picked institution's registry record, and the
     monthly self-update (Rule 16; Side effects)
   - a registry-backed affiliation's ROR mark linking to its record on
@@ -2836,7 +2852,17 @@ scenarios/context` with `primaryLocale: 'en'`, `supportedLocales: ['en',
 'fr_CA']` and `supportedFormLocales: ['en', 'fr_CA']` (scenarios.md
 "`context`"), throwaway accounts (a manager, an author as `submitter`);
 one submission seeded `published: true`, on a journal in a published
-issue from `issues[]` through the submission's `issue` key. The French
+issue from `issues[]` through the submission's `issue` key, and a
+second from `POST scenarios/submission` with the same `submitter`,
+submitted and unpublished (`published` left at its default). With no
+`supportedSubmissionLocales` the context has English alone under
+"Submissions" and "Metadata" (scenarios.md "`context`"), so French is
+a "Forms" language outside "Metadata", the state A20 (retired) broke
+(fn c). The three contributors of the "Add Contributor" bullet are
+added through the panel, in the Journal Manager's English session,
+before the "Edit Role" window is opened; the Anonymous contributor's
+Email and Country are left empty on OJS alone, as in s1 (OMP and OPS
+`main` lacked pkp/pkp-lib#11972 on 2026-11-24, fn c). The French
 pages are the landing page and the listing at `/fr_CA/` (an issue's
 table of contents, the catalog, the archive), read signed out; the
 English pages at `/en/`. The "Edit Role" window is fn e's; the reload

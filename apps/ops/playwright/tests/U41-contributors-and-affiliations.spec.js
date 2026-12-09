@@ -1848,40 +1848,43 @@ test.describe('Contributors & affiliations (U41)', () => {
         await expectEditShows('Kim Okafor', {email: 'robin@example.test', institutionShown: true});
         await expect(screen.row('Dana Okafor')).toHaveCount(0);
 
+        // "The type left out": only "Lee" as the given name, no type: the
+        // answer is a success; after a reload the row reads "Lee Okafor",
+        // and its "Edit" still has "Person" chosen and shows
+        // "robin@example.test", "Canada" and the institution (Rule 4a "The
+        // contributor type left out").
+        answer = await screen.editContributorThroughApi(address, {
+            givenName: {en: 'Lee'},
+        });
+        expect(answer.status()).toBe(200);
+        await expectEditShows('Lee Okafor', {email: 'robin@example.test', institutionShown: true, type: 'Person'});
+        await expect(screen.row('Kim Okafor')).toHaveCount(0);
+
+        // "The email sent empty" is {OJS}: OPS `main` lacks
+        // pkp/pkp-lib#11972 (footnote s12).
+
         // "The type sent empty": the contributor type empty and
         // "kim@example.test" as the email: the answer refuses the edit with
         // "This field is required." for the contributor type; after a
-        // reload the row still reads "Kim Okafor" and its "Edit" still
-        // shows the old email (Rule 4a).
+        // reload the row still reads "Lee Okafor" and its "Edit" still
+        // shows "robin@example.test" (Rule 4a).
         answer = await screen.editContributorThroughApi(address, {
             contributorType: null,
             email: 'kim@example.test',
         });
         expect(answer.status()).toBe(400);
         expect(await answer.json()).toEqual({contributorType: [REQUIRED]});
-        await expectEditShows('Kim Okafor', {email: 'robin@example.test', institutionShown: false});
+        await expectEditShows('Lee Okafor', {email: 'robin@example.test', institutionShown: false});
 
         // "Control": the same edit naming the type PERSON goes through:
         // after a reload the contributor's "Edit" shows "kim@example.test",
-        // and the row still reads "Kim Okafor" (Rule 4a).
+        // and the row still reads "Lee Okafor" (Rule 4a).
         answer = await screen.editContributorThroughApi(address, {
             contributorType: 'PERSON',
             email: 'kim@example.test',
         });
         expect(answer.status()).toBe(200);
-        await expectEditShows('Kim Okafor', {email: 'kim@example.test', institutionShown: true});
-
-        // "The type left out": only "Lee" as the given name, no type: the
-        // answer is a success; after a reload the row reads "Lee Okafor",
-        // and its "Edit" still shows "Person" chosen, "kim@example.test",
-        // "Canada" and the institution (Rule 4a "The contributor type left
-        // out").
-        answer = await screen.editContributorThroughApi(address, {
-            givenName: {en: 'Lee'},
-        });
-        expect(answer.status()).toBe(200);
         await expectEditShows('Lee Okafor', {email: 'kim@example.test', institutionShown: true, type: 'Person'});
-        await expect(screen.row('Kim Okafor')).toHaveCount(0);
         await expect(screen.rows()).toHaveCount(2);
     });
 
@@ -1890,9 +1893,11 @@ test.describe('Contributors & affiliations (U41)', () => {
         test.setTimeout(240_000);
         const tag = makeTag('s13', testInfo);
         // A scratch server whose primary language is English, French ticked
-        // under "UI" and "Forms", one posted preprint whose one contributor,
-        // its submitting author, holds "Author" (footnote s13). The reader
-        // is the fixture's signed-out page; the archive holds only this
+        // under "UI" and "Forms" but not under "Metadata" (no
+        // `supportedSubmissionLocales`), one posted preprint whose one
+        // contributor, its submitting author, holds "Author", and a second
+        // preprint, submitted and not posted (footnote s13). The reader is
+        // the fixture's signed-out page; the archive holds only the posted
         // preprint.
         await opsApi.createContext({
             tag,
@@ -1910,6 +1915,12 @@ test.describe('Contributors & affiliations (U41)', () => {
             submitter: `${tag}au`,
             title,
             published: true,
+        });
+        const second = await opsApi.createSubmission({
+            tag: `${tag}u`,
+            context: tag,
+            submitter: `${tag}au`,
+            title: `Second ${tag}`,
         });
 
         /** The landing page's role names and the archive's author line, in one language. */
@@ -1933,11 +1944,44 @@ test.describe('Contributors & affiliations (U41)', () => {
         await expect(page.locator('html')).toHaveAttribute('lang', /^fr/);
         await readPages('en', 'Author');
 
+        // "'Add Contributor' with French under 'Forms' alone": as the
+        // Journal Manager, on the second preprint's "Contributors", a
+        // Person ("Claire", "claire@example.test", "Canada", "Author"), an
+        // "Organization or group" ("Forms Org", "org@example.test",
+        // "Canada", "Author") and an "Anonymous" contributor (on a preprint
+        // server "anon@example.test" and "Canada", "Author") are each saved,
+        // the panel closing and the row showing its "Author" badge; after a
+        // reload the list reads the submitting author first, then the three,
+        // each with its "Author" badge (Settings "A 'Forms' language not
+        // ticked under 'Metadata'"; Fields "Contributor Type"; Rules 3, 4,
+        // 6). The panel closing is `saveForm`'s own read.
+        const managerPage = await (await asUser(`${tag}mg`)).newPage();
+        const contributors = await openContributors(managerPage, tag, second.submissionId);
+        await expect(contributors.rows()).toHaveCount(1, {timeout: 30_000});
+        await expect(contributors.rows().first()).toContainText('Ada Author');
+        await contributors.addPersonContributor({given: 'Claire', email: 'claire@example.test'});
+        await expect(contributors.row('Claire')).toBeVisible({timeout: 30_000});
+        await expect(contributors.roleBadge('Claire', 'Author')).toBeVisible();
+        await contributors.addOrganizationContributor({name: 'Forms Org', email: 'org@example.test'});
+        await expect(contributors.row('Forms Org')).toBeVisible({timeout: 30_000});
+        await expect(contributors.roleBadge('Forms Org', 'Author')).toBeVisible();
+        await contributors.addAnonymousContributor({email: 'anon@example.test', country: 'Canada'});
+        await expect(contributors.row('Anonymous')).toBeVisible({timeout: 30_000});
+        await expect(contributors.roleBadge('Anonymous', 'Author')).toBeVisible();
+        await contributors.reload();
+        const listed = contributors.rows();
+        await expect(listed).toHaveCount(4, {timeout: 30_000});
+        await expect(listed.nth(0)).toContainText('Ada Author');
+        const added = ['Claire', 'Forms Org', 'Anonymous'];
+        for (const [index, name] of added.entries()) {
+            await expect(listed.nth(index + 1)).toContainText(name);
+            await expect(listed.nth(index + 1).getByText('Author', {exact: true})).toBeVisible();
+        }
+
         // "Edit Role": "Edit" behind the "Author" row's "…" menu: the "Role
         // Name" box shows "Author" with "1/2 languages completed" under it;
         // "French" pressed: the box "Role Name in French" shows, empty, with
         // "1/2 languages completed" under it (Fields "Role Name"; A21).
-        const managerPage = await (await asUser(`${tag}mg`)).newPage();
         const settings = await openContributorRolesSettings(managerPage, tag);
         const authorRow = settings.locator('tr').filter({hasText: 'AUTHOR'}).first();
         const editRole = managerPage.getByRole('dialog', {name: 'Edit Role'});

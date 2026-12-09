@@ -490,6 +490,44 @@ exports.ContributorsScreen = class ContributorsScreen {
         await this.saveForm(panel);
     }
 
+    /**
+     * Add an "Organization or group" contributor through the panel:
+     * Organization Name, Email, Country and one role (scenario 13's
+     * organization; scenario 1 drives its own type switch).
+     *
+     * @param {{name: string, email: string, country?: string, role?: string}} fields
+     */
+    async addOrganizationContributor({name, email, country = 'Canada', role = 'Author'}) {
+        const panel = await this.openAddPanel();
+        await this.typeRadio(panel, 'Organization or group').check();
+        await expect(this.input('organizationName', 'en')).toBeVisible();
+        await this.input('organizationName', 'en').fill(name);
+        await this.input('email').fill(email);
+        await this.input('country').selectOption({label: country});
+        await this.roleCheckbox(panel, role).check();
+        await this.saveForm(panel);
+    }
+
+    /**
+     * Add an "Anonymous" contributor through the panel: Email and Country
+     * when given (a preprint server's form asks them), and one role.
+     *
+     * @param {{email?: string, country?: string, role?: string}} fields
+     */
+    async addAnonymousContributor({email, country, role = 'Author'} = {}) {
+        const panel = await this.openAddPanel();
+        await this.typeRadio(panel, 'Anonymous').check();
+        await expect(this.input('givenName', 'en')).toHaveCount(0);
+        if (email) {
+            await this.input('email').fill(email);
+        }
+        if (country) {
+            await this.input('country').selectOption({label: country});
+        }
+        await this.roleCheckbox(panel, role).check();
+        await this.saveForm(panel);
+    }
+
     // ------------------------------------------------------------------
     // Affiliations (FieldAffiliations — typed-name path)
 

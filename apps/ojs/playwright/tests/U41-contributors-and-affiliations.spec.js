@@ -1966,9 +1966,20 @@ test.describe('contributors and affiliations', () => {
         expect(answer.status()).toBe(200);
         await readAfterReload('Kim Okafor', {email: 'robin@example.test', institution: instName});
 
+        // The type left out: "Lee" as the given name alone, no type: the
+        // answer is a success; the row reads "Lee Okafor", its "Edit" still
+        // shows "Person" chosen, "robin@example.test", "Canada" and "Probe
+        // Institute" (Rule 4a "The contributor type left out").
+        answer = await requestInSession(page, 'PUT', contributorPath, {
+            givenName: {en: 'Lee'},
+        });
+        expect(answer.status()).toBe(200);
+        await readAfterReload('Lee Okafor', {email: 'robin@example.test', institution: instName, type: 'Person'});
+        await expect(panel.row('Kim Okafor')).toHaveCount(0);
+
         // The email sent empty {OJS}: the type PERSON with an empty email:
         // the answer refuses it with "This field is required." for the
-        // email; after a reload the row still reads "Kim Okafor" and its
+        // email; after a reload the row still reads "Lee Okafor" and its
         // "Edit" still shows "robin@example.test" and "Canada" (Rule 4a
         // "An email sent empty"; pkp-lib#11972).
         answer = await requestInSession(page, 'PUT', contributorPath, {
@@ -1977,39 +1988,29 @@ test.describe('contributors and affiliations', () => {
         });
         expect(answer.status()).toBe(400);
         expect(await answer.json()).toEqual({email: ['This field is required.']});
-        await readAfterReload('Kim Okafor', {email: 'robin@example.test'});
+        await readAfterReload('Lee Okafor', {email: 'robin@example.test'});
 
-        // The type sent empty, with a new email: the answer refuses it with
-        // "This field is required." for the contributor type; after a
-        // reload the row still reads "Kim Okafor" and the email is the old
-        // one (Rule 4a).
+        // The type sent empty, with "kim@example.test" as the email: the
+        // answer refuses it with "This field is required." for the
+        // contributor type; after a reload the row still reads "Lee
+        // Okafor" and the email is still "robin@example.test" (Rule 4a).
         answer = await requestInSession(page, 'PUT', contributorPath, {
             contributorType: null,
             email: 'kim@example.test',
         });
         expect(answer.status()).toBe(400);
         expect(await answer.json()).toEqual({contributorType: ['This field is required.']});
-        await readAfterReload('Kim Okafor', {email: 'robin@example.test'});
+        await readAfterReload('Lee Okafor', {email: 'robin@example.test'});
 
         // Control: the same edit naming the type PERSON goes through: the
-        // "Edit" shows "kim@example.test", the row still "Kim Okafor"
+        // "Edit" shows "kim@example.test", the row still "Lee Okafor"
         // (Rule 4a).
         answer = await requestInSession(page, 'PUT', contributorPath, {
             contributorType: 'PERSON',
             email: 'kim@example.test',
         });
         expect(answer.status()).toBe(200);
-        await readAfterReload('Kim Okafor', {email: 'kim@example.test'});
-
-        // The type left out: "Lee" as the given name alone, no type: the
-        // answer is a success; the row reads "Lee Okafor", its "Edit" still
-        // shows "Person" chosen, "kim@example.test", "Canada" and "Probe
-        // Institute" (Rule 4a "The contributor type left out").
-        answer = await requestInSession(page, 'PUT', contributorPath, {
-            givenName: {en: 'Lee'},
-        });
-        expect(answer.status()).toBe(200);
-        await readAfterReload('Lee Okafor', {email: 'kim@example.test', institution: instName, type: 'Person'});
+        await readAfterReload('Lee Okafor', {email: 'kim@example.test'});
     });
 
     test('S13: role names in the reader\'s language', async ({asUser, ojsApi, browser}, testInfo) => {
@@ -2017,9 +2018,11 @@ test.describe('contributors and affiliations', () => {
         test.setTimeout(300_000);
         const tag = makeTag('s13', testInfo);
         // A scratch journal, English primary, French under "UI" and
-        // "Forms", with a published issue holding the published
-        // submission; its one contributor is the submitting author with
-        // the "Author" role (footnote s13).
+        // "Forms" but not under "Metadata" (no supportedSubmissionLocales:
+        // English alone there), with a published issue holding the
+        // published submission, whose one contributor is the submitting
+        // author with the "Author" role, and a second submission by the
+        // same submitter, submitted and unpublished (footnote s13).
         const {issues} = await ojsApi.createContext({
             tag,
             context: {
@@ -2040,6 +2043,12 @@ test.describe('contributors and affiliations', () => {
             title: `Submission ${tag}s`,
             published: true,
             issue: {volume: 1, number: 1, year: 2026},
+        });
+        const {submissionId: secondId} = await ojsApi.createSubmission({
+            tag: `${tag}u`,
+            context: tag,
+            submitter: `${tag}au`,
+            title: `Submission ${tag}u`,
         });
         const issueId = issues[0].id;
 
@@ -2074,11 +2083,60 @@ test.describe('contributors and affiliations', () => {
         expect(await readerPages('fr_CA')).toEqual({roles: ['Author'], authorLine: 'Ada Author (Author)'});
         expect(await readerPages('en')).toEqual({roles: ['Author'], authorLine: 'Ada Author (Author)'});
 
+        // "Add Contributor" with French under "Forms" alone: on the second
+        // submission's "Contributors", in the Journal Manager's English
+        // session, a Person ("Claire"), an "Organization or group" ("Forms
+        // Org") and an "Anonymous" contributor (Email and Country left
+        // empty on a journal {OJS}) each save, the panel closing and the
+        // row showing its name with an "Author" badge; after a reload the
+        // list reads the submitting author first, then the three, each
+        // with its "Author" badge (Settings "A 'Forms' language not ticked
+        // under 'Metadata'"; Fields "Contributor Type"; Rules 3, 4, 6).
+        const page = await (await asUser(`${tag}mg`)).newPage();
+        let panel = await openContributors(page, tag, secondId);
+        await expect(panel.row('Ada Author')).toBeVisible({timeout: 30_000});
+        let dialog = await panel.openAdd();
+        await expect(panel.typeRadio(dialog, 'Person')).toBeChecked();
+        await panel.fillPerson(dialog, {given: 'Claire', email: 'claire@example.test', country: 'Canada'});
+        await panel.tickRole(dialog, 'Author');
+        await panel.savePanel(dialog);
+        await expect(panel.row('Claire')).toBeVisible({timeout: 30_000});
+        await expect(panel.badge('Claire', 'Author')).toBeVisible();
+
+        dialog = await panel.openAdd();
+        await panel.chooseType(dialog, 'Organization or group');
+        await expect(panel.organizationNameInput(dialog)).toBeVisible({timeout: 30_000});
+        await panel.organizationNameInput(dialog).fill('Forms Org');
+        await panel.fillPerson(dialog, {email: 'org@example.test', country: 'Canada'});
+        await panel.tickRole(dialog, 'Author');
+        await panel.savePanel(dialog);
+        await expect(panel.row('Forms Org')).toBeVisible({timeout: 30_000});
+        await expect(panel.badge('Forms Org', 'Author')).toBeVisible();
+
+        dialog = await panel.openAdd();
+        await panel.chooseType(dialog, 'Anonymous');
+        await expect(panel.control(dialog, 'email')).toBeVisible({timeout: 30_000});
+        await expect(panel.control(dialog, 'email')).toHaveValue('');
+        await expect(panel.control(dialog, 'country')).toHaveValue('');
+        await panel.tickRole(dialog, 'Author');
+        await panel.savePanel(dialog);
+        await expect(panel.row('Anonymous')).toBeVisible({timeout: 30_000});
+        await expect(panel.badge('Anonymous', 'Author')).toBeVisible();
+
+        panel = await openContributors(page, tag, secondId);
+        await expect(panel.rows()).toHaveCount(4, {timeout: 30_000});
+        const listed = ['Ada Author', 'Claire', 'Forms Org', 'Anonymous'];
+        for (const [i, name] of listed.entries()) {
+            await expect(panel.rows().nth(i)).toContainText(name);
+        }
+        for (const name of listed.slice(1)) {
+            await expect(panel.badge(name, 'Author')).toBeVisible();
+        }
+
         // "Edit Role": the "Role Name" box shows "Author" with "1/2
         // languages completed"; "French" shows "Role Name in French",
         // empty, with "1/2 languages completed" under it as well (Fields
         // "Role Name").
-        const page = await (await asUser(`${tag}mg`)).newPage();
         const roles = new ContributorRolesScreen(page, tag);
         await roles.goto();
         let edit = await roles.openEditRole('AUTHOR');
