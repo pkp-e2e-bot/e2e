@@ -1,0 +1,12 @@
+--- a/lib/pkp/api/v1/submissions/tasks/formRequests/EditTask.php
++++ b/lib/pkp/api/v1/submissions/tasks/formRequests/EditTask.php
+@@ -167,6 +167,9 @@
+                         return true;
+                     }
+ 
++                    // A reviewer with an anonymous review of the submission counts as anonymous, whatever their other reviews
++                    $nonBlindedReviewerIds = array_diff_key($nonBlindedReviewerIds, $blindedReviewerIds);
++
+                     // Don't disclose anonymous reviewer to other reviewers
+                     if (count($blindedReviewerIds) > 1 || !empty($nonBlindedReviewerIds)) {
+                         return $fail(__('submission.task.validation.error.reviewer.anonymous'));
