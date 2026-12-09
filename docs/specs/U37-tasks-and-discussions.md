@@ -668,9 +668,6 @@ one-line description under its heading (Rule 6). <sup>m</sup>
   neither email nor row; one who ticked "Do not send me an email for these
   types of notifications." gets the row alone. A disabled account gets
   neither (Rule 22). <sup>ag</sup>
-- **{OMP OPS} As shipped, a press and a preprint server fail on these
-  notices** ⚠ [A1](#a1); a test install adds the missing piece and
-  notifies as a journal does. <sup>ag</sup>
 - **The stage's notice box.** On Copyediting, and on a journal's
   Production, the first discussion or task saved on the stage moves the
   assigned editor's notice from "Assign a copyeditor using the Assign
@@ -837,7 +834,7 @@ and the tooling recipe are in the footnote. <sup>s</sup>
      From line names the Journal Manager and whose body is "Please confirm
      the permissions for figure 2." followed by the discussion footer and
      its unsubscribe link; the Section Editor's Tasks panel in the header
-     holds a "Discussion added." row (Side effects) [A1](#a1).
+     holds a "Discussion added." row (Side effects).
    - **The Section Editor's view**: Section Editor: open the submission at
      Production: the row shows no "More Actions" button and a greyed
      "Closed" box; press "Figure permissions": a side window titled
@@ -1483,7 +1480,6 @@ Left out of the scenarios above, by reason:
   - the Editor, the Production editor and the Site Administrator (Actors, "Manager-level"): the Journal Manager's offer, which the scenarios read as the Journal Manager
   - the Guest Editor {OJS} (Actors rows 1, 9; Rule 15c): the Section Editor's offer, which scenarios 1, 8 and 11 read
 - **Register carries it**:
-  - A1 (a press and a preprint server failing the notices as shipped; Side effects; scenario 1 marks it)
   - A3 (the writer's own copy of each message and its Tasks row; Side effects)
   - A6 and A7 (a task owner's refused edit, and the raw key a press and a preprint server show for it; Rule 15c; scenario 10 marks A6)
   - A13 (a closed task that cannot be reopened; Rule 17c; scenario 4 marks it)
@@ -1526,7 +1522,6 @@ an entry notes otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|-----------------------------|------|--------|--------|
-| [A1](#a1) | On a press or a preprint server, saving a discussion or a reply shows an error and nobody is notified | 🐞 | critical · crash: server | issues (claude), 2026-12-09 — re-verified |
 | [A2](#a2) | The "Add" and "Edit" windows for a task or discussion show "Open for What? Open to What? Beyond Content" under the title | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A3](#a3) | Whoever opens a discussion or replies gets their own message back by email and as a Tasks row | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A5](#a5) | Each template in the "Add" window says it fills "Participants", but choosing one never does | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1563,22 +1558,6 @@ an entry notes otherwise; the team settles them on spec review.
 
 ### All apps
 
-<a id="a1"></a>
-**A1 — On a press or a preprint server, saving a discussion or a reply shows an error and nobody is notified** · 🐞 · critical · crash: server.
-On the development branch only (no released version has it), "Save" on
-a press or a preprint server, on a new discussion or task, on a reply,
-or on an edit that adds a participant, shows an error window reading
-`Class "APP\notification\Notification" not found`. The item, the reply
-or the new participant is stored and shows once the page is reloaded,
-but no participant gets an entry in their Tasks list or an email.
-
-A discussion opened this way goes unread until someone happens to look.
-There is no way round on screen: the writer has to tell the participants
-by other means. Only discussions and tasks are hit: the other
-notifications of a press or a preprint server do not use the missing
-class.
-Since: 2026-02-10 · Basis: probe, 2026-12-09. <sup>[f-a1](#fn-a1)</sup>
-
 <a id="a2"></a>
 **A2 — The "Add" and "Edit" windows for a task or discussion show "Open for What? Open to What? Beyond Content" under the title** · 🐞 · low.
 Whoever adds a task or discussion on a submission, or edits one, sees
@@ -1600,10 +1579,8 @@ The writer expects only the other participants to be told, as they were
 before tasks and discussions were reworked (`pkp/pkp-lib#12322`). Every
 message still reaches the people it is for. But each message a person
 writes adds one email to their inbox and one row to their Tasks list,
-which they have to clear by hand. Journal users meet it today. Press and
-preprint server users do not yet: there, saving a discussion or reply
-fails before anyone is told (`pkp/pkp-lib#13072`). Once that is fixed,
-they will meet it too.
+which they have to clear by hand. Journal, press and preprint server users
+all meet it.
 Since: 2026-02-10 · Basis: probe, 2026-10-02. <sup>[f-a3](#fn-a3)</sup>
 
 <a id="a5"></a>
@@ -2042,6 +2019,9 @@ Basis: probe. <sup>[f-ops2](#fn-ops2)</sup>
 
 ### Retired
 
+<a id="a1"></a>
+**A1 — On a press or a preprint server, saving a discussion or a reply shows an error and nobody is notified** · ✅ · retired. Fixed upstream (pkp/pkp-lib#13072).
+
 <a id="a11"></a>
 **A11 — "Cancel" loses typed text silently** · ✅ · retired. Overturned: not a bug.
 
@@ -2162,7 +2142,7 @@ Basis: probe. <sup>[f-ops2](#fn-ops2)</sup>
 **af** — `TaskTemplateManagerCellAutoAdd.vue` confirm `taskTemplates.confirmAutoAdd` "Confirm Automatic Addition" with `taskTemplates.confirmAutoAddEnable` / `…Disable` (`{$stage}` = the group's name); `templateUpdateAutoAdd()` PUTs `include` and notifies `common.changesSaved`. `Repository::autoCreateFromTemplates($submission, $stageId)` runs from `Submission\Repository::submit()` (the submission's stage) and from `DecisionType` on every stage change; `Template::scopeIsNotAlreadyCreated()` skips a template that already has an item on the submission (pkp/pkp-lib#13214, `b48c22ca06`); the due date is `now()->add(dueInterval)`. Verified at the database 2026-09-11 on all three apps (the upstream sync's #13214 read): one item per switched-on template at submit, none added on re-entering a stage, a deleted template leaving its items; the screens were not driven. Live-probed 2026-09-23 (Rule 26; Settings bullets 2 and 4; all three apps): the questions with the group's name, "No" saving nothing and "Yes" saving with the notice, the list's and the window's boxes one switch; one item per switched-on template at submit and at an on-screen stage change ("Send To Production", "Move To Copyediting"; on a preprint server "Unpost" back to Production), none from a template switched off, due today plus two weeks or three months, ownerless, without participants; none again on returning to the stage, one again after the item was deleted; the first message's recipient and sender placeholders unfilled (A31); no email and no Tasks row for the item.
 
 <a id="fn-ag"></a>
-**ag** — `EditorialTaskController::notifyParticipants()`: for each participant (`addTask()`: the task's participants plus the current user; `addNote()`: every participant; `editTask()`: the added ones only), skip when `NOTIFICATION_TYPE_NEW_QUERY` is in the blocked-notification settings; create a `NOTIFICATION_LEVEL_TASK` notification; skip the email when it is in the blocked-email settings; else send `TemplateVariables` with `sender` = current user, subject = title, body = the note, the note's files attached, `allowUnsubscribe()` (the `Discussion` trait's footer `emails.footer.unsubscribe.discussion`), and log `SubmissionEmailLogEventType::DISCUSSION_NOTIFY`. Live 2026-09-04 on OJS, OMP and OPS (Notifications center's claim check, with the A1 overlay on OMP and OPS): subject the name, From the writer, the footer, the Manager's own copy, the email stopped and the task kept by "Do not send me an email…", a reply reaching the others as a task and an email. The Tasks row wording and U05's A1: *Notifications center*. Live-probed 2026-09-23 (Side effects; all three apps): the subject, From, body, footer and attachments; each mail to its recipient alone; the writer's own copy and Tasks row (A3); an edit mailing only the newly ticked person; starting, closing, reopening and deleting mailing nobody and raising no row; each row reading "{opener's full name} started a discussion: {item name}: …", a reply's too; "Enable these types of notifications." unticked stopping mail and row, "Do not send me an email…" ticked stopping the mail alone, a disabled participant getting neither; both boxes at their defaults on a new account.
+**ag** — `EditorialTaskController::notifyParticipants()`: for each participant (`addTask()`: the task's participants plus the current user; `addNote()`: every participant; `editTask()`: the added ones only), skip when `NOTIFICATION_TYPE_NEW_QUERY` is in the blocked-notification settings; create a `NOTIFICATION_LEVEL_TASK` notification; skip the email when it is in the blocked-email settings; else send `TemplateVariables` with `sender` = current user, subject = title, body = the note, the note's files attached, `allowUnsubscribe()` (the `Discussion` trait's footer `emails.footer.unsubscribe.discussion`), and log `SubmissionEmailLogEventType::DISCUSSION_NOTIFY`. Live 2026-09-04 on OJS, OMP and OPS (Notifications center's claim check, with the test installs' stand-in `APP\notification\Notification` on OMP and OPS, before `pkp/pkp-lib#13072`): subject the name, From the writer, the footer, the Manager's own copy, the email stopped and the task kept by "Do not send me an email…", a reply reaching the others as a task and an email. The Tasks row wording and U05's A1: *Notifications center*. Live-probed 2026-09-23 (Side effects; all three apps): the subject, From, body, footer and attachments; each mail to its recipient alone; the writer's own copy and Tasks row (A3); an edit mailing only the newly ticked person; starting, closing, reopening and deleting mailing nobody and raising no row; each row reading "{opener's full name} started a discussion: {item name}: …", a reply's too; "Enable these types of notifications." unticked stopping mail and row, "Do not send me an email…" ticked stopping the mail alone, a disabled participant getting neither; both boxes at their defaults on a new account.
 
 <a id="fn-ah"></a>
 **ah** — `notifyParticipants()` on `WORKFLOW_STAGE_ID_EDITING` or `_PRODUCTION` calls `updateNotification()` for `NOTIFICATION_TYPE_ASSIGN_COPYEDITOR`, `AWAITING_COPYEDITS`, `ASSIGN_PRODUCTIONUSER`, `AWAITING_REPRESENTATIONS` (`PKPEditingProductionStatusNotificationManager`), whatever the participants; the same move through a Participants message was live 2026-09-22 (*Stage participants*, Side effects). The workflow page reads the notice when it loads, so the box changes on the next opening. Live-probed 2026-09-23 (Side effects; all three apps): on Copyediting (OJS, OMP) "Assign a copyeditor…" still shown after the save on the same page and "Awaiting Copyedits." on the next opening, also for a discussion between the Section Editor and the Author only; a journal's Production moving to "Awaiting Galleys." the same way, with the Layout Editor or without; a press's Production box "Awaiting approval." throughout; no box on a preprint server.
@@ -2244,9 +2224,6 @@ Basis: probe. <sup>[f-ops2](#fn-ops2)</sup>
 
 <a id="fn-td23"></a>
 **td23** — Live-probed 2026-10-05 (Rule 13d; A36; all three apps, two runs, two browsers at once on a scratch journal): a discussion written by the Section Editor (Moderator) with the Journal Manager and a second Section Editor, the Journal Manager's window open while the Section Editor unticked them in "Edit" and saved; the Journal Manager's "Add New Message" › "Save" answered 422 and showed "Error" "An unexpected error has occurred. Please reload the page and try again." with "OK", and after a reload the window read "To add a new message, please assign yourself as a participant."; the Section Editor's reply after the Journal Manager unticked them from a discussion the Journal Manager wrote: 401 "You do not have permission to modify this discussion." (`user.authorization.submissionQuery.edit`), and after a reload no row for it.
-
-<a id="fn-a1"></a>
-**f-a1** — Live-probed 2026-09-04 on OMP and OPS (Notifications center's probes): "Add" › "Save" and a reply each showing the dialog; the row stored, no Tasks row, no email. Cause: `EditorialTaskController` imports `APP\notification\Notification` (pkp/pkp-lib#12322, `139bde1e657`, 2026-02-10), a class only OJS ships (`ojs/classes/notification/Notification.php`); OMP (`7f9455d5a`) and OPS (`15f0b6e0bd`) still track none. The class is resolved only where `notifyParticipants()` touches a constant: every add and reply, and an edit on Copyediting or Production (the notice update). The test installs mount an empty subclass for both apps so the other features can run, which is why a drive on them does not show the error: the as-shipped error cannot be seen on these test installs. Re-read 2026-09-23: the OMP (`7f9455d5a`) and OPS (`15f0b6e0bd`) checkouts still track no `classes/notification/Notification.php` (the file there is the mounted subclass, excluded from git), and lib/pkp's `EditorialTaskController.php` still imports `APP\notification\Notification`; with the subclass, every save and reply on OMP and OPS stored the item and sent the emails and rows. Issue report: [pkp-e2e#1154](https://github.com/pkp/e2e/issues/1154) ([docs/issues/2026-09-04-omp-ops-discussion-save-missing-notification-class.md](../issues/2026-09-04-omp-ops-discussion-save-missing-notification-class.md)).
 
 <a id="fn-a2"></a>
 **f-a2** — `DiscussionManagerFormModal.vue` `#description` = `discussion.form.description` "Open for What? Open to What? Beyond Content" (lib/pkp `locale/en/submission.po`), for add and edit alike. Live-probed 2026-09-04 (Reviewer's review probes, the reviewer's "Add" window). Live-probed 2026-09-23 on all three apps: the line in every "Add" window (Journal Manager, Site Administrator, Editor, Section Editor, Copyeditor, Author, a Reviewer under each review type) and every "Edit" window driven.

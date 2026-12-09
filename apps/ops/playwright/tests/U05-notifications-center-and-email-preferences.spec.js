@@ -44,10 +44,8 @@
  * scenario ends (S6's sign-out in another tab) or that a signed-out page
  * leads to (S5's "user profile") happens in the test's own fresh browser
  * context through the real Login form, never through the shared .auth
- * cache. S5 and S6 save a discussion from the workflow page, which on a
- * preprint server works only with the campaign's overlay class mounted
- * (docs/tracking/app-changes.md row 12; `npm run mount`, CI mounts it too);
- * leaving the workflow page afterwards raises the browser's leave-page
+ * cache. S5 and S6 save a discussion from the workflow page; leaving the
+ * workflow page afterwards raises the browser's leave-page
  * prompt, so both tests answer it. S7's admin reads (the site-level
  * window's rows, the site home's "Dashboard" number) are re-read together
  * when a parallel worker's seed lands between two reads, because `admin`

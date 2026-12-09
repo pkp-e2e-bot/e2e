@@ -17,9 +17,6 @@
  * Deliberately NOT covered (register IDs from the spec's Findings register;
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap; the
  * spec's Coverage section is the record of everything else left out):
- * - A1 🐞: the install mounts the app-changes row 12 overlay (bin/mount.js),
- *   so a preprint server saves and notifies as a journal does; nothing
- *   reads the as-shipped crash.
  * - A2 🐞: no test reads the line under the "Add" window's title.
  * - A3 🐞: mail reads pick the message by its text; nothing counts the
  *   writer's own copy, and S5's no-mail control reads only mails that do

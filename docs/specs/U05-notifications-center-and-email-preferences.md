@@ -1006,9 +1006,7 @@ message}"), so it cannot be told from the opening without opening it.
 The email does carry the reply.
 On 3.5 a reply raises its own "… replied to …" row and obeys both
 "Discussion activity." boxes. Both halves of the fault came with one
-change (`pkp/pkp-lib#12323`), so one fix restores both. A press or a
-preprint server cannot save a discussion at all today
-(`pkp/pkp-lib#13072`), so it shows this only once that is fixed.
+change (`pkp/pkp-lib#12323`), so one fix restores both.
 Basis: probe, 2026-10-04. <sup>[f-a1](#fn-a1)</sup>
 
 <a id="a2"></a>
@@ -1957,8 +1955,8 @@ browser's leave-page prompt. The link is
 `{context}/notification/unsubscribe?validate=…&id=…`. On OMP and OPS at
 the 2026-09-02 pkp tips the save fails with `Class
 "APP\notification\Notification" not found` until the campaign's overlay
-class is mounted (`docs/tracking/app-changes.md` row 12; the fleets run
-with it). Driven 2026-09-04 on all three apps up to and including the
+class is mounted (`docs/tracking/app-changes.md` row 12, until
+`pkp/pkp-lib#13072`). Driven 2026-09-04 on all three apps up to and including the
 second discussion, with the Manager's own copy as the control. The email's From name is the Manager's (`From.Name` asserted by the three suites; the address was not recorded). The three broken links are Rule 8a's, built from the emailed address (`validate` cut, `id` cut, `id=999999999`), each answering the bare "404 Not Found" page signed in or out (note f). The text read is Mailpit's "Text" tab, its rendering of the HTML-only email (note s0). "No email confirms it": `count()` on the Author's address stays at 1 after the press. The "user profile" link on the form page is `{context}/user/profile`; signed out it led to Login and then to "Identity" (note f). The toast over the "Notify" side panel is Rule 9a's warning, the panel and its wording *Stage participants*' (its scenario 6); only the hover, the toast's going and the open panel are this scenario's, read as scenario 3's toast is (note g).
 
 <a id="fn-s6"></a>

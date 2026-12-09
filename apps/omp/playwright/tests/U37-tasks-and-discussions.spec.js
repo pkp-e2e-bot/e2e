@@ -11,7 +11,7 @@
  *
  * Deliberately NOT covered (register IDs; a 🐞 is never asserted as the
  * contract, a ❓ is parked, not a gap; the spec's Coverage section is the
- * record of everything else left out): A1 🐞, A2 🐞, A3 🐞, A5 🐞, A6 🐞,
+ * record of everything else left out): A2 🐞, A3 🐞, A5 🐞, A6 🐞,
  * A7 🐞, A10 🐞, A15 🐞, A16 🐞, A17 🐞, A21 🐞, A25 🐞, A26 🐞, A28 🐞,
  * A29 🐞, A31 🐞, A32 🐞, A33 🐞, A34 🐞, A36 🐞, OMP1 🐞, A12 ❓, A13 ❓,
  * A14 ❓, A18 ❓, A19 ❓, A20 ❓, A23 ❓, A27 ❓, A30 ❓, A35 ❓; OPS1 and
