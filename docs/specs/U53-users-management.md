@@ -215,6 +215,11 @@ The Site Administrator's "Add User" (step 1) and "Edit User" windows
    journal; on a press or preprint server it ends in an "Error" dialog and
    emails nobody ⚠ [A14](#a14). That page belongs to
    [User invitations](U06-user-invitations.md) (its Rule 13). <sup>e</sup>
+8a. **The roles page's address.** The address "Edit" opens is
+   `{journal}/management/settings/user/{user id}`, ending in the number
+   of the user's account. Typed with a number no account has, it shows a
+   page reading only "404 Not Found". Typed with no number, or with an
+   end that is not a number, it shows a blank page ⚠ [A23](#a23). <sup>e</sup>
 
 **Email**
 
@@ -869,6 +874,8 @@ Left out of the scenarios above, by reason:
     `docs/issues/U53-A4-user-search-example-journal-role.md`): on a press
     and a preprint server, searching the users box's own example lists at
     least one user [report 2026-10-02]
+  - a manager types the roles page's address with a number no account
+    has: a page reading only "404 Not Found" (Rule 8a) [incidental 2026-12-09]
 - **Nothing new to test**:
   - a "Username" outside the characters the Fields section allows, on
     "Add User", whose refusal the Fields section does not quote (Fields
@@ -921,6 +928,8 @@ Left out of the scenarios above, by reason:
     the roles page can end; Rule 3a)
   - A21 ("Merge user" on a second Site Administrator's row, the "Confirm"
     dialog left spinning; Actors paragraph)
+  - A23 (the roles page's address typed with no number or an end that is
+    not a number, a blank page; Rule 8a)
 - **No seed**:
   - a Site Administrator whose only role in the journal is Reader,
     opening the list by its address (Actors row 1; ending the
@@ -975,6 +984,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A19](#a19) | "Remove User" keeps a role that starts on a later date, and removing the user again fails | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [A21](#a21) | Site Administrator's "Merge user" on another Site Administrator hangs on "Confirm" with no message | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A22](#a22) | Tab in an open "…" menu does nothing: the menu stays open and the focus stays on its first action | 🐞 | low | — |
+| [A23](#a23) | The roles page's address typed without the user's number, or with an end that is not a number, shows a blank page | 🐞 | minor · crash: server | — |
 | [OPS1](#ops1) | On a French preprint server the "Roles" column prints raw codes for two roles | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [A3](#a3) | A user removed from the journal stays in the list with no role | ❓ | minor | — |
 | [A8](#a8) | "Remove User" tells the user nothing, where "Remove Role" emails them | ❓ | minor | — |
@@ -1252,6 +1262,19 @@ was walked.
 Since: 2026-10-27 (pkp/ui-library#1006, for pkp/pkp-lib#12647) · Basis: probe, 2026-10-27. <sup>f-a22</sup>
 Report: refresh owed — filed 2026-12-04 as pkp-e2e#1171 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
 
+<a id="a23"></a>
+**A23 — The roles page's address typed without the user's number shows a blank page** · 🐞 · minor · crash: server.
+A manager who types the address of a user's roles page,
+`{journal}/management/settings/user/{user id}` (the page a row's "Edit"
+opens), with nothing after `user`, with or without the closing slash,
+gets a blank page: the app fails on the server. An end that is not a
+number, such as `…/settings/user/abc`, gives the same blank page. A
+number no account has shows a page reading only "404 Not Found", which
+the manager expects in both cases. Only an address typed or pasted by
+hand reaches the blank page: "Edit" always opens the address with the
+number.
+Basis: probe, 2026-12-09. <sup>f-a23</sup>
+
 ### OPS
 
 <a id="ops1"></a>
@@ -1414,6 +1437,14 @@ receiving "You have been removed from a role"; a masthead change asked
 masthead visibility has been updated" (OMP and OPS: note f-a14); "Add
 Another Role" › "Save And Continue" › "Invite user to the role" showed
 "Invitation Sent", and the user received "You are invited to new roles".
+Re-walked 2026-12-09 (Rules 8, 8a), all three apps on `main` (lib/pkp
+`ec9b4fe8c2`), two runs each, as a scratch journal's manager on an
+Author and Reader's row: Rule 8 as above, the masthead change and
+"Remove Role" both still shown after a reload. Typed as `manager.maya`
+on publicknowledge and as the scratch manager,
+`…/management/settings/user/999999` answered 404 with a page reading
+"404 Not Found" (`createHandle()` throws `NotFoundHttpException` for an
+id no account has); the address with no id or with `abc` is note f-a23.
 
 <a id="fn-f"></a>
 **f** — Menu `email.email` "Email" →
@@ -2294,6 +2325,29 @@ both. Found by the PR review and merged with it; the team's follow-up is
 pkp/pkp-lib#13634 (open): upgrade reka-ui to 2.10.1 or later. Open
 regression row in ci-triage.
 Issue report: [pkp-e2e#1171](https://github.com/pkp/e2e/issues/1171) ([docs/issues/2026-10-27-pkp-lib-12647.md](../issues/2026-10-27-pkp-lib-12647.md)).
+
+<a id="fn-f-a23"></a>
+**f-a23** — Live-probed 2026-12-09 (Rule 8a), OJS, OMP and OPS on
+`main` (lib/pkp `ec9b4fe8c2`), two runs each, as `manager.maya` on
+publicknowledge and as a scratch journal's manager. `…/en/management/settings/user`
+and `…/en/management/settings/user/` answered 500 with an empty title
+and body, the server log reading `PHP Warning: Undefined array key 0`
+in `ManagementHandler.php`, then
+`Call to undefined method PKP\core\Dispatcher::handle404()`:
+`ManagementHandler::editUser()` reads `$args[0]` unchecked and answers
+an empty id with `Dispatcher::handle404()`, a method pkp-lib
+9570593771 (pkp-lib#10027, 2025-01-03) removed three months before the
+call came in with "refactor invitation page handler" (`9dca48099b`,
+`8b428c8dee`, 2025-04-11), so the check has never worked on `main`.
+`…/en/management/settings/user/abc` answered 500, the log reading
+`PKP\user\Repository::get(): Argument #1 ($id) must be of type int, string given`
+(a `TypeError`): `UserRoleAssignmentInviteUIController::createHandle()`
+passes the address's text to `Repo::user()->get()` as it stands. The
+same 500s in both runs on every app, for both managers. The pkp-lib
+triage's address `…/management/editUser` is no operation of any app's
+`pages/management/index.php` and answers a plain 404. Read in the code,
+not walked: `stable-3_5_0`'s `ManagementHandler::editUser()` makes the
+same call, and its `Dispatcher` has no `handle404()`.
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — Seen 2026-09-04 (user-profile claim check K2), OPS French
