@@ -19,7 +19,9 @@
  * - A11 🐞: S1's keywords are read in either order.
  * - OJS6 🐞: the PDF reader's arrow is named on an article in no issue only.
  * - OJS11 ❓: S6's primary IEEE citation is read as containing the chosen one.
- * - A1, A4, A7, A9, A10, A12, A13, A14, OJS2–OJS5, OJS7–OJS10,
+ * - OJS16 🐞: S1 types the old supplementary-file address on an article
+ *   whose one galley has a file.
+ * - A1, A4, A7, A9, A10, A12, A13, A14, A18, A19, OJS2–OJS5, OJS7–OJS10,
  *   OJS12–OJS15: not on these scenarios' paths. OPS1–OPS9: the OPS tree.
  *
  * Seeding: scenario endpoints only; publicknowledge and the seeded roster
@@ -291,6 +293,19 @@ test.describe('article landing page and reading', () => {
         await landing.sideValue('Categories').getByRole('link', {name: 'Engineering', exact: true}).click();
         await expect(page).toHaveURL(/\/catalog\/category\/[\w./-]+$/);
         await expect(page.getByRole('heading', {level: 1})).toHaveText('Engineering');
+
+        // The old supplementary-file address {OJS}: the "PDF" link, a galley
+        // with no URL Path, ends in its number (Rule 10b); typed after the
+        // article's number that number answers "404 Not Found", and so
+        // does the address with nothing after the article's number, whose
+        // one galley has a file (Rule 13d; the remote-galley case is OJS16).
+        await landing.goto(tidal.submissionId);
+        const article = landing.url(tidal.submissionId);
+        const pdfHref = await landing.galleyLink('PDF').getAttribute('href');
+        const pdfNumber = (pdfHref || '').match(addressPattern(article, '/(\\d+)'));
+        expect(pdfNumber, `the PDF link ${pdfHref} is ${article}/{number}`).not.toBeNull();
+        await expectNotFoundPage(page, landing.suppFileUrl(tidal.submissionId, pdfNumber[1]));
+        await expectNotFoundPage(page, landing.suppFileUrl(tidal.submissionId));
 
         // An article with little in it: the breadcrumb without an issue,
         // the title, the contributor and no other heading than "Abstract",

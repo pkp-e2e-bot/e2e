@@ -41,8 +41,9 @@
  * - OPS7 🐞, OPS8 🐞: S8 reads the French keyword's value, never its label,
  *   and never opens the French PDF reader.
  * - OPS9 🐞: summaries are opened by their title (S3, and S10's file).
- * - U46 A7 🐞 (seeded galleys share one position): S2 reads the main list's
- *   links as a set, never in an order.
+ * - U46 A7 🐞: no galley is edited before a page is read; S2 and S8 read
+ *   the main list's links as a set, as Rule 10 has it while no order is
+ *   saved.
  * - A4, A13, A14, OJS1–OJS13: not on a preprint server's paths here (no file-less
  *   galley is seeded; the OJS entries are the journal's).
  *
@@ -195,6 +196,14 @@ function chartToggle(landing) {
     return landing.downloadsChart().locator('button.usageStatsToggle');
 }
 
+/**
+ * The main galley links' texts as a set (sorted): Rule 10 gives a galley
+ * no place of its own until an order is saved on the "Galleys" page.
+ */
+async function linkSet(landing) {
+    return (await landing.galleyLinks().allTextContents()).map(flat).sort();
+}
+
 /** An element's words, spaces collapsed. */
 async function textOf(locator) {
     return flat(await locator.innerText());
@@ -339,7 +348,7 @@ test.describe('article landing page and reading', () => {
         // "Downloads" and "Additional Files"; "PDF" ends in "/pdf", "HTML"
         // in "/" and a number (Rules 10, 10b).
         await landing.goto(id);
-        await expect.poll(async () => (await landing.galleyLinks().allTextContents()).map(flat).sort()).toEqual(['HTML', 'PDF', 'Remote']);
+        await expect.poll(() => linkSet(landing)).toEqual(['HTML', 'PDF', 'Remote']);
         await expect(landing.additionalFileLinks()).toHaveText(['Data']);
         await expect(landing.galleyListHeading()).toHaveText(TEXT.downloadsHeading);
         await expect(landing.additionalFilesHeading()).toHaveText(TEXT.additionalFilesHeading);
@@ -1040,26 +1049,28 @@ test.describe('article landing page and reading', () => {
         const french = landingOf(page, tag, 'fr_CA');
 
         // The English page: "Tidal Patterns", "Keywords: tide", "PDF" and
-        // "HTML (French (Canada))" (Rules 10a, 21).
+        // "HTML (French (Canada))" in either order, since no order was
+        // saved on the "Galleys" page (Rules 10, 10a, 21).
         await english.goto(id);
         await expect(english.title()).toHaveText('Tidal Patterns');
         await expect(english.keywords()).toHaveText('Keywords: tide');
         await expect(english.mainSection('Abstract')).toContainText('How tides move.');
-        await expect(english.galleyLinks()).toHaveText(['PDF', 'HTML (French (Canada))']);
+        await expect.poll(() => linkSet(english)).toEqual(['HTML (French (Canada))', 'PDF']);
 
         // The French page: "Motifs des marées", the French abstract under
         // "Résumé", the French keyword (its label is OPS7), "PDF (anglais)"
-        // and "HTML" (Rules 10a, 21).
+        // and "HTML" in either order (Rules 10, 10a, 21).
         await french.goto(id);
         await expect(french.title()).toHaveText('Motifs des marées');
         await expect(french.mainSection('Résumé')).toContainText('Comment bougent les marées.');
         await expect(french.mainSection('Résumé')).not.toContainText('How tides move.');
         await expect(french.keywords().locator('.value')).toHaveText('marée');
-        await expect(french.galleyLinks()).toHaveText(['PDF (anglais)', 'HTML']);
+        await expect.poll(() => linkSet(french)).toEqual(['HTML', 'PDF (anglais)']);
 
-        // Control: the English address again (Rule 21).
+        // Control: the English address again, the two links in either
+        // order once more (Rule 21).
         await english.goto(id);
         await expect(english.title()).toHaveText('Tidal Patterns');
-        await expect(english.galleyLinks()).toHaveText(['PDF', 'HTML (French (Canada))']);
+        await expect.poll(() => linkSet(english)).toEqual(['HTML (French (Canada))', 'PDF']);
     });
 });

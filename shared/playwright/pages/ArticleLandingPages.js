@@ -239,6 +239,21 @@ exports.ArticleLandingPage = class ArticleLandingPage extends BasePage {
         return new RegExp(`${escapeRe(this.url(id, options))}$`);
     }
 
+    /**
+     * The old supplementary-file address {OJS} (spec Rule 13d), relative to
+     * the server: `/index.php/{context}[/{locale}]/{op}/downloadSuppFile/{id}`,
+     * plus `/{file}` when given. No screen links it; a reader types it.
+     *
+     * @param {number|string} id the item's number
+     * @param {number|string} [file] the number typed after the item's
+     */
+    suppFileUrl(id, file) {
+        const lang = this.locale;
+        let url = `/index.php/${this.contextPath}${lang ? `/${lang}` : ''}/${this.op}/downloadSuppFile/${id}`;
+        if (file !== undefined) url += `/${file}`;
+        return url;
+    }
+
     /** Open the item's page and wait for its heading; returns the response. */
     async goto(id, options = {}) {
         const response = await this.page.goto(this.url(id, options));
