@@ -1,0 +1,176 @@
+--- a/plugins/generic/datacite/DataciteExportPlugin.php
++++ b/plugins/generic/datacite/DataciteExportPlugin.php
+@@ -31,6 +31,7 @@
+ use PKP\galley\Galley;
+ use PKP\plugins\Plugin;
+ use PKP\submission\Representation;
++use PharData;
+ 
+ // DataCite API
+ define('DATACITE_API_RESPONSE_OK', 201);
+@@ -198,57 +199,52 @@
+      *
+      * @throws Exception
+      */
+-    public function exportAsDownload(Context $context, array $objects, ?bool $noValidation = null, ?array &$outputErrors = null): ?int
++    public function exportAsDownload(Context $context, array $objects, ?bool $noValidation = null, ?array &$outputErrors = null): int
+     {
+         $fileManager = new TemporaryFileManager();
+ 
+         // Export
+-        $result = $this->_checkForTar();
+-        if ($result === true) {
+-            $exportedFiles = [];
+-            foreach ($objects as $object) {
+-                $filter = $this->_getFilterFromObject($object);
+-                // Get the XML
+-                $exportXml = $this->exportXML($object, $filter, $context, $noValidation, $outputErrors);
+-                // Write the XML to a file.
+-                // export file name example: datacite-20160723-160036-articles-1-1.xml
+-                $objectFileNamePart = $this->_getObjectFileNamePart($object);
+-                $exportFileName = $this->getExportFileName(
+-                    $this->getExportPath(),
+-                    $objectFileNamePart,
+-                    $context,
+-                    '.xml'
+-                );
+-                $fileManager->writeFile($exportFileName, $exportXml);
+-                $exportedFiles[] = $exportFileName;
+-            }
+-            // If we have more than one export file we package the files
+-            // up as a single tar before going on.
+-            if (empty($exportedFiles)) {
+-                throw new Exception('DataCite export: no objects were exported.');
+-            }
+-            if (count($exportedFiles) > 1) {
+-                // tar file name: e.g. datacite-20160723-160036-articles-1.tar.gz
+-                $finalExportFileName = $this->getExportFileName(
+-                    $this->getExportPath(),
+-                    $objectFileNamePart,
+-                    $context,
+-                    '.tar.gz'
+-                );
+-                $this->_tarFiles($this->getExportPath(), $finalExportFileName, $exportedFiles);
+-                // remove files
+-                foreach ($exportedFiles as $exportedFile) {
+-                    $fileManager->deleteByPath($exportedFile);
+-                }
+-            } else {
+-                $finalExportFileName = array_shift($exportedFiles);
++        $exportedFiles = [];
++        foreach ($objects as $object) {
++            $filter = $this->_getFilterFromObject($object);
++            // Get the XML
++            $exportXml = $this->exportXML($object, $filter, $context, $noValidation, $outputErrors);
++            // Write the XML to a file.
++            // export file name example: datacite-20160723-160036-articles-1-1.xml
++            $objectFileNamePart = $this->_getObjectFileNamePart($object);
++            $exportFileName = $this->getExportFileName(
++                $this->getExportPath(),
++                $objectFileNamePart,
++                $context,
++                '.xml'
++            );
++            $fileManager->writeFile($exportFileName, $exportXml);
++            $exportedFiles[] = $exportFileName;
++        }
++        // If we have more than one export file we package the files
++        // up as a single tar before going on.
++        if (empty($exportedFiles)) {
++            throw new Exception('DataCite export: no objects were exported.');
++        }
++        if (count($exportedFiles) > 1) {
++            // tar file name: e.g. datacite-20160723-160036-articles-1.tar.gz
++            $finalExportFileName = $this->getExportFileName(
++                $this->getExportPath(),
++                $objectFileNamePart,
++                $context,
++                '.tar.gz'
++            );
++            $this->_tarFiles($this->getExportPath(), $finalExportFileName, $exportedFiles);
++            // remove files
++            foreach ($exportedFiles as $exportedFile) {
++                $fileManager->deleteByPath($exportedFile);
+             }
+-            $user = Application::get()->getRequest()->getUser();
+-
+-            return $fileManager->createTempFileFromExisting($finalExportFileName, $user->getId());
++        } else {
++            $finalExportFileName = array_shift($exportedFiles);
+         }
++        $user = Application::get()->getRequest()->getUser();
+ 
+-        return null;
++        return $fileManager->createTempFileFromExisting($finalExportFileName, $user->getId());
+     }
+ 
+     /**
+@@ -362,25 +358,6 @@
+ 
+ 
+     /**
+-     * Test whether the tar binary is available.
+-     *
+-     * @return bool|array Boolean true if available otherwise
+-     *  an array with an error message.
+-     */
+-    public function _checkForTar()
+-    {
+-        $tarBinary = Config::getVar('cli', 'tar');
+-        if (empty($tarBinary) || !is_executable($tarBinary)) {
+-            $result = [
+-                ['manager.plugins.tarCommandNotFound']
+-            ];
+-        } else {
+-            $result = true;
+-        }
+-        return $result;
+-    }
+-
+-    /**
+      * Create a tar archive.
+      *
+      * @param string $targetPath
+@@ -389,22 +366,33 @@
+      */
+     public function _tarFiles($targetPath, $targetFile, $sourceFiles)
+     {
+-        // GZip compressed result file.
+-        $tarCommand = Config::getVar('cli', 'tar') . ' -czf ' . escapeshellarg($targetFile);
+-        // Do not reveal our internal export path by exporting only relative filenames.
+-        $tarCommand .= ' -C ' . escapeshellarg($targetPath);
+-        // Do not reveal our webserver user by forcing root as owner.
+-        $tarCommand .= ' --owner 0 --group 0 --';
++        // Build the archive with PHP's own PharData, so that no tar binary
++        // needs to be configured. Only the bare file names go in, so the
++        // internal export path is not revealed; PharData writes owner 0/0.
++        $tarFile = preg_replace('/\.gz$/', '', $targetFile);
++        $files = [];
+         // Add each file individually so that other files in the directory
+         // will not be included.
+         foreach ($sourceFiles as $sourceFile) {
+             if (dirname($sourceFile) . '/' !== $targetPath) {
+                 continue;
+             }
+-            $tarCommand .= ' ' . escapeshellarg(basename($sourceFile));
++            $files[basename($sourceFile)] = $sourceFile;
++        }
++        // Replace an archive of the same name (two exports in one second), as
++        // the tar program did; PharData would add to the .tar and refuse to
++        // overwrite the .tar.gz.
++        foreach ([$tarFile, $targetFile] as $staleFile) {
++            if (file_exists($staleFile)) {
++                unlink($staleFile);
++            }
+         }
+-        // Execute the command.
+-        exec($tarCommand);
++        $archive = new PharData($tarFile);
++        $archive->buildFromIterator(new \ArrayIterator($files));
++        // GZip compressed result file, written beside the .tar as $targetFile.
++        $archive->compress(\Phar::GZ);
++        unset($archive);
++        unlink($tarFile);
+     }
+ 
+     /**
