@@ -7,7 +7,7 @@
 // folder stays self-contained.
 const {idle} = require('../../../probe');
 
-const T = 30_000;
+const T = 60_000; // generous: the walks also ran on a loaded workstation
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const flat = (s, n = 600) => (s == null ? s : String(s).replace(/\s+/g, ' ').trim().slice(0, n));
 const rel = (u) => (u ? String(u).replace(/^https?:\/\/[^/]+/, '') : u);
@@ -373,8 +373,73 @@ async function openReviewRound(page, app, id, round = 1) {
     return {menu, roundEntry: true, url: rel(page.url())};
 }
 
+// ---- the dev-team#374 case (vendor.js) ----------------------------------------------------------
+
+/**
+ * Per app: the dataset's section (series) editor who is not assigned to the walk's submission, and
+ * the stock editor-level role she holds in the context. vendor.js gives her an assistant-level role
+ * with every stage, as pkp/dev-team#374's journal did, and assigns her in it.
+ */
+const VENDOR = {
+    username: 'minoue', name: 'Minoti Inoue',
+    role: 'u27dt374 Vendor', abbrev: 'U27V',
+    editorRole: {ojs: 'Section editor', omp: 'Series editor'},
+};
+
+/**
+ * Settings > Users & Roles > "Roles" > "Create New Role": "Permission level" `level`, the name and
+ * abbreviation, every "Stage Assignment" box ticked, "OK". Copied in spirit from
+ * own-role-ok-removes-settings-access/lib.js `createRole` (this folder stays self-contained).
+ * Returns the save's status, the stages offered and ticked.
+ */
+async function createRoleAllStages(page, app, {name, abbrev, level = 'Assistant'}) {
+    const {RolesTab} = require('../../../pages/RolesConfigurationPages.js');
+    const tab = new RolesTab(page, app.contextPath, {stages: []});
+    await tab.goto();
+    const win = await tab.openCreate();
+    await win.chooseLevel(level);
+    await win.nameBox().fill(name);
+    await win.abbrevBox().fill(abbrev);
+    const stages = await win.stageLabels().catch(() => []);
+    const boxes = win.stageBoxes();
+    for (let i = 0; i < (await boxes.count()); i++) {
+        if (!(await boxes.nth(i).isChecked())) await boxes.nth(i).check();
+    }
+    const ticked = await boxes.evaluateAll((els) => els.map((e) => e.checked));
+    const response = await win.save();
+    return {status: response.status(), level, stagesOffered: stages, ticked};
+}
+
+/**
+ * Listens to the browser's own API answers and keeps, for submission `id`, what the last one said
+ * of the signed-in user: each stage's `currentUserAssignedRoles` and the review assignments'
+ * statuses. Sends nothing.
+ */
+function watchUserStages(page, id) {
+    let last = null;
+    page.on('response', async (r) => {
+        if (!/\/api\/v1\//.test(r.url()) || r.request().method() !== 'GET') return;
+        if (!/json/.test(r.headers()['content-type'] || '')) return;
+        let body;
+        try {
+            body = await r.json();
+        } catch (e) {
+            return;
+        }
+        const items = Array.isArray(body?.items) ? body.items : [body];
+        const s = items.find((x) => x && Number(x.id) === Number(id) && Array.isArray(x.stages));
+        if (!s) return;
+        last = {
+            url: rel(r.url()).slice(0, 160),
+            stages: s.stages.map((st) => ({id: st.id, label: st.label, currentUserAssignedRoles: st.currentUserAssignedRoles})),
+            reviewAssignments: (s.reviewAssignments || []).map((a) => ({reviewerFullName: a.reviewerFullName, status: a.status})),
+        };
+    });
+    return {reset: () => { last = null; }, latest: () => last};
+}
+
 module.exports = {
     T, sleep, flat, rel, CASES, ASSISTANT, wfUrl, giveRoleAsAdmin, openParticipants, assignAs, table, reviewerRow,
     openReviewStage, readReviewers, rowMenu, cancelReviewer, openRequest, accept, decline, readRow, findInViews,
-    watchReviewAssignments, openReviewRound,
+    watchReviewAssignments, openReviewRound, VENDOR, createRoleAllStages, watchUserStages,
 };

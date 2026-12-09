@@ -1819,7 +1819,7 @@ Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A57](#a57) | A drop-down question the reviewer left blank reads as its first option in Review Details and the XML exports | 🐞 | medium | issues (claude), 2026-11-27 — re-verified |
 | [A58](#a58) | On a review form with a drop-down or radio question saved without options, both XML entries of "Download Review Form" open an "Error" window and no file | 🐞 | medium · crash: server | issues (claude), 2026-11-30 — re-verified |
 | [A60](#a60) | {OJS} Editor's unknown reviewer recommendation is logged as set, then fails on the server | 🐞 | low · crash: server | issues (claude), 2026-11-30 — re-verified |
-| [A6](#a6) | Declined and cancelled rows are silently hidden from assistant-level participants, so the same table shows different reviewers per role | 🐞 | medium | issues (claude), 2026-12-07 — re-verified |
+| [A6](#a6) | Declined and cancelled rows are silently hidden from assistant-level participants, so the same table shows different reviewers per role | 🐞 | medium | issues (claude), 2026-12-09 — re-verified |
 | [A4](#a4) | Editorial Notes are one shared note per reviewer; editing them on one submission silently rewrites them everywhere | ❓ | user-visible | — |
 | [A17](#a17) | The due-date pickers accept dates already past without any warning | ❓ | minor | — |
 | [A23](#a23) | {OJS} The Review Details window shows the recommendation twice, under two different labels | ❓ | minor | — |
@@ -1888,14 +1888,16 @@ For a review manager the table keeps declined and cancelled rows visible,
 with their tooltips and the resend and reinstate entries. An assistant-level
 participant assigned to the stage gets the same table with those rows
 silently omitted ("No Items" when every reviewer declined or was
-cancelled), while "Add Reviewer" stays. Nothing indicates rows are
+cancelled), while "Add Reviewer" stays. Holding Section Editor in the
+journal as well does not help: only the role the person is assigned to
+the submission in counts. Nothing indicates rows are
 missing, so two people looking at "the same" round see different
 reviewer counts. Until 3.4 the reviewers grid listed every assignment to
 assistants and gave them every row action but creating and enrolling
 reviewers; `pkp/pkp-lib#10076` gave the rows back to editors only:
 regression, not choice (it was a ❓ leaning "intended" until
 2026-11-25). One cause with the submissions dashboard's A7; the fix is one role list.
-Basis: probe + code, 2026-12-07.
+Basis: probe + code, 2026-12-09.
 <sup>[f-a6](#fn-a6)</sup>
 
 <a id="a7"></a>
@@ -3908,6 +3910,13 @@ both rows with "More Actions" and the author's view stayed the same.
 assignment, and the constructor authorizes `ROLE_ID_ASSISTANT`. Kept
 check `shared/playwright/checks/sync/pkp-lib-10076/walk.js`, fix
 `fix.diff` in the same folder. Tracked in ci-triage "Open regressions".
+Re-walked 2026-12-09 for pkp/dev-team#374 (the team's copy), `main` and
+`stable-3_5_0`, OJS and OMP: a Section Editor given an all-stage
+assistant role and assigned to the submission only in it saw "No
+Items"; assigned as Section Editor too, both rows
+(`getPropertyStages()` fills `currentUserAssignedRoles` from the
+submission's assignments only). Kept check `vendor.js` in the same
+folder; the fix covers it.
 Issue report: [pkp-e2e#1150](https://github.com/pkp/e2e/issues/1150) ([docs/issues/2026-11-25-pkp-lib-10076.md](../issues/2026-11-25-pkp-lib-10076.md)).
 
 <a id="fn-a7"></a>

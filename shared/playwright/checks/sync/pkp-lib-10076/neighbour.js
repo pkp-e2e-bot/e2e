@@ -32,6 +32,8 @@ forEachApp(async (app) => {
     }
     const o = {app: app.name, line: app.line || 'main', submissionId: c.id};
     const {page, close} = await launch(app);
+    page.setDefaultNavigationTimeout(120_000); // a loaded workstation can hold "load" past 30 s
+    page.setDefaultTimeout(60_000);
     const seen = H.watchReviewAssignments(page, c.id);
     let n = 0;
     const step = async (key, fn) => {
