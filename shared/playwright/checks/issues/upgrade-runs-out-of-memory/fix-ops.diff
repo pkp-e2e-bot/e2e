@@ -1,0 +1,138 @@
+--- a/lib/pkp/classes/migration/upgrade/v3_4_0/I7245_UpdateUserLocaleStringToParsableJsonString.php
++++ b/lib/pkp/classes/migration/upgrade/v3_4_0/I7245_UpdateUserLocaleStringToParsableJsonString.php
+@@ -27,8 +27,8 @@
+         DB::table('users')
+             ->select(['user_id', 'locales'])
+             ->where('locales', '<>', '[]')
+-            ->cursor()
+-            ->each(function ($user) {
++            ->lazyById(1000, 'user_id')
++            ->each(function (object $user) {
+                 $parsedLocales = @json_decode($user->locales, true);
+                 if (!is_array($parsedLocales)) {
+                     // Expected format: "en:fr_CA:fr_FR"
+--- a/lib/pkp/classes/migration/upgrade/v3_4_0/I8933_EventLogLocalized.php
++++ b/lib/pkp/classes/migration/upgrade/v3_4_0/I8933_EventLogLocalized.php
+@@ -171,36 +171,35 @@
+     protected function renameSettings()
+     {
+         // First remove 'originalFileName' setting where 'name' setting exists
+-        $idsToDelete = DB::table('event_log_settings AS es')
++        DB::table('event_log_settings AS es')
+             ->join('event_log AS e', 'es.log_id', '=', 'e.log_id')
+             ->whereIn('e.event_type', [
+                 0x50000008, // SubmissionFileEventLogEntry::SUBMISSION_LOG_FILE_REVISION_UPLOAD,
+                 0x50000010, // SubmissionFileEventLogEntry::SUBMISSION_LOG_FILE_EDIT
+             ])
+             ->where('es.setting_name', 'name')
+-            ->pluck('e.log_id');
+-
+-        foreach ($idsToDelete->chunk(self::CHUNK_SIZE) as $ids) {
+-            DB::table('event_log_settings')
+-                ->whereIn('log_id', $ids->toArray())
+-                ->where('setting_name', 'originalFileName')
+-                ->delete();
+-        }
++            ->select('e.log_id')
++            ->chunkById(self::CHUNK_SIZE, function (Collection $rows) {
++                DB::table('event_log_settings')
++                    ->whereIn('log_id', $rows->pluck('log_id')->all())
++                    ->where('setting_name', 'originalFileName')
++                    ->delete();
++            }, 'e.log_id', 'log_id');
+ 
+         // Perform setting renaming
+         foreach ($this->mapSettings() as $eventType => $settings) {
+-            $idsToUpdate = DB::table('event_log')
++            DB::table('event_log')
+                 ->where('event_type', $eventType)
+-                ->pluck('log_id');
+-
+-            foreach ($settings as $oldSettingName => $newSettingName) {
+-                foreach ($idsToUpdate->chunk(self::CHUNK_SIZE) as $ids) {
+-                    DB::table('event_log_settings')
+-                        ->whereIn('log_id', $ids->toArray())
+-                        ->where('setting_name', $oldSettingName)
+-                        ->update(['setting_name' => $newSettingName]);
+-                }
+-            }
++                ->select('log_id')
++                ->chunkById(self::CHUNK_SIZE, function (Collection $rows) use ($settings) {
++                    $ids = $rows->pluck('log_id')->all();
++                    foreach ($settings as $oldSettingName => $newSettingName) {
++                        DB::table('event_log_settings')
++                            ->whereIn('log_id', $ids)
++                            ->where('setting_name', $oldSettingName)
++                            ->update(['setting_name' => $newSettingName]);
++                    }
++                }, 'log_id');
+         }
+     }
+ 
+--- a/lib/pkp/classes/migration/upgrade/v3_5_0/I10362_EventLogEditorNames.php
++++ b/lib/pkp/classes/migration/upgrade/v3_5_0/I10362_EventLogEditorNames.php
+@@ -16,6 +16,7 @@
+ 
+ use APP\facades\Repo;
+ use Illuminate\Database\Query\JoinClause;
++use Illuminate\Support\Collection;
+ use Illuminate\Support\Facades\DB;
+ use PKP\install\DowngradeNotSupportedException;
+ use PKP\migration\Migration;
+@@ -28,7 +29,7 @@
+      */
+     public function up(): void
+     {
+-        $idsToUpdate = DB::table('event_log as e')
++        DB::table('event_log as e')
+             ->select('e.log_id', 'e.user_id')
+             ->leftJoin('event_log_settings as es', function (JoinClause $join) {
+                 $join->on('es.log_id', '=', 'e.log_id')
+@@ -39,31 +40,23 @@
+                 0x30000003, // PKPSubmissionEventLogEntry::SUBMISSION_LOG_EDITOR_DECISION
+                 0x30000004 // PKPSubmissionEventLogEntry::SUBMISSION_LOG_EDITOR_RECOMMENDATION
+             ])
+-            ->orderBy('e.log_id')
+-            ->pluck('e.user_id', 'e.log_id');
+-
+-        $inserts = [];
+-
+-        if ($idsToUpdate) {
+-            foreach ($idsToUpdate as $eventLogId => $userId) {
+-                $editorName = Repo::user()->get($userId)?->getFullName();
+-
+-                if ($editorName) {
+-                    $inserts[] = [
+-                        'log_id' => $eventLogId,
+-                        'locale' => '',
+-                        'setting_name' => 'editorName',
+-                        'setting_value' => $editorName
+-                    ];
++            ->chunkById(1000, function (Collection $rows) {
++                $inserts = [];
++                foreach ($rows as $row) {
++                    $editorName = Repo::user()->get($row->user_id)?->getFullName();
++                    if ($editorName) {
++                        $inserts[] = [
++                            'log_id' => $row->log_id,
++                            'locale' => '',
++                            'setting_name' => 'editorName',
++                            'setting_value' => $editorName
++                        ];
++                    }
+                 }
+-            }
+-        }
+-
+-        if ($inserts) {
+-            foreach (array_chunk($inserts, 1000) as $chunk) {
+-                DB::table('event_log_settings')->insert($chunk);
+-            }
+-        }
++                if ($inserts) {
++                    DB::table('event_log_settings')->insert($inserts);
++                }
++            }, 'e.log_id', 'log_id');
+     }
+ 
+     /**

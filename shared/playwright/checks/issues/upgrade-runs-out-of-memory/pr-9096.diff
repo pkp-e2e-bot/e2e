@@ -1,0 +1,72 @@
+--- a/lib/pkp/classes/migration/upgrade/v3_4_0/I7245_UpdateUserLocaleStringToParsableJsonString.php
++++ b/lib/pkp/classes/migration/upgrade/v3_4_0/I7245_UpdateUserLocaleStringToParsableJsonString.php
+@@ -27,8 +27,8 @@
+         DB::table('users')
+             ->select(['user_id', 'locales'])
+             ->where('locales', '<>', '[]')
+-            ->cursor()
+-            ->each(function ($user) {
++            ->lazyById(1000, 'user_id')
++            ->each(function (object $user) {
+                 $parsedLocales = @json_decode($user->locales, true);
+                 if (!is_array($parsedLocales)) {
+                     // Expected format: "en:fr_CA:fr_FR"
+--- a/lib/pkp/classes/migration/upgrade/v3_4_0/I8933_EventLogLocalized.php
++++ b/lib/pkp/classes/migration/upgrade/v3_4_0/I8933_EventLogLocalized.php
+@@ -17,6 +17,7 @@
+ namespace PKP\migration\upgrade\v3_4_0;
+ 
+ use Illuminate\Database\PostgresConnection;
++use Illuminate\Database\Query\Builder;
+ use Illuminate\Database\Schema\Blueprint;
+ use Illuminate\Support\Collection;
+ use Illuminate\Support\Facades\DB;
+@@ -171,35 +172,27 @@
+     protected function renameSettings()
+     {
+         // First remove 'originalFileName' setting where 'name' setting exists
+-        $idsToDelete = DB::table('event_log_settings AS es')
+-            ->join('event_log AS e', 'es.log_id', '=', 'e.log_id')
++        DB::table('event_log AS e')
++            ->join('event_log_settings AS es', 'es.log_id', '=', 'e.log_id')
++            ->where('es.setting_name', 'originalFileName')
+             ->whereIn('e.event_type', [
+                 0x50000008, // SubmissionFileEventLogEntry::SUBMISSION_LOG_FILE_REVISION_UPLOAD,
+                 0x50000010, // SubmissionFileEventLogEntry::SUBMISSION_LOG_FILE_EDIT
+             ])
+-            ->where('es.setting_name', 'name')
+-            ->pluck('e.log_id');
+-
+-        foreach ($idsToDelete->chunk(self::CHUNK_SIZE) as $ids) {
+-            DB::table('event_log_settings')
+-                ->whereIn('log_id', $ids->toArray())
+-                ->where('setting_name', 'originalFileName')
+-                ->delete();
+-        }
++            ->whereExists(fn (Builder $q) => $q->from('event_log_settings AS els')
++                ->where('els.setting_name', 'name')
++                ->whereColumn('els.log_id', '=', 'e.log_id')
++            )
++            ->delete();
+ 
+         // Perform setting renaming
+         foreach ($this->mapSettings() as $eventType => $settings) {
+-            $idsToUpdate = DB::table('event_log')
+-                ->where('event_type', $eventType)
+-                ->pluck('log_id');
+-
+             foreach ($settings as $oldSettingName => $newSettingName) {
+-                foreach ($idsToUpdate->chunk(self::CHUNK_SIZE) as $ids) {
+-                    DB::table('event_log_settings')
+-                        ->whereIn('log_id', $ids->toArray())
+-                        ->where('setting_name', $oldSettingName)
+-                        ->update(['setting_name' => $newSettingName]);
+-                }
++                DB::table('event_log_settings AS els')
++                    ->join('event_log AS el', 'el.log_id', '=', 'els.log_id')
++                    ->where('el.event_type', $eventType)
++                    ->where('els.setting_name', $oldSettingName)
++                    ->update(['els.setting_name' => $newSettingName]);
+             }
+         }
+     }
