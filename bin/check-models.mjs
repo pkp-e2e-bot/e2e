@@ -41,7 +41,8 @@ const FALLBACK = /\((?:narrow rerun|sonnet fallback|fable fallback)\)\s*$/i;
 const DOWNGRADED = /\(downgraded finish\)\s*$/i;
 // The agent types whose definition (.claude/agents/<type>.md) pins a model: the judgment of a
 // security report, and the third read of the pkp-lib session (LIB-TRIAGE.md "The two reads").
-const PINNED = { 'sec-report': 'claude-mythos-5-2', 'lib-judge': 'claude-mythos-5-2' };
+// TEMP-OPUS until Fri 2026-12-11 (Fable/Mythos limit reset): both revert to 'claude-mythos-5-2'.
+const PINNED = { 'sec-report': 'claude-opus-5-5', 'lib-judge': 'claude-opus-5-5' };
 
 function scan(jsonl) {
     const models = new Map();
