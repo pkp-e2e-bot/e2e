@@ -1,0 +1,99 @@
+diff --git a/api/v1/reviews/PKPReviewController.php b/api/v1/reviews/PKPReviewController.php
+index 7d2da7f159..753cfdad1f 100644
+--- a/api/v1/reviews/PKPReviewController.php
++++ b/api/v1/reviews/PKPReviewController.php
+@@ -1000,35 +1000,42 @@ class PKPReviewController extends PKPBaseController
+         $existingResponse->associateAuthorsToResponse($associatedAuthorIds);
+         $existingResponse->refresh();
+ 
+-        Repo::eventLog()->add(Repo::eventLog()->newDataObject([
+-            'assocType' => Application::ASSOC_TYPE_SUBMISSION,
+-            'assocId' => $reviewRound->getSubmissionId(),
+-            'reviewRoundNumber' => $reviewRound->getRound(),
+-            'authorResponseId' => $existingResponse->id,
+-            'reviewRoundId' => $reviewRound->getId(),
+-            'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
+-            'message' => 'submission.event.review.authorResponse.modified',
+-            'isTranslated' => false,
+-            'userId' => Validation::loggedInAs() ?? $user->getId(),
+-            'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
+-            'dateLogged' => Core::getCurrentDate(),
+-            'editorName' => $user->getFullName(),
+-            'data' => json_encode([
+-                'changes' => [
+-                    [
+-                        'labelKey' => 'submission.event.field.authorResponse',
+-                        'old' => $oldText,
+-                        'new' => $existingResponse->authorResponse,
+-                    ],
+-                    [
+-                        'labelKey' => 'submission.event.field.associatedAuthors',
+-                        'type' => 'list',
+-                        'old' => $oldNames,
+-                        'new' => $this->authorNames($existingResponse),
+-                    ],
+-                ],
+-            ]),
+-        ]));
++        $newText = $existingResponse->authorResponse;
++        $newNames = $this->authorNames($existingResponse);
++        $changes = [];
++        if ($oldText != $newText) {
++            $changes[] = [
++                'labelKey' => 'submission.event.field.authorResponse',
++                'old' => $oldText,
++                'new' => $newText,
++            ];
++        }
++        if ($oldNames != $newNames) {
++            $changes[] = [
++                'labelKey' => 'submission.event.field.associatedAuthors',
++                'type' => 'list',
++                'old' => $oldNames,
++                'new' => $newNames,
++            ];
++        }
++
++        if ($changes) {
++            Repo::eventLog()->add(Repo::eventLog()->newDataObject([
++                'assocType' => Application::ASSOC_TYPE_SUBMISSION,
++                'assocId' => $reviewRound->getSubmissionId(),
++                'reviewRoundNumber' => $reviewRound->getRound(),
++                'authorResponseId' => $existingResponse->id,
++                'reviewRoundId' => $reviewRound->getId(),
++                'eventType' => PKPSubmissionEventLogEntry::SUBMISSION_LOG_REVIEW_AUTHOR_RESPONSE_MODIFIED,
++                'message' => 'submission.event.review.authorResponse.modified',
++                'isTranslated' => false,
++                'userId' => Validation::loggedInAs() ?? $user->getId(),
++                'impersonatedUserId' => Validation::loggedInAs() ? $user->getId() : null,
++                'dateLogged' => Core::getCurrentDate(),
++                'editorName' => $user->getFullName(),
++                'data' => json_encode(['changes' => $changes]),
++            ]));
++        }
+ 
+         return response()->json(new ReviewRoundAuthorResponseResource($existingResponse), Response::HTTP_OK);
+     }
+diff --git a/controllers/grid/eventLog/SubmissionReviewGenericEventLogFormatter.php b/controllers/grid/eventLog/SubmissionReviewGenericEventLogFormatter.php
+index 0209d9b13c..1320d96667 100644
+--- a/controllers/grid/eventLog/SubmissionReviewGenericEventLogFormatter.php
++++ b/controllers/grid/eventLog/SubmissionReviewGenericEventLogFormatter.php
+@@ -167,8 +167,17 @@ class SubmissionReviewGenericEventLogFormatter extends SubmissionGenericEventLog
+     {
+         if (is_array($value) && $value !== [] && !array_is_list($value)) {
+             /**
+-             * Assoc arrays are treated as multilingual text.
++             * Assoc arrays are treated as multilingual text. With more than one
++             * language filled in, every language is shown under its name.
+              */
++            $filled = array_filter($value, fn ($v) => $v !== null && $v !== '');
++            if (count($filled) > 1) {
++                return implode('', array_map(
++                    fn (string $l, mixed $v) => '<div class="mt-1"><div class="text-secondary">' . htmlspecialchars(\PKP\facades\Locale::getMetadata($l)?->getDisplayName() ?? $l) . '</div>' . $this->value($type, $v) . '</div>',
++                    array_keys($filled),
++                    $filled
++                ));
++            }
+             $value = $this->getBestLocalizedData($value, $locale);
+         }
+ 
