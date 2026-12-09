@@ -1,0 +1,98 @@
+--- a/lib/ui-library/src/pages/workflow/composables/useWorkflowPermissions.js
++++ b/lib/ui-library/src/pages/workflow/composables/useWorkflowPermissions.js
+@@ -22,6 +22,8 @@
+ 		let canAccessEditorialHistory = false;
+ 		// Changing submission language
+ 		let canChangeSubmissionLanguage = false;
++		// A manager or administrator on the production stage, not "recommend only"
++		let isManagerOnProduction = false;
+ 
+ 		let accessibleStages = [];
+ 
+@@ -63,14 +65,20 @@
+ 			) {
+ 				canAccessProduction = true;
+ 			}
+-			if (
+-				!productionStage.currentUserCanRecommendOnly &&
+-				hasIntersection(productionStage.currentUserAssignedRoles, [
+-					pkp.const.ROLE_ID_SITE_ADMIN,
+-					pkp.const.ROLE_ID_MANAGER,
+-				])
+-			) {
+-				canPublish = true;
++			// Managers and administrators publish, and so does an editor assigned
++			// to the submission (section editor, series editor, moderator) unless
++			// the assignment is "recommend only": the rule of 3.4, and the one the
++			// publish, unpublish and version endpoints authorize
++			if (!productionStage.currentUserCanRecommendOnly) {
++				isManagerOnProduction = hasIntersection(
++					productionStage.currentUserAssignedRoles,
++					[pkp.const.ROLE_ID_SITE_ADMIN, pkp.const.ROLE_ID_MANAGER],
++				);
++				canPublish =
++					isManagerOnProduction ||
++					productionStage.currentUserAssignedRoles.includes(
++						pkp.const.ROLE_ID_SUB_EDITOR,
++					);
+ 			}
+ 		}
+ 
+@@ -84,7 +92,9 @@
+ 			canAccessEditorialHistory = true;
+ 		}
+ 
+-		if (canPublish || canEditPublication) {
++		// Unchanged by the wider canPublish: an assigned editor changes the
++		// language only when they may edit the publication
++		if (isManagerOnProduction || canEditPublication) {
+ 			canChangeSubmissionLanguage = true;
+ 		}
+ 
+--- a/lib/ui-library/src/pages/workflow/composables/useWorkflowConfig/workflowConfigEditorialOJS.js
++++ b/lib/ui-library/src/pages/workflow/composables/useWorkflowConfig/workflowConfigEditorialOJS.js
+@@ -827,20 +827,31 @@
+ 					});
+ 				}
+ 
+-				items.push({
+-					component: 'WorkflowActionButton',
+-					props: {
+-						// 	{{ submission.status === getConstant('STATUS_PUBLISHED') ? publishLabel : schedulePublicationLabel }}
++				// The button opens "Review Publishing Details" first when the version's
++				// stage or issue is not saved yet, and saving that panel is a
++				// publication edit: offer it there only to who may edit the publication
++				const needsPublishingDetails =
++					!selectedPublication.versionStage ||
++					![
++						pkp.const.publication.STATUS_READY_TO_PUBLISH,
++						pkp.const.publication.STATUS_READY_TO_SCHEDULE,
++					].includes(selectedPublication.status);
++				if (permissions.canEditPublication || !needsPublishingDetails) {
++					items.push({
++						component: 'WorkflowActionButton',
++						props: {
++							// 	{{ submission.status === getConstant('STATUS_PUBLISHED') ? publishLabel : schedulePublicationLabel }}
+ 
+-						label:
+-							submission.status === pkp.const.submission.STATUS_PUBLISHED
+-								? t('publication.publish')
+-								: t('editor.submission.schedulePublication'),
+-						isSecondary: true,
+-						action:
+-							WorkflowActions.WORKFLOW_ASSIGN_TO_ISSUE_AND_SCHEDULE_FOR_PUBLICATION,
+-					},
+-				});
++							label:
++								submission.status === pkp.const.submission.STATUS_PUBLISHED
++									? t('publication.publish')
++									: t('editor.submission.schedulePublication'),
++							isSecondary: true,
++							action:
++								WorkflowActions.WORKFLOW_ASSIGN_TO_ISSUE_AND_SCHEDULE_FOR_PUBLICATION,
++						},
++					});
++				}
+ 			} else if (
+ 				selectedPublication.status === pkp.const.publication.STATUS_SCHEDULED
+ 			) {

@@ -2,7 +2,8 @@
 // Requiring this file runs nothing. Every helper presses what a person presses, or types an address.
 // openWorkflow, openStage, openEntry and setAssignmentBox are copied from
 // ../change-language-offered-then-refused/lib.js; publish and unpublish from
-// ../category-page-past-last-not-404/lib.js.
+// ../category-page-past-last-not-404/lib.js; invite, acceptLink, openAccept and acceptAndLeave from
+// ../section-editor-dashboard-opens-profile/lib.js.
 const {idle} = require('../../../probe');
 
 const T = 30_000;
@@ -200,4 +201,154 @@ async function setAssignmentBox(page, displayName, name, value) {
     return {before, after: value, label};
 }
 
-module.exports = {T, pause, flat, wf, controls, openWorkflow, openStage, openEntry, readControls, stageButtons, pressStageShortcut, publish, unpublish, createVersion, setAssignmentBox};
+/** The Guest editor the steps invite on OJS (names tagged u49hre; the password is the username twice). */
+const GUEST = {email: 'u49hre@example.com', givenName: 'Gwen', familyName: 'Guest-u49hre', username: 'u49hre',
+    password: 'u49hreu49hre', country: 'Canada', role: 'Guest editor'};
+const today = () => new Intl.DateTimeFormat('en-CA', {year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+
+/**
+ * "Invite to a role": search `email`, the names on "Enter details", one role row (role, today,
+ * "Appear on the masthead"), "Save And Continue", "Invite user to the role". Returns the sent dialog's text.
+ */
+async function invite(page, app, {email, givenName, familyName, role}) {
+    await page.goto(app.url(`/index.php/${app.contextPath}/en/management/settings/access`));
+    await page.getByRole('heading', {name: 'Users & Roles'}).first().waitFor({timeout: T});
+    await idle(page);
+    await page.getByRole('button', {name: 'Invite to a role'}).click();
+    await page.getByLabel(/Search for a user by email address/).fill(email);
+    await page.getByRole('button', {name: 'Search User', exact: true}).click();
+    const newRow = page.getByRole('row').filter({has: page.getByLabel(/^Select a new role/)}).last();
+    await newRow.waitFor({timeout: T});
+    await idle(page);
+    await page.getByLabel(/^Given Name/).first().fill(givenName);
+    await page.getByLabel(/^Family Name/).first().fill(familyName);
+    await newRow.getByLabel(/^Select a new role/).selectOption({label: role});
+    await newRow.getByRole('textbox').fill(today());
+    await newRow.getByRole('combobox').last().selectOption({label: 'Appear on the masthead'});
+    await page.getByRole('button', {name: 'Save And Continue'}).click();
+    await page.locator('input[name="subject"]').waitFor({timeout: T});
+    await page.locator('.composer__loadingTemplateMask').waitFor({state: 'detached', timeout: T}).catch(() => {});
+    await page.getByRole('button', {name: 'Invite user to the role'}).click();
+    const sent = page.getByRole('dialog').filter({hasText: 'Invitation Sent'});
+    await sent.waitFor({timeout: T});
+    const sentText = flat(await sent.innerText());
+    await sent.getByRole('button', {name: 'View All Users'}).click();
+    await idle(page);
+    return {email, sentText};
+}
+
+/** The accept link of the newest invitation email to `email` since `since` that points at this install. */
+async function acceptLink(app, email, since) {
+    const origin = new URL(app.baseURL).origin;
+    const deadline = Date.now() + 30_000;
+    while (Date.now() < deadline) {
+        const result = await app.mail._search({to: email, since});
+        for (const m of result.messages || []) {
+            const full = await app.mail.fullMessage(m.ID);
+            const found = (full.HTML || '').match(/href=['"]([^'"]*\/invitation\/accept\?[^'"]+)['"]/i);
+            const link = found ? found[1].replace(/&amp;/g, '&') : null;
+            if (link && link.startsWith(origin)) return {subject: full.Subject, accept: link};
+        }
+        await pause(500);
+    }
+    return {subject: null, accept: null};
+}
+
+/** Open the accept link; skip the ORCID step when shown. Returns the headings met. */
+async function openAccept(page, link) {
+    const heading = async () => {
+        const h = page.getByRole('heading', {name: /^STEP \d/});
+        return (await h.count()) ? (await h.first().innerText()).trim() : null;
+    };
+    const met = [];
+    await page.goto(link);
+    await page.getByRole('heading', {name: /^STEP \d/}).first().waitFor({timeout: T});
+    await idle(page);
+    met.push(await heading());
+    const skip = page.getByRole('button', {name: 'Skip ORCID verification'});
+    if (await skip.count()) {
+        await skip.click();
+        await idle(page);
+        met.push(await heading());
+    }
+    return met;
+}
+
+/** "Accept And Continue to …", then the closing dialog's "View All Submissions". Never throws on the outcome. */
+async function acceptAndLeave(page) {
+    const out = {};
+    const answers = [];
+    const onResponse = (r) => {
+        if (/\/invitations\/\d+\/key\/[^/]+\/finalize/.test(r.url())) answers.push(r.status());
+    };
+    page.on('response', onResponse);
+    await page.getByRole('button', {name: /^Accept And Continue to/}).click();
+    const dialog = page.getByRole('dialog').filter({hasText: /assigned a new role/});
+    await dialog.waitFor({timeout: T}).catch(() => {});
+    out.dialog = (await dialog.count()) ? flat(await dialog.innerText()) : null;
+    out.finalize = answers.slice();
+    if (out.dialog) {
+        await Promise.all([
+            page.waitForURL((u) => !/\/invitation\/accept/.test(String(u)), {timeout: T}).catch(() => {}),
+            dialog.getByRole('button', {name: 'View All Submissions'}).click(),
+        ]);
+        await page.waitForLoadState('load').catch(() => {});
+        await idle(page);
+    }
+    page.off('response', onResponse);
+    return out;
+}
+
+/**
+ * Steps G1-G2: as the signed-in manager, "Invite to a role" the newcomer as Guest editor; then, in a
+ * browser of their own (`launch`), the email's accept link to the end. Returns what each step showed.
+ */
+async function guestEditorJoins(page, app, launch) {
+    const since = new Date();
+    const invited = await invite(page, app, GUEST);
+    const link = await acceptLink(app, GUEST.email, since);
+    if (!link.accept) throw new Error('no invitation email with an accept link');
+    const other = await launch(app);
+    try {
+        const p = other.page;
+        const met = await openAccept(p, link.accept);
+        await p.getByLabel(/^Username/).fill(GUEST.username);
+        await p.getByLabel(/^Password/).fill(GUEST.password);
+        await p.getByRole('checkbox').first().check();
+        await p.getByRole('button', {name: 'Save and continue'}).click();
+        await p.getByRole('heading', {name: /Enter details/}).waitFor({timeout: T});
+        await idle(p);
+        await p.getByLabel(/^Country/).first().selectOption({label: GUEST.country});
+        await p.getByRole('button', {name: 'Save and continue'}).click();
+        await p.getByRole('heading', {name: /Review & create account/}).waitFor({timeout: T});
+        await idle(p);
+        const accepted = await acceptAndLeave(p);
+        return {invited: invited.sentText, subject: link.subject, met, accepted};
+    } finally {
+        await other.close();
+    }
+}
+
+/**
+ * Step G3 on one submission: its Production stage, Participants › "Assign", role "Guest editor", the
+ * Guest editor; the two boxes read and left as they arrive; "OK". Returns the boxes and the panel's rows.
+ */
+async function assignGuest(page, app, sid) {
+    const S = require('../../../pages/StageParticipantsPages.js');
+    const panel = new S.ParticipantsPanel(page, app.contextPath);
+    await panel.goto(sid, {menuKey: 'workflow_5'});
+    const win = await panel.openAssign();
+    await win.chooseRole(GUEST.role);
+    await win.search(GUEST.familyName);
+    await win.choosePerson(`${GUEST.givenName} ${GUEST.familyName}`);
+    const box = async (loc) => ((await loc.count()) ? {
+        checked: await loc.isChecked(),
+        label: flat(await loc.evaluate((el) => (el.closest('label') || el.parentElement).innerText).catch(() => null), 200),
+    } : null);
+    const boxes = {recommendOnly: await box(win.recommendOnlyBox()), canChangeMetadata: await box(win.metadataBox())};
+    await win.ok();
+    await idle(page);
+    return {boxes, rows: await panel.rowLines().catch((e) => flat(String(e), 200))};
+}
+
+module.exports = {GUEST, guestEditorJoins, assignGuest, T, pause, flat, wf, controls, openWorkflow, openStage, openEntry, readControls, stageButtons, pressStageShortcut, publish, unpublish, createVersion, setAssignmentBox};

@@ -21,20 +21,29 @@
 //   (the unpublished one); and an editor whose assignment dbarnes takes "Allow this person to make
 //   changes to the publication" from (sberardo OJS 6, dbuskins OMP 1 and OPS 1), who presses the
 //   publish button when one is offered.
+// MODE=guest (OJS only; the refresh of 2026-12-09): steps G1-G5 of the report. dbarnes invites a newcomer
+//   (u49hre) as "Guest editor", who accepts by the email's link; dbarnes assigns them on submission 5's and
+//   17's Production stage, the Assign window's two boxes read and left as they arrive; the Guest editor opens
+//   5 ("Production", its "Schedule For Publication", "Title & Abstract") and 17 ("Title & Abstract"), and
+//   presses through whatever is offered (the publish button on 5, "Create New Version" and "Unpublish" on 17),
+//   every window's text and every refused request recorded.
 //
+// Guest (OJS): MODE=guest PROBE_RUN=guest … ojs (fix trial: PROBE_RUN=fix-guest).
 // Reset first: npm run fleet-prep -- --feature issues-lv1208d --dataset 3 --reset
 // Run (main):  PROBE_FEATURE=issues-lv1208d PROBE_AGENT=lv1208d node bin/probe.js all shared/playwright/checks/issues/section-editor-not-offered-publish/walk.js
 // Run (3.5):   PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-lv1208d-3_5 --dataset 3 --reset
 //              PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 PROBE_FEATURE=issues-lv1208d-3_5 PROBE_AGENT=lv1208d node bin/probe.js all shared/playwright/checks/issues/section-editor-not-offered-publish/walk.js
-// Fix trial:   node bin/try-fix.js apply shared/playwright/checks/issues/section-editor-not-offered-publish/fix.diff ojs omp ops;
+// Fix trial:   node bin/try-fix.js apply shared/playwright/checks/issues/section-editor-not-offered-publish/fix.diff ojs omp ops
+//   (OJS: fix-ojs.diff, the same plus the condition on the journal's publish button, applied to ojs alone;
+//   3.5: fix-ojs-3_5.diff, its 3.5 form);
 //   reset; PROBE_RUN=fix …; reset; PROBE_RUN=nb-in MODE=nb …; revert; reset; PROBE_RUN=nb-out MODE=nb ….
 // Facts: .reports/<feature>/lv1208d/se-<mode>-facts[-<run>]-<app>.json; screens se-<mode>-NN-<name>.
 // No assertions: the script records, the reader judges.
 const {forEachApp, launch, signIn, screen, record} = require('../../../probe');
-const {pause, flat, openWorkflow, openStage, openEntry, readControls, stageButtons, pressStageShortcut, publish, unpublish, createVersion, setAssignmentBox} = require('./lib');
+const {GUEST, guestEditorJoins, assignGuest, pause, flat, openWorkflow, openStage, openEntry, readControls, stageButtons, pressStageShortcut, publish, unpublish, createVersion, setAssignmentBox} = require('./lib');
 
 const MODE = process.env.MODE || 'walk';
-if (!['walk', 'nb'].includes(MODE)) throw new Error(`MODE=${MODE}: walk or nb`);
+if (!['walk', 'nb', 'guest'].includes(MODE)) throw new Error(`MODE=${MODE}: walk, nb or guest`);
 
 const S = {
     ojs: {open: 5, published: 17, recommend: ['minoue', 2], assistant: ['gcox', 5], author: ['ddiouf', 5], noEdit: ['sberardo', 'Stephanie Berardo', 6, 'Production']},
@@ -46,6 +55,7 @@ const UNPUBLISH = /^(Unpublish|Unpost)$/;
 
 forEachApp(async (app) => {
     if (!app.dataset) throw new Error('walk.js runs on a dataset fleet only (fleet-prep --dataset n)');
+    if (MODE === 'guest' && app.name !== 'ojs') { console.log(`[${app.name}] MODE=guest: OJS only (no Guest editor role)`); return; }
     const s = S[app.name];
     const tag = `se-${MODE}`;
     const facts = {line: app.line, dataset: app.dataset, mode: MODE};
@@ -75,6 +85,8 @@ forEachApp(async (app) => {
         return out;
     }
     const offers = (r, re) => (r.rightButtons || []).some((b) => re.test(b));
+    /** The text of every window open now (an "Error" window included). */
+    const windows = async () => (await page.locator('[role="dialog"]:visible, [data-cy="active-modal"]:visible').allInnerTexts().catch(() => [])).map((t) => flat(t, 500));
     try {
         if (MODE === 'walk') {
             await signIn(page, 'dbarnes', {contextPath: app.contextPath});
@@ -118,6 +130,53 @@ forEachApp(async (app) => {
                     fact('unpublish', u);
                     fact('afterUnpublish', await read('dbuskins', s.published));
                 }
+            }
+        } else if (MODE === 'guest') {
+            // G1-G2: the Guest editor joins.
+            await signIn(page, 'dbarnes', {contextPath: app.contextPath});
+            fact('G1-G2 joins', await guestEditorJoins(page, app, launch));
+            // G3: assigned on 5's and 17's Production stage, the boxes as they arrive.
+            fact('G3 assigned 5', await assignGuest(page, app, s.open).catch((e) => ({err: flat(e.message, 300)})));
+            await snap('dbarnes-assigned-5');
+            fact('G3 assigned 17', await assignGuest(page, app, s.published).catch((e) => ({err: flat(e.message, 300)})));
+            await snap('dbarnes-assigned-17');
+            drain();
+            // G4: the Guest editor on 5.
+            await signIn(page, GUEST.username, {contextPath: app.contextPath});
+            await openWorkflow(page, app, s.open);
+            fact('G4 productionOpened', await openStage(page, 'Production'));
+            fact('G4 stageButtons', await stageButtons(page));
+            await snap(`guest-${s.open}-production`);
+            fact('G4 shortcut', await pressStageShortcut(page));
+            fact('G4 afterShortcut', await readControls(page));
+            const g4 = await read('guest', s.open);
+            fact('G4 unpublished', g4);
+            if (offers(g4, PUBLISH)) {
+                const p = await publish(page).catch((e) => ({err: flat(e.message, 300)}));
+                await pause(1500);
+                p.windows = await windows();
+                p.refused = drain();
+                fact('G4 publish', p);
+                await snap(`guest-${s.open}-after-publish-press`);
+            }
+            // G5: the Guest editor on 17.
+            const g5 = await read('guest', s.published);
+            fact('G5 published', g5);
+            if (g5.createNewVersion) {
+                const v = await createVersion(page).catch((e) => ({err: flat(e.message, 300)}));
+                v.windows = await windows();
+                v.refused = drain();
+                fact('G5 createVersion', v);
+                await snap(`guest-${s.published}-after-create-version`);
+            }
+            const g5b = g5.createNewVersion ? await read('guest', s.published) : g5;
+            if (g5.createNewVersion) fact('G5 afterCreateVersion', g5b);
+            if (offers(g5b, UNPUBLISH)) {
+                const u = {status: await unpublish(page).catch((e) => flat(e.message, 300))};
+                u.windows = await windows();
+                u.refused = drain();
+                fact('G5 unpublish', u);
+                fact('G5 afterUnpublish', await read('guest', s.published));
             }
         } else {
             await signIn(page, 'dbarnes', {contextPath: app.contextPath});

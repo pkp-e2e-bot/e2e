@@ -1348,7 +1348,7 @@ badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|------------------------------|------|--------|--------|
-| [A2](#a2) | Section Editors, Series Editors and Moderators assigned to a submission get no publish button, no "Unpublish" and no "Create New Version", which 3.4 gave them and the server still allows | 🐞 | medium | issues (claude), 2026-12-08 — re-verified |
+| [A2](#a2) | Section and guest editors, series editors and moderators assigned to a submission get no "Publish", "Unpublish" or "Create New Version" | 🐞 | medium | issues (claude), 2026-12-09 — re-verified |
 | [A5](#a5) | Readers never see a new version's Summary of Changes, though the editor is told it appears publicly | 🐞 | high | issues (claude), 2026-10-02 — re-verified |
 | [A6](#a6) | Creating a new version, still unpublished, makes the reader page say "Published {today} — Updated on {real date}" | 🐞 | medium | issues (claude), 2026-12-02 — re-verified |
 | [A10](#a10) | In French the "Create New Version" dialog and the Publication Settings / Preprint entry page show raw codes; the versions to copy from cannot be told apart | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1392,23 +1392,32 @@ notice's editorial wording say so; the send filters by assignment, not
 role. Since: 2026-08-29 · Basis: probe. <sup>[f-a1](#fn-a1)</sup>
 
 <a id="a2"></a>
-**A2 — Section Editors, Series Editors and Moderators assigned to a submission get no publish button, no "Unpublish" and no "Create New Version"** · 🐞 · medium.
-A Section Editor assigned to a submission as a deciding editor (a Series
-Editor on a press, a Moderator on a preprint server) opens its
-Publication area and finds no publish button ("Schedule For
-Publication", "Publish", "Post"), on a published version no "Unpublish"
-("Unpost"), and no "Create New Version" in the side menu. Nothing on
-screen says why, and a Guest Editor meets the same. Up to 3.4 these
-editors had all three, and the server still lets them publish, unpublish
-and create a version: only the screen stopped offering them. The
-Production stage view's "Schedule For Publication" button ("Post the
-preprint") still leads them to that page with nothing to press. A
-Journal Manager or Editor has to publish in their place; on a preprint
-server that is every post, though the server's own submission screens
-tell authors a moderator will "review and post" their preprint.
-Since: 2024-10-03 (pkp/ui-library#418) · Basis: probe, 2026-12-08 (the
-Guest Editor and 3.4 are a code reading). <sup>[f-a2](#fn-a2)</sup>
-Report: refresh owed — the entry names the Guest Editor, which the report's title, Summary, Steps and reach leave out: a journal's Guest Editor holds the same role as its Section Editor, so `useWorkflowPermissions()` leaves it without `canPublish` too, but its group does not allow publication edits by default (no `permitMetadataEdit` in OJS's `registry/userGroups.xml`), so with `fix.diff` alone it may meet the "You are not allowed to edit this publication." refusal the report's recommended addition to `getPrimaryControlsRight()` answers; walk a Guest Editor assigned on Production, with and without the fix, and name it in the report (2026-12-09)
+**A2 — Section and guest editors, series editors and moderators assigned to a submission get no "Publish", "Unpublish" or "Create New Version"** · 🐞 · medium.
+A section editor or guest editor assigned to a submission (on a press a
+series editor, on a preprint server a moderator) opens its
+"Publication" pages and finds no button to publish, none to unpublish
+and no "Create New Version". Nothing on screen says why. A user with a
+manager's role (journal manager or editor, press manager or editor,
+preprint server manager) sees the controls and has to act in the
+editor's place.
+
+On 3.4 these editors had all three, unless their assignment limited
+them to recommending, and the server still lets them publish, unpublish
+and start a version: only the page stopped showing the controls. The
+workflow stage's "Schedule For Publication" button (on a preprint
+server "Post the preprint"; a press has none) still leads them to that
+page.
+
+It needs no setting: every assigned section editor, guest editor,
+series editor and moderator meets it on every submission. An editor
+assigned "recommend only" is rightly without all the controls. A guest
+editor (journals only) is rightly without one of them for a while:
+their assignment does not allow changes to the publication by default,
+and a version's first publish on a journal saves its stage and issue,
+which is such a change. So with the fix a guest editor gets "Unpublish"
+and "Create New Version", and "Schedule For Publication" once someone
+allowed to edit the publication has saved those details.
+Since: 2024-10-03 (pkp/ui-library#418) · Basis: probe, 2026-12-09 (3.4 is a code reading). <sup>[f-a2](#fn-a2)</sup>
 
 <a id="a3"></a>
 **A3 — Only a final-stage version counts for the submission** · ❓ ·
