@@ -1631,14 +1631,16 @@ browser.
 
 "Editor Dashboard" offers none of its usual lists ("Assigned to me",
 "Active submissions" and the rest). On `main` it holds only the search
-box, which finds nothing. On 3.5 the page shows the journal's submissions
-in one list headed "undefined (…)". The window closes with "OK" and the
-page behind it works (Tools, Statistics, a journal's Settings).
+box, and a search there opens the same window and finds nothing, so the
+dashboard leads to no submission. On 3.5 the page shows the journal's
+submissions in one list headed "undefined (…)". The window closes with
+"OK" and the page behind it works (Tools, Statistics, a journal's
+Settings).
 
 The manager role can only be removed while the administrator holds
 another role there, so in practice this is an administrator left with
 Reader alone.
-Basis: probe, 2026-10-03. <sup>f-a22</sup>
+Basis: probe, 2026-12-09. <sup>f-a22</sup>
 
 <a id="a25"></a>
 **A25 — The initials menu does not close on Escape** · ❓ · minor.
