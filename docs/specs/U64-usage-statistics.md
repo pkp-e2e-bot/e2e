@@ -1745,7 +1745,7 @@ yes (🐞); the region reads out far more than what changed, and
 pkp/pkp-lib#12681 has just removed the same marking from the chart's
 table for screen readers.
 The "Trends" table of "Editorial Activity" is marked the same way:
-see [Statistics — editorial activity & reports](U65-editorial-statistics.md).
+see [Statistics — editorial activity & reports](U65-editorial-statistics.md#a17).
 Basis: probe, 2026-12-08. <sup>f-a22</sup>
 
 ### OJS

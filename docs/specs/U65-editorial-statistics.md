@@ -268,6 +268,14 @@ preprint server the links' addresses carry the English language code
    no download (the monthly email's attachment, Rule 26, is the
    spreadsheet of these figures). While a new range or filter is being
    counted a spinner shows beside "Trends". <sup>c</sup>
+   - 5a. The table, and nothing else on the page, is marked for screen
+     readers as a *live region*: a part of the page whose changes a
+     screen reader reads out by itself. The heading "Trends", the date
+     range and "Filters" are outside it. Choosing a range, or choosing
+     or dropping a name under "Filters", rewrites only the figures that
+     change, and for a range the middle column's heading; the rows and
+     their names stay as they were, and opening "Filters" changes
+     nothing in the table ⚠ [A17](#a17). <sup>f-a17</sup>
 6. **What each row counts.** Over all time in "Total", and within the
    range in the middle column (Rule 7): <sup>f</sup>
 
@@ -1064,6 +1072,8 @@ Left out of the scenarios above, by reason:
     it)
   - A16 (a value holding a backslash followed by a double quote in
     the users export and the report files; Fields)
+  - A17 (the "Trends" table's live region read out after a range or
+    filter change; Rule 5a)
   - OJS1 and OJS2 ("Supporting Agencies" and "&amp;" in "Articles
     Report"; Rule 20d)
   - OJS3 (the decisions "Articles Report" has no name for; Rule 20b)
@@ -1116,6 +1126,7 @@ unless an entry notes otherwise; the team settles them on spec review.
 | [A7](#a7) | "Journal Manager" on "Users" also counts Editors and Production Editors | ❓ | minor | — |
 | [A10](#a10) | A French journal's monthly email links to the English pages | ❓ | minor | — |
 | [A12](#a12) | "Articles Report" and "Monograph Report" leave out decisions by editors not assigned to the submission | ❓ | minor | — |
+| [A17](#a17) | A range or filter change on "Editorial Activity" may have a screen reader read out the changed figures alone, without their row names | ❓ | minor | — |
 | [OPS3](#ops3) | A preprint server's "Reports" offers no report | ❓ | minor | — |
 | [OPS1](#ops1) | A preprint server's "Editorial Activity" has no active submissions chart | ✅ | minor | — |
 | [OPS2](#ops2) | A preprint server's "Trends" has four rows, "Submissions Declined" counting every declined preprint | ✅ | minor | — |
@@ -1354,6 +1365,24 @@ Expected: the value whole, in its own cell. The same fault splits the
 statistics downloads of [Usage statistics](U64-usage-statistics.md),
 its [A20](U64-usage-statistics.md#a20).
 Basis: probe, 2026-12-02. <sup>f-a16</sup>
+
+<a id="a17"></a>
+**A17 — A range or filter change on "Editorial Activity" may have a screen reader read out the changed figures alone, without their row names** · ❓ · minor.
+The "Trends" table is a live region with no name of its own (Rule 5a).
+After a new date range, or a name chosen or dropped under "Filters", a
+screen reader may read out only the rewritten strings, such as
+"2025-01-01 — 2025-12-31", "1", "33%" or "61 (0/year)", one after the
+other, with no row name or column to say what each counts; when a
+filter moves no figure, it reads nothing. It does not read the whole
+table again. No screen reader was tried: the page's markup and the
+browser's accessibility tree show the region as live. The
+reader-statistics tables are marked the same way:
+[Statistics — usage](U64-usage-statistics.md)'s
+[A22](U64-usage-statistics.md#a22).
+Question: should the table leave the live region, with a short line
+such as the new range read out instead? Lean: yes, a defect (🐞
+minor): figures heard without their rows tell a listener nothing.
+Basis: probe, 2026-12-09. <sup>f-a17</sup>
 
 ### OJS
 
@@ -2337,6 +2366,30 @@ adding one; "Subscriptions Report" 15 of 14 in the individual block,
 the header's width in every file, and every file kept one physical
 line per item.
 Issue report: [pkp-e2e#1131](https://github.com/pkp/e2e/issues/1131) ([docs/issues/U64-A20-csv-backslash-quote-splits-cell.md](../issues/U64-A20-csv-backslash-quote-splits-cell.md)).
+
+<a id="fn-f-a17"></a>
+**f-a17** — fn c: `lib/pkp/templates/stats/editorial.tpl` wraps the
+table in `div.pkpStats__table` with `role="region"` and
+`aria-live="polite"`, and no `aria-atomic`, `aria-relevant` or name;
+the "Trends" heading (`#editorialActivityTableLabel`, which names the
+table), its spinner (`aria-hidden`), `<date-range>` and "Filters" sit in
+the `pkp-header` above it, the filter panel (`.pkpStats__sidebar`)
+beside it. A range or filter change patches the changed text nodes in
+place; the rows stay the same nodes. Live-probed 2026-12-09 (Rule 5a),
+the three apps on `main` (lib/pkp `ec9b4fe8c2`), two runs, as a
+scratch context's Journal Manager and Section Editor (two sections or
+series, four received submissions) and as `manager.maya` and
+`sectioneditor.ana` on `publicknowledge`: the region was the page's
+only `aria-live` element, exposed by Chromium as `generic` with
+`live: polite`, `atomic: false`, `relevant: additions text`. "Last
+year" rewrote the middle heading ("2026-09-09 — 2026-12-08" to
+"2025-01-01 — 2025-12-31") and each middle figure that differed ("3"
+to "1"), "Total" untouched; on `publicknowledge`, where no figure
+differed, the heading alone. Choosing or dropping a name, or closing
+"Filters" with one chosen, rewrote each differing figure in both
+columns; opening "Filters" changed nothing in the region. No screen
+reader was driven. The reader-statistics tables: *Statistics —
+usage*'s f-a22.
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — fn l (`$agencies`). Live-probed 2026-09-28: td10, with the item switched off and on.
