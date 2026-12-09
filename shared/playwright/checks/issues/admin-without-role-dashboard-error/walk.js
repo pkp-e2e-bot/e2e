@@ -1,23 +1,24 @@
-// U08 A22 walk: a Site Administrator holding Reader alone in a journal opens its editorial pages.
+// U08 A22 walk (also pkp/pkp-lib#13386): a Site Administrator holding Reader alone in a journal opens its editorial pages.
 // On PKP's default test dataset (a dataset fleet, harness.md "Dataset fleets"), context
 // `publicknowledge`, users of the dataset only; the kit builds nothing.
 //   steps (default): `admin` ticks "Reader" on View Profile › "Roles", removes their own
 //     "Journal manager" ("Press manager", "Preprint Server manager") role on Settings › Users &
 //     Roles › Users › "Edit" › "Remove Role", then opens "Editor Dashboard", "Tools", "DOIs",
 //     "Statistics" › "Articles" and "Settings" › "Website": each page's Error window, side menu
-//     and the side menu's count request. Step 7 runs only when "Editor Dashboard" lists
+//     and the side menu's count request. After the dashboard, the side menu's "Search submissions"
+//     box takes the app's search word and Enter (main; pkp/pkp-lib#13386's search). Step 7 runs only when "Editor Dashboard" lists
 //     "Active submissions" (fix.diff applied): that view and its first submission's "View".
 //   noreader: the same without step 2: "Remove Role" on the last role is refused ("You cannot
 //     remove the role. At least one role must be assigned to the user."), so the pages read as a
 //     manager's.
-//   nb: the neighbour check, alone: `rvaca` (manager), `dbuskins` (section editor) and an author
+//   nb: the neighbour check, alone (for fix.diff and for pkp/pkp-lib#13575's change, fix-pr13575.diff): `rvaca` (manager), `dbuskins` (section editor) and an author
 //     open "Editor Dashboard": the same reads.
 // Reset first:  npm run fleet-prep -- --feature issues-u08e --dataset 1 --reset
 // Run:          PROBE_FEATURE=issues-u08e PROBE_AGENT=u08e node bin/probe.js all shared/playwright/checks/issues/admin-without-role-dashboard-error/walk.js [noreader|nb]
 // 3.5:          PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 PROBE_FEATURE=issues-u08e-3_5 PROBE_AGENT=u08e node bin/probe.js all …/walk.js
 const {forEachApp, launch, signIn, signOut, record, screen} = require('../../../probe');
-const {CASES, readPage, tickReader} = require('./lib.js');
-const U = require('../remove-user-upcoming-role-error/lib.js');
+const U = require('./lib.js');
+const {CASES, readPage, tickReader, searchMenu} = U;
 
 const MODE = process.argv[2] || 'steps';
 
@@ -60,6 +61,12 @@ forEachApp(async (app) => {
             const out = await readPage(page, at(path), name);
             record(name, out);
             facts.pages[name] = {status: out.status, url: out.url, errorWindow: out.errorWindow, denied: out.denied, heading: out.heading, viewsCount: out.viewsCount.map((v) => v.status), menu: out.menu.text};
+            if (name === '05-dashboard') {
+                // 5a. The side menu's "Search submissions": the app's word, Enter.
+                const s = await searchMenu(page, c.search);
+                record('05a-search', s);
+                facts.search = s.box ? {url: s.url, errorWindow: s.errorWindow, heading: s.heading, apis: s.apis.map((a) => `${a.status} ${a.path.split('?')[0]}`)} : {box: false};
+            }
         }
         // 7. Only when "Editor Dashboard" lists "Active submissions" (the fix): open that view and
         // its first submission; record the list, the workflow window and the API answers.

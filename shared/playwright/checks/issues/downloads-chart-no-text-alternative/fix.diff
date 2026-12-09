@@ -1,0 +1,102 @@
+--- a/lib/pkp/js/usage-stats-chart.js
++++ b/lib/pkp/js/usage-stats-chart.js
+@@ -105,7 +105,23 @@
+ 	optionsEvent.chartOptions = chartOptions;
+ 	document.dispatchEvent(optionsEvent);
+ 
+-	var graph, objectType, objectId, graphData, initializedEvent;
++	// Write a chart's figures to a table that only screen readers announce,
++	// the chart's text alternative (as on the Statistics > Articles page)
++	var fillTable = function (table, caption, labels, data) {
++		table.textContent = '';
++		table.createCaption().textContent = caption;
++		var tbody = table.createTBody();
++		for (var i = 0; i < labels.length; i++) {
++			var row = tbody.insertRow();
++			var th = document.createElement('th');
++			th.scope = 'row';
++			th.textContent = labels[i];
++			row.appendChild(th);
++			row.insertCell().textContent = data[i];
++		}
++	};
++
++	var graph, objectType, objectId, graphData, initializedEvent, table;
+ 	pkpUsageStats.charts = {};
+ 	for (var g = 0; g < graphs.length; g++) {
+ 		graph = graphs[g];
+@@ -171,9 +187,20 @@
+ 			options: chartOptions,
+ 		});
+ 
++		// Hide the canvas from screen readers and give them its figures as a table
++		graph.setAttribute('aria-hidden', 'true');
++		table = document.createElement('table');
++		table.className = 'pkp_screen_reader usageStatsTable';
++		// Hidden here too, for themes that do not define .pkp_screen_reader
++		table.style.cssText =
++			'position:absolute;width:1px;height:1px;margin:-1px;padding:0;' +
++			'overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
++		graph.parentNode.insertBefore(table, graph.nextSibling);
++		fillTable(table, graphData.label, labelsArray, dataArray);
++
+ 		// Add toggle button when there is more than 12 months of data
+ 		if (allTimeData.length > 12) {
+-			(function(chart, graph, allTimeData, allTimeLabels) {
++			(function(chart, graph, table, label, allTimeData, allTimeLabels) {
+ 				var showingAllTime = false;
+ 				var toggleBtn = document.createElement('button');
+ 				toggleBtn.type = 'button';
+@@ -184,12 +211,13 @@
+ 					chart.data.labels = showingAllTime ? allTimeLabels : allTimeLabels.slice(-12);
+ 					chart.data.datasets[0].data = showingAllTime ? allTimeData : allTimeData.slice(-12);
+ 					chart.update();
++					fillTable(table, label, chart.data.labels, chart.data.datasets[0].data);
+ 					toggleBtn.textContent = showingAllTime
+ 						? pkpUsageStats.locale.lastYear
+ 						: pkpUsageStats.locale.allTime;
+ 				});
+ 				graph.parentNode.insertBefore(toggleBtn, graph.nextSibling);
+-			})(pkpUsageStats.charts[objectType + '_' + objectId], graph, allTimeData, allTimeLabels);
++			})(pkpUsageStats.charts[objectType + '_' + objectId], graph, table, graphData.label, allTimeData, allTimeLabels);
+ 		}
+ 
+ 		// Fire an event when the chart is initialized
+--- a/lib/ui-library/src/frontend/components/PkpUsageChart/PkpUsageChart.vue
++++ b/lib/ui-library/src/frontend/components/PkpUsageChart/PkpUsageChart.vue
+@@ -1,6 +1,15 @@
+ <template>
+ 	<div v-if="store.hasData" :style="props.styles">
+-		<canvas ref="canvasRef"></canvas>
++		<canvas ref="canvasRef" aria-hidden="true"></canvas>
++		<table class="sr-only">
++			<caption>{{ store.statsData?.label }}</caption>
++			<tbody>
++				<tr v-for="(value, index) in chartArrays.dataArray" :key="index">
++					<th scope="row">{{ chartArrays.labelsArray[index] }}</th>
++					<td>{{ value }}</td>
++				</tr>
++			</tbody>
++		</table>
+ 	</div>
+ 	<div v-else-if="noStatsMessage">
+ 		{{ noStatsMessage }}
+@@ -110,6 +119,9 @@
+ 	},
+ }));
+ 
++// The months and figures the chart draws, also written to a table for screen readers
++const chartArrays = computed(() => store.buildChartArrays());
++
+ const mergedOptions = computed(() =>
+ 	merge(defaultChartOptions.value, props.chartOptions),
+ );
+@@ -117,7 +129,7 @@
+ onMounted(() => {
+ 	if (!canvasRef.value || !store.hasData) return;
+ 
+-	const {dataArray, labelsArray} = store.buildChartArrays();
++	const {dataArray, labelsArray} = chartArrays.value;
+ 
+ 	chartInstance = new Chart(canvasRef.value, {
+ 		type: store.chartType,
