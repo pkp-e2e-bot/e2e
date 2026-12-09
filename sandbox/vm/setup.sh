@@ -247,12 +247,15 @@ systemctl restart plugin-sandbox.socket
 # The sudoers grant the socket replaced: sudo is closed to the bot.
 rm -f /etc/sudoers.d/plugin-sandbox
 # The bot's new files readable by its own group at most, and its /tmp its
-# own, so a review's working files are no one else's (effective at the
-# bot's next restart).
+# own, so a review's working files are no one else's; and every thread and
+# routine started on Opus, whatever a `/model` run as e2e last saved in its
+# settings.json (ANTHROPIC_MODEL outranks that file; the agents that pin a
+# model keep it). All effective at the bot's next restart.
 if [[ -e /etc/systemd/system/claude-threads.service ]]; then
     install -d -m 755 /etc/systemd/system/claude-threads.service.d
     printf '%s\n' '[Service]' 'UMask=0027' > /etc/systemd/system/claude-threads.service.d/umask.conf
     printf '%s\n' '[Service]' 'PrivateTmp=yes' > /etc/systemd/system/claude-threads.service.d/private-tmp.conf
+    printf '%s\n' '[Service]' 'Environment=ANTHROPIC_MODEL=claude-opus-5-5' > /etc/systemd/system/claude-threads.service.d/model.conf
     systemctl daemon-reload
 fi
 
