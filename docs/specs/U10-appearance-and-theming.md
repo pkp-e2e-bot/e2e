@@ -289,23 +289,46 @@ September 2026 at 3:05 in the afternoon. <sup>j</sup> <sup>td7</sup>
    holding the logo or the journal's name and the primary menu) takes the
    chosen colour on its next load; a browser that opened the journal's
    pages before may show it late (Rule 6a). With a light colour chosen
-   in the box the header's text turns dark so it stays readable; a light
-   colour that a program stores through the REST API as a three-digit
-   code ("#fff") leaves the text white ⚠ [A27](#a27). A code the colour
-   box cannot read as a colour ("red", "#12345", or a three-digit code
-   such as "#fff") stays in the box but changes nothing: "Save" shows
-   "Saved" and keeps the colour chosen before. <sup>l</sup> <sup>td11</sup>
+   in the box the header's text turns dark so it stays readable. A code
+   the colour box cannot read as a colour ("red", "#12345", or a
+   three-digit code such as "#fff") stays in the box but changes
+   nothing: "Save" shows "Saved" and keeps the colour chosen before.
+   A colour stored without the box: Rule 6b. <sup>l</sup> <sup>td11</sup>
 
 6a. **A browser that opened the journal before.** After a "Colour" save,
     a browser that never opened the journal's pages shows the new colour
     at once. A browser that already opened them, a visitor's or the
     manager's own, may keep the old colour on its next pages and a plain
-    reload, for a while that grows with how long the old colour had stood
-    unchanged when that browser opened the pages ⚠ [A10](#a10). Opened
-    right after the previous save, its next load shows the new colour.
-    Opened three minutes after it, with the new colour saved at once: a
-    reload a few seconds after opening shows the old colour, one half a
-    minute after, the new. <sup>l</sup>
+    reload for a while ⚠ [A10](#a10). The style sheet that carries a
+    journal's theme settings (not the one uploaded on "Advanced") is
+    made afresh after every "Theme" save on any journal of the site, the
+    next time a page of that journal is opened; the older that sheet was
+    when the browser opened the pages, the longer the browser keeps the
+    old colour. <sup>l</sup>
+   - Opened right after the journal's previous save, the browser's next
+     load shows the new colour. <sup>l</sup>
+   - Opened three minutes after it, with the new colour saved at once:
+     a reload a few seconds after opening shows the old colour, one
+     half a minute after, the new. <sup>l</sup>
+   - Opened right after another journal of the site saved its "Theme"
+     tab, though this journal's colour had stood for three minutes,
+     with this journal's new colour saved seconds later: a reload right
+     after that save shows the new colour, while a browser that opened
+     the journal before the other journal's save still shows the old
+     one on a reload at that moment. <sup>l</sup>
+
+6b. **A colour stored without the box.** A program can store the
+    header's colour through the REST API, without the colour box, and so
+    store codes the box never sends (Rule 6). What each does: <sup>l</sup>
+   - A light colour as three digits ("#fff", "#ff0") colours the header
+     but leaves its text white ⚠ [A27](#a27). <sup>l</sup>
+   - Two or five digits ("#12", "#12345") leave the header with no
+     background, its white name and menu links unseen on the white page
+     ⚠ [A28](#a28); under another theme, one that works other shades
+     out of the header's colour, the public pages may lose their
+     styling altogether ⚠ [A30](#a30). <sup>l</sup>
+   - A colour sent as anything but text (a list, for one) fails with a
+     server error and stores nothing ⚠ [A29](#a29). <sup>l</sup>
 
 7. **The summary on the home page.** Ticked, the home page gains a
    section headed "About the Journal" ("About the Press", "About the
@@ -1347,7 +1370,10 @@ Left out of the scenarios above, by reason:
   - A24 (the site's "Default Theme" switched off, a programming-interface read of the site's theme failing with a server error; Rule 4a)
   - A25 (a chosen theme's home page shown once in two tries on a press or preprint server; Rule 4)
   - A26 (the theme in use unticked, "Save" under "Theme" failing with a server error, on a journal and on the site; Rule 4b)
-  - A27 (a light colour stored as a three-digit code through the REST API, the header's text left white; Rule 6)
+  - A27 (a light colour stored as a three-digit code through the REST API, the header's text left white; Rule 6b)
+  - A28 (a colour stored as two or five digits through the REST API, the header left without a background; Rule 6b)
+  - A29 (a theme save through the REST API with the colour sent as a list, failing with a server error; Rule 6b)
+  - A30 (a two- or five-digit colour under a theme that works other shades out of it, the public pages possibly unstyled; Rule 6b)
   - OJS2 (a first issue created on a journal that never saved "Theme", the home page switching by itself {OJS}; Rule 10)
   - OJS3 (a published issue's articles absent from "Latest Publications", the list ordered by submission {OJS}; Rule 13)
   - OJS4 (the Settings Wizard showing another organization for a journal with no issue {OJS}; Rule 34; scenario 2 marks it)
@@ -1376,7 +1402,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-09-24; A10–A12
-2026-09-28; A13, A14 2026-09-29; A15–A20 2026-10-05; A21 2026-10-14; A22 2026-10-21; A23–A26 2026-10-23; OMP3 2026-11-04; A27 2026-12-08), unreviewed unless an entry notes
+2026-09-28; A13, A14 2026-09-29; A15–A20 2026-10-05; A21 2026-10-14; A22 2026-10-21; A23–A26 2026-10-23; OMP3 2026-11-04; A27 2026-12-08; A28–A30 2026-12-09), unreviewed unless an entry notes
 otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
@@ -1400,6 +1426,8 @@ otherwise; the team settles them on spec review.
 | [A24](#a24) | A REST API client reading the site's theme gets a server error while "Default Theme" is switched off on the site | 🐞 | low · crash: server | issues (claude), 2026-10-26 — re-verified |
 | [A26](#a26) | "Save" under "Theme" fails with a server error while the theme in use is unticked | 🐞 | low · crash: server | issues (claude), 2026-10-27 — re-verified |
 | [A27](#a27) | A light "Colour" stored as three digits leaves the header's text white on every public page | 🐞 | minor | — |
+| [A28](#a28) | A "Colour" stored as two or five digits leaves every public page's header without a background, its name and menu unseen | 🐞 | minor | — |
+| [A29](#a29) | A theme save that sends the colour as anything but text fails with a server error | 🐞 | minor · crash: server | — |
 | [OJS5](#ojs5) | Unticking every "Journal Content Organization" box says "Saved", but the home page keeps the current issue | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
 | [OJS6](#ojs6) | On a journal's home page, each "Latest Publications" title is a heading at the section's own level | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [OMP2](#omp2) | A press's category page shows only its first page of books, with no way to the rest | 🐞 | medium | issues (claude), 2026-10-03 — re-verified |
@@ -1409,6 +1437,7 @@ otherwise; the team settles them on spec review.
 | [A14](#a14) | Before "Editorial Masthead" is first saved, roles of the same level change places between openings of the tab | ❓ | minor | — |
 | [A19](#a19) | In French (Canada), the same time reads "a.m." on a discussion's messages and "AM" on a library file | ❓ | minor | — |
 | [A25](#a25) | On a press and a preprint server, a newly chosen theme's own home page did not show in one of two tries | ❓ | user-visible | — |
+| [A30](#a30) | Under a theme that works other shades out of the header's colour, a colour stored as two or five digits may leave the public pages unstyled | ❓ | latent | — |
 | [OJS2](#ojs2) | A journal's home page switches from its recent articles to an empty current-issue section when the first issue is created | ❓ | user-visible | — |
 | [OJS3](#ojs3) | "Include recent most published articles" lists only articles outside a published issue, by submission date | ❓ | minor | — |
 | [OJS4](#ojs4) | The Settings Wizard shows the current issue's table of contents ticked for a journal with no issue, and a save there stores it | ❓ | minor | — |
@@ -1555,15 +1584,18 @@ The manager saves a new "Colour" on "Theme" and sees "Saved". A browser
 that has already opened the journal's pages, a visitor's or the
 manager's own, keeps the old header colour on its next page and a
 plain reload, while a browser that never opened the journal shows the
-new one. How long it keeps the old colour grows with how long that colour had
-stood unchanged before its visit, so a journal whose look has not changed
-for a long time gives its returning visitors the old colour the longest.
-The site's own pages behave the same
+new one. How long it keeps the old colour grows with how old the
+journal's theme style sheet was when the browser opened the pages, and
+that sheet is made afresh after a "Theme" save on any journal of the
+site (Rule 6a). So on a site where no journal has saved its theme for a
+long time, returning visitors keep the old colour the longest, while
+one journal's save shortens the wait for visitors who open another
+journal after it. The site's own pages behave the same
 ([Site settings](U60-site-settings.md#a9)). Question: should a saved
 theme change reach every visitor on their next load? Lean: yes, a
 defect: the style sheet's address should change when the theme's
 settings do, or the browser should be told to check the sheet on every
-load. Basis: probe. <sup>f-a10</sup>
+load. Basis: probe, 2026-12-09. <sup>f-a10</sup>
 
 <a id="a11"></a>
 **A11 — In French, a press's or preprint server's "Entête" settings say the role order is for "the journal's" editorial team page** · 🐞 · low.
@@ -1861,6 +1893,44 @@ box keeps the three-digit code, so nothing on the tab shows the manager
 why the header cannot be read. The colour box itself never stores a
 three-digit code (Rule 6).
 Basis: probe, 2026-12-08. <sup>f-a27</sup>
+
+<a id="a28"></a>
+**A28 — A "Colour" stored as two or five digits leaves every public page's header without a background, its name and menu unseen** · 🐞 · minor.
+A program that stores the header's colour through the REST API may
+send two or five digits ("#12", "#12345"), which no browser reads as a
+colour; the API accepts and stores them. The header of every public
+page then has no background at all: its white name and menu links
+stand on the white page, so the header looks empty on the home page
+and on About. The "Theme" tab shows "#000000" in the colour box, and
+pressing "Save" there without touching the box sends the stored code
+back and shows "Saved", so nothing on the tab tells the manager why the
+header is blank. The colour box itself never stores such a code
+(Rule 6).
+Basis: probe, 2026-12-09. <sup>f-a28</sup>
+
+<a id="a29"></a>
+**A29 — A theme save that sends the colour as anything but text fails with a server error** · 🐞 · minor · crash: server.
+A program that saves the journal's theme through the REST API and sends
+the header's colour as a list ("#fff" inside brackets) instead of text
+gets a server error back, not a refusal that names the field. Nothing
+is stored: the header keeps its colour, and the "Theme" tab still
+shows and saves it. The tab itself always sends the colour as text, so
+only a program meets this.
+Basis: probe, 2026-12-09. <sup>f-a29</sup>
+
+<a id="a30"></a>
+**A30 — Under a theme that works other shades out of the header's colour, a colour stored as two or five digits may leave the public pages unstyled** · ❓ · latent.
+"Default Theme" puts the stored colour into the header as it is
+([A28](#a28)). A theme that works lighter or darker shades out of it
+cannot read "#12" or "#12345" as a colour, and the style sheet that
+carries the journal's look may then fail to load, leaving every public
+page without its styling until a readable colour is saved. No theme a
+test install carries does this, so it has not been seen there. Question:
+does a stored two- or five-digit colour unstyle every public page under
+such a theme? Lean: yes, a defect, the same stored code as A28 with a
+wider reach; settled by a theme built on "Default Theme" that lightens
+the header's colour, "#12" stored, then any public page opened.
+Basis: code, 2026-12-09. <sup>f-a30</sup>
 
 ### OJS
 
@@ -2250,10 +2320,27 @@ before when the typed code is not one it can read (live-probed
 2026-09-24, "red" and "#12345"; 2026-12-08, also "#fff" and "#ff0",
 all three apps, two runs each: the box kept the typed text, "Save"
 sent the colour chosen before and showed "Saved", and the stored colour
-and the header were unchanged). The compiled
+and the header were unchanged; re-probed 2026-12-09, the same for
+"red", "#12345", "#fff" and "#ff0", all three apps, two runs). A theme
+save through `PUT api/v1/contexts/{id}/theme` with `baseColour` `null`
+answers 200 with `baseColour` null and stores a NULL row; the header
+and the tab's colour box then read "#1E6292", and an untouched "Save"
+stores "#1E6292" (live-probed 2026-12-09, all three apps, three runs;
+whether `preg_match()` on null logs a deprecation was not settled, the
+test servers not reporting `E_DEPRECATED`). Other shapes: notes f-a27,
+f-a28, f-a29, f-a30. The compiled
 stylesheet is served by `PKP\controllers\page\PageHandler::css()`
 (`$$$call$$$/page/page/css?name=stylesheet`), cached per context as
-`cache/{contextId}-stylesheet-{hash}.css` and cleared on every theme save.
+`cache/{contextId}-stylesheet-{hash}.css` (the site's own as
+`cache/-stylesheet-{hash}.css`, its context id empty). A context's
+theme save calls `PKPTemplateManager::clearCssCache()`, which deletes
+`cache/*.css`: every context's and the site's compiled sheet, not the
+saved context's alone (live-probed 2026-12-09, all three apps, two
+runs: right after one journal's save its own, a second journal's and
+the site's sheet files were all gone); each sheet is compiled again on
+its own next page request. The site's theme save
+(`PKPSiteController`), a theme switch and Administration's "Delete
+Template Cache" call the same method (code read, not driven).
 The sheet keeps the same address whatever the settings, and is sent with
 `Last-Modified` (the time it was last compiled) and `Content-Length`
 only: no `Cache-Control`, `ETag` or `Expires`; a conditional request
@@ -2262,7 +2349,9 @@ only: no `Cache-Control`, `ETag` or `Expires`; a conditional request
 heuristic share of the copy's age (a tenth, in the browser driven). The
 fonts of "Typography" are set as variables of the same compiled sheet
 (code read), so they would lag the same way; not driven. Live-probed
-2026-09-28 (Rules 2, 6, 6a; A10; all three apps, two runs): note f-a10.
+2026-09-28 (Rules 2, 6, 6a; A10; all three apps, two runs): note f-a10;
+re-probed 2026-12-09 (Rules 6, 6a, 6b; the address and the headers
+unchanged, before and after every save).
 
 <a id="fn-m"></a>
 **m — the home page.** OJS `APP\pages\index\IndexHandler::index()` with
@@ -2498,6 +2587,16 @@ primary locale's (Rules 3a, 3b; note j). A context without
 `ThemePlugin::displayUsageStatsGraph()` and print
 `plugins.themes.default.displayStats.downloads` "Downloads" and
 `…noStats` "Download data is not yet available.". Code read 2026-09-24.
+`displayUsageStatsGraph()` labels the months from
+`plugins.themes.default.displayStats.monthInitials`, and
+`ThemePlugin::getUsageStatsChartData()`, which OJS's Eidos theme calls
+for its article page's "Metrics" tab, takes the months from that key
+and the no-data text from `…noStats`, whatever theme draws the chart;
+no theme the apps ship has keys of its own (code read 2026-12-09). Live-probed 2026-12-09
+(OJS, two runs): on a journal using Eidos the "Metrics" chart's months
+read "Jan" … "Dec" while "Default Theme" is ticked on the Plugins list;
+what it shows with "Default Theme" unticked is
+[The Eidos theme](U76-the-eidos-theme.md)'s.
 
 <a id="fn-sc"></a>
 **sc — the scenarios' givens.** Where each scenario runs: every one on
@@ -2661,7 +2760,23 @@ asked the server and showed rgb(139, 0, 0). The span fits a tenth of the
 copy's age (185 s, about 18 s); by that rule a look unchanged for days
 lasts hours (not driven). The tab reopened on "#8B0000"; the header's
 links stayed white. The same caching on the site's pages: the Site
-settings spec's A9.
+settings spec's A9. Re-probed 2026-12-09 (Rule 6a; A10; all three apps,
+two runs, a manager and signed-out visitors in fresh browsers on
+scratch journals): a visitor opening the home page 1–3 s after
+"#8B0000" was saved, "#000080" saved at once, saw "#000080" on its
+reload at 2.4–8.6 s and on About, the sheet asked for each time. With
+sheets compiled 196–203 s before a visitor opened them and the next
+colour saved 1.7–2.3 s after, its reload at 2.5–3.2 s and About at
+7.7–8.5 s came from the browser's cache and stayed "#000080", the
+reload at 32.7–33.8 s showed "#006400"; the manager's own tab likewise
+(About at 3.4–4.2 s old, the home page at 34.7–35.0 s new). Two
+journals A and B on one site, B's colour unchanged for 201–205 s: right
+after A's "Theme" save, the cache held no sheet file of A's, B's or the
+site's (note l). Browser v3 had opened B before A's save (its copy
+196–201 s old) and browser v4 opened B after it (B's sheet compiled
+then, its copy 0 s old); B saved "#8B4513" 4.9–5.6 s later; v4's
+reload at 5.8–6.6 s showed "#8B4513", v3's at 6.7–7.5 s kept
+"#4B0082".
 
 <a id="fn-f-a11"></a>
 **f-a11** — lib/pkp `locale/fr_CA/manager.po`
@@ -3038,6 +3153,41 @@ yellow header with white text (1.07:1); "#FFFFFF" stored the same way
 gave a white header with `rgba(0, 0, 0, 0.84)` text (21:1). The tab
 then showed "#FFFFFF" ("#FFFF00" after "#ff0") in the colour box; "Save"
 pressed untouched sent "#fff" back, showed "Saved" and changed nothing.
+Re-probed 2026-12-09 (Rule 6b; all three apps, three runs): the same
+readings.
+
+<a id="fn-f-a28"></a>
+**f-a28** — `DefaultThemePlugin::saveOption()` admits
+`/^#[0-9a-fA-F]{1,6}$/` (note f-a27), so `PUT api/v1/contexts/{id}/theme`
+stores two or five digits, and the compiled sheet reads `.pkp_structure_head{background-color:#12;…}` for
+"#12" and `background-color:#123 45` for "#12345", which the browser
+drops. Live-probed 2026-12-09 (Rule 6b; OJS, OMP and OPS `main`, three
+runs each), as the manager with the "Theme" tab's own request body:
+200, the answer and `plugin_settings` holding the value sent; a fresh
+visitor's header on the home page and "About" had the background
+`rgba(0, 0, 0, 0)` with the name and menu links `rgb(255, 255, 255)`
+on the white page, the header showing blank. The tab's colour box then
+read "#000000"; "Save" pressed untouched sent "#12" ("#12345") back,
+answered 200, showed "Saved" and changed nothing.
+
+<a id="fn-f-a29"></a>
+**f-a29** — `DefaultThemePlugin::saveOption()` runs `preg_match()` on
+the value unchecked, so a non-string `baseColour` throws a `TypeError`.
+Live-probed 2026-12-09 (Rule 6b; OJS, OMP and OPS `main`, three runs
+each), as the manager, `PUT api/v1/contexts/{id}/theme` with the tab's
+own body and `baseColour` `["#fff"]`: 500 (the server log's line
+`[500]: PUT /index.php/<context>/api/v1/contexts/{id}/theme`),
+`plugin_settings` still "#1E6292", the header unchanged; the tab then
+read "#1E6292" and an untouched "Save" answered 200 with "Saved".
+
+<a id="fn-f-a30"></a>
+**f-a30** — `PageHandler::css()` compiles the theme's LESS
+(`PKPTemplateManager::compileLess()`) with no catch around it, so a
+compile error answers the sheet's request with a server error and the
+pages load no theme sheet. The Default Theme uses `@bg-base` plainly
+(note f-a28), and Eidos uses CSS variables; no theme on the test
+installs passes the colour to a LESS colour function such as
+`lighten()`, so it was not driven (code read 2026-12-09).
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1** — `journalContentOrganization` is added by OJS's

@@ -257,12 +257,23 @@ September 2026 at 3:05 in the afternoon. <sup>j</sup> <sup>td7</sup>
     a browser that never opened the journal's pages shows the new colour
     at once. A browser that already opened them, a visitor's or the
     manager's own, may keep the old colour on its next pages and a plain
-    reload, for a while that grows with how long the old colour had stood
-    unchanged when that browser opened the pages ⚠ [A10](#a10). Opened
-    right after the previous save, its next load shows the new colour.
-    Opened three minutes after it, with the new colour saved at once: a
-    reload a few seconds after opening shows the old colour, one half a
-    minute after, the new. <sup>l</sup>
+    reload for a while ⚠ [A10](#a10). The style sheet that carries a
+    journal's theme settings (not the one uploaded on "Advanced") is
+    made afresh after every "Theme" save on any journal of the site, the
+    next time a page of that journal is opened; the older that sheet was
+    when the browser opened the pages, the longer the browser keeps the
+    old colour. <sup>l</sup>
+   - Opened right after the journal's previous save, the browser's next
+     load shows the new colour. <sup>l</sup>
+   - Opened three minutes after it, with the new colour saved at once:
+     a reload a few seconds after opening shows the old colour, one
+     half a minute after, the new. <sup>l</sup>
+   - Opened right after another journal of the site saved its "Theme"
+     tab, though this journal's colour had stood for three minutes,
+     with this journal's new colour saved seconds later: a reload right
+     after that save shows the new colour, while a browser that opened
+     the journal before the other journal's save still shows the old
+     one on a reload at that moment. <sup>l</sup>
 
 7. **The summary on the home page.** Ticked, the home page gains a
    section headed "About the Journal" ("About the Press", "About the
@@ -1384,15 +1395,18 @@ The manager saves a new "Colour" on "Theme" and sees "Saved". A browser
 that has already opened the journal's pages, a visitor's or the
 manager's own, keeps the old header colour on its next page and a
 plain reload, while a browser that never opened the journal shows the
-new one. How long it keeps the old colour grows with how long that colour had
-stood unchanged before its visit, so a journal whose look has not changed
-for a long time gives its returning visitors the old colour the longest.
-The site's own pages behave the same
+new one. How long it keeps the old colour grows with how old the
+journal's theme style sheet was when the browser opened the pages, and
+that sheet is made afresh after a "Theme" save on any journal of the
+site (Rule 6a). So on a site where no journal has saved its theme for a
+long time, returning visitors keep the old colour the longest, while
+one journal's save shortens the wait for visitors who open another
+journal after it. The site's own pages behave the same
 ([Site settings](U60-site-settings.md#a9)). Question: should a saved
 theme change reach every visitor on their next load? Lean: yes, a
 defect: the style sheet's address should change when the theme's
 settings do, or the browser should be told to check the sheet on every
-load. Basis: probe. <sup>f-a10</sup>
+load. Basis: probe, 2026-12-09. <sup>f-a10</sup>
 
 <a id="a11"></a>
 **A11 — In French, a press's or preprint server's "Entête" settings say the role order is for "the journal's" editorial team page** · 🐞 · low.
@@ -1899,7 +1913,16 @@ before when the typed code is not one it can read (live-probed
 2026-09-24, "red" and "#12345"). The compiled
 stylesheet is served by `PKP\controllers\page\PageHandler::css()`
 (`$$$call$$$/page/page/css?name=stylesheet`), cached per context as
-`cache/{contextId}-stylesheet-{hash}.css` and cleared on every theme save.
+`cache/{contextId}-stylesheet-{hash}.css` (the site's own as
+`cache/-stylesheet-{hash}.css`, its context id empty). A context's
+theme save calls `PKPTemplateManager::clearCssCache()`, which deletes
+`cache/*.css`: every context's and the site's compiled sheet, not the
+saved context's alone (live-probed on `ore` 2026-12-09, OJS, one run:
+right after one journal's save its own, a second journal's and the
+site's sheet files were all gone); each sheet is compiled again on its
+own next page request. The site's theme save (`PKPSiteController`), a
+theme switch and Administration's "Delete Template Cache" call the
+same method (code read on `ore`, not driven).
 The sheet keeps the same address whatever the settings, and is sent with
 `Last-Modified` (the time it was last compiled) and `Content-Length`
 only: no `Cache-Control`, `ETag` or `Expires`; a conditional request
@@ -1908,7 +1931,9 @@ only: no `Cache-Control`, `ETag` or `Expires`; a conditional request
 heuristic share of the copy's age (a tenth, in the browser driven). The
 fonts of "Typography" are set as variables of the same compiled sheet
 (code read), so they would lag the same way; not driven. Live-probed
-2026-09-28 (Rules 2, 6, 6a; A10; all three apps, two runs): note f-a10.
+2026-09-28 (Rules 2, 6, 6a; A10; all three apps, two runs): note f-a10;
+re-probed on `ore` 2026-12-09 (Rule 6a; OJS; the address and the
+headers unchanged, before and after every save).
 
 <a id="fn-m"></a>
 **m — the home page.** OJS `APP\pages\index\IndexHandler::index()` with
@@ -2288,7 +2313,25 @@ asked the server and showed rgb(139, 0, 0). The span fits a tenth of the
 copy's age (185 s, about 18 s); by that rule a look unchanged for days
 lasts hours (not driven). The tab reopened on "#8B0000"; the header's
 links stayed white. The same caching on the site's pages: the Site
-settings spec's A9.
+settings spec's A9. Re-probed on `ore` 2026-12-09 (Rule 6a; A10; OJS,
+one run, a manager and signed-out visitors in fresh browsers on scratch
+journals): a visitor opening the home page right after "#8B0000" was
+saved, "#000080" saved at once, saw "#000080" on its reload at 5.5 s,
+the sheet asked for again. With sheets compiled 208–213 s before the
+visitors opened them and A's next colour "#006400" saved 13.7 s after,
+the visitor's reload at 19.2 s came from the browser's cache and stayed
+"#000080", as did the manager's own tab on About at 24.2 s; the
+visitor's reload at 54.5 s and the manager's home page at 58.1 s asked
+again and showed "#006400". Two journals A and B on one site, B's
+colour unchanged for 228 s: right before A's "Theme" save the
+cache held A's, B's and the site's sheet files, right after it none of
+them (note l). Browser v4 opened B 17 s after A's save (B's sheet
+compiled then, its copy 0 s old, "#4B0082"); B saved "#8B4513" 4.6 s
+later; v4's reload 2.9 s after that save showed "#8B4513". Browser v3
+had opened B before A's save (its copy 208 s old); in this run its
+reload came 34.5 s after it opened, past a tenth of that copy's age,
+asked the server and showed "#8B4513" too, so the run did not catch v3
+on the old colour (the `main` run did, its reload 7 s after opening).
 
 <a id="fn-f-a11"></a>
 **f-a11** — lib/pkp `locale/fr_CA/manager.po`
