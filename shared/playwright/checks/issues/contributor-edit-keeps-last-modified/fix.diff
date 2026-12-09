@@ -1,0 +1,264 @@
+--- a/lib/pkp/classes/publication/DAO.php
++++ b/lib/pkp/classes/publication/DAO.php
+@@ -25,6 +25,7 @@
+ use Illuminate\Support\LazyCollection;
+ use PKP\controlledVocab\ControlledVocab;
+ use PKP\controlledVocab\ControlledVocabEntry;
++use PKP\core\Core;
+ use PKP\core\EntityDAO;
+ use PKP\core\interfaces\CollectorInterface;
+ use PKP\core\traits\EntityWithParent;
+@@ -533,4 +534,17 @@
+     {
+         return $q->whereNotNull('p.doi_id');
+     }
++
++    /**
++     * Set a publication's last_modified to now, without saving the rest of it.
++     *
++     * For the writes to a publication's child records (contributors, citations,
++     * data citations), which change the publication without going through edit().
++     */
++    public function stampModified(int $publicationId): void
++    {
++        DB::table($this->table)
++            ->where($this->primaryKeyColumn, $publicationId)
++            ->update(['last_modified' => Core::getCurrentDate()]);
++    }
+ }
+--- a/lib/pkp/classes/publication/Repository.php
++++ b/lib/pkp/classes/publication/Repository.php
+@@ -1379,4 +1379,13 @@
+         $reviewRound = $roundsWithoutPublicationAssociation->first();
+         $reviewRoundDao->updatePublicationId($reviewRound->getId(), $newPublication->getId());
+     }
++
++    /**
++     * Record that a publication changed through one of its child records
++     * (a contributor, a citation, a data citation) saved on its own.
++     */
++    public function stampModified(int $publicationId): void
++    {
++        $this->dao->stampModified($publicationId);
++    }
+ }
+--- a/lib/pkp/classes/author/Repository.php
++++ b/lib/pkp/classes/author/Repository.php
+@@ -216,6 +216,8 @@
+ 
+         Hook::call('Author::add', [$author]);
+ 
++        Repo::publication()->stampModified($author->getData('publicationId'));
++
+         return $author->getId();
+     }
+ 
+@@ -233,6 +235,8 @@
+         $this->dao->update($newAuthor);
+ 
+         Repo::author()->get($newAuthor->getId());
++
++        Repo::publication()->stampModified($newAuthor->getData('publicationId'));
+     }
+ 
+     /**
+@@ -248,6 +252,8 @@
+         $this->dao->resetContributorsOrder($author->getData('publicationId'));
+ 
+         Hook::call('Author::delete', [$author]);
++
++        Repo::publication()->stampModified($author->getData('publicationId'));
+     }
+ 
+     /**
+@@ -361,5 +367,7 @@
+ 
+             $seq++;
+         }
++
++        Repo::publication()->stampModified($publicationId);
+     }
+ }
+--- a/lib/pkp/classes/orcid/actions/VerifyIdentityWithOrcid.php
++++ b/lib/pkp/classes/orcid/actions/VerifyIdentityWithOrcid.php
+@@ -175,6 +175,8 @@
+     {
+         if ($this->identity instanceof Author) {
+             Repo::author()->dao->update($this->identity);
++            // A verified iD changes what the item page shows for this contributor
++            Repo::publication()->stampModified($this->identity->getData('publicationId'));
+         } else if ($this->identity instanceof User) {
+             Repo::user()->dao->update($this->identity);
+         } else {
+--- a/lib/pkp/classes/citation/Repository.php
++++ b/lib/pkp/classes/citation/Repository.php
+@@ -138,6 +138,7 @@
+     {
+         $id = $this->dao->insert($citation);
+         Hook::call('Citation::add', [$citation]);
++        Repo::publication()->stampModified($citation->getData('publicationId'));
+         return $id;
+     }
+ 
+@@ -148,6 +149,7 @@
+         $newCitation->setAllData(array_merge($newCitation->_data, $params));
+         Hook::call('Citation::edit', [$newCitation, $citation, $params]);
+         $this->dao->update($newCitation);
++        Repo::publication()->stampModified($newCitation->getData('publicationId'));
+     }
+ 
+     /** @copydoc DAO::delete() */
+@@ -156,6 +158,7 @@
+         Hook::call('Citation::delete::before', [$citation]);
+         $this->dao->delete($citation);
+         Hook::call('Citation::delete', [$citation]);
++        Repo::publication()->stampModified($citation->getData('publicationId'));
+     }
+ 
+     /**
+@@ -203,6 +206,7 @@
+     public function deleteByPublicationId(int $publicationId): void
+     {
+         $this->dao->deleteByPublicationId($publicationId);
++        Repo::publication()->stampModified($publicationId);
+     }
+ 
+     /**
+@@ -235,7 +239,7 @@
+         // is sequential, so a raw !== comparison would false-mismatch even when nothing changed.
+         if (array_values($existingRawCitations) !== array_values($citationStrings)) {
+             $importedCitations = [];
+-            $this->deleteByPublicationId($publicationId);
++            $this->dao->deleteByPublicationId($publicationId);
+             if (is_array($citationStrings) && !empty($citationStrings)) {
+                 foreach ($citationStrings as $seq => $rawCitationString) {
+                     if (!empty($rawCitationString)) {
+@@ -259,6 +263,8 @@
+             }
+ 
+             Hook::call('Citation::importCitations::after', [$publicationId, $existingCitations, $importedCitations]);
++
++            Repo::publication()->stampModified($publicationId);
+         }
+     }
+ 
+@@ -295,7 +301,7 @@
+         $citationTokenizer = new CitationListTokenizerFilter();
+         $citationStrings = $rawCitationList ? $citationTokenizer->execute($rawCitationList) : [];
+ 
+-        $lastSeq = $this->getLastSeq($publicationId);
++        $lastSeq = $firstSeq = $this->getLastSeq($publicationId);
+ 
+         $rejectedCitations = [];
+         if (is_array($citationStrings) && !empty($citationStrings)) {
+@@ -324,6 +330,10 @@
+             }
+         }
+ 
++        if ($lastSeq > $firstSeq) {
++            Repo::publication()->stampModified($publicationId);
++        }
++
+         return implode(PHP_EOL, $rejectedCitations);
+     }
+ 
+--- a/lib/pkp/classes/dataCitation/DataCitation.php
++++ b/lib/pkp/classes/dataCitation/DataCitation.php
+@@ -15,6 +15,7 @@
+ 
+ namespace PKP\dataCitation;
+ 
++use APP\facades\Repo;
+ use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+ use Illuminate\Database\Eloquent\Model;
+ use PKP\core\traits\ModelWithSettings;
+@@ -85,6 +86,9 @@
+                 }
+             }
+         });
++
++        static::saved(fn (self $model) => Repo::publication()->stampModified((int) $model->publicationId));
++        static::deleted(fn (self $model) => Repo::publication()->stampModified((int) $model->publicationId));
+     }
+ 
+     /**
+--- a/lib/pkp/api/v1/dataCitations/PKPDataCitationController.php
++++ b/lib/pkp/api/v1/dataCitations/PKPDataCitationController.php
+@@ -269,6 +269,8 @@
+                 ->update(['seq' => $index + 1]);
+         }
+ 
++        Repo::publication()->stampModified($publicationId);
++
+         return response()->json(['status' => true], Response::HTTP_OK);
+     }
+ 
+--- a/lib/pkp/classes/submission/DAO.php
++++ b/lib/pkp/classes/submission/DAO.php
+@@ -22,6 +22,7 @@
+ use Illuminate\Support\Enumerable;
+ use Illuminate\Support\Facades\DB;
+ use Illuminate\Support\LazyCollection;
++use PKP\core\Core;
+ use PKP\core\EntityDAO;
+ use PKP\core\interfaces\CollectorInterface;
+ use PKP\core\traits\EntityWithParent;
+@@ -318,4 +319,14 @@
+ 
+         return parent::deleteById($id);
+     }
++
++    /**
++     * Set a submission's last_modified to now, without saving the rest of it.
++     */
++    public function stampModified(int $submissionId): void
++    {
++        DB::table($this->table)
++            ->where($this->primaryKeyColumn, $submissionId)
++            ->update(['last_modified' => Core::getCurrentDate()]);
++    }
+ }
+--- a/lib/pkp/classes/submission/Repository.php
++++ b/lib/pkp/classes/submission/Repository.php
+@@ -1587,4 +1587,13 @@
+         }
+         return false;
+     }
++
++    /**
++     * Record that a submission changed through one of its child records
++     * (a funder) saved on its own.
++     */
++    public function stampModified(int $submissionId): void
++    {
++        $this->dao->stampModified($submissionId);
++    }
+ }
+--- a/lib/pkp/classes/funder/Funder.php
++++ b/lib/pkp/classes/funder/Funder.php
+@@ -235,12 +235,14 @@
+             if ($contextId = $funder->context?->getId()) {
+                 Repo::funder()->forgetFunderFacetCache($contextId);
+             }
++            Repo::submission()->stampModified((int) $funder->submissionId);
+         });
+ 
+         static::deleted(function (Funder $funder): void {
+             if ($contextId = $funder->context?->getId()) {
+                 Repo::funder()->forgetFunderFacetCache($contextId);
+             }
++            Repo::submission()->stampModified((int) $funder->submissionId);
+         });
+     }
+ }
+--- a/lib/pkp/api/v1/funders/PKPFunderController.php
++++ b/lib/pkp/api/v1/funders/PKPFunderController.php
+@@ -301,6 +301,8 @@
+                 ->update(['seq' => $index + 1]);
+         }
+ 
++        Repo::submission()->stampModified($submissionId);
++
+         return response()->json(['status' => true], Response::HTTP_OK);
+     }
+ 
