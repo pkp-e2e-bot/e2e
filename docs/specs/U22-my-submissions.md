@@ -516,6 +516,12 @@ App-specific:
 
 Left out of the scenarios above, by reason:
 
+- **Planned**:
+  - after "Resubmit for Review", the author's "Submit revisions" upload
+    (Rule 7a): the submission listed under "Revisions submitted" with the
+    review progress counter, and gone from "Revisions requested"; the
+    same-round request is scenario 4's (PR review, pkp/pkp-lib#14005)
+    [upstream 2026-12-09]
 - **Rarely met**:
   - a change someone else makes showing on the list only after a workflow
     panel closes or the page reloads, and not after pressing the open
@@ -980,6 +986,22 @@ Uploaded" grid on the editor's workflow panel (an internal-round upload
 landed in the internal round); the row's cell flipped to "Review update
 0/1" and the sidebar badges moved without a reload (Rule 10). OMP offers
 no internal-stage resubmit decision, so that combination cannot arise.
+"Revisions submitted" takes both kinds of request: its filter
+(`revisionsSubmitted`, the collector filter and the schema prop) takes
+rounds whose stored status is `REVIEW_ROUND_STATUS_REVISIONS_SUBMITTED`
+(11), the round box's "Revisions have been submitted and a decision is
+needed.", or `REVIEW_ROUND_STATUS_RESUBMIT_FOR_REVIEW_SUBMITTED` (15), its
+"Revisions submitted. A new review round needs to be created.". Driven
+2026-12-09 at the PR head `f93ea3d640` of pkp/pkp-lib#14005, before its
+merge (Rule 7a; OJS and OMP, scratch journals and presses; kept script
+`shared/playwright/checks/sync/pkp-lib-14005/ac.js`): the author's
+"Revisions submitted" listed the submission, its cell "Review update
+1/1", after the upload answering "Request Revisions", after the upload
+answering "Resubmit for Review", and after a new version of a file
+already under "Revisions Uploaded" answering a second "Request
+Revisions"; "Revisions requested" read "No Items" each time. At the base
+`fdc4d352a9`, before that change, "Revisions submitted" read "No Items"
+after the resubmit upload and after the new version.
 
 <a id="fn-h"></a>
 **h — review progress cells.**
