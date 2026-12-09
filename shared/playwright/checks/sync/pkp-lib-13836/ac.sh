@@ -9,6 +9,7 @@
 #   accepted  = date_confirmed (the reviewer's "Accept")
 #   submitted = date_completed
 #   confirmed = considered 3 + date_considered (the editor's "Mark as Complete")
+# Round 5 (2026-12-09): the summary's reviewerCount and non-zero recommendation counts ("counts:").
 # Round 4 (2026-12-08): SUB/PUB/R1, SETTINGS/CTXCOL and reviewers by username, for OMP (press_settings).
 # Round 2 (2026-12-07) added 9c, 0v and 1v (a VoR without a PMUR) and DB/BASE for another dataset fleet.
 # All reviews are public (is_review_publicly_visible). Prints one block per case: the summary's reviewStatus and
@@ -61,6 +62,7 @@ version() { # version <stage> <published 0|1> -> prints the new publication id (
 }
 show() {
   echo "  summary: $(curl -s "$BASE/$SUB/summary" | jq -c '.reviewStatus // .')"
+  echo "  counts: $(curl -s "$BASE/$SUB/summary" | jq -c '{reviewerCount, recommendations: [(.reviewerRecommendations // [])[] | select(.count > 0) | {(.recommendationTypeLabel // (.recommendationTypeId|tostring)): .count}] | add}')"
   curl -s "$BASE/$SUB" | jq -c '(.reviewRounds // [])[] | {round: .roundNumber, roundId, status, dateInProgress, dateCompleted, reviewers: [.reviews[] | (.reviewerFullName // "anonymous")]}' | sed 's/^/  record: /'
   [ -z "$(curl -s "$BASE/$SUB" | jq -c '(.reviewRounds // [])[]')" ] && echo "  record: no rounds"
   true
