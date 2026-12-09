@@ -114,6 +114,11 @@ way every time. One question decides it:
 
 > Does the software fail to do something it was built to do?
 
+What a feature was built to do is what it is evidently for, not only
+what a screen or a document promises. And "it was built that way"
+holds only for behaviour someone chose: what the code does because
+nobody thought of the case was not built, it was missed.
+
 **A bug**, when the answer is yes:
 
 - an action a user can reach ends in an error, a crash, a blank page, a
@@ -150,9 +155,16 @@ labelled as a bug that asks for new behaviour is an enhancement, and a
 team rules on is added here.
 
 - *It works as designed, and the design surprises people.* An
-  enhancement, unless the screen's own text, the documentation or the
-  change that built it promises the other behaviour; then it is a bug,
-  and the read quotes the promise.
+  enhancement when the design was chosen and the read shows the
+  choice: the change that built it, a comment in the code, the
+  documentation, a spec ruling, or the same choice made on purpose
+  elsewhere in the app. It is a bug when the screen's own text, the
+  documentation or that change promises the other behaviour; the read
+  quotes the promise. Behaviour nobody chose is no design: it is a bug
+  when it keeps a user from what the feature is for or makes them work
+  around it to get there (the workflow's side menu that leaves the
+  section just picked scrolled out of view), and an enhancement when
+  the feature still does its job and the issue asks it to do it better.
 - *Slow.* A bug when a page or job fails, times out or cannot be used
   at a size PKP installs really have, or when it got much slower in a
   release; otherwise an enhancement.
@@ -173,8 +185,9 @@ team rules on is added here.
 - *Security.* An issue that could plausibly be a security weakness
   follows `../pkp-e2e-sec/security_policy.md`. Its row says only that
   it was routed.
-- *Cannot tell.* When the intended behaviour is stated nowhere and
-  reasonable developers would disagree, the issue goes to "For a
+- *Cannot tell.* When the intended behaviour is stated nowhere, is
+  not evident from what the feature is for, and reasonable developers
+  would disagree, the issue goes to "For a
   person" with both cases. A guess is never written down as a verdict.
 
 **What a verdict must show.** Every verdict rests on the code, read on
@@ -185,8 +198,9 @@ the issue's wording alone:
   text, the documentation, the change that built it, the earlier
   release that did it, a team member's ruling in the feature's spec),
   and the file and method where the code departs from it;
-- *not a bug*: what the code does on purpose, with the file and method,
-  and what the issue asks for beyond that.
+- *not a bug*: what the code does on purpose and what shows it was
+  chosen, with the file and method, and what the issue asks for beyond
+  that.
 
 A team member's own words in the issue's comments ("this is intended",
 "confirmed") weigh heavily as evidence and are quoted in the row.
@@ -352,7 +366,10 @@ that list is what gets written.
 
 `docs/tracking/pkp-lib-triage.md` has one row per open pkp-lib issue
 that has been read, in three tables. An issue with no row is unread. A
-row is deleted when its issue closes (step 2); git keeps it.
+row is deleted when its issue closes (step 2); git keeps it. When a
+rule of "Is it a bug?" changes, the commit that changes it deletes the
+rows the change could turn and names them, so those issues are read
+again like new ones.
 
 - **Bugs**: Issue, Title, `main`, 3.5, 3.4, 3.3, Severity, Apps,
   Outcome, pkp-e2e, Owed on pkp-lib (the labels, written by the tool),
