@@ -1,0 +1,78 @@
+--- a/dbscripts/xml/upgrade.xml
++++ b/dbscripts/xml/upgrade.xml
+@@ -175,6 +175,7 @@
+ 		<migration class="APP\migration\upgrade\v3_5_0\I13617_FixSeriesSort"/>
+ 		<migration class="APP\migration\upgrade\v3_5_0\I13646_ReviewCompleteEmailTemplate"/>
+ 		<migration class="PKP\migration\upgrade\v3_5_0\I13778_RepairRenamedLocaleDefaults"/>
++		<migration class="PKP\migration\upgrade\v3_5_0\I13728_AddMissingReviewRounds"/>
+ 		<code function="downloadIPGeoDB"/>
+ 		<note file="docs/release-notes/README-3.5.0" />
+ 	</upgrade>
+@@ -196,6 +197,7 @@
+ 		<migration class="APP\migration\upgrade\v3_5_0\I13562_RepairWeblateUILocales"/>
+         <migration class="PKP\migration\upgrade\v3_4_0\I11758_RedispatchRegionCodesFixingJobs"/>
+ 		<migration class="PKP\migration\upgrade\v3_5_0\I13778_RepairRenamedLocaleDefaults"/>
++		<migration class="PKP\migration\upgrade\v3_5_0\I13728_AddMissingReviewRounds"/>
+ 	</upgrade>
+ 
+ 	<!-- Update plugin configuration - should be done as the final upgrade task -->
+--- /dev/null
++++ b/lib/pkp/classes/migration/upgrade/v3_5_0/I13728_AddMissingReviewRounds.php
+@@ -0,0 +1,57 @@
++<?php
++
++/**
++ * @file classes/migration/upgrade/v3_5_0/I13728_AddMissingReviewRounds.php
++ *
++ * Copyright (c) 2026 Simon Fraser University
++ * Copyright (c) 2026 John Willinsky
++ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
++ *
++ * @class I13728_AddMissingReviewRounds
++ *
++ * @brief Give a first review round to each submission that sits in a review stage without one.
++ *   The Native XML import wrote such submissions until pkp/pkp-lib#10697.
++ */
++
++namespace PKP\migration\upgrade\v3_5_0;
++
++use Illuminate\Database\Query\Builder;
++use Illuminate\Support\Facades\DB;
++use PKP\install\DowngradeNotSupportedException;
++use PKP\migration\Migration;
++
++class I13728_AddMissingReviewRounds extends Migration
++{
++    /** @see \PKP\submission\reviewRound\ReviewRound::REVIEW_ROUND_STATUS_PENDING_REVIEWERS */
++    protected const REVIEW_ROUND_STATUS_PENDING_REVIEWERS = 6;
++
++    /**
++     * Run the migration.
++     */
++    public function up(): void
++    {
++        // The same round NativeXmlSubmissionFilter::createReviewRound() builds for a new import.
++        DB::table('review_rounds')->insertUsing(
++            ['submission_id', 'stage_id', 'round', 'status'],
++            DB::table('submissions AS s')
++                ->whereIn('s.stage_id', [2, 3]) // WORKFLOW_STAGE_ID_INTERNAL_REVIEW, WORKFLOW_STAGE_ID_EXTERNAL_REVIEW
++                ->whereNotExists(
++                    fn (Builder $query) => $query
++                        ->from('review_rounds AS rr')
++                        ->whereColumn('rr.submission_id', '=', 's.submission_id')
++                        ->whereColumn('rr.stage_id', '=', 's.stage_id')
++                )
++                ->select(['s.submission_id', 's.stage_id', DB::raw('1'), DB::raw((string) self::REVIEW_ROUND_STATUS_PENDING_REVIEWERS)])
++        );
++    }
++
++    /**
++     * Reverse the migration
++     *
++     * @throws DowngradeNotSupportedException
++     */
++    public function down(): void
++    {
++        throw new DowngradeNotSupportedException();
++    }
++}
