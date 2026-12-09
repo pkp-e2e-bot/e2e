@@ -1,0 +1,73 @@
+--- a/lib/ui-library/src/components/ListPanel/doi/DoiListPanel.vue
++++ b/lib/ui-library/src/components/ListPanel/doi/DoiListPanel.vue
+@@ -221,6 +221,7 @@
+ import fetch from '@/mixins/fetch';
+ import ajaxError from '@/mixins/ajaxError';
+ import {useModal} from '@/composables/useModal';
++import {useModalStore} from '@/stores/modalStore';
+ 
+ import Notification from '@/components/Notification/Notification.vue';
+ import Modal from '@/components/Modal/Modal.vue';
+@@ -817,7 +818,10 @@
+ 		 * Performs cleanup operations after bulk actions finish
+ 		 */
+ 		onBulkActionComplete(closeDialog) {
+-			closeDialog();
++			// An error dialog opened by the request has replaced the confirmation dialog
++			if (useModalStore().dialogProps.name === 'bulkActions') {
++				closeDialog();
++			}
+ 			this.get();
+ 			this.selected = [];
+ 		},
+--- a/lib/pkp/api/v1/dois/PKPDoiController.php
++++ b/lib/pkp/api/v1/dois/PKPDoiController.php
+@@ -25,6 +25,7 @@
+ use Illuminate\Http\Request;
+ use Illuminate\Http\Response;
+ use Illuminate\Support\Facades\Route;
++use LibXMLError;
+ use PKP\context\Context;
+ use PKP\core\PKPBaseController;
+ use PKP\core\PKPRequest;
+@@ -428,7 +429,7 @@
+ 
+         if (!empty($responseData['xmlErrors'])) {
+             return response()->json([
+-                'error' => __('api.dois.400.xmlExportFailed')
++                'error' => $this->getXmlExportFailedMessage($responseData['xmlErrors'])
+             ], Response::HTTP_BAD_REQUEST);
+         }
+ 
+@@ -438,6 +439,21 @@
+     }
+ 
+     /**
++     * Get the XML export failure message listing the validation errors.
++     *
++     * @param array $xmlErrors LibXMLError objects or strings
++     */
++    protected function getXmlExportFailedMessage(array $xmlErrors): string
++    {
++        $messages = array_unique(array_map(
++            fn ($error) => trim($error instanceof LibXMLError ? $error->message : (string) $error),
++            $xmlErrors
++        ));
++        $items = array_map(fn (string $message) => '<li>' . htmlspecialchars($message) . '</li>', $messages);
++        return __('api.dois.400.xmlExportFailed') . '<ul>' . implode('', $items) . '</ul>';
++    }
++
++    /**
+      * Deposit XML for configured DOI registration agency
+      */
+     public function depositSubmissions(Request $illuminateRequest): JsonResponse
+--- a/classes/plugins/PubObjectsExportPlugin.php
++++ b/classes/plugins/PubObjectsExportPlugin.php
+@@ -430,6 +430,7 @@
+             $exportFilter->setNoValidation($noValidation);
+         }
+         libxml_use_internal_errors(true);
++        libxml_clear_errors();
+         $exportXml = $exportFilter->execute($objects, true);
+         $xml = $exportXml->saveXml();
+         $errors = array_filter(libxml_get_errors(), function ($a) {
