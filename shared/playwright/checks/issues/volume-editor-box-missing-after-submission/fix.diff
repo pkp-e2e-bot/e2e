@@ -1,0 +1,126 @@
+--- a/lib/pkp/pages/dashboard/PKPDashboardHandler.php
++++ b/lib/pkp/pages/dashboard/PKPDashboardHandler.php
+@@ -23,6 +23,7 @@
+ use APP\template\TemplateManager;
+ use PKP\components\forms\decision\LogReviewerResponseForm;
+ use PKP\components\forms\publication\ContributorForm;
++use PKP\context\Context;
+ use PKP\controllers\grid\users\reviewer\PKPReviewerGridHandler;
+ use PKP\core\JSONMessage;
+ use PKP\core\PKPApplication;
+@@ -134,12 +135,7 @@
+         $filtersForm = $this->getSubmissionFiltersForm($userRoles, $context);
+ 
+         // ContributorsForm
+-        $contributorForm = new ContributorForm(
+-            'emit',
+-            [],
+-            null,
+-            $context
+-        );
++        $contributorForm = $this->getContributorForm($context);
+ 
+         $selectRevisionDecisionForm = new \PKP\components\forms\decision\SelectRevisionDecisionForm();
+         $selectRevisionRecommendationForm = new \PKP\components\forms\decision\SelectRevisionRecommendationForm();
+@@ -388,6 +384,16 @@
+      */
+     abstract protected function getSubmissionFiltersForm($userRoles, $context);
+ 
++    /**
++     * The contributor form the workflow uses for every submission of the
++     * dashboard. Built before any submission is known, so an app whose form
++     * depends on the submission overrides this.
++     */
++    protected function getContributorForm(Context $context): ContributorForm
++    {
++        return new ContributorForm('emit', [], null, $context);
++    }
++
+ 
+ 
+ }
+--- a/pages/dashboard/DashboardHandler.php
++++ b/pages/dashboard/DashboardHandler.php
+@@ -17,10 +17,12 @@
+ namespace APP\pages\dashboard;
+ 
+ use APP\components\forms\dashboard\SubmissionFilters;
++use APP\components\forms\publication\ContributorForm;
+ use APP\core\Request;
+ use APP\facades\Repo;
+ use APP\submission\Submission;
+ use APP\template\TemplateManager;
++use PKP\context\Context;
+ use PKP\decision\Decision;
+ use PKP\pages\dashboard\PKPDashboardHandler;
+ use PKP\submissionFile\SubmissionFile;
+@@ -68,6 +70,15 @@
+     }
+ 
+ 
++    /**
++     * OMP's contributor form, with the volume editor box: the workflow shows
++     * it for an Edited Volume only (the ContributorManager store).
++     */
++    protected function getContributorForm(Context $context): ContributorForm
++    {
++        return new ContributorForm('emit', [], null, $context);
++    }
++
+     protected function getSubmissionFiltersForm($userRoles, $context)
+     {
+         $categories = Repo::category()
+--- a/classes/components/forms/publication/ContributorForm.php
++++ b/classes/components/forms/publication/ContributorForm.php
+@@ -21,11 +21,13 @@
+ 
+ class ContributorForm extends \PKP\components\forms\publication\ContributorForm
+ {
+-    public function __construct(string $action, array $locales, Submission $submission, Context $context)
++    public function __construct(string $action, array $locales, ?Submission $submission, Context $context)
+     {
+         parent::__construct($action, $locales, $submission, $context);
+ 
+-        if ($submission->getData('workType') === Submission::WORK_TYPE_EDITED_VOLUME) {
++        // Without a submission (the dashboard's form, shared by every submission of the workflow)
++        // the box is added and the workflow drops it for a submission that is not an Edited Volume.
++        if (!$submission || $submission->getData('workType') === Submission::WORK_TYPE_EDITED_VOLUME) {
+             $this->addField(new FieldOptions('isVolumeEditor', [
+                 'label' => __('author.volumeEditor'),
+                 'value' => false,
+--- a/lib/ui-library/src/managers/ContributorManager/contributorManagerStore.js
++++ b/lib/ui-library/src/managers/ContributorManager/contributorManagerStore.js
+@@ -26,10 +26,32 @@
+ 
+ 		const {triggerDataChange} = useDataChanged();
+ 
++		// OMP's form carries the volume editor box for every submission;
++		// it belongs to an Edited Volume only. The form is shared by every
++		// submission the page opens, so a copy goes without it (the list
++		// panel deep-copies the form again before editing).
++		const submissionForm = computed(() => {
++			const hasVolumeEditorBox = form.value.fields.some(
++				(field) => field.name === 'isVolumeEditor',
++			);
++			if (
++				!hasVolumeEditorBox ||
++				props.submission.workType === pkp.const.WORK_TYPE_EDITED_VOLUME
++			) {
++				return form.value;
++			}
++			return {
++				...form.value,
++				fields: form.value.fields.filter(
++					(field) => field.name !== 'isVolumeEditor',
++				),
++			};
++		});
++
+ 		const contributorsListPanelProps = computed(() => {
+ 			return {
+ 				canEditPublication: props.canEdit,
+-				form: form.value,
++				form: submissionForm.value,
+ 				id: 'contributors',
+ 				items: props.publication.authors,
+ 				title: t('publication.contributors'),
