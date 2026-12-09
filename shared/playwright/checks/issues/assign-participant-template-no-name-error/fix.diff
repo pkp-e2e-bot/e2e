@@ -1,0 +1,132 @@
+--- a/lib/pkp/controllers/grid/queries/traits/StageMailable.php
++++ b/lib/pkp/controllers/grid/queries/traits/StageMailable.php
+@@ -16,8 +16,11 @@
+ 
+ namespace PKP\controllers\grid\queries\traits;
+ 
++use APP\facades\Repo;
+ use APP\submission\Submission;
++use Illuminate\Support\Facades\Mail;
+ use PKP\context\Context;
++use PKP\emailTemplate\EmailTemplate;
+ use PKP\mail\Mailable;
+ use PKP\mail\mailables\DiscussionCopyediting;
+ use PKP\mail\mailables\DiscussionProduction;
+@@ -43,4 +46,36 @@
+         $mailableClassName = $map[$this->getStageId()];
+         return new $mailableClassName($context, $submission);
+     }
++
++    /**
++     * The predefined messages offered for the stage, by template key: the
++     * stage mailable's email template, then its alternates.
++     *
++     * A template can have no name in any of the context's languages: the
++     * default texts are installed per language with an empty name where the
++     * language's translation has none, and only the context's languages are
++     * read. Such a template is listed by its subject, which the translations
++     * cover more often, and by its key when it has no subject either.
++     *
++     * @return array<string,string>
++     */
++    protected function getStageTemplateNames(Context $context, Submission $submission): array
++    {
++        $mailable = $this->getStageMailable($context, $submission);
++        $data = $mailable->getData();
++        $defaultKey = $mailable::getEmailTemplateKey();
++        $label = function (?EmailTemplate $template, string $key) use ($data): string {
++            $text = $template?->getLocalizedData('name') ?: $template?->getLocalizedData('subject');
++            return is_string($text) && $text !== '' ? Mail::compileParams($text, $data) : $key;
++        };
++        $templates = [$defaultKey => $label(Repo::emailTemplate()->getByKey($context->getId(), $defaultKey), $defaultKey)];
++        $alternateTemplates = Repo::emailTemplate()->getCollector($context->getId())
++            ->alternateTo([$defaultKey])
++            ->getMany();
++        foreach ($alternateTemplates as $alternateTemplate) {
++            $key = $alternateTemplate->getData('key');
++            $templates[$key] = $label($alternateTemplate, $key);
++        }
++        return $templates;
++    }
+ }
+--- a/lib/pkp/controllers/grid/queries/form/QueryForm.php
++++ b/lib/pkp/controllers/grid/queries/form/QueryForm.php
+@@ -294,19 +294,7 @@
+         // Add the templates that can be used for this discussion
+         $templateKeySubjectPairs = [];
+         if ($user->hasRole([Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_ASSISTANT], $context->getId())) {
+-            $mailable = $this->getStageMailable($context, $submission);
+-            $data = $mailable->getData();
+-            $defaultTemplate = Repo::emailTemplate()->getByKey($context->getId(), $mailable::getEmailTemplateKey());
+-            $templateKeySubjectPairs = [$mailable::getEmailTemplateKey() => $defaultTemplate->getLocalizedData('name')];
+-            $alternateTemplates = Repo::emailTemplate()->getCollector($context->getId())
+-                ->alternateTo([$mailable::getEmailTemplateKey()])
+-                ->getMany();
+-            foreach ($alternateTemplates as $alternateTemplate) {
+-                $templateKeySubjectPairs[$alternateTemplate->getData('key')] = Mail::compileParams(
+-                    $alternateTemplate->getLocalizedData('name'),
+-                    $data
+-                );
+-            }
++            $templateKeySubjectPairs = $this->getStageTemplateNames($context, $submission);
+         }
+ 
+         $templateMgr->assign('templates', $templateKeySubjectPairs);
+--- a/lib/pkp/controllers/grid/users/stageParticipant/form/PKPStageParticipantNotifyForm.php
++++ b/lib/pkp/controllers/grid/users/stageParticipant/form/PKPStageParticipantNotifyForm.php
+@@ -99,20 +99,9 @@
+         $user = $request->getUser();
+ 
+         // Add the templates that can be used for this message
++        $templates = [];
+         if ($user->hasRole([Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_ASSISTANT], $context->getId())) {
+-            $mailable = $this->getStageMailable($context, $submission);
+-            $data = $mailable->getData();
+-            $defaultTemplate = Repo::emailTemplate()->getByKey($context->getId(), $mailable::getEmailTemplateKey());
+-            $templates = [$mailable::getEmailTemplateKey() => $defaultTemplate->getLocalizedData('name')];
+-            $alternateTemplates = Repo::emailTemplate()->getCollector($context->getId())
+-                ->alternateTo([$mailable::getEmailTemplateKey()])
+-                ->getMany();
+-            foreach ($alternateTemplates as $alternateTemplate) {
+-                $templates[$alternateTemplate->getData('key')] = Mail::compileParams(
+-                    $alternateTemplate->getLocalizedData('name'),
+-                    $data
+-                );
+-            }
++            $templates = $this->getStageTemplateNames($context, $submission);
+         }
+ 
+         $templateMgr = TemplateManager::getManager($request);
+@@ -216,7 +205,7 @@
+             'assocType' => PKPApplication::ASSOC_TYPE_QUERY,
+             'assocId' => $query->id,
+             'title' => Mail::compileParams(
+-                $template->getLocalizedData('subject'),
++                $template->getLocalizedData('subject') ?? '',
+                 $mailable->getData()
+             ),
+             'contents' => Mail::compileParams(
+--- a/lib/pkp/controllers/grid/users/stageParticipant/StageParticipantGridHandler.php
++++ b/lib/pkp/controllers/grid/users/stageParticipant/StageParticipantGridHandler.php
+@@ -598,7 +598,7 @@
+             return new JSONMessage(
+                 true,
+                 [
+-                    'body' => Mail::compileParams($template->getLocalizedData('body'), $data),
++                    'body' => Mail::compileParams($template->getLocalizedData('body') ?? '', $data),
+                     'variables' => $notifyForm->getEmailVariableNames($templateKey),
+                 ]
+             );
+--- a/lib/pkp/controllers/grid/queries/QueriesGridHandler.php
++++ b/lib/pkp/controllers/grid/queries/QueriesGridHandler.php
+@@ -778,8 +778,8 @@
+             return new JSONMessage(
+                 true,
+                 [
+-                    'body' => Mail::compileParams($template->getLocalizedData('body'), $data),
+-                    'subject' => Mail::compileParams($template->getLocalizedData('subject'), $data),
++                    'body' => Mail::compileParams($template->getLocalizedData('body') ?? '', $data),
++                    'subject' => Mail::compileParams($template->getLocalizedData('subject') ?? '', $data),
+                 ]
+             );
+         }
