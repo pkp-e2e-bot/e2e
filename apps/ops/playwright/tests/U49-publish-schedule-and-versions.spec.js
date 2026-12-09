@@ -3,7 +3,7 @@
  * @file playwright/tests/U49-publish-schedule-and-versions.spec.js
  *
  * Publish, schedule & versions — OPS suite, one test per canonical COMMON
- * scenario as a preprint server runs it (S1–S10 and S19, in OPS
+ * scenario as a preprint server runs it (S1–S7, S9, S10 and S19, in OPS
  * vocabulary: the publish button is "Post", the confirmation window "Post
  * the preprint", the states "Unposted"/"Scheduled"/"Posted", the way back
  * "Unpost", the flow direct — no "Review Publishing Details" panel and no
@@ -11,15 +11,17 @@
  * plus the OPS-specific S15 (Post the preprint: the window, the
  * acknowledgement to every contributor, the future-date leg and the "Do
  * not send an email." server) and S16 (the author cannot post). S11–S13
- * are {OJS}, S14 {OMP}, S17 and S18 {OJS OMP}: a preprint server installs
- * no review stage and mounts no "Production Ready Files" list, so they
- * have no test here and no absence test either.
+ * and S20 are {OJS}, S14 {OMP}, S8, S17 and S18 {OJS OMP}, so they have
+ * no test here and no absence test either. A preprint server runs no
+ * scenario 8: it has no Assistant, and its Moderator, assigned as a
+ * deciding editor, lacks the publish controls only by the defect A2,
+ * which a test never asserts (PRINCIPLES M3).
  * Spec: docs/specs/U49-publish-schedule-and-versions.md
  *
  * Deliberately NOT covered (register IDs; the spec's Coverage section is
- * the record of everything else left out): A5, A6, A10, A12, A14–A18,
- * OPS1, OPS4, OPS6 (🐞); A1, A2, A3, A4, A9, A13, OPS2, OPS3, OPS5 (❓);
- * OJS2, OJS4–OJS7, OMP1 (other apps).
+ * the record of everything else left out): A2, A5, A6, A10, A12,
+ * A14–A18, OPS1, OPS4, OPS6 (🐞); A1, A3, A4, A9, A13, OPS2, OPS3, OPS5
+ * (❓); A19, OJS2, OJS4–OJS7, OMP1 (other apps).
  *
  * Seeding: scenario endpoints only; publicknowledge and the seeded roster
  * are read-only — PK tests mutate only their own seeded submissions; every
@@ -1138,65 +1140,6 @@ test.describe('Publish, schedule & versions (U49)', () => {
         await expect(
             managerPage.getByRole('button', {name: 'Unpost', exact: true})
         ).toBeVisible({timeout: 30_000});
-    });
-
-    test('S8: the Moderator gets the version pages but no publish controls', async ({asUser, opsApi}, testInfo) => {
-        test.slow();
-        const tag = makeTag('s8', testInfo);
-        const {submissionId} = await opsApi.createSubmission({
-            tag,
-            context: PK,
-            submitter: 'author.alex',
-            title: `Preprint ${tag}`,
-        });
-
-        // The PRE section's Moderators (sectioneditor.ana among them) are
-        // stage-assigned by the real submit's AssignEditors — the assigned
-        // Moderator of scenario 8.
-        const moderatorPage = await (await asUser('sectioneditor.ana')).newPage();
-        await openWorkflow(moderatorPage, PK, submissionId);
-
-        // "The Production stage's button": the stage view still shows the
-        // "Post the preprint" button; pressing it only lands on the
-        // Publication area (Rule 2; A2's dead-end shortcut, asserted as
-        // the scenario instructs).
-        const stageAction = moderatorPage.getByRole('button', {
-            name: 'Post the preprint',
-            exact: true,
-        });
-        await expect(stageAction).toBeVisible({timeout: 30_000});
-        await stageAction.click();
-        await expect(
-            moderatorPage.getByRole('heading', {name: 'Preprint: Title & Abstract'})
-        ).toBeVisible({timeout: 30_000});
-
-        // "The Publication area": the version pages are there — the
-        // status readout renders — but the publish controls and "Create
-        // New Version" are not (Actors).
-        await expectStatus(moderatorPage, 'Unposted');
-        await expect(
-            moderatorPage.getByRole('button', {name: 'Post', exact: true})
-        ).toHaveCount(0);
-        await expect(
-            moderatorPage.getByRole('button', {name: 'Unpost', exact: true})
-        ).toHaveCount(0);
-        await expect(
-            moderatorPage.getByRole('link', {name: 'Create New Version', exact: true})
-        ).toHaveCount(0);
-
-        // "Control", same submission, same way: the manager sees both
-        // controls (Actors rows 1, 5).
-        const managerPage = await (await asUser('manager.maya')).newPage();
-        await openWorkflow(managerPage, PK, submissionId);
-        await managerPage
-            .getByRole('button', {name: 'Post the preprint', exact: true})
-            .click();
-        await expect(
-            managerPage.getByRole('button', {name: 'Post', exact: true})
-        ).toBeVisible({timeout: 30_000});
-        await expect(
-            managerPage.getByRole('link', {name: 'Create New Version', exact: true})
-        ).toBeVisible();
     });
 
     test('S9: unschedule a future-dated preprint', async ({asUser, opsApi}, testInfo) => {

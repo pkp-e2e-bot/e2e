@@ -327,24 +327,33 @@ Comments page is refused (Rule 2b).
       alone, the address and Settings › Website answer that page too, with
       no "Error" dialog. Enrolled as a Press Manager or Preprint Server
       Manager, they get in.
-18. **When the article or the account goes.** Deleting a submission (an
-    article published straight from the Submission stage is unpublished,
-    declined there and deleted: *[Submission
-    stage](U25-submission-stage.md)*'s "Delete") deletes its comments and
-    their reports. Merging a user account into
-    another (Users & Roles › Users › the row's "Merge user") deletes the
-    comments and the reports the merged account wrote, although the rest
-    of its work passes to the account it is merged into ⚠ [A16](#a16);
-    "Remove User" on
-    the same row only ends the person's roles in the journal and keeps
-    their comments and reports listed. In both cases every moderator's
-    tasks about the deleted comments stay in the Tasks panel, blank and
-    dead ⚠ [A10](#a10). Unpublishing a version keeps its comments on the
-    Comments page and takes them off the landing page with the version;
-    with no published version left, the article's page itself answers
-    "404 Not Found" to everyone, the writer included. A version published
-    again shows its comments again: the approved ones to every visitor, a
-    pending one to its writer. <sup>o</sup>
+18. **When the article or the account goes.** <sup>o</sup>
+    - 18a. **The article is deleted.** Deleting a submission (an article
+      published straight from the Submission stage is unpublished,
+      declined there and deleted: *[Submission
+      stage](U25-submission-stage.md)*'s "Delete") deletes its comments
+      and their reports.
+    - 18b. **The account is merged.** Merging a user account into another
+      (Users & Roles › Users › the row's "Merge user") deletes the
+      comments and the reports the merged account wrote, although the
+      rest of its work passes to the account it is merged into. When the
+      merged account belongs to a moderator who had approved a comment,
+      the Comments page then opens an "Error" dialog with the server's failure
+      message and lists "No Items" under "All" and "Approved", and the
+      landing page of that comment's article shows none of its comments,
+      signed in or not ⚠ [A16](#a16). <sup>f-a16</sup>
+    - 18c. **The account is removed.** "Remove User" on the same row only
+      ends the person's roles in the journal and keeps their comments and
+      reports listed.
+    - 18d. **The tasks left behind.** After a deleted submission (18a) or
+      a merge (18b), every moderator's tasks about the deleted comments
+      stay in the Tasks panel, blank and dead ⚠ [A10](#a10).
+    - 18e. **Unpublishing.** Unpublishing a version keeps its comments on
+      the Comments page and takes them off the landing page with the
+      version; with no published version left, the article's page itself
+      answers "404 Not Found" to everyone, the writer included. A version
+      published again shows its comments again: the approved ones to
+      every visitor, a pending one to its writer.
 
 ## Side effects
 
@@ -963,6 +972,7 @@ Left out of the scenarios above, by reason:
 - **Planned**:
   - the guard for A14 (issue report `docs/issues/U14-A14-refused-comment-report-loses-reason.md`): once fixed, a reader whose report is refused because the session ended keeps "Report Comment" open with the typed reason under the "Error" window, and a report on a comment hidden meanwhile drops the comment from the list. [report 2026-10-26]
   - the Comments page's browser tab reading "Comments | {journal}" on each of its lists and after a reload (Rule 10; A13) [report 2026-10-04]
+  - the guard for A16 (issue report `docs/issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md`): once fixed, scenario 13's "Merge user" finds B's comment still listed on the Comments page and shown on the landing page, under A's name (whether B's report on A's own comment stays is the team's call), and after a moderator's account is merged the comments that moderator approved stay listed under "All" and "Approved" and shown on the landing page, the panel's note naming the account merged into (Rule 18b) [report 2026-12-08]
 - **Rarely met**:
   - an Editor whose role does not permit settings changes, refused the "Comments" tab and still opening the Comments page {OJS OMP} (Actors rows 5 and 6; a preprint server has no second manager-level role to untick): unticking "Permit changes to Settings" on a role is a setup few journals make, not a state an editor meets in an ordinary week
   - a Site Administrator holding no manager role in the journal, with no task row in their Tasks panel (Actors row 7): the state needs the Site Administrator's manager role ended on their own edit page, a setup no journal makes in an ordinary week
@@ -1007,6 +1017,7 @@ Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A10](#a10) | A comment deleted with its article or its writer's merged account leaves blank, dead rows in every moderator's Tasks | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A13](#a13) | On the editorial Comments page, the browser tab shows only the journal's name, not "Comments" | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A14](#a14) | A reader's comment report the server refuses closes the "Report Comment" window and loses the typed reason | 🐞 | low | @jarda.kotesovec 2026-10-22 · handled separately; issues (claude), 2026-10-26 — re-verified |
+| [A16](#a16) | Merging an account deletes its public comments and reports, and after a moderator's merge the comments that moderator approved stop loading | 🐞 | medium · crash: server | issues (claude), 2026-12-08 — re-verified |
 | [A24](#a24) | Each load of an article's page writes two PHP warnings to the error log per comment shown | 🐞 | low | issues (claude), 2026-11-16 — re-verified |
 | [A25](#a25) | A moderator's "Approve Comment" or "Hide Comment" writes two PHP warnings to the server's error log | 🐞 | low | issues (claude), 2026-11-16 — re-verified |
 | [A1](#a1) | A hidden comment reads to its writer exactly like one awaiting approval | ❓ | minor | — |
@@ -1017,7 +1028,6 @@ Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A8](#a8) | Closing the report panel wipes the open comment's number from the address too | ❓ | minor | — |
 | [A9](#a9) | A Site Administrator whose only journal role is Reader gets an "Error" dialog on every editorial page, the Comments page included | ❓ | minor | claim check (claude), 2026-09-28 — the dialog is the side menu's |
 | [A15](#a15) | Under a comment, nothing but the icon's fill tells an unverified ORCID iD from a verified one, and the iD is no longer written out | ❓ | minor | — |
-| [A16](#a16) | Merging an account deletes the comments and reports it wrote, while the rest of its work passes to the account it is merged into | ❓ | user-visible | — |
 | [OMP1](#omp1) | On a press, a Site Administrator holding no manager role is offered Content › Comments but the page answers the access-denied page | ❓ | minor | — |
 | [OPS1](#ops1) | On a preprint server, a Site Administrator holding no manager role is offered Content › Comments but the page answers the access-denied page | ❓ | minor | — |
 
@@ -1188,23 +1198,29 @@ shared name is an oversight, two states read out as one.
 Since: 2026-10-01 · Basis: probe. <sup>f-a15</sup>
 
 <a id="a16"></a>
-**A16 — Merging an account deletes the comments and reports it wrote** · ❓ · user-visible.
-A Journal Manager merges a reader's account into another one (Users &
-Roles › Users › the row's "Merge user", "Merge into this User", "OK").
-The chosen account takes over the merged account's roles, its places as
-a participant on submissions, its review assignments, its files, its
-decisions and its messages in discussions, but not its public comments
-or its reports: those are deleted with the merged account. The comments
-leave the article's landing page and every tab of the Comments page, its
-reports leave the "Reports" table of the comments they were filed on,
-and nothing says so. Expected the comments and reports to pass to the
-chosen account like the rest of the account's work; observed them
-deleted, after a confirmation that says "This action is not reversible."
-Question: should a merge hand the merged account's comments and reports
-over to the chosen account? Lean: oversight; the merge hands over
-everything else the account wrote, and two accounts merged are usually
-one person's, whose public comments should survive it.
-Basis: probe, 2026-10-04; code for what the merge hands over. <sup>f-a16</sup>
+**A16 — Merging an account deletes its public comments and reports, and a merged moderator's approved comments stop loading** · 🐞 · medium · crash: server.
+Merging one account into another (Users & Roles › Users › the row's
+"Merge user", "Merge into this User", "OK") deletes the merged account's
+public comments and its reports on other readers' comments. The account
+it is merged into takes over the rest of its work: its roles, its places
+as a participant on submissions, its review assignments, its files, its
+decisions and its messages in discussions. The deleted comments leave
+the article's landing page and every tab of the Comments page. Another
+reader's comment that the merged account had reported stays published
+but leaves "Reported", and its "Reports" table reads "No one has
+reported this comment yet", so the moderators lose a complaint nobody
+had looked at yet. After the merge of a moderator's account, the app
+fails on the server wherever a comment that moderator approved is read:
+the Comments page opens an "Error" dialog and lists "No Items" under
+"All" and "Approved", and that comment's article shows none of its
+comments on its landing page, to signed-in and signed-out visitors alike. The merge itself
+closes without a message, after a confirmation that says only that the
+account "will not exist afterwards" and "This action is not
+reversible." Expected the comments and the reports to pass to the
+account merged into, as the team's own issue on the merge asks, and
+the approved comments to keep showing; observed them deleted, or the
+article's comments unreadable.
+Basis: probe, 2026-12-08; code for what the merge hands over. <sup>f-a16</sup>
 
 <a id="a24"></a>
 **A24 — Each load of an article's page writes two PHP warnings to the error log per comment shown** {OJS} · 🐞 · low.
@@ -2403,12 +2419,39 @@ Comments page and the landing page, the other writer's comment kept.
 Live-probed 2026-10-04 on OJS `main` with the kept walk
 `shared/playwright/checks/issues/deleted-comment-tasks-stay-blank/walk.js`
 (its steps 14 to 17): the merged reader's pending comment was on none of
-the Comments page's four tabs. The press and the server were not driven:
-they have no comment box. The A10 issue report
-([pkp-e2e#904](https://github.com/pkp/e2e/issues/904))
-names this question and leaves it out; its fix for the blank tasks is
-needed either way.
-Issue report: [docs/issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md](../issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md), filed as [pkp-e2e#1208](https://github.com/pkp/e2e/issues/1208).
+the Comments page's four tabs. Live-probed 2026-12-08 (Rule 18b, A16),
+the issue report's walk, on OJS `main` `67511606bb` (pkp-lib
+`fdc4d352a9`) on PKP's default test dataset, PostgreSQL, PHP 8.3, with
+the kept walk
+`shared/playwright/checks/issues/merged-account-comments-and-reports-deleted/walk.js`:
+`dphillips`, who had written an approved comment and reported
+`ddiouf`'s, merged into `amwandenga`: the merge answered 200 and closed
+with no message; her comment was on none of the four tabs and gone from
+the landing page; `ddiouf`'s comment read "Approved" where it had read
+"Approved, Reported", "Reported" read "No Items" and its "Reports" table
+"No one has reported this comment yet". On a fresh dataset `rvaca`,
+who had approved one comment (`dbarnes` the other, on the same article),
+merged into `dbuskins`, again 200: the Comments page raised "Error" /
+"Call to a member function getFullName() on null" and read "No Items"
+under "All" and "Approved" (`GET api/v1/comments` 500, the server log
+naming `UserCommentResource.php:60`); the article's page read "Version
+of Record 1.0 (0)" with no comment, signed in and signed out
+(`GET api/v1/comments/public` 500). The approval's cause:
+`UserCommentController::setApproval()` writes the approver's id as the
+`approvedByUserId` row of `user_comment_settings`, with no foreign key,
+so it keeps the deleted account's id, and `UserCommentResource::toArray()`
+calls `Repo::user()->get($this->approvedByUserId)->getFullName()` on the
+null `get()` returns, for every reader, before `mergeWhen()` checks for
+a moderator. pkp/pkp-lib#13813 (open), a team member's issue, asks that
+the comments and the reports pass to the new account; its fix,
+pkp/pkp-lib#13814 with pkp/ojs#6088 (both open), covers those two and
+not the approvals. The press and the server were not driven: they have
+no comment box, and their lib/pkp (`35856bd380`) holds the same
+`mergeUsers()`, migration and controller, so a comment a REST API
+client posted there goes the same way (code). The A10 issue report
+([pkp-e2e#904](https://github.com/pkp/e2e/issues/904)) leaves this
+fault out; its fix for the blank tasks is needed either way.
+Issue report: [pkp-e2e#1208](https://github.com/pkp/e2e/issues/1208) ([docs/issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md](../issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md)).
 
 <a id="fn-f-a24"></a>
 **f-a24 — A24.** `UserCommentComponent::__construct()` (built only by

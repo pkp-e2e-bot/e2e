@@ -24,10 +24,13 @@
  *   server; its "Cancel" follows no refusal, so no second panel is read).
  * - A10 🐞, A12 🐞, A14–A17 🐞, A13 ❓: French, the programming interface and
  *   cover pictures; nothing here drives them.
+ * - A2 🐞 (a deciding Section Editor without the publish controls): S8's
+ *   Section Editor is assigned "recommend only" (spec fn-s8), so its
+ *   absence is the intended one.
  * - A1 ❓ (S4 asserts the participating editor's receipt and the reviewer's
  *   and the manager's silence; the submitting author's copy neither way),
- *   A2 ❓ (S8 asserts
- *   what the screens offer), A3 ❓ (every published version is a Version of
+ *   A19 ❓ (S8 asserts
+ *   what the Assistant's screens offer), A3 ❓ (every published version is a Version of
  *   Record; S6's button is matched by regex), A4 ❓ (S6 asserts "Minor
  *   Revision" greyed only), A9 ❓, OJS7 ❓: parked.
  * - A7 ❓, OMP1, OPS1–OPS6: other apps' territory.
@@ -1225,12 +1228,13 @@ test.describe('publish, schedule & versions', () => {
             title: `Submission ${tag}s`,
             decisions: ['skipExternalReview', 'sendToProduction'],
             participants: [
-                {username: `${tag}se`, role: 'sectionEditor'},
+                {username: `${tag}se`, role: 'sectionEditor', recommendOnly: true},
                 {username: `${tag}le`, role: 'layoutEditor'},
             ],
         });
 
-        // An assigned Section Editor and an assigned Assistant: the
+        // A Section Editor assigned as a recommending editor ("recommend
+        // only") and an assigned Assistant: the
         // Publication pages render (status readout as positive control)
         // but carry no publish controls; the Production stage view still
         // shows them a "Schedule For Publication" button that only lands

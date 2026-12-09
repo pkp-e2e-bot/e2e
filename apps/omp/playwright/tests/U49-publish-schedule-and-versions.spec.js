@@ -18,7 +18,7 @@
  *
  * Deliberately NOT covered (the spec's Findings register; its Coverage
  * section is the record of everything else left out): A1–A7, A9, A10,
- * A12–A18, OMP1; OJS2, OJS4–OJS7, OPS1–OPS6 (other apps).
+ * A12–A19, OMP1; OJS2, OJS4–OJS7, OPS1–OPS6 (other apps).
  *
  * Seeding: scenario endpoints only; publicknowledge and the seeded roster
  * are read-only (A1, A7): the mailbox- and profile-scoped tests (S1, S3,
@@ -1216,6 +1216,12 @@ test.describe('Publish, schedule & versions (U49)', () => {
     test('S8: roles without the controls', async ({asUser, ompApi}, testInfo) => {
         test.setTimeout(240_000);
         const tag = makeTag('s8', testInfo);
+        // A Series Editor assigned as a recommending editor ("recommend
+        // only"; `sectioneditor.omar`, the roster's recommend-only account,
+        // a monographs Series Editor not auto-assigned to a book in no
+        // series) and an assigned Assistant (Layout Editor). A deciding
+        // Series Editor's missing controls are A2's defect (spec fn-s8),
+        // so no test asserts them.
         const {submissionId} = await ompApi.createSubmission({
             tag,
             context: PK,
@@ -1223,31 +1229,43 @@ test.describe('Publish, schedule & versions (U49)', () => {
             title: `Submission ${tag}`,
             decisions: ['skipExternalReview', 'sendToProduction'],
             participants: [
-                {username: 'sectioneditor.ana', role: 'sectionEditor'},
+                {username: 'sectioneditor.omar', role: 'sectionEditor', recommendOnly: true},
                 {username: 'layouteditor.leo', role: 'layoutEditor'},
             ],
         });
 
         // Control: the press manager sees the publish button and the
-        // Create New Version item on the same monograph.
+        // Create New Version item on the same monograph. The Given is read
+        // first on the Production stage's Participants list: the Series
+        // Editor's row carries the recommend-only line.
         const managerPage = await (await asUser('manager.maya')).newPage();
         await openWorkflow(managerPage, PK, submissionId);
+        const managerFlow = new WorkflowPage(managerPage, PK);
+        await managerPage.getByRole('link', {name: 'Production', exact: true}).click();
+        await expect(managerFlow.participantsHeading()).toBeVisible({timeout: 30_000});
+        await expect(
+            managerFlow.secondaryColumn().getByRole('listitem').filter({hasText: 'Omar Section Editor'})
+        ).toContainText('Only allowed to recommend an editorial decision');
         await openPublicationPage(managerPage, 'Title & Abstract');
+        await expectStatus(managerPage, 'Unscheduled');
         await expect(
             managerPage.getByRole('button', {name: 'Publish', exact: true})
         ).toBeVisible();
         await expect(
             managerPage.getByRole('link', {name: 'Create New Version', exact: true})
         ).toBeVisible();
+        const managerPages = await managerFlow.pagesUnderLatestVersion();
+        expect(managerPages).toContain('Title & Abstract');
 
-        // The assigned Series Editor and the assigned Layout Editor
-        // (assistant) get the version pages and the readout, but none of
-        // the controls (A2's on-screen contract). The Production stage view
+        // The recommending Series Editor and the assigned Layout Editor
+        // (assistant; ⚠ A19) open the same Publication area — the same
+        // version pages as the manager, the status readout as the positive
+        // control — but none of the controls. The Production stage view
         // still shows each of them a "Schedule For Publication" button
         // (inherited from the OJS editorial config via the OMP deep-merge)
         // — pressing it only lands on the Publication area, where nothing
-        // more is offered.
-        for (const username of ['sectioneditor.ana', 'layouteditor.leo']) {
+        // more is offered (Rule 2).
+        for (const username of ['sectioneditor.omar', 'layouteditor.leo']) {
             const rolePage = await (await asUser(username)).newPage();
             await openWorkflow(rolePage, PK, submissionId);
             await rolePage.getByRole('link', {name: 'Production', exact: true}).click();
@@ -1260,6 +1278,7 @@ test.describe('Publish, schedule & versions (U49)', () => {
                 rolePage.getByRole('heading', {name: 'Publication: Title & Abstract'})
             ).toBeVisible({timeout: 30_000});
             await expectStatus(rolePage, 'Unscheduled');
+            expect(await new WorkflowPage(rolePage, PK).pagesUnderLatestVersion()).toEqual(managerPages);
             await expect(
                 rolePage.getByRole('button', {name: 'Publish', exact: true})
             ).toHaveCount(0);
