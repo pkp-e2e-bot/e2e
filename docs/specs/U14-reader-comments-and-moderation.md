@@ -47,8 +47,8 @@ Comments page is refused (Rule 2b).
 
 | Action | Who may, and when |
 |--------|--------------------|
-| **Read the comments under an article** | • anyone, signed in or not, on a published article's landing page: the approved comments (Rule 6)<br>• the writer of a comment that is not approved, signed in: that comment as well, marked "Your comment will be visible when the editor approves it" (Rule 6); nobody else sees it, a moderator included <sup>e</sup> |
-| **Write a comment** | • any signed-in visitor, with or without a role in the journal (an account registered with another journal of the site included), on the article's latest published version only, while comments are on (Rule 4)<br>• a visitor who is not signed in is offered "Log in to comment" instead, which leads through the Login page back to the comments (Rule 4b) <sup>f</sup> |
+| **Read the comments under an article** | • anyone, signed in or not, on a published article's landing page: the approved comments (Rule 6)<br>• the writer of a comment that is not approved, signed in: that comment as well, marked "Your comment will be visible to everyone once a moderator approves it." (Rule 6); nobody else sees it, a moderator included <sup>e</sup> |
+| **Write a comment** | • any signed-in visitor, with or without a role in the journal (an account registered with another journal of the site included), on the article's latest published version only, while comments are on (Rule 4)<br>• a visitor who is not signed in is offered "Sign in to leave a comment" instead, which leads through the Login page back to the comments (Rule 4b) <sup>f</sup> |
 | **Report a comment** | • any signed-in visitor, with or without a role in the journal, on another person's comment that is showing, through the comment's "…" menu (Rule 8); a moderator gets the same offer there and nothing more<br>• nobody on their own comment: its menu offers "Delete Comment" and no "Report" (Rule 7) <sup>g</sup> |
 | **Delete a comment from the landing page** | • the comment's own writer, signed in, through the comment's "…" menu (Rule 9); the menu on anyone else's comment offers no "Delete Comment", and a moderator deletes other people's comments on the Comments page only (Rule 14) <sup>h</sup> |
 | **Switch public comments on or off** | • a Journal Manager, an Editor whose role permits settings changes (the Roles screen's "Permit changes to Settings", ticked by default), and a Site Administrator working in the journal, on Settings › Website › Content › "Comments" (Rule 2) <sup>b</sup> |
@@ -151,20 +151,21 @@ Comments page is refused (Rule 2b).
      The blocks are the article's, not a version's: an older version's own
      page (its address names the version) shows the same parts, with the
      box under the newest version.
-   - 4b. A visitor who is not signed in sees the button "Log in to
-     comment" in the newest version's part (and in the sidebar block). It
+   - 4b. A visitor who is not signed in sees the button "Sign in to leave
+     a comment" in the newest version's part (and in the sidebar block). It
      opens the journal's Login page; after signing in the browser returns
      to the same article at the comments' address, with the main block on
      screen part-way down the window (not at its top, where "All Comments"
-     puts it), and the comment box is there.
+     puts it), and the comment box is there. <sup>pr13242</sup>
 5. **Writing a comment.** Type in the box and press "Submit". The box
    empties and the comment appears at the top of that version's comments
-   with a help icon and the notice "Your comment will be visible when the
-   editor approves it" above its date; the count in the version heading
-   goes up by one (it counts the viewer's own unapproved comments), while
-   the sidebar's "All Comments" count does not (Rule 3b). Nothing is sent
-   to the writer, and no message announces the submit beyond the comment
-   showing. The moderators are told (Side effects). <sup>f</sup>
+   with a help icon and the notice "Your comment will be visible to
+   everyone once a moderator approves it." above its date; the count in
+   the version heading goes up by one (it counts the viewer's own
+   unapproved comments), while the sidebar's "All Comments" count does
+   not (Rule 3b). Nothing is sent to the writer, and no message announces
+   the submit beyond the comment showing. The moderators are told (Side
+   effects). <sup>f</sup> <sup>pr13242</sup>
 6. **Who sees which comment.** <sup>e</sup>
    - 6a. **Three states, one word on screen.** A comment is *pending*
      (just written), *approved* (a moderator pressed "Approve Comment") or
@@ -405,10 +406,11 @@ Comments page is refused (Rule 2b).
   comment is kept for the next switch-on (Rules 2b, 2c). <sup>b</sup>
 - **"Items per page"** — Settings › Website › the "Setup" tab › the
   "Lists" side tab; 25 on a fresh journal. Sets how many comments a
-  version's part shows before "Show more" (Rule 6c), how many rows the
-  Comments page shows per page (Rule 10c) and how many reports the
-  "Reports" table shows per page (Fields); the setting belongs to the
-  Website settings and is only read here. <sup>i</sup>
+  version's part shows before "Show {remaining} more comments" (Rule
+  6c), how many rows the Comments page shows per page (Rule 10c) and how
+  many reports the "Reports" table shows per page (Fields); the setting
+  belongs to the Website settings and is only read here.
+  <sup>i</sup> <sup>pr13242</sup>
 
 ## Cross-feature interactions
 
@@ -559,8 +561,8 @@ scenario's footnote. <sup>s0</sup>
      "Hidden/Needs Approval, Reported".
    - **The landing page after the hide** {OJS}: signed out, the hidden
      comment is gone and the sidebar reads "All Comments (2)"; its writer,
-     signed in, sees it with the notice "Your comment will be visible when
-     the editor approves it" above its date ⚠ [A1](#a1).
+     signed in, sees it with the notice "Your comment will be visible to
+     everyone once a moderator approves it." above its date ⚠ [A1](#a1).
    - **Control**: the second journal's Journal Manager: its Comments page
      lists its own comment alone and none of this journal's. <sup>s2</sup>
 
@@ -708,9 +710,9 @@ scenario's footnote. <sup>s0</sup>
      rows and the page links again) and come back to "All": the second
      page is still shown.
    - **The landing page** {OJS}: signed out, the version's part, headed
-     "{version} (26)", lists 25 comments and then the button "Show more
-     (1)"; press it: the remaining comment is appended below them and the
-     button is absent.
+     "{version} (26)", lists 25 comments and then the button "Show 1
+     more comments"; press it: the remaining comment is appended below
+     them and the button is absent.
    - **Control**: "Hidden/Needs Approval" and "Reported", with nothing to
      list, read "No Items" and carry no page links. <sup>s7</sup>
 
@@ -771,10 +773,11 @@ scenario's footnote. <sup>s0</sup>
    second Reader whose profile carries no affiliation.
 
    - **"Report"**: signed in as the Reader, on the comment's "…" press
-     "Report": the dialog "Report Comment" opens with the line "Report the
-     following comment by {writer}", the comment's text, the box "Please
-     tell us why you want to report this comment", and the buttons "Submit"
-     and "Cancel".
+     "Report": the dialog "Report Comment" opens with the line "Please tell
+     us why you think this comment from {writer} is inappropriate. Our
+     moderators will review your message." ({writer} in bold), the
+     comment's text, the box "Please tell us why you want to report this
+     comment", and the buttons "Submit" and "Cancel".
    - **An empty reason**: press "Submit" with the box empty: the dialog
      stays open and no message appears ⚠ [A3](#a3).
    - **A filed report**: type "Off topic." in the box and press "Submit":
@@ -835,9 +838,9 @@ scenario's footnote. <sup>s0</sup>
       Journal Manager's Comments page lists the comment on "Reported".
     - **The newest part**: type "A comment on the new version." in the box
       and press "Submit": the comment appears under the newest part with
-      the notice "Your comment will be visible when the editor approves
-      it", and the heading reads "{version} (1)"; the older part's heading
-      still reads "{version} (2)".
+      the notice "Your comment will be visible to everyone once a
+      moderator approves it.", and the heading reads "{version} (1)"; the
+      older part's heading still reads "{version} (2)".
     - **The sidebar**: "All Comments (2)": the approved comments over every
       version, the pending one not counted.
     - **Control**: signed out, the same page shows "Sign in to leave a comment" in
@@ -973,6 +976,14 @@ Left out of the scenarios above, by reason:
   - the guard for A14 (issue report `docs/issues/U14-A14-refused-comment-report-loses-reason.md`): once fixed, a reader whose report is refused because the session ended keeps "Report Comment" open with the typed reason under the "Error" window, and a report on a comment hidden meanwhile drops the comment from the list. [report 2026-10-26]
   - the Comments page's browser tab reading "Comments | {journal}" on each of its lists and after a reload (Rule 10; A13) [report 2026-10-04]
   - the guard for A16 (issue report `docs/issues/pkp-lib-13813-merged-account-comments-and-reports-deleted.md`): once fixed, scenario 13's "Merge user" finds B's comment still listed on the Comments page and shown on the landing page, under A's name (whether B's report on A's own comment stays is the team's call), and after a moderator's account is merged the comments that moderator approved stay listed under "All" and "Approved" and shown on the landing page, the panel's note naming the account merged into (Rule 18b) [report 2026-12-08]
+  - scenario 1 as written on every app: in "Switching off" and "Switching on again" on a press and a preprint server, "Saving" showing and no "Saved"; in "Switching on again" on a journal, the article's two blocks compared with a read taken before switching off, so that "exactly as before" is checked; in "An unsaved tick" on a press and a preprint server, "nothing was asked" read as no dialog on the page as well as no browser dialog (Rule 2a; Fields, the "Comments" tab) [sweep 2026-12-09]
+  - scenario 2 as written: on every app, the "Comment" cell cut to one line in "Content › Comments" and "Approve Comment" highlighted in "The comment panel"; on a journal, the address's "#" part read for every tab in "The tabs", not for "Reported" alone, and the affiliation on the line below the name in "The landing page after the approval"; on a press and a preprint server, the panel's title naming the writer, the submission line above that title and the row button's name "More Actions" in "The comment panel", and the address the iD's link opens in "The panel of a writer whose iD is not verified" (Rules 6b, 10, 12 and 13; Fields) [sweep 2026-12-09]
+  - scenario 3's "View Report" as written: on a journal, the report panel opening over the comment panel; on a press and a preprint server, the panel's title naming the reporter, the address carrying that report's own number rather than any number, and the address the iD's link opens in "The reporter's iD, not verified" (Rule 15; Fields) [sweep 2026-12-09]
+  - scenario 5's "Control" on a journal: the Section Editor's Tasks panel read after each step (the hide, the report's deletion, the comment's deletion), not only at the start and the end, so that "gained no row at any step" is checked (Side effects; Actors row 7) [sweep 2026-12-09]
+  - scenario 7's "The landing page": after "Show 1 more comments" is pressed, the 26th comment read as the last of the list, below the first 25, not only the count reaching 26 (Rule 6c) [sweep 2026-12-09]
+  - scenario 8's places and order: in "Signed out", the section "Comments on this publication" below the abstract and the details, and in its part "Sign in to leave a comment" before the approved comment; in "Sign in to leave a comment", the main block inside the window after the return, not only present on the page; in "Submitting", the notice above the new comment's date (Rules 3a, 4b and 5) [sweep 2026-12-09]
+  - scenario 9's "A filed report": the comment read whole after the report (its date and time, its text, the writer's name and its "…" menu) and compared with the read before it, not its text and the count alone, so that "the comment looks as before" is checked (Rule 8) [sweep 2026-12-09]
+  - scenario 15 on a press and a preprint server: the row button's name "More Actions" in "Delete Comment", and in "Control" the third comment's text in the comment panel and its report's reason in the report panel, not only the two panels open (Rules 11 and 16) [sweep 2026-12-09]
 - **Rarely met**:
   - an Editor whose role does not permit settings changes, refused the "Comments" tab and still opening the Comments page {OJS OMP} (Actors rows 5 and 6; a preprint server has no second manager-level role to untick): unticking "Permit changes to Settings" on a role is a setup few journals make, not a state an editor meets in an ordinary week
   - a Site Administrator holding no manager role in the journal, with no task row in their Tasks panel (Actors row 7): the state needs the Site Administrator's manager role ended on their own edit page, a setup no journal makes in an ordinary week
@@ -985,7 +996,7 @@ Left out of the scenarios above, by reason:
   - an Editor as the moderator, or at the switch, instead of the Journal Manager (Actors rows 5 and 6): the same screens scenarios 1 to 4 read
   - an Assistant and a Reviewer at the Comments page's address (Actors row 6): the refusal scenario 6's Section Editor, Author and Reader meet
   - a hidden comment approved again, its note rewritten (Rule 13): the note scenario 2 reads after the first approval
-  - the "Report Comment" dialog's line with the writer's affiliation in parentheses (Rule 8): a wording variant of the line scenario 9 reads
+  - the "Report Comment" dialog's line with the writer's affiliation after a comma (Rule 8): a wording variant of the line scenario 9 reads
 - **Register carries it**:
   - A3 (a second report on the same comment by the same person; Rule 8)
   - A7 (the comment's "…" button without a name for a screen reader; Rule 7)
@@ -1036,9 +1047,9 @@ Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 <a id="a1"></a>
 **A1 — A hidden comment looks like a pending one** · ❓ · minor.
 A writer whose approved comment a moderator has hidden sees it again with
-"Your comment will be visible when the editor approves it", the notice a
-fresh comment carries, and no word says it was taken down. Expected either
-a distinct notice or nothing; observed the pending notice.
+"Your comment will be visible to everyone once a moderator approves it.",
+the notice a fresh comment carries, and no word says it was taken down.
+Expected either a distinct notice or nothing; observed the pending notice.
 Question: is a hidden comment meant to read as "awaiting approval" to its
 writer? Lean: intended; moderation is deliberately silent towards the
 writer, and one notice keeps the screen simple. Basis: test run. <sup>f-a1</sup>
@@ -1247,6 +1258,7 @@ the two settings that record who approved it and when. Opening the
 Comments page, its panels and its reports, and deleting a report, write
 none. Expected a clean log; observed two warnings per press.
 Basis: probe, 2026-11-16. <sup>f-a25</sup>
+Report: refresh owed — pkp/pkp-lib#13242 (lib/pkp `7c9ea6c85a`, 2026-12-01, the Eidos theme) made the comment request name the submission (`submissionId`) in place of the publication (`publicationId`), so the Steps' console snippet for OMP and OPS (step 2, `publicationId: 5` / `publicationId: 2`) now answers 422 "The `submissionId` field is required." and writes no comment; the change touched `api/v1/comments/UserCommentController.php` (`submit()` now files the comment under the submission's current publication; `setApproval()` untouched) and `classes/userComment/UserComment.php` (a scope's argument type only; `casts()` and `getSettings()` untouched), and the sweep's walk still saw the two warnings per press on the three apps once the request named the submission; rewrite the snippet with `submissionId` (OMP book 5, OPS preprint 2) (2026-12-09)
 
 ### OMP
 
@@ -1539,9 +1551,12 @@ trimmed text is non-empty; `PkpCommentsNewSubmit` sets `is-disabled` while
 `commentText.trim()` is empty or a submit is in flight; the textarea
 `PkpCommentsNewInput` has `is-label-sr-only` with label and placeholder
 both `userComment.addYourComment`. POST `comments` (`AddComment`:
-`publicationId` required, must exist, and must be the submission's
-`getCurrentPublication()` — else `api.userComments.400.cannotCommentOnPublicationVersion`;
-`commentText` required; `PKPString::stripUnsafeHtml()` on the text) creates
+`submissionId` required, an integer, and must exist, and the submission
+must have a current publication — else
+`api.userComments.400.cannotCommentOnUnpublishedSubmission`;
+`commentText` required; `PKPString::stripUnsafeHtml()` on the text;
+`UserCommentController::submit()` files the comment under the
+submission's `getCurrentPublication()`) creates
 the row with `isApproved: false` and calls `notifyModerators()`, then the
 store empties the box and reloads that publication's page 1, which sets
 `commentsCountPerPublication[id]` from the response's `itemCount`. The
@@ -1564,7 +1579,13 @@ and opened another page of the journal without pressing "Submit": no
 browser dialog; the browser's Back showed the article with the sentence
 still in the box; a reload showed the box empty, and the comment was not
 listed. An account holding no role in the journal: scenario 16 and
-footnote s16.
+footnote s16. Since pkp-lib `7c9ea6c85a` (pkp/pkp-lib#13242, merged
+2026-12-01) the request names the submission (`submissionId`) where it
+named the publication (`publicationId`) before. Live-probed 2026-12-09 on
+`main` (pkp-lib `ec9b4fe8c2`), twice: the box's POST carried
+`{"submissionId":…,"commentText":…}` and answered 200; a body naming
+`publicationId` alone, sent on a press and a preprint server, answered
+422 "The `submissionId` field is required." and wrote no comment.
 
 <a id="fn-g"></a>
 **g — the "…" menu and reporting.** `PkpCommentsMessageActions` renders
@@ -1851,7 +1872,9 @@ can never block them. Sentences:
 `manager.userComment.moderator.commentReported`; the Tasks grid's
 `NotificationsGridCellProvider::_getTitle()` returns
 `Str::limit(commentText, 200)` / `Str::limit(note, 200)` (the first 200
-characters plus "...") in the slot `task.tpl` prints under the message. URLs
+characters plus "...", any spaces at the end of the cut dropped before
+the "...": `Str::limit()` right-trims, read in the code, since no seeded
+text cuts on a space) in the slot `task.tpl` prints under the message. URLs
 (`PKPNotificationManager::getNotificationUrl()`):
 `management/settings/userComments?commentId=N` and
 `…?reportId=R&commentId=N`, which the page's `onMounted` turns into the
@@ -2123,8 +2146,8 @@ OJS, signed out. Three apps.
 <a id="fn-s8"></a>
 **s8 — scenario 8.** Two `reader`s and the `manager`; one approved
 `userComments[]` entry by the second reader; a second `published: true`
-submission with none. The landing page is `article/view/{id}`; "Log in to
-comment" carries the article's address as `source` and returns to
+submission with none. The landing page is `article/view/{id}`; "Sign in to
+leave a comment" carries the article's address as `source` and returns to
 "…#public-comments" (footnote f); a test asserts the address and the
 box, never a scroll position. "Submit" grayed out is the button's
 disabled state, not a missing button. The formatting bullet's text is
@@ -2533,7 +2556,19 @@ and the delete question "Are you sure you want to delete your comment?"
 (`lib/pkp/locale/en/UserComment.po`). The team accepted the wording in
 the PR review's thread the same day (the confirmation without the comment
 deliberately). The footnotes above quote the earlier texts as they were
-when probed.
+when probed. Re-read on `main` after the merge (pkp-lib `7c9ea6c85a`),
+live-probed 2026-12-09 at pkp-lib `ec9b4fe8c2` on a journal, twice
+(Actors rows 1 and 2, Rules 4b, 5, 6c and 8, Settings bullet 2,
+scenarios 2, 7, 9 and 11, A1): signed out, both blocks offered the button
+"Sign in to leave a comment"; a comment just written, and a hidden one,
+read "Your comment will be visible to everyone once a moderator approves
+it." to their writer; with 26 approved comments the part, headed "Version
+of Record 1.0 (26)", listed 25 and then "Show 1 more comments", whose
+press appended the 26th as the last and removed the button (27: "Show 2
+more comments"; at 5 per page: "Show 22 more comments"); the "Report
+Comment" line read "Please tell us why you think this comment from
+**Rosa Writer** is inappropriate. Our moderators will review your
+message." for a writer with no affiliation.
 
 ## Reference — entry points & surfaces
 
@@ -2548,7 +2583,7 @@ when probed.
 | Reports table row "…" › "View Report" | comment panel › Reports | AFFM-145 · VUE-083 |
 | Reports table row "…" › "Delete Report" (confirm dialog) | comment panel › Reports; report panel | AFFM-146 · VUE-083 |
 | Comments and reports paging | Comments page; comment panel › Reports | AFFM-147 |
-| Landing-page blocks: "Comments on this publication" (comment box, "Submit", "Log in to comment", "Show more", the "…" menu, the "Report Comment" and "Delete Comment" dialogs) and the sidebar "Comments" ("All Comments (N)", "Log in to comment") | a published article's landing page (`article/view/{id}`), OJS only | AFFR-058 |
+| Landing-page blocks: "Comments on this publication" (comment box, "Submit", "Sign in to leave a comment", "Show {n} more comments", the "…" menu, the "Report Comment" and "Delete Comment" dialogs) and the sidebar "Comments" ("All Comments (N)", "Sign in to leave a comment") | a published article's landing page (`article/view/{id}`), OJS only | AFFR-058 |
 | Comments API | `api/v1/comments` (`public` list; POST; DELETE `{id}`; POST `{id}/reports`; moderator: list, GET `{id}`, PUT `{id}/setApproval`, reports list/get/delete one; DELETE `{id}/reports`, all of a comment's reports at once, sent by no screen, A19) | API-012 |
 | Task "A comment has been submitted and is pending review by a moderator." | the Tasks panel | NOTIF-052 |
 | Task "A report was submitted for a comment and requires review by a moderator." | the Tasks panel | NOTIF-053 |

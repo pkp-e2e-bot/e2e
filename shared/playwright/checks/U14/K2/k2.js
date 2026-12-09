@@ -12,7 +12,7 @@
 // approved and a pending seeded comment, S2 the other-article control, S3
 // with 27 approved comments for "Show more"), and drives, in phases:
 //   seed     the context and the articles
-//   anon     S1 signed out; "All Comments (N)"; "Log in to comment" → Login →
+//   anon     S1 signed out; "All Comments (N)"; "Sign in to leave a comment" → Login →
 //            back on the article; S3's "Show more" signed out
 //   profile  the ORCID readers set an affiliation (Profile › Contact)
 //   rd1      the writer: Submit's states, two comments (one with tags), the
@@ -105,9 +105,9 @@ async function readBlocks(page) {
             visible: await region.isVisible(),
             box: await state(region.getByRole('textbox', {name: BOX_LABEL})),
             submit: await state(region.getByRole('button', {name: 'Submit', exact: true})),
-            loginButton: await state(region.getByRole('button', {name: 'Log in to comment'})),
+            loginButton: await state(region.getByRole('button', {name: 'Sign in to leave a comment'})),
             closedNotice: await textOf(region.locator('[class*="PkpCommentsNotificationNotLatest"]')),
-            showMore: await state(region.getByRole('button', {name: /^Show more/})),
+            showMore: await state(region.getByRole('button', {name: /^Show \d+ more comments$/})),
             comments: [],
         };
         for (const article of await region.locator('article').all()) {
@@ -137,7 +137,7 @@ async function readBlocks(page) {
         heading: await textOf(sidebar.locator('h2.label')),
         link: await state(sidebar.getByRole('link', {name: /^All Comments/})),
         linkHref: await sidebar.getByRole('link', {name: /^All Comments/}).first().getAttribute('href').catch(() => null),
-        loginButton: await state(sidebar.getByRole('button', {name: 'Log in to comment'})),
+        loginButton: await state(sidebar.getByRole('button', {name: 'Sign in to leave a comment'})),
         otherButtons: await sidebar.getByRole('button').allInnerTexts(),
     };
     return out;
@@ -167,9 +167,15 @@ async function openContentGroup(page) {
     if (!count) return {group: 0, groups: (await nav.innerText().catch(() => '')).trim().split('\n').filter(Boolean)};
     await group.first().click();
     await sleep(500);
-    const item = nav.locator('li, [role="treeitem"]').filter({has: group}).first();
-    const entries = (await item.innerText().catch(() => '')).trim().split('\n').map((x) => x.trim()).filter(Boolean);
-    const links = await item.locator('a').evaluateAll((els) => els.map((a) => ({text: a.innerText.trim(), href: a.getAttribute('href')})));
+    // The side menu is a panel menu: the group is a button and its entries are the
+    // treeitems of the region named after it (K1's readNav() reads it the same way).
+    const items = nav.getByRole('region', {name: 'Content'}).getByRole('treeitem');
+    const read = (els) => els.map((li) => {
+        const a = li.querySelector('a');
+        return {text: li.getAttribute('aria-label') || li.textContent.replace(/\s+/g, ' ').trim(), href: a ? a.getAttribute('href') : null};
+    });
+    const links = await items.evaluateAll(read).catch(() => []);
+    const entries = links.map((l) => l.text);
     return {group: count, entries, links, aria: await nav.ariaSnapshot()};
 }
 
@@ -272,10 +278,10 @@ forEachApp(async (app) => {
             log('anon parts', JSON.stringify(blocks.parts), 'sidebar', JSON.stringify(blocks.sidebar.link));
             await loc(page, 'the main block heading', page.locator('#public-comments h2.label'));
             await loc(page, 'a version part heading button', page.locator('#public-comments').getByRole('heading', {level: 3}).getByRole('button'));
-            await loc(page, 'the main block "Log in to comment"', page.locator('#public-comments').getByRole('button', {name: 'Log in to comment'}));
+            await loc(page, 'the main block "Sign in to leave a comment"', page.locator('#public-comments').getByRole('button', {name: 'Sign in to leave a comment'}));
             await loc(page, 'the sidebar block', page.locator('.entry_details .item.comments'));
             await loc(page, 'the sidebar "All Comments (N)" link', page.getByRole('link', {name: /^All Comments \(\d+\)$/}));
-            await loc(page, 'the sidebar "Log in to comment"', page.locator('.entry_details').getByRole('button', {name: 'Log in to comment'}));
+            await loc(page, 'the sidebar "Sign in to leave a comment"', page.locator('.entry_details').getByRole('button', {name: 'Sign in to leave a comment'}));
             // The "…" menu absence: buttons inside comment articles.
             record('anon-s1-menu-buttons', {count: await page.locator('#public-comments article button').count()});
             // Press "All Comments (N)" and record where the page scrolls.
@@ -293,15 +299,15 @@ forEachApp(async (app) => {
             await sleep(400);
             const reopened = await readBlocks(page);
             record('anon-s1-toggle', {closed: {parts: closed.parts, regions: closed.regions.map((r) => ({name: r.name, visible: r.visible}))}, reopened: {parts: reopened.parts, regions: reopened.regions.map((r) => ({name: r.name, visible: r.visible, comments: r.comments.length}))}});
-            // The sidebar's "Log in to comment": where it goes.
-            await page.locator('.entry_details').getByRole('button', {name: 'Log in to comment'}).click();
+            // The sidebar's "Sign in to leave a comment": where it goes.
+            await page.locator('.entry_details').getByRole('button', {name: 'Sign in to leave a comment'}).click();
             await page.waitForURL(/login/, {timeout: T});
             await idle(page);
             record('anon-sidebar-login', await screen(page));
             await page.goBack();
             await idle(page);
-            // The main block's "Log in to comment" → Login → sign in → back.
-            await page.locator('#public-comments').getByRole('button', {name: 'Log in to comment'}).click();
+            // The main block's "Sign in to leave a comment" → Login → sign in → back.
+            await page.locator('#public-comments').getByRole('button', {name: 'Sign in to leave a comment'}).click();
             await page.waitForURL(/login/, {timeout: T});
             await idle(page);
             const loginScreen = await screen(page);
@@ -321,8 +327,8 @@ forEachApp(async (app) => {
             // S3 signed out: "Show more".
             const b3 = await landing(page, app, ctx, s3, 'anon-s3');
             log('anon s3 show more', JSON.stringify(b3.regions[0]?.showMore), 'comments', b3.regions[0]?.comments.length);
-            await loc(page, 'the "Show more" button', page.getByRole('button', {name: /^Show more/}));
-            const more = page.getByRole('button', {name: /^Show more/});
+            await loc(page, 'the "Show more" button', page.getByRole('button', {name: /^Show \d+ more comments$/}));
+            const more = page.getByRole('button', {name: /^Show \d+ more comments$/});
             const pressed = await captureResponse(page, (r) => r.url().includes('/comments/public') && r.request().method() === 'GET', () => more.click());
             await idle(page);
             await sleep(500);
@@ -439,7 +445,7 @@ forEachApp(async (app) => {
             // S2 and S3 as the writer.
             await landing(page, app, ctx, s2, 'rd1-s2');
             const b3 = await landing(page, app, ctx, s3, 'rd1-s3');
-            const more = page.getByRole('button', {name: /^Show more/});
+            const more = page.getByRole('button', {name: /^Show \d+ more comments$/});
             const pressed = await captureResponse(page, (r) => r.url().includes('/comments/public'), () => more.click());
             await idle(page);
             await sleep(500);
@@ -710,7 +716,7 @@ forEachApp(async (app) => {
             await signOut(page);
             const b3 = await landing(page, app, ctx, s3, 'anon-s3-perpage5');
             log('per page 5', JSON.stringify(b3.parts), JSON.stringify(b3.regions[0]?.showMore), b3.regions[0]?.comments.length);
-            const more = page.getByRole('button', {name: /^Show more/});
+            const more = page.getByRole('button', {name: /^Show \d+ more comments$/});
             const steps = [];
             for (let i = 0; i < 6 && (await more.count()); i++) {
                 const r = await captureResponse(page, (x) => x.url().includes('/comments/public'), () => more.click());
@@ -795,7 +801,7 @@ forEachApp(async (app) => {
             const anon = await landing(page, app, ctx, s1, 'extra-anon-s1-both-versions', {shotToo: true});
             log('both versions approved: parts', JSON.stringify(anon.parts), 'sidebar', anon.blocks?.sidebar?.link?.text || anon.sidebar.link.text);
             // 3. The login scroll once more (as rd2), read after a longer settle.
-            await page.locator('#public-comments').getByRole('button', {name: 'Log in to comment'}).click();
+            await page.locator('#public-comments').getByRole('button', {name: 'Sign in to leave a comment'}).click();
             await page.waitForURL(/login/, {timeout: T});
             await idle(page);
             await page.locator('input#username').fill(`${t}rd2`);

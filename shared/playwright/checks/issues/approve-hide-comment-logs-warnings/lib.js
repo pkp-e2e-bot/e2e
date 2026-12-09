@@ -34,9 +34,9 @@ async function writeComment(page, ctx, submissionId, text) {
  * signing in, sends the request OJS's comment box sends (POST api/v1/comments {publicationId, commentText}),
  * as the report's console snippet does. Returns {status, id}.
  */
-async function writeCommentByRequest(page, publicationId, text) {
+async function writeCommentByRequest(page, publicationId, text, submissionId) {
     await idle(page);
-    const res = await apiAs(page, 'POST', '/comments', {publicationId, commentText: text});
+    const res = await apiAs(page, 'POST', '/comments', {publicationId, submissionId, commentText: text});
     let body = null;
     try { body = await res.json(); } catch (e) { body = flat(await res.text()); }
     return {page: page.url().replace(/^https?:\/\/[^/]+/, ''), status: res.status(), id: body && body.id, body: body && body.id ? undefined : body};

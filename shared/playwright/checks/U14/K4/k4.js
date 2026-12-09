@@ -779,6 +779,8 @@ const firstPass = SECOND_PASS ? Promise.resolve() : forEachApp(async (app) => {
             await signOut(page);
             await signIn(page, mgr, {contextPath: t});
             await pub.gotoWorkflow(s3);
+            // An unpublished submission's workflow opens on its stage, not on the publication (as repub does).
+            await pub.openVersionEntry('Version of Record 1.0', 'Title & Abstract');
             await pub.publish();
             await snap(page, 'unpub-mgr-s3-workflow-republished', {status: await textOf(page.locator('[data-cy="workflow-controls-left"]'))});
             await signOut(page);
@@ -916,7 +918,8 @@ const firstPass = SECOND_PASS ? Promise.resolve() : forEachApp(async (app) => {
                 await dlg.waitFor({timeout: T});
                 await snap(page, 'deluser-mgr-remove-dialog');
                 const confirmBtn = dlg.getByRole('button', {name: /^(Remove User|Remove|Confirm|OK|Yes)$/}).first();
-                const resp = await captureResponse(page, (r) => r.request().method() === 'POST' && /\/api\/v1\//.test(r.url()), () => confirmBtn.click(), 15_000);
+                // The removal is the users grid's request (…/user-grid/remove-user), not an API one.
+                const resp = await captureResponse(page, (r) => r.request().method() === 'POST' && /\/api\/v1\/|\/remove-user\b/.test(r.url()), () => confirmBtn.click(), 15_000);
                 await sleep(1000);
                 await idle(page);
                 await snap(page, 'deluser-mgr-after-remove', {request: resp, rd3Rows: await page.locator('table tr').filter({hasText: rd3}).count()});
@@ -948,14 +951,15 @@ const firstPass = SECOND_PASS ? Promise.resolve() : forEachApp(async (app) => {
                     await sleep(800);
                     await snap(page, 'deluser-mgr-merge-step1');
                     // the merge asks for the user to merge into: rd2's row › Merge
-                    const t3 = page.locator('table').filter({hasText: rd2}).first();
-                    const row3 = t3.locator('tr').filter({hasText: rd2}).first();
+                    // The "Merge user" window is the legacy grid: rd2's row › "Settings" reveals
+                    // "Merge into this User" in the next row (ReaderCommentsPages.js mergeUser()).
+                    const mergeWindow = page.getByRole('dialog', {name: 'Merge user', exact: true});
+                    const row3 = mergeWindow.getByRole('row').filter({hasText: rd2}).first();
                     if (await row3.count()) {
-                        await row3.locator('button').last().click();
+                        await row3.getByRole('link', {name: 'Settings'}).click();
                         await sleep(300);
-                        const items3 = (await page.getByRole('menuitem').allInnerTexts()).map((x) => x.trim());
-                        await snap(page, 'deluser-mgr-merge-step2-menu', {items: items3});
-                        const into = page.getByRole('menuitem', {name: /Merge/i});
+                        const into = row3.locator('xpath=following-sibling::tr[1]').getByRole('link', {name: 'Merge into this User'});
+                        await snap(page, 'deluser-mgr-merge-step2-menu', {items: [await into.count() ? 'Merge into this User' : null]});
                         if (await into.count()) {
                             await into.click();
                             const dlg = page.locator('[role="dialog"]:visible').last();
@@ -1042,7 +1046,10 @@ if (PHASES.some((p) => SECOND.includes(p))) {
                 const pub = new PublishScreen(page, t);
                 await pub.gotoWorkflow(s3);
                 await pub.openVersionEntry('Version of Record 1.0', 'Title & Abstract');
-                await snap(page, 'repub-mgr-s3-before', {status: await textOf(page.locator('[data-cy="workflow-controls-left"]')), right: (await page.locator('[data-cy="workflow-controls-right"]').getByRole('button').allInnerTexts().catch(() => [])).map((x) => x.trim())});
+                const right = (await page.locator('[data-cy="workflow-controls-right"]').getByRole('button').allInnerTexts().catch(() => [])).map((x) => x.trim());
+                await snap(page, 'repub-mgr-s3-before', {status: await textOf(page.locator('[data-cy="workflow-controls-left"]')), right});
+                // unpub publishes S3 again itself (its reads end in unpub-*-republished); nothing left to republish here.
+                if (right.includes('Unpublish')) { log('repub: S3 already published again by unpub'); await signOut(page); return; }
                 await pub.publish();
                 await snap(page, 'repub-mgr-s3-republished', {status: await textOf(page.locator('[data-cy="workflow-controls-left"]'))});
                 await commentsPageWith(page, app, t, 'repub-mgr-commentspage', {S3A: X.S3A, S3P: X.S3P});
@@ -1119,7 +1126,8 @@ if (PHASES.some((p) => SECOND.includes(p))) {
                 await page.goto(app.url(`/index.php/${t}/management/settings/access`));
                 await idle(page);
                 const table = page.locator('table').filter({hasText: rd3}).first();
-                await table.waitFor({timeout: T});
+                // deluser merges rd3 into rd2 itself (its reads end in deluser-*-after-merge); nothing left to merge here.
+                if (!(await table.waitFor({timeout: T}).then(() => true, () => false))) { log('merge: rd3 already merged by deluser'); await signOut(page); return; }
                 const row = table.locator('tr').filter({hasText: rd3}).first();
                 await row.locator('button').last().click();
                 await sleep(300);

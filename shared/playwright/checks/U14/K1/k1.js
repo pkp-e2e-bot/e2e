@@ -129,7 +129,7 @@ async function landingBlocks(page) {
         sidebarCommentsHeading: await page.locator('h2, h3, h4').filter({hasText: /^\s*Comments\s*$/}).count(),
         allCommentsLink: await page.getByText(/All Comments \(\d+\)/).count(),
         allCommentsText: await page.getByText(/All Comments \(\d+\)/).allInnerTexts().catch(() => []),
-        loginToComment: await page.getByText('Log in to comment', {exact: true}).count(),
+        loginToComment: await page.getByRole('button', {name: 'Sign in to leave a comment', exact: true}).count(),
         commentBox: await page.getByRole('textbox', {name: BOX_LABEL}).count(),
         submitButton: await page.getByRole('button', {name: 'Submit', exact: true}).count(),
         versionHeadings: await page.locator('#public-comments button, #public-comments h3, #public-comments h4').allInnerTexts().catch(() => []),

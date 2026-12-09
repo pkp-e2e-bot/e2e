@@ -39,7 +39,9 @@ forEachApp(async (app) => {
             return {id: await H.writeComment(page, ctx, reader.submissionId, text)};
         }
         await signIn(page, reader.user, {contextPath: ctx});
-        return await H.writeCommentByRequest(page, reader.publicationId, text);
+        // main asks for `submissionId` since pkp-lib 7c9ea6c85a (#13260); `publicationId` is what it asked before.
+        const submissionId = Number(sql(app, `SELECT submission_id FROM publications WHERE publication_id = ${Number(reader.publicationId)}`));
+        return await H.writeCommentByRequest(page, reader.publicationId, text, submissionId);
     };
     const settingsOf = (id) => (id ? sql(app, `SELECT setting_name, setting_value FROM user_comment_settings WHERE user_comment_id = ${Number(id)} ORDER BY 1`).split('\n').filter(Boolean) : null);
     try {
