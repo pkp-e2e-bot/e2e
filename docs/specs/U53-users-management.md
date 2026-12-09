@@ -985,7 +985,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A17](#a17) | The Settings wizard's "Users" grid still lists a role the Site Administrator just removed | 🐞 | low | issues (claude), 2026-11-17 — re-verified |
 | [A19](#a19) | "Remove User" keeps a role that starts on a later date, and removing the user again fails | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [A21](#a21) | Site Administrator's "Merge user" on another Site Administrator hangs on "Confirm" with no message | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
-| [A22](#a22) | Tab in an open "…" menu does nothing: the menu stays open and the focus stays on its first action | 🐞 | low | — |
+| [A22](#a22) | Pressing Tab in an open "More Actions" menu does nothing: the menu stays open | 🐞 | low | issues (claude), 2026-12-09 — re-verified |
 | [A23](#a23) | The roles page's address typed without the user's number, or with an end that is not a number, shows a blank page | 🐞 | minor · crash: server | — |
 | [OPS1](#ops1) | On a French preprint server the "Roles" column prints raw codes for two roles | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [A3](#a3) | A user removed from the journal stays in the list with no role | ❓ | minor | — |
@@ -1250,19 +1250,18 @@ to 3.5.0-5); 3.5.0-1 offered neither action on that row.
 Basis: probe, 2026-10-21. <sup>f-a21</sup>
 
 <a id="a22"></a>
-**A22 — Tab in an open "…" menu does nothing: the menu stays open** · 🐞 · low.
-A keyboard user on Settings › Users & Roles moves to a row's "…" button
-and presses Enter: the menu opens with the focus on "Edit". Pressing Tab
-to move on does nothing: the menu stays open and the focus stays on
-"Edit". Shift+Tab does the same. Before the menus moved to a new
-component library on 2026-10-27, Tab closed the menu and moved the focus
-to the next element. Escape still closes it and returns the focus to the
-"…" button, so the user is not trapped. Every "More Actions" menu of the
-back office behaves the same (participants, reviewers, files, galleys,
-the dashboard's bulk actions), in all three apps; this list is where it
-was walked.
-Since: 2026-10-27 (pkp/ui-library#1006, for pkp/pkp-lib#12647) · Basis: probe, 2026-10-27. <sup>f-a22</sup>
-Report: refresh owed — filed 2026-12-04 as pkp-e2e#1171 from a regression report written before regressions went through "Issue reports", converted without a new walk: re-verify end to end, the reporter's walks on the dataset fleets and the fix trial, then the developer and triage reads; filed unassigned, the maintainer assigns it later (its Introduced line names who made the change) (2026-12-04)
+**A22 — Pressing Tab in an open "More Actions" menu does nothing: the menu stays open** · 🐞 · low.
+A keyboard user opens a row's "…" ("More Actions") menu and then
+presses Tab to move on. Nothing happens: the menu stays open and the
+focus stays on its first item, "Edit". Shift+Tab does the same.
+
+Escape closes the menu and puts the focus back on its button, so the
+user can get out. The change that brought this was an accessibility fix
+for these menus.
+
+Only the development version (the coming 3.6) has it; no released
+version does, so it can be fixed before it reaches a site.
+Since: 2026-10-27 (pkp/ui-library#1006, for pkp/pkp-lib#12647) · Basis: probe, 2026-12-09. <sup>f-a22</sup>
 
 <a id="a23"></a>
 **A23 — The roles page's address typed without the user's number shows a blank page** · 🐞 · minor · crash: server.
