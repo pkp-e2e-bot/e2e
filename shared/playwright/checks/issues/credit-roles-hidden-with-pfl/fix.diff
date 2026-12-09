@@ -1,0 +1,26 @@
+--- a/plugins/generic/credit/CreditPlugin.php
++++ b/plugins/generic/credit/CreditPlugin.php
+@@ -192,16 +192,17 @@
+         $authors = array_values(iterator_to_array($publication->getData('authors')));
+ 
+         // Identify the ul.authors list and traverse li/ul/ol elements from there.
++        // Find the list by its class, whatever other attributes another output filter
++        // has given the tag (the Publication Facts Label plugin adds id="author-list").
+         // For any </li> elements in 1st-level depth, append CRediT information before </li>.
+-        $startMarkup = match (Application::getName()) {
+-            'ojs2' => '<ul class="authors">',
+-            'ops' => '<ul class="versions authors">',
++        $listClass = match (Application::getName()) {
++            'ojs2' => 'authors',
++            'ops' => 'versions authors',
+         };
+-        $startOffset = strpos($output, $startMarkup);
+-        if ($startOffset === false) {
++        if (!preg_match('/<ul\b[^>]*\sclass="' . preg_quote($listClass, '/') . '"[^>]*>/', $output, $matches, PREG_OFFSET_CAPTURE)) {
+             return $output;
+         }
+-        $startOffset += strlen($startMarkup);
++        $startOffset = $matches[0][1] + strlen($matches[0][0]);
+         $depth = 1; // Depth of potentially nested ul/ol list elements
+         return substr($output, 0, $startOffset) . $creditSlug . preg_replace_callback(
+             '/(<\/li>)|(<[uo]l[^>]*>)|(<\/[uo]l>)/i',
