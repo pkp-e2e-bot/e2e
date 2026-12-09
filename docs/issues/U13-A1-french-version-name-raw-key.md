@@ -1,4 +1,4 @@
-# In French, readers and editors see a raw translation key in place of every version's name and number
+# In any language but English, readers and editors see a raw translation key in place of every version's name and number
 
 - **Severity** low
 - **Effort** small
@@ -9,47 +9,62 @@
   - 3.4: none (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#10810` for `pkp/pkp-lib#10669` · [958592a159](https://github.com/pkp/pkp-lib/commit/958592a15966ca41ce8b02cfe655b74d7f554241) · 2025-05-30 · Dimitris Efstathiou (defstat)
-- **Upstream** none found (2026-10-01)
+- **Upstream** none found (2026-12-09)
 - **Tracked in** spec U13 [A1](https://github.com/pkp/e2e/blob/main/docs/specs/U13-article-landing-page-and-reading.md#a1), spec U69 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U69-monograph-landing-page.md#a15) (the version names), spec U19 [A13](https://github.com/pkp/e2e/blob/main/docs/specs/U19-oai-pmh.md#a13) (a journal's MARC records), spec U49 [A10](https://github.com/pkp/e2e/blob/main/docs/specs/U49-publish-schedule-and-versions.md#a10) (the "Create New Version" window's list of versions to copy from)
-- **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
+- **Checked** 2026-12-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
+
+Update 2026-12-09: walked again in Arabic and Japanese beside French,
+so the title and Summary now say every language but English, not only
+French. A harvester of a journal whose primary language is not English
+was walked too: it gets the key in each record's MARC field 251, which
+the Summary and Impact now weigh.
 
 ## Summary
 
-On an article, book or preprint page shown in French, the "Versions"
-list names every version with a raw translation key,
-"##publication.versionStage.display##": two versions posted the same day
-read "2026-09-30 (##publication.versionStage.display##)" twice. The
-English page reads "2026-09-30 (Author's Original 2.0)" and "2026-09-30
-(Author's Original 1.0)". A preprint's line above its title shows the same
-key, and so does the editor's workflow: its "Publication" menu lists
-one entry per version, and the "Create New Version" window's list of
-versions to copy from offers each under the same key.
+On an article, book or preprint page shown in a language other than
+English, such as French or Arabic, the "Versions" list names each
+version with a raw translation key: "2026-12-08
+(##publication.versionStage.display##)" where the English page reads
+"2026-12-08 (Version of Record 1.0)". It shows with a single version
+too, and on a preprint's version label above its title. The editor's
+workflow shows the same key in its "Publication" menu and in the
+"Create New Version" window's list of versions to copy from. A journal's
+MARC records in OAI-PMH carry it in field 251 (version), and a journal
+whose primary language is not English sends it to a harvester at its
+plain OAI address.
 
-Nothing is lost and every link still opens its version, but neither a
-reader nor an editor can tell the versions apart by name or number in
-French. The release before listed them by number in French ("2026-09-30
-(2)").
+Nothing is lost, every link still opens its version, and the Dublin
+Core records do not carry the name. But neither a reader nor an
+editor can tell versions apart by name or number, and the only way round
+is to switch to English. The release before listed them by number in
+French and Arabic ("2026-12-08 (2)").
 
-French (Canada) was walked. By the code, every language but English
-shows the key. The text behind it is only the pattern "stage
-major.minor", which holds no word. New texts are offered to translators
-once the release branch opens, so this one would reach them before the
-release, and each language shows the key until its translators copy the
-pattern. The proposed fix builds the name in code instead, so the
-numbers show in every language at once. After it a French reader sees
-"2026-09-30 (##publication.versionStage.authorOriginal## 2.0)": the
-stage name stays a raw key until it is translated.
+Waiting for translations would not end it. The text behind the key
+exists only in English and is a pattern of placeholders ("stage
+major.minor"), so each of the other 70 languages would have to copy it
+in, and every language that has not shows the key in place of the whole
+name. The proposed fix builds the name in code, so the number shows in
+every language at once. Two raw keys remain after it until translators
+reach them: the stage name ("##publication.versionStage.authorOriginal##
+2.0"), and on the public list of 25 languages an older, unrelated key
+that has shown there since 3.2.
 
 ## Impact
 
-- **Lost.** Nothing stored; the version's stage and number do not show.
-- **Who.** Readers and editors using any language but English.
-- **Way round.** Switch the page to English. On the public page the date
-  tells versions apart when they were published on different days.
+- **Lost.** Nothing stored. The version's stage and number do not show,
+  and harvested MARC records carry the key as the version.
+- **Who.** Readers and editors using any language but English, on every
+  article, book and preprint page with a published version; harvesters
+  of MARC records from a journal whose primary language is not English.
+- **Way round.** None but switching the page to English. On the public
+  list the date tells versions apart when they were published on
+  different days; an editor has no such clue.
 
-Low: a raw translation key in place of a label, with the pages, the
-links and the stored versions intact.
+Low: a raw key in place of a label, and in one field of a secondary
+export that is new in this release (MARC 251), which no harvester relies
+on yet. It would be medium if harvesters of MARC records took the
+version from that field.
 
 ## Steps to reproduce
 
@@ -57,8 +72,14 @@ Preconditions:
 
 - PKP's default test dataset for `main`: the context `publicknowledge`,
   which offers English and French (Canada).
+- Arabic added, as the dataset lacks it: `admin`, under Administration ›
+  "Site Settings" › "Languages", presses "Install Locale", ticks
+  "Arabic/العربية (ar)" and presses "Save"; then, under Settings ›
+  "Website" › "Setup" › "Languages", ticks "UI" on the Arabic row.
 - The reader's steps are taken signed out. (The dataset's pages show no
-  language menu, so French is reached by its address.)
+  language menu, so each language is reached by its address.)
+- Each group below is taken in French (`fr_CA`), then again with `ar`
+  in its place in the addresses.
 
 Reader, preprint server (OPS):
 
@@ -88,35 +109,55 @@ Editor, journal (OJS):
 2. Open "Signalling Theory Dividends" in French, at
    `/index.php/publicknowledge/fr_CA/dashboard/editorial?workflowSubmissionId=1`.
 3. Read the entries under "Publication" in the workflow's menu, one per
-   version (the submission has versions 1.0 and 1.1).
+   version (the submission has versions 1.0 and 1.1). The same shows on
+   OMP's book 5 and OPS's preprint 3.
 
-**Expected.** Each entry names its version with its stage and number,
-as the English page does: "2026-09-30 (Author's Original 2.0)" and
-"2026-09-30 (Author's Original 1.0)" on the preprint, "2026-09-30 (Version
-of Record 1.0)" on the article and the book, "Version of Record 1.0" and
-"Version of Record 1.1" in the editor's menu, with the stage name in
-French once it is translated.
+Harvester, journal (OJS) whose primary language is not English (taken
+once, in French):
 
-**Observed.**
+1. Sign in as `dbarnes`. Under Settings › "Website" › "Setup" ›
+   "Languages", choose "Primary locale" on the French (Canada) row. Sign
+   out.
+2. Ask for the journal's MARC records as a harvester does, with no
+   cookie: `curl -L 'http://<host>/index.php/publicknowledge/oai?verb=ListRecords&metadataPrefix=marcxml'`
+   (the answer comes from `…/publicknowledge/fr_CA/oai`). The same in
+   `oai_marc`.
+3. Read field 251 of each record.
+
+**Expected.** Each entry and field 251 name the version with its stage
+and number, as the English page does: "2026-12-08 (Author's Original
+2.0)" and "2026-12-08 (Author's Original 1.0)" on the preprint,
+"2026-12-08 (Version of Record 1.0)" on the article and the book,
+"Version of Record 1.0" and "Version of Record 1.1" in the editor's
+menu, "Version of Record 1.0" in field 251, with the stage name in the
+page's language once it is translated.
+
+**Observed.** In French and in Arabic:
 
 ```
-OPS, above the title: Prépublication / 2026-09-30 (##publication.versionStage.display##)
-OPS, "Versions":      2026-09-30 (##publication.versionStage.display##)
-                      2026-09-30 (##publication.versionStage.display##)
-OJS, "Versions":      2026-09-30 (##publication.versionStage.display##)
-OMP, "Versions":      2026-09-30 (##publication.versionStage.display##)
-OJS, editor's menu:   ##publication.versionStage.display##
-                      ##publication.versionStage.display##
+OPS, above the title: Prépublication / 2026-12-08 (##publication.versionStage.display##)
+OPS, "Versions":      2026-12-08 (##publication.versionStage.display##)
+                      2026-12-08 (##publication.versionStage.display##)
+OJS, "Versions":      2026-12-08 (##publication.versionStage.display##)
+OMP, "Versions":      2026-12-08 (##publication.versionStage.display##)
+Editor's menu:        ##publication.versionStage.display##   (each version, all three apps)
+MARC field 251:       <subfield code="a">##publication.versionStage.display##</subfield>   (both records, marcxml; the same in oai_marc)
 ```
 
-The same pages at `/index.php/publicknowledge/en/…` read as Expected.
-On 3.5 the French preprint page reads "Prépublication / Version 2" and
-"2026-09-30 (2)", "2026-09-30 (1)".
+(In Arabic the preprint's line reads "##common.publication## / 2026-12-08
+(##publication.versionStage.display##)": the word "Preprint" has no
+Arabic text yet.)
+
+The same pages at `/index.php/publicknowledge/en/…` read as Expected,
+and so do the records at `…/en/oai`, or at the plain address while
+English is the primary language ("Version of Record 1.0").
+On 3.5 the French and Arabic preprint pages read "2026-12-08 (2)" and
+"2026-12-08 (1)".
 
 ## Cause
 
 `PublicationVersionInfo::__toString()`
-([`lib/pkp/classes/publication/helpers/PublicationVersionInfo.php`](https://github.com/pkp/pkp-lib/blob/3dc90c81a6/classes/publication/helpers/PublicationVersionInfo.php#L36-L45))
+([`lib/pkp/classes/publication/helpers/PublicationVersionInfo.php`](https://github.com/pkp/pkp-lib/blob/ec9b4fe8c2/classes/publication/helpers/PublicationVersionInfo.php#L36-L45))
 builds a version's name by translating `publication.versionStage.display`,
 whose English text is `{$stage} {$majorNumbering}.{$minorNumbering}`:
 a pattern with no word in it. The stage name it takes is a second
@@ -133,15 +174,18 @@ it.
 The change that brought the name in (958592a159, the NISO JAV stages of
 `pkp/pkp-lib#10669`) replaced the plain version number that 3.5 prints.
 `main`'s new texts are not translated yet: translations arrive through
-the `stable-3_5_0` branch, and of the 392 keys `main` adds to
+the `stable-3_5_0` branch, and of the 426 keys `main` adds to
 `locale/en/submission.po` over 3.5, `locale/fr_CA` has one. So the stage
-names are missing in French as well, as is usual before a release. The
-pattern differs from them in that it needs no translator, yet every
-language loses the whole name until it copies it.
+names are missing in French as well, as is usual before a release.
+Unlike a stage name, the pattern has nothing to translate. Even so, a
+language whose `submission.po` lacks it loses the whole name, stage and
+numbers, until its translators copy the pattern in.
 
-Reach. Most readers take the name from
+Reach. Most callers take the name from
 `Repo::publication()->getVersionString()`, which casts the object to a
-string; two cast it themselves. The fix covers all of them:
+string; two cast it themselves. The fix covers all of them. "On screen"
+marks what was seen in the browser, "code" what was read in the code
+only:
 
 - The "Versions" list on the article, book, chapter and preprint pages,
   and the preprint's line above the title (on screen: OJS, OMP, OPS,
@@ -158,30 +202,44 @@ string; two cast it themselves. The fix covers all of them:
   …" in the "Publish" window), and `PublicationVersionInfoResource`,
   whose `versionDisplay` field the REST API returns for the next
   available version (code).
-- Machine output written under the request's language, on OJS `main`
-  only (its pkp-lib is ahead of the other two apps'):
-  - Field 251 of a journal's `marcxml` and `oai_marc` OAI-PMH records.
-    Read at `/index.php/publicknowledge/fr_CA/oai`, the record of
-    "Signalling Theory Dividends" carries
-    `##publication.versionStage.display##` where the English address
-    gives "Version of Record 1.0" (on screen).
+- The "Version" block and "Version history" menu of the article page
+  in OJS's new Eidos theme, which print the name bare from pkp-lib's
+  `templates/components/metadata-blocks/version.blade` (added in
+  7c9ea6c85a for `pkp/pkp-lib#13242`; code).
+- The titles of the JATS plugin's peer-review sub-articles:
+  `PeerReview::createTitle()` puts the round's `versionString` into "…
+  (Round {$roundNumber}, {$versionString})" (code).
+- Machine output, in the language of the request's address (on OJS
+  only: the MARC formats are OJS's own):
+  - Field 251 of a journal's `marcxml` and `oai_marc` OAI-PMH records
+    (on screen). A harvester asking at the plain `…/oai` address, with
+    no cookie, is redirected to the journal's primary language
+    (`Locale::getLocale()` falls back to `getPreferredLocale()`, the
+    primary locale unless the request's `Accept-Language` names another
+    one the journal offers).
   - Field 780 `$i` of the same records, which names the version before
     on an article with a second major version, and the
     `related-article` text of the JATS plugin (code).
 - Not touched: a version without a stage reads
   `publication.versionStage.unassignedVersion`, a text with words, which
   waits for its translation like the stage names. The JATS
-  `article-version` element reads the stage name in English on purpose
-  (`label('en')`).
+  `article-version` element writes the JAV terms in English itself
+  (`ArticleFront.php` maps each stage to "Author's Original", "Version of
+  Record", … since jatsTemplate c4de3af for `pkp/pkp-lib#13464`).
 
-A second pattern of the same shape is left as it is.
-`submission.versionIdentity` ("{$datePublished} ({$version})", since
-3.2) wraps each entry of the "Versions" list. French (Canada) has it, so
-the walk's pages show the date and the brackets. By the code 25 of the
-70 other languages have no text for it (12 files lack the entry, 8 hold
-it empty, 5 languages have no `submission.po`), and their "Versions"
-list reads `##submission.versionIdentity##` on every version from 3.2
-on, before and after this fix.
+A second pattern of the same shape is left as it is:
+`submission.versionIdentity`, "{$datePublished} ({$version})", since
+3.2. It wraps each entry of the public "Versions" list, and on `main`
+the preprint's version label above the title as well. French (Canada)
+and Arabic have a text for it. 25 of the 70 other languages do not (12
+files lack the entry, 8 hold it empty, 5 languages have no
+`submission.po`). In those, the public list reads
+`##submission.versionIdentity##` on every version, before and after this
+fix, and only the editor's screens show
+`##publication.versionStage.display##`. Seen on screen in Japanese (an
+empty entry) on `main` and 3.5; the other 24 by the code. In Japanese
+the preprint's label, "バージョン 2" on 3.5 through another text, now
+reads that key too: a text Japanese lacks, left to its translators.
 
 ## Proposed fix
 
@@ -224,21 +282,18 @@ How this was settled:
   has its own history, and removing it would change a text 45 languages
   have translated.
 - **What the change was for.** Naming versions by JAV stage and
-  major.minor number. The recommendation keeps the name as it reads in
-  English and gives up the per-language pattern; the alternative keeps
-  both.
-- **What it touches.** English output is unchanged. Nothing is stored,
-  so there is no data to repair, and the API's `versionString` and
-  `versionDisplay` keep their shape.
-- **The guard.** The U13 spec's French-page scenario asserting that the
-  "Versions" list shows each version's number (a Planned item), or a
-  unit test of `__toString()` under a locale without the key.
+  major.minor number, which the fix keeps (see above for the pattern).
+- **What it touches.** Nothing is stored, and the API's `versionString`
+  and `versionDisplay` keep their shape.
+- **The guard.** A unit test of `__toString()` under a locale without
+  the key, and an end-to-end check of a French page's "Versions" list.
 
 The recommendation is the shorter of the two because the number is
 language-neutral, the stage name is already translated on its own, and
 a fallback would have to be remembered for every pattern of this kind.
 
-Tried on `main`, on the three apps. With the diff applied the French
+Tried on `main`, on the three apps, in French (2026-10-01; the diff
+applies unchanged to today's tips). With the diff applied the French
 pages read "2026-09-30 (##publication.versionStage.authorOriginal##
 2.0)" and "… 1.0)" on the preprint and
 "(##publication.versionStage.versionOfRecord## 1.0)" on the article and
@@ -261,8 +316,8 @@ records and every other field are unchanged.
   a "Missing locale key" log line per name in strict mode. Not tried.
 - Leave it to the translators: the pattern is offered for translation
   with the rest of 3.6, and the maintained languages will copy it.
-  Every partly translated language keeps the raw key in place of the
-  whole name, as 25 do today for `submission.versionIdentity`.
+  Every language whose translators do not keeps the raw key in place of
+  the whole name.
 - Copy the pattern into each language's `submission.po` by hand: 65
   files, and the five languages without the file and every new language
   start without it.
@@ -271,92 +326,76 @@ records and every other field are unchanged.
 
 **What goes with it**
 
-- French texts for `publication.versionStage.authorOriginal`,
+- Each language's texts for the stage names,
+  `publication.versionStage.authorOriginal`,
   `…publishedManuscriptUnderReview`, `…versionOfRecord` and
   `…unassignedVersion`, through Weblate once 3.6's texts open there.
-- No backport: the code is on `main` only.
 
-Small: seven lines replaced by one in a single pkp-lib method and one
-English locale entry removed, tried, with no data to repair.
+Small: one pkp-lib method and one English locale entry, tried.
 
 ## Evidence
 
 - Kept script:
   [`shared/playwright/checks/issues/french-version-name-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/french-version-name-raw-key/walk.js)
-  takes the Steps on the three apps, then the same pages in English (the
-  control, and the neighbour check with the fix in and out), then the
-  editor's steps on each app's same submission (the Steps name OJS,
-  whose submission has two versions). It changes nothing in the
-  dataset. Run it on an install loaded from the default dataset:
-  `PROBE_FEATURE=<feature> PROBE_AGENT=<agent> node bin/probe.js all shared/playwright/checks/issues/french-version-name-raw-key/walk.js`
-  (with `PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
-- Walked on `main` and `stable-3_5_0`, on PostgreSQL, from pkp/datasets
-  38ab955 (2026-09-30). No request failed and no script error showed. A
-  database plays no part (a locale file and a string).
-- Differences from the Steps: on the press the script opens the French
-  home page first and, finding no link to the book there, goes on to
-  the catalogue address the Steps start from.
-- 3.5 walk: the French preprint page read "Prépublication / Version 2"
-  and "2026-09-30 (2)", "2026-09-30 (1)". The article and the book,
-  each with one published version there, show no "Versions" list on
-  3.5. No code showed for a version on any of the three.
-- Tips: `main` OJS bade233f73 (`lib/pkp` 2e377d27fc), OMP 3b0ecf794c and
-  OPS c8af945bb7 (`lib/pkp` 3dc90c81a6). `stable-3_5_0` OJS 92b9a16b48,
-  OMP 3081c9b00d, OPS cf4fce69bd (`lib/pkp` a9c76aed62). pkp-lib
-  `stable-3_4_0` df13621c2d, `stable-3_3_0` d446601ebe.
+  (helpers in `lib.js` beside it): the Steps on the three apps in French
+  and Arabic (and Japanese, for the Cause's last paragraph), English as
+  the control, then the editor's steps; `MODE=oai` takes the harvester's
+  steps on OJS alone. Run on an install loaded from the default
+  dataset: `node bin/probe.js all shared/playwright/checks/issues/french-version-name-raw-key/walk.js`.
+- Walked on 2026-12-09 on `main` and `stable-3_5_0`, PostgreSQL, from
+  pkp/datasets 4442b7e2 (2026-12-08); the harvester's steps on `main`.
+  On 3.5 the preprint read "2026-12-08 (2)", "2026-12-08 (1)" in French
+  and Arabic, with "Version 2" ("إصدار 2") above the title; the article
+  and the book, each with one published version there, show no
+  "Versions" list. The OMP workflow page in Japanese was not read on
+  3.5 (it did not load in time); 3.5's publications carry no
+  `versionString`.
+- Tips: `main` OJS a57f39a5c9, OMP fd3bb1bfe3, OPS 309f8eef78 (`lib/pkp`
+  ec9b4fe8c2, `lib/ui-library` 33d2f897c2, OJS's jatsTemplate d6ff313).
+  `stable-3_5_0` OJS de74352074, OMP 9728fe15e9, OPS d32fe2c0b1
+  (`lib/pkp` ce61febf00). OJS `stable-3_4_0` 792fe5d38b and
+  `stable-3_3_0` 8c435cf489, pkp-lib `stable-3_4_0` c0bff44f51 and
+  `stable-3_3_0` 1b0700cb7f.
 - Code reads: on `main`, `PublicationVersionInfo::__toString()`,
   `VersionStage::label()`, `Repository::getVersionString()`,
   `publication\DAO::fromRow()` and `maps\Schema` (`versionString`),
-  `Locale::translate()`, the three apps' item templates, every
-  `locale/*/submission.po` of pkp-lib for the key (English only) and
-  for the stage names (English only), for `submission.versionIdentity`
-  (an empty `msgstr` counts as missing), and the callers listed under
-  Cause, `PublishForm` and `PublicationVersionInfoResource` included. On 3.5, the templates print `getData('version')`, and neither
-  `versionStage` nor `PublicationVersionInfo` exists in pkp-lib's
-  classes or English locale; the same on `stable-3_4_0` and
-  `stable-3_3_0` (`git grep versionStage`: nothing).
+  `Locale::translate()`, `Locale::getLocale()` and
+  `getPreferredLocale()`, `PKPPageRouter::_setLocale()`, the three apps'
+  item templates, every `locale/*/submission.po` of pkp-lib for the key
+  (English only), for the stage names (English only) and for
+  `submission.versionIdentity` (an empty `msgstr` counts as missing), the
+  callers listed under Cause, OJS's MARC formats, Dublin Core adapter
+  and DOI plugins (only the MARC formats read the name), and
+  jatsTemplate's `ArticleFront.php` and `PeerReview.php`. The 426 new
+  keys are counted against 3.5's English `submission.po`. On 3.5 the
+  templates print `getData('version')`, and neither `versionStage` nor
+  `PublicationVersionInfo` exists in pkp-lib's classes or English
+  locale; the same on `stable-3_4_0` and `stable-3_3_0`.
 - Introduced: `git blame` on `__toString()` and `git log -S` of the key
   both give 958592a159, on `main` only; its PR is `pkp/pkp-lib#10810`
   by defstat.
 - Upstream: pkp/pkp-lib, pkp/ojs, pkp/omp, pkp/ops and pkp/ui-library
-  searched on github.com by the key, "versionStage",
-  "PublicationVersionInfo", "version stage translation", "Version of
-  Record locale" and "versions list locale key". Read:
-  `pkp/pkp-lib#10669` and `pkp/pkp-lib#10810` (no mention of the
-  pattern's translation).
-- The "Create New Version" window: read on `main` (2026-10-02, pkp/datasets
-  e8dafbc) with `MODE=dialog` of
+  searched on 2026-12-09 by the key, `versionStage`,
+  `PublicationVersionInfo`, `versionString`, "version stage
+  translation", "versions list locale key" and "Version of Record"
+  translation. Read: `pkp/pkp-lib#10669` and `pkp/pkp-lib#10810` (no
+  mention of the pattern's translation).
+- The "Create New Version" window and a press's chapter page: read on
+  `main` in French on 2026-10-02 and 2026-10-01 with
   [`ops-french-date-posted-raw-key/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/ops-french-date-posted-raw-key/walk.js)
-  (spec U49 A10): `dbarnes` in French opened the window from the side
-  menu on OJS submission 1, OMP book 5 and OPS preprint 3 and pressed
-  "Annuler". The versions to copy from read
-  `##publication.versionStage.display##` for each version (two on OJS
-  and OPS, one on OMP). Tips: OJS b84f8e2e44 (`lib/pkp` ddd8ab243a),
-  OMP 3b0ecf794c and OPS c8af945bb7 (`lib/pkp` 3dc90c81a6). The options
-  come from `buildPublicationOptions()` in
-  `lib/ui-library/src/pages/workflow/composables/useWorkflowVersionForm.js`,
-  which prints each publication's `versionString`.
-- The MARC records: field 251 was read in the walk of
-  [`oai-french-records-raw-keys/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-french-records-raw-keys/walk.js)
-  (spec U19 A13), on OJS `main` at 06fd981b01 (`lib/pkp` 2e377d27fc),
-  in `marcxml` and `oai_marc`, at the French and the English address,
-  with this fix in and out. On `stable-3_5_0` the records have no field
-  251. Field 780 was not walked: the dataset has no article with two
-  published major versions.
-- The chapter page: a press's chapter page was read in the walk of
-  [`omp-french-purchase-link-and-availability-title-wrong/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/walk.js)
-  (the walk of spec U69 A15's report, which also reads a book's and a
-  chapter's French pages). Its
-  "Versions" list read "2026-10-01
-  (##publication.versionStage.display##)" on both versions of book 14,
-  without this fix.
-- Fix trial: `node bin/try-fix.js apply shared/playwright/checks/issues/french-version-name-raw-key/fix.diff ojs omp ops`,
-  the kept script, then `revert`.
+  and
+  [`omp-french-purchase-link-and-availability-title-wrong/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/omp-french-purchase-link-and-availability-title-wrong/walk.js);
+  each version read `##publication.versionStage.display##`.
+- Fix trial: on `main`, the three apps, French and English, 2026-10-01,
+  with the diff as it stands; MARC field 251 read at the French and
+  English addresses with
+  [`oai-french-records-raw-keys/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/oai-french-records-raw-keys/walk.js).
+  Not repeated: the method and the diff are unchanged.
 - Not driven: 3.4 and 3.3 (code only); languages other than French
-  (Canada) (code only); the author's dashboard, the
-  "Publish" window, the next-version API field, the DOIs page, the
-  comments and open review panels, MARC field 780 and the JATS output
-  (code only); the languages without `submission.versionIdentity` (code
-  only).
+  (Canada), Arabic and Japanese; the author's dashboard, the "Publish"
+  window, the next-version API field, the DOIs page, the comments and
+  open review panels, the Eidos theme, MARC field 780 and the JATS
+  output (code only). Field 780 needs an article with two published
+  major versions, which the dataset lacks.
 - Unverified: whether the Default Translation or Custom Locale plugins
   would replace the code; neither was installed.

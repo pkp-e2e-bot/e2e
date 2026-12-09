@@ -1545,7 +1545,7 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|-----------------------------|------|--------|--------|
-| [A1](#a1) | In French, readers and editors see a raw translation key in place of every version's name and number | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
+| [A1](#a1) | In any language but English, readers and editors see a raw translation key in place of every version's name and number | 🐞 | low | issues (claude), 2026-12-09 — re-verified |
 | [A4](#a4) | Preprint lists and a journal's "Latest Publications" show additional files and link a galley with no file ("404 Not Found") | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A5](#a5) | "View submission" on an unpublished article's, book's or preprint's preview refuses its author and unassigned staff | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
 | [A6](#a6) | An older version's browser tab reads the current version's title | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
@@ -1589,36 +1589,35 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 ### All apps
 
 <a id="a1"></a>
-**A1 — In French, readers and editors see a raw translation key in place of every version's name and number** · 🐞 · low.
-On an article, book or preprint page shown in French, the "Versions"
-list names every version with a raw translation key,
-"##publication.versionStage.display##": two versions posted the same day
-read "2026-09-30 (##publication.versionStage.display##)" twice. The
-English page reads "2026-09-30 (Author's Original 2.0)" and "2026-09-30
-(Author's Original 1.0)". A preprint's line above its title shows the same
-key, and so does the editor's workflow: its "Publication" menu lists
-one entry per version, and the "Create New Version" window's list of
-versions to copy from offers each under the same key.
-Nothing is lost and every link still opens its version, but neither a
-reader nor an editor can tell the versions apart by name or number in
-French. The release before listed them by number in French ("2026-09-30
-(2)").
-French (Canada) and Arabic were walked: an Arabic page's "Versions"
-list too reads "2026-12-08 (##publication.versionStage.display##)"
-where the English page reads "2026-12-08 (Version of Record 1.0)". By the code, every
-language but English shows the key, except a language with no text for the whole entry:
-there, as walked in Japanese and Spanish (Mexico), the entry reads
-"##submission.versionIdentity##" instead. The text behind
-the key is only the pattern "stage major.minor", which holds no word.
-New texts are offered to translators once the release branch opens, so
-this one would reach them before the release, and each language shows
-the key until its translators copy the pattern. The proposed fix builds
-the name in code instead, so the numbers show at once in every language
-that has the entry's text. After it a French reader sees
-"2026-09-30 (##publication.versionStage.authorOriginal## 2.0)": the
-stage name stays a raw key until it is translated.
-Basis: probe, 2026-10-01; Arabic walked 2026-12-08. <sup>[f-a1](#fn-f-a1)</sup>
-Report: refresh owed — Arabic walked too, the same key on the article's, preprint's and book's `/ar` pages; the title's and Summary's "In French" may widen to every language but English (2026-12-08)
+**A1 — In any language but English, readers and editors see a raw translation key in place of every version's name and number** · 🐞 · low.
+On an article, book or preprint page shown in a language other than
+English, such as French or Arabic, the "Versions" list names each
+version with a raw translation key: "2026-12-08
+(##publication.versionStage.display##)" where the English page reads
+"2026-12-08 (Version of Record 1.0)". It shows with a single version
+too, and on a preprint's version label above its title. The editor's
+workflow shows the same key in its "Publication" menu and in the
+"Create New Version" window's list of versions to copy from. A journal's
+MARC records in OAI-PMH carry it in field 251 (version), and a journal
+whose primary language is not English sends it to a harvester at its
+plain OAI address.
+
+Nothing is lost, every link still opens its version, and the Dublin
+Core records do not carry the name. But neither a reader nor an
+editor can tell versions apart by name or number, and the only way round
+is to switch to English. The release before listed them by number in
+French and Arabic ("2026-12-08 (2)").
+
+Waiting for translations would not end it. The text behind the key
+exists only in English and is a pattern of placeholders ("stage
+major.minor"), so each of the other 70 languages would have to copy it
+in, and every language that has not shows the key in place of the whole
+name. The proposed fix builds the name in code, so the number shows in
+every language at once. Two raw keys remain after it until translators
+reach them: the stage name ("##publication.versionStage.authorOriginal##
+2.0"), and on the public list of 25 languages an older, unrelated key
+that has shown there since 3.2.
+Basis: probe, 2026-12-09. <sup>[f-a1](#fn-f-a1)</sup>
 
 <a id="a3"></a>
 **A3 — No sentence for an article without downloads** · ❓ · minor.
