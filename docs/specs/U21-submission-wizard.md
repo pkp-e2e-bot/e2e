@@ -1240,6 +1240,7 @@ Left out of the scenarios above, by reason:
   - a preprint author cancelling their own draft from the wizard, "Submission cancelled" shown and the draft gone from My Submissions {OPS} (OPS3; the guard its issue report names) [report 2026-10-01]
   - a preprint draft reloaded with a galley: "Review" listing it, and a second galley uploading to its end {OPS} (OPS8, OPS9; the guard their issue report names) [report 2026-10-01]
   - scenario 11's automatic assignment on a journal, press or server other than the install's first, its configured editor assigned and emailed and no needs-an-editor alert (A8; the guard its issue report names) [report 2026-10-01]
+  - the wizard's heading outline in order on a press's "Details" and a preprint server's "Upload Files", each list's heading one level below its section's {OMP} {OPS} (A31; the guard its issue report names) [report 2026-12-09]
   - an author's plain language summary over the section's word limit saved on "Details" and reported on "Review", with "Submit" disabled until it is shortened (A16; the guard its issue report names) [report 2026-10-01]
 - **Rarely met**:
   - a lost connection ("Reconnecting", the disabled "Save for Later" and "Submit", the retry, the "Unsaved Changes" dialog; Rule 9a): a dropped connection is an accident, not a state an author meets in an ordinary week of submitting
@@ -1342,7 +1343,7 @@ are the source; badges, Impact and Basis:
 | [A27](#a27) | After signing in again in another tab, the submission wizard keeps resending a refused save behind "An unexpected error" | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
 | [A29](#a29) | On the open submission wizard, the side menu's "Start A New Submission" does nothing | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
 | [A30](#a30) | A screen reader's list of the wizard's headings has empty entries on "Details" and "Contributors" listed twice | 🐞 | minor | — |
-| [A31](#a31) | A screen reader's list of the wizard's headings skips from level 2 to level 4 on a preprint server's "Upload Files" and a press's "Details" | 🐞 | minor | — |
+| [A31](#a31) | In the submission wizard, the "Chapters" (press) and "Files" (preprint server) lists' own headings sit at level 4 under a level-2 section | 🐞 | low | issues (claude), 2026-12-09 — re-verified |
 | [OMP2](#omp2) | A press refuses the comma-separated "Notify Anyone" list its own help text asks for | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OMP4](#omp4) | On a press, a submission made as "Chapter Author" cannot be saved: the title is lost, every save is refused and the wizard hangs | 🐞 | user-visible · crash: script | — |
 | [OPS3](#ops3) | A preprint author cannot delete their own draft: the wizard's "Cancel" does nothing and My Submissions refuses it | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
@@ -1843,13 +1844,21 @@ it by headings is harder.
 Basis: probe, 2026-12-09. <sup>[fn-a30](#fn-a30)</sup>
 
 <a id="a31"></a>
-**A31 — A screen reader's list of the wizard's headings skips from level 2 to level 4** · 🐞 · minor.
-An author who moves through a step by its headings expects each heading
-one level below the heading it sits under. On a preprint server's
-"Upload Files" the "Files" list's heading is level 4, straight under the
-level-2 "Upload Files"; on a press's "Details" a level-2 "Chapters" is
-followed by a level-4 "Chapters". The list shows no level 3 between, so
-the list reads as if a section were missing.
+**A31 — In the submission wizard, the "Chapters" (press) and "Files" (preprint server) lists' own headings sit at level 4 under a level-2 section** · 🐞 · low.
+An author who moves through a submission wizard step by its headings,
+as screen-reader users do, finds a list's heading two levels below the
+section it belongs to. On a preprint server's "Upload Files" step, the
+section's level-2 "Upload Files" is followed by the list's level-4
+"Files". On a press's "Details" step, the section's level-2 "Chapters"
+is followed by the chapters list's own level-4 "Chapters". They expect
+level 3, one below the section. Nothing is lost and the submission goes
+through. The heading list reads as if a section were missing between
+the two, so a screen-reader user may look for content that is not
+there. The level comes from one shared template that every older-style
+list uses, so one shared change plus one setting per app fixes both.
+The same template is behind the Tasks window's skipped level
+(pkp/pkp-lib#9342), so the two can be fixed together. Journals are not
+hit: their wizard holds no list of the older kind.
 Basis: probe, 2026-12-09. <sup>[fn-a30](#fn-a30)</sup>
 
 ### OMP
@@ -3418,6 +3427,7 @@ keywords and funders off, no empty heading. "Contributors": h2
 "Contributors", h2 "Contributors" on all three. "Upload Files": h2
 "Upload Files", h2 "Files" on OJS and OMP, h2 "Upload Files", h4
 "Files" on OPS.
+Issue report: [docs/issues/U21-A31-wizard-list-heading-skips-level.md](../issues/U21-A31-wizard-list-heading-skips-level.md).
 
 <a id="fn-omp1"></a>
 **fn-omp1** — OMP divergence points: `StartSubmission` (OMP) adds

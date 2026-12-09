@@ -1,0 +1,109 @@
+--- a/lib/pkp/classes/controllers/grid/GridHandler.php
++++ b/lib/pkp/classes/controllers/grid/GridHandler.php
+@@ -64,9 +64,15 @@
+     public const GRID_ACTION_POSITION_LASTCOL = 'lastcol';
+     public const GRID_ACTION_POSITION_BELOW = 'below';
+ 
++    /** The level of a grid title's heading when the page asks for none */
++    public const HEADING_LEVEL_DEFAULT = 4;
++
+     /** @var string grid title locale key */
+     public $_title = '';
+ 
++    /** @var int The level of the grid title's heading (2 to 6) */
++    public $_headingLevel = self::HEADING_LEVEL_DEFAULT;
++
+     /** @var string empty row locale key */
+     public $_emptyRowText = 'grid.noItems';
+ 
+@@ -198,6 +204,25 @@
+     }
+ 
+     /**
++     * Get the level of the grid title's heading.
++     */
++    public function getHeadingLevel(): int
++    {
++        return $this->_headingLevel;
++    }
++
++    /**
++     * Set the level of the grid title's heading, so that it follows the
++     * heading of the page section the grid is placed in.
++     *
++     * @param int $headingLevel 2 to 6
++     */
++    public function setHeadingLevel(int $headingLevel): void
++    {
++        $this->_headingLevel = $headingLevel;
++    }
++
++    /**
+      * Get the no items locale key
+      *
+      * @return string locale key
+@@ -458,7 +483,7 @@
+     {
+         $router = $request->getRouter();
+         $urls = [
+-            'fetchGridUrl' => $router->url($request, null, null, 'fetchGrid', null, $this->getRequestArgs()),
++            'fetchGridUrl' => $router->url($request, null, null, 'fetchGrid', null, $this->_withHeadingLevel($this->getRequestArgs())),
+             'fetchRowsUrl' => $router->url($request, null, null, 'fetchRows', null, $this->getRequestArgs()),
+             'fetchRowUrl' => $router->url($request, null, null, 'fetchRow', null, $this->getRequestArgs())
+         ];
+@@ -466,6 +491,18 @@
+     }
+ 
+     /**
++     * Add the heading level the grid was asked for to the request args of
++     * the grid's own fetchGrid URL, so that a refreshed grid keeps it.
++     */
++    protected function _withHeadingLevel(array $requestArgs): array
++    {
++        if ($this->getHeadingLevel() !== self::HEADING_LEVEL_DEFAULT) {
++            $requestArgs['headingLevel'] = $this->getHeadingLevel();
++        }
++        return $requestArgs;
++    }
++
++    /**
+      * Override this method to return true if you want
+      * to use the grid within another component (e.g. to
+      * remove the title or change the layout accordingly).
+@@ -679,6 +716,13 @@
+     {
+         parent::initialize($request);
+ 
++        // The page that loads the grid may ask for the level of its title's
++        // heading, to follow the heading of the section the grid sits in.
++        $headingLevel = (int) $request->getUserVar('headingLevel');
++        if ($headingLevel >= 2 && $headingLevel <= 6) {
++            $this->setHeadingLevel($headingLevel);
++        }
++
+         if ($this->getFilterForm() && $this->isFilterFormCollapsible()) {
+             $this->addAction(
+                 new LinkAction(
+--- a/lib/pkp/templates/controllers/grid/gridHeader.tpl
++++ b/lib/pkp/templates/controllers/grid/gridHeader.tpl
+@@ -10,9 +10,9 @@
+ <div class="header">
+ 
+ 	{if $grid->getTitle()}
+-		<h4>
++		<h{$grid->getHeadingLevel()}>
+ 			{$grid->getTitle()|translate}
+-		</h4>
++		</h{$grid->getHeadingLevel()}>
+ 	{/if}
+ 
+ 	{if $grid->getActions(PKP\controllers\grid\GridHandler::GRID_ACTION_POSITION_ABOVE)}
+--- a/templates/submission/chapters.tpl
++++ b/templates/submission/chapters.tpl
+@@ -7,5 +7,5 @@
+  *
+  * Template which adds the chapters grid to the submission wizard
+  *}
+-{capture assign=chaptersGridUrl}{url router=PKP\core\PKPApplication::ROUTE_COMPONENT  component="grid.users.chapter.ChapterGridHandler" op="fetchGrid" submissionId=$submission->getId() publicationId=$submission->getCurrentPublication()->getId() escape=false}{/capture}
++{capture assign=chaptersGridUrl}{url router=PKP\core\PKPApplication::ROUTE_COMPONENT  component="grid.users.chapter.ChapterGridHandler" op="fetchGrid" submissionId=$submission->getId() publicationId=$submission->getCurrentPublication()->getId() headingLevel=3 escape=false}{/capture}
+ {load_url_in_div id="chaptersGridContainer" url=$chaptersGridUrl inVueEl=true}
