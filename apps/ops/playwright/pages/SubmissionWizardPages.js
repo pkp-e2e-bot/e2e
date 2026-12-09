@@ -29,7 +29,7 @@
 const path = require('path');
 const {expect} = require('../support/fixtures.js');
 const {waitForEditorReady, editorIdOf} = require('../../../../shared/playwright/support/richtext.js');
-const {waitForJQueryIdle} = require('../support/legacy.js');
+const {waitForJQueryIdle, legacyTabLoaded} = require('../support/legacy.js');
 
 /** Default upload fixture (app-local). */
 const FIXTURE_PDF = path.join(__dirname, '..', 'fixtures', 'files', 'preprint.pdf');
@@ -382,17 +382,11 @@ async function addGalleyFile(page, {label = 'PDF', genre = 'Preprint Text', file
     const continueButton = upload.getByRole('button', {name: 'Continue', exact: true});
     await expect(continueButton).toBeEnabled({timeout: 30_000});
     await continueButton.click();
-    await expect(upload.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute(
-        'aria-selected',
-        'true',
-        {timeout: 30_000}
-    );
+    // Each step's panel arrives by AJAX after its tab is selected and pushes
+    // the footer button down; a press before that is lost (legacyTabLoaded).
+    await legacyTabLoaded(upload, '2. Review Details');
     await upload.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(upload.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute(
-        'aria-selected',
-        'true',
-        {timeout: 30_000}
-    );
+    await legacyTabLoaded(upload, '3. Confirm');
     await upload.getByRole('button', {name: 'Complete', exact: true}).click();
     await expect(upload).toHaveCount(0, {timeout: 30_000});
     await waitForJQueryIdle(page);

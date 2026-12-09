@@ -51,6 +51,7 @@
  */
 const {expect} = require('@playwright/test');
 const {waitForJQueryIdle} = require('../support/legacy.js');
+const {waitForEditorReady} = require('../../../../shared/playwright/support/richtext.js');
 const {termSuggestionsApplied} = require('../../../../shared/playwright/support/term-suggestions.js');
 
 /**
@@ -946,6 +947,18 @@ exports.PublicationScreen = class PublicationScreen {
         const form = this.page.locator('form#notifyForm');
         const notifyButton = form.getByRole('button', {name: 'Notify', exact: true});
         await expect(notifyButton).toBeVisible({timeout: 30_000});
+        // The template's body is put into the box with `setContent`, and an
+        // editor still starting loads its textarea's empty value over it
+        // when its content stylesheets arrive, so the choice waits for the
+        // editor to be `initialized` (patterns.md "UI realities"; the
+        // ci-triage classes "The Notify window's template body never
+        // landing in the editor under load" and "OPS U35 S6 'Notify'
+        // message read before the template fills it",
+        // `.reports/flake-1209/ops-u35s6/diagnosis.md`). A closed Notify
+        // window leaves its editor registered in TinyMCE, so the box is
+        // the one inside the form that is on screen now.
+        const id = await form.locator('textarea[name="message"]').getAttribute('id');
+        await waitForEditorReady(this.page, id);
         const bodyFetched = this.page.waitForResponse(
             (r) => /fetch-template-body/.test(r.url()) && r.ok(),
             {timeout: 30_000}
@@ -956,42 +969,11 @@ exports.PublicationScreen = class PublicationScreen {
         // The template's body lands in the box a beat after its fetch
         // answers; a message set before that is overwritten by it. Wait for
         // the box to hold the template, then replace it and read it back.
-        // A closed Notify window leaves its editor registered in TinyMCE,
-        // so the box is the one inside the form that is on screen now.
-        // Under load the box sometimes keeps its one empty paragraph after
-        // the fetch answered (ci-triage "The Notify window's template body
-        // never landing in the editor under load"), so when the wait runs
-        // out once, the template's change handler is fired again, its fetch
-        // awaited, and the wait repeated: a content-verified bounded retry.
-        const templateInBox = () => {
-            const form = document.querySelector('form#notifyForm');
-            const editor = (window.tinymce?.get() || []).find(
-                (e) =>
-                    /^message/.test(e.id) &&
-                    e.initialized &&
-                    form?.contains(e.getElement()) &&
-                    e.getContent().trim() !== ''
-            );
-            return editor ? editor.id : null;
-        };
-        let id = null;
-        for (let attempt = 1; id === null; attempt++) {
-            try {
-                const editorId = await this.page.waitForFunction(templateInBox, undefined, {
-                    timeout: attempt === 1 ? 15_000 : 30_000,
-                });
-                id = await editorId.jsonValue();
-            } catch (error) {
-                if (attempt >= 2) throw error;
-                const refetched = this.page.waitForResponse(
-                    (r) => /fetch-template-body/.test(r.url()) && r.ok(),
-                    {timeout: 30_000}
-                );
-                await form.locator('select[name="template"]').dispatchEvent('change');
-                await refetched;
-                await waitForJQueryIdle(this.page);
-            }
-        }
+        await expect
+            .poll(() => this.page.evaluate((editor) => window.tinymce.get(editor).getContent().trim(), id), {
+                timeout: 30_000,
+            })
+            .not.toBe('');
         await this.page.evaluate(
             ([editor, value]) => {
                 const box = window.tinymce.get(editor);

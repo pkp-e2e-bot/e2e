@@ -15,6 +15,7 @@
  * U33 claim check (2026-09-19, `.reports/U33/screen-notes.md`, ccK1–ccK3).
  */
 const {expect} = require('../support/fixtures.js');
+const {legacyTabLoaded} = require('../../../../shared/playwright/support/legacy.js');
 const {
     editorialUrl,
     authorUrl,
@@ -187,9 +188,11 @@ async function completeProductionUpload(page, modal, wizard, fileName) {
     });
     await expect(wizard.getByRole('button', {name: /Change File/})).toBeVisible({timeout: 20_000});
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: UPLOAD_WIZARD_STEPS[1]})).toHaveAttribute('aria-selected', 'true', {timeout: 20_000});
+    // Each step's panel arrives by AJAX after its tab is selected and pushes
+    // the footer button down; a press before that is lost (legacyTabLoaded).
+    await legacyTabLoaded(wizard, UPLOAD_WIZARD_STEPS[1]);
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: UPLOAD_WIZARD_STEPS[2]})).toHaveAttribute('aria-selected', 'true', {timeout: 20_000});
+    await legacyTabLoaded(wizard, UPLOAD_WIZARD_STEPS[2]);
     await wizard.getByRole('button', {name: 'Complete', exact: true}).click();
     await expect(wizard.getByRole('tab', {name: UPLOAD_WIZARD_STEPS[2]})).toBeHidden({timeout: 20_000});
     await expect(fileRow(modal, PRODUCTION_READY_FILES, fileName).first()).toBeVisible({timeout: 20_000});

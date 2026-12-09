@@ -1217,8 +1217,21 @@ trips.
   about 100 ms before the template request, the editor-start race
   `chooseTemplate`'s comment names. Not an app fault on MySQL (the
   same answers, intermittent at different steps). **Watch condition
-  tripped** (upstream session, 2026-12-09): a diagnostician is the
-  housekeeping session's.
+  tripped** (upstream session, 2026-12-09). **Diagnosed 2026-12-09**
+  (housekeeping, `.reports/flake-1209/ops-u35s6/diagnosis.md`): a race in
+  the test's flow over an app defect. The app puts the template in with
+  `setContent()` while TinyMCE is still starting, and the editor's late
+  start loads the empty textarea over it (the CI retry's trace has
+  `style.css` landing with `fetch-template-body`). Both sightings predate
+  `9f00edd8` (2026-12-08), which made `chooseTemplate()` wait for the
+  editor; the 2026-12-09 matrix run is green on all nine OPS legs. Lever
+  (holding the editor's stylesheets until the template answers): OPS U35
+  S6 red 4/4 before, green 4/4 after; OMP U32 S3 and U33 S3, OJS U32 S3
+  the same. Three more choosers got the wait (OJS `notifyParticipant()`,
+  whose 15 s re-fire retry went; OJS and OMP `ReviewStagePages.js`), the
+  app's half is `app-changes.md` row 28 and U35 A20, the rule is
+  patterns.md "A choice that fills a TinyMCE box". **Watch condition**: a
+  template box read empty after the fix.
 
 - **OPS U41 S7 contributor "Save" answer not seen in 30 s** (OPS, PHP 8.2
   MariaDB, run 43340246182, 2026-11-13; green on the retry).
@@ -1290,8 +1303,20 @@ trips.
   [48163555265](https://github.com/pkp/e2e/actions/runs/48163555265)
   at the heads of the PR review of pkp/pkp-lib#13945 (an upload-limit
   constant, nothing near roles), ojs 3/3, green on the retry: the cell
-  expected "Journal manager" and received "Production editor". The
-  diagnostician is the housekeeping session's.
+  expected "Journal manager" and received "Production editor". **Diagnosed
+  2026-12-09** (housekeeping, `.reports/flake-1209/u53s6/diagnosis.md`):
+  an app bug, the test reads it right. Creating a journal or press enrols
+  the creating administrator in "the" default manager group through a
+  query with no ORDER BY (`PKPContextService::add()`, `firstOrFail()`);
+  OJS and OMP have three default manager-level groups (OPS one), and
+  PostgreSQL returns them in disk order, which moves once the table has
+  free space lower down. Lever (free space arranged on scratch rows, then
+  `VACUUM`): red 5/6 OJS, 5/5 OMP; off, 0/5 each. Plan switches change
+  nothing. Six other assertions read the same pick (OJS and OMP U53 S6
+  and its twin, OJS and OMP serial U59) and red the same way; no test
+  workaround. The finding is U59's register. **Watch condition**: a
+  third sighting before a fix, then an `app-changes.md` row for the six
+  assertions.
 
 - **OJS U40 S2's term suggestions still open after the typed text is
   cleared** (OJS, once, pkp-e2e push run
@@ -1473,8 +1498,21 @@ trips.
   `addGalleyFile()` (`apps/ops/playwright/pages/SubmissionWizardPages.js:397`,
   from `U21-submission-wizard.spec.js:584`) waited 30 s for the
   `fileUploadWizard` dialog to go after "Complete" and it stayed (63
-  polls). **Watch condition tripped** (upstream session, 2026-12-08): a
-  diagnosis owed to the housekeeping session.
+  polls). **Watch condition tripped** (upstream session, 2026-12-08).
+  **Diagnosed 2026-12-09** (housekeeping,
+  `.reports/flake-1209/upload-wizard/diagnosis.md`): a race in the test's
+  own flow. The helpers pressed "Continue"/"Complete" once the step's tab
+  read selected, while its panel was still loading; the arriving panel
+  pushes the footer about 96 px down, so a press whose button-up lands
+  after it never clicks and the wizard stays on "3. Confirm" offering
+  "Complete" (the last request answered in about 100 ms; no disabled or
+  vetoed button). Lever (holding step 3's panel until the next mousedown):
+  8/16 red before, 0/16 after, on OPS U21 S2 and OMP U32 S6. Fixed: the
+  new `legacyTabLoaded(scope, name)` (`shared/playwright/support/legacy.js`)
+  waits for the panel before every footer press in `UploadWizard` and the
+  twelve other callers (OJS, OMP, OPS page objects); patterns.md "A legacy
+  jQuery UI tab is selected before its panel is on screen". **Watch
+  condition**: a sighting after the fix reaches `main` reopens it.
 
 - **U29 S4's reviewer wizard without the guidance S4 set** (OJS step 1's "Competing Interests" block, OMP step 2's guidelines; first
   pkp-e2e push run

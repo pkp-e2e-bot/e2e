@@ -34,7 +34,7 @@
  */
 const path = require('path');
 const {test, expect} = require('../support/fixtures.js');
-const {waitForJQueryIdle} = require('../support/legacy.js');
+const {waitForJQueryIdle, legacyTabLoaded} = require('../support/legacy.js');
 const {
     WorkflowSubmissionSettings,
     AboutSubmissionsPage,
@@ -201,9 +201,10 @@ async function completeGalleyUpload(page, upload, genreSelect, component, label)
     const continueButton = upload.getByRole('button', {name: 'Continue', exact: true});
     await expect(continueButton).toBeEnabled({timeout: T});
     await continueButton.click();
-    await expect(upload.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute('aria-selected', 'true', {timeout: T});
+    // A step's panel pushes the footer button down when it lands (legacyTabLoaded).
+    await legacyTabLoaded(upload, '2. Review Details');
     await upload.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(upload.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute('aria-selected', 'true', {timeout: T});
+    await legacyTabLoaded(upload, '3. Confirm');
     await upload.getByRole('button', {name: 'Complete', exact: true}).click();
     await expect(upload).toHaveCount(0, {timeout: T});
     await waitForJQueryIdle(page);

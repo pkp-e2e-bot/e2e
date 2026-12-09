@@ -48,7 +48,7 @@
 const {expect} = require('@playwright/test');
 const {WorkflowPage} = require('../../../../shared/playwright/pages/WorkflowPage.js');
 const {expectNotice} = require('../../../../shared/playwright/pages/SectionsPages.js');
-const {waitForJQueryIdle, legacyAnswerApplied} = require('../../../../shared/playwright/support/legacy.js');
+const {waitForJQueryIdle, legacyAnswerApplied, legacyTabLoaded} = require('../../../../shared/playwright/support/legacy.js');
 
 const T = 30_000;
 
@@ -509,9 +509,10 @@ class PublicationFormatsPage {
         const next = wizard.getByRole('button', {name: 'Continue', exact: true});
         await expect(next).toBeEnabled({timeout: T});
         await next.click();
-        await expect(wizard.getByRole('tab', {name: /^2\./})).toHaveAttribute('aria-selected', 'true', {timeout: T});
+        // A step's panel pushes the footer button down when it lands (legacyTabLoaded).
+        await legacyTabLoaded(wizard, /^2\./);
         await next.click();
-        await expect(wizard.getByRole('tab', {name: /^3\./})).toHaveAttribute('aria-selected', 'true', {timeout: T});
+        await legacyTabLoaded(wizard, /^3\./);
         await wizard.getByRole('button', {name: 'Complete', exact: true}).click();
         await expect(wizard).toHaveCount(0, {timeout: T});
         const name = filePath.split('/').pop() || filePath;

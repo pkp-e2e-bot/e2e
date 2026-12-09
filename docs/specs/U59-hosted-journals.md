@@ -133,7 +133,8 @@ wizard, the journal's primary language. <sup>c</sup> <sup>d</sup>
    defaults; what this screen decides is: <sup>e</sup> <sup>td4</sup>
    - the Site Administrator who created it holds its Journal Manager
      role, with "Start Date" empty
-     ([Users management](U53-users-management.md));
+     ([Users management](U53-users-management.md)); now and then, on a
+     journal or a press, "Production editor" instead ⚠ [A13](#a13);
    - the principal contact typed on the form, and no technical support
      contact
      ([Journal identity & about pages](U07-journal-identity-and-about-pages.md),
@@ -576,7 +577,8 @@ journals runs alone. <sup>s</sup>
    - **What the journal starts with**: choose Harbour Review in the
      journals switcher of the editorial header, which now offers it, and
      open its Settings › Users & Roles: the Site Administrator holds the
-     Journal Manager role there, with "Start Date" empty. Settings › Journal ›
+     Journal Manager role there, with "Start Date" empty ⚠ [A13](#a13).
+     Settings › Journal ›
      "Contact": the "Principal Contact" reads Ana Pereira and
      ana.pereira@mail.test, and the technical support contact is empty.
      Settings › Journal › "Sections": one section, "Articles"
@@ -857,6 +859,9 @@ Left out of the scenarios above, by reason:
   - A12 (a journal added through the API with "Path" left out failing
     with a server error, or stored with no title or principal contact;
     Rule 4)
+  - A13 ({OJS OMP} a new journal giving the Site Administrator
+    "Production editor" instead of the Journal Manager role; Rule 6;
+    scenario 2 marks it)
   - OPS1 (the path "0" refused with a raw code on a preprint server;
     Fields)
 - **No seed**:
@@ -928,6 +933,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A10](#a10) | A press or preprint server that holds an institution cannot be removed and is left half deleted {OMP OPS} | 🐞 | medium · crash: server | issues (claude), 2026-10-02 — re-verified |
 | [A11](#a11) | Journal form: a path of zeros such as "00" is refused with "A path is required." | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A12](#a12) | A program adding a journal through the API without required fields gets a server error, or a journal whose submissions fail | 🐞 | medium · crash: server | issues (claude), 2026-11-30 — re-verified |
+| [A13](#a13) | A new journal or press now and then gives the Site Administrator who created it "Production editor" instead of its manager role {OJS OMP} | 🐞 | minor | — |
 | [OPS1](#ops1) | Hosted Servers: a path of zeros ("0", "00") on a preprint server is refused with a raw code | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [A5](#a5) | A changed path leaves the default "For Readers" and "For Authors" texts linking to the old address {OJS OMP} | ❓ | minor | — |
 | [A9](#a9) | On the Login page of a journal not enabled publicly, "Register" and "Home" load the Login page again | ❓ | minor | — |
@@ -1124,6 +1130,27 @@ The journal's manager ends this by setting the principal contact on
 screen, and the Site Administrator names an unnamed journal on "Edit".
 
 Since: 2021-06-03 (pkp/pkp-lib#5328) · Basis: probe, 2026-11-30. <sup>f-a12</sup>
+
+<a id="a13"></a>
+**A13 — A new journal or press now and then gives the Site Administrator who created it "Production editor" instead of its manager role** · 🐞 · minor.
+{OJS OMP} The Site Administrator creates a journal with "Create
+Journal" on Administration › "Hosted Journals" and expects to hold its
+Journal Manager role (Rule 6). Now and then they hold the journal's
+"Production editor" role instead, and no Journal Manager role: the
+journal's Settings › Users & Roles lists them as "Production editor",
+"Start Date" empty, and the "Merge user" window opened from a row's
+"…" there names that role alone under "Roles". The same cause can give
+"Journal editor" ("Press editor") instead. Nothing on screen says
+anything went wrong.
+
+A tester cannot bring it about on demand. It was seen on PostgreSQL,
+where the database can store a new journal's roles out of the order
+they were made, most often on an install where journals or roles have
+been removed, or where several journals are created at once. A
+preprint server has one manager role, "Preprint Server manager", and
+always gives that one. Up to 3.3 a new journal always gave the Journal
+Manager role: a regression, not a choice.
+Basis: test run, 2026-12-09. <sup>f-a13</sup>
 
 ### OPS
 
@@ -1415,7 +1442,8 @@ with `setSequence(REALLY_BIG_NUMBER)` and `ContextDAO::resequence()`
 (so it is last); installs genres, the user groups of
 `registry/userGroups.xml`, the navigation menus, the alternate email
 templates and contributor roles; creates a `UserUserGroup` for the
-current user in the default manager group with `dateStart` null; loads
+current user, `dateStart` null, in whichever default manager-role group
+an unordered read returns first (note f-a13); loads
 every plugin; calls `Context::add`. `PKPContextController::add()` then
 calls `Repo::editorialTask()->installTaskTemplates()`. App hooks
 (`afterAddContext`): OJS adds the default reviewer recommendations and
@@ -1992,6 +2020,43 @@ schema's `required` list (note d); live-probed 2026-10-30, the three
 apps: an add with `acronym` `{"en": ""}` and the other required fields
 empty was refused with errors on those fields and none on `acronym`.
 Issue report: [pkp-e2e#1118](https://github.com/pkp/e2e/issues/1118) ([docs/issues/U59-A12-api-journal-add-without-required-fields.md](../issues/U59-A12-api-journal-add-without-required-fields.md)).
+
+<a id="fn-f-a13"></a>
+**f-a13** — `PKPContextService::add()`, after
+`UserGroupRepository::installSettings()` has inserted the groups of
+`registry/userGroups.xml`, enrols the current user (`UserUserGroup`,
+`dateStart` null) in `UserGroup::withContextIds([id])->withRoleIds([Role::ROLE_ID_MANAGER])->isDefault(true)->firstOrFail()`,
+a `limit 1` with no `order by`. OJS and OMP install three default
+groups at `ROLE_ID_MANAGER` (`default.groups.name.manager`,
+`.editor`, `.productionEditor`: "Journal manager" / "Press manager",
+"Journal editor" / "Press editor", "Production editor"); OPS installs
+one. On PostgreSQL every plan for that read returns rows in heap
+(ctid) order, so when the free-space map places a later group on a
+lower page than the manager group, the later one is picked. The
+"Roles" cell of the "Merge user" window and Users & Roles both read
+the user's active groups in the context, so both show it (read from
+`UserGridHandler` and the users list; only the window was seen).
+"Journal editor" is reachable by the same read, not seen. MySQL and
+MariaDB were not tried. History, by code: 3.3 picked the group with
+`UserGroupDAO::getDefaultByRoleId()`, `ORDER BY user_group_id`;
+`stable-3_4_0` (`getByRoleIds(...)->firstOrFail()`, a Collector with
+no default order), `stable-3_5_0` and `main` (Eloquent,
+pkp/pkp-lib#10506) leave it to the table. The fix is an
+`orderBy('user_group_id')` before `firstOrFail()`, or a lookup by the
+manager group's name key. The Hosted Journals form, the test tooling's
+scratch journals and the API's add all go through this service.
+Test runs 2026-12-09, OJS and OMP, the Users management suite's merge
+scenario (S6), one worker, with the `user_groups` table's free space
+arranged on scratch rows and the service untouched: arranged, 10 runs
+of 11 read "Production editor" alone in the Site Administrator's
+"Roles" cell, the database holding them in that group only, at a
+smaller ctid than the manager group; not arranged, 0 of 11. A
+`PGOPTIONS` plan switch changed nothing. Over every run's new journal,
+the same read with `order by user_group_id` picked the manager group.
+CI sightings: the same cell read "Production editor" on OMP
+(2026-11-19, run 44479869721) and on OJS (2026-12-08, run
+48163555265), both green on the retry. No request failed and no page
+error was seen.
 
 <a id="fn-f-ops1"></a>
 **f-ops1** — `PKPContextService::validate()` adds

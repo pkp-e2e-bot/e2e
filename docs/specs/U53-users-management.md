@@ -98,8 +98,10 @@ its A19), and one search form, which opens from the "Search" link above
 the list. The "Roles" column names the user's
 roles in this journal, empty for a user whose roles here have all
 ended; a role with no start date is named like any other, such as the
-manager role the Site Administrator holds in a journal they created and
-every role carried over from before an upgrade to 3.5. <sup>i</sup>
+manager role the Site Administrator holds in a journal they created
+(now and then "Production editor" instead:
+[Hosted journals](U59-hosted-journals.md#a13), its A13) and every role
+carried over from before an upgrade to 3.5. <sup>i</sup>
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|

@@ -220,6 +220,14 @@ levels and a comma two roles of one level. <sup>d</sup>
      <sup>[f-omp1](#fn-omp1)</sup>
    - 5d. On a preprint server choosing "Assign Editor" leaves "Message" as
      it was ⚠ [OPS2](#ops2). <sup>[f-ops2](#fn-ops2)</sup>
+   - 5e. "Message" takes a moment to load after the window opens, and the
+     list can be used before it has. A predefined message chosen in that
+     moment shows its text in "Message", and once the box has loaded the
+     box is empty again, the list still showing the message chosen
+     ⚠ [A20](#a20). On an ordinary link the box has loaded before a person
+     can choose; on a slow mobile link ("Slow 4G" or "3G" in Chrome) the
+     moment lasts half a second or more.
+     <sup>[f-a20](#fn-a20)</sup>
 
    | Stage | Journal | Press | Preprint server |
    |-------|---------|-------|-----------------|
@@ -798,7 +806,7 @@ catcher and the tooling recipe are in the footnote. <sup>s</sup>
      (Fields "Notify").
    - **A predefined message**: choose "Discussion (Submission)"
      ("Discussion (Production)" on a preprint server, here and in every
-     step below): "Message" reads "Please enter your message."; replace it with "Please check the
+     step below): "Message" reads "Please enter your message." [A20](#a20); replace it with "Please check the
      reference list." and press "Notify": the window closes and a notice
      at the top right of the page reads "Notification sent to users.";
      on a preprint server the notice shows instead in a box headed
@@ -1090,6 +1098,7 @@ Left out of the scenarios above, by reason:
   - A16 (the "Do not send me an email…" box on "Discussion added." ignored; Side effects)
   - A18 (the leave-page box on leaving the page after the role list was changed without "Search" and "Cancel" closed "Assign Participant", with or without a refused "OK" before it; Rule 6c)
   - A19 (a disabled participant, or one whose role ended, left off the panel while still assigned; Rule 13)
+  - A20 (a predefined message chosen while "Message" is still loading, the box empty once it has loaded; Rule 5e; scenario 6 marks it)
   - OJS1 (the automatic email naming "Send to Review"; Rule 12b; scenario 8 marks it)
   - OMP1 (no "Assign Editor" on a press's Internal Review; Rule 5c)
   - OPS2 ("Assign Editor" leaving "Message" as it was on a preprint server; Rule 5d)
@@ -1128,6 +1137,7 @@ entry notes otherwise; the team settles them on spec review.
 | [A16](#a16) | A message sent with "Notify" is emailed to a participant who opted out of emails for new discussions | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A18](#a18) | After "Cancel" closes "Assign Participant", reloading or leaving the page raises the browser's leave-page box | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A19](#a19) | A disabled or removed participant drops off the workflow's Participants panel but stays assigned | 🐞 | medium | issues (claude), 2026-12-08 — re-verified |
+| [A20](#a20) | On a slow link, a predefined message chosen as soon as "Notify" or "Assign Participant" opens shows its text, then "Message" is empty | 🐞 | user-visible | — |
 | [OJS1](#ojs1) | A journal's "Editor Assigned" email tells the editor to select "Send to Review"; the button reads "Send for Review" | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OMP1](#omp1) | A press's Internal Review offers no "Assign Editor" message in "Assign Participant" and "Notify" | 🐞 | low | issues (claude), 2026-10-06 — re-verified |
 | [OPS2](#ops2) | On a preprint server, choosing the predefined message "Assign Editor" leaves "Message" unfilled | 🐞 | low · crash: server | issues (claude), 2026-10-06 — re-verified |
@@ -1385,6 +1395,25 @@ role in the journal; with another role left, the row stays. People
 removed from a journal while it ran 3.4 drop off the same way after the
 upgrade.
 Since: 3.5.0 (pkp/ui-library#418, pkp/pkp-lib#7495) · Basis: probe, 2026-12-08. <sup>[f-a19](#fn-a19)</sup>
+
+<a id="a20"></a>
+**A20 — On a slow link, a predefined message chosen as soon as "Notify" or "Assign Participant" opens shows its text, then "Message" is empty** · 🐞 · user-visible.
+In the "Notify" and "Assign Participant" windows, the list "Choose a
+predefined message…" can be used before "Message" has finished loading.
+A person who chooses a message in that time sees its text in "Message"
+and expects it to stay. Instead, when the box finishes loading, the text
+is gone and the box is empty, while the list still shows the message
+chosen. No error shows.
+On Chrome's "Slow 4G" link this happens to a choice made within about
+half a second of the list appearing. On "3G" it happened to every choice
+tried in the first 1.2 seconds, and the text stayed in view for up to
+two and a half seconds before it went. On an ordinary link the box has
+loaded before a person can choose.
+A person who does not notice loses the message. "OK" on "Assign
+Participant" then assigns the person and sends nothing: no email, no
+discussion, and on Copyediting the stage's notice still asks for a
+copyeditor to be assigned (Rule 5b).
+Basis: probe, 2026-12-09. <sup>[f-a20](#fn-a20)</sup>
 
 ### OJS
 
@@ -1652,6 +1681,9 @@ Issue report: [pkp-e2e#1055](https://github.com/pkp/e2e/issues/1055) ([docs/issu
 
 <a id="fn-a19"></a>
 **f-a19** — The panel (ui-library `ParticipantManager`, `participantManagerStore.js`) lists `GET submissions/{id}/participants/{stageId}`, which pkp-lib `PKPSubmissionController::getParticipants()` builds with `Repo::user()->getCollector()->filterByContextIds()->assignedTo()`: the collector's default `$status = STATUS_ACTIVE` leaves out `users.disabled` accounts, and its default `$userUserGroupStatus = STATUS_ACTIVE` (applied with the context filter) leaves out a user whose `user_user_groups.date_end` has passed, which Users & Roles' role untick writes on 3.5 and `main` (`UserForm::execute()` › `endAssignments()`). The 3.4 grid (`StageParticipantGridHandler::loadCategoryData()`) read the stage assignments unfiltered. Live-probed 2026-12-03 on `main`, `stable-3_5_0` and `stable-3_4_0`, all three apps, PKP's default test dataset (pkp/datasets `994f19cf`), as `dbarnes`; kept check `shared/playwright/checks/sync/ui-library-418/walk.js`: OJS submission 2 (Review Round 1) with `sberardo`, OMP submission 6 (Internal Review) and OPS preprint 1 (Production) with `dbuskins`. After "Disable User" the panel and its request left the person out, the `stage_assignments` row stayed, "Assign" › the role › "Search" did not list them, the discussion "Editor Recommendation" (OJS, OMP) still listed them under "Participants", and "Enable User" brought the row back; on 3.4 the participants grid kept listing them while the discussion's "Participants" dropped them. `ended-role.js` (OJS `main`): with the role's `date_end` set in the database the panel's request left `minoue` out, and listed her again once cleared. Issue report: [pkp-e2e#1152](https://github.com/pkp/e2e/issues/1152) ([docs/issues/2026-12-03-ui-library-418.md](../issues/2026-12-03-ui-library-418.md)). Its `fix.diff` (`filterByStatus(STATUS_ALL)` and `filterByUserUserGroupStatus(STATUS_ALL)` in `getParticipants()`) tried on `main`: the row stayed, its menu offered "Edit", "Notify", "Login As" and "Remove", and "Remove" deleted the assignment.
+
+<a id="fn-a20"></a>
+**f-a20** — `lib/pkp/js/controllers/grid/users/stageParticipant/form/StageParticipantNotifyHandler.js`: the list's change handler posts `fetchTemplateBody`, and its callback `updateTemplate()` calls `setContent()` on the window's TinyMCE editor whatever its `initialized`. The editor is registered and drawn when the form's handler attaches (`Handler::initializeTinyMCE()`), but starts only after its content stylesheets (TinyMCE's `content.min.css`, the tinymce plugin's `styles/content.css`, `lib/pkp/styles/mailables/style.css`) have arrived: `contentBodyLoaded()` → `loadContentCss()` → `initEditorWithInitialContent()`, whose `editor.load({initial: true})` writes the textarea's value ("" in a window opened on the blank entry) over whatever the editor holds, and only then sets `initialized`. The list is usable before the stylesheets are even requested. "Assign Participant" uses the same handler (`addParticipantForm.tpl`). Live-probed 2026-12-09 (Rule 5e; preprint server, seeded `publicknowledge`, `manager.maya`, submission 9 at Production, "Ana Section Editor" › "Notify", Chromium with the cache off and the link throttled after the workflow had loaded, "Discussion (Production)" chosen 0, 400, 800 and 1200 ms after the list showed, "Message" read for 10 s, the window closed unsent): on "Slow 4G" the list showed at about 1.4 s and the stylesheets were requested at about 1.6 s; choices at 0 and 400 ms showed "Please enter your message." and then an empty box, choices at 800 and 1200 ms kept it; on "3G" the list showed at about 4.4 s and the stylesheets were requested at about 5.1 s, and every choice showed the text and then an empty box, the text in view for up to 2.5 s; `content.min.css` arrived after the template each time; no page error, every answer a success. Test runs 2026-12-09 (journal and press, the editor's stylesheets held until the template's answer had arrived): "Assign Participant" with "Request Copyedit" (journal, press) or "Ready for Production" (press) emptied before "OK", the person assigned with no message, the Copyediting notice staying "Assign a copyeditor using the Assign link in the Participants list." and no "Ready for Production" discussion; the journal's "Notify" emptied the same way, filled when the list's choice was made again; the same runs with the choice made after the editor had started kept the text every time. First seen as intermittent failures of the preprint server's scenario 6 in CI (2026-11-13, 2026-12-08).
 
 <a id="fn-ojs1"></a>
 **f-ojs1** — OJS `locale/en/emails.po` `emails.editorAssign.body`: "…please forward the submission to the review stage by selecting \"Send to Review\" and then assign reviewers by clicking \"Add Reviewer\"."; the decision's label is lib/pkp `editor.submission.decision.sendExternalReview` "Send for Review" (no OJS override). OMP's app body names "Send to Internal Review", OMP's `editor.submission.decision.sendInternalReview` label. Live-probed 2026-09-22 (journal and press): the received email and Settings › Workflow › Emails › "Editor Assigned (Auto)" say "Send to Review"; the Submission stage's button reads "Send for Review" for the Editor and the Section Editor; the press's email and button both read "Send to Internal Review".

@@ -42,7 +42,7 @@
 const fs = require('fs');
 const {expect} = require('@playwright/test');
 const {BasePage} = require('./BasePage.js');
-const {waitForJQueryIdle} = require('../support/legacy.js');
+const {waitForJQueryIdle, legacyTabLoaded} = require('../support/legacy.js');
 const {motionEnded} = require('../support/motion.js');
 
 /** The stage menu keys (WORKFLOW_STAGE_ID_*), for `WorkflowPage.gotoEditorial(id, {menuKey})`. */
@@ -437,9 +437,13 @@ exports.UploadWizard = class UploadWizard extends BasePage {
         return this.dialog().getByRole('tab', {name, exact: true});
     }
 
-    /** The named step is the current one. */
+    /**
+     * The named step is the current one, its panel loaded: the tab is
+     * selected before its panel's answer lands, and the landing pushes the
+     * footer button down, so a press before it is lost (legacyTabLoaded).
+     */
     async expectStep(name) {
-        await expect(this.step(name)).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+        await legacyTabLoaded(this.dialog(), name);
     }
 
     /** The window has opened on step 1 (its title and step 1's tab panel). */

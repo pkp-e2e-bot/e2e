@@ -34,6 +34,7 @@
 const {test, expect} = require('../support/fixtures.js');
 const {getEmail, getPassword} = require('../../../../shared/playwright/data/users.js');
 const {disableMotion} = require('../../../../shared/playwright/support/motion.js');
+const {legacyTabLoaded} = require('../../../../shared/playwright/support/legacy.js');
 const {LoginPage} = require('../../../../shared/playwright/pages/LoginPage.js');
 const {
     ReviewerAssignmentsPage,
@@ -777,7 +778,8 @@ test.describe("Reviewer's review (U28)", () => {
         await expect(uploadStep2.getByRole('textbox', {name: NAME_LABEL})).toBeVisible({timeout: 30_000});
         await expect(uploadStep2.getByRole('combobox')).toHaveCount(0);
         await upload.getByRole('button', {name: 'Continue', exact: true}).click();
-        await expect(upload.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+        // Step 3's panel pushes "Complete" down when it lands (legacyTabLoaded).
+        await legacyTabLoaded(upload, '3. Confirm');
         const uploadStep3 = upload.getByRole('tabpanel', {name: '3. Confirm'});
         await expect(upload.getByRole('button', {name: 'Complete', exact: true})).toBeVisible({timeout: 30_000});
         await expect(uploadStep3.getByRole('combobox')).toHaveCount(0);
@@ -975,9 +977,10 @@ test.describe("Reviewer's review (U28)", () => {
         });
         await expect(upload.getByRole('button', {name: /Change File/})).toBeVisible({timeout: 30_000});
         await upload.getByRole('button', {name: 'Continue', exact: true}).click();
-        await expect(upload.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+        // A step's panel pushes the footer button down when it lands (legacyTabLoaded).
+        await legacyTabLoaded(upload, '2. Review Details');
         await upload.getByRole('button', {name: 'Continue', exact: true}).click();
-        await expect(upload.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+        await legacyTabLoaded(upload, '3. Confirm');
         await upload.getByRole('button', {name: 'Complete', exact: true}).click();
         await expect(upload).toBeHidden({timeout: 30_000});
         const fileRow = paulWizard.reviewerFileRow(fileName);

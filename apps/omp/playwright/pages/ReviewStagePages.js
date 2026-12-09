@@ -18,7 +18,7 @@
  */
 const {expect} = require('../support/fixtures.js');
 const {WorkflowPage: WorkflowFrame} = require('../../../../shared/playwright/pages/WorkflowPage.js');
-const {waitForJQueryIdle} = require('../../../../shared/playwright/support/legacy.js');
+const {waitForJQueryIdle, legacyTabLoaded} = require('../../../../shared/playwright/support/legacy.js');
 const {waitForEditorReady, editorIdOf} = require('../../../../shared/playwright/support/richtext.js');
 
 /** Round status sentences (lib/pkp locale, editor wording — Rule 5). */
@@ -431,9 +431,10 @@ async function uploadRoundReviewFile(page, modal, fileName) {
     });
     await expect(wizard.getByRole('button', {name: /Change File/})).toBeVisible({timeout: 20_000});
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute('aria-selected', 'true', {timeout: 20_000});
+    // A step's panel pushes the footer button down when it lands (legacyTabLoaded).
+    await legacyTabLoaded(wizard, '2. Review Details');
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute('aria-selected', 'true', {timeout: 20_000});
+    await legacyTabLoaded(wizard, '3. Confirm');
     await wizard.getByRole('button', {name: 'Complete', exact: true}).click();
     await expect(wizard.getByRole('tab', {name: '3. Confirm'})).toBeHidden({timeout: 20_000});
     const box = selectWindow
@@ -540,8 +541,14 @@ async function assignParticipant(
         await dlg.locator('#recommendOnly').check();
     }
     if (template) {
-        await dlg.locator('select[name="template"]').selectOption({label: template});
+        // The app puts the template's body in with `setContent`, and an
+        // editor still starting loads its textarea's empty value over it
+        // when its content stylesheets arrive, so the choice waits for the
+        // editor to be `initialized` first
+        // (`.reports/flake-1209/ops-u35s6/diagnosis.md`).
         const messageId = await dlg.locator('textarea[name="message"]').getAttribute('id');
+        await waitForEditorReady(page, messageId);
+        await dlg.locator('select[name="template"]').selectOption({label: template});
         await expect
             .poll(
                 () =>
@@ -707,9 +714,10 @@ async function uploadReviewFileInDialog(page, dialog, fileName) {
     });
     await expect(wizard.getByRole('button', {name: /Change File/})).toBeVisible({timeout: 20_000});
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute('aria-selected', 'true', {timeout: 20_000});
+    // A step's panel pushes the footer button down when it lands (legacyTabLoaded).
+    await legacyTabLoaded(wizard, '2. Review Details');
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute('aria-selected', 'true', {timeout: 20_000});
+    await legacyTabLoaded(wizard, '3. Confirm');
     await wizard.getByRole('button', {name: 'Complete', exact: true}).click();
     await expect(wizard.getByRole('tab', {name: '3. Confirm'})).toBeHidden({timeout: 20_000});
     await expect(reviewFileCheckbox(dialog, fileName)).toBeVisible({timeout: 20_000});

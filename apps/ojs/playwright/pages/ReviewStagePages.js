@@ -53,7 +53,7 @@ const {SuggestedReviewersPanel, SUGGESTED_PANEL_HEADING} =
     require('../../../../shared/playwright/pages/ReviewerSuggestionPages.js');
 const {LoginPage} = require('../../../../shared/playwright/pages/LoginPage.js');
 const {getPassword} = require('../../../../shared/playwright/data/users.js');
-const {waitForJQueryIdle, waitForLegacyFormSettled} = require('../support/legacy.js');
+const {waitForJQueryIdle, waitForLegacyFormSettled, legacyTabLoaded} = require('../support/legacy.js');
 const {waitForEditorReady, editorIdOf} = require('../../../../shared/playwright/support/richtext.js');
 
 /** Default upload fixture (app-local). */
@@ -815,19 +815,11 @@ exports.uploadViaWizard = async function uploadViaWizard(page, {genre = 'Article
     const dialog = uploadWizardDialog(page);
     await attachInWizard(dialog, {genre, file});
     await dialog.getByRole('button', {name: 'Continue', exact: true}).click();
-    // Review Details tab
-    await expect(dialog.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute(
-        'aria-selected',
-        'true',
-        {timeout: 30_000}
-    );
+    // Each step's panel arrives by AJAX after its tab is selected and pushes
+    // the footer button down; a press before that is lost (legacyTabLoaded).
+    await legacyTabLoaded(dialog, '2. Review Details');
     await dialog.getByRole('button', {name: 'Continue', exact: true}).click();
-    // Confirm tab
-    await expect(dialog.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute(
-        'aria-selected',
-        'true',
-        {timeout: 30_000}
-    );
+    await legacyTabLoaded(dialog, '3. Confirm');
     await dialog.getByRole('button', {name: 'Complete', exact: true}).click();
     await expect(dialog).toHaveCount(0, {timeout: 30_000});
     await waitForJQueryIdle(page);
@@ -1240,7 +1232,13 @@ exports.completeAssignParticipantForm = async function completeAssignParticipant
     if (template) {
         // The template's body arrives by AJAX into the TinyMCE box behind
         // textarea[name="message"]; saving before it lands sends an empty
-        // message (U32 claim check K2, 2026-09-18).
+        // message (U32 claim check K2, 2026-09-18). The app puts it in with
+        // `setContent`, and an editor still starting loads its textarea's
+        // empty value over it when its content stylesheets arrive, so the
+        // choice waits for the editor to be `initialized` first
+        // (`.reports/flake-1209/ops-u35s6/diagnosis.md`).
+        const messageId = await modal.locator('textarea[name="message"]').getAttribute('id');
+        await waitForEditorReady(page, messageId);
         await modal.locator('select[name="template"]').selectOption({label: template});
         await page.waitForFunction(
             () => {

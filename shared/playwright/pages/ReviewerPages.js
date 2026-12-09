@@ -27,7 +27,7 @@
 const {expect} = require('@playwright/test');
 const {BasePage} = require('./BasePage.js');
 const {LoginPage} = require('./LoginPage.js');
-const {pastLegacyModalCleanup} = require('../support/legacy.js');
+const {pastLegacyModalCleanup, legacyTabLoaded} = require('../support/legacy.js');
 
 /** The six sidebar views, by their `currentViewId` (Rule 2's order). */
 const REVIEWER_VIEWS = {
@@ -748,9 +748,10 @@ exports.ReviewWizardPage = class ReviewWizardPage extends BasePage {
         });
         await expect(wizard.getByRole('button', {name: /Change File/})).toBeVisible({timeout: 30_000});
         await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-        await expect(wizard.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+        // A step's panel pushes the footer button down when it lands (legacyTabLoaded).
+        await legacyTabLoaded(wizard, '2. Review Details');
         await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-        await expect(wizard.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+        await legacyTabLoaded(wizard, '3. Confirm');
         await wizard.getByRole('button', {name: 'Complete', exact: true}).click();
         await expect(wizard).toBeHidden({timeout: 30_000});
         await expect(this.reviewerFileRow(fileName)).toBeVisible({timeout: 30_000});

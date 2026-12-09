@@ -41,6 +41,7 @@ const {ProfilePage} = require('../../../../shared/playwright/pages/ProfilePage.j
 const {WorkflowPage} = require('../../../../shared/playwright/pages/WorkflowPage.js');
 const {TasksPanel} = require('../../../../shared/playwright/pages/NotificationsPages.js');
 const {closeMenu} = require('../../../../shared/playwright/support/menus.js');
+const {legacyTabLoaded} = require('../../../../shared/playwright/support/legacy.js');
 
 const PK = 'publicknowledge';
 const PK_PREFIX = '/en';
@@ -409,9 +410,10 @@ async function uploadProductionReadyFile(page, fileName) {
     await wizard.locator('input[type="file"]').last().setInputFiles(path.join(FIXTURES, fileName));
     await expect(wizard.getByRole('button', {name: /Change File/})).toBeVisible({timeout: 30_000});
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: '2. Review Details'})).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+    // A step's panel pushes the footer button down when it lands (legacyTabLoaded).
+    await legacyTabLoaded(wizard, '2. Review Details');
     await wizard.getByRole('button', {name: 'Continue', exact: true}).click();
-    await expect(wizard.getByRole('tab', {name: '3. Confirm'})).toHaveAttribute('aria-selected', 'true', {timeout: 30_000});
+    await legacyTabLoaded(wizard, '3. Confirm');
     await wizard.getByRole('button', {name: 'Complete', exact: true}).click();
     await expect(wizard).toHaveCount(0, {timeout: 30_000});
     await expect(fileRow(page, fileName)).toBeVisible({timeout: 30_000});
