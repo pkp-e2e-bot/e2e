@@ -529,12 +529,19 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
   Journal / Custom copyright statement, with the "Copyright statement"
   text for the last, accepted even when left empty ⚠ [A12](#a12)),
   "License" (the six Creative Commons 4.0 licenses or "Other license URL"
-  with an address), "License Terms" (rich text shown to readers, Rule 15),
+  with an address, in a box a screen reader announces without a name
+  ⚠ [A26](#a26)), "License Terms" (rich text shown to readers, Rule 15,
+  in which Bold or Italic pressed after a typed space sends all but the
+  first letter of the next word to the start of the box ⚠ [A25](#a25)),
   and, journal only, the "Copyright Year" basis ("Use the issue's
   publication date", the default / "Use the article's publication date").
   A fresh journal has no holder chosen (Rule 12 then names the journal)
   and shows "Other license URL" selected with an empty address, which
-  means "no default license". These feed Rules 11, 12 and 14. <sup>m</sup>
+  means "no default license". These feed Rules 11, 12 and 14. A change
+  left unsaved on the tab is gone without a question once another page
+  is opened from the side menu, as on every Settings page
+  ([Journal identity & about pages](U07-journal-identity-and-about-pages.md),
+  its Rule 5). <sup>m</sup>
 - **Sections › Word Count / "Do not require abstracts"** (journal,
   preprint server): the abstract policy of Rule 5.
 - **Roles › "Permit submission metadata edit."** per role, and the
@@ -1187,6 +1194,10 @@ Left out of the scenarios above, by reason:
     opening again under it; Rule 7b)
   - A24 (the Creative Commons badge loaded from Creative Commons'
     website, broken where that website cannot be reached; Rule 15)
+  - A25 (Bold or Italic pressed after a typed space in "License Terms",
+    the rest of the word landing at the start of the box; Settings)
+  - A26 (the "Other license URL" address box without a name for a screen
+    reader; Settings)
   - OMP5 (the press's "License" link that leads nowhere with terms and no
     license; Rule 15; scenario 5 marks it)
   - OMP6 (a Thema category's heading typed in full, not listed: kept as
@@ -1210,6 +1221,9 @@ Left out of the scenarios above, by reason:
   - the Metadata tab's own boxes, choices and unsaved changes, an item
     unticked and ticked again included (Settings; *Submission intake
     configuration*, scenarios 3 and 5)
+  - a change left unsaved on the License tab, gone without a question
+    once another page is opened from the side menu (Settings; *Journal
+    identity & about pages*, its Rule 5)
   - the sections' "Do not require abstracts" and "Word Count" settings
     screen (Settings; *Sections*)
   - the Roles' "Permit submission metadata edit." setting and the
@@ -1225,7 +1239,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-08-28; A16, A17 and the
-retirement of A4 2026-09-09; the retirement of A16 2026-09-14; A10 settled 2026-09-18; OJS2 and the retirement of A10 2026-09-21; A18–A20 2026-09-28; OPS3 and the correction of A15's press face 2026-09-30; A22 and the rewriting of OJS1 and A5 2026-10-07; A23 2026-11-27; A24 2026-11-30; OMP6 2026-12-08), unreviewed unless an entry notes otherwise;
+retirement of A4 2026-09-09; the retirement of A16 2026-09-14; A10 settled 2026-09-18; OJS2 and the retirement of A10 2026-09-21; A18–A20 2026-09-28; OPS3 and the correction of A15's press face 2026-09-30; A22 and the rewriting of OJS1 and A5 2026-10-07; A23 2026-11-27; A24 2026-11-30; OMP6 2026-12-08; A25 and A26 2026-12-09), unreviewed unless an entry notes otherwise;
 the team settles them on spec review. The summary
 is sorted 🐞 → ❓ → ✅ and the entries below are the source; badges, Impact
 and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
@@ -1242,6 +1256,7 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [OPS3](#ops3) | In French a preprint server shows the Author's "posted" banner and the Copyright Holder and Copyright Year descriptions as raw codes | 🐞 | low | issues (claude), 2026-10-03 — re-verified |
 | [A23](#a23) | Keywords: text erased before suggestions appear opens a list, and leaving the field adds a keyword nobody chose | 🐞 | medium | issues (claude), 2026-12-02 — re-verified |
 | [OMP6](#omp6) | Subjects on a press with Thema: a category's heading typed in full is not listed, so it is kept as free text or cannot be added | 🐞 | minor | — |
+| [A25](#a25) | "License Terms": Bold or Italic pressed after a typed space puts the word's first letter at the caret and the rest at the start of the box | 🐞 | user-visible | — |
 | [A3](#a3) | Reset permissions rewrites every submission, unpublished and declined included, and logs one "metadata updated" line per version | ❓ | user-visible | — |
 | [A17](#a17) | The Author's Contributors page offers "Add Contributor", "Edit", "Delete" and "Order" on a new version of a published item; whether a save there is kept is untried | ❓ | user-visible | — |
 | [A5](#a5) | A scheduled article keeps "Change", and a language change on it is accepted | ❓ | minor | claim check (claude), 2026-10-07 — seen live |
@@ -1253,6 +1268,7 @@ and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [A18](#a18) | A Site Administrator whose manager role in the journal was ended finds Title & Abstract, Metadata and Data read-only, while the workflow header still offers publishing and "Change" | ❓ | minor | — |
 | [A20](#a20) | After an override, License URL (and a press's Default Chapter License URL) keeps the sentence naming the default beside the saved address | ❓ | minor | — |
 | [A24](#a24) | The Creative Commons badge on the reader's page is loaded from a third-party website at every view, and shows broken where that website cannot be reached | ❓ | minor | — |
+| [A26](#a26) | The address box of "Other license URL" has no name for a screen reader | ❓ | minor | — |
 | [OJS2](#ojs2) | Whether a scheduled article's terms are offered as suggestions: Rule 7b names no scheduled source | ❓ | minor | — |
 | [OMP3](#omp3) | The press's reset-permissions wording is the older text | ❓ | minor | — |
 | [OPS2](#ops2) | A wizard-chosen license shows beside a sentence promising the server's default | ❓ | minor | — |
@@ -1503,6 +1519,34 @@ loading them from Creative Commons? Lean: yes. The page contacts a third
 party at every view, and an offline or filtered install shows a broken
 image.
 Basis: probe, 2026-11-30. <sup>f-a24</sup>
+
+<a id="a25"></a>
+**A25 — "License Terms": Bold or Italic pressed after a typed space sends the rest of the word to the start of the box** · 🐞 · user-visible.
+A manager types into "License Terms" (Settings › Distribution ›
+License), ends with a space, presses "Bold" or "Italic" in the box's
+toolbar (or Ctrl+B) and types a word. The word should appear, formatted,
+where the caret was. Only its first letter does: the caret then jumps to
+the start of the box, and the rest of the word lands there unformatted.
+"Existing text. " followed by Bold and "word" reads "ordExisting text.
+**w**". Save keeps the text as it stands, and readers see it (Rule 15).
+Without the space before the press, or in an empty box, the word lands
+formatted where it is typed, and typing fast or slowly makes no
+difference. "Page Footer" (Settings › Website › Appearance › Setup)
+does the same: both are the rich-text box the Settings pages share, and
+the other Settings boxes were not tried.
+Basis: probe, 2026-12-09. <sup>f-a25</sup>
+
+<a id="a26"></a>
+**A26 — The "Other license URL" address box has no name** · ❓ · minor.
+On Settings › Distribution › License, the box for the address beside
+the "Other license URL" choice has no name of its own: a screen reader
+announces it as a bare text box, so a manager who cannot see the page
+is not told that it takes the license's address. The choice before it
+is announced as "Other license URL".
+Question: should the box carry a name, such as the choice's own?
+Lean: yes, a minor accessibility defect: every box needs a name, and
+the words are already on the screen.
+Basis: probe, 2026-12-09. <sup>f-a26</sup>
 
 ### OJS
 
@@ -2474,6 +2518,14 @@ also answered a server error on the Plugin Gallery's list
 (`plugin-gallery-grid/fetch-grid`, 500), which is
 [Plugins management's A1](U62-plugins-management.md#a1); the Metadata
 tab itself was unaffected.
+Live-probed 2026-12-09 (Settings bullet 3; OJS `main` `a57f39a5c9`, OMP
+`fd3bb1bfe`, OPS `309f8eef78`, two runs each, a scratch context's
+manager): the License tab as quoted above, "License Terms" with the
+toolbar "Bold", "Italic", "Superscript", "Subscript", "Insert/edit
+link", "Blockquote", "Bullet list" and "Numbered list". " unsaved"
+typed at the end of a saved "License Terms" and the side menu's
+"Website" pressed: Settings › Website opened with no browser or app
+question, and the License tab, opened again, held the saved text.
 
 <a id="fn-n"></a>
 **n — Thema subject categories (OMP).** pkp/pkp-lib#9906, merged
@@ -3048,6 +3100,44 @@ broken-image icon with "Creative Commons License" as the link's text
 (177×20 on OJS and OPS, 196×20 on OMP); the sentence and its link
 stayed. First sighted on a plugin-sandbox drive whose guard refused
 the host.
+
+<a id="fn-f-a25"></a>
+**f-a25 — A25 evidence.** Live-probed 2026-12-09 on OJS `main`
+`a57f39a5c9`, OMP `fd3bb1bfe`, OPS `309f8eef78` (lib/pkp `ec9b4fe8c2`,
+ui-library `33d2f897`), two runs each, a scratch context's manager,
+keys typed 60 ms apart (one leg 250 ms): "Existing text. " typed into
+"License Terms" (stored with a no-break space at the end), then the
+toolbar's "Bold", "Italic" or Ctrl+B, then "word". After "w" the box
+read "Existing text. w" with the caret at the start; "o", "r", "d"
+went in before "Existing"; the box ended as
+`<p>ordExisting text. <strong>w</strong></p>` (`<em>` for Italic).
+The same runs: "Existing text." typed without the space, or put in
+whole by the editor, then Bold and "word", gave
+`<p>Existing text.<strong>word</strong></p>`; "Existing text. " then
+"word" with no press gave "Existing text. word"; an empty box with
+Bold or Italic and "Hello" gave `<p><strong>Hello</strong></p>`, which
+Save (`PUT contexts/{id}`, 200) kept on the page and after a reload.
+"Page Footer" (Settings › Website › Appearance › Setup) gave the same
+`<p>ordExisting text. <strong>w</strong></p>` on all three apps, two
+runs each. No page error; the one server error, on Settings › Website,
+is the Plugin Gallery list of fn-m. A lead from the code, not traced:
+`FieldRichTextarea.vue` binds TinyMCE 7 through `@tinymce/tinymce-vue`
+6 with `v-model`, and the editor's `setContent()` from the model value
+puts the caret at the start, which fits a value handed back that no
+longer matches the editor's own content (the no-break space and the
+empty character the format press leaves at the caret). Kept check
+`shared/playwright/checks/U40/I1/i1.js`.
+
+<a id="fn-f-a26"></a>
+**f-a26 — A26 evidence.** Live-probed 2026-12-09 (the runs of fn-f-a25,
+OJS, OMP and OPS, two each): the License tab's accessibility tree read
+`radio "Other license URL" [checked]` followed by a bare `textbox`.
+Code: `FieldRadioInput.vue` puts an `isInput` option's radio, its label
+text and its text box inside one `<label>`, which names only the first
+control in it, the radio; the box carries only `aria-describedby`.
+`PKPLicenseForm` builds "License" (`licenseUrl`) as such a field, its
+"Other license URL" option `isInput: true`. Other forms with an
+`isInput` option were not driven.
 
 <a id="fn-f-ojs1"></a>
 **f-ojs1 — OJS1 evidence.** The submission's status comes from lib/pkp
