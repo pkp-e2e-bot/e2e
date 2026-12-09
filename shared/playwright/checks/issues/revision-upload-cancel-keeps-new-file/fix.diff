@@ -1,0 +1,67 @@
+--- a/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php
++++ b/lib/pkp/controllers/api/file/PKPManageFileApiHandler.php
+@@ -147,7 +147,7 @@
+                 [
+                     'fileId' => $matchedLogEntry->getData('fileId'),
+                     'name' => $matchedLogEntry->getData('filename'),
+-                    'uploaderUserId' => Repo::user()->getByUsername($matchedLogEntry->getData('username'))->getId(),
++                    'uploaderUserId' => $originalUserId,
+                 ]
+             );
+         }
+@@ -273,7 +273,12 @@
+ 
+     /**
+      * Compare user supplied data when cancelling file upload with saved in the event log;
+-     * assuming we found the right entry if they match
++     * assuming we found the right entry if they match.
++     *
++     * An entry records the user who acted and the file as it was before that action, so the
++     * file's uploader is the user of the first entry for that file ID, and its name is one
++     * an entry for that file ID recorded (empty locales ignored). Returns the entry with the
++     * name, or null when the name is not found or the uploader does not match.
+      */
+     protected function findMatchedLogEntry(
+         SubmissionFile $submissionFile,
+@@ -285,26 +290,30 @@
+             ->filterByAssoc(PKPApplication::ASSOC_TYPE_SUBMISSION_FILE, [$submissionFile->getId()])
+             ->getMany();
+ 
++        $withoutEmpty = fn ($name) => array_filter((array) $name, fn ($value) => $value !== null && $value !== '');
++        $originalFileName = $withoutEmpty($originalFileName);
++
++        $firstEntry = null;
+         $match = null;
+         foreach ($logEntries as $logEntry) {
+-
+-            $loggedUsername = $logEntry->getData('username');
+-            $loggedFileName = $logEntry->getData('filename');
+-            $loggedFileId = $logEntry->getData('fileId');
+-            if (!$loggedUsername || !$loggedFileName || !$loggedFileId) {
++            if ($logEntry->getData('fileId') !== $originalFileId) {
+                 continue;
+             }
+ 
+-            if (
+-                $loggedUsername === $originalUsername &&
+-                $loggedFileName == $originalFileName &&
+-                $loggedFileId === $originalFileId
+-            ) {
++            if (!$firstEntry || $logEntry->getId() < $firstEntry->getId()) {
++                $firstEntry = $logEntry;
++            }
++
++            $loggedFileName = $withoutEmpty($logEntry->getData('filename'));
++            if (!$match && $loggedFileName && $loggedFileName == $originalFileName) {
+                 $match = $logEntry;
+-                break;
+             }
+         }
+ 
++        if (!$match || $firstEntry->getData('username') !== $originalUsername) {
++            return null;
++        }
++
+         return $match;
+     }
+ }
