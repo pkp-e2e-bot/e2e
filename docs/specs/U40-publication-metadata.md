@@ -595,7 +595,7 @@ descriptions as raw codes ⚠ [OPS3](#ops3). <sup>g</sup>
   this feature's Metadata page.
 - [ONIX metadata export](U74-onix-metadata-export.md) {OMP}: owns the
   press's ONIX export, which carries the Thema categories a book's
-  Subjects hold while "Thema Subjects" is on (Rule 7c).
+  Subjects hold, whether "Thema Subjects" is on or not (Rule 7c).
 - [Import & export](U63-import-export.md): owns the Tools page and its tab bar.
   The Permissions tab's content is Rule 14.
 - [Article landing page & reading](U13-article-landing-page-and-reading.md)

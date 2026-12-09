@@ -473,8 +473,9 @@ each item by its ONIX element, quoted below as the file shows it.
       - the book's keywords, when it has any, as one "Subject" of
         scheme 20 ("SubjectSchemeIdentifier") whose "SubjectHeadingText"
         is the keywords in their order, joined by "; ";
-      - while the press's "Thema Subjects" is ticked, at either choice
-        (Settings bullet 2), each Thema category (Thema is the book
+      - whatever the press's "Thema Subjects" says, ticked at either
+        choice or unticked (Settings bullet 2), each Thema category
+        stored on the book (Thema is the book
         trade's list of subject categories) in the book's "Subjects"
         ([Publication metadata](U40-publication-metadata.md)), as a
         "Subject" of scheme 93, version 1.6, with the category's code
@@ -490,9 +491,9 @@ each item by its ONIX element, quoted below as the file shows it.
       own language go out: an English book's French categories stay out,
       and so do a French book's English categories and keywords. Every
       product of a book carries the same subjects. With "Thema Subjects"
-      unticked again, the file carries the keywords alone; the book
-      keeps its categories, and its "Metadata" page still lists them.
-      <sup>o</sup> <sup>td26</sup>
+      unticked again, the file is the same: the book keeps its
+      categories, its "Metadata" page still lists them, and they still
+      go out. <sup>o</sup> <sup>td26</sup>
 25. **Coming back in.** A press's Native XML import
     ([Import & export](U63-import-export.md), its Rule 10) rebuilds the
     trade data from each product:
@@ -547,11 +548,12 @@ each item by its ONIX element, quoted below as the file shows it.
    Settings › Workflow › "Submission" › "Metadata", shown under a ticked
    "Enable subject metadata",
    *[Submission intake configuration](U58-submission-intake-configuration.md)*;
-   unticked on a new press). Ticked, at "Allow free-text subjects
+   unticked on a new press). It decides which categories a book can
+   be given, not what is exported: ticked at "Allow free-text subjects
    alongside Thema subject categories." or "Only allow Thema subject
-   categories." alike, each exported product carries the book's Thema
-   categories after its keywords; unticked, the keywords alone (Rule
-   24d). <sup>td26</sup>
+   categories.", or unticked again, each exported product carries the
+   Thema categories the book holds after its keywords (Rule 24d).
+   <sup>td26</sup>
 
 ## Cross-feature interactions
 
@@ -569,8 +571,9 @@ each item by its ONIX element, quoted below as the file shows it.
 - *[Journal identity & about pages](U07-journal-identity-and-about-pages.md)*:
   the press's four ONIX details and its principal contact.
 - *[Submission intake configuration](U58-submission-intake-configuration.md)*:
-  the press's "Thema Subjects" option, which decides whether a product
-  carries the book's Thema categories (Rule 24d).
+  the press's "Thema Subjects" option, which decides whether a book can
+  be given Thema categories; the ones it holds are exported either way
+  (Rule 24d).
 - *[Import & export](U63-import-export.md)*: the Tools page and its
   list, the tool pages' frame, the export list's mechanics, the Native
   XML export and import that carry the ONIX products, and the Native
@@ -896,9 +899,10 @@ footnote. <sup>s</sup>
      and press "Save"
      ([Submission intake configuration](U58-submission-intake-configuration.md)).
      Open the ONIX tool again, tick "Tidewater Tales", press "Export
-     Submissions", then "Download Exported File": the product's one
-     "Subject" is the scheme-20 one reading "tides; harbours;
-     lighthouses", and no "Subject" holds the code FJW (Rule 24d;
+     Submissions", then "Download Exported File": the product's
+     subjects are the same as before, the scheme-20 one reading "tides;
+     harbours; lighthouses", then FJW "Adventure fiction: Westerns" of
+     scheme 93, version 1.6, with an empty "MainSubject" (Rule 24d;
      Settings bullet 2).
    - **The book keeps its categories**: open the workflow of "Tidewater
      Tales" and choose "Publication" › the version › "Metadata":
@@ -2382,9 +2386,10 @@ was read from the tool's own file on 2026-10-13: note f-a22.
 <a id="fn-td26"></a>
 **td26** — OMP `MonographONIX30XmlFilter` writes the keywords of the
 publication's locale as one `Subject` (`SubjectSchemeIdentifier` 20,
-`SubjectHeadingText` the names joined by "; "), then, while
-`APP\codelist\Thema::isEnabled()` (the press's `thema` at `enable` or
-`require`, pkp/pkp-lib#9906, omp `8ce492d9b`), one `Subject` per entry
+`SubjectHeadingText` the names joined by "; "), then, whatever the
+press's `thema` setting (no `Thema::isEnabled()` check since
+pkp/omp#2646 for pkp/pkp-lib#9906; before it, only at `enable` or
+`require`, omp `8ce492d9b`), one `Subject` per entry
 of the publication's `subjects` in that locale whose `source` is
 `thema` and which has an `identifier`: `MainSubject` on the first,
 `SubjectSchemeIdentifier` 93, `SubjectSchemeVersion` from
@@ -2405,8 +2410,11 @@ harbours; lighthouses" with no code and no `MainSubject`, then FJW
 both version 1.6; no "Coastal lore", no "Harbour myths", no NHB; the
 results tab showed only the success text and Rule 18's publisher
 warning. With "Thema Subjects" unticked again, and on the press before
-it was ever ticked: the keywords' `Subject` alone; the book's
-"Metadata" page still listed its categories. A French book
+it was ever ticked, that drive found the keywords' `Subject` alone; the book's
+"Metadata" page still listed its categories. Driven again at the PR
+head omp `74621ee19a` (pkp/omp#2646), before its merge, by scenario 6:
+unticked, the same file as ticked, FJW with `MainSubject` after the
+keywords; the 3.5 PR pkp/omp#2645 `7d92cf1371` makes the same change. A French book
 ("Deuxième sondage", "Ebook" and "Hardback") with the French free
 text "Texte libre" first, the French categories NHD and FJW, the
 English category FJ and the English keyword "english only" (r2, r3;

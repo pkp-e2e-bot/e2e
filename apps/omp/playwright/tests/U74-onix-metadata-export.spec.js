@@ -772,7 +772,8 @@ test.describe('ONIX metadata & export (U74)', () => {
         await expect(results).not.toContainText('Coastal lore');
 
         // "Thema Subjects" unticked (Rule 24d; Settings bullet 2), on the
-        // tab as the given left it, then exported again: the keywords alone.
+        // tab as the given left it, then exported again: the same subjects,
+        // the stored FJW still exported and still the main subject.
         const workflowSettings = new WorkflowSubmissionSettings(page, press.path, {listTitle: 'Monograph Components'});
         await workflowSettings.goto('Metadata');
         const md = workflowSettings.metadata;
@@ -792,8 +793,7 @@ test.describe('ONIX metadata & export (U74)', () => {
         const untickedProducts = descendants(await onixMessage(page, untickedFile.text), 'Product');
         expect(untickedProducts).toHaveLength(1);
         const untickedSubjects = onixSubjects(untickedProducts[0]);
-        expect(untickedSubjects).toEqual([KEYWORDS_SUBJECT]);
-        expect(untickedSubjects.filter((s) => s.code === 'FJW')).toEqual([]);
+        expect(untickedSubjects).toEqual([KEYWORDS_SUBJECT, FJW_SUBJECT]);
 
         // The book keeps its categories (Rule 24d): the workflow's
         // "Publication" › the version › "Metadata" still lists FJW under

@@ -103,7 +103,7 @@ effect" names the feature that describes the item's field (Rule 12). <sup>e</sup
 | "Plain Language Summary": box "Enable plain language summary metadata" | no | Unticked on a new journal. Where it takes effect: [Publication metadata](U40-publication-metadata.md) |
 | "Keywords": box "Enable keyword metadata" | no | Ticked on a new journal, with "Ask the author to suggest keywords during submission.". Publication metadata |
 | "Subjects": box "Enable subject metadata" | no | Unticked on a new journal. Publication metadata |
-| "Thema Subjects" {OMP} (help "Thema is a subject classification scheme for books maintained by EDItEUR. When enabled, Thema subject categories can be selected in the Subjects field and included in exported metadata."): box "Enable Thema subject categories"; once ticked, the choices "Allow free-text subjects alongside Thema subject categories." and "Only allow Thema subject categories." [OMP4](#omp4) | no | Shown only while "Enable subject metadata" is ticked (Rule 11a). Unticked on a new press. Where it takes effect: the Subjects field of [Publication metadata](U40-publication-metadata.md) and the [ONIX metadata export](U74-onix-metadata-export.md) (Rule 12a) <sup>td16</sup> |
+| "Thema Subjects" {OMP} (help "Thema is a subject classification scheme for books maintained by EDItEUR. When enabled, Thema subject categories can be selected in the Subjects field and included in exported metadata."): box "Enable Thema subject categories"; once ticked, the choices "Allow free-text subjects alongside Thema subject categories." and "Only allow Thema subject categories." [OMP4](#omp4) | no | Shown only while "Enable subject metadata" is ticked (Rule 11a). Unticked on a new press. Where it takes effect: the Subjects field of [Publication metadata](U40-publication-metadata.md) (Rule 12a); the [ONIX metadata export](U74-onix-metadata-export.md) carries a book's Thema categories ticked or not <sup>td16</sup> |
 | "Disciplines", "Supporting Agencies", "Coverage", "Rights", "Source": boxes "Enable disciplines metadata", "Enable supporting agencies metadata", "Enable coverage metadata", "Enable rights metadata", "Enable source metadata" | no | Unticked on a new journal. Publication metadata |
 | "Type": box "Enable type metadata" | no | Unticked on a new journal or preprint server; ticked on a new press, with "Do not request the type from the author during submission." [OMP3](#omp3). Publication metadata <sup>td3</sup> |
 | "Competing Interests": box "Require submitting Authors to file a Competing Interest (CI) statement with their submission." | no | Unticked on a new journal. Where it takes effect: [Contributors & affiliations](U41-contributors-and-affiliations.md), Settings |
@@ -302,8 +302,9 @@ shows only while its text is not empty. <sup>j</sup>
     - 12a. On a press, "Thema Subjects" adds no field and no wizard
       choice of its own. It changes what the Subjects field suggests and
       accepts, on the publication pages and in the wizard alike
-      ([Publication metadata](U40-publication-metadata.md)), and decides
-      whether the ONIX export carries the book's Thema subjects
+      ([Publication metadata](U40-publication-metadata.md)). The ONIX
+      export carries the Thema subjects a book holds whether it is
+      ticked or not
       ([ONIX metadata export](U74-onix-metadata-export.md)). <sup>td17</sup>
 
 **Components**
@@ -503,8 +504,9 @@ item that changes a field instead of adding one (bullet 8).
 8. **"Thema Subjects"** {OMP} (Settings › Workflow › "Submission" ›
    "Metadata", under a ticked "Enable subject metadata"; unticked on a
    new press). Ticked, the Subjects field also suggests Thema categories
-   and the ONIX export carries the ones a book has; at "Only allow Thema
-   subject categories." the field accepts nothing else (Rule 12a).
+   (the ONIX export carries the ones a book has, ticked or not); at
+   "Only allow Thema subject categories." the field accepts nothing
+   else (Rule 12a).
    <sup>td17</sup>
 
 ## Cross-feature interactions
@@ -1005,8 +1007,8 @@ Left out of the scenarios above, by reason:
     (Rule 12; *[Submission wizard](U21-submission-wizard.md)*, scenario
     17; *[Publication metadata](U40-publication-metadata.md)*, scenario 2)
   - {OMP} "Thema Subjects" ticked: what the Subjects field suggests and
-    accepts on the publication pages and in the wizard, and the Thema
-    subjects in the ONIX export (Rule 12a; Settings bullet 8;
+    accepts on the publication pages and in the wizard (the ONIX export
+    carries a book's Thema subjects either way) (Rule 12a; Settings bullet 8;
     *[Publication metadata](U40-publication-metadata.md)*;
     *[ONIX metadata export](U74-onix-metadata-export.md)*)
   - a component's boxes in the upload lists, on the "Media" page, in the
@@ -1951,8 +1953,9 @@ publication save and the wizard's submit (from "For the Editors") refused
 free text with "This press only accepts subjects from the Thema subject
 classification. Remove these free-text subjects or replace them with
 Thema subject categories: …". The ONIX export was not run at
-`require`; `MonographONIX30XmlFilter` writes Thema subjects whenever
-`Thema::isEnabled()`, true at `enable` and `require`. Walk step 1 (the
+`require`; `MonographONIX30XmlFilter` wrote Thema subjects whenever
+`Thema::isEnabled()`, true at `enable` and `require`, and since
+pkp/omp#2646 writes the stored ones whatever the setting (U74 td26). Walk step 1 (the
 tab) found no Thema box in that run, because it looked before ticking
 "Enable subject metadata"; the tab is td16's.
 
