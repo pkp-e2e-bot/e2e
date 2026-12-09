@@ -1,0 +1,33 @@
+--- a/lib/pkp/classes/editorialTask/EditorialTask.php
++++ b/lib/pkp/classes/editorialTask/EditorialTask.php
+@@ -80,7 +80,7 @@
+     protected $fillable = [
+         'assocType', 'assocId', 'stageId', 'seq',
+         'createdAt', 'updatedAt', 'closed', 'dateDue',
+-        'createdBy', 'type', 'status', 'dateStarted',
++        'createdBy', 'type', 'dateStarted',
+         'dateClosed', 'title', 'startedBy', 'editTaskTemplateId'
+     ];
+ 
+--- a/lib/pkp/classes/migration/upgrade/v3_6_0/I11702_ExtendTasks.php
++++ b/lib/pkp/classes/migration/upgrade/v3_6_0/I11702_ExtendTasks.php
+@@ -26,7 +26,7 @@
+     public function up(): void
+     {
+         Schema::table('edit_tasks', function (Blueprint $table) {
+-            $table->removeColumn('status');
++            $table->dropColumn('status');
+             $table->dateTime('date_started')->nullable();
+             $table->dateTime('date_closed')->nullable();
+             $table->string('title')->nullable();
+@@ -40,9 +40,7 @@
+     {
+         Schema::table('edit_tasks', function (Blueprint $table) {
+             $table->unsignedSmallInteger('status')->default(1);
+-            $table->removeColumn('date_started');
+-            $table->removeColumn('date_closed');
+-            $table->removeColumn('title');
++            $table->dropColumn(['date_started', 'date_closed', 'title']);
+         });
+     }
+ }
