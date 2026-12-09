@@ -1204,7 +1204,21 @@ trips.
   retry). After choosing the "Discussion" template the message read ""
   instead of "Please enter your message."
   (`apps/ops/playwright/tests/U35-stage-participants.spec.js:613`).
-  **Watch condition**: a second sighting.
+  **Watch condition**: a second sighting. Second sighting, red on both
+  tries: configurations run
+  [48047904193](https://github.com/pkp/e2e/actions/runs/48047904193)
+  (2026-12-08, PHP 8.2 MySQL, ops 3/3): the first try at the spec's
+  line 612 (`chooseTemplate`'s 30 s poll for the box to leave "" never
+  passed after "Discussion (Production)" was chosen), the retry at line
+  634 ("Please answer the author's query." read ""). Every
+  `fetch-template-body` of both tries answered 200 (`server-8202.log`);
+  in the passing step at line 598 the editor's content stylesheets
+  (`content.min.css`, `content.css`, `mailables/style.css`) arrived
+  about 100 ms before the template request, the editor-start race
+  `chooseTemplate`'s comment names. Not an app fault on MySQL (the
+  same answers, intermittent at different steps). **Watch condition
+  tripped** (upstream session, 2026-12-09): a diagnostician is the
+  housekeeping session's.
 
 - **OPS U41 S7 contributor "Save" answer not seen in 30 s** (OPS, PHP 8.2
   MariaDB, run 43340246182, 2026-11-13; green on the retry).
