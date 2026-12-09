@@ -1866,9 +1866,9 @@ viewer's toolbar running left to right, and an older version's notice
 in a box set left to right. A visitor expects the reader page to run
 the same way as the page they came from.
 Nothing is lost: every control works and the document shows. A press's
-PDF view page of a book does the same
+PDF and HTML view pages of a book do the same
 ([Monograph landing page](U69-monograph-landing-page.md)).
-Basis: probe, 2026-12-08. <sup>[f-a19](#fn-f-a19)</sup>
+Basis: probe, 2026-12-08; a press's HTML view page 2026-12-09. <sup>[f-a19](#fn-f-a19)</sup>
 
 ### OJS
 

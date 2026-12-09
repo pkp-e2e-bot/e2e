@@ -99,9 +99,11 @@ except the copyright line. <sup>d</sup>
 **The book's page.** The browser tab reads "{title} | {press name}", or
 "{title}: {subtitle} | {press name}" when the version has a subtitle, the
 title being the current version's even on an older version's page
-⚠ [A5](#a5). Two columns: the main column with the book's text, and
-beside it a narrower column with the cover, the files and the details.
-Top to bottom, the main column holds: <sup>d</sup>
+⚠ [A5](#a5). Two columns: the main column with the book's text at the
+left, and at its right a narrower column with the cover, the files and
+the details. In a language written from right to left, such as Arabic,
+the header and the text run from the right, and the two columns keep
+these places. <sup>td29</sup> Top to bottom, the main column holds: <sup>d</sup>
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
@@ -185,6 +187,13 @@ viewer (Rule 13a). Each time the page opens, its own script also fails,
 which the reader does not see: the browser's console reads "PDFJS is
 not defined" ⚠ [A23](#a23). <sup>f</sup>
 
+The page keeps this layout in every interface language. In Arabic,
+where the book's page runs from the right, the bar still has the
+return arrow at the left and "تنزيل" ("Download") at the right, and the
+viewer's toolbar runs left to right with its own texts in English ("of
+1", "Automatic Zoom")
+([→ Article landing page & reading, A19](U13-article-landing-page-and-reading.md#a19)). <sup>td29</sup>
+
 <a id="html-view"></a>
 **The HTML view page.** Opened from a free HTML file while "HTML
 Monograph File" is on (Rule 13). The browser tab reads as the PDF view
@@ -194,7 +203,11 @@ named "Web"). <sup>td28</sup> A bar across the top holds
 only a return arrow, which opens the book's page and whose name for a
 screen reader is a raw code, "##monograph.return##" ⚠ [A10](#a10), and
 the title of the file's version as a link that opens the book's current
-page; there is no "Download". Under the bar the HTML file fills the
+page; there is no "Download". As on the PDF view page, the bar runs
+left to right in Arabic too, the arrow at the left and the title
+starting at the left
+([→ Article landing page & reading, A19](U13-article-landing-page-and-reading.md#a19)). <sup>td29</sup>
+Under the bar the HTML file fills the
 page, with its images ([Media files](U47-media-files.md), its Rule 5);
 on an older version's file the outdated-version notice (Rule 13a) sits
 between them. <sup>f</sup>
@@ -589,7 +602,9 @@ link, not a button. A journal's page puts the instructions under
     - in "Versions": each version's name, as "{date}
       (##publication.versionStage.display##)" with the date in the
       press's short format ("2026-09-28
-      (##publication.versionStage.display##)");
+      (##publication.versionStage.display##)"), as in every language
+      but English, Arabic included
+      ([→ Article landing page & reading, A1](U13-article-landing-page-and-reading.md#a1)) <sup>td29</sup>;
     - a priced file's link reads "25.00 Achat (25.00 USD)", without the
       format's name.
     - 21a. **What is translated.** "Synopsis", "Versions", "Séries",
@@ -1243,6 +1258,10 @@ Left out of the scenarios above, by reason:
     `docs/issues/U13-OPS1-new-version-preview-called-outdated.md`): a new
     version's preview showing the preview notice alone, and an older
     published version's page keeping the outdated notice [report 2026-10-01]
+  - the book's page in Arabic, its header and text running from the
+    right and its two columns in their English places (Fields, the
+    book's page); waits for a way to install a language on the test
+    install's site for one test [incidental 2026-12-09]
 - **Nothing new to test**:
   - an unassigned Series editor or assistant role opening the preview
     (Actors row 2)
@@ -1320,6 +1339,10 @@ Left out of the scenarios above, by reason:
   - A30 (the deprecation notice in the server's error log at each
     opening of an HTML file while the site has no "Site Name"; Fields,
     the HTML view page; scenario 3 passes it)
+  - Article landing page & reading's
+    [A19](U13-article-landing-page-and-reading.md#a19) (the PDF and HTML
+    view pages laid out left to right in Arabic; Fields, the two view
+    pages)
 - **No seed**:
   - a purchase completed through PayPal (Rule 14)
   - the "Downloads" chart keeping the figures of the page's first
@@ -1384,7 +1407,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A17](#a17) | Previewing an unpublished book, its chapter pages carry no notice that they are a preview | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A18](#a18) | A visitor who signs in or registers to buy a book file lands on their home page, not the payment page | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A20](#a20) | A chapter with its own date reads "June 1, 2024 — Updated on June 1, 2024" in a book's later version | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
-| [A23](#a23) | A press's PDF view page fails in its own script, "PDFJS is not defined", every time it opens | 🐞 | low · crash: script | upstream sync (claude), 2026-10-05 — re-verified |
+| [A23](#a23) | A press's PDF view page fails in its own script, "PDFJS is not defined", every time it opens | 🐞 | low · crash: script | incidentals (claude), 2026-12-09 — re-verified; the two old scripts now missing |
 | [A25](#a25) | A book's HTML file that links another book shows with every "omp://" link dead | 🐞 | medium | issues (claude), 2026-10-13 — re-verified |
 | [A26](#a26) | A review made public never shows on the published book's page | 🐞 | medium | issues (claude), 2026-11-10 — re-verified |
 | [A24](#a24) | On a press, every file link on a book's preview opens "404 Not Found" | 🐞 | medium | issues (claude), 2026-10-13 — re-verified |
@@ -1698,13 +1721,15 @@ Each time a reader opens a book's PDF on a press, the PDF view page's
 own script fails: the browser's console reads "PDFJS is not defined".
 The reader sees nothing of it: the viewer under the bar shows the PDF
 and "Download" saves it all the same.
-The page also loads and runs the PDF viewer's two scripts a second
-time outside the viewer, where nothing uses them. Nothing is lost; the
-error is noise for anyone watching a press's pages for script
-failures.
+The page also asks, outside the viewer, for two of the PDF viewer's
+old scripts that no longer exist: the console first reads "Failed to
+load resource" twice, then the page's own script fails. Nothing is
+lost; the errors are noise for anyone watching a press's pages for
+script failures.
 It happens on every PDF view page while "PDF.js PDF Viewer" is on, as
 it is on a new press.
-Basis: probe, 2026-10-05. <sup>f-a23</sup>
+Basis: probe, 2026-10-05 and 2026-12-09. <sup>f-a23</sup>
+Report: refresh owed — OMP's PDF.js update to 6.4.299 (omp 38bf23300, 2026-10-23, finished by b747f1246 and cb8694df9 for `pkp/pkp-lib#13615`, 2026-10-26; the same commits on `stable-3_5_0`) deleted `pdf.js/build/pdf.js` and `pdf.js/web/viewer.js` and shipped `.mjs` builds only; `display.tpl`, untouched, still includes both, which the fold of 2026-12-09 saw answer 404 on every PDF view page (two runs, English and Arabic) before "PDFJS is not defined". The Summary's and Impact's "loads and runs the PDF library's two scripts" (385 KB and 361 KB, "parsed and run a second time", the browser's reused copy), the Cause's "The library is v2.6.347 on all four" (6.4.299 on `main` and 3.5), Evidence's `pdf.js/web/viewer.html` loading `../build/pdf.js` and `viewer.js` (now `viewer.mjs`) and the Proposed fix's account of the two includes no longer hold (2026-12-09)
 
 <a id="a24"></a>
 **A24 — On a press, every file link on a book's preview opens "404 Not Found"** · 🐞 · medium.
@@ -1854,11 +1879,14 @@ Basis: probe, 2026-12-08. <sup>f-a30</sup>
 <a id="fn-td24"></a>
 **td24** — Live-probed 2026-09-28 (Rule 7; Fields, Cover): the bare book showed the screen-reader "Authors" heading, "Synopsis", an empty "References", the default book picture (not a link, empty alternate text), "Published", "Versions" and "Copyright (c) 2024 {press name}", and no other heading. A cover saved with "Alternate text" showed its small copy with that text, not a link. Re-read 2026-10-09 at the PR head `52cf201a96` of pkp/omp#2502 (issue pkp/pkp-lib#13189), before its merge, merged locally into omp `c07d91ced2`; the PR merged that day as omp `77ca57587a`, whose tree is the one read (Rule 7; Fields, "References"; scenario 1): a published book with no references ("Bomb Canada and Other Unkind Remarks in the American Media", book 5 of PKP's default dataset) had no "References" block on its page, where the same book on `c07d91ced2` without the change showed the "References" heading with nothing under it; a book given one reference in a new version ("Ridge, A. (2021). Tide tables u42r9.") showed "References" over that reference, with the change and without it. The "empty "References"" of the 2026-09-28 read is that earlier state.
 
+<a id="fn-td29"></a>
+**td29** — Live-probed 2026-12-09 on OMP `main` at omp `fd3bb1bfe` (Fields, the book's page and the PDF and HTML view pages; Rule 21), two runs, signed out, each on a scratch press offering English and Arabic, Arabic installed on the site for the runs and removed after; one published book with a "PDF" and an "HTML" format, read with "ar" and "en" in the address. The book's page in Arabic: `<body dir="rtl">`, the press's name and menu at the right, "Login" and "Register" at the left, the text right-aligned; the main column at x=210 (560 wide) and the side column at x=769 (300 wide), as in English. The PDF view page in Arabic: `<html lang="ar">` with no `dir`, the body and the bar computed `ltr`, the return arrow at x=0, the file name starting at the left, "تنزيل" at the right (x=1189; x=1152 in English); in the frame `pdf.js/web/viewer.html`, `<html dir="ltr">` with no `lang`, the toolbar's controls in the same order and places as in English, "of 1" and "Automatic Zoom" in English. The HTML view page in Arabic: the same, the arrow at x=0 and the title link starting at the left. In Arabic the version name read "{date} (##publication.versionStage.display##)". Raw codes where OMP's `locale/ar` has no text (empty `msgstr` for `catalog.viewableFile.title`, `catalog.viewableFile.return` and `catalog.published`; no `submission.synopsis`): the view pages' tab, the PDF view page's return arrow, the book's "Synopsis" heading and "Published" label, missing translations and no finding. "تنزيل" saved article.pdf with the address unchanged; each view page's return arrow opened the book's page in Arabic.
+
 <a id="fn-e"></a>
 **e** — `chapter.tpl`: notice as note l; title `$chapter->getLocalizedFullTitle()`; `authors.tpl` with `$chapterAuthors` (the edited-volume swap needs `!$isChapterRequest`); DOI from `$chapterDoiObject` (the chapter's, or a sibling version's per `CatalogBookHandler`); abstract only when set; hook `Templates::Catalog::Chapter::Main`; bios of the chapter authors; side: cover wrapped in a link to `catalog/book/{id}` (current) or `…/{bestId}/version/{pid}`; the chapter's files through `publicationFormats.tpl` with `$isChapterRequest` (remote formats skipped); `.item.monograph` with `chapter.volume` "Volume" and `chapter.pages` "Pages" (OMP `locale/en/submission.po`); date and versions (note l); series, categories, copyright; license from the chapter's `licenseUrl` or the publication's, the CC badge from `getCCLicenseBadge()` of the chapter's URL when set; hook `Templates::Catalog::Chapter::Details`. Live-probed 2026-09-28 (Fields, the chapter page): tab "Tides: Low and high | {press name}"; the parts in the tables' order; an Edited Volume's chapter listed its own authors; "Pages 1-20"; the chapter's own "License URL" as a Creative Commons badge, an unknown one as a link reading "License"; the cover and "Volume" linked `…/catalog/book/{number}` (older version `…/version/{id}`), a number even with a URL Path saved. On a book with no cover the cover link had no name for a screen reader, seen in one run; what it reads with a cover is not settled.
 
 <a id="fn-f"></a>
-**f** — OMP `plugins/generic/pdfJsViewer/templates/display.tpl`: `<title>` `catalog.viewableFile.title` "{$type} view of the file {$title}" (format name, file name); `.return` link to `catalog/book/{bestId}` with screen-reader text `catalog.viewableFile.return` "Return to view details about {$monographTitle}"; `.title` a plain `span` with the file's name (OJS's template links the title instead); `.download` to `$downloadUrl` (`catalog/download/…?inline=1`) with `common.download` and `common.downloadPdf`; an inline script calling `PDFJS.getDocument()` against pdf.js 2.6.347, whose build defines no `PDFJS` global; the viewer iframe `pdf.js/web/viewer.html?file={downloadUrl}`; the outdated notice with `filePublication`'s raw `datePublished` when `!$isLatestPublication`. `plugins/generic/htmlMonographFile/templates/display.tpl`: the same `<title>`; `.return` with screen-reader text `monograph.return`, a key no locale file of OMP, lib/pkp or the plugin defines; `.title` linking `catalog/book/{bestId}/{formatBestId}/{fileBestId}`, an address `book()` reads as the current book page; the iframe loads `$downloadUrl`, which the plugin's `downloadCallback()` answers with the file's HTML (`HtmlGalleyHelper::getHTMLContents()`, media resolved) and returns, firing its own `UsageEvent`; a file whose `omp://monograph/` link makes `handleOmpUrl()` throw falls through to `CatalogBookHandler::download()`, which serves the file as stored (A25). Live-probed 2026-09-28 and 2026-10-05: see td22 and td21. OJS and OPS galley PDFs render in their viewer and download as "article.pdf" and "preprint.pdf".
+**f** — OMP `plugins/generic/pdfJsViewer/templates/display.tpl`: `<title>` `catalog.viewableFile.title` "{$type} view of the file {$title}" (format name, file name); `.return` link to `catalog/book/{bestId}` with screen-reader text `catalog.viewableFile.return` "Return to view details about {$monographTitle}"; `.title` a plain `span` with the file's name (OJS's template links the title instead); `.download` to `$downloadUrl` (`catalog/download/…?inline=1`) with `common.download` and `common.downloadPdf`; an inline script calling `PDFJS.getDocument()`, a global no pdf.js defines since its version 2 (the plugin's copy was 2.6.347 until omp 38bf23300 of 2026-10-23, 6.4.299 since; f-a23); the viewer iframe `pdf.js/web/viewer.html?file={downloadUrl}`; the outdated notice with `filePublication`'s raw `datePublished` when `!$isLatestPublication`. `plugins/generic/htmlMonographFile/templates/display.tpl`: the same `<title>`; `.return` with screen-reader text `monograph.return`, a key no locale file of OMP, lib/pkp or the plugin defines; `.title` linking `catalog/book/{bestId}/{formatBestId}/{fileBestId}`, an address `book()` reads as the current book page; the iframe loads `$downloadUrl`, which the plugin's `downloadCallback()` answers with the file's HTML (`HtmlGalleyHelper::getHTMLContents()`, media resolved) and returns, firing its own `UsageEvent`; a file whose `omp://monograph/` link makes `handleOmpUrl()` throw falls through to `CatalogBookHandler::download()`, which serves the file as stored (A25). Live-probed 2026-09-28 and 2026-10-05: see td22 and td21. OJS and OPS galley PDFs render in their viewer and download as "article.pdf" and "preprint.pdf".
 
 <a id="fn-td22"></a>
 **td22** — Live-probed 2026-09-28, before omp `8c807c919` (Fields, the PDF view page; A9): tab "PDF view of the file article.pdf" ("Free view of the file article.pdf" for a format named "Free"); the bar, left to right, the return arrow ("Return to view details about {title}", the older version's title on an older file, opening the current page), the file name as plain text, "Download" named "Download Download PDF". Pressing "Download" left the page as it was, and the browser's download of "192.html" was cancelled; the address alone answered 500 with an empty page. The viewer's toolbar read "of 0" pages under a red bar "Unexpected server response." ("More Information" adds "Unexpected server response (500) while retrieving PDF …"); its own "Download" started "document.pdf" and failed. Re-driven 2026-10-05 on OMP `main` at omp `8c807c919` (two runs; a visitor, a Reader and the Press manager; also on an older version's file, a supplementary PDF and a book with a URL Path): the bar's "Download" carries the `download` attribute and `…/catalog/download/{book}/{format}/{file}?inline=1`, and pressing it saved article.pdf (243 bytes) with the page unchanged; the frame `pdf.js/web/viewer.html?file=…` fetched the file 200 `application/pdf`, `inline;filename=article.pdf`; the toolbar read "1" "of 1", one page rendered, no red bar; the viewer's own "Download" saved article.pdf. "Zoom In" moved "Automatic Zoom" to 140%, "Find in Document" opened its find bar, and "Print", "Open File", "Switch to Presentation Mode" and "Tools" were enabled; "Previous Page" and "Next Page" were disabled on the one-page file. "PDFJS is not defined" was logged on every PDF view page (A23).
@@ -2156,7 +2184,7 @@ Issue report: [pkp-e2e#298](https://github.com/pkp/e2e/issues/298) ([docs/issues
 **f-a22** — Note m: `seriesPosition` is passed as the CSL `volume`, which the APA style prints as "(Vols. {n})". Live-probed 2026-09-28 (td18).
 
 <a id="fn-f-a23"></a>
-**f-a23** — Note f: OMP's own `plugins/generic/pdfJsViewer/templates/display.tpl` loads `pdf.js/build/pdf.js` and `pdf.js/web/viewer.js` into the outer page and runs an inline script calling `PDFJS.workerSrc` and `PDFJS.getDocument()` for a `pdfCanvas` element no version of the template has; pdf.js has defined no `PDFJS` global since its version 2 (omp 02393cf8bf, 2019-05-13, updated the library and left the script), so the script throws at its first line. The viewer is the iframe `pdf.js/web/viewer.html?file=…`, which loads the library for itself. OJS's and OPS's viewer plugin (the shared pkp/pdfJsViewer) has only the iframe script (code). Walked 2026-10-01 on OMP `main` and `stable-3_5_0`, the default dataset's book 5, "Epilogue"'s "PDF", signed out: the console logged "Uncaught ReferenceError: PDFJS is not defined" each time; on 3.5 the viewer showed the PDF ("of 1") and "Download" saved `epilogue.pdf`; on `main` the file request also answered 500 (A9, since fixed). Seen before: 2026-09-26 to 2026-09-28 on every PDF view page (f-a9); on 3.4 and 3.3 the same two lines (code). Upstream `pkp/pkp-lib#6425` (closed) notes the error in two comments and left it. Live-probed 2026-10-05 on `main` at omp `8c807c919` (two runs; a visitor, a Reader and the Press manager; the current and an older version's file, a supplementary PDF, a bought file, a book with a URL Path, the French view page): "Uncaught ReferenceError: PDFJS is not defined" on every PDF view page opened, the viewer showing the PDF ("of 1").
+**f-a23** — Note f: OMP's own `plugins/generic/pdfJsViewer/templates/display.tpl` loads `pdf.js/build/pdf.js` and `pdf.js/web/viewer.js` into the outer page and runs an inline script calling `PDFJS.workerSrc` and `PDFJS.getDocument()` for a `pdfCanvas` element no version of the template has; pdf.js has defined no `PDFJS` global since its version 2 (omp 02393cf8bf, 2019-05-13, updated the library and left the script), so the script throws at its first line. The viewer is the iframe `pdf.js/web/viewer.html?file=…`, which loads the library for itself. OJS's and OPS's viewer plugin (the shared pkp/pdfJsViewer) has only the iframe script (code). Walked 2026-10-01 on OMP `main` and `stable-3_5_0`, the default dataset's book 5, "Epilogue"'s "PDF", signed out: the console logged "Uncaught ReferenceError: PDFJS is not defined" each time; on 3.5 the viewer showed the PDF ("of 1") and "Download" saved `epilogue.pdf`; on `main` the file request also answered 500 (A9, since fixed). Seen before: 2026-09-26 to 2026-09-28 on every PDF view page (f-a9); on 3.4 and 3.3 the same two lines (code). Upstream `pkp/pkp-lib#6425` (closed) notes the error in two comments and left it. Live-probed 2026-10-05 on `main` at omp `8c807c919` (two runs; a visitor, a Reader and the Press manager; the current and an older version's file, a supplementary PDF, a bought file, a book with a URL Path, the French view page): "Uncaught ReferenceError: PDFJS is not defined" on every PDF view page opened, the viewer showing the PDF ("of 1"). Since OMP's PDF.js update to 6.4.299 (omp 38bf23300, 2026-10-23, with b747f1246 and cb8694df9 of 2026-10-26; the same on `stable-3_5_0`, code) the library ships only `.mjs` builds (`build/pdf.mjs`, `web/viewer.mjs`, which the frame's `viewer.html` loads), and the template's two includes `pdf.js/build/pdf.js` and `pdf.js/web/viewer.js` point at deleted files. Live-probed 2026-12-09 on OMP `main` at omp `fd3bb1bfe` (two runs, signed out, English and Arabic pages of a scratch press's book): both includes answered 404 on every PDF view page ("Failed to load resource" twice in the console), then "PDFJS is not defined" once per page, four in all; the viewer showed the PDF ("of 1") and "Download" saved article.pdf.
 Issue report: [pkp-e2e#283](https://github.com/pkp/e2e/issues/283) ([docs/issues/U69-A9-pdf-view-page-script-error.md](../issues/U69-A9-pdf-view-page-script-error.md)).
 
 <a id="fn-f-a24"></a>
