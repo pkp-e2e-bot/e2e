@@ -4,7 +4,7 @@
 - **Effort** small
 - **Kind** regression
 - **Affects**
-  - main: OJS, OMP, OPS (a press and a preprint server once `pkp/pkp-lib#13072`, which stops them saving any discussion, is fixed)
+  - main: OJS, OMP, OPS
   - 3.5: none
   - 3.4: none (code)
   - 3.3: none (code)
@@ -29,9 +29,7 @@ The email does carry the reply.
 
 On 3.5 a reply raises its own "… replied to …" row and obeys both
 "Discussion activity." boxes. Both halves of the fault came with one
-change (`pkp/pkp-lib#12323`), so one fix restores both. A press or a
-preprint server cannot save a discussion at all today
-(`pkp/pkp-lib#13072`), so it shows this only once that is fixed.
+change (`pkp/pkp-lib#12323`), so one fix restores both.
 
 ## Impact
 
@@ -62,21 +60,6 @@ Preconditions:
   submission 1, "The influence of lactation on the quantity and quality
   of cashmere production" (Production), with `dbuskins` (David Buskins,
   Moderator) in place of `mfritz`.]
-- A press or a preprint server cannot save a discussion today: step 6's
-  "Save" fails with `Class "APP\notification\Notification" not
-  found` (`pkp/pkp-lib#13072`). To walk it there, add the class the app
-  lacks, an empty subclass, as `classes/notification/Notification.php`
-  in the app:
-
-  ```php
-  <?php
-  namespace APP\notification;
-
-  class Notification extends \PKP\notification\Notification
-  {
-  }
-  ```
-
 - Each user's email address is `<username>@mailinator.com`. Read the
   mail in the install's outgoing mailbox.
 
@@ -326,4 +309,4 @@ Small: one method in pkp-lib and its one reply caller, plus a test.
   this fault: `pkp/pkp-lib#12725` (the tab's boxes read as
   contradictory, open), `pkp/pkp-lib#12700` (what the task emails say,
   open), `pkp/pkp-lib#13072` (the missing class on a press and a
-  preprint server, open).
+  preprint server, fixed by `pkp/pkp-lib#14006`).

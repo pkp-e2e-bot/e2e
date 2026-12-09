@@ -4,7 +4,7 @@
 - **Effort** small
 - **Kind** regression
 - **Affects**
-  - main: OJS, OMP, OPS (a press and a preprint server only once `pkp/pkp-lib#13072` is fixed)
+  - main: OJS, OMP, OPS
   - 3.5: none
   - 3.4: none (code)
   - 3.3: none (code)
@@ -27,9 +27,7 @@ Every message still reaches the people it is for. But each message a
 person writes adds one email to their inbox and one row to their Tasks
 list, which they have to clear by hand.
 
-Journal users meet it today. Press and preprint server users do not yet:
-there, saving a discussion or reply fails before anyone is told
-(`pkp/pkp-lib#13072`). Once that is fixed, they will meet it too.
+Journal, press and preprint server users all meet it.
 
 ## Impact
 
@@ -62,21 +60,6 @@ Preconditions:
   quantity and quality of cashmere production" (Production), with
   `dbarnes` (Preprint Server manager) and `dbuskins` (David Buskins,
   Moderator) in place of `mfritz`.]
-- A press or a preprint server cannot show this as shipped: step 3's
-  "Save" fails first with `Class "APP\notification\Notification" not
-  found` (`pkp/pkp-lib#13072`). To walk it there, add the class the app
-  lacks, an empty subclass, as `classes/notification/Notification.php`
-  in the app:
-
-  ```php
-  <?php
-  namespace APP\notification;
-
-  class Notification extends \PKP\notification\Notification
-  {
-  }
-  ```
-
 - Each user's email address is `<username>@mailinator.com`. Read the
   mail in the install's outgoing mailbox.
 
@@ -281,5 +264,5 @@ Small: a few lines in one pkp-lib method, plus a test.
   discussion notification current user; task notification sender
   receives; EditorialTaskController notification; discussion copy
   myself. Related but not this fault: `pkp/pkp-lib#13072` (the missing
-  class on a press and a preprint server, open); `pkp/pkp-lib#12700`
+  class on a press and a preprint server, fixed by `pkp/pkp-lib#14006`); `pkp/pkp-lib#12700`
   (what the task emails say, open).
