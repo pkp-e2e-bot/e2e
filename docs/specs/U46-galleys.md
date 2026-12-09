@@ -430,6 +430,20 @@ accounts, passwords, mail catcher's address and tooling recipe. <sup>s</sup>
      and the upload wizard opens at the same first step, asking for the
      component; close it with its "Cancel": the "Remote" row's menu
      offers "Edit", "Change File" and "Delete" (Rule 4a).
+   - **A galley with a file made remote, then local again**: on the
+     "PDF" row press "Edit", tick "This galley will be available at a
+     separate website.", type "https://example.org/paper" in "URL of
+     remotely-hosted content" and press "Save": the window closes, no
+     upload wizard opens, the label "PDF" is plain text, and the row's
+     menu offers "Edit" and "Delete" only (Rule 4b). Open its "Edit"
+     again: the box is ticked and the address reads
+     "https://example.org/paper" (Rule 4). Untick the box and press
+     "Save": the window closes, no upload wizard opens, pressing the
+     label "PDF" downloads "article.pdf" ("preprint.pdf") again, and the
+     menu offers "Edit", "Change File", "More Information" and "Delete"
+     (Rule 4b; Fields, Name and More Actions). Where the "PDF" row sits
+     in the list after each "Save" is [A7](#a7), neither a pass nor a
+     fail here.
    - **"Change File"**: on the "PDF" row press "Change File", attach
      "replacement.pdf" and go on to "Complete": the row still reads
      "PDF", and its link now downloads "replacement.pdf" (Rule 3).
@@ -706,13 +720,6 @@ Left out of the scenarios above, by reason:
     `docs/issues/U09-A11-static-page-refusal-repeated-after-save.md`):
     after two refused "URL Path" values in a galley's "Edit" window, the
     save of a good one shows no notice at the top right [report 2026-10-12]
-  - a galley with a file made remote, then local again: in its "Edit",
-    the box ticked with an address and "Save" open no upload wizard and
-    leave the label plain text and the menu "Edit" and "Delete"; the box
-    unticked and "Save" open none either and give back the label's link
-    to the same file and the menu "Edit", "Change File", "More
-    Information" and "Delete" (Rule 4b; Fields, "Name" and "More
-    Actions") [upstream 2026-12-04]
 - **Nothing new to test**:
   - a new galley's place in the list, before and after a saved order
     (Rule 8d)

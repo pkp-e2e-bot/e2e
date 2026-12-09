@@ -272,6 +272,38 @@ test.describe('galleys', () => {
         await expect(galleys.row('Remote')).toBeVisible();
         expect(await galleys.menuOffers('Remote')).toEqual(['Edit', 'Change File', 'Delete']);
 
+        // A galley with a file made remote, then local again: "PDF"'s
+        // "Edit" with the box ticked and an address › "Save" closes the
+        // window with no upload wizard; the label is plain text and the
+        // menu "Edit" and "Delete" only (Rule 4b). Its "Edit" holds the
+        // ticked box and the address (Rule 4); unticked › "Save", again
+        // no wizard, and the label downloads "article.pdf" with the full
+        // menu (Rule 4b; Fields, Name and More Actions). The link read
+        // just before is the control of the plain text; the list
+        // refreshes only once no wizard is taken, so the wizard is read
+        // after the row. Where the row sits is A7's, unread.
+        await expect(galleys.nameLink('PDF')).toBeVisible();
+        win = await galleys.openEdit('PDF');
+        await expect(win.remoteBox()).not.toBeChecked();
+        await win.setRemote(true);
+        await win.type(win.remoteUrlBox(), REMOTE_URL);
+        await win.save();
+        await expect(galleys.row('PDF')).toBeVisible({timeout: 30_000});
+        await expect(galleys.nameLink('PDF')).toHaveCount(0, {timeout: 30_000});
+        await expect(galleyUploadWizard(page).dialog()).toHaveCount(0);
+        await expect(galleys.rows()).toHaveCount(3);
+        expect(await galleys.menuOffers('PDF')).toEqual(['Edit', 'Delete']);
+        win = await galleys.openEdit('PDF');
+        await expect(win.remoteBox()).toBeChecked();
+        await expect(win.remoteUrlBox()).toHaveValue(REMOTE_URL);
+        await win.setRemote(false);
+        await win.save();
+        await expect(galleys.nameLink('PDF')).toBeVisible({timeout: 30_000});
+        await expect(galleyUploadWizard(page).dialog()).toHaveCount(0);
+        await expect(galleys.rows()).toHaveCount(3);
+        expect(await galleys.downloadedName('PDF')).toBe('article.pdf');
+        expect(await galleys.menuOffers('PDF')).toEqual(MENU_FULL);
+
         // "Change File": the label stays "PDF", the link downloads the new
         // file (Rule 3).
         await galleys.openChangeFile('PDF');
