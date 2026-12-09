@@ -1,0 +1,31 @@
+--- a/plugins/generic/datacite/filter/DataciteXmlFilter.php
++++ b/plugins/generic/datacite/filter/DataciteXmlFilter.php
+@@ -126,7 +126,9 @@
+             $doi = $article->getCurrentPublication()->getDoi();
+         } elseif ($pubObject instanceof Galley) {
+             $galley = $pubObject;
+-            $galleyFile = Repo::submissionFile()->get($galley->getData('submissionFileId'));
++            // A remote galley, and one saved without an upload, has no file
++            $galleyFileId = $galley->getData('submissionFileId');
++            $galleyFile = $galleyFileId ? Repo::submissionFile()->get($galleyFileId) : null;
+             $publication = Repo::publication()->get($galley->getData('publicationId'));
+             if ($cache->isCached('articles', $publication->getData('submissionId'))) {
+                 $article = $cache->get('articles', $publication->getData('submissionId'));
+@@ -683,7 +685,7 @@
+         $resourceTypeNode = null;
+         switch (true) {
+             case isset($galley):
+-                if (!$galley->getData('urlRemote')) {
++                if ($galleyFile && !$galley->getData('urlRemote')) {
+                     $genre = $plugin->getCache()->get('genres', $galleyFile->getData('genreId'));
+                     if ($genre->getCategory() == Genre::GENRE_CATEGORY_DOCUMENT && !$genre->getSupplementary() && !$genre->getDependent()) {
+                         $resourceType = 'Article';
+@@ -1018,7 +1020,7 @@
+         $descriptions = [];
+         switch (true) {
+             case isset($galley):
+-                if (!$galley->getData('urlRemote')) {
++                if ($galleyFile && !$galley->getData('urlRemote')) {
+                     $genre = $plugin->getCache()->get('genres', $galleyFile->getData('genreId'));
+                     if ($genre->getSupplementary()) {
+                         $suppFileDesc = $this->getPrimaryTranslation($galleyFile->getData('description'), $objectLocalePrecedence);
