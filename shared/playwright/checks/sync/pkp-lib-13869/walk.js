@@ -1,5 +1,5 @@
 // PR review walk — pkp/pkp-lib#13869 (issue pkp/pkp-lib#13526, "[Author Response] Event logs"),
-// draft by taslangraham, head ed42b0b68b. The six author-response events are written and read back
+// draft by taslangraham, head ed42b0b68b (round 2: 31402fa6a3, run `head2`). The six author-response events are written and read back
 // as the editors' "History" (Activity Log) shows them, with the "View changes" window of the
 // submitted and modified lines.
 //
