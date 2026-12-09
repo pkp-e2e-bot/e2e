@@ -137,7 +137,7 @@ control*. <sup>o</sup>
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
 | Breadcrumb | — | "Home / Archives / {issue name}"; "Home" and "Archives" are links |
-| Heading | — | The issue's name (Rule 2); the browser tab reads it followed by " \| " and the journal's name |
+| Heading | — | The issue's name (Rule 2). The browser tab reads the name followed by " \| " and the journal's name, but leaves out any part of the name written in angle brackets: an issue named `Vol. 1 No. 1 (2025): Tides & <Reefs>` is headed so, and its tab reads `Vol. 1 No. 1 (2025): Tides & \| {journal name}` ⚠ [A27](#a27). A lone "<" stays in the tab (`Ebb < Flow`) <sup>f-a27</sup> |
 | "Preview" | — | A warning notice, on an unpublished issue only (Rule 22) |
 | Cover image | — | When the issue has one (a cover saved for the journal's primary language shows in every interface language); a screen reader reads its alternate text, or "View {issue name}" when none was typed |
 | Description | — | When the issue has one |
@@ -177,7 +177,10 @@ page reads "View {issue name}" ⚠ [A7](#a7). <sup>v</sup>
    "Title" with no title in the interface language shows the title of
    another language. The archive shows a set title on its own line,
    with the rest of the name under it (Fields, the archive's issue
-   summary). <sup>h</sup>
+   summary). An "&", "<" or ">" in the name reads as typed in the
+   lists, on the issue's page, in the archive and in the email, but not
+   in the window's title (Rule 5) [A28](#a28) nor in the issue page's
+   browser tab (Fields, the issue's page) [A27](#a27). <sup>h</sup>
 3. **Creating an issue.** "Create Issue" opens the "Create Issue"
    window, the form of [Fields](#issue-data) with no tabs. A saved issue
    closes the window and appears in "Future Issues", unpublished and
@@ -203,7 +206,9 @@ page reads "View {issue name}" ⚠ [A7](#a7). <sup>v</sup>
    "Date Published" emptied on a published issue, are also shown under
    their box. <sup>i</sup> <sup>td4</sup>
 5. **The "Issue Management" window.** A row's "Edit", or its name, opens
-   a window titled "Issue Management: {issue name}" with the tabs "Table
+   a window titled "Issue Management: {issue name}" (an "&", "<" or ">"
+   of the name reads `&amp;`, `&lt;` or `&gt;` there ⚠ [A28](#a28))
+   with the tabs "Table
    of Contents", "Issue Data" and "Issue Galleys"; "Identifiers" follows
    while publisher IDs are on for issues or the URN plugin is on
    ([Identifiers](U44-identifiers.md), its Rule 15), and "Access" while
@@ -1204,6 +1209,13 @@ Left out of the scenarios above, by reason:
   - the guard for A26, once fixed (Side effects, the issue email): on a
     journal that gives issues DOIs, an issue's first "Publish Issue"
     sends the "Just published" email with the issue's "DOI:" line [incidental 2026-12-04]
+  - the guard for A27, once fixed (Fields, the issue's page, row
+    "Heading"): an issue named `Vol. 1 No. 1 (2025): Tides & <Reefs>`,
+    its page's browser tab reading the whole name before the journal's
+    name, signed out [incidental 2026-12-09]
+  - the guard for A28, once fixed (Rule 5): the same issue opened from
+    its name on "Issues", the window titled "Issue Management:" and the
+    name as the list reads it [incidental 2026-12-09]
 - **Nothing new to test**:
   - a cover saved for the journal's primary language, shown on the
     issue's page in another interface language while "Issue Data"
@@ -1260,6 +1272,10 @@ Left out of the scenarios above, by reason:
     email)
   - A26 (the "Just published" email without the issue's "DOI:" line
     when "Publish Issue" made the DOI; Side effects, the issue email)
+  - A27 (an issue page's browser tab without the part of the name in
+    angle brackets; Fields, the issue's page)
+  - A28 (the "Issue Management" window's title showing an "&", "<" or
+    ">" of the name as its code; Rule 5)
 - **No seed**:
   - "Delayed Open Access" set to a number of months, and the "Access
     status" and "Open access date" "Publish Issue" then sets (Settings
@@ -1291,7 +1307,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-09-25; A17, A18 2026-09-28;
-A19, A20 2026-10-05; A21, A22 2026-10-08; A24, A25 2026-12-02; A26 2026-12-04), unreviewed unless an entry notes otherwise; the team
+A19, A20 2026-10-05; A21, A22 2026-10-08; A24, A25 2026-12-02; A26 2026-12-04; A27, A28 2026-12-09), unreviewed unless an entry notes otherwise; the team
 settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
@@ -1315,6 +1331,8 @@ settles them on spec review.
 | [A24](#a24) | A reader pressing an issue's DOI or URN link that holds "&" or "'" reaches another address | 🐞 | low | issues (claude), 2026-12-02 — re-verified |
 | [A25](#a25) | The journal home page's "Current Issue" and the "Just published" email leave out the issue's "URN:" line | 🐞 | low | issues (claude), 2026-12-02 — re-verified |
 | [A26](#a26) | The "Just published" email leaves out the issue's "DOI:" line when "Publish Issue" itself gave the issue its DOI | 🐞 | minor | — |
+| [A27](#a27) | The browser tab of an issue's page leaves out any part of the issue's name written in angle brackets | 🐞 | minor | — |
+| [A28](#a28) | The "Issue Management" window's title shows an "&", "<" or ">" of the issue's name as `&amp;`, `&lt;` or `&gt;` | 🐞 | minor | — |
 | [A3](#a3) | "Delete" takes an issue's published articles offline behind a generic confirmation | ❓ | user-visible | — |
 | [A7](#a7) | On "Archives", a cover with no alternate text is a link with no name | ❓ | minor | — |
 | [A15](#a15) | On a journal that does not publish online, "Publish Issue" still offers its email, ticked, and sends nothing | ❓ | user-visible | — |
@@ -1649,6 +1667,29 @@ Issue" show the DOI as soon as the issue is published. Readers who
 want the DOI have to open the issue.
 Basis: probe, 2026-12-04. <sup>f-a26</sup>
 
+<a id="a27"></a>
+**A27 — The browser tab of an issue's page leaves out any part of the issue's name written in angle brackets** · 🐞 · minor.
+A reader opening an issue's page expects the browser tab to name the
+issue as the page's heading does. When the name holds a part written in
+angle brackets, the tab leaves that part out: an issue named
+`Vol. 1 No. 1 (2025): Tides & <Reefs>` is headed so, but its tab reads
+`Vol. 1 No. 1 (2025): Tides & | {journal name}`. The same happens under
+"Current" and with the interface in French. The name is saved as typed,
+and "Issue Data" shows it whole; only the tab loses the part.
+Basis: probe, 2026-12-09. <sup>f-a27</sup>
+
+<a id="a28"></a>
+**A28 — The "Issue Management" window's title shows an "&", "<" or ">" of the issue's name as `&amp;`, `&lt;` or `&gt;`** · 🐞 · minor.
+A Journal Manager opens an issue from "Issues", by its name or by its
+row's "Edit", on "Future Issues" or "Back Issues", and expects the
+window's title to name the issue as the list beside it does. When the
+name holds an "&", "<" or ">", the title shows the character's code
+instead: an issue named `Vol. 1 No. 1 (2025): Tides & <Reefs>` opens a
+window titled `Issue Management: Vol. 1 No. 1 (2025): Tides &amp; &lt;Reefs&gt;`,
+and one named `Ebb < Flow` reads `Ebb &lt; Flow` there. A screen reader
+announces the window by the same text.
+Basis: probe, 2026-12-09. <sup>f-a28</sup>
+
 ### Retired
 
 <a id="a9"></a>
@@ -1694,7 +1735,7 @@ claim still read only in the code says so where it is made.
 **g** — Grids: `FutureIssueGridHandler` (title `editor.issues.futureIssues`, action `addIssue` `grid.action.addIssue` "Create Issue", `loadData` unpublished, `ORDERBY_UNPUBLISHED_ISSUES` = year, volume, number ASC, no order feature); `BackIssueGridHandler` (title `editor.issues.backIssues`, extra column `published` `editor.issues.published` "Published" in `getLocalizedDateFormatShort()`, `OrderGridItemsFeature`). Columns from `IssueGridHandler::initialize()`: `identification` (`issue.issue` "Issue", the cell a link to `editIssue`), `numArticles` (`editor.issues.numArticles` "Items" = `Issue::getNumArticles()`: the submissions `filterByIssueIds()` keeps, as note m, whose current publication is scheduled or published). `IssueGridRow` actions in order: `edit` (`grid.action.edit`), `previewIssue`/`viewIssue` ("Preview"/"View"), `publish`/`unpublish`, `setCurrentIssue`, `delete`. U05 note s9 (2026-09-04): the row actions sit behind the row's expander arrow. `js/controllers/grid/issues/BackIssueGridHandler.js` refreshes on the global `issuePublished` event, `FutureIssueGridHandler.js` on `issueUnpublished`. Empty grid: `grid.noItems` "No Items". Live-probed 2026-09-25: "Order" above "Back Issues" was hidden with no issue or one and shown from two; the galley tab's likewise from two galleys; the table of contents' from one article.
 
 <a id="fn-h"></a>
-**h** — `APP\issue\Issue::getIssueIdentification()`: parts in `showVolume`, `showNumber`, `showYear`, `showTitle` order, `issue.vol` "Vol." / `issue.no` "No.", year bracketed when not first, a `:` appended before the title; the title for the given locale falling back to `getLocalizedTitle()`; an empty result forces volume, number and year. `getIssueSeries()` is the same without the title (the archive's second line). Live-probed 2026-09-25 (Rule 2): every combination named as stated in the lists, on the issue's page and in the email subject; a title given only in French showed in the English lists ("Vol. 5 No. 1 (2030): Numéro spécial K1"); "Archives" put "Special Issue" on one line and "Vol. 1 No. 2 (2014)" under it.
+**h** — `APP\issue\Issue::getIssueIdentification()`: parts in `showVolume`, `showNumber`, `showYear`, `showTitle` order, `issue.vol` "Vol." / `issue.no` "No.", year bracketed when not first, a `:` appended before the title; the title for the given locale falling back to `getLocalizedTitle()`; an empty result forces volume, number and year. `getIssueSeries()` is the same without the title (the archive's second line). Live-probed 2026-09-25 (Rule 2): every combination named as stated in the lists, on the issue's page and in the email subject; a title given only in French showed in the English lists ("Vol. 5 No. 1 (2030): Numéro spécial K1"); "Archives" put "Special Issue" on one line and "Vol. 1 No. 2 (2014)" under it. Live-probed 2026-12-09 (Rule 2), OJS, two runs on scratch journals in English and French, seven issues made on screen: every combination again named as stated in the lists (after the save and a reload), on the issue's page, its breadcrumb, the archive, the article page's breadcrumb and "Issue" link, and in the email; a name holding `&` and `<…>` (`Vol. 1 No. 1 (2025): Tides & <Reefs>`) read as typed in all of them, the email's HTML part escaping it once, but not in the window's title (f-a28) nor in the tab (f-a27).
 
 <a id="fn-i"></a>
 **i** — `controllers/grid/issues/form/IssueForm.php` and `templates/controllers/grid/issues/form/issueForm.tpl`. `initData()` for a new issue ticks `showVolume`, `showNumber`, `showYear`, `showTitle`. Checks: `volume` regexp `^[0-9]+$` (optional), `FormValidatorCustom` on each `show*` requiring its value (`editor.issues.volumeRequired`, `numberRequired`, `yearRequired`, `titleRequired`), and in `readInputData()` a check on the field `issueForm` requiring one `show*` (`editor.issues.issueIdentificationRequired`). The `showTitle` error is attached to the check box, not to the "Title" box. `execute()` sets `accessStatus` `ISSUE_ACCESS_SUBSCRIPTION` under subscription or none publishing mode and `ISSUE_ACCESS_OPEN` otherwise, `published` 0. Save: `IssueGridHandler::updateIssue()` → `createTrivialNotification()` (`common.changesSaved` "Your changes have been saved.") and a data-changed event. Fields: `number` maxlength 40, `year` maxlength 4; the schema stores `volume` and `year` as integers (`smallint` columns). `editor.issues.datePublished.notPublished.description`. The incidental of 2026-09-04 (Rule 3): see f-a1. Live-probed 2026-09-25 (Fields, after the "Issue Data" table): "Cancel" with typed changes closed the window with no question; "Close" and switching to another tab raised the browser's question, whose "Cancel" kept the window (its "OK" not driven). The "Title" box for a second form language stays hidden until the first is focused.
@@ -1926,6 +1967,12 @@ Issue report: [pkp-e2e#1136](https://github.com/pkp/e2e/issues/1136) ([docs/issu
 
 <a id="fn-f-a26"></a>
 **f-a26** — Live-probed 2026-12-04 (Side effects, the issue email; A26), the drive of td20, both runs: the emails of E1 and E4 (a first publish, the DOI made by the press) held no "DOI:" line; those of E2 (the DOI given with "Assign DOIs" before the first publish), E3 and E5 (published again) held it; after E1 the issue's page and the home page's "Current Issue" showed the DOI, and the database held it. Code (ojs `d030dc544a`): `IssueGridHandler::publishIssue()` calls `Repo::issue()->createDoi($issue)`, which sets only `doiId` on the issue object, and hands that same object to the `IssuePublishedNotifyUsers` jobs; `issue_toc.tpl` prints "DOI:" from `$issue->getData('doiObject')`, unset on that object. A DOI the issue held before the press comes with the issue as loaded, `doiObject` set.
+
+<a id="fn-f-a27"></a>
+**f-a27** — `lib/pkp/templates/frontend/components/headerHead.tpl` prints the page title as `{$pageTitleTranslated|strip_tags}` before " | " and the journal's name; `frontend/pages/issue.tpl` passes `pageTitleTranslated=$issueIdentification`, while the heading and breadcrumb print the name escaped. `strip_tags` removes everything from a "<" to the next ">", so a part of the name in angle brackets goes and a "<" followed by a space stays. Live-probed 2026-12-09 (Fields, the issue's page, row "Heading"; Rule 2; A27), OJS `main` `a57f39a5c9`, two runs on scratch journals in English and French, read signed out: the heading and the breadcrumb read `Vol. 1 No. 1 (2025): Tides & <Reefs>`, the tab (and the `<title>` the server sent) `Vol. 1 No. 1 (2025): Tides & | {journal}`, the same under `/fr_CA/` (`… Tides & | {journal's French name}`) and on `issue/current`; `Ebb < Flow` kept whole in the tab; five names without a "<" read in the tab as in the heading, in both languages; the title box saved and read back on "Issue Data" as typed. `stable-3_5_0` (`de74352074`) carries the same template, not driven.
+
+<a id="fn-f-a28"></a>
+**f-a28** — `controllers/grid/issues/IssueGridCellProvider.php` (the name's link) and `IssueGridRow.php` (the row's "Edit") pass `htmlspecialchars($issue->getIssueIdentification())` into `editor.issues.editIssue` ("Issue Management: {$issueIdentification}") as the `AjaxModal`'s title, and the window escapes its title again when it draws it, so the name is escaped twice. The `htmlspecialchars()` came with pkp/pkp-lib#9283 (ojs `c3c9799acd`, 2023-09-07, "Correctly escape special characters in issue title", in 3.5.0-0 onward); the window escaping its title as well came later, which commit not traced. The list's link, escaped once, reads as typed. Live-probed 2026-12-09 (Rule 5; Rule 2; A28), OJS `main` `a57f39a5c9`, two runs, as the scratch journal's Journal Manager: from the name on "Future Issues" the window's heading and its accessible label (the dialog's `aria-labelledby` text) read `Issue Management: Vol. 1 No. 1 (2025): Tides &amp; &lt;Reefs&gt;` and `… Ebb &lt; Flow`, the list's link `Tides & <Reefs>` and `Ebb < Flow`; the same from "Back Issues" › the row's arrow › "Edit" after publishing; names without those characters read in the title as in the list. `stable-3_5_0` (`de74352074`) carries the same two calls, not driven.
 
 ## Reference — entry points & surfaces
 

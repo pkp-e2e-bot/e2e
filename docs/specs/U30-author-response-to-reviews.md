@@ -55,7 +55,7 @@ stage spec's row "Open the review stage". <sup>a</sup>
 | Action | Who may, and when |
 |--------|--------------------|
 | **See the "Author Response" table** (editorial view of the review stage) | • Editorial roles; Funding Coordinator when assigned: on every round, always (Rule 1) <sup>c</sup> |
-| **Request a response** ("Request Response" → the "Request Author Response" page) | • Editorial roles: while the round is ready (Rule 3) and holds no response<br>• Funding Coordinator: the button is offered like everyone else's, but pressing it shows the access-denied page instead of the request page ⚠ [A3](#a3) <sup>e</sup> |
+| **Request a response** ("Request Response" → the "Request Author Response" page) | • Editorial roles: while the round is ready (Rule 3) and holds no response; while an assigned author's account is disabled, pressing it shows a blank page instead (Rule 4b) [A15](#a15)<br>• Funding Coordinator: the button is offered like everyone else's, but pressing it shows the access-denied page instead of the request page ⚠ [A3](#a3) <sup>e</sup> |
 | **See the "Author Response" card** (author view) | • Assigned author: while the round is in one of the three states of Rule 6 <sup>h</sup> |
 | **Submit a response** | • Assigned author: once per round, while the card offers "Submit Response" (Rules 6, 8); any assigned author may, naming the contributors it speaks for <sup>j</sup> |
 | **Read a submitted response** | • Assigned author, the submitter or another: "View Submitted Response" on the card (Rule 9)<br>• Editorial roles; Funding Coordinator: row action "View" on the row of the author who submitted it (Rule 10) <sup>k</sup> |
@@ -87,9 +87,10 @@ form.
    each round shows a table headed "Author Response", described "Invite the
    author to respond to reviewer feedback before moving forward", after the
    Reviewers panel and before the discussions. It has one row per assigned
-   author, columns "Author" and "Response Status", and the header button
-   "Request Response"; once a response exists, a third column without a
-   visible heading holds the row actions of Rule 10. In the author view
+   author whose account is enabled (Rule 4b), columns "Author" and
+   "Response Status", and the header button "Request Response"; once a
+   response exists, a third column without a visible heading holds the
+   row actions of Rule 10. In the author view
    the same stage shows a card headed "Author Response" below the
    "Revisions Uploaded" panel and above the discussions, only in the
    states of Rule 6; in any other state the author sees no card. <sup>c</sup>
@@ -131,8 +132,10 @@ form.
    email the author to request a response to the completed reviews. Use
    the template below or customize your message as needed" and the
    breadcrumb Dashboard › "{family name}, {submission title}" › Request
-   Author Response. Under the heading "Modify email shared with the user"
-   (shown in capitals) sit "Templates to get you started!" with its "Find
+   Author Response, {family name} being the first contributor's; with
+   more than one contributor the middle item reads "{family name} et al.,
+   {submission title}". Under the heading "Modify email shared with the
+   user" (shown in capitals) sit "Templates to get you started!" with its "Find
    Template" box, the language switch ("Switch to French" on the seeded
    journal) and the email editor of Fields, prefilled from the "Request
    Author Review Response" template. "Cancel" returns to the workflow
@@ -156,11 +159,40 @@ form.
      in: "Unable to complete the intended action on resource.";
    - a round already asked whose request still stands (no response yet,
      no "Delete" since; Rule 11): the same "Unable to complete the
-     intended action on resource.", and no email goes out.
+     intended action on resource.", and no email goes out;
+   - the only assigned author's account disabled while the page stood
+     open (Rule 4c): "An email must have a "To", "Cc", or "Bcc" header.",
+     because the app failed on the send. No email goes to anyone, and the
+     round is not marked as asked, so the author sees no card (Rule 6)
+     ⚠ [A16](#a16).
 
    The first two are met only through a typed address (Rule 14), because
    the button is greyed in both states; the third through the button,
-   which stays enabled after a send (Rule 3). <sup>f</sup>
+   which stays enabled after a send (Rule 3). <sup>f</sup> <sup>u</sup>
+
+<a id="disabled-author"></a>
+4b. **An assigned author's account disabled.** While an assigned
+   author's account is disabled (Settings › Users & Roles › "Disable
+   User"), the "Author Response" table has no row for that
+   author, as the Participants panel has none
+   ([→ disabled participants](U35-stage-participants.md#disabled)); with
+   the only assigned author disabled, the table reads "No Items".
+   "Request Response" still follows Rule 3, but pressing it, or typing
+   the page's address (Rule 14), shows a blank white page with no title
+   and no text in place of the request page: the app failed. This holds
+   for every editorial role, whether the disabled author is one of
+   several or the only one ⚠ [A15](#a15). Enabling the account again
+   brings back the row and the request page. <sup>u</sup>
+
+<a id="disabled-while-open"></a>
+4c. **An author disabled while the page is open.** An assigned author
+   whose account is disabled after the request page opened stays in its
+   "To" and in its greeting. "Submit Request" sends the email,
+   greeting unchanged, to the assigned authors whose accounts are still
+   enabled; the disabled author receives nothing, and the copy to the other
+   contributors (Side effects) says it was sent to the enabled authors
+   alone. With no enabled assigned author left, the send fails
+   (Rule 4a). <sup>u</sup>
 
 <a id="email"></a>
 5. **What the email says.** Subject "Request For Author Response To
@@ -303,9 +335,10 @@ form.
 
 <a id="recipients"></a>
 13. **Who is asked, who is named.** The request goes to every assigned
-    author of the review stage as one email: "To" lists them, one chip
-    each, and cannot be edited, and the greeting names them all, in no
-    fixed order. With "Notify All Authors" at its default
+    author of the review stage whose account is enabled (a disabled one:
+    Rules 4b and 4c) as one email: "To" lists them, one chip each, and
+    cannot be edited, and the greeting names them all, in no fixed
+    order. With "Notify All Authors" at its default
     (Settings › Workflow › Emails, under "Editorial Decisions": "Send an
     email notification to all authors of the submission."), every other
     contributor who has an email address also receives a copy (Side
@@ -320,8 +353,9 @@ form.
     the number after "workflow_3_" in the address bar with that round
     chosen in the workflow menu). The Journal Manager, Editor, Site
     Administrator and a Section or Guest Editor assigned to the submission
-    get the page for any of its rounds; with a round id no submission has,
-    or another submission's, the access-denied page reads "Invalid review
+    get the page for any of its rounds (a blank page while an assigned
+    author's account is disabled, Rule 4b); with a round id no
+    submission has, or another submission's, the access-denied page reads "Invalid review
     round.". Every other role gets the access-denied page "The current
     role does not have access to this operation." and not the review
     stage: an unassigned Section or Guest Editor; Author, Reviewer, Reader
@@ -366,10 +400,10 @@ form.
 ## Side effects
 
 - **The request email** "Request For Author Response To Reviewer Feedback"
-  (Rule 5) goes to the assigned authors from the editor who pressed "Submit
-  Request", with the CC, BCC and attachments typed on the page. It is
-  recorded as an email the editor sent the author: the author's
-  "Notifications" list on the review stage gains one row per send, and
+  (Rule 5) goes to the assigned authors whose accounts are enabled
+  (Rule 13) from the editor who pressed "Submit Request", with the CC,
+  BCC and attachments typed on the page. It is recorded as an email the
+  editor sent the author: the author's "Notifications" list on the review stage gains one row per send, and
   each row opens the "Notifications" window with the email as sent, its
   button working
   ([→ the "Notifications" list](U26-review-stage-and-rounds.md#author-emails)).
@@ -456,7 +490,8 @@ form.
   the "Submit Author Response" button (Rule 6).
 - **Workflow screen & stage access** owns the stage-set gate behind the
   Actors table and the deep link the email uses (Rule 7).
-- **Stage participants** owns who is an assigned author (Rule 13).
+- **Stage participants** owns who is an assigned author (Rule 13) and
+  what a disabled account does to the Participants panel (Rule 4b).
 - **Contributors & affiliations** owns the Contributors list the "Authors"
   boxes are drawn from.
 - **Emails management** owns the "Request Author Review Response" and
@@ -853,6 +888,14 @@ Left out of the scenarios above, by reason:
     into "Author Response" is kept with the response, so after "Submit
     Response" it shows in "View Submitted Response" and in the editor's
     "View"; waits for the fix [incidental 2026-12-07]
+  - the guard for A15 (Rule 4b): with an assigned co-author's account
+    disabled, "Request Response" opens the "Request Author Response"
+    page; waits for the fix [incidental 2026-12-09]
+- **Rarely met**:
+  - an assigned co-author whose account is disabled while the request
+    page stands open, the request then going to the enabled authors
+    alone (Rules 4c, 13): a manager rarely disables an author in the
+    minute an editor spends on the request page
 - **Nothing new to test**:
   - Site Administrator (the Journal Manager's offer, scenarios 1 and 3)
   - Guest Editor (the Section Editor's gate, scenario 6)
@@ -867,6 +910,8 @@ Left out of the scenarios above, by reason:
   - A7 (revisions uploaded before responding)
   - A8 (a cancelled request beside a completed review)
   - A14 (a picture pasted into the response box)
+  - A15 (an assigned author's account disabled: the table without their row, the blank page in place of the request page)
+  - A16 (the only assigned author's account disabled while the request page stands open)
 - **No seed**:
   - "Notify All Authors" at its default, the copy to other contributors (needs a contributor with an email and no account)
   - "Notify All Authors" off (no scenario key)
@@ -887,6 +932,8 @@ an entry notes otherwise; the team settles them on spec review.
 | [A3](#a3) | A Funding coordinator is offered "Request Response" and "Delete" on "Author Response", then refused | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A7](#a7) | Author who uploads revisions first can no longer respond to the reviewers, as the decision email asks | 🐞 | medium | issues (claude), 2026-11-12 — re-verified |
 | [A14](#a14) | A picture pasted into the author's response shows at first, then broken wherever the response is read | 🐞 | user-visible · crash: script | — |
+| [A15](#a15) | With an assigned author's account disabled, "Request Response" shows a blank page instead of the request page | 🐞 | user-visible · crash: server | — |
+| [A16](#a16) | A request sent after the only assigned author's account was disabled ends in a mail error dialog | 🐞 | minor · crash: server | — |
 | [OMP1](#omp1) | Press author's "Submit Author Response" email button opens a review round with nothing to respond in | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A2](#a2) | Nobody is told when the author's response arrives | ❓ | user-visible | — |
 | [A6](#a6) | Under a minimum, the request email says every review is in while one is still due | ❓ | minor | — |
@@ -1012,6 +1059,31 @@ told where to upload pictures, and does not tell it: a defect, not a
 choice.
 Since: 2026-01-23 (pkp/pkp-lib#12048) · Basis: probe, 2026-12-07. <sup>f-a14</sup>
 
+<a id="a15"></a>
+**A15 — With an assigned author's account disabled, "Request Response" shows a blank page instead of the request page** · 🐞 · user-visible · crash: server.
+A manager disables the account of one of a submission's assigned
+authors (Settings › Users & Roles › "Disable User"). On the review
+round, "Request Response" stays enabled, but pressing it shows a blank
+white page with no title and no text instead of "Request Author
+Response": the app failed. The page's typed address does the same, on a
+press too. It happens for every editorial role, whether the disabled
+author is one of several or the only one. The editor expects the request
+page addressed to the authors who can still receive it, and cannot send
+the request to any author until the account is enabled again.
+Basis: probe, 2026-12-09. <sup>f-a15</sup>
+
+<a id="a16"></a>
+**A16 — A request sent after the only assigned author's account was disabled ends in a mail error dialog** · 🐞 · minor · crash: server.
+An editor has the "Request Author Response" page open when a manager
+disables the account of the round's only assigned author. "Submit
+Request" then fails: the app breaks on the send and shows the dialog
+"Error" / "An email must have a "To", "Cc", or "Bcc" header." over the
+page; no email goes to anyone, and the round is not marked as asked. The editor expects either the
+request to go out or a refusal that says no author can receive it; the
+mail error names neither the author nor the cause. Rarely met: it needs
+the account disabled during the minutes the page stands open.
+Basis: probe, 2026-12-09. <sup>f-a16</sup>
+
 ### OMP
 
 <a id="omp1"></a>
@@ -1077,7 +1149,7 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **e** — `AuthorResponseRequestManagerStore::canRequestReviewRoundAuthorResponse`: `!reviewHasResponse && (passesMinimumReviewsCheck || areAllReviewAssignmentsCompleted)`; `areAllReviewAssignmentsCompleted` = the round's `getActiveReviewAssignments()` (statuses not declined/cancelled) is non-empty and every status is in `CompletedReviewAssignmentStatuses` (`RECEIVED`, `COMPLETE`, `THANKED`, `VIEWED`, `useSubmission.js`); `passesMinimumReviewsCheck` = `checkMinimumConsideredReviews()` with `contextMinReviewsPerSubmission` > 0 and at least that many `ConfirmedReviewAssignmentStatuses` (`COMPLETE` only). `AuthorResponseRequestManagerActionButton.vue` binds `:is-disabled="!store.canRequestReviewRoundAuthorResponse"`; nothing reads `isAuthorResponseRequested` on the editorial side (finding A1). Server twin `PKPReviewController::requestAuthorResponse()`: assignments filtered `filterByIsAccepted(true)`, "completed" = `getDateCompleted() !== null`, minimum = `$context->getNumReviewsPerSubmission()` counting completed (not confirmed) reviews — a looser gate than the screen's, reachable only by a typed page (Rule 4a's refusal text `api.reviewRound.422.reviewAssignments`); an existing response, or (since pkp/pkp-lib#13905) a set `isAuthorResponseRequested`, answers 409 `api.409.resourceActionConflict`, checked in `RequestAuthorResponse::passedValidation()` before the readiness check; the page's `useFetch` hands a 409 to `openDialogNetworkError()`, the dialog "Error" with the response's `error` text (Rule 4a). Live-probed 2026-09-06 (Rule 3; Coverage states rows 1–4): a round with no reviewer and a round with one accepted request both read "Awaiting reviews" with the button `disabled`; a completed review beside a declined request is ready (the cancelled twin was not driven, note f-a8); on a scratch journal with `numReviewsPerSubmission: 1` a "Review Submitted" row is not enough and "Complete" (Read Review › "Mark as Complete" › the dialog "Mark this review as complete?") is.
 
 <a id="fn-f"></a>
-**f** — Page: `useReviewRoundAuthorResponseConfig::getTopItems()` → `AuthorResponseRequestManagerStore::navigateToRequestAuthorReviewResponsePage()` → `redirectToPage('reviewResponse/requestAuthorResponse', {stageId, reviewRoundId, submissionId, ret: 'dashboard/editorial?…workflowSubmissionId=…'})`. `ReviewResponseHandler::requestAuthorResponse()` renders `lib/pkp/templates/reviewResponse/requestAuthorResponse.tpl` (`<request-review-round-author-response>`, registered in `lib/pkp/js/load.js`) with `RequestReviewResponsePage::getConfig()`: `recipients` = users with an author stage assignment on `stageId`, `canChangeRecipients: false`, `initialTemplateKey: REQUEST_REVIEW_ROUND_AUTHOR_RESPONSE`, `emailTemplates` = that template plus its alternates, `attachers` = `Upload`, `FileStage` (submission files), `ReviewFiles` (this round's assignments), `Library`; breadcrumb `navigation.dashboard`, the truncated title, `editor.submission.reviewRound.requestAuthorResponse` "Request Author Response". `RequestReviewRoundAuthorResponse.vue`: `RequestResponseHeader` (`…requestAuthorResponse`, `…aboutToRequestAuthorReviewResponse`), heading `emails.modifyEmailSharedWithUser` in `class="uppercase"`, the `Composer` with `email.to` "To", `common.addCCBCC`, `email.subject`, `stageParticipants.notify.message` "Message", `common.attachFiles`; buttons `common.cancel` (warnable; `window.location.href = getReturnUrl()`: `ret`, else the page's `submissionUrl`, note f-a4) and `editor.submission.reviewRound.authorReviewResponse.submitRequest` "Submit Request" → `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` with `{bcc, cc, locale, recipients: [], subject, body, attachments}`; on success `openDialog` `…authorReviewResponseRequestSent` / `…RequestSent.description` (`{$submissionTitle}`), `modalStyle: 'success'`, one `<a>` action, `submission.list.viewSubmissionSummary` "View Submission Summary" when `ret` is present, else `submission.list.viewSubmission` "View Submission", with `href: getReturnUrl()`, and `close: () => window.location = getReturnUrl()`. `RequestAuthorResponse` form request: `subject`, `body`, `locale` required strings; `cc`, `bcc`, `attachments` nullable arrays; attachments validated per kind. Live-probed 2026-09-06 (Rules 4, 4a; Fields rows 1–5): the page as described, browser title "Journal of Public Knowledge", breadcrumb "Dashboard / Author, {title} / Request Author Response"; an emptied subject or message posts and gets 422, shown as `openDialogNetworkError`'s generic "Error" dialog; the not-ready and holds-a-response refusals are the 422 and 409 dialogs quoted in Rule 4a, and a response on the round answers 409 before the not-ready 422, with or without `ret` (2026-09-06); the sent dialog's "View Submission Summary" is an `<a>` to `ret`, and Escape lands on `ret` too. Not driven: a send with CC, BCC or an attachment filled. Seen once, automation-caveated: "Submit Request" is enabled while "Message" still reads "Loading", and a press then gets the "Error" dialog (a 422 with no email).
+**f** — Page: `useReviewRoundAuthorResponseConfig::getTopItems()` → `AuthorResponseRequestManagerStore::navigateToRequestAuthorReviewResponsePage()` → `redirectToPage('reviewResponse/requestAuthorResponse', {stageId, reviewRoundId, submissionId, ret: 'dashboard/editorial?…workflowSubmissionId=…'})`. `ReviewResponseHandler::requestAuthorResponse()` renders `lib/pkp/templates/reviewResponse/requestAuthorResponse.tpl` (`<request-review-round-author-response>`, registered in `lib/pkp/js/load.js`) with `RequestReviewResponsePage::getConfig()`: `recipients` = users with an author stage assignment on `stageId`, `canChangeRecipients: false`, `initialTemplateKey: REQUEST_REVIEW_ROUND_AUTHOR_RESPONSE`, `emailTemplates` = that template plus its alternates, `attachers` = `Upload`, `FileStage` (submission files), `ReviewFiles` (this round's assignments), `Library`; breadcrumb `navigation.dashboard`, the truncated title, `editor.submission.reviewRound.requestAuthorResponse` "Request Author Response". `RequestReviewRoundAuthorResponse.vue`: `RequestResponseHeader` (`…requestAuthorResponse`, `…aboutToRequestAuthorReviewResponse`), heading `emails.modifyEmailSharedWithUser` in `class="uppercase"`, the `Composer` with `email.to` "To", `common.addCCBCC`, `email.subject`, `stageParticipants.notify.message` "Message", `common.attachFiles`; buttons `common.cancel` (warnable; `window.location.href = getReturnUrl()`: `ret`, else the page's `submissionUrl`, note f-a4) and `editor.submission.reviewRound.authorReviewResponse.submitRequest` "Submit Request" → `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` with `{bcc, cc, locale, recipients: [], subject, body, attachments}`; on success `openDialog` `…authorReviewResponseRequestSent` / `…RequestSent.description` (`{$submissionTitle}`), `modalStyle: 'success'`, one `<a>` action, `submission.list.viewSubmissionSummary` "View Submission Summary" when `ret` is present, else `submission.list.viewSubmission` "View Submission", with `href: getReturnUrl()`, and `close: () => window.location = getReturnUrl()`. `RequestAuthorResponse` form request: `subject`, `body`, `locale` required strings; `cc`, `bcc`, `attachments` nullable arrays; attachments validated per kind. Live-probed 2026-09-06 (Rules 4, 4a; Fields rows 1–5): the page as described, browser title "Journal of Public Knowledge", breadcrumb "Dashboard / Author, {title} / Request Author Response"; an emptied subject or message posts and gets 422, shown as `openDialogNetworkError`'s generic "Error" dialog; the not-ready and holds-a-response refusals are the 422 and 409 dialogs quoted in Rule 4a, and a response on the round answers 409 before the not-ready 422, with or without `ret` (2026-09-06); the sent dialog's "View Submission Summary" is an `<a>` to `ret`, and Escape lands on `ret` too. Breadcrumb: the middle item is `PKPPublication::getTruncatedTitle()`, `getShortAuthorString()` (the first contributor's family name, with "et al." when there are more) and the title, cut at 50 characters; live-probed 2026-12-09 on OJS and OMP `main`: "Baptiste, U30 I1 S2 …" with one contributor, "Asante et al., U30 I1 S1 …" and "Eriksen et al., U30 I1 S4 …" with two, an assigned co-author not on the Contributors list not counting. Not driven: a send with CC, BCC or an attachment filled. Seen once, automation-caveated: "Submit Request" is enabled while "Message" still reads "Loading", and a press then gets the "Error" dialog (a 422 with no email).
 
 <a id="fn-g"></a>
 **g** — `PKP\mail\mailables\RequestReviewRoundAuthorResponse` (`REQUEST_REVIEW_ROUND_AUTHOR_RESPONSE`, `GROUP_REVIEW`, from `ROLE_ID_SUB_EDITOR` to `ROLE_ID_AUTHOR`, `Configurable`, `supportsTemplates`): built by `AuthorResponseManager::getMailable()` with `getCompletedReviewAssignments()` (`filterByCompleted(true)` on the round). Template `emails.reviewRound.requestAuthorResponse.subject` / `.body` (`lib/pkp/locale/en/emails.po`): greeting `{$recipientName}`, the "Submit Author Response" anchor on `{$reviewRoundAuthorResponseUrl}`, `<hr>`, "The following comments were received from reviewers." and `{$allReviewerComments}`. `PKP\mail\traits\ReviewerComments::setupReviewerCommentsVariable()`: per assignment `<strong>` = reviewer full name when `getReviewMethod() == SUBMISSION_REVIEW_METHOD_OPEN`, else `submission.comments.importPeerReviews.reviewerLetter` "Reviewer {$reviewerLetter}:" (A, B…), then `submission.recommendation` "Recommendation: {$recommendation}", the `SubmissionComment` rows with `getViewable()` (the "For author and editor" text), then `getReviewFormComments()` for elements with `getIncluded()`. Live-probed 2026-09-06 (Rule 5; Coverage settings rows 5–6): the block is `<p><strong>Reviewer 1:</strong><br>Recommendation: Revisions Required</p><p>{comment}</p>` (a digit, on the page, in the email and in the author's "Notifications" window; a round with two anonymous reviews showed "Reviewer 1:" and "Reviewer 2:", once with each review first, 2026-09-06); an open review on a scratch journal (`defaultReviewMode: 'open'`) is headed `<strong>Rowan Openreviewer</strong>` with no colon; a review form (`reviewForms: [{elements: [{included: true}, {included: false}]}]`) gives `<p>Is the method sound?</p><p>Sound.</p>` on the page, while in the sent email the question sits outside any `<p>` with the answer as the paragraph under it, and omits the not-included question; no attachments; on OMP the same block reads "Recommendation:" with nothing after it.
@@ -1101,7 +1173,7 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **m** — One `AuthorResponse` per round (`AddResponse::passedValidation()` 409 on an existing one; `Schema::getPropertyReviewRounds()` maps `first()` per round). The editorial config pushes `AuthorResponseRequestManager` for whichever round is selected (note c), and `canRequestReviewRoundAuthorResponse` reads that round's assignments, so a past round's button follows Rule 3. Live-probed 2026-09-06 (Rule 12; Coverage states row 15): two rounds seeded as `decisions: ['sendExternalReview']` with two `reviewRounds[]` entries (round 1 completed, round 2 accepted): round 1 ready and requested, its response readable under "View" after "Review Round 1" is chosen in the workflow menu, round 2 "Awaiting reviews" with no card for the author; the author's round 1 status box reads "The submission has been advanced to the next round of review."; an accepted submission's Copyediting and Production stages show nothing of the response.
 
 <a id="fn-n"></a>
-**n** — Recipients: `RequestReviewResponsePage::getAssignedAuthors()` and `AuthorResponseManager::getAssignedAuthorIds()` both read `StageAssignment` rows with `ROLE_ID_AUTHOR` on the review stage. `AuthorResponseManager` uses `PKP\decision\types\traits\NotifyAuthors::sendAuthorEmail()`: `Mail::send()` to those users, then, when `$context->getData('notifyAllAuthors')` (`PKPEmailSetupForm`, label `manager.setup.notifyAllAuthors` "Notify All Authors", options `…allAuthors` / `…assignedAuthors`, schema default true), a `DecisionNotifyOtherAuthors` mailable per publication author with an email not among the assigned authors' addresses, body = that template with `{$messageToSubmittingAuthor}` = the editor's body. "Authors" options: `publication.value.authors` from `GET submissions/{id}/publications/{publicationId}` (the round's `publicationId` or the current one). Live-probed 2026-09-06 (Rule 13; Side effects bullet 2; Coverage settings rows 3–4): with `author.bea` assigned, one message with both in the To header and a greeting naming both, in either order across runs; on a scratch journal a contributor added through Publication › Contributors › "Add Contributor" (no account) receives the copy with the request's own subject and the two wrapper sentences quoted in Side effects; the setting lives under "Editorial Decisions" on the Emails tab with the question "Who should receive a notification email when an editorial decision is recorded?", and with the second radio saved the contributor's mailbox stays unchanged on a second send.
+**n** — Recipients: `RequestReviewResponsePage::getAssignedAuthors()` and `AuthorResponseManager::getAssignedAuthorIds()` both read `StageAssignment` rows with `ROLE_ID_AUTHOR` on the review stage. `AuthorResponseManager` uses `PKP\decision\types\traits\NotifyAuthors::sendAuthorEmail()`: `Mail::send()` to those users, then, when `$context->getData('notifyAllAuthors')` (`PKPEmailSetupForm`, label `manager.setup.notifyAllAuthors` "Notify All Authors", options `…allAuthors` / `…assignedAuthors`, schema default true), a `DecisionNotifyOtherAuthors` mailable per publication author with an email not among the assigned authors' addresses, body = that template with `{$messageToSubmittingAuthor}` = the editor's body. "Authors" options: `publication.value.authors` from `GET submissions/{id}/publications/{publicationId}` (the round's `publicationId` or the current one). Live-probed 2026-09-06 (Rule 13; Side effects bullet 2; Coverage settings rows 3–4): with `author.bea` assigned, one message with both in the To header and a greeting naming both, in either order across runs; on a scratch journal a contributor added through Publication › Contributors › "Add Contributor" (no account) receives the copy with the request's own subject and the two wrapper sentences quoted in Side effects; the setting lives under "Editorial Decisions" on the Emails tab with the question "Who should receive a notification email when an editorial decision is recorded?", and with the second radio saved the contributor's mailbox stays unchanged on a second send. `NotifyAuthors::sendAuthorEmail()` looks the assigned authors up with `Repo::user()->get()` and drops the nulls, so an author whose account is disabled receives nothing (note u). Re-probed 2026-12-09 on a scratch OJS journal (Rule 13; Side effects bullets 1–2): one message with both assigned authors in its To header, the greeting naming them in either order, the copy to a contributor without an account at the default and none at the second radio.
 
 <a id="fn-o"></a>
 **o** — Address `{journal}/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={round}&submissionId={id}[&ret=…]` (`lib/pkp/pages/reviewResponse/index.php`). Roles per note a; a role outside the assignment gets the handler's standard access denial; `ReviewRoundRequiredPolicy` returns 404 for an unknown round, and `requestAuthorResponse()` throws `NotFoundHttpException` when the round's submission is not in the current context. `ret` handling per notes f and f-a4. Live-probed 2026-09-06 (Rule 14; Actors row 8): `author.alex`, `reader.rosa`, `reviewer.julia` and `assistant.rita` land on `user/authorizationDenied?message=user.authorization.roleBasedAccessDenied`, and so do an unassigned scratch `sectionEditor` (OJS, OMP) and `guestEditor` (OJS); `reviewRoundId=99999`, or another submission's round id, on `…?message=user.authorization.invalidReviewRound` ("Invalid review round."); `manager.maya` without `ret` gets the page, and each "Submit Request" there sent a real email; the same on OMP (`editor.diana`).
@@ -1117,6 +1189,9 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 
 <a id="fn-t"></a>
 **t** — pkp/pkp-lib#13620 (for pkp/pkp-lib#13593), merged 2026-11-17 as lib/pkp `2f2c07fea7`, with pkp/ojs#5985 `0b12d7646e`, OMP `5b348c3f3` and OPS `79f7713367` (each adding `I13593_AddDateConfirmedAndDateRevertedToReviewRoundAuthorResponses` to `upgrade.xml`). Routes in `PKPReviewController::getGroupRoutes()`: `GET {submissionId}/{reviewRoundId}/authorResponse/{responseId}` (`getAuthorResponse()`; role gate manager, site admin, sub editor, author, then `ReviewRound::canUserAccessAuthorResponses($user, [ROLE_ID_SUB_EDITOR, ROLE_ID_AUTHOR], $context)`: the manager role in the context or site admin, or a `StageAssignment` with one of the roles on the round's stage in the context) and `PUT …/{responseId}/confirmation` (`EditAuthorReviewResponseConfirmation`: role gate manager, site admin, sub editor; `markAs` `confirmed` or `reverted`; the round must belong to the submission of the request's context and hold the response; then `canUserAccessAuthorResponses(…, [ROLE_ID_SUB_EDITOR], …)`, else 403; a revert of a response neither confirmed nor reverted answers 422 `api.reviewRound.422.authorResponse.revert`). `editAuthorResponseConfirmation()` returns the response unchanged when confirming a confirmed one or reverting a reverted one, else writes `dateConfirmed` now and `dateReverted` null, or the reverse, and the setting `confirmationChangedByUserId`. `ReviewRoundAuthorResponseResource` (since pkp/pkp-lib#13905, `04cdcf19ae`, 2026-12-03, for pkp/pkp-lib#13876) adds `dateReverted`, `confirmationChangedByUser` and `lastModifiedByUser` (each `userId`, `fullName`) only when the signed-in user passes `canUserAccessAuthorResponses(…, [ROLE_ID_SUB_EDITOR], …)`, and `dateConfirmed` also when they pass `canUserAccessAuthorResponses(…, [ROLE_ID_AUTHOR], …)` (an author stage assignment on the round's stage); before it, all three confirmation keys went to the first check only. `editAuthorResponse()` writes `lastModifiedById` as the signed-in user; nothing else sets it, so it is null until an editor's "Save". The keys reach every read built on the resource: the `GET` by id, the submissions API's `reviewRounds[].authorResponse` (note h) and, for a signed-in user, the open peer review record. Read in the code 2026-12-04 (Rules 10, 15a; Actors row "Read one response by its id"); seen 2026-12-04 only in the author's own answer to a submit (`POST …/authorResponse/`, note l's probe of 2026-12-04), which carried `dateConfirmed` (null) and none of `dateReverted`, `confirmationChangedByUser` and `lastModifiedByUser`. `SubmissionPeerReviewResource` lists `authorResponse` only when `isPublic && isConfirmed`; the JATS template plugin's `PeerReview` builds on it. `editAuthorResponse()` leaves the confirmation as it is. Columns `date_confirmed`, `date_reverted` on `review_round_author_responses` (install migration; the upgrade above, run on PKP's 3.5 dataset for OMP and OPS on 2026-11-18: both columns present). Walked 2026-11-18, before pkp/pkp-lib#13905, at the merged tips on PKP's default dataset, OJS, each run from a fresh reset (`shared/playwright/checks/sync/pkp-lib-13620/completion.js`; regression read rr13593): with one public review of three, the signed-out record's `authorResponse` stays null before and after `dbarnes` confirms, reverts and confirms again; with all three public, null until confirmed, listed after (`isPublic` true, keys `id`, `reviewRoundId`, `response`, `associatedAuthors`, `submittedByUser`, `isPublic`, `createdAt`), null after the revert. The submissions API gave the assigned author `amwandenga` and the reviewer `amccrae` the same seven keys, `dbarnes` also the three confirmation keys. The same walk drove the refusals: the GET answers 200 to `dbarnes`, `dbuskins` (assigned Section Editor) and `amwandenga` (assigned author, without the three confirmation keys), 401 "The current role does not have access to this operation." to `minoue` (unassigned Section Editor), `ccorino` (another submission's author) and `amccrae` (reviewer), 401 signed out, 404 with another submission's round either way; the PUT answers 401 to the author and to `minoue`, 422 to a `markAs` other than the two ("The selected mark as is invalid.") and to another submission's round, and 422 "Only confirmed author responses can be reverted." to a revert of a response never confirmed; `dbuskins` confirms (200), `dbarnes` confirms again (200, the same date and editor), reverts, `dbuskins` reverts again (200, unchanged), `dbarnes` confirms again (revert date cleared). The PR review drove the same at the heads `d7c6c3bc06` and `b0145df8f5` (2026-10-26, 2026-10-27), where the author's read still carried the confirmation keys.
+
+<a id="fn-u"></a>
+**u** — Rules 4a's fourth bullet, 4b and 4c. The page: `RequestReviewResponsePage::getAssignedAuthors()` reads the review stage's `StageAssignment` rows with `ROLE_ID_AUTHOR` and looks each user up with `Repo::user()->get($id)`, whose `$allowDisabled` defaults to false, so a disabled account comes back null; `recipientOptions()` then calls `getFullName()` on it (note f-a15). The send: `PKPReviewController::requestAuthorResponse()` → `AuthorResponseManager::sendAuthorRequest()` → `NotifyAuthors::sendAuthorEmail()`, which looks the recipients up the same way at send time and drops the nulls (`array_filter`) before `Mail::send()`; the `DecisionNotifyOtherAuthors` copy names those recipients. The round's `isAuthorResponseRequested` and `dateAuthorResponseRequested` are written only after the send returns (note f-a16). Live-probed 2026-12-09 on OJS `main` (ojs `a57f39a5c9`, lib/pkp `ec9b4fe8c2`) and OMP `main` (omp `fd3bb1bfe`), two runs each on a scratch journal and press, accounts disabled and enabled again through Settings › Users & Roles › "Options" › "Disable User" / "Enable User": with a co-author (assigned, not a contributor) or the sole assigned author disabled, the editor's table listed only the submitter or read "No Items", "Request Response" enabled, and the request page answered 500 (note f-a15); enabled again, the row was back and the page opened with every assigned author in "To". With the page opened while everyone was enabled and the co-author disabled before "Submit Request" (OJS): the POST answered 200, the email's To header held the submitter alone under the greeting "Hello Cyril Coauthor, Ama Asante," the page had composed, the co-author's mailbox stayed empty, and the contributor's copy opened "The following email was sent to Ama Asante from {journal} …". The same with the sole assigned author disabled: note f-a16.
 
 <a id="fn-f-a1"></a>
 **f-a1** — Note e: neither `AuthorResponseRequestManagerCellStatus.vue` nor `canRequestReviewRoundAuthorResponse` reads `isAuthorResponseRequested`, and until pkp/pkp-lib#13905 the server refused only when a response existed, so a second `POST …/requestResponse` sent a second email; since it, `RequestAuthorResponse::passedValidation()` answers 409 while the flag is set, so the second send ends in the dialog "Error" / "Unable to complete the intended action on resource." and no email (the 409 and the missing email driven 2026-12-03 by scenario 3's console request; the dialog read in `useFetch` and `openDialogNetworkError()`, not driven). The author's config (note c) does read the flag. Live-probed 2026-09-06, before pkp/pkp-lib#13905: three sends on one round, each `POST …/requestResponse` 200, three Mailpit messages, three "Notifications" rows and three "An email has been sent" log rows, the table unchanged throughout.
@@ -1149,6 +1224,12 @@ Issue report: [pkp-e2e#816](https://github.com/pkp/e2e/issues/816) ([docs/issues
 
 <a id="fn-f-a14"></a>
 **f-a14** — Note b. `FieldRichTextarea.vue` `compiledInit()` sets `paste_data_images: true` and an `images_upload_handler` that posts the pasted file to `uploadUrl`, whose default is `''` (since pkp/pkp-lib#4890, ui-library `0d4e01fc`, 2019); `useAuthorResponseForm.js` (ui-library `8d29739f`, 2026-01-23, pkp/pkp-lib#12048) passes no `uploadUrl`, so jQuery posts to the current page, the HTML answer has no `url`, the handler resolves `undefined`, and TinyMCE's attempt to set the picture's `src` to it throws (console `Invalid call to Attribute.set. Key  src :: Value  undefined`, then the uncaught `Attribute value was not simple`), leaving the `blob:` address in the content the form posts. Server log per paste: `[200]: POST /index.php/publicknowledge/en/dashboard/mySubmissions?workflowSubmissionId=1&workflowMenuKey=workflow_3_1&currentViewId=active` (the editor's window: `[200]: POST /index.php/publicknowledge/en/dashboard/editorial?workflowSubmissionId=1&workflowMenuKey=workflow_3_1&currentViewId=assigned-to-me`), no PHP warning or error beside it. Live-probed 2026-12-07 on OJS `main` (ojs `9e3ce0d0ef`, lib/pkp `0b62383932`, ui-library `e5c1010d`), PKP's dataset, submission 1 (round 1 accepted) as `amwandenga` and `dbarnes`, five runs and a sixth before two script additions, each from a fresh reset: a pasted image file and pasted HTML holding a `data:` picture each drawn in the box and each sending one `POST` to the page's address (`text/html`, 200); `POST api/v1/reviews/1/1/authorResponse` (200) stored a `review_round_author_response_settings` row holding two `<img src="blob:http://127.0.0.1:8061/…">`; in "View Submitted Response" on the same page and after a reload, and in `dbarnes`'s "View", both pictures undrawn (width 0, console `net::ERR_FILE_NOT_FOUND`); the signed-out open peer review record (note q) carried the same `blob:` addresses, and the Eidos "Peer Review" tab's response showed both pictures undrawn; the script error four times per run (the two author pastes, a paste in the author's read-only window, one in the editor's window). `stable-3_5_0` has no response window (its ui-library has no `ReviewRoundResponseManager`; read 2026-12-07 on PKP's dataset there: `amwandenga` on submission 1's round sees no "Author Response" card), so the fault is `main`'s only.
+
+<a id="fn-f-a15"></a>
+**f-a15** — Note u. `RequestReviewResponsePage::getAssignedAuthors()` passes no `allowDisabled` to `Repo::user()->get()`, and `recipientOptions()` dereferences the null: the server log reads `PHP Fatal error: Uncaught Error: Call to a member function getFullName() on null` in `lib/pkp/classes/components/RequestReviewResponsePage.php`, and `GET {journal}/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={round}&submissionId={id}&ret=…` answers 500 with an empty body (no title, no text). Live-probed 2026-12-09, two runs each: on OJS through "Request Response" as a Section Editor assigned to the submission, the Journal Manager and the Site Administrator, on OMP through the typed address as an assigned Series Editor and the Press Manager, on a round with one of two assigned authors disabled and on one whose sole assigned author was disabled (6 page loads per run on OJS, 4 on OMP, every one 500); with the accounts enabled again, the same loads answered 200. A fix looks the authors up with disabled accounts allowed and leaves them out of "To", or names them as not reachable.
+
+<a id="fn-f-a16"></a>
+**f-a16** — Note u. With no enabled recipient left, `NotifyAuthors::sendAuthorEmail()` hands `Mail::send()` a message without a To header, and the mailer throws "An email must have a "To", "Cc", or "Bcc" header."; `PKPReviewController::requestAuthorResponse()` has not yet marked the round as asked, so nothing is recorded. Live-probed 2026-12-09 on OJS `main`, two runs: the page opened with the sole assigned author enabled, the account disabled from the manager's browser, then "Submit Request": `POST api/v1/reviews/{submissionId}/{roundId}/authorResponse/requestResponse` answered 500 and the page showed the dialog "Error" / that sentence with one button "OK", the request page still behind it; the author's mailbox stayed empty, and with the account enabled again the author's view showed no "Author Response" card and the editor's row read "Ready to invite author". OMP shares the send code (no override in the app) and was not driven.
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — Note a for the missing components; note h for the shared `DecisionRequestRevisionsNotifyAuthor` and template. Seen 2026-07-31 on a press during the review-stage probes (recorded in the review stage spec's note a: no Author Response panel in either view, console clean, while the author still received the letter inviting a response). Re-observed 2026-09-06 on the current build: no table on `workflow_3_{round}` or `workflow_2_{round}`; the typed page renders, `POST …/requestResponse` 200, the email's anchor `…mySubmissions?workflowSubmissionId={id}&workflowMenuKey=workflow_3_{round}&reviewResponseAction=respond`; the Request Revisions wizard's "Notify Authors" message and the "Your submission has been reviewed and we encourage you to submit revisions" email carry the same anchor; the author lands on External Review with the headings "Round 1 Status", "Notifications", "Revisions Uploaded", "Review Tasks & Discussions", no "Author Response" and no window, console clean (own console listeners; the kit's `screen()` does not capture it).
