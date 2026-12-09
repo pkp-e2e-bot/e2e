@@ -1,0 +1,77 @@
+--- /dev/null
++++ b/lib/pkp/classes/migration/upgrade/v3_6_0/I9250_RestoreCascadingForeignKeys.php
+@@ -0,0 +1,64 @@
++<?php
++
++/**
++ * @file classes/migration/upgrade/v3_6_0/I9250_RestoreCascadingForeignKeys.php
++ *
++ * Copyright (c) 2026 Simon Fraser University
++ * Copyright (c) 2026 John Willinsky
++ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
++ *
++ * @class I9250_RestoreCascadingForeignKeys
++ *
++ * @brief Give the foreign keys an upgrade from 3.3 created without ON DELETE CASCADE
++ *   the rule a new installation's migrations give them, so that removing a context
++ *   is not refused by its own rows.
++ */
++
++namespace PKP\migration\upgrade\v3_6_0;
++
++use APP\core\Application;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\Schema;
++use PKP\install\DowngradeNotSupportedException;
++use PKP\migration\Migration;
++
++class I9250_RestoreCascadingForeignKeys extends Migration
++{
++    /**
++     * The keys as install/*Migration.php declares them: [table, column, referenced table, referenced column].
++     * PKPI7014_DoiMigration created dois.context_id without the cascade DoiMigration gives it.
++     */
++    protected function keys(): array
++    {
++        $contextDao = Application::getContextDAO();
++        return [
++            ['dois', 'context_id', $contextDao->tableName, $contextDao->primaryKeyColumn],
++        ];
++    }
++
++    /**
++     * @inheritDoc
++     */
++    public function up(): void
++    {
++        foreach ($this->keys() as [$tableName, $column, $foreignTable, $foreignColumn]) {
++            $key = collect(Schema::getForeignKeys($tableName))
++                ->first(fn (array $key) => $key['columns'] === [$column] && $key['foreign_table'] === $foreignTable);
++            if (!$key || $key['on_delete'] === 'cascade') {
++                continue;
++            }
++            Schema::table($tableName, function (Blueprint $table) use ($key, $column, $foreignTable, $foreignColumn) {
++                $table->dropForeign($key['name']);
++                $table->foreign($column)->references($foreignColumn)->on($foreignTable)->onDelete('cascade');
++            });
++        }
++    }
++
++    /**
++     * @inheritDoc
++     */
++    public function down(): void
++    {
++        throw new DowngradeNotSupportedException();
++    }
++}
+--- a/dbscripts/xml/upgrade.xml
++++ b/dbscripts/xml/upgrade.xml
+@@ -252,6 +252,7 @@
+ 		<migration class="PKP\migration\upgrade\v3_6_0\I12347_FixRevisionUploadLogData" />
+ 		<migration class="PKP\migration\upgrade\v3_6_0\I13109_PermitPublishedMetadataEdit" />
+ 		<migration class="PKP\migration\upgrade\v3_6_0\I13213_TaskTemplateForeignConstraint"/>
++		<migration class="PKP\migration\upgrade\v3_6_0\I9250_RestoreCascadingForeignKeys"/>
+ 		<migration class="PKP\migration\upgrade\v3_6_0\I12813_UpdateAuthorResponseAndSubmissionCommentTextType"/>
+ 		<migration class="PKP\migration\upgrade\v3_6_0\I12994_CompetingInterestsDeclared" />
+ 		<migration class="PKP\migration\upgrade\v3_6_0\I13593_AddDateConfirmedAndDateRevertedToReviewRoundAuthorResponses"/>
