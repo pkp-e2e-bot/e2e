@@ -235,18 +235,26 @@ itself enforces before submission is Rule 13.
      then the upload asks for the file's Preprint Component before
      accepting the file [OPS1](#ops1). On a draft that already had a
      galley when the wizard was opened, a further galley's upload window
-     stays open after uploading, and "Files" lists the new label
-     without a file until a reload ⚠ [OPS8](#ops8). Pressing the list's
+     stops on a blank "2. Review Details" step whose "Continue" cannot be
+     pressed, with the "Add File" window still open behind it, and
+     "Files" lists the new label without a file until a reload
+     ⚠ [OPS8](#ops8). Pressing the list's
      "Order" puts a drag handle on each galley and offers "Done" and
      "Cancel ordering". The author drags the galleys into a new order, and
      "Done" saves it: the list keeps it after a reload. "Cancel
-     ordering" leaves the order as it was.
+     ordering" leaves the order as it was. Until an order is saved, the
+     galleys have no saved order between them, as on the publication's
+     galley list (see *Galleys*, [→ ordering](U46-galleys.md#order)).
      <sup>[fn-ops11](#fn-ops11)</sup>
    - *Details*: title and abstract. The title arrives pre-filled from the
      start form. Keywords, a plain language summary, a references box,
-     data citations, a data availability statement, and a Funders list
-     and a funding statement (under one "Funding" heading) appear only
-     when the journal's setup asks for them. On a press this
+     data citations, a data availability statement, a Funders list and a
+     funding statement appear only when the journal's setup asks for
+     them. The references box sits in a section of its own with no
+     heading. Data citations sit under a "Data" heading, with a data
+     availability statement after them in a section of its own; a Funders
+     list sits under a "Funding" heading, with a funding statement after
+     it in a section of its own. On a press this
      step also lists the book's Chapters [OMP1](#omp1).
    - *Contributors*: the contributors panel (see *Contributors &
      affiliations*). A submitter who chose "Author" is already listed
@@ -272,6 +280,23 @@ itself enforces before submission is Rule 13.
    also states what is being submitted, for example "Submitting to the Articles
    section in English.", with a "Change" control (Rule 11). A press states
    the work type instead ("Submitting a Monograph."). <sup>g</sup>
+7a. **The steps' headings for a screen reader.** A screen reader lists
+    a step's headings under the page's level-1 "Make a Submission:
+    {step}", the step's sections at level 2 ("Upload Files", "Submission
+    Details", "Contributors"). On four screens that list has a skipped
+    level, a repeat or empty entries ⚠ [A30](#a30):
+    - *Upload Files* on a preprint server: the "Files" list's heading is
+      level 4, straight under the level-2 "Upload Files", with no level
+      3 between. On a journal or press "Files" is level 2, like "Upload
+      Files".
+    - *Details*: the references box, and a data availability statement
+      or funding statement that follows data citations or Funders
+      (Rule 7), each sits under a level-2 heading with no text.
+    - *Details* on a press: a level-2 "Chapters" is followed directly by
+      a level-4 "Chapters".
+    - *Contributors*: two level-2 "Contributors" headings follow each
+      other.
+    <sup>[fn-a30](#fn-a30)</sup>
 8. **Moving between steps.** "Continue" advances one step. "Back" returns
    one step and is absent on the first step. Completed and current steps
    can be reopened directly from the step rail; a move by "Continue" or
@@ -1250,6 +1275,7 @@ Left out of the scenarios above, by reason:
   - A27 (a step's save after signing in afresh in another tab, its retries and the reload's "Unsaved Changes")
   - A28 (a reload while the wizard is resending a save)
   - A29 (the sidebar's "Start A New Submission" pressed on the open wizard)
+  - A30 (the steps' headings in a screen reader's heading list)
   - OMP2 (a second copy address on a press)
   - OMP4 (a submission made as "Chapter Author" on a press, its refused saves and the hang)
   - OPS2 (a Moderator with no other role opening the start screen on a preprint server)
@@ -1269,6 +1295,7 @@ Left out of the scenarios above, by reason:
   - a Journal Manager unsubscribed from the "needs an editor" email (Side effects); no scenario key sets a user's email opt-outs
 - **Owned by another feature**:
   - the Upload Files panel and its file types (*Submission files*)
+  - the order of galleys no one has ordered yet (*Galleys*)
   - the contributors panel (*Contributors & affiliations*)
   - typing a contributor's given name and institution name in the new language together, in the one "Edit" window, after a language change, which clears the complaints Rule 11 raises (*Contributors & affiliations*, scenario 4)
   - the references and data-citations sections, and their appearance at the "ask" end (*Citations & references*)
@@ -1287,7 +1314,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-08-25; additions
-2026-08-26, 2026-09-07, 2026-09-28, 2026-09-30, 2026-10-01, 2026-10-05, 2026-10-19, 2026-10-21, 2026-11-13, 2026-11-23 and 2026-11-27), unreviewed unless an entry notes otherwise; the team settles
+2026-08-26, 2026-09-07, 2026-09-28, 2026-09-30, 2026-10-01, 2026-10-05, 2026-10-19, 2026-10-21, 2026-11-13, 2026-11-23, 2026-11-27 and 2026-12-09), unreviewed unless an entry notes otherwise; the team settles
 them on spec review. The summary is sorted 🐞 → ❓ → ✅ and the entries below
 are the source; badges, Impact and Basis:
 [Reading a spec](GLOSSARY.md#reading-a-spec).
@@ -1312,6 +1339,7 @@ are the source; badges, Impact and Basis:
 | [A25](#a25) | A journal or press manager is turned away from "Make a Submission" once no author role allows self-registration | 🐞 | medium | issues (claude), 2026-11-23 — re-verified |
 | [A27](#a27) | After signing in again in another tab, the submission wizard keeps resending a refused save behind "An unexpected error" | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
 | [A29](#a29) | On the open submission wizard, the side menu's "Start A New Submission" does nothing | 🐞 | low | issues (claude), 2026-12-01 — re-verified |
+| [A30](#a30) | A screen reader's list of the wizard's headings has empty entries on "Details", "Contributors" listed twice, and a skipped level on a preprint server's "Upload Files" | 🐞 | minor | — |
 | [OMP2](#omp2) | A press refuses the comma-separated "Notify Anyone" list its own help text asks for | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [OMP4](#omp4) | On a press, a submission made as "Chapter Author" cannot be saved: the title is lost, every save is refused and the wizard hangs | 🐞 | user-visible · crash: script | — |
 | [OPS3](#ops3) | A preprint author cannot delete their own draft: the wizard's "Cancel" does nothing and My Submissions refuses it | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
@@ -1798,6 +1826,21 @@ any other screen.
 The draft stays as it was. Clicking "My Submissions" first and the entry
 there opens the start form, but the page gives no hint of that.
 Basis: test run, 2026-12-01 (OJS, OMP); code (OPS). <sup>[fn-a29](#fn-a29)</sup>
+
+<a id="a30"></a>
+**A30 — A screen reader's list of the wizard's headings has empty entries, repeats and a skipped level** · 🐞 · minor.
+An author who moves through a step by its headings, as screen-reader
+users do, expects each heading to name a section, once, one level below
+the heading it sits under. Instead, on "Details" the references box, and
+a data availability statement or funding statement that follows data
+citations or Funders, each sits under a level-2 heading with no text,
+which the list offers as an empty entry. On "Contributors" two level-2
+"Contributors" headings follow each other, and on a press's "Details" a
+level-2 "Chapters" is followed by a level-4 "Chapters". On a preprint
+server's "Upload Files" the "Files" list's heading jumps from level 2 to
+level 4. Nothing is missing from the page; only finding one's way
+through it by headings is harder.
+Basis: probe, 2026-12-09. <sup>[fn-a30](#fn-a30)</sup>
 
 ### OMP
 
@@ -2317,10 +2360,11 @@ contributors, editors, reviewerSuggestions (only when
 (`getDetailsStep()`): `Details` form (title required; keywords when the
 `keywords` setting is request/require; abstract with section word
 limit/requirement passed by the OJS/OPS handlers; a press passes no section
-args), `PKPCitationsForm` when `citations` request/require, data sections
-(`dataCitations` manager section, `PKPDataAvailabilityForm`) under one
-"Data" heading, `funders` section and `PKPFundingStatementForm` under one
-"Funding" heading. The funding statement came over from `ForTheEditors`
+args), `PKPCitationsForm` when `citations` request/require, in a section
+with `'name' => ''`, then the data sections (`dataCitations` manager
+section, `PKPDataAvailabilityForm`) and the funding sections (`funders`,
+`PKPFundingStatementForm`), each its own section, the first of each
+group named "Data" or "Funding" and any later one `''` (`$index === 0`). The funding statement came over from `ForTheEditors`
 with pkp/pkp-lib#13375; at the PR head `5034b4aa64` (pkp-lib#13446 with
 ui-library#1005), before its merge, a regression read drove it on OJS on
 2026-10-06: the statement at require, left empty, put "This field is
@@ -2374,6 +2418,18 @@ a category, nor on with no category. Header line: two open sections and
 one language read "Submitting to the Alpha section." / "Submitting to
 the Articles section." with "Change" (OJS, OPS); with one section left
 open and one language, no such line.
+Live-probed 2026-12-09, two runs per app on OJS, OMP and OPS `main`
+(OPS `309f8eef78`, lib/pkp `ec9b4fe8c2`, ui-library `33d2f897`), scratch
+contexts (kept script `shared/playwright/checks/U21/I1/i1.js`): with
+every Details item at "request", "Details" showed "Submission Details"
+(Title, Keywords, Abstract, Plain Language Summary), then the
+"References" box, "Data" with "Data Citations", "Data Availability
+Statement", "Funding" with "Funders", and "Funding Statement", each in
+its own ruled section, the References box and the two statements with
+a blank left column; with keywords, citations and funders off, only
+"Title" and "Abstract" (and "Chapters" on OMP). With reviewer
+suggestions on, the OJS and OMP rail read "… 4 For the Editors, 5
+Reviewer Suggestions, 6 Review"; no OPS rail showed the step.
 
 <a id="fn-h"></a>
 **h** — Navigation. Footer buttons `common.continue` / `common.back` /
@@ -3318,6 +3374,35 @@ its suite, like the other two, reaches the start form through My
 Submissions. The run logs record no server error and no page error.
 Issue report: [pkp-e2e#1128](https://github.com/pkp/e2e/issues/1128) ([docs/issues/U21-A29-wizard-sidebar-start-does-nothing.md](../issues/U21-A29-wizard-sidebar-start-does-nothing.md)).
 
+<a id="fn-a30"></a>
+**fn-a30** — Rule 7a, A30. `templates/submission/wizard.tpl` writes an
+`<h2>` with each step section's name, and `PKPSubmissionHandler::getDetailsStep()`
+names the citations section `''` and every data or funding section after
+the first of its group `''` (note g). The step section's `<h2>` sits
+above each list panel's own header: on "Contributors" the contributors
+panel's `<h2>` "Contributors"; on OJS and OMP "Upload Files" the file
+panel's `<h2>` "Files"; on OPS "Upload Files" the legacy
+`PreprintGalleyGridHandler` grid's `<h4>` "Files"
+(`templates/submission/galleys.tpl`); on OMP "Details" the chapters
+grid's `<h4>` "Chapters". The double "Contributors" is the complaint of
+pkp/pkp-lib#9358, whose fix PRs (pkp/ui-library#1039, pkp/pkp-lib#13673
+and the app PRs) were open, not merged, on 2026-12-09: they move the
+contributors panel's heading, and the file panel's on OJS and OMP, to
+level 3, and leave the empty headings and OPS's grid alone. Live-probed
+2026-12-09, two runs per app on OJS, OMP and OPS `main` (OPS
+`309f8eef78`, lib/pkp `ec9b4fe8c2`, ui-library `33d2f897`), the
+accessibility tree's heading list read through the browser's DevTools
+protocol, kept script `shared/playwright/checks/U21/I1/i1.js`. At the
+install defaults "Details" read h1 "Make a Submission: Details", h2
+"Submission Details", h2 (empty), h2 "Funding", h3 "Funders" (OMP then
+h2 "Chapters", h4 "Chapters"); with every item at "request", h2
+"Submission Details", h2 (empty), h2 "Data", h3 "Data Citations", h2
+(empty), h2 "Funding", h3 "Funders", h2 (empty); with citations,
+keywords and funders off, no empty heading. "Contributors": h2
+"Contributors", h2 "Contributors" on all three. "Upload Files": h2
+"Upload Files", h2 "Files" on OJS and OMP, h2 "Upload Files", h4
+"Files" on OPS.
+
 <a id="fn-omp1"></a>
 **fn-omp1** — OMP divergence points: `StartSubmission` (OMP) adds
 `workType`; `SubmissionHandler::getSubmittingTo()` returns the work-type
@@ -3451,6 +3536,17 @@ file link; after a reload "HTML" linked to "preprint.html", so the
 galley, its label and its file were all stored, and "Review" still read
 "No files have been uploaded for this submission.". The "also after a
 reload" seen on 2026-09-28 did not hold.
+Live-probed again 2026-12-09, two runs on OPS `main` `309f8eef78`
+(lib/pkp `ec9b4fe8c2`, ui-library `33d2f897`), a scratch server, the
+Author on a draft seeded with the galley "PDF": "Add File" › "Poster" ›
+"Save" opened "Upload a File Ready for Publication" (tabs "1. Upload
+File", "2. Review Details", "3. Confirm") with "Continue" greyed until
+the Preprint Component and the file were given; the window then stopped
+on a blank "2. Review Details" whose "Continue" stayed disabled, the
+"Add File" window still open behind it, with the page errors
+"this.galleys.push is not a function" and "this.galleys.map is not a
+function". Closed, "Files" listed "Poster" as plain text; after a
+reload "Poster" linked to its file, and the stored galley carried it.
 Issue report: [pkp-e2e#333](https://github.com/pkp/e2e/issues/333) ([docs/issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md](../issues/U21-OPS8-OPS9-preprint-reloaded-draft-galley-list.md)).
 
 <a id="fn-ops9"></a>
@@ -3499,6 +3595,14 @@ lines. After a reload and "Continue" to "Review": `main` "No files have
 been uploaded for this submission." (OPS9), 3.5 "Poster Preprint
 Text", "PDF Preprint Text". "Order", "Cancel ordering" with no drag left
 "Poster", "PDF". No page error and no server error in any run.
+A new galley's place: `PreprintGalleyForm::execute()` stores the galley
+with no `seq`, so every galley added with "Add File" holds position 0
+until "Done" numbers them, and the list is read ordered by `seq` alone,
+as on the publication's galley list (*Galleys* note j). Live-probed
+2026-12-09, two runs on OPS `main` `309f8eef78` (lib/pkp `ec9b4fe8c2`),
+scratch server: on a draft seeded with "PDF", "Poster" added on the
+OPS8 path was stored at position 0 beside "PDF", and the list read
+"PDF", "Poster" after the reload in both runs.
 Issue report: [pkp-e2e#1019](https://github.com/pkp/e2e/issues/1019) ([docs/issues/U72-A13-wizard-review-chapters-old-order.md](../issues/U72-A13-wizard-review-chapters-old-order.md)), joined 2026-10-21.
 
 <a id="fn-ops12"></a>
