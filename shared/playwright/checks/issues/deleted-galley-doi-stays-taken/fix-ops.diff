@@ -1,0 +1,57 @@
+--- a/lib/pkp/classes/doi/Repository.php
++++ b/lib/pkp/classes/doi/Repository.php
+@@ -222,6 +222,24 @@
+     }
+ 
+     /**
++     * Delete the DOI of a deleted object, once no other object of that type
++     * holds it (minor versions share their DOIs) and as long as it has not
++     * been deposited: a deposited DOI cannot be withdrawn, so it stays taken.
++     *
++     * @param string $pubObjectType One of Repo::doi()::TYPE_* constants
++     */
++    public function deleteIfUnassigned(?int $doiId, string $pubObjectType): void
++    {
++        if (!$doiId || $this->isAssigned($doiId, $pubObjectType)) {
++            return;
++        }
++        $doi = $this->get($doiId);
++        if ($doi?->getStatus() === Doi::STATUS_UNREGISTERED) {
++            $this->delete($doi);
++        }
++    }
++
++    /**
+      * Delete a collection of DOIs
+      */
+     public function deleteMany(Collector $collector)
+--- a/lib/pkp/classes/galley/Repository.php
++++ b/lib/pkp/classes/galley/Repository.php
+@@ -225,6 +225,7 @@
+     {
+         Hook::call('Galley::delete::before', [$galley]);
+         $this->dao->delete($galley);
++        Repo::doi()->deleteIfUnassigned($galley->getData('doiId'), Repo::doi()::TYPE_REPRESENTATION);
+ 
+         // Delete related submission files
+         $submissionFiles = Repo::submissionFile()
+--- a/lib/pkp/classes/publication/Repository.php
++++ b/lib/pkp/classes/publication/Repository.php
+@@ -901,6 +901,7 @@
+         $section = $sectionId ? Repo::section()->get($sectionId) : null;
+ 
+         $this->dao->delete($publication);
++        Repo::doi()->deleteIfUnassigned($publication->getData('doiId'), Repo::doi()::TYPE_PUBLICATION);
+ 
+         // Update a submission's status based on the status of its remaining publications
+         $submission = Repo::submission()->get($publication->getData('submissionId'));
+--- a/lib/pkp/classes/submission/reviewAssignment/Repository.php
++++ b/lib/pkp/classes/submission/reviewAssignment/Repository.php
+@@ -296,6 +296,7 @@
+         Notification::withAssoc(Application::ASSOC_TYPE_REVIEW_ASSIGNMENT, $reviewAssignment->getId())->delete();
+ 
+         $this->dao->delete($reviewAssignment);
++        Repo::doi()->deleteIfUnassigned($reviewAssignment->getData('doiId'), Repo::doi()::TYPE_PEER_REVIEW);
+ 
+         $this->updateReviewRoundStatus($reviewAssignment);
+ 

@@ -1,0 +1,142 @@
+--- a/lib/pkp/classes/doi/Repository.php
++++ b/lib/pkp/classes/doi/Repository.php
+@@ -222,6 +222,24 @@
+     }
+ 
+     /**
++     * Delete the DOI of a deleted object, once no other object of that type
++     * holds it (minor versions share their DOIs) and as long as it has not
++     * been deposited: a deposited DOI cannot be withdrawn, so it stays taken.
++     *
++     * @param string $pubObjectType One of Repo::doi()::TYPE_* constants
++     */
++    public function deleteIfUnassigned(?int $doiId, string $pubObjectType): void
++    {
++        if (!$doiId || $this->isAssigned($doiId, $pubObjectType)) {
++            return;
++        }
++        $doi = $this->get($doiId);
++        if ($doi?->getStatus() === Doi::STATUS_UNREGISTERED) {
++            $this->delete($doi);
++        }
++    }
++
++    /**
+      * Delete a collection of DOIs
+      */
+     public function deleteMany(Collector $collector)
+--- a/lib/pkp/classes/galley/Repository.php
++++ b/lib/pkp/classes/galley/Repository.php
+@@ -225,6 +225,7 @@
+     {
+         Hook::call('Galley::delete::before', [$galley]);
+         $this->dao->delete($galley);
++        Repo::doi()->deleteIfUnassigned($galley->getData('doiId'), Repo::doi()::TYPE_REPRESENTATION);
+ 
+         // Delete related submission files
+         $submissionFiles = Repo::submissionFile()
+--- a/lib/pkp/classes/publication/Repository.php
++++ b/lib/pkp/classes/publication/Repository.php
+@@ -901,6 +901,7 @@
+         $section = $sectionId ? Repo::section()->get($sectionId) : null;
+ 
+         $this->dao->delete($publication);
++        Repo::doi()->deleteIfUnassigned($publication->getData('doiId'), Repo::doi()::TYPE_PUBLICATION);
+ 
+         // Update a submission's status based on the status of its remaining publications
+         $submission = Repo::submission()->get($publication->getData('submissionId'));
+--- a/lib/pkp/classes/submission/reviewAssignment/Repository.php
++++ b/lib/pkp/classes/submission/reviewAssignment/Repository.php
+@@ -296,6 +296,7 @@
+         Notification::withAssoc(Application::ASSOC_TYPE_REVIEW_ASSIGNMENT, $reviewAssignment->getId())->delete();
+ 
+         $this->dao->delete($reviewAssignment);
++        Repo::doi()->deleteIfUnassigned($reviewAssignment->getData('doiId'), Repo::doi()::TYPE_PEER_REVIEW);
+ 
+         $this->updateReviewRoundStatus($reviewAssignment);
+ 
+--- a/classes/doi/Repository.php
++++ b/classes/doi/Repository.php
+@@ -26,14 +26,13 @@
+ use APP\publicationFormat\PublicationFormat;
+ use APP\publicationFormat\PublicationFormatDAO;
+ use APP\submission\Submission;
+-use Illuminate\Database\Query\Builder;
+ use Illuminate\Support\Collection;
+ use Illuminate\Support\Facades\App;
++use Illuminate\Support\Facades\DB;
+ use PKP\context\Context;
+ use PKP\core\DataObject;
+ use PKP\db\DAORegistry;
+ use PKP\doi\Collector;
+-use PKP\plugins\Hook;
+ use PKP\services\PKPSchemaService;
+ use PKP\submission\Representation;
+ use PKP\submissionFile\SubmissionFile;
+@@ -262,20 +261,8 @@
+             return count($publicationFormatDao->getByDoiId($doiId)->toArray());
+         };
+ 
+-        $getSubmissionFilesCount = function () use ($doiId) {
+-            Hook::add('SubmissionFile::Collector::getQueryBuilder', function ($hookName, $args) use ($doiId) {
+-                /** @var Builder $qb */
+-                $qb = & $args[0];
+-                $qb->when($doiId !== null, function (Builder $qb) use ($doiId) {
+-                    $qb->where('sf.doi_id', '=', $doiId);
+-                });
+-            });
+-
+-            return Repo::submissionFile()
+-                ->getCollector()
+-                ->getQueryBuilder()
+-                ->getCountForPagination();
+-        };
++        // A direct query: a hook added here would stay for the rest of the request and narrow every later collector
++        $getSubmissionFilesCount = fn () => DB::table('submission_files')->where('doi_id', '=', $doiId)->count();
+ 
+         $isAssigned = match ($pubObjectType) {
+             Repo::doi()::TYPE_CHAPTER => $getChapterCount(),
+--- a/classes/monograph/ChapterDAO.php
++++ b/classes/monograph/ChapterDAO.php
+@@ -307,11 +307,14 @@
+      */
+     public function deleteById(int $chapterId): int
+     {
++        $doiId = DB::table('submission_chapters')->where('chapter_id', '=', $chapterId)->value('doi_id');
+         DB::table('submission_file_settings')
+             ->where('setting_name', '=', 'chapterId')
+             ->where('setting_value', '=', $chapterId)
+             ->delete();
+-        return DB::table('submission_chapters')->where('chapter_id', '=', $chapterId)->delete();
++        $deleted = DB::table('submission_chapters')->where('chapter_id', '=', $chapterId)->delete();
++        Repo::doi()->deleteIfUnassigned($doiId ? (int) $doiId : null, Repo::doi()::TYPE_CHAPTER);
++        return $deleted;
+     }
+ 
+     /**
+--- a/classes/services/PublicationFormatService.php
++++ b/classes/services/PublicationFormatService.php
+@@ -42,6 +42,7 @@
+     public function deleteFormat($publicationFormat, $submission, $context)
+     {
+         Application::getRepresentationDAO()->deleteById($publicationFormat->getId());
++        Repo::doi()->deleteIfUnassigned($publicationFormat->getData('doiId'), Repo::doi()::TYPE_REPRESENTATION);
+ 
+         // Delete publication format metadata
+         $metadataDaos = ['IdentificationCodeDAO', 'MarketDAO', 'PublicationDateDAO', 'SalesRightsDAO'];
+--- a/classes/submissionFile/Repository.php
++++ b/classes/submissionFile/Repository.php
+@@ -98,6 +98,13 @@
+         return $stages;
+     }
+ 
++    /** @copydoc \PKP\submissionFile\Repository::delete() */
++    public function delete(SubmissionFile $submissionFile): void
++    {
++        parent::delete($submissionFile);
++        Repo::doi()->deleteIfUnassigned($submissionFile->getData('doiId'), Repo::doi()::TYPE_SUBMISSION_FILE);
++    }
++
+     /**
+      * Get submission files of all minor versions of the same submission, that are
+      * with the same version stage, version major and DOI ID
