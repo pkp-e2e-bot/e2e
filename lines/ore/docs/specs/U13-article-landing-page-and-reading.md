@@ -194,7 +194,7 @@ Top to bottom: <sup>j</sup>
 | **Keywords** {OPS} | — | The current version's keywords, one after another, in no fixed order [A11](#a11). <sup>j</sup> |
 | **Details line** {OPS} | — | "Downloads: {count} - Submitted {date} - Posted {date}", then " - Versions: {count}" once more than one version is posted. <sup>j</sup> |
 | **Date** {OJS} | — | The publication date, on search results only. <sup>j</sup> |
-| **Galley links** | — | As on the landing page (Rule 10), except on search results and category pages, which leave them out (Rule 22). |
+| **Galley links** | — | Each link reads as on the landing page (Rule 10a). Which of the current version's galleys show depends on the list (Rule 22): the main galleys on an issue's table of contents and the home page's "Current Issue" {OJS}; every galley on a preprint server's lists, the additional files and one with no file included [A4](#a4); none on search results and category pages. On a journal's "Latest Publications", it depends on whether the home page also shows the current issue (Rule 22). <sup>j</sup> <sup>q7</sup> |
 
 ## Rules & state
 
@@ -291,8 +291,10 @@ Top to bottom: <sup>j</sup>
    name})" names the shown version, its date and its name as in the
    "Versions" list ([A1](#a1) in French). <sup>g</sup>
 10. **The galley links.** The side column lists the shown version's
-    galleys, in the order of the "Galleys" page
-    ([→ Galleys, ordering](U46-galleys.md#order)), in two lists: first
+    galleys, in the order of the "Galleys" page once an order has been
+    saved there with "Order" › "Save Order"; until then a galley has no
+    place of its own ([→ Galleys, ordering](U46-galleys.md#order), its
+    Rule 8d). The galleys come in two lists: first
     the **main galleys**, the remote galleys and those whose file is of a
     main component ("Article Text", "Preprint Text"); then (after a
     journal's "JATS XML" link) the **additional files**, those whose file
@@ -365,6 +367,16 @@ Top to bottom: <sup>j</sup>
       page.
     - 13b. **No such galley.** A galley address that names no galley of
       the article answers the "404 Not Found" page.
+    - 13c. **The old supplementary-file address** {OJS}. The address OJS 2
+      gave a supplementary file, the journal's address followed by
+      "article/downloadSuppFile/", the article's number and the file's
+      number, opens no file: it answers the "404 Not Found" page, with or
+      without a number after the article's. One case fails instead: typed
+      with nothing after the article's number, on an article that has a
+      file and also a galley with no file of its own (a remote galley, or
+      one saved without an upload), it makes the app fail on the server,
+      and the browser shows an empty page ⚠ [OJS16](#ojs16). On a preprint server the same address answers
+      the "404 Not Found" page. <sup>[f-ojs16](#fn-f-ojs16)</sup>
 14. **The "Keywords:", "DOI:" and category lines follow the shown
     version.** An older version's page shows that version's keywords and
     categories; its DOI line is *DOIs*' rule. <sup>c</sup>
@@ -750,7 +762,8 @@ footnote. <sup>s</sup>
    - **The two lists**: open "Tidal Patterns" at {journal
      address}/article/view/{number} ("preprint/view/" on a preprint
      server): the side column lists "PDF", "HTML", on a journal "XML",
-     and "Remote" in one list, then "Data" alone in a second list below
+     and "Remote" in one list, in any order, since no order was saved
+     on the "Galleys" page, then "Data" alone in a second list below
      it. Neither list has a visible heading; a screen reader reads
      "Downloads" over the first and "Additional Files" over the second.
      The "PDF" link's address is the article's address followed by
@@ -1007,18 +1020,21 @@ footnote. <sup>s</sup>
    - **The English page**: open {journal address}/en/article/view/{number}
      ("preprint/view/" on a preprint server): the page is headed "Tidal
      Patterns", its keywords read "Keywords: tide", and the galley links
-     read "PDF" and "HTML (French (Canada))" (Rules 10a, 21).
+     read "PDF" and "HTML (French (Canada))", in either order, since no
+     order was saved on the "Galleys" page (Rules 10, 10a, 21).
    - **The French page**: open {journal
      address}/fr_CA/article/view/{number}: the page is headed "Motifs des
      marées", with the French abstract under its heading; on a journal
      the keywords read "Mots-clés : marée" ([OPS7](#ops7)); the galley
-     links read "PDF (anglais)" and "HTML" (Rules 10a, 21).
+     links read "PDF (anglais)" and "HTML", in either order (Rules 10,
+     10a, 21).
    - **The French PDF reader** {OJS}: press "PDF (anglais)": the
      browser tab reads "Vue de Motifs des marées" ([OPS8](#ops8))
      (Fields, the PDF reader page).
    - **Control**: open {journal address}/en/article/view/{number} again:
      the page is headed "Tidal Patterns", and its galley links read "PDF"
-     and "HTML (French (Canada))" once more (Rule 21). <sup>s</sup>
+     and "HTML (French (Canada))", in either order, once more (Rule 21).
+     <sup>s</sup>
 
 9. **The article summary on a journal's lists** {OJS}
 
@@ -1151,6 +1167,9 @@ Left out of the scenarios above, by reason:
     Rule 13)
   - OJS15 (an issue's XML galley with "eLife Lens Article Viewer" on
     {OJS}; Settings bullet 3)
+  - OJS16 (the old supplementary-file address typed with nothing after
+    the article's number, on an article with a remote or file-less
+    galley {OJS}; Rule 13c)
   - A10 (an address in parentheses in a reference; Rule 18)
   - A11 (keywords shown in another order than typed; Fields, the
     landing page and the article summary; scenarios 1 and 10 accept
@@ -1216,7 +1235,7 @@ Left out of the scenarios above, by reason:
 ## Findings register
 
 Verdicts are the author's judgment (claude, 2026-09-24; additions
-2026-09-28, 2026-10-02 and 2026-10-05), unreviewed unless an entry notes otherwise; the team settles them on spec review.
+2026-09-28, 2026-10-02, 2026-10-05 and 2026-12-09), unreviewed unless an entry notes otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|-----------------------------|------|--------|--------|
@@ -1242,6 +1261,7 @@ Verdicts are the author's judgment (claude, 2026-09-24; additions
 | [OJS12](#ojs12) | A review marked "Publicly Show Reviewer Comments" never shows on the published article's page | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [OJS14](#ojs14) | A saved link to an older version's galley opens the current version, unannounced, once that galley gets a URL Path | 🐞 | medium | issues (claude), 2026-10-07 — re-verified |
 | [OJS15](#ojs15) | With "eLife Lens Article Viewer" on, an issue's XML galley never opens in the Lens reader | 🐞 | low · crash: server | issues (claude), 2026-10-07 — re-verified |
+| [OJS16](#ojs16) | The old supplementary-file address crashes on an article with a remote or file-less galley | 🐞 | minor · crash: server | — |
 | [OPS1](#ops1) | Previewing a new version adds "This is an outdated version published on {the preview day or its saved date}." | 🐞 | low | issues (claude), 2026-10-06 — re-verified |
 | [OPS2](#ops2) | A preprint with a URL Path loses the galley or version part of its ID address; its HTML and other non-PDF downloads answer "404 Not Found" | 🐞 | high | issues (claude), 2026-10-01 — re-verified |
 | [OPS3](#ops3) | A galley's ID address answers "404 Not Found" once the galley has a URL Path | 🐞 | high | issues (claude), 2026-10-01 — re-verified |
@@ -1702,6 +1722,21 @@ showed an issue's XML galley from 2015 until a change to the plugin in
 fix below (walked).
 Basis: probe, 2026-10-07. <sup>[f-ojs15](#fn-f-ojs15)</sup>
 
+<a id="ojs16"></a>
+**OJS16 — The old supplementary-file address crashes on an article with a remote or file-less galley** · 🐞 · minor · crash: server.
+A reader who follows a link to a supplementary file from a journal's
+OJS 2 days, the journal's address followed by
+"article/downloadSuppFile/" and the article's number, expects the file,
+or at least the "404 Not Found" page that address gives everywhere else
+(Rule 13c). When nothing follows the article's number and the article
+has a file and also a galley with no file of its own (a remote galley,
+or one saved without an upload), the app fails on the server and the
+browser shows an empty page. It happens signed out, as a Reader and as
+the Journal Manager on a published article, and as the Journal Manager
+on one not yet published. No screen links the address: it is met
+through an old link or bookmark, or typed.
+Basis: probe, 2026-12-09. <sup>[f-ojs16](#fn-f-ojs16)</sup>
+
 ### OPS
 
 <a id="ops1"></a>
@@ -2091,7 +2126,19 @@ and, beside it, "Latest Publications" showed the main galleys only; with
 Publications" showed "PDF", "Data", "Remote" and "Draft", and "Draft"
 answered "404 Not Found"; ticked again, the main galleys only. The
 server's "Latest preprints" and "Archives" showed every galley, "Draft"
-included, answering "404 Not Found".
+included, answering "404 Not Found". Walked on `ore` 2026-12-09 (Rule 10;
+Fields, the summary's "Galley links"), OJS, one run on a scratch
+journal with the kept check `shared/playwright/checks/U13/I1/i1.js`,
+signed out and as the Reader: an article whose page listed "Remote",
+"PDF", "HTML (French (Canada))", then "Data", showed on the issue's
+table of contents and the home page's "Current Issue" the first three
+only; search results and the category page showed no galleys. Before
+any order was saved its preview listed the main galleys in the
+"Galleys" page's order; after "Order", arrows and "Save Order" there,
+the preview and the published page listed them in the saved order. The
+`main` walk of the same day (OJS and OPS, two runs each) once showed a
+page in another order than the "Galleys" page before any order was
+saved ([Galleys](U46-galleys.md#a7), its A7).
 
 <a id="fn-f"></a>
 **f** — Addresses: `ArticleHandler::initialize()`: a digit-only path is
@@ -3153,6 +3200,36 @@ PKP\template\PKPTemplateManager::smartyPathToViewName(): Argument #1
 error, so the run record listed no crash.
 Issue report: [pkp-e2e#940](https://github.com/pkp/e2e/issues/940) ([docs/issues/U13-OJS15-issue-xml-galley-downloads-not-lens.md](../../../../docs/issues/U13-OJS15-issue-xml-galley-downloads-not-lens.md)).
 
+<a id="fn-f-ojs16"></a>
+**f-ojs16** — `ArticleHandler::downloadSuppFile()` (OJS, the
+`downloadSuppFile` op kept for OJS 2 addresses) matches each of the
+article's files on its `old-supp-id` against the second path segment.
+`schemas/submissionFile.json` has no `old-supp-id`, so
+`EntityDAO::fromRow()` never loads it and the value is always null: a
+segment never matches, and no address forwards to `download`
+(pkp/pkp-lib#8004, open). With no segment, `$suppId` defaults to `0`,
+which loosely equals null, so every file matches and the handler loads
+each current-version galley's file with
+`Repo::submissionFile()->get($articleGalley->getData('submissionFileId'))`,
+whose `int` parameter throws a `TypeError` for a galley with no file
+(code read at OJS `ore` `e7af7e243b`, lib/pkp `9f246222ca`: the same
+function as `main`'s). Live-probed on `ore` 2026-12-09 (Rule 13c;
+OJS16), one run on a scratch journal with the kept check
+`shared/playwright/checks/U13/I1/i1.js`, signed out, as the Reader and
+as the Journal Manager: `…/article/downloadSuppFile/{n}`, with and
+without the `/en/` part, answered 500 with an empty page on a
+published article with a PDF and a remote galley, and on one with PDF,
+HTML, data, remote galleys and a "Draft" saved without an upload; the
+server log read `Uncaught TypeError: PKP\submissionFile\Repository::get(): Argument #1 ($id) must be of type int, null given, called in …/pages/article/ArticleHandler.php`
+each time (10 in the run). On an unpublished article at Production
+with a PDF and a remote galley the Journal Manager got the same 500,
+the visitor and the Reader "404 Not Found". "404 Not Found" answered
+`/{n}/{remote galley id}`, `/{n}/{PDF galley id}`, `/{n}/{PDF file id}`,
+`/{n}/0`, `/{n}/999999`, an article with a PDF only, one with a remote
+galley only and no file, and an unknown article number. The `main`
+probe of the same day (OJS `main` `a57f39a5c9`, two runs) showed the
+same, and on OPS and OMP `main` the address answered "404 Not Found".
+
 <a id="fn-f-ops1"></a>
 **f-ops1** — Note f: `preprint_details.tpl` shows the outdated notice
 whenever the shown publication is not the current one, previews
@@ -3244,7 +3321,7 @@ Issue report: [pkp-e2e#216](https://github.com/pkp/e2e/issues/216) ([docs/issues
 | Publication Facts panel and its settings window {OJS} | landing page side column; Settings › Website › "Plugins" | AFFR-067 · PLUG-023 |
 | "Most read articles by the same author(s)", "Similar Articles" {OJS} | under the article | AFFR-068 · PLUG-025 · PLUG-026 |
 | Preprint page top matter: label line, "Categories", inline "How to Cite" {OPS} (the relation notice cited from *Preprint relations*) | preprint page | AFFR-082 |
-| Article page and galley access: view, download, and the legacy file and supplementary-file addresses that forward to download {OJS} | article addresses | ROUTE-033 |
+| Article page and galley access: view, download, the legacy file address that forwards to download, and the legacy supplementary-file address, which forwards nowhere (Rule 13c) {OJS} | article addresses | ROUTE-033 |
 | Preprint page and galley access: view, download {OPS} | preprint addresses | ROUTE-080 |
 
 ## Reference — code anchors

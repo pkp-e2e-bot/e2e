@@ -2691,8 +2691,9 @@ Submissions.
 **f-a2** — UI gate fn-a against the server: `PKPSubmissionController::authorize()`
 admits `publishPublication`, `unpublishPublication` and
 `versionPublication` for `$productionStageAccessRoles` (manager,
-sub-editor, assistant) through `new StageRolePolicy(…,
-WORKFLOW_STAGE_ID_PRODUCTION, false)`, i.e. any Production-stage role not
+sub-editor, assistant) through
+`new StageRolePolicy(…, WORKFLOW_STAGE_ID_PRODUCTION, false)`, i.e. any
+Production-stage role not
 "recommend only", and the legacy modal admits the same (OPS's
 `OPSPublishHandler` adds `AUTHOR`); only the client-side `canPublish`
 narrows to managers. The stage views' "Schedule For Publication" / "Post

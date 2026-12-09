@@ -37,11 +37,11 @@ Who reaches the workflow screen at all is
 **May publish** below is one gate shared by every control in
 this feature: the user's role on the Production stage is Journal Manager,
 Editor or Site Administrator, and they are not a recommending editor.
-Section Editors, Guest
-Editors and assistant roles never get these controls, however they are
-assigned ⚠ [A2](#a2). On a preprint server that includes the Moderator
-role, the role the server's own submission screens say will "review and
-post" preprints. <sup>a</sup>
+An assigned Section Editor or Guest Editor gets none of these controls,
+even as a deciding editor ⚠ [A2](#a2). So does a preprint server's
+Moderator, the role the server's own submission screens say will "review
+and post" preprints. An assistant role gets none of them either, however
+it is assigned ⚠ [A13](#a13). <sup>a</sup>
 
 | Action | Who may — and when |
 |--------|--------------------|
@@ -728,23 +728,27 @@ each scenario's seeding are in its footnote.
      unpublished version, is offered the publish button and "Create New
      Version" (Actors rows 1, 5). <sup>s7</sup>
 
-8. **Roles without the controls**
+8. **Roles without the controls** {OJS OMP}
 
-   Given: an assigned Section Editor (Series Editor on a press; Moderator
-   on a preprint server) and an assigned Assistant {OJS OMP}, on the
-   seeded journal, with an unpublished scratch submission in Production
-   they are assigned to.
+   Given: a Section Editor (Series Editor on a press) assigned as a
+   recommending editor and an assigned Assistant, on the seeded journal,
+   with an unpublished scratch submission in Production they are
+   assigned to.
 
    - **The Publication area**: each opens the same Publication area: the
      version pages are there; the publish/unpublish buttons and "Create
-     New Version" are not ⚠ [A2](#a2) (Actors).
+     New Version" are not (Actors; for the Assistant ⚠ [A13](#a13)).
    - **The Production stage's button**: the Production stage view still
-     shows each of them a "Schedule For Publication" ("Post the
-     preprint") button; pressing it only lands back on the Publication
-     area, where nothing more is offered (Rule 2).
+     shows each of them a "Schedule For Publication" button; pressing it
+     only lands back on the Publication area, where nothing more is
+     offered (Rule 2).
    - **Control**: the Journal Manager on the same submission is offered
      the publish button and "Create New Version" (Actors rows 1, 5).
      <sup>s8</sup>
+
+   A preprint server has no Assistant, and its Moderator, assigned as a
+   deciding editor, lacks the controls by a defect ⚠ [A2](#a2), so it
+   runs no such scenario.
 
 9. **Unschedule**
 
@@ -1012,8 +1016,9 @@ Left out of the scenarios above, by reason:
     review (Actors row 4): scenario 17 reads the press's publishing
     controls only, the header on the journal alone
 - **Nothing new to test**:
-  - a Guest Editor and a recommending editor without the controls
-    (Actors): the absence scenario 8's Section Editor and Assistant read
+  - a Guest Editor assigned as a recommending editor, without the
+    controls (Actors): the absence scenario 8's recommending Section
+    Editor reads
   - the "Section" select always holding a value, with no empty choice and
     no required mark {OJS OPS} (Fields): the entry page scenario 10 saves
   - Cover Image, Pages and URL Path (Fields): display extras on the entry
@@ -1034,6 +1039,11 @@ Left out of the scenarios above, by reason:
     self-posting or scheduling on or off (Settings): what scenarios 1,
     14, 15 and 16 do at the defaults
 - **Register carries it**:
+  - A2 (an assigned Section Editor or Guest Editor, and a preprint
+    server's Moderator, as deciding editors without the publish button,
+    "Unpublish" and "Create New Version", and the Production stage
+    view's button leading them to that Publication area; Actors, Rule 2;
+    scenario 8 marks it)
   - A3 (the journal's button reading "Publish" only once a final-stage
     version is published; a published non-final version leaving the
     submission off the published lists and a press's catalog page down;
@@ -1121,6 +1131,7 @@ badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|------------------------------|------|--------|--------|
+| [A2](#a2) | Section Editors, Series Editors and Moderators assigned to a submission get no publish button, no "Unpublish" and no "Create New Version", which 3.4 gave them and the server still allows | 🐞 | medium | issues (claude), 2026-12-08 — re-verified |
 | [A5](#a5) | Readers never see a new version's Summary of Changes, though the editor is told it appears publicly | 🐞 | high | issues (claude), 2026-10-02 — re-verified |
 | [A6](#a6) | Creating a new version, still unpublished, makes the reader page say "Published {today} — Updated on {real date}" | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [A10](#a10) | In French the "Create New Version" dialog and the Publication Settings / Preprint Entry page show raw codes; the versions to copy from cannot be told apart | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1134,11 +1145,11 @@ badges, Impact and Basis: [Reading a spec](GLOSSARY.md#reading-a-spec).
 | [OPS4](#ops4) | Every post, the first included, sends "New Version Posted Acknowledgement"; the first-post acknowledgement never goes out | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [OPS6](#ops6) | The first-post acknowledgement's "Preprint URL" links the preprint's editorial workflow, not its public page | 🐞 | latent | — |
 | [A1](#a1) | The new-version email announces itself to editors but goes to every stage-assigned user, the submitting author included | ❓ | user-visible | — |
-| [A2](#a2) | Publishing is offered to managers only, although the app's deeper plumbing names Section Editors and Assistants; on a preprint server that leaves Moderators without a Post button | ❓ | user-visible | — |
 | [A3](#a3) | A published non-final version leaves the submission itself listed as unpublished, and a press's catalog page down | ❓ | user-visible | — |
 | [A4](#a4) | Switching the Publication Stage silently re-selects "Minor Revision", discarding the user's choice | ❓ | minor | — |
 | [A7](#a7) | The press's and preprint server's confirmation shows a requirement-shaped stage sentence under "All … requirements have been met" | ❓ | minor | — |
 | [A9](#a9) | Unassigned versions made the same day carry identical names in every version list | ❓ | minor | — |
+| [A13](#a13) | Assistants assigned on Production get no publish button, no "Unpublish" and no "Create New Version", which 3.4 gave them | ❓ | user-visible | — |
 | [OJS6](#ojs6) | With a summary required, a version with saved details skips the refused panel and would publish without one | ❓ | latent | — |
 | [OJS7](#ojs7) | A title typed with markup may run as script in the editor's browser when Crossref's publish warning names it | ❓ | user-visible | — |
 | [OMP1](#omp1) | The press's publish confirmation promises to make the entry public while a future date schedules it instead | ❓ | minor | — |
@@ -1161,25 +1172,22 @@ notice's editorial wording say so; the send filters by assignment, not
 role. Since: 2026-08-29 · Basis: probe. <sup>[f-a1](#fn-a1)</sup>
 
 <a id="a2"></a>
-**A2 — Publishing is managers-only on screen** · ❓ · user-visible.
-The publish/unpublish buttons and "Create New Version" appear only for
-Journal Managers, Editors and Site Administrators who are not limited to
-recommendations. Assigned Section Editors, Guest Editors and Assistants
-see none of them. The application's deeper plumbing names those roles for
-the same acts, so screen and plumbing disagree about who may publish.
-Worse, the Production stage view offers the SAME excluded roles a button
-labeled "Schedule For Publication" / "Post the preprint" that is only a
-navigation shortcut. Pressed, it lands on a Publication area where they
-have nothing to press. On a preprint server the excluded set includes the
-Moderator role, the role the submission screens tell authors will "review
-and post" their preprint. For a Moderator that dead-end shortcut is the
-only Post-labeled control anywhere. Question: is manager-only the intended
-narrowing, and is the Moderator exclusion intended on a preprint server?
-Lean: the narrowing looks deliberate in the new dashboard, but the
-Moderator case contradicts the server's own texts and needs a ruling.
-Since: 2026-08-29 · Basis: probe (the absent controls and the dead-end
-button, every app; the wider server roster is a code reading).
-<sup>[f-a2](#fn-a2)</sup>
+**A2 — Section Editors, Series Editors and Moderators assigned to a submission get no publish button, no "Unpublish" and no "Create New Version"** · 🐞 · medium.
+A Section Editor assigned to a submission as a deciding editor (a Series
+Editor on a press, a Moderator on a preprint server) opens its
+Publication area and finds no publish button ("Schedule For
+Publication", "Publish", "Post"), on a published version no "Unpublish"
+("Unpost"), and no "Create New Version" in the side menu. Nothing on
+screen says why, and a Guest Editor meets the same. Up to 3.4 these
+editors had all three, and the server still lets them publish, unpublish
+and create a version: only the screen stopped offering them. The
+Production stage view's "Schedule For Publication" button ("Post the
+preprint") still leads them to that page with nothing to press. A
+Journal Manager or Editor has to publish in their place; on a preprint
+server that is every post, though the server's own submission screens
+tell authors a moderator will "review and post" their preprint.
+Since: 2024-10-03 (pkp/ui-library#418) · Basis: probe, 2026-12-08 (the
+Guest Editor and 3.4 are a code reading). <sup>[f-a2](#fn-a2)</sup>
 
 <a id="a3"></a>
 **A3 — Only a final-stage version counts for the submission** · ❓ ·
@@ -1366,6 +1374,23 @@ is lost, but the history credits the editor with an upload. Until
 2026-10-27 a journal and a preprint server logged only the version; a
 press has always logged its formats' files this way.
 Since: 2026-10-27 (pkp/pkp-lib#13637; on 3.5 the same day) · Basis: probe, 2026-10-28. <sup>[f-a12](#fn-a12)</sup>
+
+<a id="a13"></a>
+**A13 — Assistants assigned on Production get no publish button, no "Unpublish" and no "Create New Version", which 3.4 gave them** · ❓ · user-visible.
+An Assistant assigned to a submission's Production stage on a journal or
+press (a Layout Editor, for one) finds no publish button, on a published
+version no "Unpublish", and no "Create New Version" in its Publication
+area. Up to 3.4 an Assistant assigned there had all three, and the
+server still accepts a publish, an unpublish or a new version from one.
+Like a Section Editor ([A2](#a2)), the Assistant is still offered the
+Production stage view's "Schedule For Publication" button, which lands
+on the Publication area with nothing to press. Question:
+should an Assistant assigned on Production publish? Lean: no, the
+narrowing looks deliberate, since publishing is an editor's act; but
+then the server should refuse an Assistant too, so that screen and
+server agree. Since: 2024-10-03 (pkp/ui-library#418) · Basis: probe,
+2026-12-08 (the server and 3.4 are a code reading).
+<sup>[f-a13](#fn-a13)</sup>
 
 ### OJS
 
@@ -1558,7 +1583,7 @@ and `currentUserCanRecommendOnly` is false on that stage (the OJS
 All three `workflowConfigEditorial*.js` return an empty right-hand
 control set when `!permissions.canPublish` and gate the side menu's
 `publication_create_new_version` item the same way. Server-side the
-publish routes admit more (fn-a2).
+publish routes admit more (fn-a2, fn-a13).
 
 <a id="fn-b"></a>
 **b** — OPS `Repository::canCurrentUserPublish()`: non-authors true;
@@ -2274,23 +2299,68 @@ links to the editorial dashboard URL
 Submissions.
 
 <a id="fn-a2"></a>
-**f-a2** — UI gate fn-a vs server rosters: the publish API routes and
-the legacy modal admit `SUB_EDITOR` and `ASSISTANT` (`SITE_ADMIN` on
-the modal), and the OPS variants add `AUTHOR`; only the client-side
-`canPublish` narrows to managers. The screens never offer the act, so
-only the offer's absence is probe-able; the roster mismatch itself is a
-code observation. OPS Moderator = the sub-editor slot
-(glossary Part II), hence no Post button by the same gate. Live-probed
-2026-08-29: assigned deciding and recommend-only Section Editors, a
-Series Editor, Layout Editors (Assistant), the OPS Moderator and
-submitting authors all lacked the top-right buttons (the container
-absent from the DOM) and the "Create New Version" item, while every
-version page and the status readout rendered. The stage views'
-"Schedule For Publication" / "Post the preprint" button
-(`getActionItems`, `action: 'navigateToMenu'`, no permission gate) was
-pressed live as a Section Editor (OJS) and as the Moderator (OPS): the
-page moved to the Publication area's "Title & Abstract", no dialog
-opened, and no publish controls appeared.
+**f-a2** — UI gate fn-a against the server: `PKPSubmissionController::authorize()`
+admits `publishPublication`, `unpublishPublication` and
+`versionPublication` for `$productionStageAccessRoles` (manager,
+sub-editor, assistant) through
+`new StageRolePolicy(…, WORKFLOW_STAGE_ID_PRODUCTION, false)`, i.e. any Production-stage role not
+"recommend only", and the legacy modal admits the same (OPS's
+`OPSPublishHandler` adds `AUTHOR`); only the client-side `canPublish`
+narrows to managers. The stage views' "Schedule For Publication" / "Post
+the preprint" button (`getActionItems`, `action: 'navigateToMenu'`)
+reads no permission: OJS's Production stage and, on `main` and `ore` (not
+3.5), OJS's Submission stage push it unconditionally, OPS's while the active stage
+is Production; OMP's own config has none and inherits OJS's (fn-k). OPS
+Moderator = the sub-editor slot (glossary Part II); a journal's Guest
+Editor is the same role (`0x00000011` in OJS's
+`registry/userGroups.xml`), read in the code, not walked. Introduced by
+pkp/ui-library#418 (619f90a9, 2024-10-03, "I7495 new workflow page"),
+first in ui-library's tag `3_5_0-0`; a later change to the same
+function, pkp/pkp-lib#10769 ("Permission logic improvements to be
+consistent with 3.4", 4a065766, 2025-02-03), kept the list. 3.4 and 3.3
+(read in the code): `PKPWorkflowHandler` set `$canPublish` for any
+editorial stage assignment on Production not "recommend only" (from
+pkp/pkp-lib#5234), and OJS's and OPS's `templates/workflow/workflow.tpl`
+drew the buttons on it (OMP's on `$canAccessProduction`). The team's
+statement of intent, pkp/pkp-lib#6875: "Subeditors (section editors,
+series editors, moderators) should be allowed to publish as long as
+their user group is assigned to the production stage (yes by default)."
+pkp/pkp-lib#13808, filed by the team's QA, is this fault; its one
+comment, by a team member, defers it to a 3.5 patch release.
+Live-probed 2026-08-29: assigned deciding and recommend-only Section
+Editors, a Series Editor, the OPS Moderator and submitting authors all
+lacked the top-right buttons (the container absent from the DOM) and the
+"Create New Version" item, while every version page and the status
+readout rendered; the stage views' button, pressed as a Section Editor
+(OJS) and as the Moderator (OPS), moved the page to the Publication
+area's "Title & Abstract", no dialog opened, and no publish controls
+appeared. Walked 2026-12-08 on dataset installs (pkp/datasets 4442b7e2,
+PostgreSQL, PHP 8.3), `main` and `stable-3_5_0`, the three apps:
+`dbuskins` (Section Editor; Series Editor; Moderator, none "recommend
+only") on OJS submission 5 (Production) and 17 (published), OMP book 1
+and OPS preprints 1 and 2 found the top right empty and no "Create New
+Version", with the form, "Change" beside the submission language and
+"Status: Unscheduled" / "Unposted" / "Published" / "Posted" in place, no
+message and no request refused; OJS's and OPS's Production-stage button
+opened that page and nothing else; `dbarnes` (Journal editor; Press
+editor; the server's manager) saw every control on the same pages; on
+3.5 "Create New Version" is a button beside "Unpublish", not a menu
+item, and was equally absent. `minoue` assigned "recommend only" (OJS 2,
+OMP 6) had no publishing control, as intended. Fix trial on `main`, the
+three apps: with `useWorkflowPermissions()` letting `ROLE_ID_SUB_EDITOR`
+on Production set `canPublish` (still never for "recommend only"),
+`dbuskins` got the controls, published, made version 1.1 and unpublished
+("Unpost"), with no request refused. Walked on `ore` 2026-12-09 with
+the kept walk `shared/playwright/checks/issues/section-editor-not-offered-publish/walk.js`
+(OJS `ore` `e7af7e243b`, ui-library `4ce45cf3`, the same
+`useWorkflowPermissions.js` as `main`'s; PKP's default test dataset,
+PostgreSQL): `dbuskins` on submission 5 (Production) and 17
+(published) found the top right empty and no "Create New Version", no
+request refused; the Production stage's "Schedule For Publication"
+opened "Title & Abstract" and nothing else; `dbarnes` saw "Schedule For
+Publication" and "Unpublish" and "Create New Version" on the same
+pages.
+Issue report: [pkp-e2e#1209](https://github.com/pkp/e2e/issues/1209) ([docs/issues/pkp-lib-13808-section-editor-not-offered-publish.md](../../../../docs/issues/pkp-lib-13808-section-editor-not-offered-publish.md)).
 
 <a id="fn-a3"></a>
 **f-a3** — `getStatusByPublications()` requires a published/scheduled
@@ -2466,6 +2536,24 @@ OPS: a `bool $log = true` flag on `add()`, as `edit()` has, passed
 (`checks/sync/pkp-lib-13637/fix.diff`): only the version's own lines,
 the copy kept. Kept check `checks/sync/pkp-lib-13637/version-log.js`.
 Report `docs/issues/2026-10-28-pkp-lib-13637.md`.
+
+<a id="fn-a13"></a>
+**f-a13** — Same client-side gate as fn-a and fn-a2: `canPublish` reads
+`ROLE_ID_SITE_ADMIN | ROLE_ID_MANAGER` only, while
+`PKPSubmissionController::authorize()` admits `ROLE_ID_ASSISTANT` among
+`$productionStageAccessRoles` for `publishPublication`,
+`unpublishPublication` and `versionPublication` (read in the code; an
+Assistant's publish request was not sent, since no screen offers it). 3.4
+(read in the code): `PKPWorkflowHandler` set `$canPublish` for any
+editorial stage assignment on Production, assistants included. The
+issue report on A2 (fn-a2) leaves Assistants as they are: whether a
+Layout Editor should publish is left to the team. Live-probed
+2026-08-29: Layout Editors (OJS, OMP) assigned on Production lacked the
+top-right buttons and "Create New Version"; the stage view's button
+reaches them by the same unconditional push (fn-a2). Walked 2026-12-08 on the dataset
+installs of fn-a2: `gcox` as Layout Editor (OJS submission 5, OMP book
+4) had no publishing control, on `main` with the report's fix in and
+out. A preprint server has no Assistant group by default.
 
 <a id="fn-ojs1"></a>
 **f-ojs1** — Live 2026-08-28 (metadata spec, register A1): with
@@ -2748,12 +2836,15 @@ version is the round's own and the picker arrives pre-filled (fn-o).
 versions (one published); open via My Submissions.
 
 <a id="fn-s8"></a>
-**s8 — scenario 8 seeding.** Assign the Section Editor / Series Editor /
-Moderator and (OJS/OMP) an Assistant to the Production stage of an
-unpublished scratch submission; record the Publication area's controls
-for each, and press the Production stage view's "Schedule For
-Publication" / "Post the preprint" button once per role (it navigates
-only — fn-a2). Cross-app control for the exclusivity claim in Actors.
+**s8 — scenario 8 seeding.** Assign a Section Editor / Series Editor
+with "recommend only" ticked on the assignment, and an Assistant (Layout
+Editor), to the Production stage of an unpublished scratch submission;
+record the Publication area's controls for each, and press the
+Production stage view's "Schedule For Publication" button once per role
+(it navigates only — fn-a2). Cross-app control for the exclusivity claim
+in Actors. Until 2026-12-09 the scenario took a deciding Section Editor
+(and on a preprint server the Moderator), whose missing controls are now
+A2's defect, so no test asserts them.
 
 <a id="fn-s9"></a>
 **s9 — scenario 9 seeding.** Journal: scenario 11's scheduled article.

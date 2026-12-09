@@ -10,9 +10,11 @@
  * Deliberately NOT covered (register IDs from the spec's Findings register —
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap): A1 ❓
  * (S4 asserts the participating editor's receipt and the reviewer's
- * silence; the submitting author's copy is asserted neither way), A2 ❓
- * (S8 asserts what the screens offer; the server-side roster is a code
- * observation), A3 ❓ (every published version here is a Version of
+ * silence; the submitting author's copy is asserted neither way), A2 🐞
+ * (a deciding Section Editor without the publish controls: S8's Section
+ * Editor is assigned "recommend only" (spec fn-s8), so its absence is the
+ * intended one), A13 ❓ (S8 asserts what the Assistant's screens offer;
+ * the server-side roster is a code observation), A3 ❓ (every published version here is a Version of
  * Record; S6's published-submission button reads "Publish" and is matched
  * by regex, never asserted), A4 ❓ (S6 asserts "Minor Revision" greyed for
  * a stage with no versions; the silent re-select is not), A5 🐞 (S5 saves
@@ -917,12 +919,13 @@ test.describe('publish, schedule & versions', () => {
             title: `Submission ${tag}s`,
             decisions: ['skipExternalReview', 'sendToProduction'],
             participants: [
-                {username: `${tag}se`, role: 'sectionEditor'},
+                {username: `${tag}se`, role: 'sectionEditor', recommendOnly: true},
                 {username: `${tag}le`, role: 'layoutEditor'},
             ],
         });
 
-        // An assigned Section Editor and an assigned Assistant: the
+        // A Section Editor assigned as a recommending editor ("recommend
+        // only") and an assigned Assistant: the
         // Publication pages render (status readout as positive control)
         // but carry no publish controls; the Production stage view still
         // shows them a "Schedule For Publication" button that only lands
