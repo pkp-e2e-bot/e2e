@@ -1819,6 +1819,7 @@ removes the broken submission. It needs a file with a section
 abbreviation this journal or server does not use, such as a file from
 another journal. {OJS OPS}
 Basis: probe, 2026-10-01. <sup>f-a9</sup>
+Report: refresh owed — the pkp-lib triage's two reads of pkp/pkp-lib#9755 (2026-12-09) both read 3.3 as affected: `NativeXmlArticleFilter::process()` calls `ArticleSearchIndex::submissionMetadataChanged()`, which fails on the missing current publication (the issue's fatal error) inside `importSubmissions()`, before `NativeImportExportPlugin::display()` reaches `removeImportedObjects()`, so the submission stays; the report's 3.3 "none" rests on that clean-up. Re-read 3.3's Affects, and add pkp/pkp-lib#9755 to Upstream (done) (2026-12-09)
 
 <a id="a10"></a>
 **A10 — Native XML export list: no "Stages" filter finds published submissions** · 🐞 · low.
