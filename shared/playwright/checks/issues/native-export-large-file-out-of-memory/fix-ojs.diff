@@ -1,0 +1,115 @@
+--- a/lib/pkp/plugins/importexport/native/filter/NativeExportFilter.php
++++ b/lib/pkp/plugins/importexport/native/filter/NativeExportFilter.php
+@@ -112,6 +112,26 @@
+     }
+ 
+     /**
++     * Create an <embed encoding="base64"> node holding a file's contents.
++     *
++     * The file is read and encoded a few MB at a time, so PHP never holds the
++     * whole file or its base64 copy, and the export's memory use does not
++     * grow with the size of the files it embeds.
++     */
++    public function createEmbedNode(\DOMDocument $doc, string $filePath): \DOMElement
++    {
++        $embedNode = $doc->createElementNS($this->getDeployment()->getNamespace(), 'embed');
++        $embedNode->setAttribute('encoding', 'base64');
++        $handle = fopen($filePath, 'rb');
++        // A multiple of 3 bytes, so the encoded chunks join into one valid base64 text.
++        while (($chunk = fread($handle, 3 * 1024 * 1024)) !== false && $chunk !== '') {
++            $embedNode->appendChild($doc->createTextNode(base64_encode($chunk)));
++        }
++        fclose($handle);
++        return $embedNode;
++    }
++
++    /**
+      * Set xml filtering opts
+      */
+     public function setOpts(array $opts): void
+--- a/lib/pkp/plugins/importexport/native/filter/SubmissionFileNativeXmlFilter.php
++++ b/lib/pkp/plugins/importexport/native/filter/SubmissionFileNativeXmlFilter.php
+@@ -172,9 +172,7 @@
+             $submissionFileNode->appendChild($revisionNode);
+ 
+             if (!($this->opts['no-embed'] ?? false)) {
+-                $embedNode = $doc->createElementNS($deployment->getNamespace(), 'embed', base64_encode(file_get_contents($localPath)));
+-                $embedNode->setAttribute('encoding', 'base64');
+-                $revisionNode->appendChild($embedNode);
++                $revisionNode->appendChild($this->createEmbedNode($doc, $localPath));
+                 continue;
+             }
+ 
+--- a/lib/pkp/plugins/importexport/native/filter/PKPNativeFilterHelper.php
++++ b/lib/pkp/plugins/importexport/native/filter/PKPNativeFilterHelper.php
+@@ -52,9 +52,7 @@
+             $coverNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'cover_image', htmlspecialchars($coverImageName, ENT_COMPAT, 'UTF-8')));
+             $coverNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'cover_image_alt_text', htmlspecialchars($coverImage['altText'] ?? '', ENT_COMPAT, 'UTF-8')));
+ 
+-            $embedNode = $doc->createElementNS($deployment->getNamespace(), 'embed', base64_encode(file_get_contents($filePath)));
+-            $embedNode->setAttribute('encoding', 'base64');
+-            $coverNode->appendChild($embedNode);
++            $coverNode->appendChild($filter->createEmbedNode($doc, $filePath));
+             $coversNode->appendChild($coverNode);
+         }
+ 
+--- a/lib/pkp/classes/plugins/ImportExportPlugin.php
++++ b/lib/pkp/classes/plugins/ImportExportPlugin.php
+@@ -326,11 +326,14 @@
+         $foundErrors = $deployment->isProcessFailed();
+ 
+         if (!$foundErrors) {
+-            $exportXml = $result->saveXml();
+-
+-            if ($exportXml) {
+-                $dateFilenamePart = new DateTime();
+-                $this->writeExportedFile($exportFileName, $exportXml, $deployment->getContext(), $dateFilenamePart);
++            $dateFilenamePart = new DateTime();
++            $exportPath = $this->getExportFileName($this->getExportPath(), $exportFileName, $deployment->getContext(), '.xml', $dateFilenamePart);
++            $fileManager = new FileManager();
++            if (!$fileManager->fileExists(dirname($exportPath), 'dir')) {
++                $fileManager->mkdirtree(dirname($exportPath));
++            }
++            if ($result->save($exportPath)) {
++                $fileManager->setMode($exportPath, FileManager::FILE_MODE_MASK);
+                 $templateMgr->assign('exportedFileDatePart', $dateFilenamePart->format(self::EXPORT_FILE_DATE_PART_FORMAT));
+                 $templateMgr->assign('exportedFileContentNamePart', $exportFileName);
+             }
+--- a/lib/pkp/plugins/importexport/native/PKPNativeImportExportCLIToolKit.php
++++ b/lib/pkp/plugins/importexport/native/PKPNativeImportExportCLIToolKit.php
+@@ -45,8 +45,7 @@
+         $foundErrors = $deployment->isProcessFailed();
+ 
+         if (!$foundErrors) {
+-            $xml = $result->saveXml();
+-            file_put_contents($xmlFile, $xml);
++            $result->save($xmlFile);
+             echo $c(__('plugins.importexport.native.export.completed'))->green()->bold() . PHP_EOL . PHP_EOL;
+         } else {
+             echo $c(__('plugins.importexport.native.processFailed'))->red()->bold() . PHP_EOL . PHP_EOL;
+--- a/plugins/importexport/native/filter/IssueGalleyNativeXmlFilter.php
++++ b/plugins/importexport/native/filter/IssueGalleyNativeXmlFilter.php
+@@ -122,9 +122,7 @@
+         $issueFileNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'date_uploaded', date('Y-m-d', strtotime($issueFile->getDateUploaded()))));
+         $issueFileNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'date_modified', date('Y-m-d', strtotime($issueFile->getDateModified()))));
+ 
+-        $embedNode = $doc->createElementNS($deployment->getNamespace(), 'embed', base64_encode(file_get_contents($filePath)));
+-        $embedNode->setAttribute('encoding', 'base64');
+-        $issueFileNode->appendChild($embedNode);
++        $issueFileNode->appendChild($this->createEmbedNode($doc, $filePath));
+ 
+         $issueGalleyNode->appendChild($issueFileNode);
+         return true;
+--- a/plugins/importexport/native/filter/NativeFilterHelper.php
++++ b/plugins/importexport/native/filter/NativeFilterHelper.php
+@@ -87,9 +87,7 @@
+             $coverNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'cover_image', htmlspecialchars($coverImage, ENT_COMPAT, 'UTF-8')));
+             $coverNode->appendChild($doc->createElementNS($deployment->getNamespace(), 'cover_image_alt_text', htmlspecialchars($object->getCoverImageAltText($locale), ENT_COMPAT, 'UTF-8')));
+ 
+-            $embedNode = $doc->createElementNS($deployment->getNamespace(), 'embed', base64_encode(file_get_contents($filePath)));
+-            $embedNode->setAttribute('encoding', 'base64');
+-            $coverNode->appendChild($embedNode);
++            $coverNode->appendChild($filter->createEmbedNode($doc, $filePath));
+             $coversNode->appendChild($coverNode);
+         }
+ 
