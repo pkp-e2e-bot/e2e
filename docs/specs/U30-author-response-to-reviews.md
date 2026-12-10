@@ -115,7 +115,9 @@ two fields as plain text (Rules 9, 10).
    Once an editor has saved a change to the response (Rule 10a), the
    cell also carries the badge "Last modified by {name}" under its text,
    {name} being the editor who saved last. Every author row shows the same
-   cell: the status is the round's, not the person's. <sup>d</sup>
+   cell: the status is the round's, not the person's. What a Funding
+   Coordinator's cell reads once the response is complete is open
+   ⚠ [A17](#a17). <sup>d</sup>
 
 <a id="ready"></a>
 3. **When "Request Response" is enabled.** The round is **ready** when it
@@ -1141,6 +1143,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [OMP1](#omp1) | Press author's "Submit Author Response" email button opens a review round with nothing to respond in | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [A6](#a6) | Under a minimum, the request email says every review is in while one is still due | ❓ | minor | — |
 | [A8](#a8) | A cancelled reviewer's effect on readiness and on the email was not seen | ❓ | minor | — |
+| [A17](#a17) | A Funding Coordinator's table reads "Response submitted on …" for a response already marked complete | ❓ | minor | with the team (the developer, 2026-12-10) |
 
 ### All apps
 
@@ -1228,6 +1231,17 @@ request to go out or a refusal that says no author can receive it; the
 mail error names neither the author nor the cause. Rarely met: it needs
 the account disabled during the minutes the page stands open.
 Basis: probe, 2026-12-09. <sup>f-a16</sup>
+
+<a id="a17"></a>
+**A17 — A Funding Coordinator reads "submitted" for a completed response** · ❓ · minor.
+Once an editor has pressed "Mark as Complete", the editors' "Author
+Response" table reads "Response completed by {name}", but a Funding
+Coordinator assigned to the stage reads "Response submitted on {date}",
+with no "Last modified by" badge, after a fresh sign-in. Question: should
+the Funding Coordinator see the same state as the editors? Lean: yes; the
+cell claims a state the response has left, and the Funding Coordinator
+already reads the response itself. The team has it under review. Basis:
+probe. <sup>f-a17</sup>
 
 ### OMP
 
@@ -1376,6 +1390,9 @@ Issue report: [pkp-e2e#816](https://github.com/pkp/e2e/issues/816) ([docs/issues
 
 <a id="fn-f-a16"></a>
 **f-a16** — Note u. With no enabled recipient left, `NotifyAuthors::sendAuthorEmail()` hands `Mail::send()` a message without a To header, and the mailer throws "An email must have a "To", "Cc", or "Bcc" header."; `PKPReviewController::requestAuthorResponse()` has not yet marked the round as asked, so nothing is recorded. Live-probed 2026-12-09 on OJS `main`, two runs: the page opened with the sole assigned author enabled, the account disabled from the manager's browser, then "Submit Request": `POST api/v1/reviews/{submissionId}/{roundId}/authorResponse/requestResponse` answered 500 and the page showed the dialog "Error" / that sentence with one button "OK", the request page still behind it; the author's mailbox stayed empty, and with the account enabled again the author's view showed no "Author Response" card and the editor's row read "Ready to invite author". OMP shares the send code (no override in the app) and was not driven.
+
+<a id="fn-f-a17"></a>
+**f-a17** — Note v. `ReviewRoundAuthorResponseResource::toArray()` sends `dateConfirmed` only to a user `canUserAccessAuthorResponses()` with `ROLE_ID_SUB_EDITOR` (managers included) or `ROLE_ID_AUTHOR`, and `confirmationChangedByUser` and `lastModifiedByUser` only to the former; `AuthorResponseRequestManagerCellStatus.vue` chooses "completed by" on `authorResponse.dateConfirmed`, so for a Funding Coordinator it takes the "submitted on" branch. Live-probed 2026-12-07 on OJS at the PR heads of note v (`.reports/sync/qa1207/`, `qa-complete-asst-menu-ojs.json` and `qa-retry-asst-ojs.json`), in two scratch journals: the assigned Section Editor's table read "Response completed by Sam Sectioned" with "Last modified by Sam Sectioned", the assigned Funding Coordinator's "Response submitted on 2026-12-07" with no badge; no failed request. Reported in the PR review of pkp/pkp-lib#13523 (item 1); the developer answered on 2026-12-10 that the team is reviewing it, and the PRs merged with the behaviour as driven.
 
 <a id="fn-f-omp1"></a>
 **f-omp1** — Note a for the missing components; note h for the shared `DecisionRequestRevisionsNotifyAuthor` and template. Seen 2026-07-31 on a press during the review-stage probes (recorded in the review stage spec's note a: no Author Response panel in either view, console clean, while the author still received the letter inviting a response). Re-observed 2026-09-06 on the current build: no table on `workflow_3_{round}` or `workflow_2_{round}`; the typed page renders, `POST …/requestResponse` 200, the email's anchor `…mySubmissions?workflowSubmissionId={id}&workflowMenuKey=workflow_3_{round}&reviewResponseAction=respond`; the Request Revisions wizard's "Notify Authors" message and the "Your submission has been reviewed and we encourage you to submit revisions" email carry the same anchor; the author lands on External Review with the headings "Round 1 Status", "Notifications", "Revisions Uploaded", "Review Tasks & Discussions", no "Author Response" and no window, console clean (own console listeners; the kit's `screen()` does not capture it).
