@@ -11,16 +11,20 @@
  *
  * - AuthorResponseTable — the editorial view's "Author Response" table: the
  *   "Request Response" header button, the per-author rows (Author cell,
- *   Response Status cell, the "…" More Actions menu with "View"/"Delete"),
- *   and the "Delete" confirm dialog.
+ *   Response Status cell, the submitter's "View Response" button, the "…"
+ *   More Actions menu with "View"/"Delete", and "Revert Decision" once the
+ *   response is complete), the "Delete" and "Revert this decision?" dialogs.
  * - AuthorResponseCard — the author view's "Author Response" card: its
  *   status line and the "Submit Response" / "View Submitted Response"
  *   button.
- * - AuthorResponseWindow — the side window both views open: the author's
- *   "Submit Your Response to Reviewer Feedback" and the editor's "Author
- *   Response to Reviews", with the rich-text "Author Response" body, the
- *   "Authors" checkboxes, and the "Submit Response" / "Save" / "Cancel"
- *   buttons.
+ * - AuthorResponseWindow — the side windows: the author's "Submit Your
+ *   Response to Reviewer Feedback" (the form with the rich-text "Author
+ *   Response" body, the "Authors" checkboxes, "Submit Response" and
+ *   "Cancel"; once submitted the same title opens read-only, closed by its
+ *   "Close"), the editor's read-only "Author Response to Reviews" ("Cancel",
+ *   "Modify Response", "Mark as Complete" with their confirmations), and the
+ *   editor's "Modify Author Response" form ("Save Changes", "Cancel")
+ *   (pkp-lib#13523, #13524, #13525).
  * - RequestAuthorResponsePage — the full "Request Author Response" email
  *   page reached from "Request Response" or by its typed address: the "To"
  *   recipients, "Subject", the TinyMCE "Message", "Cancel"/"Submit Request"
@@ -36,6 +40,10 @@
 const {expect} = require('@playwright/test');
 const {BasePage} = require('../../../../shared/playwright/pages/BasePage.js');
 const {closeMenu} = require('../../../../shared/playwright/support/menus.js');
+const {waitForEditorReady, editorIdOf} = require('../../../../shared/playwright/support/richtext.js');
+
+/** One of the given `Y-m-d` days, for a regex (a read bracketed around midnight). */
+const anyDay = (days) => `(${[].concat(days).join('|')})`;
 
 /** Status-cell wordings (Rule 2). Read case-insensitively — the "Ready…" cell
  * is title-cased by CSS (innerText "Ready To Invite Author", DOM "Ready to
@@ -43,6 +51,16 @@ const {closeMenu} = require('../../../../shared/playwright/support/menus.js');
 const STATUS = {
     awaiting: /Awaiting reviews/i,
     ready: /Ready to invite author/i,
+    /** The table's status once a request is sent (pkp-lib#13525). */
+    requested: /Response Requested/i,
+    /** The line under "Response Requested": the request's date. */
+    requestSentOn: (days) =>
+        new RegExp(`Request sent on ${anyDay(days)}\\. Waiting for the author to respond\\.`, 'i'),
+    /** The table's status once a response is in and not complete. */
+    submittedOn: (days) => new RegExp(`Response submitted on ${anyDay(days)}`, 'i'),
+    /** The table's status once an editor marked the response complete. */
+    completedBy: (name) => new RegExp(`Response completed by ${name}`, 'i'),
+    /** The author's card once a response is in (the card keeps this wording). */
     submittedBy: (name) => new RegExp(`A response was submitted by ${name}`, 'i'),
 };
 
@@ -100,6 +118,15 @@ exports.AuthorResponseTable = class AuthorResponseTable extends BasePage {
         return this.row(name).locator('td').nth(1);
     }
 
+    /**
+     * A row's "View Response" button (the Actions column), shown only on the
+     * row of the author who submitted the response; it opens the editor's
+     * read-only "Author Response to Reviews" window.
+     */
+    viewResponseButton(name) {
+        return this.row(name).getByRole('button', {name: 'View Response', exact: true});
+    }
+
     /** A row's "More Actions" ("…") button, present only once a response exists. */
     moreActions(name) {
         return this.row(name).getByRole('button', {name: 'More Actions'});
@@ -147,6 +174,31 @@ exports.AuthorResponseTable = class AuthorResponseTable extends BasePage {
         await expect(dialog).toBeVisible({timeout: 30_000});
         await dialog.getByRole('button', {name: confirm ? 'OK' : 'Cancel', exact: true}).click();
         await expect(dialog).toHaveCount(0, {timeout: 30_000});
+    }
+
+    /** The "Revert this decision?" confirm dialog (a complete response's "…" › "Revert Decision"). */
+    revertDialog() {
+        return this.page.getByRole('dialog', {name: 'Revert this decision?'});
+    }
+
+    /**
+     * Press "…" › "Revert Decision" and confirm with "Revert Decision".
+     * Resolves with the status of the request the confirmation sends; the
+     * table refreshes itself after it (poll the status cell).
+     */
+    async revertDecision(name) {
+        await this.openRowMenu(name);
+        await this.menuItem('Revert Decision').click();
+        const dialog = this.revertDialog();
+        await expect(dialog).toBeVisible({timeout: 30_000});
+        const answer = this.page.waitForResponse(
+            (r) => /\/authorResponse\/\d+\/confirmation$/.test(new URL(r.url()).pathname) && r.request().method() !== 'GET',
+            {timeout: 30_000}
+        );
+        await dialog.getByRole('button', {name: 'Revert Decision', exact: true}).click();
+        const status = (await answer).status();
+        await expect(dialog).toHaveCount(0, {timeout: 30_000});
+        return status;
     }
 
     /**
@@ -209,28 +261,41 @@ exports.AuthorResponseCard = class AuthorResponseCard extends BasePage {
 };
 
 /**
- * The response side window (Rules 8–10). Author view: "Submit Your Response
- * to Reviewer Feedback"; editor view: "Author Response to Reviews". Both hold
- * the rich-text "Author Response" body, one "Authors" checkbox per
- * contributor, and a submit button ("Submit Response" for the author, "Save"
- * for the editor) plus "Cancel".
+ * The response side windows (Rules 8–10, pkp-lib#13523–13525), each a
+ * side-modal dialog named by its title:
+ *
+ * - the author's "Submit Your Response to Reviewer Feedback": before a
+ *   response, the form (the rich-text "Author Response" body, one
+ *   "Authors" checkbox per contributor, "Submit Response", "Cancel");
+ *   after one, the same title opens read-only (the text and the ticked
+ *   authors as plain text, no button but the header's "Close");
+ * - the editor's "Author Response to Reviews" (`{editor: true}`):
+ *   read-only, the submitter's name, the date box, the text, and
+ *   "Cancel", "Modify Response", "Mark as Complete";
+ * - the editor's "Modify Author Response" (`{modify: true}`), the form
+ *   "Modify Response" opens after its confirmation, saved by "Save
+ *   Changes".
  */
 exports.AuthorResponseWindow = class AuthorResponseWindow extends BasePage {
     /**
      * @param {import('@playwright/test').Page} page
-     * @param {{editor?: boolean}} [options] editor view (default author view)
+     * @param {{editor?: boolean, modify?: boolean}} [options] the editor's
+     *   read-only view, or the editor's modify form (default the author's window)
      */
-    constructor(page, {editor = false} = {}) {
+    constructor(page, {editor = false, modify = false} = {}) {
         super(page);
-        this.title = editor
-            ? 'Author Response to Reviews'
-            : 'Submit Your Response to Reviewer Feedback';
-        this.submitLabel = editor ? 'Save' : 'Submit Response';
+        if (modify) {
+            this.title = 'Modify Author Response';
+            this.submitLabel = 'Save Changes';
+        } else {
+            this.title = editor ? 'Author Response to Reviews' : 'Submit Your Response to Reviewer Feedback';
+            this.submitLabel = 'Submit Response';
+        }
     }
 
     /** The open window (the side-modal dialog named by this window's title). */
     modal() {
-        return this.page.getByRole('dialog', {name: this.title});
+        return this.page.getByRole('dialog', {name: this.title, exact: true});
     }
 
     async expectOpen() {
@@ -241,13 +306,46 @@ exports.AuthorResponseWindow = class AuthorResponseWindow extends BasePage {
         await expect(this.modal()).toHaveCount(0, {timeout: 30_000});
     }
 
+    /** The rich-text "Author Response" box's iframe (TinyMCE `<id>_ifr`, the window's first: the primary locale's). */
+    bodyFrame() {
+        return this.modal().locator('iframe').first();
+    }
+
+    /** Every rich-text box of the window (none in a read-only view). */
+    editors() {
+        return this.modal().locator('iframe');
+    }
+
     /** The rich-text "Author Response" body (TinyMCE, first iframe of the window). */
     body() {
-        return this.modal().frameLocator('iframe').first().locator('body');
+        return this.bodyFrame().contentFrame().locator('body');
+    }
+
+    /**
+     * Wait until the body's TinyMCE editor is `initialized`. The window's
+     * title and buttons render before the editor has its content
+     * stylesheets; keys typed into the body before then are wiped by the
+     * editor's init and never reach the form, so "Submit Response" / "Save
+     * Changes" stays greyed for good (patterns.md "UI realities": every
+     * TinyMCE box is ready before the first key;
+     * .reports/flake-1203/u30-submit-response).
+     */
+    async bodyReady() {
+        await expect(this.bodyFrame()).toBeAttached({timeout: 30_000});
+        await waitForEditorReady(this.page, await editorIdOf(this.bodyFrame()));
+    }
+
+    /** Type text into the body at the caret (after the editor is ready). */
+    async typeBody(text) {
+        await this.bodyReady();
+        const body = this.body();
+        await body.click();
+        await body.pressSequentially(text);
     }
 
     /** Replace the body text cleanly (Meta/Ctrl+A then type — Rule 8, pB note). */
     async fillBody(text) {
+        await this.bodyReady();
         const body = this.body();
         await body.click();
         await this.page.keyboard.press('ControlOrMeta+A');
@@ -260,13 +358,23 @@ exports.AuthorResponseWindow = class AuthorResponseWindow extends BasePage {
         return this.modal().getByRole('checkbox', {name});
     }
 
-    /** The submit button ("Submit Response" for the author, "Save" for the editor). */
+    /** Every checkbox of the window (none in a read-only view). */
+    checkboxes() {
+        return this.modal().getByRole('checkbox');
+    }
+
+    /** The form's submit button ("Submit Response" for the author, "Save Changes" in the modify form). */
     submitButton() {
         return this.modal().getByRole('button', {name: this.submitLabel, exact: true});
     }
 
     cancelButton() {
         return this.modal().getByRole('button', {name: 'Cancel', exact: true});
+    }
+
+    /** The side modal's own header "Close" (the author's read-only view has no other way out). */
+    closeButton() {
+        return this.modal().getByRole('button', {name: 'Close', exact: true});
     }
 
     /** The window's intro/description paragraph text. */
@@ -278,7 +386,90 @@ exports.AuthorResponseWindow = class AuthorResponseWindow extends BasePage {
         await this.cancelButton().click();
         await this.expectClosed();
     }
+
+    async close() {
+        await this.closeButton().click();
+        await this.expectClosed();
+    }
+
+    // -- the editor's read-only view --------------------------------------
+
+    modifyButton() {
+        return this.modal().getByRole('button', {name: 'Modify Response', exact: true});
+    }
+
+    markCompleteButton() {
+        return this.modal().getByRole('button', {name: 'Mark as Complete', exact: true});
+    }
+
+    /** The confirmation "Modify Response" raises. */
+    modifyDialog() {
+        return this.page.getByRole('dialog', {name: 'Modify this author response?'});
+    }
+
+    /** The confirmation "Mark as Complete" raises. */
+    markCompleteDialog() {
+        return this.page.getByRole('dialog', {name: 'Mark this author response as complete?'});
+    }
+
+    /**
+     * "Modify Response", then the confirmation's "Modify Author Response":
+     * resolves with the open "Modify Author Response" form, its body editor
+     * ready. The confirmation's text is read by the caller through
+     * `modifyDialog()` before this when it matters (`confirm: false`
+     * stops at the open confirmation).
+     */
+    async openModify({confirm = true} = {}) {
+        await this.modifyButton().click();
+        const dialog = this.modifyDialog();
+        await expect(dialog).toBeVisible({timeout: 30_000});
+        if (!confirm) {
+            return null;
+        }
+        await dialog.getByRole('button', {name: 'Modify Author Response', exact: true}).click();
+        await expect(dialog).toHaveCount(0, {timeout: 30_000});
+        const form = new AuthorResponseWindow(this.page, {modify: true});
+        await form.expectOpen();
+        await form.bodyReady();
+        return form;
+    }
+
+    /**
+     * In the modify form: press "Save Changes" and resolve with the status
+     * of the save it sends, once the form has closed.
+     */
+    async saveChanges() {
+        const answer = this.page.waitForResponse(
+            (r) => /\/authorResponse\/\d+$/.test(new URL(r.url()).pathname) && r.request().method() !== 'GET',
+            {timeout: 30_000}
+        );
+        await this.submitButton().click();
+        const status = (await answer).status();
+        await this.expectClosed();
+        return status;
+    }
+
+    /**
+     * "Mark as Complete", then the confirmation's "Mark as Complete":
+     * resolves with the status of the request the confirmation sends.
+     */
+    async markAsComplete() {
+        await this.markCompleteButton().click();
+        const dialog = this.markCompleteDialog();
+        await expect(dialog).toBeVisible({timeout: 30_000});
+        const answer = this.page.waitForResponse(
+            (r) => /\/authorResponse\/\d+\/confirmation$/.test(new URL(r.url()).pathname) && r.request().method() !== 'GET',
+            {timeout: 30_000}
+        );
+        await dialog.getByRole('button', {name: 'Mark as Complete', exact: true}).click();
+        const status = (await answer).status();
+        await expect(dialog).toHaveCount(0, {timeout: 30_000});
+        return status;
+    }
 };
+
+/** A page notice (toast) by its text (patterns.md pitfall 14c). */
+exports.pageNotice = (page, text) => page.locator('.app__notifications .pkpNotification').filter({hasText: text});
 
 /**
  * The full "Request Author Response" email page (Rules 4, 4a, 14). Reached

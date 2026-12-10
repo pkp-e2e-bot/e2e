@@ -14,11 +14,12 @@ formal written response to them, in one place, before deciding. The editor
 sends the request as an email from a dedicated page; the author answers
 through a window on their own view of the review stage, saying which of the
 submission's contributors the response speaks for; editors read the
-response on the same stage and may correct or remove it. One response
-exists per review round. This spec covers the editor's "Author Response"
-table, the "Request Author Response" page and its email, the author's
-"Author Response" card and the response window, on OJS. The round the
-response belongs to is
+response on the same stage, mark it as complete once read, and may
+modify or remove it. One response exists per review round. This spec
+covers the editor's "Author Response" table, the "Request Author
+Response" page and its email, the author's "Author Response" card, the
+response window and the view a submitted response is read in, on OJS.
+The round the response belongs to is
 [→ review stage & rounds](U26-review-stage-and-rounds.md#rounds); the
 reviews it answers are completed in *Reviewer's review* and read by the
 editor in
@@ -55,18 +56,21 @@ stage spec's row "Open the review stage". <sup>a</sup>
 | Action | Who may, and when |
 |--------|--------------------|
 | **See the "Author Response" table** (editorial view of the review stage) | • Editorial roles; Funding Coordinator when assigned: on every round, always (Rule 1) <sup>c</sup> |
-| **Request a response** ("Request Response" → the "Request Author Response" page) | • Editorial roles: while the round is ready (Rule 3) and holds no response<br>• Funding Coordinator: the button is offered like everyone else's, but pressing it shows the access-denied page instead of the request page ⚠ [A3](#a3) <sup>e</sup> |
+| **Request a response** ("Request Response" → the "Request Author Response" page) | • Editorial roles: while the round is ready, was not asked and holds no response (Rule 3)<br>• Funding Coordinator: never; the table has no "Request Response" button for them <sup>e</sup> <sup>v</sup> |
 | **See the "Author Response" card** (author view) | • Assigned author: while the round is in one of the three states of Rule 6 <sup>h</sup> |
 | **Submit a response** | • Assigned author: once per round, while the card offers "Submit Response" (Rules 6, 8); any assigned author may, naming the contributors it speaks for <sup>j</sup> |
-| **Read a submitted response** | • Assigned author, the submitter or another: "View Submitted Response" on the card (Rule 9)<br>• Editorial roles; Funding Coordinator: row action "View" on the row of the author who submitted it (Rule 10) <sup>k</sup> |
-| **Edit a submitted response** | • Editorial roles: "Save" in the "Author Response to Reviews" window (Rule 10)<br>• Author: never; the window says so (Rule 9)<br>• Funding Coordinator: the window opens with the editors' note, but in place of "Save" it shows a "Submit Response" button that stays greyed [A3](#a3) <sup>k</sup> |
-| **Delete a submitted response** | • Editorial roles: row action "Delete" (Rule 11)<br>• Funding Coordinator: the action is offered like everyone else's, but "OK" in its dialog is refused with the dialog "Error" / "The current role does not have access to this operation." and the response stays [A3](#a3) <sup>l</sup> |
+| **Read a submitted response** | • Assigned author, the submitter or another: "View Submitted Response" on the card, read-only (Rule 9)<br>• Editorial roles; Funding Coordinator: "View Response" on the row of the author who submitted it, or that row's "…" › "View" (Rule 10) <sup>k</sup> |
+| **Modify a submitted response** | • Editorial roles: "Modify Response" in the view, then "Save Changes" (Rule 10a)<br>• Author: never; the view says so (Rule 9)<br>• Funding Coordinator: never; their view has no "Modify Response" (Rule 10) <sup>k</sup> <sup>v</sup> |
+| **Delete a submitted response** | • Editorial roles: row action "Delete" (Rule 11)<br>• Funding Coordinator: never; their "…" holds "View" alone <sup>l</sup> <sup>v</sup> |
+| **Mark a response as complete, or revert that** ("Mark as Complete" in the view; "Revert Decision" in the row's "…") | • Editorial roles (Rule 15)<br>• Funding Coordinator: never; neither control is there for them<br>• Everyone else, the assigned author included: no screen offers it <sup>v</sup> |
 | **Open the request page by its address** | • Editorial roles who may open the submission: the page opens for any of its rounds (Rule 14)<br>• Everyone else (an unassigned Section Editor or Guest Editor, Funding Coordinator, Author, Reviewer, Reader): the access-denied page (Rule 14) <sup>o</sup> |
 
 ## Fields & validation
 
-The request page is an email editor; the response window is a two-field
-form.
+The request page is an email editor; the response window, and the
+editors' "Modify Author Response" window (Rule 10a), is a two-field form.
+Once a response exists, everyone reads it in a view that shows the same
+two fields as plain text (Rules 9, 10).
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
@@ -85,24 +89,32 @@ form.
    each round shows a table headed "Author Response", described "Invite the
    author to respond to reviewer feedback before moving forward", after the
    Reviewers panel and before the discussions. It has one row per assigned
-   author, columns "Author" and "Response Status", and the header button
-   "Request Response"; once a response exists, a third column without a
-   visible heading holds the row actions of Rule 10. In the author view
+   author, columns "Author" and "Response Status", and, for the editorial
+   roles, the header button "Request Response". Once a response exists,
+   two more columns follow: "Actions", holding the link "View Response"
+   on the row of the author who submitted it, and a fourth without a
+   visible heading, holding each row's "More Actions" button (Rule 10).
+   In the author view
    the same stage shows a card headed "Author Response" below the
    "Revisions Uploaded" panel and above the discussions, only in the
    states of Rule 6; in any other state the author sees no card. <sup>c</sup>
 
 <a id="status"></a>
-2. **"Response Status"** reads one of three things:
+2. **"Response Status"** reads, for the editorial roles, one of five
+   things; each {date} in them is a day, written like 2026-12-07:
 
    | Cell | When |
    |------|------|
-   | "Awaiting reviews" | The round is not ready (Rule 3) |
-   | "Ready to invite author" (shown with every word capitalised, "Ready To Invite Author") over "Editor can now request the author's response." | The round is ready and holds no response |
-   | "A response was submitted by {name}" | A response exists; {name} is the person who submitted it |
+   | "Awaiting reviews" | The round is not ready (Rule 3), and no request was sent |
+   | "Ready to invite author" (shown with every word capitalised, "Ready To Invite Author") over "Editor can now request the author's response." | The round is ready, no request was sent, and it holds no response |
+   | "Response Requested" over "Request sent on {date}. Waiting for the author to respond." | A request was sent (Rule 4) and no response exists yet; {date} is the day of the send |
+   | "Response submitted on {date}" | A response exists that is not marked as complete; {date} is the day the author submitted it |
+   | "Response completed by {name}" | An editor marked the response as complete (Rule 15); {name} is that editor |
 
-   Every author row shows the same cell: the status is the round's, not
-   the person's. <sup>d</sup>
+   Once an editor has saved a change to the response (Rule 10a), the
+   cell also carries the badge "Last modified by {name}" under its text,
+   {name} being the editor who saved last. Every author row shows the same
+   cell: the status is the round's, not the person's. <sup>d</sup>
 
 <a id="ready"></a>
 3. **When "Request Response" is enabled.** The round is **ready** when it
@@ -116,11 +128,11 @@ form.
    many reviews stand "Complete" (the editor's "Mark as Complete" in Read
    Review, confirmed with "Mark as Complete" in the dialog "Mark this
    review as complete?"), whatever the other reviewers have done. "Request Response" is
-   greyed until the round is ready and again once a response exists.
-   Sending a request changes nothing on this table: the cell still reads
-   "Ready to invite author" and the button stays enabled, so the next press
-   opens the request page again, whose "Submit Request" is refused while
-   the request stands (Rule 4a) ⚠ [A1](#a1). <sup>e</sup>
+   greyed until the round is ready, and again once a request was sent or
+   a response exists. Back on the round after "Submit Request" (Rule 4),
+   the cell reads "Response Requested" (Rule 2) and the button is
+   greyed, and every other editor of the submission sees the same.
+   <sup>e</sup>
 
 <a id="request-page"></a>
 4. **The "Request Author Response" page.** "Request Response" leaves the
@@ -156,9 +168,10 @@ form.
      no "Delete" since; Rule 11): the same "Unable to complete the
      intended action on resource.", and no email goes out.
 
-   The first two are met only through a typed address (Rule 14), because
-   the button is greyed in both states; the third through the button,
-   which stays enabled after a send (Rule 3). <sup>f</sup>
+   The button is greyed in all three states (Rule 3), so they are met
+   through a typed address (Rule 14), and the third also on a request
+   page that was opened before another editor's request went out.
+   <sup>f</sup>
 
 <a id="email"></a>
 5. **What the email says.** Subject "Request For Author Response To
@@ -230,48 +243,96 @@ form.
    the two fields of Fields, then "Submit Response" (greyed until both fields are
    filled) and "Cancel" (closes, nothing kept). "Submit Response" closes
    the window with no message; the card flips to "A response was submitted
-   by {name}" (Rule 6), and in the editor's table every author row shows
-   the same cell and gains a "More Actions" button ("…") (Rule 10). The
+   by {name}" (Rule 6), and the round's status box changes its line
+   (Rule 16). In the editor's table every author row reads "Response
+   submitted on {date}" and gains a "More Actions" button ("…"), and the
+   submitter's row the link "View Response" (Rule 10). The
    response belongs to the round: a second assigned author sees the
    flipped card with "View Submitted Response" only and cannot add a
    response of their own. <sup>j</sup>
 
 <a id="author-reread"></a>
-9. **Re-reading as the author.** "View Submitted Response" opens the same
-   window with the intro "A review response has been submitted and is
+9. **Re-reading as the author.** "View Submitted Response" opens a
+   read-only view under the same title, "Submit Your Response to Reviewer
+   Feedback", with the intro "A review response has been submitted and is
    displayed below. This response cannot be edited by authors. If you
-   would like any changes, please contact the assigned editor." The text
-   and the ticked contributors are shown in the two fields, which still
-   accept typing and unticking; "Submit Response" stays greyed whatever is
-   changed in them, and "Cancel" closes with nothing saved. <sup>j</sup>
+   would like any changes, please contact the assigned editor." Under the
+   heading "Author Response" it shows the text, and under "Authors" the
+   names of the contributors it speaks for, both as plain text: no box to
+   type in, no checkbox, and no button but the window's "Close" (and, on
+   a journal with a second form language, the button that shows that
+   language's text beside the first). It shows no date. <sup>j</sup>
 
 <a id="editor-window"></a>
-10. **Reading and editing as an editor.** Once a response exists, every
-    author row ends in a "More Actions" button ("…") with "View" and
-    "Delete" (in red); both are greyed on every row except the one of the
-    person who submitted the response. "View" opens the side window
-    "Author Response to Reviews" with the note "The following response was
-    submitted by the author, {name}. Editors may review the response and
-    make edits if necessary.", the two fields editable, and "Save" and
-    "Cancel"; "Save" greys while no "Authors" box is ticked. "Save"
-    replaces the text and the ticked contributors and closes the window
-    with no message; the author's "View Submitted Response" then shows the
-    edited version, still headed with the original submitter's name. Each
-    "Save" also records the editor who saved; no screen shows that name
-    yet. An assigned Funding Coordinator is offered the same
-    row actions [A3](#a3). <sup>k</sup>
+10. **Reading as an editor.** Once a response exists, every author row
+    ends in a "More Actions" button ("…") with "View" and "Delete" (in
+    red), and "Revert Decision" once the response is marked as complete
+    (Rule 15); all are greyed on every row except the one of the person
+    who submitted the response, whose row also carries "View Response".
+    "View Response" and "…" › "View" open the same read-only side window,
+    "Author Response to Reviews", which shows, from the top:
+
+    - the note "The following response was submitted by the author.
+      Editors may review the response and make edits if necessary.", and
+      under it "Last modified by {name}" once an editor has saved a change
+      (Rule 10a);
+    - the submitter's name, and "Once you have read this response, press
+      "Mark as Complete".";
+    - a date box: "Submitted on:" with the date and time the author
+      submitted, or "Completed on:" with the date and time it was marked
+      as complete (Rule 15);
+    - the text under "Author Response" and the contributors' names under
+      "Authors", as plain text;
+    - the buttons "Cancel" (closes), "Modify Response" (Rule 10a) and
+      "Mark as Complete" (Rule 15).
+
+    An assigned Funding Coordinator's "…" holds "View" alone, and their
+    window shows the note and the two fields with no name, no date box and
+    no button but the window's "Close". <sup>k</sup> <sup>v</sup>
+
+<a id="modify"></a>
+10a. **Modifying.** "Modify Response" first asks, in the dialog "Modify
+    this author response?" / "You are about to modify the response
+    submitted by author - {name}. All modifications will be recorded in
+    the activity log.", with "Modify Author Response" and "Cancel";
+    "Cancel" leaves the view open and changes nothing. "Modify Author
+    Response" opens the window "Modify Author Response" over the view:
+    the editors' note, the submitter's name, "You are modifying a
+    submitted response. All modifications will be recorded in the
+    activity log.", the date box, the two fields editable, and "Cancel"
+    and "Save Changes"; "Save Changes" greys while no "Authors" box is
+    ticked. "Save Changes" replaces the text and the ticked contributors,
+    closes that window and shows the notice "Your changes have been
+    saved."; the view behind it shows the new text with "Last modified by
+    {name}" under its note, {name} being the editor who saved, and once
+    the view closes the table's cell carries the same badge (Rule 2). The
+    author's "View Submitted Response" then shows the edited version, the
+    card still naming the original submitter. No activity log row records
+    a modification yet (Side effects). <sup>k</sup> <sup>v</sup>
+
+10b. **Modifying a completed response.** A response marked as complete
+    (Rule 15) may be modified too, and stays complete. When it is also
+    public (Side effects, "A flag for the article page"), "Save Changes"
+    first asks "Save changes to this author response?" / "This author
+    response is publicly visible. Saving your changes will update it
+    immediately on the public article page. All modifications will be
+    recorded in the activity log.", with "Save Changes" and "Cancel";
+    "Cancel" keeps the window open and saves nothing. On a completed
+    response that is not public, "Save Changes" saves with no such
+    question. <sup>v</sup>
 
 <a id="delete"></a>
 11. **Deleting.** "Delete" opens the dialog "Delete" / "Are you sure you
     wish to delete this item? This action cannot be undone." with "OK" (in
     red) and "Cancel". "OK" removes the response, and the table catches up
     on its own a few seconds after the dialog closes: every row returns to
-    "Ready to invite author" (Rule 2), the "…" buttons go, and "Request
-    Response" is enabled again. The delete also forgets the round's request:
-    on a round whose card came from a request (Rule 6), the author's card is
-    gone, and the author may answer again only once an editor sends a new
-    request, which is accepted (Rule 4a). A "Delete" that removes nothing
-    is refused and changes nothing: if one editor deletes the response
+    "Ready to invite author" (Rule 2), "View Response" and the "…" buttons
+    go, and "Request Response" is enabled again. The delete also forgets
+    the round's request: on a round whose card came from a request
+    (Rule 6), the author's card is gone, and so is the author's line in
+    the round's status box (Rule 16); the author may answer again only
+    once an editor sends a new request, which is accepted (Rule 4a). A
+    "Delete" that removes nothing is refused and changes nothing: if one editor deletes the response
     and sends a new request, a second editor whose table still shows the
     old response (not reloaded) gets the dialog "Error" / "The requested
     resource was not found." on "OK", and the new request stands, the
@@ -288,8 +349,9 @@ form.
     A new round starts at "Awaiting reviews" and shows the author no card,
     while the earlier round keeps whatever card it had (its status box for
     the author then reads "The submission has been advanced to the next
-    round of review"). A past round keeps its response, readable through
-    the same "View" once that round is chosen in the workflow menu, and
+    round of review", with Rule 16's line, if any, as a second line). A
+    past round keeps its response, readable through the same "View
+    Response" once that round is chosen in the workflow menu, and
     its "Request Response" still follows Rule 3, so a past round with
     its reviews complete and no response can be asked for one. Nothing on
     the Copyediting or Production stage shows a response. <sup>m</sup>
@@ -326,6 +388,55 @@ form.
     the dialog, opens the submission's workflow screen (retired
     [A4](#a4)). <sup>o</sup>
 
+<a id="confirmation"></a>
+15. **Marking as complete, and reverting.** An editor marks a response
+    as complete once they have read it; only a completed response may be
+    published with the article (Side effects, "A flag for the article
+    page"), and the editor may revert that.
+
+    - **"Mark as Complete"** in the view (Rule 10) asks, in the dialog
+      "Mark this author response as complete?" / "You can still modify
+      this response after marking it as complete.", with "Mark as
+      Complete" and "Cancel"; on a public response the message opens with
+      "This response will be made publicly visible alongside the
+      reviews.". "Cancel" changes nothing. Confirmed, the notice "The
+      author response has been marked as complete." shows, the view's
+      date box reads "Completed on:", "Mark as Complete" is greyed, and
+      the table's cell reads "Response completed by {name}" (Rule 2),
+      {name} being that editor.
+    - **"Revert Decision"**, which the row's "…" offers only while the
+      response is complete, asks, in the dialog "Revert this decision?" /
+      "This author response will no longer be marked as complete. You can
+      modify it and mark it as complete again when you're ready. The
+      response history will be preserved.", with "Revert Decision" and
+      "Cancel". Confirmed, the cell reads "Response submitted on {date}"
+      again, "Revert Decision" leaves the "…", and the view's date box
+      reads "Submitted on:" with "Mark as Complete" enabled.
+
+    The view keeps its line "Once you have read this response, press
+    "Mark as Complete"." in every state. <sup>v</sup>
+
+<a id="status-lines"></a>
+16. **The response's line in the round status box.** The review round's
+    status box
+    ([→ round status](U26-review-stage-and-rounds.md#round-status)) adds
+    a line about the response under the round's own sentence, until an
+    editor marks the response as complete (Rule 15):
+
+    | View | The line | When |
+    |------|----------|------|
+    | Author view | "The editor has requested your response to the reviewer feedback." | From the request (Rule 4) until the author submits |
+    | Author view | "Response to reviewer feedback has been submitted on {date}." | From the submit (Rule 8), in place of the line above, at once; {date} is the day of the submit, as in Rule 2 |
+    | Editorial view, editorial roles | "An author response was submitted by {name}." | While a response exists; {name} is the submitter |
+
+    Once marked as complete the line is gone, at once and after a reload;
+    after a revert (Rule 15) the editors' line comes back. A delete that
+    forgets the request (Rule 11) takes the author's line away. An
+    assigned Funding Coordinator's box has no such line. Beside the
+    round's sentence, the line makes the box list its lines as bullets
+    ([→ round status](U26-review-stage-and-rounds.md#round-status)).
+    <sup>v</sup>
+
 ## Side effects
 
 - **The request email** "Request For Author Response To Reviewer Feedback"
@@ -354,26 +465,40 @@ form.
   author's card shows meanwhile (Rule 6), and a second request is
   refused (Rule 4a). An editor's "Delete" › "OK" that removes the
   round's response clears both; one that removes nothing is refused and
-  clears neither (Rule 11). No
-  screen shows the date yet; it comes with the round in the
-  submission's data to everyone who may read that data. <sup>h</sup>
+  clears neither (Rule 11). The editors' table shows the day of the
+  request (Rule 2), and the author's status box says they were asked
+  (Rule 16); the date also comes with the round in the submission's data to
+  everyone who may read that data. <sup>h</sup>
 - **No task, no notification.** The author gets no task and no in-app
-  notification; the email is the only notice. Submitting, editing or
-  deleting a response sends no email and raises no task or notification for
-  anyone: the header's "Tasks" panel stays at "No Items", the dashboard row
-  does not change, and an editor learns of a response only by opening the
-  round ⚠ [A2](#a2). <sup>p</sup>
+  notification; the email, and the line in the round's status box
+  (Rule 16), are the only notice. Submitting, modifying, completing or
+  deleting a response sends no email and raises no task or notification
+  for anyone: the header's "Tasks" panel stays at "No Items". <sup>p</sup>
+- **The editorial dashboard's line.** While a submitted response is not
+  marked as complete, the submission's row on the editorial dashboard
+  gains the line "An author response was submitted by {name}." in its
+  "Editorial Activity" cell, under the review lines
+  ([→ the Editorial Activity cell](U23-submissions-dashboard.md#activity)),
+  for the editorial roles in every view that lists the row ("Assigned
+  to me", "All Active"). Marked as complete, the line is gone. A
+  declined submission's row, and an assigned Funding Coordinator's
+  dashboard, show no such line. <sup>v</sup>
 - **The activity log** gains an email row "An email has been sent: Request
   For Author Response To Reviewer Feedback" per send, and no row for the
-  response, its edit or its deletion (*Submission activity log & notes*).
-  <sup>p</sup>
+  response, its modification, its marking as complete, its revert or its
+  deletion (*Submission activity log & notes*). The modify dialogs' "All
+  modifications will be recorded in the activity log." (Rule 10a) is not
+  yet true: those rows come with pkp/pkp-lib#13526. <sup>p</sup> <sup>v</sup>
 - **A flag for the article page.** When every review of the round that
   was not declined or cancelled was conducted with its comments publicly
   visible ("Publicly Show Reviewer Comments", *Review setup & review
   forms*), the response is marked as public for the article page's
-  display of the peer reviews (*Article landing page & reading*); nothing
-  on the workflow screen shows the flag.
-  <sup>q</sup>
+  display of the peer reviews (*Article landing page & reading*), which
+  carries it only once an editor has marked it as complete (Rule 15). On
+  the workflow screen the flag shows only in the wording of the "Mark as
+  Complete" dialog (Rule 15) and in the "Save changes to this author
+  response?" question (Rule 10b).
+  <sup>q</sup> <sup>v</sup>
 
 ## Settings that modify behavior
 
@@ -392,8 +517,9 @@ form.
 ## Cross-feature interactions
 
 - **Review stage & rounds** owns the round, its status sentences (Rule 6
-  reads two of them), the author view this card sits in, and the
-  "Notifications" list where the request email is re-read.
+  reads two of them) and the status box that lists Rule 16's line beside
+  them, the author view this card sits in, and the "Notifications" list
+  where the request email is re-read.
 - **Reviewer assignment & management** owns the Reviewers panel whose row
   statuses define "ready" (Rule 3) and the "Mark as Complete" that counts
   under "Minimum Confirmed Reviews Required".
@@ -417,7 +543,10 @@ form.
 - **Submission activity log & notes** owns the log, where this feature
   leaves only the request email's row "An email has been sent: Request For
   Author Response To Reviewer Feedback" (Side effects); the response's
-  submit, edit and delete write nothing there.
+  submit, modification, completion, revert and delete write nothing
+  there.
+- **Submissions dashboard** owns the "Editorial Activity" cell, where a
+  response not yet marked as complete adds a line (Side effects).
 - **Article landing page & reading** owns the public display of open
   reviews and the response flagged in Side effects.
 
@@ -460,11 +589,10 @@ the footnote. <sup>s</sup>
    - **"Submit Request"**: press "Request Response" again, then "Submit
      Request": the dialog "Request for review response sent" opens, and
      its link "View Submission Summary" returns to the round, where the
-     row still reads "Ready to invite author" and "Request Response" is
-     still enabled ⚠ [A1](#a1).
-   - **The request's date**: in the browser's console read the
-     submission's data <sup>s</sup>: its review round reads as asked, with
-     today's date as the day the request was sent.
+     row reads "Response Requested" and "Request Response" is greyed.
+   - **The request's date**: under "Response Requested" the row reads
+     "Request sent on {date}. Waiting for the author to respond.", {date}
+     being today's date.
    - **The email**: in the Author's mailbox the email "Request For Author
      Response To Reviewer Feedback" opens "Hello {author name},", says
      "All peer reviews for your submission titled "{submission title}"
@@ -495,49 +623,78 @@ the footnote. <sup>s</sup>
      already open, its intro opening "All reviews for your submission have
      been completed.".
    - **"Cancel" and a reload**: press "Cancel": the window closes and the
-     screen stays on the round; reload the page: no window opens, and the
+     screen stays on the round; reload the page: no window opens, the
      card "Author Response" reads "Respond to Reviews" with "Submit
-     Response".
+     Response", and the box "Round 1 Status" holds the line "The editor
+     has requested your response to the reviewer feedback.".
    - **Writing the response**: press "Submit Response": the window opens
      again with "Submit Response" greyed. Type "We added a control group."
      in the one "Author Response" box: still greyed. Under "Authors" ("Author
      contributors who this response is being submitted on behalf of.")
      tick the one box, the Author's own name: "Submit Response" is
-     enabled. Press it: the window closes with no message and the card
+     enabled. Press it: the window closes with no message, the card
      reads "A response was submitted by {name}", {name} being the Author,
-     with "View Submitted Response".
-   - **Re-reading**: press "View Submitted Response": the window opens with
-     the intro "A review response has been submitted and is displayed
-     below. This response cannot be edited by authors. If you would like
-     any changes, please contact the assigned editor.", the text and the
-     tick shown; type "More." after the text and untick the box: "Submit
-     Response" stays greyed; press "Cancel".
+     with "View Submitted Response", and in "Round 1 Status" the line "The
+     editor has requested your response to the reviewer feedback." has
+     given way to "Response to reviewer feedback has been submitted on
+     {date}.", {date} being today's date.
+   - **Re-reading**: press "View Submitted Response": the window "Submit
+     Your Response to Reviewer Feedback" opens with the intro "A review
+     response has been submitted and is displayed below. This response
+     cannot be edited by authors. If you would like any changes, please
+     contact the assigned editor.", then "We added a control group." under
+     "Author Response" and the Author's name under "Authors", as plain
+     text: no box to type in, no checkbox and no "Submit Response". Close
+     it with "Close".
    - **The editor's side**: Editor: open the round: the Author's row reads
-     "A response was submitted by {name}" and ends in a "More Actions"
-     button ("…"), and the header's "Tasks" panel reads "No Items".
-   - **Control**: the Editor's mailbox holds no email about the response
-     and the submission's dashboard row is unchanged ⚠ [A2](#a2).
+     "Response submitted on {date}", today's date, with "View Response"
+     and a "More Actions" button ("…"), and the header's "Tasks" panel
+     reads "No Items".
+   - **Control**: the Editor's mailbox holds no email about the
+     response.
 
 3. **The editor edits, deletes, and the author answers again**
 
    Given: Journal Manager, with scenario 2's response on the round.
 
-   - **"View" and "Save"**: open the round and press "…" › "View" on the
+   - **"View Response"**: open the round and press "View Response" on the
      Author's row. The window "Author Response to Reviews" opens with the
-     note "The following response was submitted by the author, {name}.
-     Editors may review the response and make edits if necessary.", the
-     text and the ticked box, and the buttons "Save" and "Cancel". Untick
-     the box: "Save" greys; tick it again, replace the text with "We added
-     a control group and a power analysis." and press "Save": the window
-     closes with no message.
-   - **Who last saved it**: in the browser's console read the response
-     by its id <sup>s</sup>: it names the Journal Manager as the editor
-     who last saved it.
+     note "The following response was submitted by the author. Editors may
+     review the response and make edits if necessary.", the Author's name,
+     "Once you have read this response, press "Mark as Complete".", the
+     text "We added a control group." and the Author's name under
+     "Authors", and the buttons "Cancel", "Modify Response" and "Mark as
+     Complete".
+   - **"Modify Response"**: press it: the dialog "Modify this author
+     response?" / "You are about to modify the response submitted by
+     author - {name}. All modifications will be recorded in the activity
+     log." opens with "Modify Author Response" and "Cancel". Press "Modify
+     Author Response": the window "Modify Author Response" opens with the
+     text and the ticked box, and the buttons "Cancel" and "Save Changes".
+     Untick the box: "Save Changes" greys; tick it again, replace the text
+     with "We added a control group and a power analysis." and press "Save
+     Changes": that window closes, the notice "Your changes have been
+     saved." shows, and the view reads "Last modified by {name}", the
+     Journal Manager, under its note. Press "Cancel": the row's
+     "Response Status" carries the badge "Last modified by {name}".
+   - **"Mark as Complete"**: press "View Response", then "Mark as
+     Complete": the dialog "Mark this author response as complete?" /
+     "You can still modify this response after marking it as complete."
+     opens with "Mark as Complete" and "Cancel"; press "Mark as Complete",
+     then "Cancel" in the view: the row reads "Response completed by
+     {name}", the Journal Manager.
+   - **"Revert Decision"**: on the Author's row press "…" › "Revert
+     Decision": the dialog
+     "Revert this decision?" opens with "Revert Decision" and "Cancel";
+     press "Revert Decision": the row reads "Response submitted on
+     {date}" again, today's date, and "…" no longer offers "Revert
+     Decision".
    - **The author's re-read**: Author: on the round press "View Submitted
      Response": the window shows "We added a control group and a power
      analysis." and the card still reads "A response was submitted by
-     {name}", the Author's own name. The same read of the response in the
-     browser's console, as the Author, names no editor who saved it.
+     {name}", the Author's own name. A read of the response by its id in
+     the browser's console <sup>s</sup>, as the Author, names no editor
+     who saved it.
    - **"Delete"**: Journal Manager: press "…" › "Delete" (in red): the
      dialog "Delete" / "Are you sure you wish to delete this item? This
      action cannot be undone." opens with "OK" (in red) and "Cancel".
@@ -549,23 +706,25 @@ the footnote. <sup>s</sup>
    - **A new request**: Journal Manager: press "Request Response" and
      "Submit Request": the dialog "Request for review response sent"
      opens, and the Author's mailbox holds a second request email. A
-     second "Request Response" request for the round typed into the
-     browser's console is refused, and no third email arrives.
-   - **A stale delete**: in the browser's console, a delete of the
-     response deleted above, as a second editor's unreloaded table sends
-     it, is refused as not found.
+     further "Request Response" request for the round, sent from the
+     browser's console <sup>s</sup>, is answered with status 409, and no
+     third email arrives.
+   - **A stale delete**: from the console, a delete of the deleted
+     response by the id the read above used <sup>s</sup>, the one a
+     second editor's unreloaded table sends (Rule 11), is answered with
+     status 404 and "The requested resource was not found.".
    - **A second response**: Author: the card reads "Respond to Reviews"
      with "Submit Response"; press it, type "We have reworked the
      analysis." in "Author Response", tick the box and press "Submit
      Response": the card reads "A response was submitted by {name}"
      again.
    - **The editor's table and the activity log**: Journal Manager: the row
-     reads "A response was submitted by {name}" with its "…" back, and the
+     reads "Response submitted on {date}" with its "…" back, and the
      submission's activity log holds two rows "An email has been sent:
      Request For Author Response To Reviewer Feedback" and no row for the
-     response, its edit, its deletion or the second response.
-   - **Control**: "Cancel" in the "Delete" dialog left the row reading "A
-     response was submitted by {name}" with its "…" in place.
+     response, its modification, its deletion or the second response.
+   - **Control**: "Cancel" in the "Delete" dialog left the row reading
+     "Response submitted on {date}" with its "…" in place.
 
 4. **Revisions requested: the card without a request, and the co-author's
    response**
@@ -598,9 +757,11 @@ the footnote. <sup>s</sup>
      and no "Submit Response".
    - **The editor's two rows**: Journal Manager: open the round: the
      "Author Response" table has two rows, the Author and the co-author,
-     both reading "A response was submitted by {name}" and each ending in
-     "…"; "View" on the co-author's row opens "Author Response to Reviews"
-     with the note naming the co-author.
+     both reading "Response submitted on {date}" and each ending in "…",
+     the co-author's row alone with "View Response"; "…" › "View" on the
+     co-author's row opens "Author Response to Reviews" naming the
+     co-author above "Once you have read this response, press "Mark as
+     Complete".".
    - **Control**: on the Author's row "View" and "Delete" are greyed, on
      the co-author's row both are enabled.
 
@@ -650,13 +811,12 @@ the footnote. <sup>s</sup>
      Author's mailbox and the co-author's hold the same email, "Request
      For Author Response To Reviewer Feedback", whose greeting "Hello"
      names both, in either order.
-   - **Funding Coordinator**: open the round: the same table with "Request
-     Response" enabled; press it: the access-denied page "The current role
-     does not have access to this operation." shows instead of the request
-     page ⚠ [A3](#a3).
-   - **Author, by the typed address**: type the Rule 14 address with
-     that round id: the access-denied page "The current role does not
+   - **Funding Coordinator**: open the round: the table lists the Author's
+     row, with no "Request Response" button; type the Rule 14 address
+     with that round id: the access-denied page "The current role does not
      have access to this operation." shows and the review stage does not.
+   - **Author, by the typed address**: the same address shows the Author
+     the same page.
    - **A round id that does not exist**: Journal Manager: type the
      address with 99999 as the round id: the access-denied page reads
      "Invalid review round.".
@@ -718,16 +878,17 @@ the footnote. <sup>s</sup>
      returns to round 1.
    - **The author's past round**: Author: open the review stage from My
      Submissions and choose round 1 in the workflow menu: the status box
-     reads "The submission has been advanced to the next round of review"
-     and below "Revisions Uploaded" the stage shows the card "Author
+     lists "The submission has been advanced to the next round of review"
+     and "The editor has requested your response to the reviewer
+     feedback.", and below "Revisions Uploaded" the stage shows the card "Author
      Response" reading "Respond to Reviews" with "Submit Response", above
      "Review Tasks & Discussions"; press it, type "We answered the
      first round's reviews." in the "Author Response" box, tick the one box and
      press "Submit Response": the card reads "A response was submitted by
      {name}", {name} being the Author.
    - **The editor's two rounds**: Editor: choose round 1 in the workflow
-     menu: the row reads "A response was submitted by {name}" and "…" ›
-     "View" opens "Author Response to Reviews" showing "We answered the
+     menu: the row reads "Response submitted on {date}" and "View
+     Response" opens "Author Response to Reviews" showing "We answered the
      first round's reviews."; choose round 2: the row still reads
      "Awaiting reviews" with no "…" and "Request Response" greyed.
    - **Control**: Author: choose round 2 in the workflow menu: the stage
@@ -748,7 +909,6 @@ Left out of the scenarios above, by reason:
   - the accepted round's card without a request (scenario 4's card under another status sentence)
   - a review form on the assignment (the email's form block is the one *Reviewer's review* documents)
 - **Register carries it**:
-  - A3 (the Funding Coordinator's "View" window and refused "Delete")
   - A7 (revisions uploaded before responding)
   - A8 (a cancelled request beside a completed review)
 - **No seed**:
@@ -766,66 +926,12 @@ an entry notes otherwise; the team settles them on spec review.
 
 | ID | Finding (one line, symptom) | Bug? | Impact | Review |
 |----|------------------------------|------|--------|--------|
-| [A1](#a1) | Editors' "Author Response" table still reads "Ready to invite author" after the request was sent | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
-| [A3](#a3) | A Funding coordinator is offered "Request Response" and "Delete" on "Author Response", then refused | 🐞 | low | issues (claude), 2026-10-04 — re-verified |
 | [A7](#a7) | Author who uploads revisions first can no longer respond to the reviewers, as the decision email asks | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
 | [OMP1](#omp1) | Press author's "Submit Author Response" email button opens a review round with nothing to respond in | 🐞 | medium | issues (claude), 2026-10-04 — re-verified |
-| [A2](#a2) | Nobody is told when the author's response arrives | ❓ | user-visible | — |
 | [A6](#a6) | Under a minimum, the request email says every review is in while one is still due | ❓ | minor | — |
 | [A8](#a8) | A cancelled reviewer's effect on readiness and on the email was not seen | ❓ | minor | — |
 
 ### All apps
-
-<a id="a1"></a>
-**A1 — Editors' "Author Response" table still reads "Ready to invite author" after the request was sent** · 🐞 · medium.
-After an editor sends the author a request for a response to the
-reviews ("Request Response", then "Submit Request"), the round's
-"Author Response" table still reads "Ready to invite author" / "Editor
-can now request the author's response.", and "Request Response" stays
-enabled. Nothing on the round shows that the author was asked.
-
-So another editor of the submission, or the same one later, reads the
-round as never asked and sends the request again. That second send ends
-in a dialog "Error" / "Unable to complete the intended action on
-resource.", which does not say the author was already asked.
-
-It holds on every review round from the first request until the author
-responds, on any journal whose editors use "Request Response"; no
-setting turns the feature on or off.
-Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-a1</sup>
-
-<a id="a2"></a>
-**A2 — Nobody is told when the response arrives** · ❓ · user-visible. The
-editor asks by email and is expected to notice the answer; the app sends no
-email, raises no task and shows no notification when the author submits,
-edits and deletions are not announced either, and the submissions
-dashboard row does not change. The editor learns of the response only by
-opening the round. Question: should a submitted response notify the
-assigned editors (a task, an email, or a dashboard indicator)? Lean: yes,
-at least an email, because the other author actions the editor waits for
-do announce themselves: a discussion the author starts raises a task and
-an email, and an uploaded revision the email "Revised Version Uploaded".
-Basis: probe. <sup>f-a2</sup>
-
-<a id="a3"></a>
-**A3 — A Funding coordinator is offered "Request Response" and "Delete" on "Author Response", then refused** · 🐞 · low.
-A Funding coordinator assigned to a submission sees the review
-round's "Author Response" table with the same controls as an editor.
-"Request Response" is enabled once the reviews are in, and once the
-author has responded the row's menu offers "View" and "Delete". The
-app refuses both actions. "Request Response" leads to a page reading
-"The current role does not have access to this operation.". "Delete"
-› "OK" ends in the dialog "Error" with that same sentence, and the
-response stays.
-
-"View" is part of the same fault. It opens the editors' window
-"Author Response to Reviews" with editable fields and, where an editor
-has "Save", the author's greyed "Submit Response", a button no
-non-author can use.
-
-The fix makes the controls follow the role the server checks. The
-coordinator keeps "View", which then shows the response to read.
-Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-a3</sup>
 
 <a id="a6"></a>
 **A6 — Under a minimum, the email says every review is in** · ❓ · minor.
@@ -890,6 +996,15 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 
 ### Retired
 
+<a id="a1"></a>
+**A1 — Editors' "Author Response" table still read "Ready To Invite Author" after the request was sent** · ✅ · retired. Fixed upstream (pkp/ui-library#1082, for pkp/pkp-lib#13525).
+
+<a id="a2"></a>
+**A2 — Nobody was told when the response arrived** · ✅ · retired. Fixed upstream (pkp/ui-library#1082, for pkp/pkp-lib#13525).
+
+<a id="a3"></a>
+**A3 — A Funding coordinator was offered "Request Response" and "Delete" on "Author Response", then refused** · ✅ · retired. Fixed upstream (pkp/ui-library#1082, for pkp/pkp-lib#13523).
+
 <a id="a4"></a>
 **A4 — "Request Author Response" page opened by its address: "Cancel" and the sent dialog led to "404 Not Found"** · ✅ · retired. Fixed upstream (pkp/ui-library#1078, for pkp/pkp-lib#13727).
 
@@ -917,19 +1032,19 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 ## Footnotes — mechanism & evidence
 
 <a id="fn-a"></a>
-**a** — Roles. The request page `PKP\pages\reviewResponse\ReviewResponseHandler::__construct()` assigns `requestAuthorResponse` to `ROLE_ID_MANAGER`, `ROLE_ID_SITE_ADMIN`, `ROLE_ID_SUB_EDITOR` and adds `SubmissionAccessPolicy`, `ReviewStageAccessPolicy` (the `stageId` query parameter) and `ReviewRoundRequiredPolicy`. The API `PKP\API\v1\reviews\PKPReviewController::getGroupRoutes()` gates `POST …/authorResponse/requestResponse`, `PUT …/authorResponse/{responseId}` and `DELETE …/authorResponse/{responseId}` on the same three roles and `POST …/authorResponse/` on `ROLE_ID_AUTHOR`; `authorize()` adds `SubmissionAccessPolicy`. Form requests: `AddResponse::passedValidation()` requires a `StageAssignment` with `ROLE_ID_AUTHOR` on the round's stage, no existing `AuthorResponse` for the round (409 otherwise) and the round in `REVIEW_ROUND_STATUS_REVISIONS_REQUESTED` / `REVIEW_ROUND_STATUS_ACCEPTED` or `isAuthorResponseRequested`; `EditResponse::passedValidation()` requires an assigned `ROLE_ID_SUB_EDITOR`, or the manager role in the context, or site admin. The "editorial roles" of the Actors table are the union of those three gates. Absence on OMP and OPS: `workflowConfigEditorialOMP.js` / `workflowConfigAuthorOMP.js` and the OPS pair (`lib/ui-library/src/pages/workflow/composables/useWorkflowConfig/`) never push `AuthorResponseRequestManager` or `AuthorResponseManager`, and `WorkflowPageOMP.vue` / `WorkflowPageOPS.vue` do not import them; only `WorkflowPageOJS.vue` and the OJS configs do. `api/v1/reviews/index.php` exists in OJS and OMP, not in OPS. Live-probed 2026-09-06 (Actors rows 1–2, 8; the absence paragraph): `sectioneditor.ana` and `admin` see the table and open the page; `assistant.rita` (Funding Coordinator) is sent to `user/authorizationDenied?message=user.authorization.roleBasedAccessDenied` from the button; on OMP neither `workflow_3_{round}` (External Review) nor `workflow_2_{round}` (Internal Review) renders the table for `editor.diana`, while the typed page renders and `POST …/requestResponse` answers 200; on OPS the typed address redirects to `user/authorizationDenied?message=user.authorization.workflowStageRequired` for `manager.maya` and `sectioneditor.ana` (Moderator) and `…roleBasedAccessDenied` for `author.alex`, never a 404. With the preprint's own stage in the address (`stageId=5`) the Preprint Server Manager lands on `…invalidReviewRound` ("Invalid review round."); an Editorial Board Member and a Reader get the Author's page, "The current role does not have access to this operation." (scratch server, 2026-09-06).
+**a** — Roles. The request page `PKP\pages\reviewResponse\ReviewResponseHandler::__construct()` assigns `requestAuthorResponse` to `ROLE_ID_MANAGER`, `ROLE_ID_SITE_ADMIN`, `ROLE_ID_SUB_EDITOR` and adds `SubmissionAccessPolicy`, `ReviewStageAccessPolicy` (the `stageId` query parameter) and `ReviewRoundRequiredPolicy`. The API `PKP\API\v1\reviews\PKPReviewController::getGroupRoutes()` gates `POST …/authorResponse/requestResponse`, `PUT …/authorResponse/{responseId}` and `DELETE …/authorResponse/{responseId}` on the same three roles and `POST …/authorResponse/` on `ROLE_ID_AUTHOR`; `authorize()` adds `SubmissionAccessPolicy`. Form requests: `AddResponse::passedValidation()` requires a `StageAssignment` with `ROLE_ID_AUTHOR` on the round's stage, no existing `AuthorResponse` for the round (409 otherwise) and the round in `REVIEW_ROUND_STATUS_REVISIONS_REQUESTED` / `REVIEW_ROUND_STATUS_ACCEPTED` or `isAuthorResponseRequested`; `EditResponse::passedValidation()` requires an assigned `ROLE_ID_SUB_EDITOR`, or the manager role in the context, or site admin. The "editorial roles" of the Actors table are the union of those three gates. Absence on OMP and OPS: `workflowConfigEditorialOMP.js` / `workflowConfigAuthorOMP.js` and the OPS pair (`lib/ui-library/src/pages/workflow/composables/useWorkflowConfig/`) never push `AuthorResponseRequestManager` or `AuthorResponseManager`, and `WorkflowPageOMP.vue` / `WorkflowPageOPS.vue` do not import them; only `WorkflowPageOJS.vue` and the OJS configs do. `api/v1/reviews/index.php` exists in OJS and OMP, not in OPS. Live-probed 2026-09-06 (Actors rows 1–2, 8; the absence paragraph): `sectioneditor.ana` and `admin` see the table and open the page; `assistant.rita` (Funding Coordinator) is sent to `user/authorizationDenied?message=user.authorization.roleBasedAccessDenied` from the button (since pkp/ui-library#1082 the button is not there for that role, note v); on OMP neither `workflow_3_{round}` (External Review) nor `workflow_2_{round}` (Internal Review) renders the table for `editor.diana`, while the typed page renders and `POST …/requestResponse` answers 200; on OPS the typed address redirects to `user/authorizationDenied?message=user.authorization.workflowStageRequired` for `manager.maya` and `sectioneditor.ana` (Moderator) and `…roleBasedAccessDenied` for `author.alex`, never a 404. With the preprint's own stage in the address (`stageId=5`) the Preprint Server Manager lands on `…invalidReviewRound` ("Invalid review round."); an Editorial Board Member and a Reader get the Author's page, "The current role does not have access to this operation." (scratch server, 2026-09-06).
 
 <a id="fn-b"></a>
 **b** — The response form is `lib/ui-library/src/managers/ReviewRoundResponseManager/useAuthorResponseForm.js`: `addFieldRichTextArea('authorResponse', {toolbar: 'bold italic underline bullist', isRequired: true, isMultilingual: true, label: submission.reviewRound.authorResponse})` and `addFieldOptions('associatedAuthorIds', 'checkbox', {options: authorOptions (the publication's authors), label: submission.authors, description: submission.reviewRound.associatedAuthors.description, isRequired: true})`; `setCanSubmit(canUserSubmitForm)` where `canUserSubmitForm` needs both `hasFormResponseValue` and `hasFormAuthorsValue`, plus (author) no existing response or (editor) an existing one. `isEditor` is `hasCurrentUserAtLeastOneAssignedRoleInStage(submission, stageId, [SUB_EDITOR, MANAGER, SITE_ADMIN])`, which is why an assigned Funding Coordinator (`ROLE_ID_ASSISTANT`) opens the window with "Save" greyed. Server side `ReviewRoundAuthorResponseCommonValidator::commonRules()` requires `authorResponse` (array) and `associatedAuthorIds` (array) and `commonAfter()` checks every id against the publication's authors (the round's `publicationId`, else the current publication). Live-probed 2026-09-06 (Fields rows 6–7): the button greys and enables with the text and the tick in every combination; `author.bea`, assigned on the stage but not a contributor, has no box, while a contributor added on the Contributors list without an account does; one editor box on the seeded journal (one form language).
 
 <a id="fn-c"></a>
-**c** — `workflowConfigEditorialOJS.js`, `[WORKFLOW_STAGE_ID_EXTERNAL_REVIEW].getPrimaryItems()`: `FileManager` (revisions), `FileManager` (review files), `ReviewerManager`, `AuthorResponseRequestManager` (props `submission`, `reviewRoundId`, `reviewRound`, `contextMinReviewsPerSubmission`, `stageId`), `DiscussionManager`, unconditionally. `workflowConfigAuthorOJS.js`, same stage: `WorkflowListingEmails`; `ReviewerManager` (redacted) only when the round has an open-review assignment the editor has confirmed (`getOpenAndCompletedReviewAssignmentsForRound()`: `reviewMethod` open and `isConfirmedByEditor`); `FileManager`; then `AuthorResponseManager` only when `selectedReviewRound?.isAuthorResponseRequested` or `statusId ∈ {REVIEW_ROUND_STATUS_ACCEPTED, REVIEW_ROUND_STATUS_REVISIONS_REQUESTED}`; then `DiscussionManager`. That order holds since pkp/ui-library#981 (`f2a4757a`, merged 2026-11-11); before it `AuthorResponseManager` came after `DiscussionManager`. Table chrome: `AuthorResponseRequestManager.vue` (`PkpTable` label `submission.reviewRound.authorResponse` "Author Response", description `editor.submission.reviewRound.RequestAuthorResponse.description`); columns from `useReviewRoundAuthorResponseConfig::getColumns()` (`user.role.author` "Author", `editor.submission.reviewRound.responseStatus` "Response Status", and `grid.columns.actions` only when `reviewRound.authorResponse`); rows = participants of the stage whose stage assignment's user group has `roleId === ROLE_ID_AUTHOR` (`AuthorResponseRequestManagerStore::authors`, from `GET submissions/{id}/participants/{stageId}`). Live-probed 2026-09-06 (Rule 1): the table sits after "Reviewers" and before "Review Tasks & Discussions" for every editorial role and the Funding Coordinator; the "Actions" header is `<span class="sr-only">` and the column exists only once a response does (two headers before, three after, read again 2026-09-06); the author's card is an `h4` box (the stage's other panels are `h3`), absent before any request or decision; reached through the workflow menu from another stage the table first shows "No Items" and fills within seconds. Live-probed 2026-11-12 on OJS `main` (ojs `7fc2376322`, lib/ui-library `51f9eaa1`), two runs (Rule 1; scenarios 1 and 4's author bullets): as `author.alex` the card sits after "Revisions Uploaded" and before "Review Tasks & Discussions" on a requested round, on a "Revisions have been requested." round and on an accepted round, before and after a response and again after a reload, and is absent on a round with a review still out and on a ready round with no request; on an open-review scratch journal the author's "Reviewers" panel is absent while the open review is only submitted and shows between "Notifications" and "Revisions Uploaded" once the editor marked it "Complete" in Read Review, the card still after "Revisions Uploaded"; a completed anonymous review brings the author no "Reviewers" panel; `editor.diana`, an assigned `sectioneditor.ana` and a scratch Journal Manager see the table after "Reviewers" and before "Review Tasks & Discussions". Scenario 8's past round was not re-driven; its card comes from the same list, whose order does not depend on the round's state.
+**c** — `workflowConfigEditorialOJS.js`, `[WORKFLOW_STAGE_ID_EXTERNAL_REVIEW].getPrimaryItems()`: `FileManager` (revisions), `FileManager` (review files), `ReviewerManager`, `AuthorResponseRequestManager` (props `submission`, `reviewRoundId`, `reviewRound`, `contextMinReviewsPerSubmission`, `stageId`), `DiscussionManager`, unconditionally. `workflowConfigAuthorOJS.js`, same stage: `WorkflowListingEmails`; `ReviewerManager` (redacted) only when the round has an open-review assignment the editor has confirmed (`getOpenAndCompletedReviewAssignmentsForRound()`: `reviewMethod` open and `isConfirmedByEditor`); `FileManager`; then `AuthorResponseManager` only when `selectedReviewRound?.isAuthorResponseRequested` or `statusId ∈ {REVIEW_ROUND_STATUS_ACCEPTED, REVIEW_ROUND_STATUS_REVISIONS_REQUESTED}`; then `DiscussionManager`. That order holds since pkp/ui-library#981 (`f2a4757a`, merged 2026-11-11); before it `AuthorResponseManager` came after `DiscussionManager`. Table chrome: `AuthorResponseRequestManager.vue` (`PkpTable` label `submission.reviewRound.authorResponse` "Author Response", description `editor.submission.reviewRound.RequestAuthorResponse.description`); columns from `useReviewRoundAuthorResponseConfig::getColumns()` (`user.role.author` "Author", `editor.submission.reviewRound.responseStatus` "Response Status", and only when `reviewRound.authorResponse` `grid.columns.actions` "Actions" and, since pkp/ui-library#1082, `common.moreActions` with `headerSrOnly`, note v); rows = participants of the stage whose stage assignment's user group has `roleId === ROLE_ID_AUTHOR` (`AuthorResponseRequestManagerStore::authors`, from `GET submissions/{id}/participants/{stageId}`). Live-probed 2026-09-06 (Rule 1): the table sits after "Reviewers" and before "Review Tasks & Discussions" for every editorial role and the Funding Coordinator; the "Actions" header was then `<span class="sr-only">` and the column existed only once a response did (two headers before, three after, read again 2026-09-06; since note v's PRs four after, "Actions" visible, seen on `main`'s walk of note v); the author's card is an `h4` box (the stage's other panels are `h3`), absent before any request or decision; reached through the workflow menu from another stage the table first shows "No Items" and fills within seconds. Live-probed 2026-11-12 on OJS `main` (ojs `7fc2376322`, lib/ui-library `51f9eaa1`), two runs (Rule 1; scenarios 1 and 4's author bullets): as `author.alex` the card sits after "Revisions Uploaded" and before "Review Tasks & Discussions" on a requested round, on a "Revisions have been requested." round and on an accepted round, before and after a response and again after a reload, and is absent on a round with a review still out and on a ready round with no request; on an open-review scratch journal the author's "Reviewers" panel is absent while the open review is only submitted and shows between "Notifications" and "Revisions Uploaded" once the editor marked it "Complete" in Read Review, the card still after "Revisions Uploaded"; a completed anonymous review brings the author no "Reviewers" panel; `editor.diana`, an assigned `sectioneditor.ana` and a scratch Journal Manager see the table after "Reviewers" and before "Review Tasks & Discussions". Scenario 8's past round was not re-driven; its card comes from the same list, whose order does not depend on the round's state.
 
 <a id="fn-d"></a>
-**d** — `AuthorResponseRequestManagerCellStatus.vue`: `canRequestReviewRoundAuthorResponse` → `editor.submission.reviewRound.authorResponse.readyToInvite` "Ready to invite author" (CSS `capitalize`, so it may render with capitals) over `…editorCanRequest` "Editor can now request the author's response."; else `reviewHasResponse` → `editor.submission.reviewRound.responseWasSubmitted` "A response was submitted by {$userFullName}" (`authorResponse.submittedByUser.fullName`); else `submission.dashboard.view.awaitingReviews` "Awaiting reviews". The cell reads the store, not the row, so every row is identical. Live-probed 2026-09-06 (Rule 2): all three cells seen, identical on `author.alex`'s and `author.bea`'s rows; the DOM and accessible name read "Ready to invite author" while the rendered text is "Ready To Invite Author" (tests match the DOM string).
+**d** — `AuthorResponseRequestManagerCellStatus.vue`: `canRequestReviewRoundAuthorResponse` → `editor.submission.reviewRound.authorResponse.readyToInvite` "Ready to invite author" (CSS `capitalize`, so it may render with capitals) over `…editorCanRequest` "Editor can now request the author's response."; else `reviewHasResponse` → `…authorResponse.completedBy` "Response completed by {$userFullName}" (`confirmationChangedByUser.fullName`) when `dateConfirmed`, else `…authorResponse.submittedOn` "Response submitted on {$date}" (`formatShortDate(createdAt)`), with the `Badge` `…authorResponse.lastModifiedBy` "Last modified by {$userFullName}" when `lastModifiedByUser`; else `isResponseRequested` (`isAuthorResponseRequested`) → `…authorResponse.responseRequested` "Response Requested" over `…requestSentOn` "Request sent on {$date}." (`formatShortDate(dateAuthorResponseRequested)`) and `…awaitingResponse` "Waiting for the author to respond."; else `submission.dashboard.view.awaitingReviews` "Awaiting reviews". The requested, submitted and completed branches and the badge since pkp/ui-library#1082 (note v); before it a response read "A response was submitted by {$userFullName}" and a request changed nothing. The cell reads the store, not the row, so every row is identical. Live-probed 2026-09-06 (Rule 2): the cells of that time seen, identical on `author.alex`'s and `author.bea`'s rows; the DOM and accessible name read "Ready to invite author" while the rendered text is "Ready To Invite Author" (tests match the DOM string).
 
 <a id="fn-e"></a>
-**e** — `AuthorResponseRequestManagerStore::canRequestReviewRoundAuthorResponse`: `!reviewHasResponse && (passesMinimumReviewsCheck || areAllReviewAssignmentsCompleted)`; `areAllReviewAssignmentsCompleted` = the round's `getActiveReviewAssignments()` (statuses not declined/cancelled) is non-empty and every status is in `CompletedReviewAssignmentStatuses` (`RECEIVED`, `COMPLETE`, `THANKED`, `VIEWED`, `useSubmission.js`); `passesMinimumReviewsCheck` = `checkMinimumConsideredReviews()` with `contextMinReviewsPerSubmission` > 0 and at least that many `ConfirmedReviewAssignmentStatuses` (`COMPLETE` only). `AuthorResponseRequestManagerActionButton.vue` binds `:is-disabled="!store.canRequestReviewRoundAuthorResponse"`; nothing reads `isAuthorResponseRequested` on the editorial side (finding A1). Server twin `PKPReviewController::requestAuthorResponse()`: assignments filtered `filterByIsAccepted(true)`, "completed" = `getDateCompleted() !== null`, minimum = `$context->getNumReviewsPerSubmission()` counting completed (not confirmed) reviews — a looser gate than the screen's, reachable only by a typed page (Rule 4a's refusal text `api.reviewRound.422.reviewAssignments`); an existing response, or (since pkp/pkp-lib#13925) a set `isAuthorResponseRequested`, answers 409 `api.409.resourceActionConflict`, checked in `RequestAuthorResponse::passedValidation()` before the readiness check; the page's `useFetch` hands a 409 to `openDialogNetworkError()`, the dialog "Error" with the response's `error` text (Rule 4a). Live-probed 2026-09-06 (Rule 3; Coverage states rows 1–4): a round with no reviewer and a round with one accepted request both read "Awaiting reviews" with the button `disabled`; a completed review beside a declined request is ready (the cancelled twin was not driven, note f-a8); on a scratch journal with `numReviewsPerSubmission: 1` a "Review Submitted" row is not enough and "Complete" (Read Review › "Mark as Complete" › the dialog "Mark this review as complete?") is.
+**e** — `AuthorResponseRequestManagerStore::canRequestReviewRoundAuthorResponse`: `!!authors.length && !reviewHasResponse && !isResponseRequested && (passesMinimumReviewsCheck || areAllReviewAssignmentsCompleted)` (the `authors` and `isResponseRequested` terms since pkp/ui-library#1082, note v; before it `!reviewHasResponse && (…)` alone, so the button stayed enabled after a request); `areAllReviewAssignmentsCompleted` = the round's `getActiveReviewAssignments()` (statuses not declined/cancelled) is non-empty and every status is in `CompletedReviewAssignmentStatuses` (`RECEIVED`, `COMPLETE`, `THANKED`, `VIEWED`, `useSubmission.js`); `passesMinimumReviewsCheck` = `checkMinimumConsideredReviews()` with `contextMinReviewsPerSubmission` > 0 and at least that many `ConfirmedReviewAssignmentStatuses` (`COMPLETE` only). `AuthorResponseRequestManagerActionButton.vue` binds `:is-disabled="!store.canRequestReviewRoundAuthorResponse"`, and `useReviewRoundAuthorResponseConfig::getTopItems()` pushes it only when `canManageAuthorResponse()` (note v). Server twin `PKPReviewController::requestAuthorResponse()`: assignments filtered `filterByIsAccepted(true)`, "completed" = `getDateCompleted() !== null`, minimum = `$context->getNumReviewsPerSubmission()` counting completed (not confirmed) reviews — a looser gate than the screen's, reachable only by a typed page (Rule 4a's refusal text `api.reviewRound.422.reviewAssignments`); an existing response, or (since pkp/pkp-lib#13925) a set `isAuthorResponseRequested`, answers 409 `api.409.resourceActionConflict`, checked in `RequestAuthorResponse::passedValidation()` before the readiness check; the page's `useFetch` hands a 409 to `openDialogNetworkError()`, the dialog "Error" with the response's `error` text (Rule 4a). The 409 on a round already asked, and no second email, driven 2026-12-03 by scenario 3's console request (before pkp/pkp-lib#13925, 2026-09-06, three sends on one round each answered 200 and sent an email); the dialog read in `useFetch` and `openDialogNetworkError()`, not driven. Live-probed 2026-09-06 (Rule 3; Coverage states rows 1–4): a round with no reviewer and a round with one accepted request both read "Awaiting reviews" with the button `disabled`; a completed review beside a declined request is ready (the cancelled twin was not driven, note f-a8); on a scratch journal with `numReviewsPerSubmission: 1` a "Review Submitted" row is not enough and "Complete" (Read Review › "Mark as Complete" › the dialog "Mark this review as complete?") is.
 
 <a id="fn-f"></a>
 **f** — Page: `useReviewRoundAuthorResponseConfig::getTopItems()` → `AuthorResponseRequestManagerStore::navigateToRequestAuthorReviewResponsePage()` → `redirectToPage('reviewResponse/requestAuthorResponse', {stageId, reviewRoundId, submissionId, ret: 'dashboard/editorial?…workflowSubmissionId=…'})`. `ReviewResponseHandler::requestAuthorResponse()` renders `lib/pkp/templates/reviewResponse/requestAuthorResponse.tpl` (`<request-review-round-author-response>`, registered in `lib/pkp/js/load.js`) with `RequestReviewResponsePage::getConfig()`: `recipients` = users with an author stage assignment on `stageId`, `canChangeRecipients: false`, `initialTemplateKey: REQUEST_REVIEW_ROUND_AUTHOR_RESPONSE`, `emailTemplates` = that template plus its alternates, `attachers` = `Upload`, `FileStage` (submission files), `ReviewFiles` (this round's assignments), `Library`; breadcrumb `navigation.dashboard`, the truncated title, `editor.submission.reviewRound.requestAuthorResponse` "Request Author Response". `RequestReviewRoundAuthorResponse.vue`: `RequestResponseHeader` (`…requestAuthorResponse`, `…aboutToRequestAuthorReviewResponse`), heading `emails.modifyEmailSharedWithUser` in `class="uppercase"`, the `Composer` with `email.to` "To", `common.addCCBCC`, `email.subject`, `stageParticipants.notify.message` "Message", `common.attachFiles`; buttons `common.cancel` (warnable; `window.location.href = getReturnUrl()`: `ret`, else the page's `submissionUrl`, note f-a4) and `editor.submission.reviewRound.authorReviewResponse.submitRequest` "Submit Request" → `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` with `{bcc, cc, locale, recipients: [], subject, body, attachments}`; on success `openDialog` `…authorReviewResponseRequestSent` / `…RequestSent.description` (`{$submissionTitle}`), `modalStyle: 'success'`, one `<a>` action, `submission.list.viewSubmissionSummary` "View Submission Summary" when `ret` is present, else `submission.list.viewSubmission` "View Submission", with `href: getReturnUrl()`, and `close: () => window.location = getReturnUrl()`. `RequestAuthorResponse` form request: `subject`, `body`, `locale` required strings; `cc`, `bcc`, `attachments` nullable arrays; attachments validated per kind. Live-probed 2026-09-06 (Rules 4, 4a; Fields rows 1–5): the page as described, browser title "Journal of Public Knowledge", breadcrumb "Dashboard / Author, {title} / Request Author Response"; an emptied subject or message posts and gets 422, shown as `openDialogNetworkError`'s generic "Error" dialog; the not-ready and holds-a-response refusals are the 422 and 409 dialogs quoted in Rule 4a, and a response on the round answers 409 before the not-ready 422, with or without `ret` (2026-09-06); the sent dialog's "View Submission Summary" is an `<a>` to `ret`, and Escape lands on `ret` too. Not driven: a send with CC, BCC or an attachment filled. Seen once, automation-caveated: "Submit Request" is enabled while "Message" still reads "Loading", and a press then gets the "Error" dialog (a 422 with no email).
@@ -938,16 +1053,16 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **g** — `PKP\mail\mailables\RequestReviewRoundAuthorResponse` (`REQUEST_REVIEW_ROUND_AUTHOR_RESPONSE`, `GROUP_REVIEW`, from `ROLE_ID_SUB_EDITOR` to `ROLE_ID_AUTHOR`, `Configurable`, `supportsTemplates`): built by `AuthorResponseManager::getMailable()` with `getCompletedReviewAssignments()` (`filterByCompleted(true)` on the round). Template `emails.reviewRound.requestAuthorResponse.subject` / `.body` (`lib/pkp/locale/en/emails.po`): greeting `{$recipientName}`, the "Submit Author Response" anchor on `{$reviewRoundAuthorResponseUrl}`, `<hr>`, "The following comments were received from reviewers." and `{$allReviewerComments}`. `PKP\mail\traits\ReviewerComments::setupReviewerCommentsVariable()`: per assignment `<strong>` = reviewer full name when `getReviewMethod() == SUBMISSION_REVIEW_METHOD_OPEN`, else `submission.comments.importPeerReviews.reviewerLetter` "Reviewer {$reviewerLetter}:" (A, B…), then `submission.recommendation` "Recommendation: {$recommendation}", the `SubmissionComment` rows with `getViewable()` (the "For author and editor" text), then `getReviewFormComments()` for elements with `getIncluded()`. Live-probed 2026-09-06 (Rule 5; Coverage settings rows 5–6): the block is `<p><strong>Reviewer 1:</strong><br>Recommendation: Revisions Required</p><p>{comment}</p>` (a digit, on the page, in the email and in the author's "Notifications" window; a round with two anonymous reviews showed "Reviewer 1:" and "Reviewer 2:", once with each review first, 2026-09-06); an open review on a scratch journal (`defaultReviewMode: 'open'`) is headed `<strong>Rowan Openreviewer</strong>` with no colon; a review form (`reviewForms: [{elements: [{included: true}, {included: false}]}]`) gives `<p>Is the method sound?</p><p>Sound.</p>` on the page, while in the sent email the question sits outside any `<p>` with the answer as the paragraph under it, and omits the not-included question; no attachments; on OMP the same block reads "Recommendation:" with nothing after it.
 
 <a id="fn-h"></a>
-**h** — `isAuthorResponseRequested` is a review-round setting (`ReviewRoundDAO::getAdditionalFieldNames()`), set true by `PKPReviewController::requestAuthorResponse()` after the send, beside `dateAuthorResponseRequested` (`Core::getCurrentDate()`), and both set to null by `deleteAuthorResponse()` when the delete removed a response of the round (pkp/pkp-lib#13925 for pkp/pkp-lib#13876, before which the flag was never cleared; the condition since pkp/pkp-lib#13990 for pkp/pkp-lib#13985, note l); exposed per round by `PKP\submission\maps\Schema::getPropertyReviewRounds()` together with `authorResponse` (`ReviewRoundAuthorResponseResource`). Card `AuthorResponseManager.vue`: heading `submission.reviewRound.authorResponse`, text `editor.submission.reviewRound.responseWasSubmitted` when `reviewRound.authorResponse` else `submission.reviewRound.respondToReviews` "Respond to Reviews", button `…viewSubmittedResponse` "View Submitted Response" / `…authorReviewResponse.submit` "Submit Response". The Request Revisions email: `PKP\mail\mailables\DecisionRequestRevisionsNotifyAuthor` uses `ReviewRoundAuthorResponse::setupReviewAuthorResponseVariable()` and the template `emails.editorDecisionRevisions.body` carries the same "Submit Author Response" anchor. Live-probed 2026-09-06 (Rule 6; Coverage states rows 8–9): the card on a requested round, on a `requestRevisions` round without a request, and on an `accept` round without a request, whose "Status" box reads "The submission is currently in the Copyediting stage." for `author.alex` and `manager.maya` alike; after a delete the card read "Respond to Reviews" again and a second response was accepted (before pkp/pkp-lib#13925; re-driven 2026-12-03 at pkp/ojs#6143 `0667e5d940`, lib/pkp `050d39c39b`: after the delete the requested round shows the author no card, and a new request brings it back, scenario 3); on the `requestRevisions` round with no request, the card was gone once the author uploaded a revision (status "Revisions have been submitted and a decision is needed."), note f-a7.
+**h** — `isAuthorResponseRequested` is a review-round setting (`ReviewRoundDAO::getAdditionalFieldNames()`), set true by `PKPReviewController::requestAuthorResponse()` after the send, beside `dateAuthorResponseRequested` (`Core::getCurrentDate()`), and both set to null by `deleteAuthorResponse()` when the delete removed a response of the round (pkp/pkp-lib#13925 for pkp/pkp-lib#13876, before which the flag was never cleared; the condition since pkp/pkp-lib#13990 for pkp/pkp-lib#13985, note l); exposed per round by `PKP\submission\maps\Schema::getPropertyReviewRounds()` together with `authorResponse` (`ReviewRoundAuthorResponseResource`). Since pkp/ui-library#1082 the editors' cell reads `dateAuthorResponseRequested` (note d) and the author's status box `isAuthorResponseRequested` (note v). Card `AuthorResponseManager.vue`: heading `submission.reviewRound.authorResponse`, text `editor.submission.reviewRound.responseWasSubmitted` when `reviewRound.authorResponse` else `submission.reviewRound.respondToReviews` "Respond to Reviews", button `…viewSubmittedResponse` "View Submitted Response" / `…authorReviewResponse.submit` "Submit Response". The Request Revisions email: `PKP\mail\mailables\DecisionRequestRevisionsNotifyAuthor` uses `ReviewRoundAuthorResponse::setupReviewAuthorResponseVariable()` and the template `emails.editorDecisionRevisions.body` carries the same "Submit Author Response" anchor. Live-probed 2026-09-06 (Rule 6; Coverage states rows 8–9): the card on a requested round, on a `requestRevisions` round without a request, and on an `accept` round without a request, whose "Status" box reads "The submission is currently in the Copyediting stage." for `author.alex` and `manager.maya` alike; after a delete the card read "Respond to Reviews" again and a second response was accepted (before pkp/pkp-lib#13925; re-driven 2026-12-03 at pkp/ojs#6143 `0667e5d940`, lib/pkp `050d39c39b`: after the delete the requested round shows the author no card, and a new request brings it back, scenario 3); on the `requestRevisions` round with no request, the card was gone once the author uploaded a revision (status "Revisions have been submitted and a decision is needed."), note f-a7.
 
 <a id="fn-i"></a>
 **i** — `PKP\mail\traits\ReviewRoundAuthorResponse::setupReviewAuthorResponseVariable()`: `{$reviewRoundAuthorResponseUrl}` = `dashboard/mySubmissions?workflowSubmissionId={id}&workflowMenuKey=workflow_{stageId}_{reviewRoundId}&reviewResponseAction=respond`. `AuthorResponseManager.vue` watches `isReady` (round, publication and submission loaded) and, when `queryParamsUrl.reviewResponseAction === 'respond'`, calls `openReviewResponseFormModal()`; `cleanQueryParams()` nulls the parameter on success and on close. The `workflowMenuKey` handling is the dashboard's (`dashboardPageStore.js`). Live-probed 2026-09-06 (Rule 7): signed in, the href lands with the window open; "Cancel" drops `reviewResponseAction` from the address and a reload opens the round without the window; signed out, Login shows with `source=` carrying the address and the sign-in lands on the same screen with the window open. Seen once, not re-driven in a fresh session: the href still opened the window after a response existed, in its "cannot be edited" state.
 
 <a id="fn-j"></a>
-**j** — `AuthorResponseFormModal.vue`: title `submission.reviewRound.submitYourResponse` when `isAuthor` (`hasCurrentUserAtLeastOneAssignedRoleInStage(…, [ROLE_ID_AUTHOR])`), description `submission.reviewRound.authorResponse.note` (no response) or `…authorCannotEdit` (response exists); submit label `submission.reviewRound.authorReviewResponse.submit` for non-editors, `common.cancel`. Submit `POST reviews/{submissionId}/{reviewRoundId}/authorResponse` → `PKPReviewController::submitAuthorResponse()` (`AuthorResponse::create()` with the current user as `userId`, then `associateAuthorsToResponse()`); `onSuccessFn` triggers `triggerDataChange()` and closes. Live-probed 2026-09-06 (Rules 8, 9; Actors rows 3–5): the intro texts verbatim (the same on an open, form-based round); the re-read window's box is still `contenteditable` and the tick can be removed, with "Submit Response" `disabled` throughout and nothing saved on "Cancel"; `author.bea` sees the flipped card with "View Submitted Response" only.
+**j** — `AuthorResponseFormModal.vue`: title `submission.reviewRound.submitYourResponse` when `isAuthor` (`hasCurrentUserAtLeastOneAssignedRoleInStage(…, [ROLE_ID_AUTHOR])`), description `submission.reviewRound.authorResponse.note` (no response) or `…authorCannotEdit` (response exists); submit label `submission.reviewRound.authorReviewResponse.submit` for non-editors, `common.cancel`. Submit `POST reviews/{submissionId}/{reviewRoundId}/authorResponse` → `PKPReviewController::submitAuthorResponse()` (`AuthorResponse::create()` with the current user as `userId`, then `associateAuthorsToResponse()`); `onSuccessFn` triggers `triggerDataChange()` and closes. Live-probed 2026-09-06 (Rules 8, 9; Actors rows 3–5): the intro texts verbatim (the same on an open, form-based round); the re-read window's box is still `contenteditable` and the tick can be removed, with "Submit Response" `disabled` throughout and nothing saved on "Cancel"; `author.bea` sees the flipped card with "View Submitted Response" only. Since pkp/ui-library#1082 "View Submitted Response" opens `AuthorResponseViewModal.vue` (`useAuthorResponseForm(…, {inDisplayMode: true})`, the form `display-only`): the same title and `…authorCannotEdit` intro, no info block and no buttons for an author (note v).
 
 <a id="fn-k"></a>
-**k** — `useReviewRoundAuthorResponseConfig::getAuthorItemActions()`: no actions without a response; with one, `common.view` "View" (`responseView`) and `common.delete` "Delete" (`responseDelete`, warnable), each `disabled: submittingUser.id !== authorUser.id`; rendered by `AuthorResponseRequestManagerCellMoreActions.vue` (`DropdownActions` labelled `common.moreActions` "More Actions", ellipsis). Editor window: title `submission.reviewRound.authorResponseToReviews` "Author Response to Reviews", description `submission.reviewRound.authorResponse.noteForEditor` (`{$userFullName}`), submit label `common.save` when `isEditor`; `PUT reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` → `PKPReviewController::editAuthorResponse()` updates `authorResponse` and re-associates the authors; `userId` (the submitter) is untouched, hence the unchanged name. Live-probed 2026-09-06 (Rule 10; Actors rows 5–6): "More Actions" on both author rows, "View" and "Delete" `aria-disabled` on the non-submitter's, "Delete" styled `text-negative`; the editor's "Save" greys with the box unticked; the saved text is what the author's window then shows; `assistant.rita` gets the same title and note with a `disabled` "Submit Response" and no "Save".
+**k** — `useReviewRoundAuthorResponseConfig::getAuthorItemActions()`: no actions without a response; with one, `common.view` "View" (`responseView`), then, only for `canManageAuthorResponse()` (note v), `common.delete` "Delete" (`responseDelete`, warnable) and, with `dateConfirmed`, `editor.review.revertDecision` "Revert Decision" (`responseRevert`), each `disabled: submittingUser.id !== authorUser.id`; `getAuthorItemPrimaryActions()` gives the submitter's row `…authorResponse.viewResponse` "View Response"; rendered by `AuthorResponseRequestManagerCellMoreActions.vue` (`DropdownActions` labelled `common.moreActions` "More Actions", ellipsis). Since pkp/ui-library#1082 `responseView()` opens the read-only `AuthorResponseViewModal.vue` and the edit window is `AuthorResponseFormModal.vue` behind "Modify Response" (note v). Before it, the editor window: title `submission.reviewRound.authorResponseToReviews` "Author Response to Reviews", description `submission.reviewRound.authorResponse.noteForEditor` (then with `{$userFullName}`), submit label `common.save` when `isEditor`; `PUT reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` → `PKPReviewController::editAuthorResponse()` updates `authorResponse` and re-associates the authors; `userId` (the submitter) is untouched, hence the unchanged name. Live-probed 2026-09-06 (Rule 10; Actors rows 5–6): "More Actions" on both author rows, "View" and "Delete" `aria-disabled` on the non-submitter's, "Delete" styled `text-negative`; the editor's "Save" greys with the box unticked; the saved text is what the author's window then shows; `assistant.rita` gets the same title and note with a `disabled` "Submit Response" and no "Save". On `ore` scenario 4's test drives "View Response" on the submitter's row alone and the greyed "View" and "Delete" on the other row (note v).
 
 <a id="fn-l"></a>
 **l** — `AuthorResponseRequestManagerStore::responseDelete()`: `openDialog({title: common.delete, message: common.confirmDelete, modalStyle: 'negative', actions: [common.ok (warnable) → DELETE reviews/{id}/{roundId}/authorResponse/{responseId}, common.cancel]})`, then `triggerDataChange()`. `PKPReviewController::deleteAuthorResponse()` deletes by round and response id, after checking (since `pkp/pkp-lib#13510`, 2026-10-20) that the round belongs to the authorized submission; Since pkp/pkp-lib#13925 it also sets `isAuthorResponseRequested` and `dateAuthorResponseRequested` to null and saves the round; since pkp/pkp-lib#13990 (for pkp/pkp-lib#13985) only when the delete removed a row, else it answers 404 `api.404.resourceNotFound` and saves nothing (from pkp/pkp-lib#13925 to it the round was cleared and 200 answered whatever the delete removed: retired A13), so a requested round's card goes (the author's config, note c, reads the flag) and a new `POST …/requestResponse` is accepted; a round shown by its status (`REVISIONS_REQUESTED`, `ACCEPTED`) keeps the card, by code. Live-probed 2026-09-06 (Rule 11; Actors row 7): the dialog's "OK" is `text-negative` and precedes "Cancel"; after "OK" the settled read still shows the old cell and the table changes by itself within 15 s (a test polls for "Ready to invite author"); after a reload no row has "…"; the Funding Coordinator's `DELETE` answers 401 and the dialog turns into "Error" / "The current role does not have access to this operation." with the response intact for `manager.maya`. A delete that removes nothing, driven 2026-12-08 at the PR head `910e080f24` of pkp/pkp-lib#13990 (pkp/ojs#6199 `68931349d9`), before its merge, on a scratch journal (`shared/playwright/checks/sync/pkp-lib-13905/stray-delete.js`): `DELETE …/authorResponse/999999` and a second `DELETE` of a response already deleted and asked for again each answered 404 `{"error":"The requested resource was not found."}`, `isAuthorResponseRequested` stayed true with its date, the author's card kept "Submit Response" and the author's answer was accepted (200), while the first, real delete still cleared both (200). The two-editor path's dialog "Error" / "The requested resource was not found." was walked on `main` at its twin pkp/pkp-lib#13987 (the same lines); the store calls `triggerDataChange()` only on success, so the stale row stays until a reload (by code).
@@ -962,24 +1077,16 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **o** — Address `{journal}/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={round}&submissionId={id}[&ret=…]` (`lib/pkp/pages/reviewResponse/index.php`). Roles per note a; a role outside the assignment gets the handler's standard access denial; `ReviewRoundRequiredPolicy` returns 404 for an unknown round, and `requestAuthorResponse()` throws `NotFoundHttpException` when the round's submission is not in the current context. `ret` handling per notes f and f-a4. Live-probed 2026-09-06 (Rule 14; Actors row 8): `author.alex`, `reader.rosa`, `reviewer.julia` and `assistant.rita` land on `user/authorizationDenied?message=user.authorization.roleBasedAccessDenied`, and so do an unassigned scratch `sectionEditor` (OJS, OMP) and `guestEditor` (OJS); `reviewRoundId=99999`, or another submission's round id, on `…?message=user.authorization.invalidReviewRound` ("Invalid review round."); `manager.maya` without `ret` gets the page, and each "Submit Request" there sent a real email; the same on OMP (`editor.diana`).
 
 <a id="fn-p"></a>
-**p** — `NotifyAuthors::sendAuthorEmail()` logs the mailable with `Repo::emailLogEntry()->logMailable(SubmissionEmailLogEventType::EDITOR_NOTIFY_AUTHOR, …)`, the event type `WorkflowListingEmails.vue` lists (review stage spec note k). No `Notification`, no `EventLog` row and no mailable is created by `submitAuthorResponse()`, `editAuthorResponse()` or `deleteAuthorResponse()`, and none by `requestAuthorResponse()` beyond the email log (grep of `lib/pkp/classes/notification`, `classes/log`, `classes/observers` for `authorResponse`: nothing). Live-probed 2026-09-06 (Side effects bullets 1, 4, 5; A1, A2): the author's "Notifications" list holds one `listitem` per send, each opening the "Notifications" window with the email and its link; "Activity Log & Notes" › History gains "An email has been sent: Request For Author Response To Reviewer Feedback" per send and nothing for the submit, edit, delete or re-submit; "Tasks" reads "No Items" and the dashboard row is unchanged for `editor.diana`; Mailpit counts for `editor.diana` and `sectioneditor.ana` on the title stayed 0 through every author action.
+**p** — `NotifyAuthors::sendAuthorEmail()` logs the mailable with `Repo::emailLogEntry()->logMailable(SubmissionEmailLogEventType::EDITOR_NOTIFY_AUTHOR, …)`, the event type `WorkflowListingEmails.vue` lists (review stage spec note k). No `Notification`, no `EventLog` row and no mailable is created by `submitAuthorResponse()`, `editAuthorResponse()` or `deleteAuthorResponse()`, and none by `requestAuthorResponse()` beyond the email log (grep of `lib/pkp/classes/notification`, `classes/log`, `classes/observers` for `authorResponse`: nothing). Live-probed 2026-09-06 (Side effects bullets 1, 4, 6): the author's "Notifications" list holds one `listitem` per send, each opening the "Notifications" window with the email and its link; "Activity Log & Notes" › History gains "An email has been sent: Request For Author Response To Reviewer Feedback" per send and nothing for the submit, edit, delete or re-submit; "Tasks" reads "No Items" for `editor.diana`; Mailpit counts for `editor.diana` and `sectioneditor.ana` on the title stayed 0 through every author action.
 
 <a id="fn-q"></a>
-**q** — `AuthorResponse::isPublic()`: true when the round's non-declined, non-cancelled `review_assignments` rows all have `is_review_publicly_visible` set; surfaced in `ReviewRoundAuthorResponseResource` as `isPublic` and consumed by `lib/ui-library/src/frontend/components/PkpOpenReview/PkpOpenReviewAuthorResponseContent.vue`. `AuthorResponse` carries no DOI: pkp/pkp-lib#13530 removed the `doiId`, its `doi_id` column from a fresh install (an install upgraded to 3.6 keeps it until `PKP\migration\upgrade\v3_6_0\I13530_RemoveDoiIdFromReviewRoundAuthorResponses` is run by hand with `lib/pkp/tools/migration.php`) and the author-response DOI kind (read at the PR head `dcf20f2548`, before its merge). No screen in this feature shows either. The open peer review record is `GET api/v1/peerReviews/open/submissions/{submissionId}` (OJS only, signed out).
+**q** — `AuthorResponse::isPublic()`: true when the round's non-declined, non-cancelled `review_assignments` rows all have `is_review_publicly_visible` set; surfaced in `ReviewRoundAuthorResponseResource` as `isPublic` and consumed by `lib/ui-library/src/frontend/components/PkpOpenReview/PkpOpenReviewAuthorResponseContent.vue`. `AuthorResponse` carries no DOI: pkp/pkp-lib#13530 removed the `doiId`, its `doi_id` column from a fresh install (an install upgraded to 3.6 keeps it until `PKP\migration\upgrade\v3_6_0\I13530_RemoveDoiIdFromReviewRoundAuthorResponses` is run by hand with `lib/pkp/tools/migration.php`) and the author-response DOI kind (read at the PR head `dcf20f2548`, before its merge). No screen in this feature shows either. The open peer review record is `GET api/v1/peerReviews/open/submissions/{submissionId}` (OJS only, signed out); `SubmissionPeerReviewResource` adds the round's response only when it is `isPublic` and `isConfirmed` (`dateConfirmed` set, Rule 15), read in the `ore` checkout 2026-12-10.
 
 <a id="fn-s"></a>
-**s** — Scenario tooling. Ready accounts: `editor.diana` (Editor; manager level), `manager.maya` (Journal Manager), `sectioneditor.ana` (Section Editor of "Articles"), `assistant.rita` (Funding Coordinator, review-stage access), `reviewer.julia` and `reviewer.paul` (Reviewers), `author.alex` (submitter) and `author.bea` (co-author with an account, never a contributor); passwords per `docs/process/users.md`. A submission in review: `POST scenarios/submission` `{submitter: 'author.alex', decisions: ['sendExternalReview'], reviewRounds: [{reviewers: [{username: 'reviewer.julia', status: 'accepted'}]}], participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}]}`. A review that is in: `status: 'completed'`, with the optional `recommendation` (OJS only: `accept` by default, `pendingRevisions` = "Revisions Required") and `comments` (the "For author and editor" text; default "Seeded review comments for {tag}."); the seed runs the reviewer wizard's own steps, so the app's "Review complete…" and "Thank you for your submission…" emails go out and a mailbox count is matched by the submission title. The round id for a typed address comes from the seed response (`reviewRounds[].id`). Scenario 1: two submissions, one `accepted`, one `completed` with `recommendation: 'pendingRevisions', comments: 'The method needs a control group.'` beside `{username: 'reviewer.paul', status: 'declined'}` in the same `reviewers[]`; the seeded journal's review mode is anonymous, so the email's heading reads "Reviewer 1:"; a test waits for the composer (the iframe present and "Loading" gone) before "Submit Request", and reads the sent email by the submission title in `author.alex`'s mailbox. Scenario 2: scenario 1's ready submission after one request; the signed-out click on the email's button is a fresh browser context opening the href; `editor.diana`'s mailbox is counted by the submission title before and after. Scenario 3: scenario 2's state (the request sent and `author.alex`'s response submitted through the window); after "Delete" › "OK" a test polls the table for "Ready to invite author" (note l). Scenario 4: `decisions: ['sendExternalReview']` with the reviewer `completed` and `{username: 'author.bea', role: 'author'}` in `participants`, then the Request Revisions decision recorded by `manager.maya` through the wizard, as scenario 7's press decision is, which sends the decision email the Author's bullet reads in `author.alex`'s mailbox by the submission title (a seeded `requestRevisions` sends none); the co-author opens the round from My Submissions; the co-author is a stage assignment, not a contributor, so the "Authors" boxes show one name. Scenario 5: `POST scenarios/context` with `review: {numReviewsPerSubmission: 1, defaultReviewMode: 'open'}` and `users[]` holding a `manager`, two `externalReviewer`s and an `author`, then a submission with the first reviewer `completed` (`recommendation: 'pendingRevisions', comments: 'Shorten the introduction.'`) and the second `accepted`; a submission seeded after the mode is set carries open as its assignments' review type (seed-facts 2026-09-05), so the email's block is headed with the first reviewer's full name and no colon (note g); a roster reviewer named on a scratch context is assigned but not enrolled (seed-facts 2026-09-05), hence the throwaway reviewers. Scenario 6: scenario 1's ready shape without the declined reviewer (section "Articles", `sectioneditor.ana` assigned) plus `{username: 'assistant.rita', role: 'funding'}` and `{username: 'author.bea', role: 'author'}` in `participants`; the one request email is found in `author.alex`'s and `author.bea`'s mailboxes by the submission title (both addresses sit in its To header, note n); the wrong-round address uses `reviewRoundId=99999`; the Journal Manager's real-round address is opened without `ret`. The second and third submissions are `author.alex`'s, each seeded by the general recipe above with `reviewer.julia` `completed` and a title of its own; the Journal Manager types their addresses without `ret` (note f-a4), the round ids from the seed, and a test counts the two request emails in `author.alex`'s mailbox by those titles. Scenario 7: OMP `decisions: ['sendExternalReview']` with `reviewRounds: [{stage: 'external', reviewers: [{username: 'reviewer.julia', status: 'completed'}]}]` (no `recommendation` on a press) and the Request Revisions decision recorded by `editor.diana` through the wizard ("Require New Review Round" › "Next", "Notify Authors", "Notify Reviewers", "Record Decision"), which sends the decision email the scenario reads; OPS a plain submitted preprint (OPS refuses `reviewRounds`), with `manager.maya` as Preprint Server Manager, `sectioneditor.ana` as Moderator and `author.alex` as its Author, the address typed with `stageId=3&reviewRoundId=1`. Scenario 8: `decisions: ['sendExternalReview']` with two `reviewRounds[]` entries, `[{reviewers: [{username: 'reviewer.julia', status: 'completed'}]}, {reviewers: [{username: 'reviewer.paul', status: 'accepted'}]}]`: the decision seeds the first entry into round 1 and the entry left over builds round 2 (the shape note m relies on; seed-facts 2026-09-06), so round 1 is the past round and round 2 the current one; the response is written through the window on round 1, never seeded; the request email is read in `author.alex`'s mailbox by the submission title. Emails are read in Mailpit by recipient address (PRINCIPLES A8; the roster mailboxes are shared, so a test matches the submission title in the subject line's body or uses a throwaway author). The request page's address: `…/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={id}&submissionId={id}` (on a press `stageId=3` is External Review).
+**s** — Scenario tooling. Ready accounts: `editor.diana` (Editor; manager level), `manager.maya` (Journal Manager), `sectioneditor.ana` (Section Editor of "Articles"), `assistant.rita` (Funding Coordinator, review-stage access), `reviewer.julia` and `reviewer.paul` (Reviewers), `author.alex` (submitter) and `author.bea` (co-author with an account, never a contributor); passwords per `docs/process/users.md`. A submission in review: `POST scenarios/submission` `{submitter: 'author.alex', decisions: ['sendExternalReview'], reviewRounds: [{reviewers: [{username: 'reviewer.julia', status: 'accepted'}]}], participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}]}`. A review that is in: `status: 'completed'`, with the optional `recommendation` (OJS only: `accept` by default, `pendingRevisions` = "Revisions Required") and `comments` (the "For author and editor" text; default "Seeded review comments for {tag}."); the seed runs the reviewer wizard's own steps, so the app's "Review complete…" and "Thank you for your submission…" emails go out and a mailbox count is matched by the submission title. The round id for a typed address comes from the seed response (`reviewRounds[].id`). Scenario 1: two submissions, one `accepted`, one `completed` with `recommendation: 'pendingRevisions', comments: 'The method needs a control group.'` beside `{username: 'reviewer.paul', status: 'declined'}` in the same `reviewers[]`; the seeded journal's review mode is anonymous, so the email's heading reads "Reviewer 1:"; a test waits for the composer (the iframe present and "Loading" gone) before "Submit Request", and reads the sent email by the submission title in `author.alex`'s mailbox; the request's date in the row is the day of the send in the install's time zone, in the short date format (note d). Scenario 2: scenario 1's ready submission after one request; the signed-out click on the email's button is a fresh browser context opening the href; `editor.diana`'s mailbox is counted by the submission title before and after. Scenario 3: scenario 2's state (the request sent and `author.alex`'s response submitted through the window); after "Delete" › "OK" a test polls the table for "Ready to invite author" (note l); the response's id is `reviewRounds[0].authorResponse.id` of `GET submissions/{id}`, read from `manager.maya`'s page, and `GET reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` from `author.alex`'s page after "Save Changes" carries no `lastModifiedByUser` key; after the new request, `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` and then `DELETE reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` with that same id are sent from `manager.maya`'s page with its CSRF token, answered 409 (note e) and 404 (note l); the dates in the rows are today's in the short date format (note d). Scenario 4: `decisions: ['sendExternalReview']` with the reviewer `completed` and `{username: 'author.bea', role: 'author'}` in `participants`, then the Request Revisions decision recorded by `manager.maya` through the wizard, as scenario 7's press decision is, which sends the decision email the Author's bullet reads in `author.alex`'s mailbox by the submission title (a seeded `requestRevisions` sends none); the co-author opens the round from My Submissions; the co-author is a stage assignment, not a contributor, so the "Authors" boxes show one name. Scenario 5: `POST scenarios/context` with `review: {numReviewsPerSubmission: 1, defaultReviewMode: 'open'}` and `users[]` holding a `manager`, two `externalReviewer`s and an `author`, then a submission with the first reviewer `completed` (`recommendation: 'pendingRevisions', comments: 'Shorten the introduction.'`) and the second `accepted`; a submission seeded after the mode is set carries open as its assignments' review type (seed-facts 2026-09-05), so the email's block is headed with the first reviewer's full name and no colon (note g); a roster reviewer named on a scratch context is assigned but not enrolled (seed-facts 2026-09-05), hence the throwaway reviewers. Scenario 6: scenario 1's ready shape without the declined reviewer (section "Articles", `sectioneditor.ana` assigned) plus `{username: 'assistant.rita', role: 'funding'}` and `{username: 'author.bea', role: 'author'}` in `participants`; the one request email is found in `author.alex`'s and `author.bea`'s mailboxes by the submission title (both addresses sit in its To header, note n); the wrong-round address uses `reviewRoundId=99999`; the Journal Manager's real-round address is opened without `ret`. The second and third submissions are `author.alex`'s, each seeded by the general recipe above with `reviewer.julia` `completed` and a title of its own; the Journal Manager types their addresses without `ret` (note f-a4), the round ids from the seed, and a test counts the two request emails in `author.alex`'s mailbox by those titles. Scenario 7: OMP `decisions: ['sendExternalReview']` with `reviewRounds: [{stage: 'external', reviewers: [{username: 'reviewer.julia', status: 'completed'}]}]` (no `recommendation` on a press) and the Request Revisions decision recorded by `editor.diana` through the wizard ("Require New Review Round" › "Next", "Notify Authors", "Notify Reviewers", "Record Decision"), which sends the decision email the scenario reads; OPS a plain submitted preprint (OPS refuses `reviewRounds`), with `manager.maya` as Preprint Server Manager, `sectioneditor.ana` as Moderator and `author.alex` as its Author, the address typed with `stageId=3&reviewRoundId=1`. Scenario 8: `decisions: ['sendExternalReview']` with two `reviewRounds[]` entries, `[{reviewers: [{username: 'reviewer.julia', status: 'completed'}]}, {reviewers: [{username: 'reviewer.paul', status: 'accepted'}]}]`: the decision seeds the first entry into round 1 and the entry left over builds round 2 (the shape note m relies on; seed-facts 2026-09-06), so round 1 is the past round and round 2 the current one; the response is written through the window on round 1, never seeded; the request email is read in `author.alex`'s mailbox by the submission title. Emails are read in Mailpit by recipient address (PRINCIPLES A8; the roster mailboxes are shared, so a test matches the submission title in the subject line's body or uses a throwaway author). The request page's address: `…/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={id}&submissionId={id}` (on a press `stageId=3` is External Review).
 
-<a id="fn-f-a1"></a>
-**f-a1** — Note e: neither `AuthorResponseRequestManagerCellStatus.vue` nor `canRequestReviewRoundAuthorResponse` reads `isAuthorResponseRequested`, and until pkp/pkp-lib#13925 the server refused only when a response existed, so a second `POST …/requestResponse` sent a second email; since it, `RequestAuthorResponse::passedValidation()` answers 409 while the flag is set, so the second send ends in the dialog "Error" / "Unable to complete the intended action on resource." and no email (the 409 and the missing email driven 2026-12-03 by scenario 3's console request; the dialog read in `useFetch` and `openDialogNetworkError()`, not driven). The author's config (note c) does read the flag. Live-probed 2026-09-06, before pkp/pkp-lib#13925: three sends on one round, each `POST …/requestResponse` 200, three Mailpit messages, three "Notifications" rows and three "An email has been sent" log rows, the table unchanged throughout.
-Issue report: [pkp-e2e#811](https://github.com/pkp/e2e/issues/811) ([docs/issues/U30-A1-author-response-request-leaves-no-trace.md](../../../../docs/issues/U30-A1-author-response-request-leaves-no-trace.md)).
-
-<a id="fn-f-a2"></a>
-**f-a2** — Note p: `submitAuthorResponse()` creates the row and returns the resource; no `Notification`, `EventLog` or mailable. Compare `PendingRevisionsNotificationManager` for uploaded revisions and the discussion reply notifications, both of which raise a task or email. Live-probed 2026-09-06 (note p): nothing for the editor after a submit, an edit, a delete and a second submit.
-
-<a id="fn-f-a3"></a>
-**f-a3** — Notes a, c, k: the editorial config pushes the table for every editorial-view user; the button's `is-disabled` and the row actions' `disabled` depend on readiness and on the submitting user only, never on the viewer's role, while `ReviewResponseHandler` assigns the page to manager, admin and sub-editor and the DELETE route to the same three. Live-probed 2026-09-06 (notes a, k, l): the button leads to `user/authorizationDenied`, the window shows "Submit Response" `disabled` (`isEditor` false for `ROLE_ID_ASSISTANT`), and the `DELETE` answers 401 with the "Error" dialog.
-Issue report: [pkp-e2e#812](https://github.com/pkp/e2e/issues/812) ([docs/issues/U30-A3-funding-coordinator-author-response-refused.md](../../../../docs/issues/U30-A3-funding-coordinator-author-response-refused.md)).
+<a id="fn-v"></a>
+**v** — pkp/ui-library#1082 with pkp/pkp-lib#14001 (English locale keys only; the server is unchanged) and pkp/ojs#6218, the `ore` port of `main`'s pkp/ui-library#1023, pkp/pkp-lib#13588 and pkp/ojs#5969 (the same sources and strings), for pkp/pkp-lib#13523, #13524 and #13525; read at the PR heads `39a1d824` (ui-library) and `22fd49793e` (pkp-lib), before their merge into `ore`. Code: `canManageAuthorResponse()` (`useAuthorResponse.js`: `hasCurrentUserAtLeastOneAssignedRoleInStage()` with site admin, manager or sub-editor, the routes' roles) gates the "Request Response" top item, "Delete" and "Revert Decision" (note k), the view's buttons and info block (`AuthorResponseViewModal.vue`, `useAuthorResponseView.js`, `AuthorResponseInfo.vue`: the submitter's name, `…authorResponse.readConfirmation` or `…modify.description`, the box `…submittedOn` / `…completedOn` on `createdAt` / `dateConfirmed` with `formatShortDateTime`), the editors' status line and the dashboard line. "Modify Response": dialog `…modify.confirmTitle` / `…confirmMessage` (`submittedByUser.fullName`), then `AuthorResponseFormModal.vue` (title `…modifyAuthorResponse`, submit `common.saveChanges`, `canUserSubmitForm` still needing a ticked box); on success `notify(common.changesSaved)` and the view reloads the response by its id. `useAuthorResponseForm::handleFormSubmission()` first asks `…saveChanges.title` / `…message` when `isPublic && dateConfirmed`. "Mark as Complete": dialog `…markAsComplete.title`, message prefixed with `…message.publiclyVisible` when `isPublic`, `PUT …/{responseId}/confirmation` `{markAs: 'confirmed'}` (`PKPReviewController::editAuthorResponseConfirmation()`, which writes `dateConfirmed` and `confirmationChangedByUserId`, sends no email and writes no log row), then `…markAsComplete.success`; `responseRevert()`: dialog `…revertDecision.title` / `…message`, `{markAs: 'reverted'}`. Status box `WorkflowSubmissionStatus.vue`: `lines` = the minimum line, the round's sentence and `authorResponseNote`, empty ones dropped, more than one as `<ul class="list-disc">`, one as `<p>`, on every stage; `authorResponseNote` for the selected round: on My Submissions (`workflowStore.dashboardPage`) none with `dateConfirmed`, `…submittedByYouOn` (`createdAt`) with a response, else `…requestedFromYou` when `isAuthorResponseRequested`; on the editorial dashboard `editor.submission.roundStatus.authorResponseSubmitted` for `canManageAuthorResponse()` while a response lacks `dateConfirmed`. Dashboard: `useDashboardConfigEditorialActivity::getAuthorResponseActivityForEditorialDashboard()`, appended by `dashboardPageStore.js` to every row's activity list: active stage a review stage, not `STATUS_DECLINED`, `canManageAuthorResponse()`, the current round's response without `dateConfirmed`. Driven 2026-12-10 on `ore` with the three PRs merged, by this folder's suite (scenarios 1–4, 6 and 8; *Review stage & rounds* scenario 15): the request cell with its date and the greyed button after the send; the author's status lines before and after the submit, on the current round and on a past one; the author's read-only view with no box, no checkbox and no "Submit Response", closed by "Close"; "Response submitted on" with "View Response" on the submitter's row alone; the editor's view with its note, the submitter's name, the instruction line and its three buttons; the "Modify Response" dialog's text, "Save Changes" greyed with no box ticked, the notice "Your changes have been saved." and "Last modified by" in the view and as the cell's badge; the "Mark as Complete" dialog's text, "Response completed by", "Revert Decision" taking the cell back and leaving the "…"; the Funding Coordinator's table with no "Request Response". The rest of the rules citing this note (the public questions of Rules 10b and 15, the completion notice and date box, the multilingual view, the editors' line, the dashboard line, the Funding Coordinator's view, the activity log) are the same code as `main`'s walk of 2026-12-07 at pkp/ui-library#1023 `096437acc1`, not driven on `ore`.
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note f. pkp/ui-library#1078 (`1ebc4fc6ad`, the `ore` twin of `main`'s pkp/ui-library#1045, `e5c1010d22`), taken by pkp/ojs `ore` `111086ef52`, added `getReturnUrl()` to `RequestReviewRoundAuthorResponse.vue` (`ret`, else the page's `submissionUrl` prop) for "Cancel", the sent dialog's action and its `close`; before it, without `ret` all three went to `null`: "Cancel" and Escape to `reviewResponse/null` ("404 Not Found"), the action an `<a>` with no `href`. Walked 2026-12-07 on OJS `main` and OMP `main`, the address typed without `ret`: "Cancel" opens `dashboard/editorial?workflowSubmissionId={id}&currentViewId=assigned-to-me&workflowMenuKey=workflow_3_{round}`; "Submit Request" answers 200 with the sent dialog, whose "View Submission" links to `…/dashboard/editorial?workflowSubmissionId={id}` and opens the workflow; Escape on the dialog opens the same workflow. On `ore` (pkp/ojs `c9f9fff099`, `lib/ui-library` `1ebc4fc6ad`) scenario 6's test drove the same three ways out green on 2026-12-08.
@@ -1010,15 +1117,18 @@ Issue report: [pkp-e2e#817](https://github.com/pkp/e2e/issues/817) ([docs/issues
 |-------|------|------|
 | "Author Response" table (editorial view, review stage) | `{journal}/dashboard/editorial?workflowSubmissionId={id}` → Review › round | AFFW-326 · VUE-049 (the atlas file `ReviewRoundResponseManager.vue` no longer exists; the manager is split into `AuthorResponseRequestManager/` and `AuthorResponseManager/`) |
 | "Request Response" header button | the table | AFFW-579 |
-| "Response Status" cell and the "Actions" column | the table | AFFW-582 |
-| Row "…" › "View" / "Delete" | the table, once a response exists | AFFW-580 · AFFW-581 |
+| "Response Status" cell and the "Actions" column ("View Response") | the table | AFFW-582 |
+| Row "…" › "View" / "Delete" / "Revert Decision" | the table, once a response exists | AFFW-580 · AFFW-581 |
+| The read-only view ("Author Response to Reviews"; the author's "Submit Your Response to Reviewer Feedback") with "Modify Response" and "Mark as Complete" | "View Response", the row's "View", the card's "View Submitted Response"; `GET` / `PUT api/v1/reviews/{id}/{round}/authorResponse/{responseId}[/confirmation]` | — |
+| The round status box's response line | the review stage, both views | — |
+| The editorial dashboard's response line | Dashboard › the row's "Editorial Activity" cell | — |
 | Delete dialog "OK" / "Cancel" | row "Delete" | AFFW-583 |
 | "Request Author Response" page | `{journal}/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={round}&submissionId={id}&ret=…`; sends `POST api/v1/reviews/{id}/{round}/authorResponse/requestResponse` | ROUTE-023 · VUE-008 · API-032 (authorResponse cluster) |
 | The request email | "Request Author Review Response" template, key `REQUEST_REVIEW_ROUND_AUTHOR_RESPONSE` | MAIL-033 |
 | "Author Response" card (author view) | `{journal}/dashboard/mySubmissions?workflowSubmissionId={id}` → Review › round | AFFW-354 |
 | "Submit Response" / "View Submitted Response" | the card | AFFW-577 |
 | The email's "Submit Author Response" button | `…/dashboard/mySubmissions?workflowSubmissionId={id}&workflowMenuKey=workflow_3_{round}&reviewResponseAction=respond` | AFFW-578 |
-| Response window ("Submit Your Response to Reviewer Feedback" / "Author Response to Reviews") | the card's button, the row's "View"; `POST` / `PUT api/v1/reviews/{id}/{round}/authorResponse[/{responseId}]` | VUE-070 · AFFW-584 · AFFW-585 |
+| Response window ("Submit Your Response to Reviewer Feedback" / "Modify Author Response") | the card's "Submit Response", the view's "Modify Response"; `POST` / `PUT api/v1/reviews/{id}/{round}/authorResponse[/{responseId}]` | VUE-070 · AFFW-584 · AFFW-585 |
 | Row "Delete" › "OK" | `DELETE api/v1/reviews/{id}/{round}/authorResponse/{responseId}` | API-032 |
 | Open peer review record (signed out; a published article's public review rounds with the round's response) | `{journal}/api/v1/peerReviews/open/submissions/{id}` | API-030 |
 
@@ -1028,5 +1138,5 @@ Issue report: [pkp-e2e#817](https://github.com/pkp/e2e/issues/817) ([docs/issues
 - `lib/pkp/pages/reviewResponse/ReviewResponseHandler.php`, `index.php`; `lib/pkp/classes/components/RequestReviewResponsePage.php`; `lib/pkp/templates/reviewResponse/requestAuthorResponse.tpl`
 - `lib/pkp/classes/submission/reviewRound/authorResponse/AuthorResponse.php`, `AuthorResponseManager.php`; `lib/pkp/classes/submission/reviewRound/ReviewRound.php` (`getAuthorResponse()`), `ReviewRoundDAO.php` (`isAuthorResponseRequested`); `lib/pkp/classes/submission/maps/Schema.php` (`getPropertyReviewRounds()`); `lib/pkp/classes/migration/install/ReviewRoundAuthorResponse.php`
 - `lib/pkp/classes/mail/mailables/RequestReviewRoundAuthorResponse.php`, `DecisionRequestRevisionsNotifyAuthor.php`; `lib/pkp/classes/mail/traits/ReviewRoundAuthorResponse.php`, `ReviewerComments.php`; `lib/pkp/classes/decision/types/traits/NotifyAuthors.php`; `lib/pkp/locale/en/emails.po` (`emails.reviewRound.requestAuthorResponse.*`), `submission.po` (`submission.reviewRound.*`, `editor.submission.reviewRound.*`)
-- lib/ui-library `src/managers/ReviewRoundResponseManager/` (`AuthorResponseFormModal.vue`, `useAuthorResponseForm.js`, `AuthorResponseManager/AuthorResponseManager.vue`, `AuthorResponseRequestManager/*.vue`, `AuthorResponseRequestManagerStore.js`, `useReviewRoundAuthorResponseConfig.js`); `src/pages/requestReviewRoundAuthorResponse/RequestReviewRoundAuthorResponse.vue`, `RequestResponseHeader.vue`; `src/pages/workflow/WorkflowPageOJS.vue`, `composables/useWorkflowConfig/workflowConfigEditorialOJS.js`, `workflowConfigAuthorOJS.js`; `src/composables/useSubmission.js` (`CompletedReviewAssignmentStatuses`, `checkMinimumConsideredReviews()`); `lib/pkp/js/load.js`
+- lib/ui-library `src/managers/ReviewRoundResponseManager/` (`AuthorResponseFormModal.vue`, `useAuthorResponseForm.js`, `AuthorResponseViewModal.vue`, `useAuthorResponseView.js`, `useAuthorResponse.js` (`canManageAuthorResponse()`), `AuthorResponseInfo.vue`, `AuthorResponseManager/AuthorResponseManager.vue`, `AuthorResponseRequestManager/*.vue`, `AuthorResponseRequestManagerStore.js`, `useReviewRoundAuthorResponseConfig.js`); `src/pages/workflow/components/primary/WorkflowSubmissionStatus.vue` (the response line, the bullets); `src/pages/dashboard/composables/useDashboardConfigEditorialActivity.js` (`getAuthorResponseActivityForEditorialDashboard()`), `dashboardPageStore.js`; `src/pages/requestReviewRoundAuthorResponse/RequestReviewRoundAuthorResponse.vue`, `RequestResponseHeader.vue`; `src/pages/workflow/WorkflowPageOJS.vue`, `composables/useWorkflowConfig/workflowConfigEditorialOJS.js`, `workflowConfigAuthorOJS.js`; `src/composables/useSubmission.js` (`CompletedReviewAssignmentStatuses`, `checkMinimumConsideredReviews()`); `lib/pkp/js/load.js`
 - `lib/pkp/classes/components/forms/context/PKPEmailSetupForm.php` (`notifyAllAuthors`); `lib/pkp/schemas/context.json`, `reviewRound.json`
