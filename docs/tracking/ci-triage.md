@@ -1445,6 +1445,12 @@ trips.
   (2026-12-04, `main` `9263e3de`, ojs 2/3). Not diagnosed. **Watch
   condition**: a second sighting, or one with S11's (above) in the same
   run; then read both traces for a slow Body Text save.
+  Second sighting: branch run
+  [48549199520](https://github.com/pkp/e2e/actions/runs/48549199520)
+  (2026-12-10, `rev-2026-12-10`, U30 and U76 only, ojs 2/3; green on the
+  retry), the same badge still visible at 10 s: **watch condition
+  tripped** (upstream session, 2026-12-10), a diagnosis owed to the
+  housekeeping session.
 
 - **OJS U48 S11's second citation not inserted** (OJS, once). After
   `body.focusEnd()`, "Cite" on the first reference
