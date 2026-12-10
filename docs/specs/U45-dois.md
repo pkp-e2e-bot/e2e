@@ -96,7 +96,7 @@ the page, the same way. <sup>d</sup>
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
-| **Registration Agency** | No | Help: "Please select the registration agency you would like to use when depositing DOIs." A list offering "None", then each enabled agency plugin's agency ("Crossref", "DataCite"). On a new journal, and after "None" is saved and the page reloaded, the list shows an empty box (no choice). Shown only while at least one agency plugin is enabled; otherwise the tab reads "No Registration Agency Enabled" and "DOIs can be automatically minted and deposited with a registration agency. To use this feature, locate and install a plugin from the appropriate registration agency." and holds no field but "Save", which answers "Saved" and changes nothing ⚠ [A21](#a21) (a press always, Purpose). Choosing an agency shows its block below (the next tables) without saving (Rule 35). <sup>d</sup> <sup>e</sup> |
+| **Registration Agency** | No | Help: "Please select the registration agency you would like to use when depositing DOIs." A list offering "None", then each enabled agency plugin's agency ("Crossref", "DataCite"). On a new journal, after "None" is saved, and after the chosen agency's plugin is disabled, the list shows "None". Shown only while at least one agency plugin is enabled; otherwise the tab reads "No Registration Agency Enabled" and "DOIs can be automatically minted and deposited with a registration agency. To use this feature, locate and install a plugin from the appropriate registration agency." and holds no field but "Save", which answers "Saved" and changes nothing ⚠ [A21](#a21) (a press always, Purpose). Choosing an agency shows its block below (the next tables) without saving (Rule 35). <sup>d</sup> <sup>e</sup> |
 | **Automatic Deposit** | No | Shown once an agency is chosen. One box, "Enable automatic depositing", under the help "The DOI registration and metadata can be automatically deposited with the selected registration agency whenever an item with a DOI is published. Automatic deposit will happen at scheduled intervals and each DOI's registration status can be monitored from the DOI management page." Unticked on a new journal (Rule 41). <sup>d</sup> <sup>e</sup> |
 
 **The Crossref block** (Registration Agency "Crossref"), headed
@@ -836,7 +836,7 @@ links under the list. <sup>g</sup>
     "Plugins" › "Generic Plugins": "Crossref Manager Plugin" (journal,
     preprint server), "DataCite Manager Plugin" (journal). Disabling the
     chosen agency's plugin ("Are you sure you want to disable this
-    plugin?") drops the choice: the list shows an empty box (with no
+    plugin?") drops the choice: the list shows "None" (with no
     agency plugin left, the tab reads "No Registration Agency Enabled"),
     and enabling the plugin again does not bring the choice back. The
     agency's saved fields and "Enable automatic depositing" stay stored
@@ -1211,7 +1211,7 @@ differs. <sup>z1</sup>
    Crossref's "Update Policy DOI" {OJS} (Rule 38). <sup>k</sup>
 
 7. **"Registration Agency"** (Settings › Distribution › "DOIs" ›
-   "Registration"; no choice, the list showing an empty box). An agency: its block, the kinds it accepts
+   "Registration"; no choice, the list showing "None"). An agency: its block, the kinds it accepts
    (Rule 35), and once configured the export and deposit controls
    (Rules 29, 30, 36). <sup>d</sup>
 
@@ -1935,7 +1935,7 @@ throwaway accounts, scenario 13 also with the Site Administrator.
     - **The plugin enabled**: on Settings › Website › "Plugins" ›
       "Generic Plugins" tick "Crossref Manager Plugin" (*Plugins
       management*): the "Registration" tab now shows "Registration
-      Agency" with an empty box, its list offering "None" and "Crossref"
+      Agency" with "None" chosen, its list offering "None" and "Crossref"
       (Fields; Rule 34).
     - **Crossref chosen**: choose "Crossref": the block "Crossref
       Settings" shows at once, before any save, with "Depositor name" and
@@ -1955,7 +1955,7 @@ throwaway accounts, scenario 13 also with the Site Administrator.
       plugin?": the "Registration" tab reads "No Registration Agency
       Enabled", and the DOIs page has no "Deposit All" (Rules 34, 36).
     - **The plugin enabled again**: tick it again: "Registration Agency"
-      shows an empty box; choose "Crossref": "Depositor name" and
+      shows "None"; choose "Crossref": "Depositor name" and
       "Depositor email" hold "Public Knowledge Project" and
       "doi@mail.test". The "Setup" tab lists every kind again, the galley
       box unticked (Rule 34).
@@ -3726,6 +3726,14 @@ survived a move to "Setup" and back and was gone after leaving the
 page. The install's own task list (`lib/pkp/tools/scheduler.php list`,
 read only) shows `CrossrefCitationDoiCheckTask` hourly on the journal
 install, none on the press and preprint-server installs.
+The empty box came from the select's value: with no agency stored the
+form passes `null`, and `Field::getConfig()` handed the client `''`
+(pkp/pkp-lib 87999c45b5), which matches no option. pkp/pkp-lib#14016
+gives `FieldSelect` the empty value `null`, the value of "None"
+(`Context::SETTING_NO_REGISTRATION_AGENCY`): driven at the PR head
+`3e7bb74b5c`, before its merge (scenarios 12 and 16, OJS and OPS), the
+list showed "None" on a new journal, after "None" was saved and
+reloaded, and after the agency's plugin was disabled and enabled again.
 
 <a id="fn-e"></a>
 **e** — `ojs/plugins/generic/crossref/classes/CrossrefSettings.php`:

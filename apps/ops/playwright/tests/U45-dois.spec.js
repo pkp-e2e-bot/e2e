@@ -1239,13 +1239,13 @@ test.describe('DOIs', () => {
         await expect(settings.registration.getByRole('button')).toHaveText(['Save']);
         await settings.save(settings.registration);
 
-        // The plugin enabled: "Registration Agency" with an empty box,
+        // The plugin enabled: "Registration Agency" with "None" chosen,
         // offering "None" and "Crossref" (Fields; Rule 34).
         await settings.gotoPlugins('crossrefplugin');
         await settings.setPluginEnabled('crossrefplugin', true);
         await settings.goto('Registration');
         const offered = await settings.agencyState();
-        expect(offered.value).toBe('');
+        expect(offered.value).toBe('None');
         expect(offered.options.filter(Boolean)).toEqual(['None', 'Crossref']);
         await expect(settings.registrationText(TEXT.noAgency)).toHaveCount(0);
 
@@ -1283,13 +1283,13 @@ test.describe('DOIs', () => {
         await expect(dois.bulkActionsButton()).toBeVisible();
         await expect(dois.depositAllButton()).toHaveCount(0);
 
-        // The plugin enabled again: an empty box; Crossref chosen, its saved
+        // The plugin enabled again: "None" chosen; Crossref chosen, its saved
         // fields back; the "Setup" tab lists every kind again, the galley
         // box unticked (Rule 34).
         await settings.gotoPlugins('crossrefplugin');
         await settings.setPluginEnabled('crossrefplugin', true);
         await settings.goto('Registration');
-        expect((await settings.agencyState()).value).toBe('');
+        expect((await settings.agencyState()).value).toBe('None');
         await settings.chooseAgency('Crossref');
         await expect(settings.field('depositorName')).toHaveValue(DEPOSITOR.depositorName);
         await expect(settings.field('depositorEmail')).toHaveValue(DEPOSITOR.depositorEmail);

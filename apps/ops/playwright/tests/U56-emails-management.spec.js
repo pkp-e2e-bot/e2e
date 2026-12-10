@@ -14,8 +14,8 @@
  * Deliberately NOT covered (register IDs from the spec's Findings register —
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap): A1 🐞,
  * A4 🐞, A5 🐞, A12 🐞, OPS1 🐞, A6 ❓, A8 ❓, OPS2 ❓, and Submission wizard
- * A12 🐞 (U21). The spec's Coverage section records everything else left
- * out.
+ * A12 🐞 (U21), which needs a server upgraded from 3.3. The spec's
+ * Coverage section records everything else left out.
  *
  * Seeding (footnote s): scenario 1 reads `publicknowledge` only, as
  * `manager.maya` and `sectioneditor.ana` (a Moderator); scenarios 2–5 each
@@ -382,6 +382,12 @@ test.describe('emails management', () => {
         await expect(tab.notifyAnyoneBox()).toHaveCount(0);
         await expect(tab.radios('notifyAllAuthors').first()).toBeVisible();
         await tab.save();
+        // Reopened: the off choice shown, the copy fields still hidden
+        // (Rules 1, 4).
+        await tab.goto();
+        await expect(tab.field('submissionAcknowledgement').getByRole('radio', {name: 'Do not send an email.', exact: true})).toBeChecked();
+        await expect(tab.radios('copySubmissionAckPrimaryContact')).toHaveCount(0);
+        await expect(tab.notifyAnyoneBox()).toHaveCount(0);
         manage = await tab.openManageEmails();
         await manage.search('Submission Acknowledgement');
         await expect(manage.mailableRow(ACK_NO_MODERATION)).toHaveCount(1);

@@ -645,7 +645,7 @@ test.describe('DOIs (serial)', () => {
 
         // DataCite chosen: its block (Fields, the DataCite block).
         await settings.goto('Registration');
-        expect((await settings.agencyState()).value).toBe('');
+        expect((await settings.agencyState()).value).toBe('None');
         await settings.chooseAgency('DataCite');
         await expect(settings.registrationText('DataCite Settings')).toBeVisible();
         await expect(settings.registration).toContainText(TEXT.dataciteIntro);

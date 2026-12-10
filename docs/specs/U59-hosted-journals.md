@@ -120,9 +120,7 @@ wizard, the journal's primary language. <sup>c</sup> <sup>d</sup>
    {n} error(s) were encountered. Please correct these errors and try
    again." at the top right. A field's message goes once that field is
    changed, and "Save" stays disabled until every refused field has been
-   changed. Typing the title and initials in the site's language also
-   takes away the message under "Primary locale", though nothing is
-   chosen there. <sup>d</sup> <sup>td3</sup>
+   changed. <sup>d</sup> <sup>td3</sup>
 5. **An accepted save.** The browser leaves the list for the new
    journal's Settings Wizard (Rule 16). The journal takes the last place
    in the site's order (Rule 13). It is enabled publicly only if
@@ -516,10 +514,9 @@ journals runs alone. <sup>s</sup>
      error" ⚠ [A6](#a6); "Save" is disabled (Fields; Rule 4).
    - **The email address refused**: type Harbour Review in the English
      "Journal Title" and HR in the English "Journal Initials": the
-     messages under those two boxes go, and so does the one under
-     "Primary locale", though nothing is chosen there; those under
-     "Principal Contact Name", "Principal Contact Email address", "Path"
-     and "Languages" stand and "Save" stays disabled. Type Revue du
+     messages under those two boxes go; those under "Principal Contact
+     Name", "Principal Contact Email address", "Path", "Languages" and
+     "Primary locale" stand and "Save" stays disabled. Type Revue du
      Port in the French "Journal Title" and RP in the French "Journal
      Initials", Ana Pereira in "Principal Contact Name" and x in
      "Principal Contact Email address", choose "Canada" under "Country",
@@ -1346,8 +1343,16 @@ with "Go to …" buttons for the four fields above alone. The
 ui-library's `FormPage.vue` disables the button while the form holds
 any error
 (`isSaving || !canSubmit || (isLastPage && !!Object.keys(errors).length)`),
-and `Form.vue`'s `removeError()` drops only the changed field's; what
-also takes away "Primary locale"'s was not traced.
+and `Form.vue`'s `removeError()` drops only the changed field's.
+"Primary locale"'s went with the title's through `AddContextForm.vue`'s
+watch on the posted values, which drops that message once
+`supportedLocales` includes `primaryLocale`: with nothing ticked the
+posted "Languages" is `''`, and the radio without a value was `''` too
+(pkp/pkp-lib 87999c45b5), so `''.includes('')` held at the first change
+of any field. pkp/pkp-lib#14016 sends a radio without a value as `null`
+(driven at the PR head `3e7bb74b5c`, before its merge, scenario 2 on
+all three apps): the message stands until a choice is made under
+"Primary locale".
 With "Primary locale" French and only the French title and initials
 typed, "This field is required." stood under both English boxes and
 nothing was sent; the same with the page read in French ("Ce champ est
