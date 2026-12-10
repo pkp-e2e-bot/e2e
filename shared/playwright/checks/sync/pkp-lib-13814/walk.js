@@ -14,6 +14,13 @@
 //   delCtx0   the same with a journal whose article has no comment (round 2: the guard dropped)
 //   cliDel    `php tools/deleteSubmissions.php <id>` on an article with no comment (no context
 //             in a CLI request): exit, output, the submission row left; cliDelC the same with a comment
+//   (round 3)
+//   cliMerge  `php tools/mergeUsers.php <ra> <rc>`: rc wrote a comment and reported ra's comment;
+//             exit, the owners after, and ra's report on ra's own comment (the open question)
+//   approver  moderator m2 approves ra's comment (PUT setApproval), m2 is merged into mg; then the
+//             moderators' list, the comment, and the public list: status and approvedByUserId
+//   delUser   rd wrote a comment that au reported and reported ra's comment; delete-user.php calls
+//             Repo::user()->delete(rd) outside a merge: tasks left for each
 // Each phase records the HTTP status, the server log's new error lines and the rows.
 //   PROBE_FEATURE=sync PROBE_AGENT=<id> node bin/probe.js ojs shared/playwright/checks/sync/pkp-lib-13814/walk.js
 const path = require('path');
@@ -34,9 +41,9 @@ forEachApp(async (app) => {
     const log = serverLog(app);
     const T = tag('p');
     const u = (ctx, k, roles) => ({username: `${ctx}${k}`, givenName: k, familyName: 'Probe', email: `${ctx}${k}@mail.test`, roles});
-    const users = ['mg', 'au', 'ra', 'rb'];
+    const users = ['mg', 'au', 'ra', 'rb', 'rc', 'rd', 'm2'];
     const mkCtx = (ctx) => app.api.createContext({tag: ctx, enablePublicComments: true,
-        users: users.map((k) => u(ctx, k, k === 'mg' ? ['manager'] : k === 'au' ? ['author'] : ['reader']))});
+        users: users.map((k) => u(ctx, k, k === 'mg' || k === 'm2' ? ['manager'] : k === 'au' ? ['author'] : ['reader']))});
     const uid = (name) => Number(sql(app, `select user_id from users where username = '${name}'`));
     const notes = (type, ids) => (ids.length
         ? Number(sql(app, `select count(*) from notifications where assoc_type = ${type} and assoc_id in (${ids.join(',')})`))
@@ -161,6 +168,67 @@ forEachApp(async (app) => {
         return {exit: r.status, error: (o.match(/(PHP )?Fatal error:.*|Uncaught .*/) || [o.slice(0, 200)])[0].slice(0, 300),
             submissionLeft: sql(app, `select count(*) from submissions where submission_id = ${s.submissionId}`),
             publicationsLeft: sql(app, `select count(*) from publications where submission_id = ${s.submissionId}`)};
+    });
+
+    // Round 3.
+    const php = (args) => {
+        const r = spawnSync('php', args, {cwd: path.resolve(ROOT, app.root), env: {...process.env, PKP_CONFIG_FILE: app.configFile}, encoding: 'utf8', timeout: 120000});
+        const o = `${r.stdout || ''}${r.stderr || ''}`.trim();
+        return {exit: r.status, out: ((o.match(/(PHP )?Fatal error:.*|Uncaught .*/) || [o.slice(-300)])[0]).slice(0, 300)};
+    };
+    await phase('cliMerge', async () => {
+        const rc = `${T}rc`;
+        const s = await app.api.createSubmission({tag: `${T}m`, context: T, submitter: `${T}au`, title: `CLI merge ${T}`, published: true,
+            userComments: [{user: rc, text: `C comment ${T}.`, approved: true},
+                {user: ra, text: `A comment for C ${T}.`, approved: true, reports: [{user: rc, note: `C report ${T}.`}]}]});
+        const cC = s.userComments[0].id, cAc = s.userComments[1].id, rC = s.userComments[1].reports[0];
+        const r = php(['tools/mergeUsers.php', ra, rc]);
+        return {...r, rcLeft: sql(app, `select count(*) from users where username = '${rc}'`),
+            commentOwner: sql(app, `select u.username from user_comments c join users u on u.user_id = c.user_id where c.user_comment_id = ${cC}`),
+            reportOwner: sql(app, `select u.username from user_comment_reports r join users u on u.user_id = r.user_id where r.user_comment_report_id = ${rC}`),
+            reportOnOwnComment: sql(app, `select count(*) from user_comment_reports r join user_comments c on c.user_comment_id = r.user_comment_id where r.user_comment_report_id = ${rC} and r.user_id = c.user_id`),
+            commentOfReportedOwner: sql(app, `select u.username from user_comments c join users u on u.user_id = c.user_id where c.user_comment_id = ${cAc}`)};
+    });
+
+    await phase('approver', async () => {
+        const m2 = `${T}m2`;
+        const s = await app.api.createSubmission({tag: `${T}p`, context: T, submitter: `${T}au`, title: `Approved ${T}`, published: true,
+            userComments: [{user: ra, text: `Approved by m2 ${T}.`, approved: false}]});
+        const c = s.userComments[0].id;
+        const pid = Number(sql(app, `select current_publication_id from submissions where submission_id = ${s.submissionId}`));
+        await signOut(page);
+        await signIn(page, m2, {contextPath: T});
+        await page.goto(`/index.php/${T}/management/settings/userComments`);
+        const appr = await apiAs(page, 'PUT', `comments/${c}/setApproval`, {approved: true});
+        const approver = () => sql(app, `select setting_value from user_comment_settings where user_comment_id = ${c} and setting_name = 'approvedByUserId'`);
+        const before = {approve: appr.status(), approvedBy: approver(), m2Id: uid(m2), mgId: uid(mg)};
+        await signOut(page);
+        await signIn(page, mg, {contextPath: T});
+        const usersPage = new UsersPage(page, T);
+        await usersPage.goto(m2);
+        await usersPage.mergeUser(m2, mg);
+        await page.goto(`/index.php/${T}/management/settings/userComments`);
+        const list = await apiAs(page, 'GET', 'comments?offset=0&count=25&page=1&perPage=25');
+        const one = await apiAs(page, 'GET', `comments/${c}`);
+        const pub = await apiAs(page, 'GET', `comments/public?publicationIds=${pid}`);
+        return {before, m2Left: sql(app, `select count(*) from users where username = '${m2}'`), approvedByAfter: approver(),
+            list: list.status(), listBody: (await list.text()).slice(0, 160), one: one.status(),
+            approvedByUserName: one.ok() ? (await one.json()).approvedByUserName : null,
+            public: pub.status(), publicBody: (await pub.text()).slice(0, 160)};
+    });
+
+    await phase('delUser', async () => {
+        const rd = `${T}rd`;
+        const s = await app.api.createSubmission({tag: `${T}u`, context: T, submitter: `${T}au`, title: `Deleted user ${T}`, published: true,
+            userComments: [{user: rd, text: `D comment ${T}.`, approved: true, reports: [{user: `${T}au`, note: `Report on D ${T}.`}]},
+                {user: ra, text: `A comment for D ${T}.`, approved: true, reports: [{user: rd, note: `D report ${T}.`}]}]});
+        const cD = s.userComments[0].id, rOnD = s.userComments[0].reports[0], rByD = s.userComments[1].reports[0];
+        const before = {dComment: notes(COMMENT, [cD]), reportOnD: notes(REPORT, [rOnD]), reportByD: notes(REPORT, [rByD])};
+        const r = php([path.join(__dirname, 'delete-user.php'), path.resolve(ROOT, app.root), rd]);
+        return {...r, before, rdLeft: sql(app, `select count(*) from users where username = '${rd}'`),
+            rowsLeft: {comment: sql(app, `select count(*) from user_comments where user_comment_id = ${cD}`),
+                reportByD: sql(app, `select count(*) from user_comment_reports where user_comment_report_id = ${rByD}`)},
+            tasksLeft: {dComment: notes(COMMENT, [cD]), reportOnD: notes(REPORT, [rOnD]), reportByD: notes(REPORT, [rByD])}};
     });
 
     out.contextId = ctxId;

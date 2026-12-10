@@ -1,0 +1,48 @@
+--- a/lib/pkp/classes/user/Repository.php
++++ b/lib/pkp/classes/user/Repository.php
+@@ -134,9 +134,11 @@
+         Hook::call('User::delete::before', [&$user]);
+ 
+         $associatedCommentsId = UserComment::withUserIds([$user->getId()])->pluck('user_comment_id')->all();
+-        $reportIds = !empty($associatedCommentsId)
+-            ? UserCommentReport::withCommentIds($associatedCommentsId)->pluck('user_comment_report_id')->all()
+-            : [];
++        $reportIds = UserCommentReport::query()
++            ->where('user_id', $user->getId())
++            ->when(!empty($associatedCommentsId), fn ($q) => $q->orWhereIn('user_comment_id', $associatedCommentsId))
++            ->pluck('user_comment_report_id')
++            ->all();
+ 
+         Repo::userComment()->deleteNotifications($associatedCommentsId, $reportIds);
+ 
+--- a/lib/pkp/classes/userComment/Repository.php
++++ b/lib/pkp/classes/userComment/Repository.php
+@@ -21,6 +21,7 @@
+ use APP\notification\Notification;
+ use Illuminate\Database\Eloquent\Builder;
+ use Illuminate\Pagination\LengthAwarePaginator;
++use Illuminate\Support\Facades\DB;
+ use PKP\API\v1\comments\resources\UserCommentReportResource;
+ use PKP\API\v1\comments\resources\UserCommentResource;
+ use PKP\context\Context;
+@@ -131,7 +132,8 @@
+     }
+ 
+     /**
+-     * Transfer all comments and reports from one user to another.
++     * Transfer all comments and reports from one user to another,
++     * and the approvals the old user gave.
+      */
+     public function transfer(int $oldUserId, int $newUserId): void
+     {
+@@ -142,5 +144,10 @@
+         UserCommentReport::query()
+             ->where('user_id', $oldUserId)
+             ->update(['user_id' => $newUserId]);
++
++        DB::table('user_comment_settings')
++            ->where('setting_name', 'approvedByUserId')
++            ->where('setting_value', (string) $oldUserId)
++            ->update(['setting_value' => (string) $newUserId]);
+     }
+ }
