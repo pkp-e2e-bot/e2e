@@ -17,6 +17,8 @@
 
 Update 2026-11-16: re-verified end to end.
 
+Update 2026-12-10: beaug (QA, PKP) answered in the daily upstream session's thread on Mattermost: a real problem, not critical, to be fixed as the team has capacity. The issue stays open until the fix shows on `main`; until then the test stays red on these configurations, and the daily post names it.
+
 ## Summary
 
 On a journal, press or preprint server whose database is MySQL or

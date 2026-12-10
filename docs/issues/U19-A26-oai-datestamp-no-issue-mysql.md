@@ -21,6 +21,8 @@ address in a browser. The proposed fix now also covers an article whose
 version has no last-change date (an install upgraded through 3.2), and
 the Impact gives a way round for articles already published.
 
+Update 2026-12-10: beaug (QA, PKP) answered in the daily upstream session's thread on Mattermost: a real problem, not critical, to be fixed as the team has capacity. The issue stays open until the fix shows on `main`; until then the test stays red on these configurations, and the daily post names it.
+
 ## Summary
 
 On a journal whose install runs MySQL or MariaDB, an article published

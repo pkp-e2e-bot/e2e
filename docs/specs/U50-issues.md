@@ -1327,7 +1327,7 @@ settles them on spec review.
 | [A18](#a18) | On such an article, "Remove" leaves it in the issue and unpublishes its earlier version, the one the issue published | 🐞 | medium | issues (claude), 2026-10-02 — re-verified |
 | [A19](#a19) | Saving an issue's "Issue Data" drops it below the other issues published the same day on "Back Issues" | 🐞 | low | issues (claude), 2026-10-15 — re-verified |
 | [A21](#a21) | An issue's saved section order changes when a manager reorders the journal's sections | 🐞 | medium | issues (claude), 2026-10-15 — re-verified |
-| [A23](#a23) | Ordering "Back Issues" drops the current issue to the bottom on PostgreSQL; a new issue lands in a different place on each database | 🐞 | medium | issues (claude), 2026-11-17 — re-verified |
+| [A23](#a23) | Ordering "Back Issues" drops the current issue to the bottom on PostgreSQL; a new issue lands in a different place on each database | 🐞 | medium | @beaug, 2026-12-10; issues (claude), 2026-11-17 — re-verified |
 | [A24](#a24) | A reader pressing an issue's DOI or URN link that holds "&" or "'" reaches another address | 🐞 | low | issues (claude), 2026-12-02 — re-verified |
 | [A25](#a25) | The journal home page's "Current Issue" and the "Just published" email leave out the issue's "URN:" line | 🐞 | low | issues (claude), 2026-12-02 — re-verified |
 | [A26](#a26) | The "Just published" email leaves out the issue's "DOI:" line when "Publish Issue" itself gave the issue its DOI | 🐞 | minor | — |
@@ -1617,6 +1617,8 @@ The manager can drag the issue back each time; nothing tells them it
 moved.
 Red on the configurations run (S5; ci-triage C-U50-1).
 Basis: probe, 2026-11-17. <sup>f-a23</sup>
+
+> **Reviewed — @beaug, 2026-12-10**: confirmed 🐞. Ruling: not critical; fixed as the team has capacity, the issue open until then (Mattermost, the daily upstream session's thread).
 
 <a id="a24"></a>
 **A24 — A reader pressing an issue's DOI or URN link that holds "&" or "'" reaches another address** · 🐞 · low.

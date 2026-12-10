@@ -1470,7 +1470,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [OPS1](#ops1) | A preprint server's OAI-PMH lists answer a server error whenever the harvester gives an "until" date | 🐞 | medium · crash: server | issues (claude), 2026-10-01 — re-verified |
 | [OPS4](#ops4) | Removing a preprint server leaves no deleted records for its posted preprints at the site-wide OAI address | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [OPS5](#ops5) | A posted preprint returned to the workflow is reported to harvesters as deleted | 🐞 | user-visible | — |
-| [A26](#a26) | On MySQL and MariaDB, OAI-PMH harvests by date never list an article published in no issue {OJS} | 🐞 | medium | issues (claude), 2026-11-17 — re-verified |
+| [A26](#a26) | On MySQL and MariaDB, OAI-PMH harvests by date never list an article published in no issue {OJS} | 🐞 | medium | @beaug, 2026-12-10; issues (claude), 2026-11-17 — re-verified |
 | [A6](#a6) | "Supporting Agencies", "Rights" and "Source" reach no record | ❓ | minor | — |
 | [A9](#a9) | A journal that does not publish online still hands out records, the MARC ones with the article's address {OJS} | ❓ | minor | — |
 | [A14](#a14) | "Language" writes a galley's language with an underscore {OJS OPS} | ❓ | minor | — |
@@ -1828,6 +1828,8 @@ without an issue, so journals meet it from 3.6, the first release cut
 from `main`, unless it is fixed before that release.
 Red on the configurations run (S3, S5; ci-triage C-U19-1).
 Since: 2025-08-06 (pkp/pkp-lib#9295) · Basis: probe, 2026-11-17 (MySQL 8.0, MariaDB 10.11). <sup>f-a26</sup>
+
+> **Reviewed — @beaug, 2026-12-10**: confirmed 🐞. Ruling: not critical; fixed as the team has capacity, the issue open until then (Mattermost, the daily upstream session's thread).
 
 ### OMP
 

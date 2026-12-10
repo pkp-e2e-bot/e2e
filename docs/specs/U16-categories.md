@@ -1087,7 +1087,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A23](#a23) | A category page number typed past the last page opens an empty page instead of "404 Not Found" | 🐞 | low | issues (claude), 2026-10-21 — re-verified |
 | [A24](#a24) | A damaged PNG as a category's "Cover Image" fails "Save" halfway, with "An unexpected error has occurred"; a new category is saved without the picture | 🐞 | medium · crash: server | — |
 | [A25](#a25) | A manager's category picture is stored as a file with no extension | 🐞 | low | issues (claude), 2026-12-07 — re-verified |
-| [A26](#a26) | On MySQL and MariaDB, a category with no name in the reader's language heads every category list {OJS OMP OPS} | 🐞 | low | issues (claude), 2026-11-16 — re-verified |
+| [A26](#a26) | On MySQL and MariaDB, a category with no name in the reader's language heads every category list {OJS OMP OPS} | 🐞 | low | @beaug, 2026-12-10; issues (claude), 2026-11-16 — re-verified |
 | [A27](#a27) | A category's page keeps listing an article whose current version left the category | 🐞 | user-visible | — |
 | [OMP2](#omp2) | A press's "Browse" block lists sub-categories in one alphabetical run, not under their parents | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
 | [OMP3](#omp3) | A press's "Browse" block title is not a heading, so screen-reader users cannot reach it by heading | 🐞 | low | issues (claude), 2026-10-02 — re-verified |
@@ -1412,6 +1412,8 @@ the primary language only. Every category is still listed and opens.
 The fix is a few lines in the one shared query that orders every
 category list, hence small.
 Since: 2025-05-12 (pkp/pkp-lib#10404) · Basis: probe, 2026-11-16 (MySQL 8.0, MariaDB 10.11). <sup>f-a26</sup>
+
+> **Reviewed — @beaug, 2026-12-10**: confirmed 🐞. Ruling: not critical; fixed as the team has capacity, the issue open until then (Mattermost, the daily upstream session's thread).
 
 <a id="a27"></a>
 **A27 — A category's page keeps listing an article whose current version left the category** · 🐞 · user-visible.

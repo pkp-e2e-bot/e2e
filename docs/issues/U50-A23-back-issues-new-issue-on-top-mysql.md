@@ -22,6 +22,8 @@ every database, which place being the team's choice), the fix (now two
 files) and the labels (medium, medium) changed with it; the Environment
 bullet is gone.
 
+Update 2026-12-10: beaug (QA, PKP) answered in the daily upstream session's thread on Mattermost: a real problem, not critical, to be fixed as the team has capacity. The issue stays open until the fix shows on `main`; until then the test stays red on these configurations, and the daily post names it.
+
 ## Summary
 
 A Journal Manager orders "Back Issues" by hand ("Order", drag, "Done").
