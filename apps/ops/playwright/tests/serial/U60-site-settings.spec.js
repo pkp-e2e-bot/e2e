@@ -246,7 +246,7 @@ test.describe('site settings', () => {
             await site.reload();
             form = await site.settings();
             await expect(form.siteName()).toHaveValue('');
-            expect(await form.redirectChosen()).toBe('');
+            expect(await form.redirectChosen()).toBeNull();
 
             // Saved (Rule 4).
             await form.siteName().fill(NAME);
@@ -312,7 +312,7 @@ test.describe('site settings', () => {
             // description (Fields).
             let form = await site.goto().then(() => site.settings());
             await expect(form.form.getByRole('combobox', {name: REDIRECT_LABEL, exact: true})).toHaveCount(1);
-            expect(await form.redirectChosen()).toBe('');
+            expect(await form.redirectChosen()).toBeNull();
             expect((await form.redirectChoices())[0]).toBe('');
             await expect(form.description('siteConfig-redirectContextId-control')).toHaveText(REDIRECT_DESCRIPTION);
 

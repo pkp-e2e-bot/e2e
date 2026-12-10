@@ -346,17 +346,17 @@ test.describe('hosted journals', () => {
         await expect(win.saveButton).toBeDisabled();
 
         // The email address refused by the server (Fields; Rule 4). Typing
-        // the title and initials drops their reasons and "Primary locale"'s,
-        // though nothing is chosen there (Rule 4; note td3); the other four
-        // stand and "Save" stays disabled (T-ojs-1); it is enabled once
-        // each refused field has changed.
+        // the title and initials drops their reasons; the other five stand,
+        // "Primary locale"'s until a choice is made there (note td3), and
+        // "Save" stays disabled (T-ojs-1); it is enabled once each refused
+        // field has changed.
         await win.type(win.title('en'), harbour.name);
         await win.type(win.initials('en'), 'HR');
         await expect(win.error('name', 'en')).toHaveCount(0);
         await expect(win.error('acronym', 'en')).toHaveCount(0);
         await expect
             .poll(() => win.errorMap())
-            .toEqual({contactName: REQUIRED, contactEmail: REQUIRED, urlPath: REQUIRED, supportedLocales: REQUIRED});
+            .toEqual({contactName: REQUIRED, contactEmail: REQUIRED, urlPath: REQUIRED, supportedLocales: REQUIRED, primaryLocale: REQUIRED});
         await expect(win.saveButton).toBeDisabled();
         await win.showLanguage('French', 'fr_CA');
         await win.type(win.title('fr_CA'), harbour.fr);

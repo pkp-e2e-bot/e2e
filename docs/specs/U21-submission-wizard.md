@@ -668,9 +668,10 @@ them live are the subject of *Submission intake configuration*.
 - **Submission acknowledgement**: the "Submission Confirmation" choice on
   the workflow settings' Emails screen: off / submitting author only / all
   authors (the default), plus the copy-to-contact and extra-copy-address
-  options (see *Side effects*). Once "Do not send an email." is saved,
-  reopening the screen shows none of the three options selected, though
-  the off choice stays in force ⚠ [A12](#a12).
+  options (see *Side effects*). Saved, each choice reopens selected. On
+  a journal upgraded from 3.3 with the acknowledgement email off, the
+  screen shows none of the three options selected, though the off choice
+  is in force ⚠ [A12](#a12).
 - **Copyright notice**: adds the copyright confirmation to the Review step
   (Rules 12b, 14); without one, Review has no Confirmation section.
 - **{OPS} Author screening**: by default preprint authors cannot post
@@ -1261,7 +1262,7 @@ Left out of the scenarios above, by reason:
   - A6 (submitting the same draft twice)
   - A9 (a Section Editor or Site Administrator pressing "Begin Submission")
   - A10 (the step rail on a wizard opened or reloaded in a narrow window)
-  - A12 (the Emails screen showing no acknowledgement option after off is saved)
+  - A12 (the Emails screen showing no acknowledgement option on a journal upgraded from 3.3 with the acknowledgement email off)
   - A14 (a Section Editor who is also an Author choosing "Section editor" in "Submit As")
   - A15 (leaving the wizard within a minute of the last save)
   - A16 (a plain language summary over the section's word limit)
@@ -1330,7 +1331,7 @@ are the source; badges, Impact and Basis:
 | [A7](#a7) | The completion screen claims a confirmation email was sent when none was: acknowledgements off, or an editorial-role submitter | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A8](#a8) | On every journal, press or server but the install's first, a section's or category's configured editors are never assigned | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
 | [A10](#a10) | Submission wizard opened in a narrow window can keep its full row of steps, running past the window's edge | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
-| [A12](#a12) | After "Do not send an email." is saved, the Emails settings show no Submission Confirmation option selected | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
+| [A12](#a12) | On a journal upgraded from 3.3 with the acknowledgement email off, the Emails settings show no Submission Confirmation option selected | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A14](#a14) | A section editor who is also an author is offered "Submit As: Section editor", and "Begin Submission" refuses it | 🐞 | low | issues (claude), 2026-10-01 — re-verified |
 | [A16](#a16) | In the submission wizard, a plain language summary over the word limit is refused with an unexplained "Error" | 🐞 | medium · crash: script | issues (claude), 2026-10-22 — re-verified |
 | [A18](#a18) | Submission wizard saves a field cut off mid-typing when the author starts typing after a quiet minute | 🐞 | medium | issues (claude), 2026-10-01 — re-verified |
@@ -1511,17 +1512,17 @@ wizard check the width again.
 Basis: probe, 2026-10-01. <sup>[h](#fn-h)</sup>
 
 <a id="a12"></a>
-**A12 — After "Do not send an email." is saved, the Emails settings show no Submission Confirmation option selected** · 🐞 · low.
-A manager picks "Do not send an email." under "Submission Confirmation"
-on the workflow settings' Emails screen and saves. When the screen is
-opened again, none of the three options is selected. A journal upgraded
-from 3.3 with the acknowledgement email disabled opens the same way, and
-its "Manage Emails" list still shows the acknowledgement email.
-No acknowledgement goes out, and saving the screen again keeps it off.
-But the screen no longer says that acknowledgements are off, and an
-empty group is not something the screen shows otherwise: a new journal
-starts at "Send an email to all authors.".
-Basis: probe, 2026-10-01. <sup>[fn-a12](#fn-a12)</sup>
+**A12 — On a journal upgraded from 3.3 with the acknowledgement email off, the Emails settings show no Submission Confirmation option selected** · 🐞 · low.
+A journal upgraded from 3.3 whose acknowledgement email was disabled
+opens the workflow settings' Emails screen with none of the three
+"Submission Confirmation" options selected, and its "Manage Emails" list
+still shows the acknowledgement email. No acknowledgement goes out, and
+saving the screen again keeps it off. But the screen does not say that
+acknowledgements are off, and an empty group is not something the screen
+shows otherwise: a new journal starts at "Send an email to all
+authors.", and on a journal that was not upgraded "Do not send an
+email.", once saved, reopens selected.
+Basis: probe, 2026-10-01; narrowed at the PR head of pkp/pkp-lib#14016, 2026-12-10. <sup>[fn-a12](#fn-a12)</sup>
 
 <a id="a13"></a>
 **A13 — Changing the language mid-wizard asks for the new language's values, the copied affiliation included** · ✅ · intended.
@@ -2972,6 +2973,15 @@ Workflow → Emails reopened after saving "Do not send an email." listed
 only." and "Do not send an email." all unchecked, and the acknowledgement
 stayed off. The form is the shared lib/pkp Emails settings form, so OMP
 and OPS are expected to match; not reopened there.
+The fresh-install half came with pkp/pkp-lib 87999c45b5 (a radio
+without a value sent as `''`, which matches no option) and goes with
+pkp/pkp-lib#14016 (driven at the PR head `3e7bb74b5c`, before its merge,
+on all three apps' dataset fleets: `FieldOptions` radios, `FieldRadioInput`
+and `FieldSelect` send `null` while nothing is chosen, so "Do not send an
+email." saved, reloaded, shows selected;
+`checks/issues/emails-confirmation-off-shows-unselected/walk.js`). An
+upgraded install's stored `''` row (the 3.4 upgrade step) still matches
+no option: the entry keeps that half.
 Issue report: [pkp-e2e#318](https://github.com/pkp/e2e/issues/318) ([docs/issues/U21-A12-emails-confirmation-off-shows-unselected.md](../issues/U21-A12-emails-confirmation-off-shows-unselected.md)).
 
 <a id="fn-a13"></a>

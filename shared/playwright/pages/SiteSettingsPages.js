@@ -140,7 +140,7 @@ class SiteConfigForm extends SiteForm {
         return (await this.redirect.locator('option').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim());
     }
 
-    /** The redirect list's chosen entry, as read ('' for the blank one). */
+    /** The redirect list's chosen entry, as read ('' for the blank one; null while none is selected). */
     async redirectChosen() {
         return this.redirect.evaluate((s) => (s.selectedOptions[0] ? s.selectedOptions[0].textContent.replace(/\s+/g, ' ').trim() : null));
     }

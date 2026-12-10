@@ -63,7 +63,7 @@ sentence under it, except "Advanced", which has its heading alone; one
 | "Email Templates" | — | No box: the sentence "Add and edit templates for all of the emails sent by the system.", whose words "Add and edit templates" are a link to the "Manage Emails" page (Rule 6) <sup>b</sup> |
 | "Signature", described "Emails sent automatically on behalf of the journal will have the following signature added." | no | Rich text with "Insert Content" (Rule 2) <sup>c</sup> |
 | Group "New Submission": "Configure the email notifications to send when a new submission is made." | — | — <sup>b</sup> |
-| "Submission Confirmation" (on a preprint server "Submission Acknowledgement (Pending Moderation)"), described "Who should receive an email when a new submission is completed." | no | Three choices: "Send an email to all authors." (the default), "Send an email to the submitting author only.", "Do not send an email." (Rule 3). After "Do not send an email." is saved, the tab reopens with none of the three selected ([Submission wizard A12](U21-submission-wizard.md#a12)) <sup>b</sup> |
+| "Submission Confirmation" (on a preprint server "Submission Acknowledgement (Pending Moderation)"), described "Who should receive an email when a new submission is completed." | no | Three choices: "Send an email to all authors." (the default), "Send an email to the submitting author only.", "Do not send an email." (Rule 3). After "Do not send an email." is saved, the tab reopens with it selected; on a journal upgraded from 3.3 with the acknowledgement email off, none of the three is ([Submission wizard A12](U21-submission-wizard.md#a12)) <sup>b</sup> |
 | "Notify Primary Contact", described "Send a copy of the submission acknowledgement email to this journal's primary contact." | no | Shown only while "Submission Confirmation" is not at "Do not send an email." (Rule 4). Two choices: "Yes, send a copy to {email}", {email} being the journal's principal contact, and "No" (the default). On a press neither choice is selected when the tab opens ⚠ [OMP2](#omp2) <sup>b</sup> |
 | "Notify Anyone", described "A copy of the submission acknowledgement email will be sent to any of the email addresses entered here. Separate multiple email addresses with a comma. Example: one@example.com,two@example.com" | no | A one-line box, empty by default; shown with "Notify Primary Contact" (Rule 4). An address that is not valid is refused with "One or more of these email addresses is not valid." under the box; on a press "This is not a valid email address." shows above it. A press refuses a comma-separated list with "This is not a valid email address." alone ([Submission wizard OMP2](U21-submission-wizard.md#omp2)) <sup>b</sup> |
 | {OPS} Group "Preprint Posted": "Configure the email notifications to send when a new preprint is posted." | — | Only on a preprint server, after "New Submission" <sup>b</sup> |
@@ -640,8 +640,8 @@ accounts, passwords and tooling recipe are in the footnote. <sup>s</sup>
    - **No confirmation at all**: on the tab, choose "Do not send an
      email." under "Submission Confirmation": "Notify Primary Contact" and
      "Notify Anyone" disappear at once. Press "Save": "Saved". Reload the
-     page: none of the three "Submission Confirmation" choices is selected
-     ([Submission wizard A12](U21-submission-wizard.md#a12)). On "Manage
+     page: "Do not send an email." is selected, and "Notify Primary
+     Contact" and "Notify Anyone" stay hidden (Rule 4). On "Manage
      Emails", "Submission Confirmation" (on a preprint server "Submission
      Acknowledgement (Pending Moderation)") has no row either, while a
      preprint server keeps "Submission Acknowledgement (No Moderation

@@ -567,7 +567,7 @@ journals with throwaway accounts. <sup>s</sup>
    - **Before**: the visitor opens the site's address: the site's home
      page, with its list of journals (Rule 8).
    - **The list**: open "Site Setup" › "Settings": "Journal redirect"
-     ("Press redirect", "Server redirect") has its blank first choice
+     ("Press redirect", "Server redirect") is blank, with no choice
      selected, under the description "Requests to the main site will be
      redirected to this journal. This may be useful if the site is
      hosting only a single journal, for example." (both "journal"s read
@@ -1264,6 +1264,13 @@ the label reads "Journal redirect" / "Press redirect" / "Server
 redirect", blank selected by default; a scratch journal chosen and saved
 made the site address open that journal's home; the blank choice saved
 again brought the site index back.
+With no redirect stored the form passes `null`; `Field::getConfig()`
+handed the client `''` (pkp/pkp-lib 87999c45b5), which selected the
+blank first entry. pkp/pkp-lib#14016 gives `FieldSelect` the empty
+value `null`, which matches no entry: driven at the PR head
+`3e7bb74b5c`, before its merge (scenarios 2 and 3, all three apps), the
+list read blank with no entry selected when the page opened and after a
+refused save's reload.
 Live-probed 2026-09-26 (Fields "Journal redirect"; Rule 8; all three
 apps): the description read "journal", "press" and "server" in turn; a
 journal seeded not enabled publicly was absent from the list; td5 has the

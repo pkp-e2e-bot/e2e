@@ -15,9 +15,9 @@
  * (A4) and reads the "Remove Template" sentence up to the template's name
  * (A5); S4 reads the one-template window's "Save" and not whether it
  * offers anything else (A6); S5 reads the French rows' buttons by their
- * screen-reader name, not their visible word (A12); S2 does not read the
- * "Submission Confirmation" choices after "Do not send an email." is saved
- * (U21 A12). The spec's Coverage section records everything else left out.
+ * screen-reader name, not their visible word (A12). U21 A12 needs a
+ * journal upgraded from 3.3, which no test builds. The spec's Coverage
+ * section records everything else left out.
  *
  * Seeding (footnote s): scenario 1 reads `publicknowledge` only, as
  * `manager.maya` and `sectioneditor.ana`; scenarios 2–5 each run on their
@@ -354,6 +354,12 @@ test.describe('emails management', () => {
         await expect(tab.notifyAnyoneBox()).toHaveCount(0);
         await expect(tab.radios('notifyAllAuthors').first()).toBeVisible();
         await tab.save();
+        // Reopened: the off choice shown, the copy fields still hidden
+        // (Rules 1, 4).
+        await tab.goto();
+        await expect(tab.field('submissionAcknowledgement').getByRole('radio', {name: 'Do not send an email.', exact: true})).toBeChecked();
+        await expect(tab.radios('copySubmissionAckPrimaryContact')).toHaveCount(0);
+        await expect(tab.notifyAnyoneBox()).toHaveCount(0);
         manage = await tab.openManageEmails();
         await manage.search(ACK_EMAIL);
         await expect(manage.rows()).not.toHaveCount(LIST_COUNT);
