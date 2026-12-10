@@ -1,0 +1,13 @@
+--- a/plugins/importexport/native/filter/PublicationNativeXmlFilter.php
++++ b/plugins/importexport/native/filter/PublicationNativeXmlFilter.php
+@@ -57,7 +57,9 @@
+         if ($sectionId = $entity->getData('sectionId')) {
+             $section = Repo::section()->get($sectionId);
+             assert(isset($section));
+-            $sectionAbbrev = $section->getLocalizedAbbrev();
++            // "0" is skipped as empty by getLocalizedAbbrev(), yet it is the stored abbreviation the import matches
++            $sectionAbbrev = $section->getLocalizedAbbrev()
++                ?? collect((array) $section->getData('abbrev'))->first(fn ($value) => is_string($value) && $value !== '');
+             if ($sectionAbbrev === null) {
+                 $deployment->addWarning(Application::ASSOC_TYPE_PUBLICATION, $entity->getId(), __('plugins.importexport.native.export.error.sectionAbbrevMissing', [
+                     'articleTitle' => $entity->getLocalizedFullTitle(),
