@@ -1,0 +1,13 @@
+diff --git a/plugins/pubIds/urn/js/FieldTextUrn.js b/plugins/pubIds/urn/js/FieldTextUrn.js
+index a155ba574..8a5513f6d 100644
+--- a/plugins/pubIds/urn/js/FieldTextUrn.js
++++ b/plugins/pubIds/urn/js/FieldTextUrn.js
+@@ -46,7 +46,7 @@ pkp.registry.registerComponent('FieldTextUrn', {
+ 		'				<pkp-button' +
+ 		'					v-if="applyCheckNumber"' +
+ 		'					@click.prevent="addCheckNumber"' +
+-		'					:disabled="currentValue.length === 0"' +
++		'					:disabled="currentValue === null || currentValue?.length === 0"' +
+ 		'				>' +
+ 		'					{{ addCheckNumberLabel }}' +
+ 		'				</pkp-button>' +

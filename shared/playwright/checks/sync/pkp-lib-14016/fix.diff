@@ -1,0 +1,18 @@
+--- a/classes/components/forms/FieldPreparedContent.php
++++ b/classes/components/forms/FieldPreparedContent.php
+@@ -37,4 +37,15 @@
+ 
+         return $config;
+     }
++
++    /**
++     * The component renders the prepared content into its value with
++     * String.replace(), so it can not operate on `null`.
++     *
++     * @copydoc Field::getEmptyValue()
++     */
++    public function getEmptyValue()
++    {
++        return '';
++    }
+ }

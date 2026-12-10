@@ -1,0 +1,65 @@
+diff --git a/classes/components/forms/Field.php b/classes/components/forms/Field.php
+index f453d4fdd9..b037ee583d 100644
+--- a/classes/components/forms/Field.php
++++ b/classes/components/forms/Field.php
+@@ -170,6 +170,6 @@ abstract class Field
+      */
+     public function getEmptyValue()
+     {
+-        return null;
++        return '';
+     }
+ }
+diff --git a/classes/components/forms/FieldOptions.php b/classes/components/forms/FieldOptions.php
+index a83d66470b..0011acb62c 100644
+--- a/classes/components/forms/FieldOptions.php
++++ b/classes/components/forms/FieldOptions.php
+@@ -64,7 +64,7 @@ class FieldOptions extends Field
+     public function getEmptyValue()
+     {
+         if ($this->type === 'radio') {
+-            return parent::getEmptyValue();
++            return null;
+         }
+         $option = count($this->options) === 1 ? reset($this->options) : null;
+         return is_bool($option['value'] ?? null) ? false : [];
+diff --git a/classes/components/forms/FieldRadioInput.php b/classes/components/forms/FieldRadioInput.php
+index 1a3e22a92a..7927340b5d 100644
+--- a/classes/components/forms/FieldRadioInput.php
++++ b/classes/components/forms/FieldRadioInput.php
+@@ -34,4 +34,15 @@ class FieldRadioInput extends Field
+ 
+         return $config;
+     }
++
++    /**
++     * A single choice: `null`, so that an option whose value is `null`
++     * (e.g. "None") matches a field without a value.
++     *
++     * @copydoc Field::getEmptyValue()
++     */
++    public function getEmptyValue()
++    {
++        return null;
++    }
+ }
+diff --git a/classes/components/forms/FieldSelect.php b/classes/components/forms/FieldSelect.php
+index eabfab616e..1f27d8df8e 100644
+--- a/classes/components/forms/FieldSelect.php
++++ b/classes/components/forms/FieldSelect.php
+@@ -37,4 +37,15 @@ class FieldSelect extends Field
+ 
+         return $config;
+     }
++
++    /**
++     * A single choice: `null`, so that an option whose value is `null`
++     * (e.g. "None") matches a field without a value.
++     *
++     * @copydoc Field::getEmptyValue()
++     */
++    public function getEmptyValue()
++    {
++        return null;
++    }
+ }
