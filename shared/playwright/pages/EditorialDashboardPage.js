@@ -32,7 +32,9 @@
  * - a typed suggest-list pick and its chosen chip ("Categories", U23 Rule
  *   8a), the empty list's "No Items" row (Rule 5), an activity cell's
  *   buttons (Rule 9f), an indicator read as countdown ring or icon with its
- *   overdue color (Rule 10), and selection mode's "Cancel" (Rule 12).
+ *   overdue color (Rule 10), and selection mode's "Cancel" (Rule 12);
+ * - a view's row found by a searched seed tag after the filtered answer
+ *   (`rowInView`, U30's dashboard line in the Editorial Activity cell).
  */
 const {expect} = require('@playwright/test');
 const {MySubmissionsPage} = require('./MySubmissionsPage.js');
@@ -470,6 +472,25 @@ exports.EditorialDashboardPage = class EditorialDashboardPage extends MySubmissi
      * "Actions", whose text reads "View"). */
     activityCell(row) {
         return row.getByRole('cell').nth(3);
+    }
+
+    /**
+     * Open a view by its address, search it for a single-token phrase (a
+     * seed tag) and return the row whose text holds `rowText`, read after
+     * the list's own filtered answer (`…/_submissions[/assigned]?…
+     * searchPhrase={phrase}`), so an absence read in its cells is settled.
+     */
+    async rowInView(viewId, phrase, rowText = phrase) {
+        await this.gotoView(viewId);
+        const filtered = this.page.waitForResponse(
+            (r) => r.url().includes('_submissions') && r.url().includes(encodeURIComponent(phrase)),
+            {timeout: 30_000}
+        );
+        await this.searchFor(phrase);
+        expect((await filtered).ok()).toBeTruthy();
+        const row = this.row(rowText);
+        await expect(row).toBeVisible({timeout: 30_000});
+        return row;
     }
 
     /** The "Review Details: {title}" window a popover's "View details"

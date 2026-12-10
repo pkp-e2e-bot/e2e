@@ -163,6 +163,16 @@ exports.WorkflowPage = class WorkflowPage extends BasePage {
     }
 
     /**
+     * One line of the status box by its whole text (a bullet or the lone
+     * paragraph), e.g. the editors' "An author response was submitted by
+     * {name}." (U30 Rule 16). Read its absence with `toHaveCount(0)` beside
+     * a line that is there, after the box has refetched (an auto-waited read).
+     */
+    statusLine(heading, text) {
+        return this.statusLines(heading).filter({hasText: text});
+    }
+
+    /**
      * A PkpTable panel wrapper (header + controls + table) located via the
      * table's accessible name (aria-labelledby = the panel h3). `.last()`
      * resolves to the innermost wrapping div, which contains the panel's own

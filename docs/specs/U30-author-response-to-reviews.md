@@ -360,10 +360,18 @@ two fields as plain text (Rules 9, 10).
     first asks "Save changes to this author response?" / "This author
     response is publicly visible. Saving your changes will update it
     immediately on the public article page. All modifications will be
-    recorded in the activity log.", with "Save Changes" and "Cancel";
-    "Cancel" keeps the window open and saves nothing. On a completed
-    response that is not public, "Save Changes" saves with no such
-    question. <sup>v</sup>
+    recorded in the activity log.", with "Save Changes" and "Cancel"
+    (Rule 10c). On a completed response that is not public, "Save
+    Changes" saves with no such question. <sup>v</sup>
+
+10c. **Backing out of a public save.** "Cancel" on the question "Save
+    changes to this author response?" (Rule 10b) closes it and saves
+    nothing; the window "Modify Author Response" stays open with the
+    changed text in its box. The window's own "Cancel" then opens the
+    dialog "Warning" / "The data on this form has changed. Do you wish to
+    continue without saving?", with "Yes" and "No". "Yes" closes the
+    window, and the view "Author Response to Reviews" behind it still
+    shows the text as it was last saved. <sup>v</sup>
 
 <a id="delete"></a>
 11. **Deleting.** "Delete" opens the dialog "Delete" / "Are you sure you
@@ -641,7 +649,8 @@ two fields as plain text (Rules 9, 10).
 Scenarios 1 to 4, 6 and 8 run on the seeded journal with ready accounts
 and scratch submissions; scenario 5, which raises "Minimum Confirmed
 Reviews Required" and conducts its reviews openly, runs on a scratch
-journal configured for both, with throwaway accounts, and scenario 6
+journal configured for both, scenario 9 on one whose reviews' comments
+are publicly visible, each with throwaway accounts, and scenario 6
 also reads a scratch journal's submission with its throwaway Author; the
 press and preprint-server absence, scenario 7, runs on the seeded press
 and preprint server with ready accounts. A review that is "in" is a completed
@@ -757,7 +766,13 @@ the footnote. <sup>s</sup>
 
    Given: Journal Manager, with scenario 2's response on the round.
 
-   - **"View Response"**: open the round and press "View Response" on the
+   - **The dashboard's line**: on the Dashboard's "All Active" view, the
+     submission's row holds "An author response was submitted by {name}.",
+     {name} being the Author, in its "Editorial Activity" cell.
+   - **The editors' line in the status box**: open the round: the box
+     "Round 1 Status" lists the round's own sentence and under it "An
+     author response was submitted by {name}.", {name} being the Author.
+   - **"View Response"**: on the round press "View Response" on the
      Author's row. The window "Author Response to Reviews" opens with the
      note "The following response was submitted by the author. Editors may
      review the response and make edits if necessary.", the Author's name,
@@ -765,8 +780,11 @@ the footnote. <sup>s</sup>
      text "We added a control group." and the Author's name under
      "Authors", and the buttons "Cancel", "Modify Response" and "Mark as
      Complete".
-   - **"Modify Response"**: press it: the dialog "Modify this author
-     response?" / "You are about to modify the response submitted by
+   - **The date box**: in the same window, under "Once you have read this
+     response, press "Mark as Complete".", the date box reads "Submitted
+     on:" with the date and time the Author submitted the response.
+   - **"Modify Response"**: press "Modify Response": the dialog "Modify
+     this author response?" / "You are about to modify the response submitted by
      author - {name}. All modifications will be recorded in the activity
      log." opens with "Modify Author Response" and "Cancel". Press "Modify
      Author Response": the window "Modify Author Response" opens with the
@@ -783,18 +801,34 @@ the footnote. <sup>s</sup>
      opens with "Mark as Complete" and "Cancel"; press "Mark as Complete",
      then "Cancel" in the view: the row reads "Response completed by
      {name}", the Journal Manager.
-   - **"Revert Decision"**: on the Author's row press "…" › "Revert
-     Decision": the dialog
+   - **The completed view**: press "View Response": the date box reads
+     "Completed on:" with the date and time the response was marked as
+     complete, and "Mark as Complete" is greyed. Press "Cancel".
+   - **The editors' lines gone**: the box "Round 1 Status" no longer holds
+     "An author response was submitted by {name}.", and on the Dashboard's
+     "All Active" view the submission's "Editorial Activity" cell no longer
+     holds it either.
+   - **The Author's line gone, and the completion date**: Author: open the
+     round: the box "Round 1 Status" no longer holds "Response to reviewer
+     feedback has been submitted on {date}.". A read of the response by its
+     id in the browser's console <sup>s</sup>, as the Author, carries the
+     completion date, later than the submit date, and no entry at all for
+     the revert date or the editor who completed it.
+   - **"Revert Decision"**: Journal Manager: on the Author's row press "…"
+     › "Revert Decision": the dialog
      "Revert this decision?" opens with "Revert Decision" and "Cancel";
      press "Revert Decision": the row reads "Response submitted on
      {date}" again, today's date, and "…" no longer offers "Revert
      Decision".
+   - **After "Revert Decision"**: press "View Response": the date box reads
+     "Submitted on:" and "Mark as Complete" is enabled. Press "Cancel": the
+     box "Round 1 Status" holds "An author response was submitted by
+     {name}." again.
    - **The author's re-read**: Author: on the round press "View Submitted
      Response": the window shows "We added a control group and a power
      analysis." and the card still reads "A response was submitted by
-     {name}", the Author's own name. A read of the response by its id in
-     the browser's console <sup>s</sup>, as the Author, names no editor
-     who saved it.
+     {name}", the Author's own name. The same read <sup>s</sup>, as the
+     Author, names no editor who saved it.
    - **"Delete"**: Journal Manager: press "…" › "Delete" (in red): the
      dialog "Delete" / "Are you sure you wish to delete this item? This
      action cannot be undone." opens with "OK" (in red) and "Cancel".
@@ -898,8 +932,9 @@ the footnote. <sup>s</sup>
    stage, and Journal Manager, with a ready round (its one review in and
    confirmed) on a submission in the Section Editor's section; beside it,
    a second submission of the Author's and co-author's in review in this
-   journal, and a submission in review on a scratch journal with its own
-   Author, each round asked once for a response and holding its Author's, "Our
+   journal, the Funding Coordinator assigned to its review stage too, and
+   a submission in review on a scratch journal with its own Author, each
+   round asked once for a response and holding its Author's, "Our
    answer to the reviews." and "Our answer from the other journal."
    respectively; and a third and a fourth submission of the Author's in
    review in this journal, each with its one review in and confirmed,
@@ -916,6 +951,10 @@ the footnote. <sup>s</sup>
      Author's mailbox and the co-author's hold the same email, "Request
      For Author Response To Reviewer Feedback", whose greeting "Hello"
      names both, in either order.
+   - **A second editor's table**: Journal Manager: open the round: both
+     rows read "Response Requested" over "Request sent on {date}. Waiting
+     for the author to respond.", {date} being today's date, and "Request
+     Response" is greyed.
    - **Requests naming another submission's round**: Section Editor, then
      Journal Manager, on this round: in the browser's console send three
      requests <sup>s</sup> naming this submission with the second
@@ -938,6 +977,18 @@ the footnote. <sup>s</sup>
      have access to this operation." shows and the review stage does not.
    - **Author, by the typed address**: the same address shows the Author
      the same page.
+   - **The Funding Coordinator and a submitted response**: Funding
+     Coordinator: open the second submission's round: "…" on the Author's
+     row holds "View" alone; press it: the window shows the note "The
+     following response was submitted by the author. Editors may review
+     the response and make edits if necessary.", "Our answer to the
+     reviews." under "Author Response" and the Author's name under
+     "Authors", with no name above them, no date box and no button but the
+     window's "Close": no "Modify Response", no "Mark as Complete" and no
+     "Cancel". Close it: the box "Round 1 Status" holds no "An author
+     response was submitted by {name}.", and on the Dashboard's "Assigned
+     to me" view the second submission's row holds no such line in its
+     "Editorial Activity" cell.
    - **A round id that does not exist**: Journal Manager: type the
      address with 99999 as the round id: the access-denied page reads
      "Invalid review round.".
@@ -1016,60 +1067,55 @@ the footnote. <sup>s</sup>
      shows no "Author Response" card; the request and the response
      belong to round 1 alone.
 
+9. **A public response marked as complete, modified and reverted**
+
+   Given: Journal Manager, on a scratch journal whose reviews are
+   conducted with their comments publicly visible, with a submission in
+   review whose one review is in and confirmed, a request sent, and the
+   Author's response "Our public answer." submitted.
+
+   - **"Mark as Complete" on a public response**: open the round, press
+     "View Response", then "Mark as Complete": the dialog "Mark this
+     author response as complete?" opens, its message opening with "This
+     response will be made publicly visible alongside the reviews.", with
+     "Mark as Complete" and "Cancel". Press "Mark as Complete": the notice
+     "The author response has been marked as complete." shows, the view's
+     date box reads "Completed on:" and "Mark as Complete" is greyed.
+   - **"Save Changes" on the completed public response**: press "Modify
+     Response", then "Modify Author Response" in the dialog "Modify this
+     author response?". In the window "Modify Author Response" replace the
+     text with "Our public answer, revised." and press "Save Changes": the
+     question "Save changes to this author response?" / "This author
+     response is publicly visible. Saving your changes will update it
+     immediately on the public article page. All modifications will be
+     recorded in the activity log." opens with "Save Changes" and
+     "Cancel".
+   - **"Cancel" on the question**: press "Cancel": the question closes,
+     and the window "Modify Author Response" stays open with "Our public
+     answer, revised." in its box. Press the window's "Cancel": the
+     dialog "Warning" / "The data on this form has changed. Do you wish to
+     continue without saving?" opens with "Yes" and "No". Press "Yes": the
+     window closes, and nothing is saved: the view behind it still shows
+     "Our public answer.". Close the view with its "Cancel".
+   - **"Revert Decision", then "Mark as Complete" again**: on the Author's
+     row press "…" › "Revert Decision" and confirm with "Revert Decision".
+     A read of the response by its id in the browser's console
+     <sup>s</sup>, as the Journal Manager, carries the revert date, its
+     latest date. Press "View Response", then "Mark as Complete"
+     and "Mark as Complete" in the dialog: the same read now carries the
+     new completion date and an empty revert date. Press "Cancel".
+   - **Control**: on the Author's row press "…" › "Revert Decision" and
+     confirm with "Revert Decision", so the response is no longer
+     complete. Press "View Response", "Modify Response" and "Modify Author
+     Response", replace the text with "Our public answer, revised." and
+     press "Save Changes": no question opens; the window closes and the
+     notice "Your changes have been saved." shows.
+
 ## Coverage
 
 Left out of the scenarios above, by reason:
 
 - **Planned**:
-  - the public peer review status {OJS} (pkp/pkp-lib#13831; the open
-    record's per-round `status` and the summary's `reviewStatus`,
-    `{journal}/api/v1/peerReviews/open/submissions/{id}/summary`): no
-    status until a reviewer accepts; in progress from the first
-    acceptance; complete once every accepted review is submitted and
-    confirmed, or once the minimum of confirmed reviews is met with
-    others outstanding; a later round, or a new PMUR version's round, back
-    to in progress (that version complete only once published); a
-    published Version of Record completes every started review, dated
-    with its last confirmed review or its publication date; "Completed
-    on" is the latest confirmed review's submission date (note q) [upstream 2026-12-07]
-  - a second editor's table after the request (Rule 3): the round
-    another editor asked reads "Response Requested" with "Request
-    Response" greyed [report 2026-10-04]
-  - the Funding Coordinator's view of a response (Actors rows "Modify a
-    submitted response", "Delete a submitted response" and "Mark a
-    response as complete, or revert that"; Rule 10): "…" holds
-    "View" alone, and the window shows the response with no "Modify
-    Response", no "Mark as Complete" and no "Cancel" [report 2026-10-04]
-  - the editors' line in the round status box (Rule 16): "An author
-    response was submitted by {name}." after the submit, gone once the
-    response is marked as complete, back after "Revert Decision"; no such
-    line for an assigned Funding Coordinator [upstream 2026-12-10]
-  - the author's line going once the response is marked as complete
-    (Rule 16), the one screen where the completion date reaches the
-    author (Rule 15a) [upstream 2026-12-10]
-  - the bullets of the round status box (Rule 16): two lines listed as
-    bullets, one line plain, in the editorial and the author view
-    [upstream 2026-12-10]
-  - the view's date box and completion notice (Rules 10, 15): "Submitted
-    on:" turning "Completed on:" after "Mark as Complete" with the notice
-    "The author response has been marked as complete." and "Mark as
-    Complete" greyed, and "Submitted on:" again after "Revert Decision"
-    [upstream 2026-12-10]
-  - a public response (Rules 10b, 15): the "Mark as Complete" dialog
-    opening with "This response will be made publicly visible alongside
-    the reviews.", and "Save Changes" on the completed response asking
-    "Save changes to this author response?", its "Cancel" keeping the
-    window open unsaved [upstream 2026-12-10]
-  - the multilingual view (Rules 9, 10): on a journal with a second form
-    language, the view's language button setting that language's text
-    beside the first [upstream 2026-12-10]
-  - the editorial dashboard's line (Side effects): "An author response
-    was submitted by {name}." in the row's "Editorial Activity" cell until
-    the response is marked as complete; none on a declined submission's
-    row and none for an assigned Funding Coordinator [upstream 2026-12-10]
-  - the only assigned author's account disabled (Rule 4b): the table
-    reads "No authors are assigned to this submission. A response cannot
-    be requested." and "Request Response" is greyed [upstream 2026-12-10]
   - the activity log rows for a modification, a completion and a revert
     (Side effects), which waits for pkp/pkp-lib#13526 [upstream 2026-12-10]
   - the guard for A7 (issue report
@@ -1082,17 +1128,6 @@ Left out of the scenarios above, by reason:
     once the team rules that presses get author responses: the "Author
     Response" table and card on both of a press's review stages, and the
     decision email's button opening the response form [report 2026-10-04]
-  - completion and the open peer review record (Rules 15, 15b; Side
-    effects "A flag for the article page"): the editor marks a public
-    response as complete and the published article's open peer review
-    record lists it; after "Revert Decision" the record drops it; marked
-    as complete again, the revert date is cleared; a response that is not
-    public stays out of the record when complete [upstream 2026-11-18]
-  - the completion date as the assigned author reads it (Rule 15a;
-    Actors row "Read one response by its id"): once an editor marks the
-    response as complete, the Author's read of the response carries that
-    date and neither the revert date nor the editor who completed it
-    (upstream sync, pkp/pkp-lib#13905) [upstream 2026-12-04]
   - the guard for A14 (Fields row "Author Response"): a picture pasted
     into "Author Response" is kept with the response, so after "Submit
     Response" it shows in "View Submitted Response" and in the editor's
@@ -1101,6 +1136,17 @@ Left out of the scenarios above, by reason:
     disabled, "Request Response" opens the "Request Author Response"
     page; waits for the fix [incidental 2026-12-09]
 - **Rarely met**:
+  - a declined submission whose response was never marked as complete,
+    its row on the editorial dashboard without "An author response was
+    submitted by {name}." (Side effects "The editorial dashboard's
+    line"): an editor seldom declines a submission with the author's
+    response still unread, and declined rows sit apart from the
+    working views
+  - the only assigned author's account disabled: the table reads "No
+    authors are assigned to this submission. A response cannot be
+    requested." in place of rows and "Request Response" is greyed
+    (Rule 4b): a manager seldom disables the account of an author whose
+    submission is in review
   - an assigned co-author whose account is disabled while the request
     page stands open, the request then going to the enabled authors
     alone (Rules 4c, 13): a manager rarely disables an author in the
@@ -1126,8 +1172,10 @@ Left out of the scenarios above, by reason:
 - **Owned by another feature**:
   - the "Request Author Review Response" template (*Emails management*)
   - "Publicly Show Reviewer Comments" (*Article landing page & reading*)
-  - the public, completed response on the published article's "Peer Review" tab (*The Eidos theme*)
-  - a second form language's two "Author Response" boxes (*Languages & locales*)
+  - the public, completed response on the published article's "Peer Review" tab, gone from it again after "Revert Decision", and a completed response that is not public never there (Rule 15; Side effects "A flag for the article page") (*The Eidos theme*)
+  - the published article's peer review status, the line that ends Eidos's "Reviewer Recommendations" block, which is about the review rounds rather than the response (Side effects "A flag for the article page") (*The Eidos theme*)
+  - a second form language's two "Author Response" boxes, and the button of the read-only view that shows that language's text beside the first (Fields row "Author Response"; Rule 9) (*Languages & locales*)
+  - the round status box listing its lines as bullets beside Rule 16's line and showing a single line plain, in both views (Rule 16) (*Review stage & rounds*, scenario 15)
 
 ## Findings register
 
@@ -1353,7 +1401,7 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **q** — `AuthorResponse::isPublic()`: true when the round's non-declined, non-cancelled `review_assignments` rows all have `is_review_publicly_visible` set; surfaced in `ReviewRoundAuthorResponseResource` as `isPublic` and consumed by `lib/ui-library/src/frontend/components/PkpOpenReview/PkpOpenReviewAuthorResponseContent.vue`. `AuthorResponse` carries no DOI: pkp/pkp-lib#13530 removed the `doiId`, its `doi_id` column (from a fresh install and from the 3.6 upgrade) and the author-response DOI kind (read at the PR head `4ab9e1dc2a`, before its merge). No screen in this feature shows either. The open peer review record is `GET api/v1/peerReviews/open/submissions/{submissionId}` (OJS only, signed out); `SubmissionPeerReviewResource` adds the round's response only when it is `isPublic` and confirmed (note t). The status rules of pkp/pkp-lib#13831 (`PKP\peerReview\OpenReviewStatusData`, `OpenPeerReviewVersionRules`, `PeerReviewLoader`; Coverage, Planned) were driven state by state at the PR heads `6fe679e079` and `c8132640` (2026-12-07) and again at `b10184f621` (2026-12-09, before the merge as `53ea785aa8`) on PKP's test dataset with `shared/playwright/checks/sync/pkp-lib-13836/ac.sh`. OJS `ArticleHandler` builds an `OpenReviewComponent` (on `SubmissionPeerReviewResource`) for every article page, but only the Eidos theme's `plugins/themes/eidos/templates/components/article/tabs.blade` draws it, under the context's `defaultReviewPublicVisibility`; the default theme's templates never read `openReviewConfig`. Live-probed 2026-12-07 on PKP's dataset (OJS `main` `9e3ce0d0ef`, five runs; Side effects "A flag for the article page"), submission 1's three round-1 reviews made completed, publicly visible and considered in the database and the response confirmed by `dbarnes` (`PUT …/confirmation` `{markAs: confirmed}`, 200): the signed-out record `GET api/v1/peerReviews/open/submissions/1` answered 200 with one round carrying `authorResponse.response.en`; the default theme's article page held neither "Review" nor "Response" in its text; with "Eidos" chosen (Settings › Website › Appearance › Theme) and "Make reviewer comments publicly visible with published content" ticked (Workflow › Review › Setup), the page's "Peer Review" tab held one item "Author Response" / "Alan Mwandenga on December 7, 2026" / "View Response" opening the response's text; without that box ticked, no "Peer Review" tab.
 
 <a id="fn-s"></a>
-**s** — Scenario tooling. Ready accounts: `editor.diana` (Editor; manager level), `manager.maya` (Journal Manager), `sectioneditor.ana` (Section Editor of "Articles"), `assistant.rita` (Funding Coordinator, review-stage access), `reviewer.julia` and `reviewer.paul` (Reviewers), `author.alex` (submitter) and `author.bea` (co-author with an account, never a contributor); passwords per `docs/process/users.md`. A submission in review: `POST scenarios/submission` `{submitter: 'author.alex', decisions: ['sendExternalReview'], reviewRounds: [{reviewers: [{username: 'reviewer.julia', status: 'accepted'}]}], participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}]}`. A review that is in: `status: 'completed'`, with the optional `recommendation` (OJS only: `accept` by default, `pendingRevisions` = "Revisions Required") and `comments` (the "For author and editor" text; default "Seeded review comments for {tag}."); the seed runs the reviewer wizard's own steps, so the app's "Review complete…" and "Thank you for your submission…" emails go out and a mailbox count is matched by the submission title. The round id for a typed address comes from the seed response (`reviewRounds[].id`). Scenario 1: two submissions, one `accepted`, one `completed` with `recommendation: 'pendingRevisions', comments: 'The method needs a control group.'` beside `{username: 'reviewer.paul', status: 'declined'}` in the same `reviewers[]`; the seeded journal's review mode is anonymous, so the email's heading reads "Reviewer 1:"; a test waits for the composer (the iframe present and "Loading" gone) before "Submit Request", and reads the sent email by the submission title in `author.alex`'s mailbox; each press with an emptied field is answered with that field's error and sends no email (note f-a5), and the mailbox is counted by the submission title after that bullet's "Cancel"; the request's date in the row is the day of the send in the install's time zone, in the short date format (note d), the same day `GET submissions/{id}` reads in `reviewRounds[0].dateAuthorResponseRequested` ("Y-m-d H:i:s", note h). Scenario 2: scenario 1's ready submission after one request; the signed-out click on the email's button is a fresh browser context opening the href; `editor.diana`'s mailbox is counted by the submission title before and after. Scenario 3: scenario 2's state (the request sent and `author.alex`'s response submitted through the window); after "Delete" › "OK" a test polls the table for "Ready to invite author" (note l); the response's id is `reviewRounds[0].authorResponse.id` of `GET submissions/{id}`, and `GET reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` from `author.alex`'s page after "Save Changes" carries no `lastModifiedByUser` key (from `manager.maya`'s page it carries `lastModifiedByUser.fullName` of `manager.maya`, what "Last modified by" shows; note t); after the new request, `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` and then `DELETE reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` with that same id go from `manager.maya`'s page as scenario 6's do, answered 409 (note e) and 404 (note l); the dates in the rows are today's in the short date format (note d). Scenario 4: `decisions: ['sendExternalReview']` with the reviewer `completed` and `{username: 'author.bea', role: 'author'}` in `participants`, then the Request Revisions decision recorded by `manager.maya` through the wizard, as scenario 7's press decision is, which sends the decision email the Author's bullet reads in `author.alex`'s mailbox by the submission title (a seeded `requestRevisions` sends none); the co-author opens the round from My Submissions; the co-author is a stage assignment, not a contributor, so the "Authors" boxes show one name. Scenario 5: `POST scenarios/context` with `review: {numReviewsPerSubmission: 1, defaultReviewMode: 'open'}` and `users[]` holding a `manager`, two `externalReviewer`s and an `author`, then a submission with the first reviewer `completed` (`recommendation: 'pendingRevisions', comments: 'Shorten the introduction.'`) and the second `accepted`; a submission seeded after the mode is set carries open as its assignments' review type (seed-facts 2026-09-05), so the email's block is headed with the first reviewer's full name and no colon (note g); a roster reviewer named on a scratch context is assigned but not enrolled (seed-facts 2026-09-05), hence the throwaway reviewers. Scenario 6: scenario 1's ready shape without the declined reviewer (section "Articles", `sectioneditor.ana` assigned) plus `{username: 'assistant.rita', role: 'funding'}` and `{username: 'author.bea', role: 'author'}` in `participants`; the one request email is found in `author.alex`'s and `author.bea`'s mailboxes by the submission title (both addresses sit in its To header, note n); the wrong-round address uses `reviewRoundId=99999`; the second submission is `author.alex`'s, seeded like the first with `reviewer.paul` `completed`, its request sent by `manager.maya` through "Request Response" › "Submit Request" and `author.alex`'s response written through the window with the one box ticked; the scratch journal is `POST scenarios/context` with `users[]` holding an `externalReviewer` and an `author`, a submission by that author with the reviewer `completed`, its request sent by `admin` (a manager in every scratch context) through the page and its author's response written through the window; the six requests are sent from the signed-in page's console with the page's CSRF token, `DELETE` and `PUT reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` (notes l, k; the `PUT` body `{authorResponse: {en: 'Rewritten from another submission.'}, associatedAuthorIds: [the other submission's author]}`, note b) and `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` (`{subject, body, locale}`, note f), with scenario 6's submission id and the other round's id and response id from the seed and the other submission's `reviewRounds[]` (note h), read as `admin`; a test counts any answer outside 2xx as refused, and the mailboxes by the other submissions' titles; the Journal Manager's real-round address is opened without `ret`. The third and fourth submissions are `author.alex`'s, each seeded by the general recipe above with `reviewer.julia` `completed` and `confirmed: true` and a title of its own; the Journal Manager types their addresses without `ret` (note f-a4), the round ids from the seed, and a test counts the two request emails in `author.alex`'s mailbox by those titles. Scenario 7: OMP `decisions: ['sendExternalReview']` with `reviewRounds: [{stage: 'external', reviewers: [{username: 'reviewer.julia', status: 'completed'}]}]` (no `recommendation` on a press) and the Request Revisions decision recorded by `editor.diana` through the wizard ("Require New Review Round" › "Next", "Notify Authors", "Notify Reviewers", "Record Decision"), which sends the decision email the scenario reads; OPS a plain submitted preprint (OPS refuses `reviewRounds`), with `manager.maya` as Preprint Server Manager, `sectioneditor.ana` as Moderator and `author.alex` as its Author, the address typed with `stageId=3&reviewRoundId=1`. Scenario 8: `decisions: ['sendExternalReview']` with two `reviewRounds[]` entries, `[{reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}]}, {reviewers: [{username: 'reviewer.paul', status: 'accepted'}]}]`: the decision seeds the first entry into round 1 and the entry left over builds round 2 (the shape note m relies on; seed-facts 2026-09-06), so round 1 is the past round and round 2 the current one; the response is written through the window on round 1, never seeded; the request email is read in `author.alex`'s mailbox by the submission title. Emails are read in Mailpit by recipient address (PRINCIPLES A8; the roster mailboxes are shared, so a test matches the submission title in the subject line's body or uses a throwaway author). The request page's address: `…/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={id}&submissionId={id}` (on a press `stageId=3` is External Review).
+**s** — Scenario tooling. Ready accounts: `editor.diana` (Editor; manager level), `manager.maya` (Journal Manager), `sectioneditor.ana` (Section Editor of "Articles"), `assistant.rita` (Funding Coordinator, review-stage access), `reviewer.julia` and `reviewer.paul` (Reviewers), `author.alex` (submitter) and `author.bea` (co-author with an account, never a contributor); passwords per `docs/process/users.md`. A submission in review: `POST scenarios/submission` `{submitter: 'author.alex', decisions: ['sendExternalReview'], reviewRounds: [{reviewers: [{username: 'reviewer.julia', status: 'accepted'}]}], participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}]}`. A review that is in: `status: 'completed'`, with the optional `recommendation` (OJS only: `accept` by default, `pendingRevisions` = "Revisions Required") and `comments` (the "For author and editor" text; default "Seeded review comments for {tag}."); the seed runs the reviewer wizard's own steps, so the app's "Review complete…" and "Thank you for your submission…" emails go out and a mailbox count is matched by the submission title. The round id for a typed address comes from the seed response (`reviewRounds[].id`). Scenario 1: two submissions, one `accepted`, one `completed` with `recommendation: 'pendingRevisions', comments: 'The method needs a control group.'` beside `{username: 'reviewer.paul', status: 'declined'}` in the same `reviewers[]`; the seeded journal's review mode is anonymous, so the email's heading reads "Reviewer 1:"; a test waits for the composer (the iframe present and "Loading" gone) before "Submit Request", and reads the sent email by the submission title in `author.alex`'s mailbox; each press with an emptied field is answered with that field's error and sends no email (note f-a5), and the mailbox is counted by the submission title after that bullet's "Cancel"; the request's date in the row is the day of the send in the install's time zone, in the short date format (note d), the same day `GET submissions/{id}` reads in `reviewRounds[0].dateAuthorResponseRequested` ("Y-m-d H:i:s", note h). Scenario 2: scenario 1's ready submission after one request; the signed-out click on the email's button is a fresh browser context opening the href; `editor.diana`'s mailbox is counted by the submission title before and after. Scenario 3: scenario 2's state (the request sent and `author.alex`'s response submitted through the window); after "Delete" › "OK" a test polls the table for "Ready to invite author" (note l); the response's id is `reviewRounds[0].authorResponse.id` of `GET submissions/{id}`, and `GET reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` from `author.alex`'s page after "Save Changes" carries no `lastModifiedByUser` key (from `manager.maya`'s page it carries `lastModifiedByUser.fullName` of `manager.maya`, what "Last modified by" shows; note t); after the new request, `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` and then `DELETE reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` with that same id go from `manager.maya`'s page as scenario 6's do, answered 409 (note e) and 404 (note l); the dates in the rows are today's in the short date format (note d), the date box's in the short date-and-time format (note v); the dashboard bullets read `manager.maya`'s "All Active" view (not assigned to the submission, so not "Assigned to me"); after the first "Mark as Complete" the same `GET` from `author.alex`'s page carries `dateConfirmed` (the completion date; `createdAt` is the submit date) and none of `dateReverted` (the revert date), `confirmationChangedByUser` (the editor who completed it) and `lastModifiedByUser`, each key absent, not null (note t). Scenario 4: `decisions: ['sendExternalReview']` with the reviewer `completed` and `{username: 'author.bea', role: 'author'}` in `participants`, then the Request Revisions decision recorded by `manager.maya` through the wizard, as scenario 7's press decision is, which sends the decision email the Author's bullet reads in `author.alex`'s mailbox by the submission title (a seeded `requestRevisions` sends none); the co-author opens the round from My Submissions; the co-author is a stage assignment, not a contributor, so the "Authors" boxes show one name. Scenario 5: `POST scenarios/context` with `review: {numReviewsPerSubmission: 1, defaultReviewMode: 'open'}` and `users[]` holding a `manager`, two `externalReviewer`s and an `author`, then a submission with the first reviewer `completed` (`recommendation: 'pendingRevisions', comments: 'Shorten the introduction.'`) and the second `accepted`; a submission seeded after the mode is set carries open as its assignments' review type (seed-facts 2026-09-05), so the email's block is headed with the first reviewer's full name and no colon (note g); a roster reviewer named on a scratch context is assigned but not enrolled (seed-facts 2026-09-05), hence the throwaway reviewers. Scenario 6: scenario 1's ready shape without the declined reviewer (section "Articles", `sectioneditor.ana` assigned) plus `{username: 'assistant.rita', role: 'funding'}` and `{username: 'author.bea', role: 'author'}` in `participants`; the one request email is found in `author.alex`'s and `author.bea`'s mailboxes by the submission title (both addresses sit in its To header, note n); the wrong-round address uses `reviewRoundId=99999`; the second submission is `author.alex`'s, seeded like the first with `reviewer.paul` `completed` and `confirmed: true` and with `{username: 'author.bea', role: 'author'}` and `{username: 'assistant.rita', role: 'funding'}` in its `participants` (the Section Editor not), its request sent by `manager.maya` through "Request Response" › "Submit Request" and `author.alex`'s response written through the window with the one box ticked; the scratch journal is `POST scenarios/context` with `users[]` holding an `externalReviewer` and an `author`, a submission by that author with the reviewer `completed`, its request sent by `admin` (a manager in every scratch context) through the page and its author's response written through the window; the six requests are sent from the signed-in page's console with the page's CSRF token, `DELETE` and `PUT reviews/{submissionId}/{reviewRoundId}/authorResponse/{responseId}` (notes l, k; the `PUT` body `{authorResponse: {en: 'Rewritten from another submission.'}, associatedAuthorIds: [the other submission's author]}`, note b) and `POST reviews/{submissionId}/{reviewRoundId}/authorResponse/requestResponse` (`{subject, body, locale}`, note f), with scenario 6's submission id and the other round's id and response id from the seed and the other submission's `reviewRounds[]` (note h), read as `admin`; a test counts any answer outside 2xx as refused, and the mailboxes by the other submissions' titles; the Journal Manager's real-round address is opened without `ret`. The third and fourth submissions are `author.alex`'s, each seeded by the general recipe above with `reviewer.julia` `completed` and `confirmed: true` and a title of its own; the Journal Manager types their addresses without `ret` (note f-a4), the round ids from the seed, and a test counts the two request emails in `author.alex`'s mailbox by those titles. The Funding Coordinator's dashboard is `assistant.rita`'s landing view, "Assigned to me". Scenario 7: OMP `decisions: ['sendExternalReview']` with `reviewRounds: [{stage: 'external', reviewers: [{username: 'reviewer.julia', status: 'completed'}]}]` (no `recommendation` on a press) and the Request Revisions decision recorded by `editor.diana` through the wizard ("Require New Review Round" › "Next", "Notify Authors", "Notify Reviewers", "Record Decision"), which sends the decision email the scenario reads; OPS a plain submitted preprint (OPS refuses `reviewRounds`), with `manager.maya` as Preprint Server Manager, `sectioneditor.ana` as Moderator and `author.alex` as its Author, the address typed with `stageId=3&reviewRoundId=1`. Scenario 8: `decisions: ['sendExternalReview']` with two `reviewRounds[]` entries, `[{reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}]}, {reviewers: [{username: 'reviewer.paul', status: 'accepted'}]}]`: the decision seeds the first entry into round 1 and the entry left over builds round 2 (the shape note m relies on; seed-facts 2026-09-06), so round 1 is the past round and round 2 the current one; the response is written through the window on round 1, never seeded; the request email is read in `author.alex`'s mailbox by the submission title. Scenario 9: `POST scenarios/context` with `review: {defaultReviewPublicVisibility: true}` and `users[]` holding a `manager`, an `externalReviewer` and an `author`, then a submission by that author with the reviewer `completed` and `confirmed: true`; the builder gives each request the context's `defaultReviewPublicVisibility`, so the one review is public and so is the response (note q); the request is sent by the manager through "Request Response" › "Submit Request" and the response written by the author through the window with the one box ticked, never seeded; the reads by id are scenario 3's `GET`, from the manager's page, `dateReverted` set after the first revert (with `dateConfirmed` null) and, the key still present, null after the second "Mark as Complete" with a new `dateConfirmed` (notes t, v). Emails are read in Mailpit by recipient address (PRINCIPLES A8; the roster mailboxes are shared, so a test matches the submission title in the subject line's body or uses a throwaway author). The request page's address: `…/reviewResponse/requestAuthorResponse?stageId=3&reviewRoundId={id}&submissionId={id}` (on a press `stageId=3` is External Review).
 
 <a id="fn-t"></a>
 **t** — pkp/pkp-lib#13620 (for pkp/pkp-lib#13593), merged 2026-11-17 as lib/pkp `2f2c07fea7`, with pkp/ojs#5985 `0b12d7646e`, OMP `5b348c3f3` and OPS `79f7713367` (each adding `I13593_AddDateConfirmedAndDateRevertedToReviewRoundAuthorResponses` to `upgrade.xml`). Routes in `PKPReviewController::getGroupRoutes()`: `GET {submissionId}/{reviewRoundId}/authorResponse/{responseId}` (`getAuthorResponse()`; role gate manager, site admin, sub editor, author, then `ReviewRound::canUserAccessAuthorResponses($user, [ROLE_ID_SUB_EDITOR, ROLE_ID_AUTHOR], $context)`: the manager role in the context or site admin, or a `StageAssignment` with one of the roles on the round's stage in the context) and `PUT …/{responseId}/confirmation` (`EditAuthorReviewResponseConfirmation`: role gate manager, site admin, sub editor; `markAs` `confirmed` or `reverted`; the round must belong to the submission of the request's context and hold the response; then `canUserAccessAuthorResponses(…, [ROLE_ID_SUB_EDITOR], …)`, else 403; a revert of a response neither confirmed nor reverted answers 422 `api.reviewRound.422.authorResponse.revert`). `editAuthorResponseConfirmation()` returns the response unchanged when confirming a confirmed one or reverting a reverted one, else writes `dateConfirmed` now and `dateReverted` null, or the reverse, and the setting `confirmationChangedByUserId`. `ReviewRoundAuthorResponseResource` (since pkp/pkp-lib#13905, `04cdcf19ae`, 2026-12-03, for pkp/pkp-lib#13876) adds `dateReverted`, `confirmationChangedByUser` and `lastModifiedByUser` (each `userId`, `fullName`) only when the signed-in user passes `canUserAccessAuthorResponses(…, [ROLE_ID_SUB_EDITOR], …)`, and `dateConfirmed` also when they pass `canUserAccessAuthorResponses(…, [ROLE_ID_AUTHOR], …)` (an author stage assignment on the round's stage); before it, all three confirmation keys went to the first check only. `editAuthorResponse()` writes `lastModifiedById` as the signed-in user; nothing else sets it, so it is null until an editor's "Save Changes". The keys reach every read built on the resource: the `GET` by id, the submissions API's `reviewRounds[].authorResponse` (note h) and, for a signed-in user, the open peer review record. Read in the code 2026-12-04 (Rules 15a, 15b; Actors row "Read one response by its id"); the screens that show the keys since pkp/ui-library#1023 are note v's; seen 2026-12-04 only in the author's own answer to a submit (`POST …/authorResponse/`, note l's probe of 2026-12-04), which carried `dateConfirmed` (null) and none of `dateReverted`, `confirmationChangedByUser` and `lastModifiedByUser`. `SubmissionPeerReviewResource` lists `authorResponse` only when `isPublic && isConfirmed`; the JATS template plugin's `PeerReview` builds on it. `editAuthorResponse()` leaves the confirmation as it is. Columns `date_confirmed`, `date_reverted` on `review_round_author_responses` (install migration; the upgrade above, run on PKP's 3.5 dataset for OMP and OPS on 2026-11-18: both columns present). Walked 2026-11-18, before pkp/pkp-lib#13905, at the merged tips on PKP's default dataset, OJS, each run from a fresh reset (`shared/playwright/checks/sync/pkp-lib-13620/completion.js`; regression read rr13593): with one public review of three, the signed-out record's `authorResponse` stays null before and after `dbarnes` confirms, reverts and confirms again; with all three public, null until confirmed, listed after (`isPublic` true, keys `id`, `reviewRoundId`, `response`, `associatedAuthors`, `submittedByUser`, `isPublic`, `createdAt`), null after the revert. The submissions API gave the assigned author `amwandenga` and the reviewer `amccrae` the same seven keys, `dbarnes` also the three confirmation keys. The same walk drove the refusals: the GET answers 200 to `dbarnes`, `dbuskins` (assigned Section Editor) and `amwandenga` (assigned author, without the three confirmation keys), 401 "The current role does not have access to this operation." to `minoue` (unassigned Section Editor), `ccorino` (another submission's author) and `amccrae` (reviewer), 401 signed out, 404 with another submission's round either way; the PUT answers 401 to the author and to `minoue`, 422 to a `markAs` other than the two ("The selected mark as is invalid.") and to another submission's round, and 422 "Only confirmed author responses can be reverted." to a revert of a response never confirmed; `dbuskins` confirms (200), `dbarnes` confirms again (200, the same date and editor), reverts, `dbuskins` reverts again (200, unchanged), `dbarnes` confirms again (revert date cleared). The PR review drove the same at the heads `d7c6c3bc06` and `b0145df8f5` (2026-10-26, 2026-10-27), where the author's read still carried the confirmation keys.
@@ -1362,7 +1410,7 @@ Since: 2026-01-23 (pkp/ui-library#767) · Basis: probe, 2026-10-04. <sup>f-omp1<
 **u** — Rules 4a's fourth bullet, 4b and 4c. The page: `RequestReviewResponsePage::getAssignedAuthors()` reads the review stage's `StageAssignment` rows with `ROLE_ID_AUTHOR` and looks each user up with `Repo::user()->get($id)`, whose `$allowDisabled` defaults to false, so a disabled account comes back null; `recipientOptions()` then calls `getFullName()` on it (note f-a15). The send: `PKPReviewController::requestAuthorResponse()` → `AuthorResponseManager::sendAuthorRequest()` → `NotifyAuthors::sendAuthorEmail()`, which looks the recipients up the same way at send time and drops the nulls (`array_filter`) before `Mail::send()`; the `DecisionNotifyOtherAuthors` copy names those recipients. The round's `isAuthorResponseRequested` and `dateAuthorResponseRequested` are written only after the send returns (note f-a16). Live-probed 2026-12-09 on OJS `main` (ojs `a57f39a5c9`, lib/pkp `ec9b4fe8c2`) and OMP `main` (omp `fd3bb1bfe`), two runs each on a scratch journal and press, accounts disabled and enabled again through Settings › Users & Roles › "Options" › "Disable User" / "Enable User": with a co-author (assigned, not a contributor) or the sole assigned author disabled, the editor's table listed only the submitter or read "No Items", "Request Response" enabled, and the request page answered 500 (note f-a15); enabled again, the row was back and the page opened with every assigned author in "To". With the page opened while everyone was enabled and the co-author disabled before "Submit Request" (OJS): the POST answered 200, the email's To header held the submitter alone under the greeting "Hello Cyril Coauthor, Ama Asante," the page had composed, the co-author's mailbox stayed empty, and the contributor's copy opened "The following email was sent to Ama Asante from {journal} …". The same with the sole assigned author disabled: note f-a16.
 
 <a id="fn-v"></a>
-**v** — pkp/ui-library#1023 with pkp/pkp-lib#13588 (English locale keys only; the server is unchanged) and pkp/ojs#5969, for pkp/pkp-lib#13523, #13524 and #13525; read and driven at the PR head `096437acc1` (ui-library) and `048e371e85` (pkp-lib), ojs `f8953e5aeb`, before its merge. Code: `canManageAuthorResponse()` (`useAuthorResponse.js`: `hasCurrentUserAtLeastOneAssignedRoleInStage()` with site admin, manager or sub-editor, the routes' roles) gates the "Request Response" top item, "Delete" and "Revert Decision" (note k), the view's buttons and info block (`AuthorResponseViewModal.vue`, `useAuthorResponseView.js`, `AuthorResponseInfo.vue`: the submitter's name, `…authorResponse.readConfirmation` or `…modify.description`, the box `…submittedOn` / `…completedOn` on `createdAt` / `dateConfirmed` with `formatShortDateTime`), the editors' status line and the dashboard line. "Modify Response": dialog `…modify.confirmTitle` / `…confirmMessage` (`submittedByUser.fullName`), then `AuthorResponseFormModal.vue` (title `…modifyAuthorResponse`, submit `common.saveChanges`, `canUserSubmitForm` still needing a ticked box); on success `notify(common.changesSaved)` and the view reloads the response by its id. `useAuthorResponseForm::handleFormSubmission()` first asks `…saveChanges.title` / `…message` when `isPublic && dateConfirmed`. "Mark as Complete": dialog `…markAsComplete.title`, message prefixed with `…message.publiclyVisible` when `isPublic`, `PUT …/{responseId}/confirmation` `{markAs: 'confirmed'}`, then `…markAsComplete.success`; `responseRevert()`: dialog `…revertDecision.title` / `…message`, `{markAs: 'reverted'}` (note t). Status box `WorkflowSubmissionStatus.vue`: `lines` = the minimum line, the round's sentence and `authorResponseNote`, empty ones dropped, more than one as `<ul class="list-disc">`, one as `<p>`, on every stage; `authorResponseNote` for the selected round: on My Submissions (`workflowStore.dashboardPage`) none with `dateConfirmed`, `…submittedByYouOn` (`createdAt`) with a response, else `…requestedFromYou` when `isAuthorResponseRequested`; on the editorial dashboard `editor.submission.roundStatus.authorResponseSubmitted` for `canManageAuthorResponse()` while a response lacks `dateConfirmed`. Dashboard: `useDashboardConfigEditorialActivity::getAuthorResponseActivityForEditorialDashboard()`, appended by `dashboardPageStore.js` to every row's activity list: active stage a review stage, not `STATUS_DECLINED`, `canManageAuthorResponse()`, the current round's response without `dateConfirmed`. Table: `AuthorResponseRequestManagerStore::hasNoActiveAuthors` (participants loaded, none an author; disabled users are left out of participants) shows `…authorResponse.noActiveAuthors` as the table's empty text. The server (note t) sends no email and writes no log row for the confirmation route. Walked 2026-12-07 on OJS at those heads, scratch journals with English and French form languages, with open, publicly visible reviews, and with "Minimum Confirmed Reviews Required" 1, as an assigned Section Editor, an unassigned Journal Manager, an assigned Funding Coordinator and the Author (Actors rows 2, 5–8; Rules 1–3, 4b, 8–10a, 15, 16; Side effects bullets 4–6; scenarios 1–3, 6): every text quoted in those rules verbatim, dates as "2026-12-07" in the cell and the author's line and "2026-12-07 04:33 PM" in the date box; the request cell and the greyed button after the send; "No authors are assigned to this submission. A response cannot be requested." with the button greyed once the only author's account was disabled; the author's view with no editable box, no checkbox and no button but "Close" and the language button; "Modify Response" › "Cancel" leaving the view open, "Save Changes" closing the edit window with the notice, "Last modified by" in the view and as the cell's badge once it closed; "Mark as Complete" › "Cancel" changing nothing, then the notice, "Completed on:", the button disabled, "Response completed by"; the "…" holding "View, Delete" before, "View, Delete, Revert Decision" once complete and "View, Delete" after the revert, the cell back to "Response submitted on" with no reload; the public journal's two dialog texts and "Cancel" on the save question sending no request; the status lines with no reload and after one, the editors' line gone once complete and back after the revert, the author's line gone once complete and after a delete; two lines as a bulleted list, one as a plain paragraph; for the Funding Coordinator no "Request Response", "…" with "View" alone, a view with no buttons, name or date box, no status line and no dashboard line; the dashboard line for the Section Editor ("Assigned to me") and the Journal Manager ("All Active"), gone once complete and absent from a declined submission's row; no activity log row for a modification, a completion or a revert; no 5xx, page error or console error. The regression read of the same heads (2026-12-07, OJS, OMP and OPS scratch contexts) saw the box on every stage walked (OMP Submission, Internal Review, External Review, Copyediting; OPS Production; OJS Submission, Review, Copyediting; the OJS and OMP author view), two lines as `<ul><li>` and one as `<p>`, and the dashboards of OMP and OPS with no new line. By code, not driven: "View Response" on the submitter's row alone and the greying on a non-submitter's row (note k), the author's line on a past round (scenario 8), "Save Changes" greying with no box ticked, a picture pasted into "Modify Author Response" (note f-a14).
+**v** — pkp/ui-library#1023 with pkp/pkp-lib#13588 (English locale keys only; the server is unchanged) and pkp/ojs#5969, for pkp/pkp-lib#13523, #13524 and #13525; read and driven at the PR head `096437acc1` (ui-library) and `048e371e85` (pkp-lib), ojs `f8953e5aeb`, before its merge. Code: `canManageAuthorResponse()` (`useAuthorResponse.js`: `hasCurrentUserAtLeastOneAssignedRoleInStage()` with site admin, manager or sub-editor, the routes' roles) gates the "Request Response" top item, "Delete" and "Revert Decision" (note k), the view's buttons and info block (`AuthorResponseViewModal.vue`, `useAuthorResponseView.js`, `AuthorResponseInfo.vue`: the submitter's name, `…authorResponse.readConfirmation` or `…modify.description`, the box `…submittedOn` / `…completedOn` on `createdAt` / `dateConfirmed` with `formatShortDateTime`), the editors' status line and the dashboard line. "Modify Response": dialog `…modify.confirmTitle` / `…confirmMessage` (`submittedByUser.fullName`), then `AuthorResponseFormModal.vue` (title `…modifyAuthorResponse`, submit `common.saveChanges`, `canUserSubmitForm` still needing a ticked box); on success `notify(common.changesSaved)` and the view reloads the response by its id. `useAuthorResponseForm::handleFormSubmission()` first asks `…saveChanges.title` / `…message` when `isPublic && dateConfirmed`. "Mark as Complete": dialog `…markAsComplete.title`, message prefixed with `…message.publiclyVisible` when `isPublic`, `PUT …/{responseId}/confirmation` `{markAs: 'confirmed'}`, then `…markAsComplete.success`; `responseRevert()`: dialog `…revertDecision.title` / `…message`, `{markAs: 'reverted'}` (note t). Status box `WorkflowSubmissionStatus.vue`: `lines` = the minimum line, the round's sentence and `authorResponseNote`, empty ones dropped, more than one as `<ul class="list-disc">`, one as `<p>`, on every stage; `authorResponseNote` for the selected round: on My Submissions (`workflowStore.dashboardPage`) none with `dateConfirmed`, `…submittedByYouOn` (`createdAt`) with a response, else `…requestedFromYou` when `isAuthorResponseRequested`; on the editorial dashboard `editor.submission.roundStatus.authorResponseSubmitted` for `canManageAuthorResponse()` while a response lacks `dateConfirmed`. Dashboard: `useDashboardConfigEditorialActivity::getAuthorResponseActivityForEditorialDashboard()`, appended by `dashboardPageStore.js` to every row's activity list: active stage a review stage, not `STATUS_DECLINED`, `canManageAuthorResponse()`, the current round's response without `dateConfirmed`. Table: `AuthorResponseRequestManagerStore::hasNoActiveAuthors` (participants loaded, none an author; disabled users are left out of participants) shows `…authorResponse.noActiveAuthors` as the table's empty text. The server (note t) sends no email and writes no log row for the confirmation route. Walked 2026-12-07 on OJS at those heads, scratch journals with English and French form languages, with open, publicly visible reviews, and with "Minimum Confirmed Reviews Required" 1, as an assigned Section Editor, an unassigned Journal Manager, an assigned Funding Coordinator and the Author (Actors rows 2, 5–8; Rules 1–3, 4b, 8–10a, 15, 16; Side effects bullets 4–6; scenarios 1–3, 6): every text quoted in those rules verbatim, dates as "2026-12-07" in the cell and the author's line and "2026-12-07 04:33 PM" in the date box; the request cell and the greyed button after the send; "No authors are assigned to this submission. A response cannot be requested." with the button greyed once the only author's account was disabled; the author's view with no editable box, no checkbox and no button but "Close" and the language button; "Modify Response" › "Cancel" leaving the view open, "Save Changes" closing the edit window with the notice, "Last modified by" in the view and as the cell's badge once it closed; "Mark as Complete" › "Cancel" changing nothing, then the notice, "Completed on:", the button disabled, "Response completed by"; the "…" holding "View, Delete" before, "View, Delete, Revert Decision" once complete and "View, Delete" after the revert, the cell back to "Response submitted on" with no reload; the public journal's two dialog texts and "Cancel" on the save question sending no request; the status lines with no reload and after one, the editors' line gone once complete and back after the revert, the author's line gone once complete and after a delete; two lines as a bulleted list, one as a plain paragraph; for the Funding Coordinator no "Request Response", "…" with "View" alone, a view with no buttons, name or date box, no status line and no dashboard line; the dashboard line for the Section Editor ("Assigned to me") and the Journal Manager ("All Active"), gone once complete and absent from a declined submission's row; no activity log row for a modification, a completion or a revert; no 5xx, page error or console error. The regression read of the same heads (2026-12-07, OJS, OMP and OPS scratch contexts) saw the box on every stage walked (OMP Submission, Internal Review, External Review, Copyediting; OPS Production; OJS Submission, Review, Copyediting; the OJS and OMP author view), two lines as `<ul><li>` and one as `<p>`, and the dashboards of OMP and OPS with no new line. By code, not driven: "View Response" on the submitter's row alone and the greying on a non-submitter's row (note k), the author's line on a past round (scenario 8), "Save Changes" greying with no box ticked, a picture pasted into "Modify Author Response" (note f-a14). Test run 2026-12-10 (Rule 10c; scenario 9), OJS `main` `b499ee646f` with pkp-lib `dfed6d8628` and ui-library `964319d1`, two runs: after "Cancel" on the save question, the window's "Cancel" left "Modify Author Response" open under the dialog "Warning" ("The data on this form has changed. Do you wish to continue without saving?", "Yes", "No"); "Yes" closed it with no save request, and the view still read "Our public answer."; a reload with the form changed raised the browser's leave-page question instead. The question is `useFormChanged(form, [], {warnOnClose: !inDisplayMode})` in `useAuthorResponseForm.js` (`confirmClose()`: `common.warning` / `form.dataHasChanged`, `common.yes` / `common.no`, plus a `beforeunload` handler), added by pkp/ui-library#1023.
 
 <a id="fn-f-a4"></a>
 **f-a4** — Note f. pkp/ui-library#1045 (merged as `e5c1010d22`; the `ore` twin pkp/ui-library#1078, `1ebc4fc6ad`), taken by pkp/ojs#6032, pkp/omp#2551 and pkp/ops#1484 (2026-12-07), added `getReturnUrl()` to `RequestReviewRoundAuthorResponse.vue` (`ret`, else the page's `submissionUrl` prop) for "Cancel", the sent dialog's action and its `close`; before it, without `ret` all three went to `null`: "Cancel" and Escape to `reviewResponse/null` ("404 Not Found"), the action an `<a>` with no `href`. Walked 2026-12-07 on OJS `main` and OMP `main`, the address typed without `ret`: "Cancel" opens `dashboard/editorial?workflowSubmissionId={id}&currentViewId=assigned-to-me&workflowMenuKey=workflow_3_{round}`; "Submit Request" answers 200 with the sent dialog, whose "View Submission" links to `…/dashboard/editorial?workflowSubmissionId={id}` and opens the workflow; Escape on the dialog opens the same workflow.

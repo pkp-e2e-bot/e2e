@@ -24,7 +24,12 @@
  *   "Close"), the editor's read-only "Author Response to Reviews" ("Cancel",
  *   "Modify Response", "Mark as Complete" with their confirmations), and the
  *   editor's "Modify Author Response" form ("Save Changes", "Cancel")
- *   (pkp-lib#13523, #13524, #13525).
+ *   (pkp-lib#13523, #13524, #13525); the view's date box ("Submitted
+ *   on:" / "Completed on:"), the submitter's name above the note, and the
+ *   "Save changes to this author response?" question of a public,
+ *   completed response.
+ * - editorsResponseLine — the editors' "An author response was submitted
+ *   by {name}." line of the round status box and the dashboard row.
  * - RequestAuthorResponsePage — the full "Request Author Response" email
  *   page reached from "Request Response" or by its typed address: the "To"
  *   recipients, "Subject", the TinyMCE "Message", "Cancel"/"Submit Request"
@@ -65,6 +70,13 @@ const STATUS = {
 };
 
 exports.STATUS = STATUS;
+
+/**
+ * The editors' line of the round status box and of the editorial
+ * dashboard's "Editorial Activity" cell while a response is not complete
+ * (Rule 16; Side effects "The editorial dashboard's line").
+ */
+exports.editorsResponseLine = (name) => `An author response was submitted by ${name}.`;
 
 /**
  * The editorial "Author Response" table on the open review stage (Rules 1, 2,
@@ -427,6 +439,27 @@ exports.AuthorResponseWindow = class AuthorResponseWindow extends BasePage {
         await this.expectClosed();
     }
 
+    /**
+     * The question a changed "Modify Author Response" form asks on its
+     * "Cancel": dialog "Warning", "The data on this form has changed. Do
+     * you wish to continue without saving?", "Yes" / "No" (U30 finding
+     * T-ojs-1, 2026-12-10).
+     */
+    discardWarning() {
+        return this.page
+            .getByRole('dialog', {name: 'Warning'})
+            .filter({hasText: 'The data on this form has changed.'});
+    }
+
+    /** "Cancel" on a changed form, then "Yes" in "Warning": the form closes unsaved. */
+    async cancelDiscarding() {
+        await this.cancelButton().click();
+        const warning = this.discardWarning();
+        await expect(warning).toBeVisible({timeout: 30_000});
+        await warning.getByRole('button', {name: 'Yes', exact: true}).click();
+        await this.expectClosed();
+    }
+
     // -- the editor's read-only view --------------------------------------
 
     modifyButton() {
@@ -445,6 +478,52 @@ exports.AuthorResponseWindow = class AuthorResponseWindow extends BasePage {
     /** The confirmation "Mark as Complete" raises. */
     markCompleteDialog() {
         return this.page.getByRole('dialog', {name: 'Mark this author response as complete?'});
+    }
+
+    /**
+     * The view's date box by its heading, "Submitted on:" or "Completed
+     * on:" (a level-2 heading followed by the date and time, Rules 10, 15;
+     * absent from a Funding Coordinator's view).
+     */
+    dateBoxHeading(label) {
+        return this.modal().getByRole('heading', {name: label, exact: true});
+    }
+
+    /** Either date-box heading (for an absence read). */
+    anyDateBox() {
+        return this.modal().getByRole('heading', {name: /^(Submitted|Completed) on:$/});
+    }
+
+    /**
+     * The date box reads `label` ("Submitted on:" / "Completed on:") over a
+     * date of `days` and a time ("2026-12-10 12:04 PM", the short
+     * date-and-time format, note v).
+     */
+    async expectDateBox(label, days) {
+        await expect(this.dateBoxHeading(label)).toBeVisible({timeout: 30_000});
+        const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        await expect(this.modal()).toContainText(
+            new RegExp(`${escaped}\\s*${anyDay(days)} \\d{1,2}:\\d{2}\\s?(AM|PM)`, 'i'),
+            {timeout: 30_000}
+        );
+    }
+
+    /**
+     * Every element of the window whose whole text is `name`: in an
+     * editor's view the submitter's name above the note's sentence and the
+     * name under "Authors"; in a Funding Coordinator's view only the latter.
+     */
+    nameMentions(name) {
+        return this.modal().getByText(name, {exact: true});
+    }
+
+    /**
+     * The question "Save Changes" raises in the modify form on a public,
+     * completed response (Rules 10b, 15): "Save changes to this author
+     * response?" with "Save Changes" and "Cancel".
+     */
+    saveQuestion() {
+        return this.page.getByRole('dialog', {name: 'Save changes to this author response?'});
     }
 
     /**

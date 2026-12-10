@@ -3,11 +3,11 @@
  * @file playwright/tests/U30-author-response-to-reviews.spec.js
  *
  * Author response to reviews — OJS suite, one test per canonical scenario the
- * spec runs on OJS (common scenarios 1–6 and 8; scenario 7 is the {OMP OPS}
+ * spec runs on OJS (scenarios 1–6, 8 and 9; scenario 7 is the {OMP OPS}
  * absence scenario, in those trees).
  * Spec: docs/specs/U30-author-response-to-reviews.md
  *
- * Deliberately NOT covered (Findings register): A6, A7, A8, A14, OMP1.
+ * Deliberately NOT covered (Findings register): A6, A7, A8, A14, A15, A16, A17, OMP1.
  *
  * Seeding: scenario endpoints only. publicknowledge and the 18 seeded users
  * are read-only; scenarios 1–4, 6 and 8 use scratch submissions on the seeded
@@ -15,7 +15,8 @@
  * Revisions decision through the wizard (a seeded decision sends no email);
  * scenario 5 seeds a scratch journal through the `review:
  * {numReviewsPerSubmission: 1, defaultReviewMode: 'open'}` passthrough with
- * throwaway users whose addresses carry app + test; scenario 6 adds a
+ * throwaway users whose addresses carry app + test, scenario 9 one through
+ * `review: {defaultReviewPublicVisibility: true}`; scenario 6 adds a
  * scratch journal with its own throwaway Author, and sends its console
  * requests from the signed-in page (footnote s). There is no scenario-API
  * key for a submitted author response, so the response states are reached by
@@ -41,7 +42,9 @@ const {
     RequestAuthorResponsePage,
     STATUS,
     pageNotice,
+    editorsResponseLine,
 } = require('../pages/AuthorResponsePages.js');
+const {EditorialDashboardPage} = require('../../../../shared/playwright/pages/EditorialDashboardPage.js');
 const {LoginPage} = require('../../../../shared/playwright/pages/LoginPage.js');
 const {getPassword} = require('../../../../shared/playwright/data/users.js');
 
@@ -85,6 +88,11 @@ const AUTHOR_VIEW_NOTE =
     'A review response has been submitted and is displayed below. This response cannot be edited by authors. If you would like any changes, please contact the assigned editor.';
 const REQUESTED_FROM_YOU = 'The editor has requested your response to the reviewer feedback.';
 const READ_THEN_COMPLETE = 'Once you have read this response, press "Mark as Complete".';
+const ROUND_1_STATUS = 'Round 1 Status';
+/** The round's own sentence once its one review is in and confirmed: the status box's and dashboard cell's positive control. */
+const CONFIRMED_SENTENCE = 'All reviews are confirmed and a decision is needed.';
+const SUBMITTED_BY_YOU = 'Response to reviewer feedback has been submitted on';
+const MARKED_COMPLETE = 'The author response has been marked as complete.';
 
 /**
  * Seed a submission standing in external review on the given journal with
@@ -670,22 +678,39 @@ test.describe('author response to reviews', () => {
             onBehalfOf: ALEX,
         });
 
-        // The Journal Manager's row: the response dated, the submitter's
-        // row with its "View Response" button (pkp-lib#13525, #13523).
+        // The dashboard's line (Side effects): on the Journal Manager's
+        // "All Active" view (not assigned, so not "Assigned to me") the row's
+        // "Editorial Activity" cell holds the editors' line.
         const managerPage = await (await asUser('manager.maya')).newPage();
         const managerWorkflow = new WorkflowPage(managerPage, JOURNAL);
+        const managerReview = new ReviewWorkflowPage(managerPage, JOURNAL);
+        const managerDashboard = new EditorialDashboardPage(managerPage, JOURNAL);
         const table = new AuthorResponseTable(managerPage);
+        const dashboardRow = await managerDashboard.rowInView('active', tag, title);
+        await expect(managerDashboard.activityCell(dashboardRow)).toContainText(editorsResponseLine(ALEX), {timeout: 30_000});
+
+        // The editors' line in the status box (Rule 16): under the round's
+        // own sentence.
         await gotoReady(managerPage, () => managerWorkflow.gotoEditorial(submissionId));
         await table.expectVisible();
+        await expect(managerReview.statusLine(ROUND_1_STATUS, CONFIRMED_SENTENCE)).toHaveCount(1, {timeout: 30_000});
+        await expect(managerReview.statusLine(ROUND_1_STATUS, editorsResponseLine(ALEX))).toHaveCount(1, {timeout: 30_000});
+
+        // The Journal Manager's row: the response dated, the submitter's
+        // row with its "View Response" button (pkp-lib#13525, #13523).
         await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
         await expect(table.viewResponseButton(ALEX)).toBeVisible();
 
         // "View Response": the read-only window, the note, the submitter, the
-        // instruction line, the text, and its three buttons; no box to type in.
+        // instruction line, the date box "Submitted on:" with the submit's
+        // date and time, the text, and its three buttons; no box to type in.
         const editorView = await openEditorViewByButton(managerPage, table, ALEX);
         await expect(editorView.modal()).toContainText(EDITOR_VIEW_NOTE);
         await expect(editorView.modal()).toContainText(ALEX);
+        await expect(editorView.nameMentions(ALEX)).toHaveCount(2);
         await expect(editorView.modal()).toContainText(READ_THEN_COMPLETE);
+        await editorView.expectDateBox('Submitted on:', daysSince(startDay));
+        await expect(editorView.dateBoxHeading('Completed on:')).toHaveCount(0);
         await expect(editorView.modal()).toContainText('We added a control group.');
         await expect(editorView.cancelButton()).toBeVisible();
         await expect(editorView.modifyButton()).toBeEnabled();
@@ -740,6 +765,54 @@ test.describe('author response to reviews', () => {
         await completeView.cancel();
         await table.expectStatus(ALEX, STATUS.completedBy(MAYA));
 
+        // The completed view: the date box reads "Completed on:" with the
+        // completion's date and time, and "Mark as Complete" is greyed.
+        const completedView = await openEditorViewByButton(managerPage, table, ALEX);
+        await completedView.expectDateBox('Completed on:', daysSince(startDay));
+        await expect(completedView.dateBoxHeading('Submitted on:')).toHaveCount(0);
+        await expect(completedView.markCompleteButton()).toBeDisabled();
+        await completedView.cancel();
+
+        // The editors' lines gone: the status box keeps the round's own
+        // sentence (the positive control) without the response line, and
+        // the dashboard row's cell keeps its round sentence without it.
+        await expect(managerReview.statusLine(ROUND_1_STATUS, CONFIRMED_SENTENCE)).toHaveCount(1, {timeout: 30_000});
+        await expect(managerReview.statusLine(ROUND_1_STATUS, editorsResponseLine(ALEX))).toHaveCount(0, {timeout: 30_000});
+        const dashboardRowAfter = await managerDashboard.rowInView('active', tag, title);
+        await expect(managerDashboard.activityCell(dashboardRowAfter)).toContainText(CONFIRMED_SENTENCE, {timeout: 30_000});
+        await expect(managerDashboard.activityCell(dashboardRowAfter)).not.toContainText(editorsResponseLine(ALEX));
+
+        // The response's id, for the reads below: the round's
+        // `authorResponse.id` in the submission's data, read from the
+        // Journal Manager's page.
+        await gotoReady(managerPage, () => managerWorkflow.gotoEditorial(submissionId));
+        await table.expectVisible();
+        const submissionData = await consoleRequest(managerPage, 'GET', `submissions/${submissionId}`);
+        expect(submissionData.status).toBe(200);
+        const responseId = submissionData.json.reviewRounds.find((round) => round.id === reviewRoundId).authorResponse.id;
+        const responsePath = `reviews/${submissionId}/${reviewRoundId}/authorResponse/${responseId}`;
+
+        // The Author's line gone (Rules 15a, 16): the status box keeps the
+        // round's sentence without "Response to reviewer feedback has been
+        // submitted on {date}."; the read by id as the Author carries the
+        // completion date, later than the submit date, and no key at all
+        // for the revert date, the editor who completed it or the editor
+        // who saved it.
+        const authorReview = new ReviewWorkflowPage(authorPage, JOURNAL);
+        await gotoReady(authorPage, () => authorWorkflow.gotoAuthor(submissionId));
+        await authorCard.expectStatus(STATUS.submittedBy(ALEX));
+        await expect(authorReview.statusLine(ROUND_1_STATUS, CONFIRMED_SENTENCE)).toHaveCount(1, {timeout: 30_000});
+        await expect(authorReview.statusLine(ROUND_1_STATUS, SUBMITTED_BY_YOU)).toHaveCount(0);
+        const completedRead = await consoleRequest(authorPage, 'GET', responsePath);
+        expect(completedRead.status).toBe(200);
+        expect(completedRead.json.id).toBe(responseId);
+        expect(typeof completedRead.json.dateConfirmed, 'the completion date').toBe('string');
+        expect(typeof completedRead.json.createdAt, 'the submit date').toBe('string');
+        expect(completedRead.json.dateConfirmed > completedRead.json.createdAt, `${completedRead.json.dateConfirmed} after ${completedRead.json.createdAt}`).toBe(true);
+        expect(completedRead.json).not.toHaveProperty('dateReverted');
+        expect(completedRead.json).not.toHaveProperty('confirmationChangedByUser');
+        expect(completedRead.json).not.toHaveProperty('lastModifiedByUser');
+
         // "…" › "Revert Decision" and its confirmation take the row back to
         // "Response submitted on {date}", and "…" no longer offers it ("View"
         // is the control that the menu is open).
@@ -750,13 +823,14 @@ test.describe('author response to reviews', () => {
         await expect(table.menuItem('Revert Decision')).toHaveCount(0);
         await table.closeRowMenu();
 
-        // The response's id, for the reads below: the round's
-        // `authorResponse.id` in the submission's data, read from the
-        // Journal Manager's page.
-        const submissionData = await consoleRequest(managerPage, 'GET', `submissions/${submissionId}`);
-        expect(submissionData.status).toBe(200);
-        const responseId = submissionData.json.reviewRounds.find((round) => round.id === reviewRoundId).authorResponse.id;
-        const responsePath = `reviews/${submissionId}/${reviewRoundId}/authorResponse/${responseId}`;
+        // After "Revert Decision": the date box reads "Submitted on:" again
+        // with "Mark as Complete" enabled, and the editors' line is back in
+        // the status box.
+        const revertedView = await openEditorViewByButton(managerPage, table, ALEX);
+        await revertedView.expectDateBox('Submitted on:', daysSince(startDay));
+        await expect(revertedView.markCompleteButton()).toBeEnabled();
+        await revertedView.cancel();
+        await expect(managerReview.statusLine(ROUND_1_STATUS, editorsResponseLine(ALEX))).toHaveCount(1, {timeout: 30_000});
 
         // The author reads the modified version; the card still names them.
         await gotoReady(authorPage, () => authorWorkflow.gotoAuthor(submissionId));
@@ -1045,7 +1119,10 @@ test.describe('author response to reviews', () => {
         const second = await seedReviewedRound(ojsApi, `${tag}b`, {
             title: `Second ${tag}`,
             reviewers: [{username: 'reviewer.paul', status: 'completed', confirmed: true}],
-            participants: [{username: 'author.bea', role: 'author'}],
+            participants: [
+                {username: 'author.bea', role: 'author'},
+                {username: 'assistant.rita', role: 'funding'},
+            ],
         });
         const otherJournal = `${tag}c`;
         const otherAuthor = `${otherJournal}au`;
@@ -1172,9 +1249,18 @@ test.describe('author response to reviews', () => {
                 {subject: REQUEST_SUBJECT, body: 'Please respond to the reviews.', locale: 'en'},
             ],
         ];
+        // A second editor's table (the guard of the retired A1): the Journal
+        // Manager, who did not send it, reads the request on both rows and
+        // "Request Response" greyed.
         const managerOnThisRound = new WorkflowPage(managerPage, JOURNAL);
-        await managerOnThisRound.gotoEditorial(submissionId);
-        await new AuthorResponseTable(managerPage).expectVisible();
+        await gotoReady(managerPage, () => managerOnThisRound.gotoEditorial(submissionId));
+        await managerTable.expectVisible();
+        await expect(managerTable.rows()).toHaveCount(2, {timeout: 30_000});
+        for (const name of [ALEX, BEA]) {
+            await managerTable.expectStatus(name, STATUS.requested);
+            await managerTable.expectStatus(name, STATUS.requestSentOn(daysSince(startDay)));
+        }
+        await expect(managerTable.requestResponseButton()).toBeDisabled();
         for (const [who, onRoundPage] of [
             ['Section Editor', anaPage],
             ['Journal Manager', managerPage],
@@ -1240,6 +1326,41 @@ test.describe('author response to reviews', () => {
         await alexRequest.goto(submissionId, reviewRoundId);
         await expect(alexPage.locator('body')).toContainText(DENIED);
         expect(alexPage.url()).toContain('authorizationDenied');
+
+        // The Funding Coordinator and a submitted response (Actors rows;
+        // Rule 10; the guard of the retired A3): on the second submission's
+        // round "…" holds "View" alone, and the view shows the note, the
+        // text and the Author under "Authors" (the one mention of the name:
+        // none above them), no date box and no button but "Close".
+        await gotoReady(ritaPage, () => ritaWorkflow.gotoEditorial(second.submissionId));
+        await ritaTable.expectVisible();
+        await ritaTable.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
+        await ritaTable.openRowMenu(ALEX);
+        await expect(ritaTable.menuItem('View')).toBeVisible();
+        await expect(ritaPage.getByRole('menuitem')).toHaveCount(1);
+        await ritaTable.closeRowMenu();
+        const ritaView = await openEditorView(ritaPage, ritaTable, ALEX);
+        await expect(ritaView.modal()).toContainText(EDITOR_VIEW_NOTE);
+        await expect(ritaView.modal().getByRole('heading', {name: 'Author Response', exact: true})).toBeVisible();
+        await expect(ritaView.modal()).toContainText('Our answer to the reviews.');
+        await expect(ritaView.modal().getByRole('heading', {name: 'Authors', exact: true})).toBeVisible();
+        await expect(ritaView.nameMentions(ALEX)).toHaveCount(1);
+        await expect(ritaView.anyDateBox()).toHaveCount(0);
+        await expect(ritaView.modal()).not.toContainText(READ_THEN_COMPLETE);
+        await expect(ritaView.closeButton()).toBeVisible();
+        await expect(ritaView.modifyButton()).toHaveCount(0);
+        await expect(ritaView.markCompleteButton()).toHaveCount(0);
+        await expect(ritaView.cancelButton()).toHaveCount(0);
+        await ritaView.close();
+        // No editors' line for her: the status box keeps the round's own
+        // sentence without it, and her "Assigned to me" row's cell too.
+        const ritaReview = new ReviewWorkflowPage(ritaPage, JOURNAL);
+        await expect(ritaReview.statusLine(ROUND_1_STATUS, CONFIRMED_SENTENCE)).toHaveCount(1, {timeout: 30_000});
+        await expect(ritaReview.statusLine(ROUND_1_STATUS, editorsResponseLine(ALEX))).toHaveCount(0);
+        const ritaDashboard = new EditorialDashboardPage(ritaPage, JOURNAL);
+        const ritaRow = await ritaDashboard.rowInView('assigned-to-me', tag, second.title);
+        await expect(ritaDashboard.activityCell(ritaRow)).toContainText(CONFIRMED_SENTENCE, {timeout: 30_000});
+        await expect(ritaDashboard.activityCell(ritaRow)).not.toContainText(editorsResponseLine(ALEX));
 
         // The Journal Manager by a wrong round: "Invalid review round.".
         const managerRequest = new RequestAuthorResponsePage(managerPage, JOURNAL);
@@ -1382,5 +1503,149 @@ test.describe('author response to reviews', () => {
         await authorWorkflow.selectRound(2);
         await expect(authorWorkflow.statusBox('Round 2 Status')).toBeVisible({timeout: 30_000});
         await card.expectAbsent();
+    });
+
+    test('S9: a public response marked as complete, modified and reverted', async ({asUser, ojsApi}, testInfo) => {
+        test.slow();
+        const tag = makeTag('s9', testInfo);
+        const startDay = installDay();
+        // A scratch journal whose reviews' comments are publicly visible
+        // (footnote s): the builder gives each request the context's
+        // visibility, so the one review is public and so is the response.
+        const journal = tag;
+        const manager = `${journal}mgr`;
+        const author = `${journal}au`;
+        const AUTHOR_NAME = 'Pia Public';
+        await ojsApi.createContext({
+            tag: journal,
+            review: {defaultReviewPublicVisibility: true},
+            users: [
+                {username: manager, roles: ['manager'], givenName: 'Max', familyName: 'Scratch'},
+                {username: `${journal}rv`, roles: ['externalReviewer']},
+                {username: author, roles: ['author'], givenName: 'Pia', familyName: 'Public'},
+            ],
+        });
+        const {submissionId, reviewRoundId} = await seedReviewedRound(ojsApi, journal, {
+            context: journal,
+            submitter: author,
+            title: `Public ${tag}`,
+            reviewers: [{username: `${journal}rv`, status: 'completed', confirmed: true}],
+        });
+
+        // The request through "Request Response" › "Submit Request", and the
+        // Author's response "Our public answer." through the window.
+        const managerPage = await (await asUser(manager)).newPage();
+        const managerWorkflow = new WorkflowPage(managerPage, journal);
+        const table = new AuthorResponseTable(managerPage);
+        await gotoReady(managerPage, () => managerWorkflow.gotoEditorial(submissionId));
+        await table.expectVisible();
+        await sendRequestViaUi(managerPage, table, new RequestAuthorResponsePage(managerPage, journal));
+        const authorPage = await (await asUser(author)).newPage();
+        const authorWorkflow = new WorkflowPage(authorPage, journal);
+        const card = new AuthorResponseCard(authorPage);
+        await gotoReady(authorPage, () => authorWorkflow.gotoAuthor(submissionId));
+        await card.expectVisible();
+        await authorSubmitResponse(authorPage, card, {text: 'Our public answer.', onBehalfOf: AUTHOR_NAME});
+        await card.expectStatus(STATUS.submittedBy(AUTHOR_NAME));
+
+        // "Mark as Complete" on a public response: the dialog's message opens
+        // with the public sentence; the press shows the notice, the date box
+        // reads "Completed on:" and "Mark as Complete" greys.
+        await gotoReady(managerPage, () => managerWorkflow.gotoEditorial(submissionId));
+        await table.expectStatus(AUTHOR_NAME, STATUS.submittedOn(daysSince(startDay)));
+        const view = await openEditorViewByButton(managerPage, table, AUTHOR_NAME);
+        await view.markCompleteButton().click();
+        const completeDialog = view.markCompleteDialog();
+        await expect(completeDialog).toBeVisible({timeout: 30_000});
+        await expect(completeDialog.getByRole('paragraph').first()).toHaveText(
+            /^\s*This response will be made publicly visible alongside the reviews\./
+        );
+        await expect(completeDialog.getByRole('button', {name: 'Mark as Complete', exact: true})).toBeVisible();
+        await expect(completeDialog.getByRole('button', {name: 'Cancel', exact: true})).toBeVisible();
+        const completed = managerPage.waitForResponse(
+            (r) => /\/authorResponse\/\d+\/confirmation$/.test(new URL(r.url()).pathname) && r.request().method() !== 'GET',
+            {timeout: 30_000}
+        );
+        await completeDialog.getByRole('button', {name: 'Mark as Complete', exact: true}).click();
+        expect((await completed).status()).toBe(200);
+        await expect(pageNotice(managerPage, MARKED_COMPLETE)).toBeVisible({timeout: 10_000});
+        await view.expectDateBox('Completed on:', daysSince(startDay));
+        await expect(view.markCompleteButton()).toBeDisabled({timeout: 30_000});
+
+        // "Save Changes" on the completed public response asks first.
+        const form = await view.openModify();
+        await form.fillBody('Our public answer, revised.');
+        const saves = [];
+        const onSave = (request) => {
+            if (/\/authorResponse\/\d+$/.test(new URL(request.url()).pathname) && request.method() !== 'GET') {
+                saves.push(request.method());
+            }
+        };
+        managerPage.on('request', onSave);
+        await form.submitButton().click();
+        const question = form.saveQuestion();
+        await expect(question).toBeVisible({timeout: 30_000});
+        await expect(question).toContainText(
+            'This author response is publicly visible. Saving your changes will update it immediately on the public article page. All modifications will be recorded in the activity log.'
+        );
+        await expect(question.getByRole('button', {name: 'Save Changes', exact: true})).toBeVisible();
+        await expect(question.getByRole('button', {name: 'Cancel', exact: true})).toBeVisible();
+
+        // "Cancel" on the question: it closes, the window stays open with the
+        // revised text in its box, and nothing is saved: no save request
+        // left the page, and the view behind it still shows the old text
+        // once the window is closed with its "Cancel".
+        await question.getByRole('button', {name: 'Cancel', exact: true}).click();
+        await expect(question).toHaveCount(0, {timeout: 30_000});
+        await expect(form.modal()).toBeVisible();
+        await expect(form.body()).toContainText('Our public answer, revised.');
+        // The window's "Cancel" on its changed text asks "Warning" first
+        // (finding T-ojs-1, .reports/U30/test-ojs-findings.md); "Yes" closes it.
+        await form.cancelDiscarding();
+        managerPage.off('request', onSave);
+        expect(saves, 'save requests after "Cancel" on the question').toEqual([]);
+        await expect(view.modal()).toContainText('Our public answer.', {timeout: 30_000});
+        await expect(view.modal()).not.toContainText('Our public answer, revised.');
+        await view.cancel();
+
+        // "Revert Decision", then "Mark as Complete" again: the read by id
+        // as the Journal Manager carries the revert date as its latest date
+        // (the completion date emptied), then the new completion date and an
+        // empty revert date.
+        const submissionData = await consoleRequest(managerPage, 'GET', `submissions/${submissionId}`);
+        expect(submissionData.status).toBe(200);
+        const responseId = submissionData.json.reviewRounds.find((round) => round.id === reviewRoundId).authorResponse.id;
+        const responsePath = `reviews/${submissionId}/${reviewRoundId}/authorResponse/${responseId}`;
+        expect(await table.revertDecision(AUTHOR_NAME)).toBe(200);
+        await table.expectStatus(AUTHOR_NAME, STATUS.submittedOn(daysSince(startDay)));
+        const reverted = await consoleRequest(managerPage, 'GET', responsePath);
+        expect(reverted.status).toBe(200);
+        expect(typeof reverted.json.dateReverted, 'the revert date').toBe('string');
+        expect(reverted.json).toHaveProperty('dateConfirmed', null);
+        expect(reverted.json.dateReverted >= reverted.json.createdAt, `${reverted.json.dateReverted} is the latest date`).toBe(true);
+        const againView = await openEditorViewByButton(managerPage, table, AUTHOR_NAME);
+        expect(await againView.markAsComplete()).toBe(200);
+        await expect(againView.markCompleteButton()).toBeDisabled({timeout: 30_000});
+        const recompleted = await consoleRequest(managerPage, 'GET', responsePath);
+        expect(recompleted.status).toBe(200);
+        expect(typeof recompleted.json.dateConfirmed, 'the new completion date').toBe('string');
+        expect(recompleted.json.dateConfirmed >= reverted.json.dateReverted, `${recompleted.json.dateConfirmed} on or after the revert`).toBe(true);
+        expect(recompleted.json).toHaveProperty('dateReverted', null);
+        await againView.cancel();
+        await table.expectStatus(AUTHOR_NAME, /Response completed by/i);
+
+        // Control: reverted again, the response is no longer complete, and
+        // "Save Changes" saves at once: no question, the window closes and
+        // "Your changes have been saved." shows.
+        expect(await table.revertDecision(AUTHOR_NAME)).toBe(200);
+        await table.expectStatus(AUTHOR_NAME, STATUS.submittedOn(daysSince(startDay)));
+        const controlView = await openEditorViewByButton(managerPage, table, AUTHOR_NAME);
+        const controlForm = await controlView.openModify();
+        await controlForm.fillBody('Our public answer, revised.');
+        expect(await controlForm.saveChanges()).toBe(200);
+        await expect(controlForm.saveQuestion()).toHaveCount(0);
+        await expect(pageNotice(managerPage, 'Your changes have been saved.')).toBeVisible({timeout: 10_000});
+        await expect(controlView.modal()).toContainText('Our public answer, revised.', {timeout: 30_000});
+        await controlView.cancel();
     });
 });
