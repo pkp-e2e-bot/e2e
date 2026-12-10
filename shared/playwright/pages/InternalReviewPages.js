@@ -271,9 +271,13 @@ exports.InternalReviewStage = class InternalReviewStage extends BasePage {
         return this.frame.statusBox(`Round ${round} Status`);
     }
 
-    /** The box's lines under its heading, in order (each a `p`). */
+    /**
+     * The box's lines under its heading, in order: one line is a `p`, two
+     * or more a bulleted list, one `li` each (`WorkflowSubmissionStatus.vue`,
+     * pkp-lib#13525), so both shapes are read.
+     */
     statusLines(heading) {
-        return this.frame.statusBox(heading).locator('p');
+        return this.frame.statusBox(heading).locator('li, p');
     }
 
     /** The current round's box reads exactly these lines (the minimum line first when there is one). */

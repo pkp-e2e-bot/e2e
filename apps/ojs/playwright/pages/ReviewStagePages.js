@@ -151,13 +151,15 @@ exports.WorkflowPage = class WorkflowPage extends BasePage {
     }
 
     /**
-     * The status box's lines, one `p` each, in screen order: on a journal
-     * with a "Minimum Confirmed Reviews Required" the minimum line comes
-     * first and the round sentence (when one shows) second. Assert the
-     * whole array to read a box "alone" or "first line".
+     * The status box's lines in screen order: on a journal with a "Minimum
+     * Confirmed Reviews Required" the minimum line comes first and the
+     * round sentence (when one shows) second. One line is a `p`, two or
+     * more a bulleted list, one `li` each (`WorkflowSubmissionStatus.vue`,
+     * pkp-lib#13525), so both shapes are read. Assert the whole array to
+     * read a box "alone" or "first line".
      */
     statusLines(heading) {
-        return this.statusBox(heading).locator('p');
+        return this.statusBox(heading).locator('li, p');
     }
 
     /**

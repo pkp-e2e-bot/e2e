@@ -7,8 +7,7 @@
  * absence scenario, in those trees).
  * Spec: docs/specs/U30-author-response-to-reviews.md
  *
- * Deliberately NOT covered (Findings register): A1, A2, A3, A6, A7, A8, A14,
- * OMP1.
+ * Deliberately NOT covered (Findings register): A6, A7, A8, A14, OMP1.
  *
  * Seeding: scenario endpoints only. publicknowledge and the 18 seeded users
  * are read-only; scenarios 1–4, 6 and 8 use scratch submissions on the seeded
@@ -41,6 +40,7 @@ const {
     AuthorResponseWindow,
     RequestAuthorResponsePage,
     STATUS,
+    pageNotice,
 } = require('../pages/AuthorResponsePages.js');
 const {LoginPage} = require('../../../../shared/playwright/pages/LoginPage.js');
 const {getPassword} = require('../../../../shared/playwright/data/users.js');
@@ -69,6 +69,22 @@ function makeTag(scenario, testInfo) {
 function installDay() {
     return new Date().toISOString().slice(0, 10);
 }
+
+/**
+ * The install days from `since` to now (one, or two across a midnight):
+ * the dates the screens print for something done in between.
+ */
+function daysSince(since) {
+    return [...new Set([since, installDay()])];
+}
+
+/** The editor's view describes the response this way (pkp-lib#13523). */
+const EDITOR_VIEW_NOTE =
+    'The following response was submitted by the author. Editors may review the response and make edits if necessary.';
+const AUTHOR_VIEW_NOTE =
+    'A review response has been submitted and is displayed below. This response cannot be edited by authors. If you would like any changes, please contact the assigned editor.';
+const REQUESTED_FROM_YOU = 'The editor has requested your response to the reviewer feedback.';
+const READ_THEN_COMPLETE = 'Once you have read this response, press "Mark as Complete".';
 
 /**
  * Seed a submission standing in external review on the given journal with
@@ -248,6 +264,18 @@ async function openEditorView(page, table, name, {reposition = null} = {}) {
             await table.expectVisible();
             await table.openRowMenu(name);
             await table.menuItem('View').click({timeout: 8_000});
+        },
+        {editor: true, reposition}
+    );
+}
+
+/** Open the editor "View" window by a row's "View Response" button (recovers via reload + re-open). */
+async function openEditorViewByButton(page, table, name, {reposition = null} = {}) {
+    return openResponseWindow(
+        page,
+        async () => {
+            await table.expectVisible();
+            await table.viewResponseButton(name).click({timeout: 8_000});
         },
         {editor: true, reposition}
     );
@@ -452,6 +480,12 @@ test.describe('author response to reviews', () => {
         const dayBeforeSend = installDay();
         await sendRequestViaUi(page, table, requestPage);
 
+        // The row now reads "Response Requested" over the request's date,
+        // and "Request Response" is greyed (pkp-lib#13525).
+        await table.expectStatus(ALEX, STATUS.requested);
+        await table.expectStatus(ALEX, STATUS.requestSentOn(daysSince(dayBeforeSend)));
+        await expect(table.requestResponseButton()).toBeDisabled();
+
         // The request's date (Side effects "The round is marked as asked"):
         // the submission's data, read from the Editor's page, marks the round
         // as asked, dated the day of the send (the day only, bracketed around
@@ -503,6 +537,7 @@ test.describe('author response to reviews', () => {
     test('S2: the author responds from the email', {tag: '@smoke'}, async ({browser, baseURL, asUser, ojsApi, pkpMail}, testInfo) => {
         test.slow();
         const tag = makeTag('s2', testInfo);
+        const startDay = installDay();
         const {submissionId, title} = await seedReviewedRound(ojsApi, tag, {
             reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
         });
@@ -534,13 +569,17 @@ test.describe('author response to reviews', () => {
             await window.expectOpen();
             await expect(window.intro()).toContainText('All reviews for your submission have been completed.');
 
-            // Cancel closes it; a reload does not reopen it; the card offers it.
+            // Cancel closes it; a reload does not reopen it; the card offers it,
+            // and the round's status box tells the author they were asked
+            // (pkp-lib#13525).
             const card = new AuthorResponseCard(page);
+            const authorWorkflow = new WorkflowPage(page, JOURNAL);
             await window.cancel();
             await gotoReady(page, () => page.reload());
             await window.expectClosed();
             await card.expectVisible();
             await card.expectStatus(/Respond to Reviews/i);
+            await authorWorkflow.expectStatus(REQUESTED_FROM_YOU, 'Round 1 Status');
 
             // Submit a response: greyed until both a body and an author box.
             const submitWindow = await openCardWindow(page, card, 'submit');
@@ -554,15 +593,26 @@ test.describe('author response to reviews', () => {
             await card.expectStatus(STATUS.submittedBy(ALEX));
             await expect(card.viewButton()).toBeVisible();
 
-            // Re-read: the author view is read-only; edits never enable submit.
-            const viewWindow = await openCardWindow(page, card, 'view');
-            await expect(viewWindow.intro()).toContainText(
-                'This response cannot be edited by authors.'
+            // The status box's line now dates the response, in place of the
+            // request's line (pkp-lib#13525).
+            const roundStatus = authorWorkflow.statusBox('Round 1 Status');
+            await expect(roundStatus).toContainText(
+                new RegExp(`Response to reviewer feedback has been submitted on (${daysSince(startDay).join('|')})\\.`),
+                {timeout: 30_000}
             );
-            await viewWindow.typeBody(' More.');
-            await viewWindow.authorCheckbox(ALEX).uncheck();
-            await expect(viewWindow.submitButton()).toBeDisabled();
-            await viewWindow.cancel();
+            await expect(roundStatus).not.toContainText(REQUESTED_FROM_YOU);
+
+            // Re-read: the author's view is read-only (pkp-lib#13523): the
+            // note, the text and the ticked author shown as text, and no
+            // box, tick or "Submit Response" to change them.
+            const viewWindow = await openCardWindow(page, card, 'view');
+            await expect(viewWindow.modal()).toContainText(AUTHOR_VIEW_NOTE);
+            await expect(viewWindow.modal()).toContainText('We added a control group.');
+            await expect(viewWindow.modal()).toContainText(ALEX);
+            await expect(viewWindow.editors()).toHaveCount(0);
+            await expect(viewWindow.checkboxes()).toHaveCount(0);
+            await expect(viewWindow.submitButton()).toHaveCount(0);
+            await viewWindow.close();
         } finally {
             await context.close();
         }
@@ -570,7 +620,8 @@ test.describe('author response to reviews', () => {
         // The editor sees the response and gains the row menu; and is not told.
         await editorWorkflow.gotoEditorial(submissionId);
         await table.expectVisible();
-        await table.expectStatus(ALEX, STATUS.submittedBy(ALEX));
+        await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
+        await expect(table.viewResponseButton(ALEX)).toBeVisible();
         await expect(table.moreActions(ALEX)).toBeVisible();
 
         // Control: the response landed (the row flipped above), but told the
@@ -595,6 +646,7 @@ test.describe('author response to reviews', () => {
     test('S3: the editor edits, deletes, and the author answers again', async ({asUser, ojsApi, pkpMail}, testInfo) => {
         test.slow();
         const tag = makeTag('s3', testInfo);
+        const startDay = installDay();
         const {submissionId, reviewRoundId, title} = await seedReviewedRound(ojsApi, tag, {
             reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
         });
@@ -618,52 +670,105 @@ test.describe('author response to reviews', () => {
             onBehalfOf: ALEX,
         });
 
-        // The Journal Manager edits the response.
+        // The Journal Manager's row: the response dated, the submitter's
+        // row with its "View Response" button (pkp-lib#13525, #13523).
         const managerPage = await (await asUser('manager.maya')).newPage();
         const managerWorkflow = new WorkflowPage(managerPage, JOURNAL);
         const table = new AuthorResponseTable(managerPage);
         await gotoReady(managerPage, () => managerWorkflow.gotoEditorial(submissionId));
         await table.expectVisible();
-        await table.expectStatus(ALEX, STATUS.submittedBy(ALEX));
-        const editorView = await openEditorView(managerPage, table, ALEX);
-        await expect(editorView.intro()).toContainText(
-            `The following response was submitted by the author, ${ALEX}.`
-        );
-        await editorView.authorCheckbox(ALEX).uncheck();
-        await expect(editorView.submitButton()).toBeDisabled();
-        await editorView.authorCheckbox(ALEX).check();
-        await editorView.fillBody('We added a control group and a power analysis.');
-        await expect(editorView.submitButton()).toBeEnabled();
-        await editorView.submitButton().click();
-        await editorView.expectClosed();
+        await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
+        await expect(table.viewResponseButton(ALEX)).toBeVisible();
 
-        // Who last saved it (Rules 10, 15a): the response read by its id from
-        // the Journal Manager's page names her as the editor who last saved
-        // it. The id is the round's `authorResponse.id` in the submission's
-        // data; the read is polled until the "Save" has landed.
+        // "View Response": the read-only window, the note, the submitter, the
+        // instruction line, the text, and its three buttons; no box to type in.
+        const editorView = await openEditorViewByButton(managerPage, table, ALEX);
+        await expect(editorView.modal()).toContainText(EDITOR_VIEW_NOTE);
+        await expect(editorView.modal()).toContainText(ALEX);
+        await expect(editorView.modal()).toContainText(READ_THEN_COMPLETE);
+        await expect(editorView.modal()).toContainText('We added a control group.');
+        await expect(editorView.cancelButton()).toBeVisible();
+        await expect(editorView.modifyButton()).toBeEnabled();
+        await expect(editorView.markCompleteButton()).toBeEnabled();
+        await expect(editorView.editors()).toHaveCount(0);
+
+        // "Modify Response" asks first, then opens "Modify Author Response"
+        // with the text and the ticked box; unticking it greys "Save
+        // Changes"; the save closes the form with "Your changes have been
+        // saved." and the view reads "Last modified by" the Journal Manager;
+        // after "Cancel" the row carries the same badge.
+        await editorView.openModify({confirm: false});
+        await expect(editorView.modifyDialog()).toContainText(
+            `You are about to modify the response submitted by author - ${ALEX}. All modifications will be recorded in the activity log.`
+        );
+        await expect(editorView.modifyDialog().getByRole('button', {name: 'Cancel', exact: true})).toBeVisible();
+        await editorView.modifyDialog().getByRole('button', {name: 'Modify Author Response', exact: true}).click();
+        const modifyForm = new AuthorResponseWindow(managerPage, {modify: true});
+        await modifyForm.expectOpen();
+        await modifyForm.bodyReady();
+        await expect(modifyForm.body()).toContainText('We added a control group.');
+        await expect(modifyForm.authorCheckbox(ALEX)).toBeChecked();
+        await expect(modifyForm.cancelButton()).toBeVisible();
+        await modifyForm.authorCheckbox(ALEX).uncheck();
+        await expect(modifyForm.submitButton()).toBeDisabled();
+        await modifyForm.authorCheckbox(ALEX).check();
+        await modifyForm.fillBody('We added a control group and a power analysis.');
+        await expect(modifyForm.submitButton()).toBeEnabled();
+        expect(await modifyForm.saveChanges()).toBe(200);
+        await expect(pageNotice(managerPage, 'Your changes have been saved.')).toBeVisible({timeout: 10_000});
+        await expect(editorView.modal()).toContainText('We added a control group and a power analysis.', {timeout: 30_000});
+        await expect(editorView.modal()).toContainText(`Last modified by ${MAYA}`);
+        await editorView.cancel();
+        await table.expectStatus(ALEX, `Last modified by ${MAYA}`);
+
+        // "Mark as Complete" (pkp-lib#13524): "View Response", the
+        // confirmation, then the row reads "Response completed by" the
+        // Journal Manager.
+        const completeView = await openEditorViewByButton(managerPage, table, ALEX);
+        await completeView.markCompleteButton().click();
+        await expect(completeView.markCompleteDialog()).toContainText(
+            'You can still modify this response after marking it as complete.'
+        );
+        await expect(completeView.markCompleteDialog().getByRole('button', {name: 'Cancel', exact: true})).toBeVisible();
+        const completed = managerPage.waitForResponse(
+            (r) => /\/authorResponse\/\d+\/confirmation$/.test(new URL(r.url()).pathname) && r.request().method() !== 'GET',
+            {timeout: 30_000}
+        );
+        await completeView.markCompleteDialog().getByRole('button', {name: 'Mark as Complete', exact: true}).click();
+        expect((await completed).status()).toBe(200);
+        await expect(completeView.markCompleteButton()).toBeDisabled({timeout: 30_000});
+        await completeView.cancel();
+        await table.expectStatus(ALEX, STATUS.completedBy(MAYA));
+
+        // "…" › "Revert Decision" and its confirmation take the row back to
+        // "Response submitted on {date}", and "…" no longer offers it ("View"
+        // is the control that the menu is open).
+        expect(await table.revertDecision(ALEX)).toBe(200);
+        await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
+        await table.openRowMenu(ALEX);
+        await expect(table.menuItem('View')).toBeVisible();
+        await expect(table.menuItem('Revert Decision')).toHaveCount(0);
+        await table.closeRowMenu();
+
+        // The response's id, for the reads below: the round's
+        // `authorResponse.id` in the submission's data, read from the
+        // Journal Manager's page.
         const submissionData = await consoleRequest(managerPage, 'GET', `submissions/${submissionId}`);
         expect(submissionData.status).toBe(200);
         const responseId = submissionData.json.reviewRounds.find((round) => round.id === reviewRoundId).authorResponse.id;
         const responsePath = `reviews/${submissionId}/${reviewRoundId}/authorResponse/${responseId}`;
-        const managerId = await managerPage.evaluate(() => window.pkp.currentUser.id);
-        await expect
-            .poll(async () => {
-                const read = await consoleRequest(managerPage, 'GET', responsePath);
-                return {status: read.status, lastModifiedByUser: read.json ? read.json.lastModifiedByUser : undefined};
-            }, {timeout: 15_000})
-            .toEqual({status: 200, lastModifiedByUser: {userId: managerId, fullName: MAYA}});
 
-        // The author reads the edited version; the card still names them.
+        // The author reads the modified version; the card still names them.
         await gotoReady(authorPage, () => authorWorkflow.gotoAuthor(submissionId));
         const authorView = await openCardWindow(authorPage, authorCard, 'view');
-        await expect(authorView.body()).toContainText('We added a control group and a power analysis.');
-        await authorView.cancel();
+        await expect(authorView.modal()).toContainText('We added a control group and a power analysis.');
+        await authorView.close();
         await authorCard.expectStatus(STATUS.submittedBy(ALEX));
 
-        // The same read as the Author (Rule 15a): the response with its edited
-        // text and the confirmation date (null, never confirmed) is the
+        // The same read as the Author (Rule 15a): the response with its
+        // modified text and the completion date (null, reverted) is the
         // positive control; no editor who saved it, no revert date and no
-        // editor who confirmed or reverted.
+        // editor who completed or reverted it.
         const authorRead = await consoleRequest(authorPage, 'GET', responsePath);
         expect(authorRead.status).toBe(200);
         expect(authorRead.json.id).toBe(responseId);
@@ -676,7 +781,7 @@ test.describe('author response to reviews', () => {
         // "Delete" › "Cancel" keeps the response (control), then "Delete" ›
         // "OK" removes it and the table catches up.
         await table.deleteResponse(ALEX, {confirm: false});
-        await table.expectStatus(ALEX, STATUS.submittedBy(ALEX));
+        await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
         await expect(table.moreActions(ALEX)).toBeVisible();
         await table.deleteResponse(ALEX, {confirm: true});
         await table.expectStatus(ALEX, STATUS.ready);
@@ -713,6 +818,7 @@ test.describe('author response to reviews', () => {
         // and leaves the new request standing; the card below is the proof.
         const stale = await consoleRequest(managerPage, 'DELETE', responsePath);
         expect(stale.status, `a delete of the deleted response answered ${stale.status}`).toBe(404);
+        expect(JSON.stringify(stale.json)).toContain('The requested resource was not found.');
 
         // The card is back, and the author answers again.
         await gotoReady(authorPage, () => authorWorkflow.gotoAuthor(submissionId));
@@ -730,7 +836,7 @@ test.describe('author response to reviews', () => {
         // The editor sees the second response; the activity log holds the
         // two request email rows and none for the response's edit/delete.
         await managerWorkflow.gotoEditorial(submissionId);
-        await table.expectStatus(ALEX, STATUS.submittedBy(ALEX));
+        await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
         await expect(table.moreActions(ALEX)).toBeVisible();
         const log = await openActivityLog(managerPage);
         await expect(log.getByRole('row').filter({hasText: REQUEST_EMAIL_ROW})).toHaveCount(2, {timeout: 30_000});
@@ -740,6 +846,7 @@ test.describe('author response to reviews', () => {
     test('S4: revisions requested — the card without a request, and the co-author responds', async ({asUser, ojsApi, pkpMail}, testInfo) => {
         test.slow();
         const tag = makeTag('s4', testInfo);
+        const startDay = installDay();
         const {submissionId, title} = await seedReviewedRound(ojsApi, tag, {
             reviewers: [{username: 'reviewer.julia', status: 'completed'}],
             participants: [{username: 'author.bea', role: 'author'}],
@@ -810,8 +917,11 @@ test.describe('author response to reviews', () => {
         await gotoReady(managerPage, () => managerWorkflow.gotoEditorial(submissionId));
         await table.expectVisible();
         await expect(table.rows()).toHaveCount(2);
-        await table.expectStatus(ALEX, STATUS.submittedBy(BEA));
-        await table.expectStatus(BEA, STATUS.submittedBy(BEA));
+        await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
+        await table.expectStatus(BEA, STATUS.submittedOn(daysSince(startDay)));
+        // "View Response" on the co-author's (the submitter's) row alone.
+        await expect(table.viewResponseButton(BEA)).toBeVisible();
+        await expect(table.viewResponseButton(ALEX)).toHaveCount(0);
 
         // Control: on the Author's (non-submitter) row the actions are greyed.
         await table.openRowMenu(ALEX);
@@ -826,9 +936,9 @@ test.describe('author response to reviews', () => {
         await expect(table.menuItem('Delete')).toBeEnabled();
         await table.closeRowMenu();
         const editorView = await openEditorView(managerPage, table, BEA);
-        await expect(editorView.intro()).toContainText(
-            `The following response was submitted by the author, ${BEA}.`
-        );
+        await expect(editorView.modal()).toContainText(EDITOR_VIEW_NOTE);
+        await expect(editorView.modal()).toContainText(BEA);
+        await expect(editorView.modal()).toContainText(READ_THEN_COMPLETE);
     });
 
     test('S5: one confirmed review is enough when the minimum says so', async ({asUser, browser, baseURL, ojsApi, pkpMail}, testInfo) => {
@@ -915,6 +1025,7 @@ test.describe('author response to reviews', () => {
         // Five submissions, two of them answered through the window first.
         test.setTimeout(420_000);
         const tag = makeTag('s6', testInfo);
+        const startDay = installDay();
         const {submissionId, reviewRoundId, title} = await seedReviewedRound(ojsApi, tag, {
             reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
             participants: [
@@ -1083,10 +1194,10 @@ test.describe('author response to reviews', () => {
         // and its text; the mailboxes hold one request per submission.
         await gotoReady(managerPage, () => managerWorkflow.gotoEditorial(second.submissionId));
         await managerTable.expectVisible();
-        await managerTable.expectStatus(ALEX, STATUS.submittedBy(ALEX));
-        const secondView = await openEditorView(managerPage, managerTable, ALEX);
-        await expect(secondView.body()).toContainText('Our answer to the reviews.');
-        await expect(secondView.body()).not.toContainText('Rewritten from another submission.');
+        await managerTable.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
+        const secondView = await openEditorViewByButton(managerPage, managerTable, ALEX);
+        await expect(secondView.modal()).toContainText('Our answer to the reviews.');
+        await expect(secondView.modal()).not.toContainText('Rewritten from another submission.');
         await secondView.cancel();
         for (const mailbox of [alexMail, beaMail]) {
             await pkpMail.find({to: mailbox, contains: second.title, subject: REQUEST_SUBJECT});
@@ -1099,23 +1210,29 @@ test.describe('author response to reviews', () => {
         await gotoReady(otherPage, () => otherWorkflow.gotoAuthor(other.submissionId));
         await otherCard.expectStatus(STATUS.submittedBy(OTHER_AUTHOR_NAME));
         const otherView = await openCardWindow(otherPage, otherCard, 'view');
-        await expect(otherView.body()).toContainText('Our answer from the other journal.');
-        await expect(otherView.body()).not.toContainText('Rewritten from another submission.');
-        await otherView.cancel();
+        await expect(otherView.modal()).toContainText('Our answer from the other journal.');
+        await expect(otherView.modal()).not.toContainText('Rewritten from another submission.');
+        await otherView.close();
         const otherMail = `${otherAuthor}@mail.test`;
         await pkpMail.find({to: otherMail, contains: other.title, subject: REQUEST_SUBJECT});
         expect(await pkpMail.count({to: otherMail, contains: other.title, subject: REQUEST_SUBJECT})).toBe(1);
 
-        // The Funding Coordinator is offered the button, but it leads to the
-        // access-denied page (A3 — the offer is not asserted).
+        // The Funding Coordinator reads the table with no "Request Response"
+        // (the guard of the retired A3: pkp-lib#13523 took the button from
+        // assistants; the table and its Author's row are the positive
+        // control), and the request page's address leads to the
+        // access-denied page.
         const ritaPage = await (await asUser('assistant.rita')).newPage();
         const ritaWorkflow = new WorkflowPage(ritaPage, JOURNAL);
         const ritaTable = new AuthorResponseTable(ritaPage);
+        const ritaRequest = new RequestAuthorResponsePage(ritaPage, JOURNAL);
         await ritaWorkflow.gotoEditorial(submissionId);
         await ritaTable.expectVisible();
-        await ritaTable.requestResponseButton().click();
-        await ritaPage.waitForURL(/authorizationDenied/, {waitUntil: 'commit'});
+        await expect(ritaTable.row(ALEX)).toBeVisible({timeout: 30_000});
+        await expect(ritaTable.requestResponseButton()).toHaveCount(0);
+        await ritaRequest.goto(submissionId, reviewRoundId);
         await expect(ritaPage.locator('body')).toContainText(DENIED);
+        expect(ritaPage.url()).toContain('authorizationDenied');
 
         // The Author by the typed address: the access-denied page.
         const alexPage = await (await asUser('author.alex')).newPage();
@@ -1185,6 +1302,7 @@ test.describe('author response to reviews', () => {
     test("S8: a past round's response beside an empty new round", async ({asUser, ojsApi, pkpMail}, testInfo) => {
         test.slow();
         const tag = makeTag('s8', testInfo);
+        const startDay = installDay();
         // The decision seeds the first entry into round 1; the entry left over
         // builds round 2 (footnote s), so round 1 is past and round 2 current.
         const {submissionId, reviewRoundIds, title} = await seedReviewedRound(ojsApi, tag, {
@@ -1228,6 +1346,7 @@ test.describe('author response to reviews', () => {
             await toRound1();
         });
         await authorWorkflow.expectStatus(ADVANCED_SENTENCE, 'Status');
+        await authorWorkflow.expectStatus(REQUESTED_FROM_YOU, 'Status');
         await card.expectVisible();
         await card.expectStatus(/Respond to Reviews/i);
         await expect(card.submitButton()).toBeVisible();
@@ -1246,11 +1365,11 @@ test.describe('author response to reviews', () => {
             await editorWorkflow.gotoEditorial(submissionId);
             await editorWorkflow.selectRound(1);
         });
-        await table.expectStatus(ALEX, STATUS.submittedBy(ALEX));
-        const editorView = await openEditorView(editorPage, table, ALEX, {
+        await table.expectStatus(ALEX, STATUS.submittedOn(daysSince(startDay)));
+        const editorView = await openEditorViewByButton(editorPage, table, ALEX, {
             reposition: () => editorWorkflow.selectRound(1),
         });
-        await expect(editorView.body()).toContainText("We answered the first round's reviews.");
+        await expect(editorView.modal()).toContainText("We answered the first round's reviews.");
         await editorView.cancel();
         await editorWorkflow.selectRound(2);
         await table.expectStatus(ALEX, STATUS.awaiting);

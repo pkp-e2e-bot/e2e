@@ -142,7 +142,8 @@ function roundStatusBox(modal, round) {
 /**
  * The "Round {N} Status" box's lines under its heading, in order: the
  * optional minimum line first, then the round's own sentence
- * (`WorkflowSubmissionStatus.vue` prints each in its own paragraph).
+ * (`WorkflowSubmissionStatus.vue` prints one line as a paragraph, two or
+ * more as list items; the rendered text puts each on its own line).
  * Waits for the heading first, so the read is settled.
  */
 async function roundStatusLines(modal, round) {
@@ -1007,9 +1008,13 @@ class DecisionWorkflow {
         return this.frame.secondaryColumn().getByRole('listitem').filter({hasText: name});
     }
 
-    /** The lines of a status box ("Round 1 Status"), one `p` each. */
+    /**
+     * The lines of a status box ("Round 1 Status"): one line is a `p`, two
+     * or more a bulleted list, one `li` each (`WorkflowSubmissionStatus.vue`,
+     * pkp-lib#13525), so both shapes are read.
+     */
     statusLines(heading) {
-        return this.frame.statusBox(heading).locator('p');
+        return this.frame.statusBox(heading).locator('li, p');
     }
 
     /** The action region's buttons are exactly these, left to right (auto-waited). */

@@ -1155,9 +1155,7 @@ test.describe('Review stage & rounds (U26)', () => {
         const page = await (await asUser(editor)).newPage();
         let modal = await openEditorial(page, tag, seeded.submissionId);
         await expectRoundStatus(modal, 1, STATUS.awaitingResponses);
-        await expect(roundStatusBox(modal, 1)).toHaveText(
-            `Round 1 Status ${MINIMUM} ${STATUS.awaitingResponses}`
-        );
+        await expectRoundStatusLines(modal, 1, [MINIMUM, STATUS.awaitingResponses]);
 
         // The review submitted: the minimum line, with "New reviews have
         // been submitted." beneath it.
@@ -1165,9 +1163,7 @@ test.describe('Review stage & rounds (U26)', () => {
         await completeReviewAsReviewer(reviewerPage, tag, seeded.submissionId, `Review remarks ${tag}.`);
         modal = await openEditorial(page, tag, seeded.submissionId);
         await expectRoundStatus(modal, 1, STATUS.newReviews);
-        await expect(roundStatusBox(modal, 1)).toHaveText(
-            `Round 1 Status ${MINIMUM} ${STATUS.newReviews}`
-        );
+        await expectRoundStatusLines(modal, 1, [MINIMUM, STATUS.newReviews]);
 
         // "Read Review" → "Mark as Complete": the box reads the minimum line
         // alone; "All reviews are confirmed and a decision is needed." does

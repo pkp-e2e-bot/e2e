@@ -44,7 +44,7 @@ nothing of that submission is shown
 | Action | Who may, and when |
 |--------|--------------------|
 | **Open the review stage** (rounds, status, panels) | • Site Administrator; Journal Manager; Editor: every submission in the journal<br>• Section Editor, Guest Editor: when assigned to the stage<br>• Funding Coordinator: the one assistant-level group the stage's assignment dialog offers for assignment here<br>• Production assistant roles (Copyeditor, Layout Editor, Proofreader): no way in. The assignment dialog does not offer them, and one assigned to the submission in any way, on another stage included, is told they do not have access to this stage ⚠ [A5](#a5)<br>• Author: their own submission, in the author view (Rule 14) <sup>a</sup> |
-| **See the round status line** | • Everyone who opens the stage. It is the same status box for every role (Rules 4–5) ⚠ [A2](#a2) |
+| **See the round status line** | • Everyone who opens the stage. The round's sentences are the same for every role (Rules 4–5) ⚠ [A2](#a2); on a journal, the line about an author response differs by role (Rule 4) |
 | **Choose the files under review** | • Site Administrator; Journal Manager; Editor; assigned Section Editor, Guest Editor and Funding Coordinator: the Files for Review panel's file selection (Rule 8) <sup>h</sup> |
 | **Upload revised files** | • Author: the "Upload revisions" button, only while the round asks for or already holds revisions (Rule 9) ⚠ [A1](#a1)<br>• Author: the panel's own "Upload", once the round has a Request Revisions or Accept Submission decision; on a round with no decision yet it is offered and refused (Rule 9)<br>• Editorial roles: through the Revisions Uploaded panel's own controls, to file revisions on the author's behalf <sup>i</sup> |
 | **Record a decision on the round** (buttons at the top of the screen) | • Deciding editors: on the current round only (Rules 10–11)<br>• Recommending editors: never the decision buttons. They get recommendation controls instead, and only while a deciding editor is also assigned to the stage (Rule 13). The recording flow belongs to *Editorial decision recording* <sup>e</sup> |
@@ -81,7 +81,13 @@ and the reviewer forms to *Reviewer assignment & management*.
    Review (Round {N})" on a press). <sup>a</sup>
 4. <a id="round-status"></a> **The round status box.** At the top of the
    stage, a box headed "Round {N} Status" carries one sentence describing
-   where the current round stands (Rule 5). When a **past** round is
+   where the current round stands (Rule 5). A minimum of confirmed reviews
+   adds a line above it (Settings), and on a journal an author response
+   adds one under it
+   ([→ the response's line](U30-author-response-to-reviews.md#status-lines)).
+   The box lists two or more lines as bullets, and shows a single line as
+   plain text, without a bullet; this holds for every box headed "Status"
+   or "Round {N} Status", on every stage. When a **past** round is
    selected, or when the stage is viewed after the submission has moved past
    it, the box is headed plain "Status" instead. A past round reads "The
    submission has been advanced to the next round of review". Once the
@@ -93,7 +99,8 @@ and the reviewer forms to *Reviewer assignment & management*.
    Copyediting, it reads "The {stage} stage has not yet been initiated."
    ([→ the status box](U24-workflow-screen-and-stage-access.md#status-box)).
    The editorial view and
-   the author view show this same box ⚠ [A2](#a2). <sup>c</sup> <sup>d</sup>
+   the author view show the same sentences ⚠ [A2](#a2); only the author
+   response's line differs between them. <sup>c</sup> <sup>d</sup>
 5. **The status sentences.** The status is recomputed from the round's actual
    state every time the screen loads:
 
@@ -1272,7 +1279,20 @@ Copyediting, and its "Review" entry read "Status" / "The Review stage has
 not yet been initiated." (OJS), its "External Review" and "Internal
 Review" entries "The External Review stage has not yet been initiated."
 and "The Internal Review stage has not yet been initiated." (OMP), the
-Author's view alike.
+Author's view alike. The lines (Rule 4): pkp/ui-library#1023 (for
+pkp/pkp-lib#13525, with pkp/pkp-lib#13588 and pkp/ojs#5969) makes
+`WorkflowSubmissionStatus.vue` gather the minimum line (`body1`), the
+round's sentence (`body`) and the author response's line, drop the empty
+ones, and render more than one as `<ul class="list-disc">` with one `<li>`
+each and a single one as `<p>`, in every branch, so on every stage; read
+and driven at the PR head `096437acc1` (ui-library) and `048e371e85`
+(pkp-lib), before its merge, 2026-12-07: on OJS's Review round two lines
+as a bulleted list ("New reviews have been submitted." with the response
+line; "Minimum number of confirmed reviews required: 1." with "Minimum
+required number of reviews have been confirmed. A decision is needed.")
+and one line as a paragraph; on OMP's Submission, Internal Review,
+External Review and Copyediting entries and OJS's Submission and
+Copyediting, one line as a paragraph, no page error.
 
 <a id="fn-e"></a>
 **e** — Buttons: `workflowConfigEditorialOJS.js` external-review

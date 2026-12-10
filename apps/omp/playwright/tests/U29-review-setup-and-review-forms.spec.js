@@ -42,6 +42,7 @@ const {
     minimumLine,
     expectRoundStatusOpensWith,
     roundStatusBox,
+    roundStatusLines,
 } = require('../pages/ReviewStagePages.js');
 const {
     openAddReviewer,
@@ -1123,7 +1124,7 @@ test.describe('review setup & review forms', () => {
         // does not read the "confirmed" sentence.
         let workflow = await openEditorial(page, tag, submissionId);
         await expectRoundStatusOpensWith(workflow, 1, MINIMUM);
-        await expect(roundStatusBox(workflow, 1)).toHaveText(new RegExp(`^Round 1 Status\\s+${MINIMUM.replace(/[.]/g, '\\.')}\\s+\\S`));
+        await expect.poll(async () => (await roundStatusLines(workflow, 1)).length, {timeout: 15_000}).toBeGreaterThan(1);
         await expect(roundStatusBox(workflow, 1).getByText(STATUS.minimumConfirmed, {exact: true})).toHaveCount(0);
 
         // "Read Review": the row reads "Review Submitted"; the window shows
