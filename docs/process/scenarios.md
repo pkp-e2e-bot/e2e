@@ -153,11 +153,7 @@ a key built later is deleted from this list.
   reviewer's step 3); `reviewRounds[].reviewers[].status: 'cancelled'` (the
   readiness question); `reviewRounds[].revisionsUploaded` (the author's
   "Upload" is refused on a round where revisions were not requested);
-  `reviewRounds[].reviewers[].status: 'complete'` (the editor-confirmed "Mark
-  as Complete" state the minimum-reviews count needs; `completed` is the
-  reviewer's submit; with the context's
-  `review: {defaultReviewMode: 'open', defaultReviewPublicVisibility: true}`
-  it is also U76's public review on Eidos's "Peer Review" tab); the remaining `files[].list` words, "Draft Files" and
+  the remaining `files[].list` words, "Draft Files" and
   "Copyedited Files" (Copyediting; `list` seeds "Submission Files" and
   "Production Ready Files" only); `commentsForEditor`;
   `reviewRounds[].reviewers[].responseDue` and `reviewDue` (`YYYY-MM-DD`, past
@@ -1943,7 +1939,7 @@ removes the cancelled round's decisions. On OMP the chain
 ### `reviewRounds[]`
 
 `reviewRounds[]`, each with `files[]` (see `files[]` below) and `reviewers[]`
-of `{username, status, reviewForm, recommendation, comments}` where `status`
+of `{username, status, reviewForm, recommendation, comments, dateCompleted, confirmed}` where `status`
 is `invited` (default), `accepted`, `declined` or `completed`, and
 `reviewForm` is the exact title of one of the context's active review forms
 (seeded through `reviewForms[]`), attached the way the reviewer row's "Edit"
@@ -1982,7 +1978,13 @@ while the context's `enableEnrollmentMastheadReviewers` is `true` (a new
 context has no row, so the block is off by default; the builder key) (OJS and
 OMP; on OMP only an external-review round counts), with the sentence naming
 that year. A seeded `accepted` assignment opens the wizard on step 1 (the
-on-screen accept lands on step 2). These are the only per-reviewer keys. Due
+on-screen accept lands on step 2). A fourth, `confirmed: true` (`completed`
+only), is the editor's "Mark as Complete" in "Read Review": the review is
+counted as confirmed, dated now, as `ReviewAssignmentController::markReviewConsidered()`
+leaves it, without the activity log's confirmation line (parity-ledger
+2026-12-07); it is the state the minimum of confirmed reviews counts, and with
+the context's `review: {defaultReviewMode: 'open', defaultReviewPublicVisibility: true}`
+U76's public review on Eidos's "Peer Review" tab. These are the only per-reviewer keys. Due
 dates and the review method are not parameters: the builder stamps them
 exactly as the Add Reviewer form does, from the context's
 `numWeeksPerResponse` and `numWeeksPerReview` and its `defaultReviewMode`

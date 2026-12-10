@@ -484,45 +484,55 @@ Name" carries "* Required"; what each accepts and refuses is
 33. **The tabs.** Under the title stand the tabs "Article", "Peer Review",
     "Comments", "Metrics" and "Metadata"; the page opens on "Article".
     "Peer Review" is there while the journal's "Publicly Show Reviewer
-    Comments" is on (Settings › Workflow › "Review" › "Setup"), for every
-    article, reviewed or not ⚠ [A25](#a25); "Comments" while public
-    comments are on, with the number of comments beside it when there are
-    any; "Metrics" always, with no setting to remove it ⚠ [A27](#a27).
+    Comments" is on (Settings bullet 19), for every article, reviewed or
+    not ⚠ [A25](#a25); "Comments" while public comments are on, with the
+    number of comments beside it when there are any; "Metrics" always,
+    with no setting to remove it ⚠ [A27](#a27).
     Pressing a tab shows it in place and adds its name to the page's
     address ("?section=peer-review"), so the address opens on that tab.
     In a narrow window the tabs shrink to a bar of icons, and "Expand"
     lists every tab by name. <sup>m</sup>
 34. **"Article".** In order, each part only where the article has it:
-    "Amendment Notice", "Abstract", "Plain Language Summary",
-    "References" (cut to a fixed height, with "View all references" to
-    open it, when the list is taller) and "Author Details", one entry per
-    author with name and ORCID icon, affiliations (linked to ROR where
+    "Amendment Notice" (the version's "Summary of Changes"), "Abstract",
+    "Plain Language Summary", "References" (cut to a fixed height, with
+    "View all references" to open it, when the list is taller) and
+    "Author Details", one entry per author with name and ORCID icon,
+    affiliations (linked to ROR where
     known), CRediT roles and biography. "Author Details" shows on every
     article with authors, since each author holds a contributor role
     ("Author" at least); an author with nothing else is listed by name
     alone, and no contributor role is listed ⚠ [A29](#a29). The
     article's funders, which the Default Theme lists, show nowhere on the
     page ⚠ [A28](#a28). <sup>m</sup>
-35. **"Metadata" and "Metrics".** "Metadata" shows every metadata block of
-    Rule 31 that the article has a value for, whatever is ticked. "Metrics"
+35. **"Metadata" and "Metrics".** "Metadata" shows every block
+    Rule 31 offers that the article has a value for, ticked or not.
+    "Metrics"
     shows a line chart of the article's downloads by month over the last
     twelve months, its line squeezed into the chart's top left corner
     ⚠ [A63](#a63). <sup>m</sup>
-36. **"Peer Review".** Lists the reviews the journal made public
-    (requests sent with "Publicly Show Reviewer Comments" ticked,
-    confirmed with "Mark as Complete"), open or anonymous, round by
-    round, newest round first, with "Sort by:" "Review Round" and
-    "Reviewer". Each round reads "Round {n}" with the version it
+36. **"Peer Review".** Lists the reviews, open or anonymous, requested
+    with "Publicly Show Reviewer Comments" ticked ("Add Reviewer"; Rule
+    33's setting preselects it) and confirmed with "Mark as Complete",
+    round by round, newest round first, with "Sort by:" "Review Round"
+    and "Reviewer". Each round reads "Round {n}" with the version it
     reviewed; each review a row headed by the reviewer's recommendation
-    in the journal's own words ("Accept Submission"), while the sidebar's "Reviewer Recommendations" uses the general
-    labels ("Approved") ⚠ [A30](#a30), with "{reviewer} on {date}" under
-    it and "View Review" / "Hide Review" to open it. An open review shows
-    the date, the reviewer's name, ORCID iD and affiliation, "Cite this
-    peer review: {DOI}" where the review has a DOI, the comments or the
-    review form's answers (else "No review comments available.") and
-    "Competing Interests". The "Cite this peer review" link opens "404
-    Not Found" ⚠ [A64](#a64). An anonymous review reads "Anonymous on
-    {date}" and shows no name, affiliation or "Competing Interests". A
+    in the journal's own words ("Accept Submission"), while the sidebar's
+    "Reviewer Recommendations" uses the general labels ("Approved")
+    ⚠ [A30](#a30), with "{reviewer} on {date}" (the review's submission
+    day) under it and "View Review" / "Hide Review" to open it. An open
+    review shows that date, the reviewer's name, ORCID iD and
+    affiliation, "Cite this peer review: {DOI}" where the review has a
+    DOI, and the comments or the review form's answers (else "No review
+    comments available."). If its reviewer was asked to declare
+    competing interests, which the journal does while "Reviewer
+    Guidance" › "Competing Interests" is written (Settings bullet 28),
+    an open review also shows "Competing Interests" ("No competing
+    interests were disclosed." for a reviewer who declared none).
+    Otherwise it has no "Competing Interests" at all. The "Cite this
+    peer review" link opens "404 Not Found" ⚠ [A64](#a64). An anonymous
+    review reads "Anonymous on
+    {date}" and shows no name, affiliation or "Competing Interests",
+    even when its reviewer was asked to declare them. A
     round with an author's response ends with an "Author Response" row
     ("View Response"), dated with the round's last review rather than
     the response ⚠ [A33](#a33). Sorted by "Reviewer", anonymous reviews
@@ -530,6 +540,70 @@ Name" carries "* Required"; what each accepts and refuses is
     DOI address opens the article on "Article", not at the review
     ⚠ [A31](#a31). An article with no public review reads "Peer review
     data is not yet available." <sup>m</sup>
+    - 36a. **The peer review status.** "Reviewer Recommendations" ends
+      with the article's peer review status, one of two lines, the same
+      for a visitor and a signed-in Reader:
+      - "Completed on {date}. View the full peer review record." once
+        review is complete (Rules 36b–36e);
+      - "Peer review has not been completed yet. View the full peer
+        review record." otherwise, whether reviewers were only invited,
+        have accepted or have submitted reviews the editor has not
+        confirmed. No page tells review in progress from review not
+        started, and no page dates either.
+
+      "peer review record" opens the "Peer Review" tab in place (Rule
+      33). The block, status line included, stands beside every tab
+      (Rule 32) and in the "Metadata" tab's list. The "Peer Review" tab's
+      own content shows no status: no round is headed "In progress" or
+      "Completed". <sup>m</sup>
+    - 36b. **When review is complete.** An article's peer review is
+      complete once every review a reviewer accepted has been submitted
+      and then confirmed by the editor ("Mark as Complete"). {date} is
+      the day the last of those reviews was submitted, not the day it was
+      confirmed: a review submitted on March 12 and confirmed in December
+      reads "Completed on March 12, 2026." as soon as the page is opened
+      again. Until a review is confirmed, the "Peer Review" tab leaves it
+      and its reviewer's name out and "Reviewer Recommendations" does not
+      count it: with one review confirmed ("Accept Submission") and a
+      second ("Revisions Required") submitted but not confirmed, the
+      block lists "Approved 1"; once the second is confirmed, the tab
+      lists it and the block reads "Approved 1" and
+      "Revisions Requested 1". <sup>m</sup>
+    - 36c. **The minimum of confirmed reviews.** With "Minimum Confirmed
+      Reviews Required" above 0 (Settings bullet 27), review is also
+      complete once that many reviews are confirmed, even with another
+      accepted review outstanding, dated with the last of them. With
+      fewer confirmed, review is complete when no accepted review is
+      outstanding (Rule 36b) and not complete while one is. <sup>m</sup>
+    - 36d. **Later rounds and versions.** A second round on the same
+      version takes the article back to "Peer review has not been
+      completed yet." once a reviewer accepts in it, until each review
+      accepted there is confirmed; then {date} is that round's last
+      submission, and the "Peer Review" tab adds "Round 2" above
+      "Round 1" (it lists a round only once a review in it is confirmed).
+      A round on a new version made with "Create New Version" as a
+      "Published Manuscript Under Review" (the version's "Publication
+      Stage"; [Publish schedule & versions](U49-publish-schedule-and-versions.md))
+      keeps the article at "Peer review has not been completed yet.",
+      and stays off the "Peer Review" tab, until that version is
+      published, even with all its reviews confirmed. Once it is
+      published, the article reads "Completed on {date}." with that
+      round's last submission (not the publication date), and the tab
+      heads the round "Round 2" with "Published Manuscript Under Review
+      2.0". <sup>m</sup>
+    - 36e. **A published "Version of Record".** Publishing a "Version
+      of Record" ends peer review: once any reviewer has accepted, the
+      article reads "Completed on {date}.", {date} the submission day of
+      the last confirmed review, or the version's publication date when
+      no review was confirmed ⚠ [A85](#a85). Reviews still outstanding
+      stay as they are. A journal's article published with no other
+      "Publication Stage" chosen is a "Version of Record 1.0"
+      ([Publish schedule & versions](U49-publish-schedule-and-versions.md),
+      Rule 8), so once a reviewer has accepted it never reads "Peer
+      review has not been completed yet."; only an article published as
+      "Published Manuscript Under Review" passes through Rules 36b–36d.
+      With reviewers only invited, a "Version of Record" reads "Peer
+      review has not been completed yet." too. <sup>m</sup>
 37. **"Comments".** Holds the article's public comments and the form to
     add one, as [Reader comments & moderation](U14-reader-comments-and-moderation.md)
     describes; signing in from it returns to the "Comments" tab. Every
@@ -859,8 +933,9 @@ of other screens that change its pages.
     "policy": Rules 12, 15. *Navigation menus & site chrome* owns the
     menus. <sup>v</sup>
 19. **"Publicly Show Reviewer Comments"** (Settings › Workflow › "Review"
-    › "Setup"; off). On: the "Peer Review" tab and block, Rules 33, 36.
-    *Review setup & review forms* owns it. <sup>v</sup>
+    › "Setup"; off). On: the "Peer Review" tab and block, Rules 33, 36,
+    and the block's peer review status, Rule 36a. *Review setup & review
+    forms* owns it. <sup>v</sup>
 20. **"Enable Public Comments"** (Settings › Website › "Content" ›
     "Comments"; off). On: the "Comments" tab, Rules 33, 37.
     *Reader comments & moderation* owns it. <sup>v</sup>
@@ -890,6 +965,16 @@ of other screens that change its pages.
     format, Rule 29b [A80](#a80).
     [Article landing page & reading](U13-article-landing-page-and-reading.md)
     owns the plugin's window. <sup>k</sup>
+27. **"Minimum Confirmed Reviews Required"** (Settings › Workflow ›
+    "Review" › "Setup"; 0). Above 0, with "Publicly Show Reviewer
+    Comments" on: an article's peer review completes once that many
+    reviews are confirmed, Rule 36c. *Review setup & review forms* owns
+    it. <sup>m</sup>
+28. **"Competing Interests"** (Settings › Workflow › "Review" ›
+    "Reviewer Guidance"; empty). Written: reviewers are asked to declare
+    competing interests, and an open review on the "Peer Review" tab
+    shows "Competing Interests", Rule 36. *Review setup & review forms*
+    owns it. <sup>m</sup>
 
 ## Cross-feature interactions
 
@@ -922,12 +1007,15 @@ of other screens that change its pages.
   [Subscriptions & open access control](U51-subscriptions.md) who may open
   a galley; [Usage statistics](U64-usage-statistics.md) the counts behind
   "Metrics"; [Review setup & review forms](U29-review-setup-and-review-forms.md)
-  "Publicly Show Reviewer Comments".
+  "Publicly Show Reviewer Comments", "Minimum Confirmed Reviews
+  Required" and "Competing Interests"; [Publish schedule & versions](U49-publish-schedule-and-versions.md)
+  the versions and their "Publication Stage", which decide when an
+  article's peer review completes (Rules 36d, 36e).
 
 ## Canonical scenarios
 
-Scenarios 1 to 10 run on scratch journals with throwaway accounts;
-scenario 11 changes the site's own theme as the Site Administrator, and
+Scenarios 1 to 10 and 13 run on scratch journals with throwaway
+accounts; scenario 11 changes the site's own theme as the Site Administrator, and
 scenario 12 reads the seeded press and preprint server with a ready
 account. The footnote holds the accounts, passwords and tooling recipe.
 <sup>s1</sup>
@@ -1568,6 +1656,102 @@ account. The footnote holds the accounts, passwords and tooling recipe.
       list carries "Eidos", unticked, under "Theme Plugins" (Rule 1).
       <sup>s1</sup>
 
+13. **An article's public peer review and its status** {OJS}
+
+    Given: a Section Editor, the Journal Manager and a visitor signed
+    out in a second browser, on a scratch journal "Coastal Studies" on
+    Eidos with "Publicly Show Reviewer Comments" on, its reviews open,
+    "Minimum Confirmed Reviews Required" at 0 and "Competing Interests"
+    written in "Reviewer Guidance", with the reviewers
+    Ada Alpha (University of Bergen), Ben Beta and Cy Gamma and three
+    published articles: "Storm Surges", published on April 20, 2026
+    with no other "Publication Stage" chosen, whose first round holds
+    Ada Alpha's review ("The storm records are convincing."), submitted
+    on March 10, 2026 and confirmed, and whose second round holds Ben
+    Beta's review, submitted on April 10, 2026 and confirmed, and Cy
+    Gamma's, accepted and not submitted; "Tidal Patterns", published as
+    "Published Manuscript Under Review 1.0", whose one round holds Ada
+    Alpha's review, recommending "Accept Submission", submitted on March
+    10, 2026 and confirmed, Ben Beta's, recommending "Revisions
+    Required", submitted on March 12, 2026 and not confirmed, and Cy
+    Gamma's, accepted and not submitted; and "Coastal Dunes", published
+    with no other "Publication Stage" chosen, whose one reviewer, Ada
+    Alpha, was only invited; and a second scratch journal "Dry Lands"
+    on Eidos with "Publicly Show Reviewer Comments" on, its reviews
+    anonymous and "Competing Interests" written, whose published article
+    "Desert Winds" holds one review, by Di Delta (University of Oslo),
+    "The wind data need a second season.", submitted on March 10, 2026
+    and confirmed. Every reviewer who submitted declared no competing
+    interests.
+
+    - **A published article, a review still outstanding**: the visitor
+      opens "Storm Surges": its tabs read "Article", "Peer Review",
+      "Metrics" and "Metadata" (Rule 33), and "Reviewer
+      Recommendations", in the column beside them, ends with "Completed
+      on April 10, 2026. View the full peer review record.": the day Ben
+      Beta submitted the last confirmed review, not the publication
+      date, while Cy Gamma's review is still outstanding (Rules 36a,
+      36e).
+    - **"peer review record"**: pressing "peer review record" opens the
+      "Peer Review" tab in place, and the page's address now ends in
+      "?section=peer-review" (Rules 33, 36a). No round on the tab is
+      headed "In progress" or "Completed" (Rule 36a). Pressing
+      "Metadata" lists "Reviewer Recommendations" with the same line
+      (Rule 36a).
+    - **Two rounds, newest first**: back on "Peer Review", "Round 2"
+      stands above "Round 1", each with "Version of Record 1.0", and
+      "Sort by:" offers "Review Round" and "Reviewer" (Rules 36, 36d,
+      36e). "Round 2" lists "Ben Beta on April 10, 2026" alone, with no
+      row for Cy Gamma; "Round 1" lists "Ada Alpha on March 10, 2026"
+      (Rule 36). How each row's recommendation is worded beside the
+      block's labels is not judged [A30](#a30).
+    - **An open review**: press "View Review" in Ada Alpha's row: it
+      opens with March 10, 2026, "Ada Alpha", "University of Bergen",
+      "The storm records are convincing." and "Competing Interests"
+      with "No competing interests were disclosed.", and the button
+      reads "Hide Review" (Rule 36).
+    - **Reviewers only invited**: the visitor opens "Coastal Dunes":
+      "Reviewer Recommendations" ends with "Peer review has not been
+      completed yet. View the full peer review record.", though the
+      article is a published "Version of Record" (Rules 36a, 36e).
+    - **An anonymous review**: on "Dry Lands" the visitor opens "Desert
+      Winds" and presses "Peer Review": "Round 1" lists "Anonymous on
+      March 10, 2026". "View Review" in that row shows "The wind data
+      need a second season.", with no "Di Delta", no "University of
+      Oslo" and no "Competing Interests", which Ada Alpha's open review
+      showed (Rule 36).
+    - **Not completed yet, a review not confirmed**: back on "Coastal
+      Studies", the visitor opens "Tidal Patterns": "Reviewer
+      Recommendations" lists "Approved 1" and ends with "Peer review has
+      not been completed yet. View the full peer review record."; its
+      "Peer Review" tab lists "Round 1" with "Ada Alpha on March 10,
+      2026" alone, with no row for Ben Beta (Rules 36a, 36b).
+    - **The Section Editor confirms a review**: the Section Editor opens
+      "Tidal Patterns" from the Dashboard, presses "Read Review" in Ben
+      Beta's row of its review round
+      ([Reviewer assignment & management](U27-reviewer-assignment-and-management.md#read-review)),
+      then "Mark as Complete", and confirms "Mark this review as
+      complete?".
+    - **Confirmed, a review still outstanding**: the visitor reloads
+      "Tidal Patterns": "Reviewer Recommendations" lists "Approved 1" and
+      "Revisions Requested 1" and still ends with "Peer review has not
+      been completed yet. View the full peer review record.", since Cy
+      Gamma has accepted and not submitted (Rule 36b). The "Peer Review"
+      tab now lists "Ben Beta on March 12, 2026" as well as Ada Alpha's
+      row (Rule 36b).
+    - **"Minimum Confirmed Reviews Required" at 2**: the Journal Manager
+      types 2 in "Minimum Confirmed Reviews Required" on Settings ›
+      Workflow › "Review" › "Setup" and presses "Save". The visitor
+      reloads "Tidal Patterns": "Reviewer Recommendations" ends with
+      "Completed on March 12, 2026. View the full peer review record.":
+      two reviews are confirmed, the minimum, while Cy Gamma's is still
+      outstanding, and the date is the day Ben Beta's review was
+      submitted, not the day it was confirmed (Rules 36b, 36c; Settings
+      bullet 27).
+    - **Control**: Cy Gamma, who accepted on "Storm Surges" and "Tidal
+      Patterns" and submitted nothing, is named on neither article's
+      "Peer Review" tab (Rule 36). <sup>s1</sup>
+
 ## Coverage
 
 Left out of the scenarios above, by reason:
@@ -1576,6 +1760,10 @@ Left out of the scenarios above, by reason:
   - menus placed in the "homepage" and "policy" areas, shown in the
     "About the Journal with Homepage Menu" block and the footer
     (Settings bullet 18; Rules 12, 15)
+  - a second review round on the same version of an article published
+    as "Published Manuscript Under Review", which takes it back to
+    "Peer review has not been completed yet." once a reviewer accepts
+    there (Rule 36d)
   - the Site Administrator choosing Eidos from a journal's Settings
     Wizard, offered only while "Eidos" is ticked on the site's Plugins
     list (Actors row 2; Rule 2a)
@@ -1594,6 +1782,9 @@ Left out of the scenarios above, by reason:
     the row scenario 2 reads, less its "Next slide" (Rule 20)
   - another "Primary Citation Format", which changes only the citation
     "How to Cite" opens on (Settings bullet 26; Rule 29a)
+  - an open review on a journal whose "Competing Interests" is empty:
+    scenario 13's open review less its "Competing Interests" line
+    (Settings bullet 28; Rule 36)
 - **Register carries it**:
   - A1 (the block lists before Eidos's first save and after a return to
     the Default Theme; Rules 3, 4; scenario 1 passes both)
@@ -1605,6 +1796,12 @@ Left out of the scenarios above, by reason:
   - A24 (a locked galley on a journal that requires subscriptions;
     Settings bullet 22; Rule 29)
   - A25 ("Peer Review" on an article never reviewed; Rule 33)
+  - A30 (a review row's recommendation in the journal's words beside
+    the block's general labels; Rule 36; scenario 13 passes it)
+  - A31 (a review's own DOI address opened; Rule 36)
+  - A32 ("Sort by:" "Reviewer" with anonymous reviews; Rule 36;
+    scenario 13 reads the two choices without choosing one)
+  - A33 (the "Author Response" row's date; Rule 36)
   - A37 ("Editorial Masthead" listing a reviewer with a verified ORCID
     iD; Rule 45)
   - A41 (the signed-in Journal Manager's About pages without "Edit";
@@ -1623,6 +1820,7 @@ Left out of the scenarios above, by reason:
   - A59 (an article with no authors offering "View author roles and
     details"; Rule 28)
   - A62 ("Crossmark" on; Settings bullet 24; Rule 31)
+  - A64 (the "Cite this peer review" link pressed; Rule 36)
   - A65 (an "Author's Original" article with public comments on; Rule
     37)
   - A66 (an earlier version's "PDF" or "HTML" pressed on its page; Rule
@@ -1648,10 +1846,19 @@ Left out of the scenarios above, by reason:
   - A82 (a citation download under Eidos; Rule 29a)
   - A83 (Escape pressed in "How to Cite"; Rule 29a)
   - A84 (a long address in "How to Cite"; Rule 29a)
+  - A85 (a published "Version of Record" whose reviewers accepted and
+    none submitted; Rule 36e)
 - **No seed**:
-  - "Publicly Show Reviewer Comments" on, with public reviews, open and
-    anonymous, on the "Peer Review" tab: a review confirmed with "Mark
-    as Complete" cannot be seeded yet (Settings bullet 19; Rules 33, 36)
+  - a review's "Cite this peer review: {DOI}" line and a round's
+    "Author Response" row on the "Peer Review" tab: no key seeds a
+    review's DOI or an author's response (Rule 36)
+  - a round on a new version made with "Create New Version" as
+    "Published Manuscript Under Review", off the "Peer Review" tab and
+    "Peer review has not been completed yet." until that version is
+    published, then "Completed on {date}." with that round's last
+    submission and "Round 2" with "Published Manuscript Under Review
+    2.0": no key seeds a version's "Publication Stage" or a review
+    round on a later version (Rule 36d)
   - the font lists, offered only with the Google Fonts plugin, which
     the test installs do not carry (Settings bullet 13; Rule 11)
   - a category's picture on its page (Rule 40)
@@ -1754,6 +1961,7 @@ an entry notes otherwise; the team settles them on spec review.
 | [A70](#a70) | "Contact" shows phone numbers with no "Phone" label | ❓ | minor | — |
 | [A74](#a74) | The site's "Recent Issues" names no journal | ❓ | minor | — |
 | [A77](#a77) | A click on the person icon or "About" after the pointer rests on it closes the drop-down | ❓ | minor | — |
+| [A85](#a85) | "Completed on" links to a peer review record with nothing in it | ❓ | minor | — |
 
 ### All apps
 
@@ -2499,6 +2707,19 @@ window's right edge onto the page behind, where the reader expects it
 to wrap inside the window.
 Since: 2026-12-01 (new) · Basis: probe. <sup>f-a84</sup>
 
+<a id="a85"></a>
+**A85 — "Completed on" links to a peer review record with nothing in it** · ❓ · minor.
+On a published "Version of Record" whose reviewers accepted but none
+has submitted a review, "Reviewer Recommendations" reads "Completed on
+March 20, 2026. View the full peer review record." (the publication
+date), and the "peer review record" it links to reads "Peer review data
+is not yet available.": the reader is told review is complete and shown
+nothing.
+Question: what should an article whose peer review ended with no
+confirmed review read? Lean: 🐞; either "Peer review has not been
+completed yet.", or a "Peer Review" tab that says why it is empty.
+Since: 2026-12-09 (new) · Basis: probe. <sup>f-a85</sup>
+
 ---
 
 <a id="footnotes"></a>
@@ -2913,7 +3134,8 @@ after the sidebar's at 390 px; the sidebar's in their saved order under
 `peer-review` when `defaultReviewPublicVisibility`; `comments` when
 `$enablePublicComments` (count `allCommentsCount`); `metrics` always;
 `metadata`. A reka-ui tab root named `section` with `scrollTo`. Tab
-bodies: `tab-article.blade` (`submission.files.amendmentNotice`,
+bodies: `tab-article.blade` (`submission.files.amendmentNotice` over
+the publication's `summaryOfChanges`,
 `article.abstract`, `submission.plainLanguageSummary`,
 `submission.citations` with `plugins.themes.eidos.viewAllReferences`,
 `plugins.themes.eidos.authorDetails` and
@@ -2926,7 +3148,8 @@ bodies: `tab-article.blade` (`submission.files.amendmentNotice`,
 `peer-review-header.blade` and `peer-review-content.blade` (data from
 `OpenReviewComponent`: `SubmissionPeerReviewResource` exposes accepted,
 publicly visible, editor-confirmed reviews and drops rounds without one;
-the row title is `reviewerRecommendationDisplayText`; the author
+the row title is `reviewerRecommendationDisplayText`, its date and the
+open review's `$review['dateCompleted']`, the submission; the author
 response row's subtitle uses the loop's last `$review['dateCompleted']`;
 the by-reviewer grouping keys on `reviewerId`). The comment date:
 ui-library
@@ -2945,6 +3168,87 @@ references; "Metadata" with every block the article has a value for; the
 reviews, an author response and review DOIs, every row headed by a
 recommendation. No confirmed public review without a recommendation was
 reached, so Rule 36 names no other heading for a row.
+
+"Competing Interests" in a review (Rule 36, Settings bullet 28):
+`peer-review-content.blade` draws the section under
+`@if ($review['competingInterestsDeclared'])`, a flag
+`SubmissionPeerReviewResource` sends only for an open review, and a
+review carries a declaration only when the reviewer was asked, that is
+while the context's `competingInterests` is set. Test run 2026-12-10
+(OJS, the suite's scenario 13 green, beside a probe the same day): with
+`competingInterests` unset, Ada Alpha's opened review on "Storm Surges"
+read "March 10, 2026", "Ada Alpha", "University of Bergen", "The storm
+records are convincing." and no "Competing Interests"; with it written,
+an open review added "Competing Interests" / "No competing interests
+were disclosed."; an anonymous review ("Anonymous on March 10, 2026",
+"The wind data need a second season.") showed no "Competing Interests"
+either way.
+
+The peer review status (Rules 36a–36e, Settings bullet 27), since
+pkp/pkp-lib#13831 (merged 2026-12-09, lib/pkp `53ea785aa8`): the
+status line is lib/pkp `templates/components/metadata-blocks/peer-review.blade`
+(the "peer-review" block of note l, in Eidos's
+`Options::ARTICLE_SIDEBAR_METADATA_DEFAULT`), which reads
+`openReviewConfig.submissionPeerReviewSummary.reviewStatus`: `status`
+`complete` prints `openReview.statusCompleted` with `dateCompleted` in
+the long date format, anything else `openReview.peerReviewNotComplete`.
+`tab-peer-review.blade` reads the same `status` only to choose "Peer
+review data is not yet available.". The server draws both; the page
+sends no request to the peer review API. The ui-library
+`PkpOpenReviewSummary.vue` ("In progress since", "reviewers
+contributed") is mounted on no OJS page. The rules are
+`PKP\peerReview\OpenReviewStatusData`, `OpenPeerReviewVersionRules` (a
+published VoR ends peer review; rounds on a PMUR version count, an
+unpublished PMUR's only once published; `finalVersionDatesPublished()`
+supplies the VoR fallback date) and `PeerReviewLoader`. The signed-out
+`{journal}/api/v1/peerReviews/open/submissions/{id}/summary` carries
+`reviewStatus` (`status` `notStarted`, `inProgress` or `complete`;
+`dateStarted` the first invitation, `dateInProgress` the earliest
+acceptance of the first round, kept when a later round opens;
+`dateCompleted`), and `…/{id}` each counted round's `status`, which the
+pages never print. `dateCompleted` reads "2026-03-20" when it is the VoR's
+publication date and "2026-03-10 00:00:00" when it is a review's
+submission; `dateStarted` and `dateInProgress` always carry the time.
+OMP answers the same two addresses signed out (summary `complete`, the
+record with one round and the reviewer's name, 404 for an unknown id)
+and its book page shows none of it
+([Monograph landing page](U69-monograph-landing-page.md#a26) A26);
+OPS has no such address. Read 2026-12-10 at OJS `b499ee646f`, lib/pkp
+`dfed6d8628`, lib/ui-library `964319d1`. Live-probed 2026-12-10 (OJS
+and, for the API, OMP, two runs each on scratch journals, visitor and
+Reader; reviews seeded invited, accepted or completed, their dates and
+confirmations set in the database except one confirmed by the Section
+Editor through "Read Review" › "Mark as Complete", a version 2.0 made
+with "Create New Version" ("Published Manuscript Under Review (PMUR)",
+"Major Revision") and published from the publish panel): invited only,
+on a PMUR or a VoR, "not been completed yet" and "Peer review data is
+not yet available." (`notStarted`); two acceptances (March 5 and 7),
+the same lines (`inProgress`, `dateInProgress` March 5, `dateStarted`
+March 2); one review confirmed and one submitted March 12 unconfirmed,
+"not been completed yet", "Approved 1", the tab with the confirmed
+reviewer alone ("Accept Submission", "Ada Alpha on March 10, 2026"),
+then after "Mark as Complete" (December 10) "Completed on March 12,
+2026.", "Approved 1" and "Revisions Requested 1", the second row
+"Revisions Required", "Ben Beta on March 12, 2026", the block and its
+line beside the "Peer Review" tab, the same after a reload; minimum 2
+with two confirmed and one outstanding, and
+minimum 3 with two confirmed and none outstanding, "Completed on March
+12, 2026."; minimum 2 with one confirmed and one outstanding, "not been
+completed yet"; a second round with a reviewer accepted, "not been
+completed yet" and "Round 1" alone, with its review confirmed (April
+10) "Completed on April 10, 2026." and "Round 2" above "Round 1";
+version 2.0's confirmed round, "not been completed yet" and "Round 1"
+alone while 2.0 was unpublished, "Completed on April 10, 2026." and
+"Round 2" with "Published Manuscript Under Review 2.0" once published
+on December 10; a VoR published March 20 with one review confirmed
+(March 10) and one accepted, "Completed on March 10, 2026.", its
+round `complete`; the same with accepted reviews only, "Completed on
+March 20, 2026." (A85); the "peer review record" link opening "Peer
+Review" with `?section=peer-review`; the block on "Metadata"; a
+journal with "Publicly Show Reviewer Comments" off, no block (a review
+requested while it was off counts as none, `notStarted`); the Default
+Theme on the same states, no status anywhere (Cross-feature
+interactions). No crash, no response of 400 or more, no console error.
 
 <a id="fn-n"></a>
 **n — the viewers.** Eidos `templates/plugins/generic/pdfJsViewer/templates/display.blade`
@@ -3097,8 +3401,8 @@ the four message panels of Rule 53. On the validation-variant server
 server run the check and go through.
 
 <a id="fn-s1"></a>
-**s1 — scenario setup.** Scenarios 1 to 10 each run on their own scratch
-journals from `POST scenarios/context`, with throwaway `users[]`
+**s1 — scenario setup.** Scenarios 1 to 10 and 13 each run on their own
+scratch journals from `POST scenarios/context`, with throwaway `users[]`
 (password: the username twice; `manager` in every journal a Journal
 Manager acts on). A journal "on Eidos" is seeded with
 `plugins: {eidostheme: {enabled: true}}` and `theme: 'eidos'`, plus
@@ -3192,7 +3496,45 @@ unticks "Eidos" on the site's Plugins list and puts back `title: ""`
 `index.php/index`. Scenario 12: OMP and OPS `publicknowledge` as
 `manager.maya` (the Press Manager, the Preprint Server Manager); the
 control reads OJS `publicknowledge` as `manager.maya`; passwords as
-`docs/process/users.md` gives them.
+`docs/process/users.md` gives them. Scenario 13: "Coastal Studies" with
+`review: {defaultReviewMode: 'open', defaultReviewPublicVisibility: true, competingInterests: {en: 'Declare any competing interests.'}}`
+("Minimum Confirmed Reviews Required" is `numReviewsPerSubmission`, left
+unset at 0; with `competingInterests` a seeded `completed` review records
+"I do not have any competing interests", scenarios.md `reviewRounds[]`,
+and without it none, so no review shows "Competing Interests"),
+`issues: [{volume: 1, number: 1, year: 2026, published: true}]` and
+`users[]` `manager`, `sectionEditor` and the `externalReviewer`s "Ada"
+"Alpha" (`affiliation: 'University of Bergen'`), "Ben" "Beta" and "Cy"
+"Gamma"; each article `submitted: true` into that issue, the Section
+Editor in `participants[]`, `decisions: ['sendExternalReview']` and
+`reviewRounds[].reviewers[]` (scenarios.md `reviewRounds[]`): a
+confirmed review is `status: 'completed'` with `dateCompleted` and
+`confirmed: true`, an outstanding one `status: 'accepted'`, an invited
+one `status: 'invited'`. "Storm Surges": `published: true` (a "Version
+of Record 1.0", seed facts), `datePublished: '2026-04-20'`, two
+`reviewRounds` entries, the first Ada Alpha's
+(`comments: 'The storm records are convincing.'`,
+`dateCompleted: '2026-03-10'`), the second Ben Beta's
+(`dateCompleted: '2026-04-10'`) and Cy Gamma's. "Coastal Dunes":
+`published: true`, Ada Alpha `invited`. "Tidal Patterns": Ada Alpha
+(`recommendation: 'accept'`, `dateCompleted: '2026-03-10'`, confirmed),
+Ben Beta (`recommendation: 'pendingRevisions'`,
+`dateCompleted: '2026-03-12'`, not confirmed) and Cy Gamma `accepted`,
+seeded unpublished and on to Production
+(`decisions: ['sendExternalReview', 'accept', 'sendToProduction']`),
+then published on screen by `manager`, as the Control of
+[Publish schedule & versions](U49-publish-schedule-and-versions.md)
+scenario 6 does: "Schedule For Publication", "Published Manuscript Under
+Review (PMUR)" and "Major Revision" in "Review Publishing Details", the
+round as it arrives, the published issue in "Issue", "Confirm", then
+"Publish" (no key seeds a version's stage, scenarios.md). "Dry Lands":
+`review: {defaultReviewMode: 'anonymous', defaultReviewPublicVisibility: true, competingInterests: {en: 'Declare any competing interests.'}}`,
+an `externalReviewer` "Di" "Delta"
+(`affiliation: 'University of Oslo'`) and "Desert Winds"
+`published: true` with Di Delta's review
+(`comments: 'The wind data need a second season.'`,
+`dateCompleted: '2026-03-10'`, `confirmed: true`). The Section Editor
+and the Journal Manager sign in through the site's login.
 
 <a id="fn-t"></a>
 **t — pages not drawn.** Core pages Eidos has no Blade for: lib/pkp
@@ -3983,6 +4325,18 @@ the "APA" and "MLA" citations' address
 "http://127.0.0.1:8650/index.php/{a 20-character path}/article/view/181"
 running past the window's right edge over the page behind.
 
+<a id="fn-f-a85"></a>
+**f-a85** — Note m: `OpenPeerReviewVersionRules` ends peer review at a
+published VoR and `finalVersionDatesPublished()` dates it with the
+publication when no review was confirmed, while `tab-peer-review.blade`
+lists only confirmed public reviews and prints "Peer review data is not
+yet available." when there are none. Live-probed 2026-12-10 (two runs):
+two articles published as "Version of Record 1.0" on March 20, one with
+two reviewers accepted and one with one, nothing submitted: "Completed
+on March 20, 2026. View the full peer review record." and, on "Peer
+Review", "Peer review data is not yet available."; the summary's
+`reviewStatus` `complete` with `dateCompleted` "2026-03-20".
+
 ## Reference — entry points & surfaces
 
 | Entry | Path | Atom |
@@ -4000,6 +4354,7 @@ running past the window's right edge over the page behind.
 | About pages | `{journal}/about`, `about/submissions`, `about/contact`, `about/editorialMasthead`, `about/editorialHistory`, `about/privacy` | — |
 | Login, reset, register | `{journal}/login`, `login/lostPassword`, `user/register` | — |
 | Theme options API | `PUT {journal}/api/v1/contexts/{id}/theme` | — |
+| Open peer review record and status (signed out; no page reads it) | `GET {journal}/api/v1/peerReviews/open/submissions/{id}`, `…/{id}/summary` | — |
 
 ## Reference — code anchors
 
@@ -4014,6 +4369,8 @@ running past the window's right edge over the page behind.
   (`displaySystemMessage()`, `getActiveTheme()`, `smartyPathToViewName()`),
   `classes/components/forms/context/PKPThemeForm.php`,
   `classes/components/OpenReviewComponent.php`,
+  `classes/peerReview/{OpenReviewStatusData,OpenPeerReviewVersionRules,PeerReviewLoader}.php`
+  (the peer review status, Rules 36a–36e),
   `templates/components/{homepage-blocks,metadata-blocks}/*.blade`,
   `templates/components/{announcement-summary,date-select}.blade`.
 - OJS: `classes/view/{HomepageBlocksRegistry,MetadataBlocksRegistry}.php`,

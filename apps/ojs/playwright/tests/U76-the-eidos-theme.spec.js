@@ -3,7 +3,7 @@
  * @file playwright/tests/U76-the-eidos-theme.spec.js
  *
  * The Eidos theme — OJS suite, the parallel part: scenarios 1, 3, 4, 5, 6,
- * 8, 9 and 10 (all {OJS}). Scenarios 2 and 7 (queued jobs) and 11 (the
+ * 8, 9, 10 and 13 (all {OJS}). Scenarios 2 and 7 (queued jobs) and 11 (the
  * site's own plugins and theme, `@solo`) are in
  * ./serial/U76-the-eidos-theme.spec.js. Scenario 12 is the {OMP OPS}
  * absence; its control (the seeded journal's Plugins list with "Eidos"
@@ -14,9 +14,9 @@
  * Deliberately NOT covered (register IDs from the spec's Findings register;
  * a 🐞 is never asserted as the contract, a ❓ is parked, not a gap; the
  * spec's Coverage section is the record of everything else left out):
- * A1, A3, A4, A9, A10, A18, A22, A23, A34, A38, A39, A60, A61, A63, A66,
- * A68, A69, A70, A72, A73, A75, A77, A79, A81 (each scenario's own "not
- * read" words).
+ * A1, A3, A4, A9, A10, A18, A22, A23, A25, A30, A34, A38, A39, A60, A61,
+ * A63, A66, A68, A69, A70, A72, A73, A75, A77, A79, A81, A85 (each
+ * scenario's own "not read" words).
  *
  * Seeding: scenario endpoints only (footnote s1). Every scenario runs on its
  * own scratch journal with throwaway accounts (the username twice as
@@ -30,14 +30,21 @@
  * workflow ("Create New Version"), as footnote s1 says. S10 registers on
  * the validation-variant server under the Default Theme, then the Journal
  * Manager chooses "Eidos" on the "Theme" tab, as footnote s1 says. S8's
- * custom page is seeded (`navigationMenuItems[]`).
+ * custom page is seeded (`navigationMenuItems[]`). S13's reviews are
+ * seeded public and confirmed (`review`, `reviewRounds[].reviewers[]`
+ * `confirmed`); "Tidal Patterns" is seeded to Production and published on
+ * screen as "Published Manuscript Under Review", as footnote s1 says, and
+ * both journals also carry Reviewer Guidance's "Competing Interests"
+ * (`review.competingInterests`), without which no review shows that part.
  */
 const {test: base, expect} = require('../support/fixtures.js');
 const {PluginsTab} = require('../../../../shared/playwright/pages/CustomContentPages.js');
-const {ThemeSettings, EidosSite} = require('../pages/EidosPages.js');
+const {ThemeSettings, EidosSite, ReviewSetupSettings} = require('../pages/EidosPages.js');
 const {PublishScreen} = require('../pages/PublishSchedulePages.js');
 const {WorkflowPage} = require('../../../../shared/playwright/pages/WorkflowPage.js');
 const {RegisterPage} = require('../pages/RegistrationPages.js');
+const {EditorialDashboardPage} = require('../../../../shared/playwright/pages/EditorialDashboardPage.js');
+const {WorkflowPage: ReviewWorkflowPage, openReviewDetails, markReviewComplete} = require('../pages/ReviewStagePages.js');
 
 const T = 30_000;
 
@@ -131,6 +138,17 @@ async function actorPage(asUser, username) {
 /** Today's date as the journal prints it ("December 3, 2026"), the servers' clock (UTC). */
 function todayLong() {
     return new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'});
+}
+
+/**
+ * A round's "{reviewer} on {date}" lines as a set: the tab orders the rows
+ * of one round by nothing the spec states (parallel lesson 14c).
+ */
+async function expectBylineSet(bylines, lines) {
+    await expect(bylines).toHaveCount(lines.length);
+    for (const line of lines) {
+        await expect(bylines.filter({hasText: whole(line)})).toHaveCount(1);
+    }
 }
 
 /** The visible words of a locator, white space collapsed. */
@@ -1379,5 +1397,234 @@ test.describe('the Eidos theme', () => {
         await expect(visitor.getByRole('link', {name: 'Register', exact: true}).first()).toBeVisible();
         await expect(site.panel).toHaveCount(0);
         await expect(visitor.locator('header').first()).toContainText('Coastal Studies');
+    });
+
+    test('S13: an article\'s public peer review and its status', async ({asUser, ojsApi, visitor}, testInfo) => {
+        test.slow();
+        const tag = makeTag('s13', testInfo);
+        const dry = `${tag}d`;
+        const [ada, ben, cy, editor, author] = ['ra', 'rb', 'rc', 'se', 'au'].map((k) => `${tag}${k}`);
+        const di = `${dry}rd`;
+        // "Competing Interests" shows only for a review that answered the
+        // question, which a journal asks only with Reviewer Guidance's
+        // "Competing Interests" written (Rule 36, Settings bullet 28;
+        // footnote s1): both journals carry it, so the anonymous review's
+        // absence is read against the open one's.
+        const REVIEW_GUIDANCE = {competingInterests: {en: 'Declare any competing interests.'}};
+        const issue = {volume: 1, number: 1, year: 2026};
+        const [{manager}] = await Promise.all([
+            seedJournal(ojsApi, tag, {
+                ...EIDOS,
+                context: {name: 'Coastal Studies'},
+                review: {defaultReviewMode: 'open', defaultReviewPublicVisibility: true, ...REVIEW_GUIDANCE},
+                issues: [{...issue, published: true}],
+                users: [
+                    user(editor, 'Sid', 'Editor', ['sectionEditor']),
+                    user(author, 'Ana', 'Ruiz', ['author']),
+                    user(ada, 'Ada', 'Alpha', ['externalReviewer'], {affiliation: 'University of Bergen'}),
+                    user(ben, 'Ben', 'Beta', ['externalReviewer']),
+                    user(cy, 'Cy', 'Gamma', ['externalReviewer']),
+                ],
+            }),
+            seedJournal(ojsApi, dry, {
+                ...EIDOS,
+                context: {name: 'Dry Lands'},
+                review: {defaultReviewMode: 'anonymous', defaultReviewPublicVisibility: true, ...REVIEW_GUIDANCE},
+                users: [user(`${dry}au`, 'Ana', 'Ruiz', ['author']), user(di, 'Di', 'Delta', ['externalReviewer'], {affiliation: 'University of Oslo'})],
+            }),
+        ]);
+        const article = {context: tag, submitter: author, submitted: true, participants: [{username: editor, role: 'sectionEditor'}]};
+        const [storm, tidal, dunes, winds] = await Promise.all([
+            ojsApi.createSubmission({
+                ...article,
+                tag: `${tag}a`,
+                title: 'Storm Surges',
+                published: true,
+                issue,
+                datePublished: '2026-04-20',
+                decisions: ['sendExternalReview'],
+                reviewRounds: [
+                    {reviewers: [{username: ada, status: 'completed', comments: 'The storm records are convincing.', dateCompleted: '2026-03-10', confirmed: true}]},
+                    {reviewers: [{username: ben, status: 'completed', dateCompleted: '2026-04-10', confirmed: true}, {username: cy, status: 'accepted'}]},
+                ],
+            }),
+            ojsApi.createSubmission({
+                ...article,
+                tag: `${tag}b`,
+                title: 'Tidal Patterns',
+                decisions: ['sendExternalReview', 'accept', 'sendToProduction'],
+                reviewRounds: [{reviewers: [
+                    {username: ada, status: 'completed', recommendation: 'accept', dateCompleted: '2026-03-10', confirmed: true},
+                    {username: ben, status: 'completed', recommendation: 'pendingRevisions', dateCompleted: '2026-03-12'},
+                    {username: cy, status: 'accepted'},
+                ]}],
+            }),
+            ojsApi.createSubmission({
+                ...article,
+                tag: `${tag}c`,
+                title: 'Coastal Dunes',
+                published: true,
+                issue,
+                decisions: ['sendExternalReview'],
+                reviewRounds: [{reviewers: [{username: ada, status: 'invited'}]}],
+            }),
+            ojsApi.createSubmission({
+                tag: `${dry}w`,
+                context: dry,
+                submitter: `${dry}au`,
+                submitted: true,
+                title: 'Desert Winds',
+                published: true,
+                decisions: ['sendExternalReview'],
+                reviewRounds: [{reviewers: [{username: di, status: 'completed', comments: 'The wind data need a second season.', dateCompleted: '2026-03-10', confirmed: true}]}],
+            }),
+        ]);
+
+        // "Tidal Patterns" published as "Published Manuscript Under Review
+        // 1.0" by the Journal Manager, the round as it arrives, into the
+        // published issue (footnote s1; U49 scenario 6's Control).
+        const managerPage = await actorPage(asUser, manager);
+        const pub = new PublishScreen(managerPage, tag);
+        await pub.gotoWorkflow(tidal.submissionId);
+        await pub.openEntry('Title & Abstract');
+        const panel = await pub.openPublishPanel();
+        await expect(pub.reviewRoundPicker(panel)).toHaveText(/Round 1/);
+        await panel.locator('select[name="versionStage"]').selectOption('PMUR');
+        await panel.locator('select[name="versionIsMinor"]').selectOption('false');
+        await pub.awaitAssignmentPreselected(panel);
+        await panel.getByRole('radio', {name: 'Assign To Current/Back Issue'}).check();
+        await pub.selectIssueOption(panel, /Vol\. 1 No\. 1 \(2026\)/);
+        await panel.getByRole('button', {name: 'Confirm', exact: true}).click();
+        const confirm = pub.confirmationDialog('Are you sure you want to publish this?');
+        await expect(confirm).toContainText('Published Manuscript Under Review 1.0', {timeout: T});
+        await pub.confirmPublish(confirm, 'Publish');
+        await expect(managerPage.getByRole('button', {name: 'Unpublish', exact: true})).toBeVisible({timeout: T});
+
+        const NOT_COMPLETE = whole('Peer review has not been completed yet. View the full peer review record.');
+        const site = new EidosSite(visitor, tag);
+
+        // A published article, a review still outstanding (Rules 33, 36a, 36e).
+        await site.goto(`/article/view/${storm.submissionId}`);
+        await expect(site.articleTitle).toHaveText(whole('Storm Surges'));
+        await expect(site.tabs).toHaveText([whole('Article'), whole('Peer Review'), whole('Metrics'), whole('Metadata')]);
+        await expect(site.reviewBlock().locator('.metadata-block-title')).toHaveText(whole('Reviewer Recommendations'));
+        await expect(site.reviewStatus()).toHaveText(whole('Completed on April 10, 2026. View the full peer review record.'));
+
+        // "peer review record": the "Peer Review" tab in place, the address
+        // "?section=peer-review" (Rules 33, 36a).
+        const articleUrl = visitor.url().replace(/[?#].*$/, '');
+        await site.reviewRecordLink().click();
+        await expect(site.tab('Peer Review')).toHaveAttribute('data-state', 'active');
+        await expect(visitor).toHaveURL(/\?section=peer-review$/);
+        expect(visitor.url().replace(/[?#].*$/, '')).toBe(articleUrl);
+        // No round headed "In progress" or "Completed" (Rule 36a): its
+        // headings read "Round 2" and "Round 1" alone.
+        await expect(site.reviewRoundTitles).toHaveText([whole('Round 2'), whole('Round 1')]);
+        await expect(site.peerReviewPanel).not.toContainText('In progress');
+        await expect(site.peerReviewPanel).not.toContainText('Completed');
+        // "Metadata" lists the block with the same line (Rule 36a).
+        await site.openTab('Metadata');
+        await expect(site.reviewBlock(site.activePanel).locator('.metadata-block-title')).toHaveText(whole('Reviewer Recommendations'));
+        await expect(site.reviewStatus(site.activePanel)).toHaveText(whole('Completed on April 10, 2026. View the full peer review record.'));
+
+        // Two rounds, newest first (Rules 36, 36d, 36e); the rows'
+        // recommendation words are not read (A30).
+        await site.openTab('Peer Review');
+        await expect(site.reviewRoundTitles).toHaveText([whole('Round 2'), whole('Round 1')]);
+        await expect(site.reviewRoundVersions).toHaveText([whole('Version of Record 1.0'), whole('Version of Record 1.0')]);
+        await expect(site.reviewSortChoices).toHaveText([whole('Review Round'), whole('Reviewer')]);
+        await expect(site.reviewBylines(site.reviewRound(2))).toHaveText([whole('Ben Beta on April 10, 2026')]);
+        await expect(site.reviewBylines(site.reviewRound(1))).toHaveText([whole('Ada Alpha on March 10, 2026')]);
+        await expect(site.reviewRound(2)).not.toContainText('Cy Gamma');
+
+        // An open review (Rule 36).
+        const adaRow = site.reviewItem('Ada Alpha', site.reviewRound(1));
+        await expect(site.reviewToggle(adaRow)).toHaveText(whole('View Review'));
+        const adaReview = site.reviewParts(await site.openReview(adaRow));
+        await expect(adaReview.date).toHaveText(whole('March 10, 2026'));
+        await expect(adaReview.name).toHaveText(whole('Ada Alpha'));
+        await expect(adaReview.affiliation).toHaveText(whole('University of Bergen'));
+        await expect(adaReview.comments).toHaveText([whole('The storm records are convincing.')]);
+        await expect(adaReview.competingInterests).toBeVisible();
+        await expect(adaReview.competingInterests.getByRole('heading')).toHaveText(whole('Competing Interests'));
+        await expect(adaReview.competingInterestsStatement).toHaveText(whole('No competing interests were disclosed.'));
+        await expect(site.reviewToggle(adaRow)).toHaveText(whole('Hide Review'));
+
+        // Reviewers only invited: a published "Version of Record" not
+        // completed (Rules 36a, 36e).
+        await site.goto(`/article/view/${dunes.submissionId}`);
+        await expect(site.articleTitle).toHaveText(whole('Coastal Dunes'));
+        await expect(site.metadataBlock('version', site.sidebar)).toContainText('Version of Record 1.0');
+        await expect(site.reviewStatus()).toHaveText(NOT_COMPLETE);
+
+        // An anonymous review (Rule 36): the date and the comments, no name,
+        // affiliation or "Competing Interests", which the open review above
+        // showed under the same Reviewer Guidance.
+        const drySite = new EidosSite(visitor, dry);
+        await drySite.goto(`/article/view/${winds.submissionId}`);
+        await expect(drySite.articleTitle).toHaveText(whole('Desert Winds'));
+        await drySite.openTab('Peer Review');
+        await expect(drySite.reviewRoundTitles).toHaveText([whole('Round 1')]);
+        await expect(drySite.reviewBylines(drySite.reviewRound(1))).toHaveText([whole('Anonymous on March 10, 2026')]);
+        const anonymousRow = drySite.reviewItem('Anonymous', drySite.reviewRound(1));
+        const anonymous = drySite.reviewParts(await drySite.openReview(anonymousRow));
+        await expect(anonymous.comments).toHaveText([whole('The wind data need a second season.')]);
+        await expect(anonymous.date).toHaveText(whole('March 10, 2026'));
+        await expect(drySite.peerReviewPanel).not.toContainText('Di Delta');
+        await expect(drySite.peerReviewPanel).not.toContainText('University of Oslo');
+        await expect(anonymous.affiliation).toHaveCount(0);
+        await expect(anonymous.name).toHaveText(/^\s*$/);
+        await expect(anonymous.competingInterests).toHaveCount(0);
+        await expect(drySite.peerReviewPanel).not.toContainText('Competing Interests');
+
+        // Not completed yet, a review not confirmed (Rules 36a, 36b).
+        await site.goto(`/article/view/${tidal.submissionId}`);
+        await expect(site.articleTitle).toHaveText(whole('Tidal Patterns'));
+        await expect(site.metadataBlock('version', site.sidebar)).toContainText('Published Manuscript Under Review 1.0');
+        await expect(site.reviewRecommendations()).toHaveText([whole('Approved 1')]);
+        await expect(site.reviewStatus()).toHaveText(NOT_COMPLETE);
+        await site.openTab('Peer Review');
+        await expect(site.reviewRoundTitles).toHaveText([whole('Round 1')]);
+        await expect(site.reviewBylines(site.reviewRound(1))).toHaveText([whole('Ada Alpha on March 10, 2026')]);
+        await expect(site.peerReviewPanel).not.toContainText('Ben Beta');
+
+        // The Section Editor confirms Ben Beta's review: the Dashboard, the
+        // review round, "Read Review", "Mark as Complete" and "Mark this
+        // review as complete?" (U27 "Read Review").
+        const editorPage = await actorPage(asUser, editor);
+        const dashboard = new EditorialDashboardPage(editorPage, tag);
+        await dashboard.goto();
+        const workflow = new WorkflowPage(editorPage, tag);
+        await workflow.openFromRow(dashboard.row('Tidal Patterns'), tidal.submissionId);
+        await workflow.selectRound(1);
+        const benRow = new ReviewWorkflowPage(editorPage, tag).panel('Reviewers').getByRole('row').filter({hasText: 'Ben Beta'});
+        await markReviewComplete(editorPage, await openReviewDetails(editorPage, benRow));
+
+        // Confirmed, a review still outstanding (Rule 36b).
+        await site.reload();
+        await expect(site.reviewRecommendations()).toHaveText([whole('Approved 1'), whole('Revisions Requested 1')]);
+        await expect(site.reviewStatus()).toHaveText(NOT_COMPLETE);
+        await site.openTab('Peer Review');
+        await expectBylineSet(site.reviewBylines(site.reviewRound(1)), ['Ada Alpha on March 10, 2026', 'Ben Beta on March 12, 2026']);
+
+        // "Minimum Confirmed Reviews Required" at 2 (Rules 36b, 36c;
+        // Settings bullet 27): complete, dated with Ben Beta's submission.
+        const reviewSetup = new ReviewSetupSettings(managerPage, tag);
+        await reviewSetup.goto();
+        await expect(reviewSetup.minimumLabel()).toHaveCount(1);
+        await reviewSetup.saveMinimum(2);
+        await site.reload();
+        await expect(site.reviewStatus()).toHaveText(whole('Completed on March 12, 2026. View the full peer review record.'));
+
+        // Control: Cy Gamma, accepted and not submitted on both articles, is
+        // named on neither "Peer Review" tab (Rule 36), beside the reviewers
+        // it does name.
+        await site.openTab('Peer Review');
+        await expectBylineSet(site.reviewBylines(), ['Ada Alpha on March 10, 2026', 'Ben Beta on March 12, 2026']);
+        await expect(site.peerReviewPanel).not.toContainText('Cy Gamma');
+        await site.goto(`/article/view/${storm.submissionId}`);
+        await site.openTab('Peer Review');
+        await expect(site.reviewBylines()).toHaveText([whole('Ben Beta on April 10, 2026'), whole('Ada Alpha on March 10, 2026')]);
+        await expect(site.peerReviewPanel).not.toContainText('Cy Gamma');
     });
 });

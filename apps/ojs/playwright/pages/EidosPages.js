@@ -19,7 +19,12 @@
  *   Eidos: the header (desktop and narrow), the account drop-down, the
  *   footer, the home page's blocks, the issue, archive, article, galley,
  *   search, category, announcement and About pages, and the panel pages
- *   (Login, Reset Password, registration, messages).
+ *   (Login, Reset Password, registration, messages), and, since the
+ *   revision of 2026-12-10 (scenario 13), the "Reviewer Recommendations"
+ *   block with its peer review status line and the "Peer Review" tab's
+ *   rounds and reviews (`reviewStatus`, `openReview`, …);
+ * - `ReviewSetupSettings`: Settings › Workflow › "Review" › "Setup", only
+ *   "Minimum Confirmed Reviews Required" typed and saved (scenario 13).
  *
  * DOM shapes, from the claim check's notes (`.reports/U76/screen-notes.md`)
  * and this suite's probes (2026-12-03): the home page has no `main`, its
@@ -505,6 +510,130 @@ class EidosSite extends BasePage {
         return this.activePanel.getByRole('region', {name: 'Comments'}).getByRole('article');
     }
 
+    /**
+     * Press an article tab ("Peer Review", "Metadata", …) and wait until it
+     * is the shown one. A press before the page's script has mounted the
+     * tabs is lost without a sound, so it is pressed again until it holds.
+     */
+    async openTab(name) {
+        const tab = this.tab(name);
+        await expect(async () => {
+            if ((await tab.getAttribute('data-state')) !== 'active') await tab.click();
+            await expect(tab).toHaveAttribute('data-state', 'active', {timeout: 3_000});
+        }).toPass({timeout: T});
+    }
+
+    // -- "Reviewer Recommendations" and the "Peer Review" tab (Rules 36, 36a) --
+
+    /**
+     * The "Reviewer Recommendations" block (`metadata-block-id-peer-review`),
+     * the sidebar's by default. The "Metadata" tab's panel carries a second
+     * copy, so a read of the block names its scope.
+     */
+    reviewBlock(scope = this.sidebar) {
+        return this.metadataBlock('peer-review', scope);
+    }
+
+    /** The block's status line ("Completed on {date}. View the full peer review record." or "Peer review has not been completed yet. …"). */
+    reviewStatus(scope = this.sidebar) {
+        return this.reviewBlock(scope).locator('.metadata-block-peer-review-status');
+    }
+
+    /** The block's recommendation counts, one entry each ("Approved 1"). */
+    reviewRecommendations(scope = this.sidebar) {
+        return this.reviewBlock(scope).locator('li.metadata-block-peer-review-list-item');
+    }
+
+    /** The status line's "peer review record" link. */
+    reviewRecordLink(scope = this.sidebar) {
+        return this.reviewStatus(scope).getByRole('link', {name: 'peer review record', exact: true});
+    }
+
+    /** The "Peer Review" tab's content (drawn by the server, present while the tab is shown). */
+    get peerReviewPanel() {
+        return this.activePanel.locator('.article-tab-peer-review');
+    }
+
+    /** "Sort by:"'s choices ("Review Round", "Reviewer"). */
+    get reviewSortChoices() {
+        return this.peerReviewPanel.getByRole('tablist', {name: 'Sort by:'}).getByRole('tab');
+    }
+
+    /** The rounds as "Review Round" lists them, in page order (each a `section.peer-reviews` region "Round {n}"). */
+    get reviewRounds() {
+        return this.reviewRoundList.locator('section.peer-reviews');
+    }
+
+    /** One round by its number. */
+    reviewRound(n) {
+        return this.reviewRoundList.getByRole('region', {name: `Round ${n}`, exact: true});
+    }
+
+    /** The rounds' headings ("Round 2", "Round 1"), in page order. */
+    get reviewRoundTitles() {
+        return this.reviewRounds.locator('.peer-reviews-title');
+    }
+
+    /** The rounds' version lines ("Version of Record 1.0"), in page order. */
+    get reviewRoundVersions() {
+        return this.reviewRounds.locator('.peer-reviews-subtitle');
+    }
+
+    /** "Sort by:" "Review Round"'s list, the one the tab opens on. */
+    get reviewRoundList() {
+        return this.peerReviewPanel.getByRole('tabpanel', {name: 'Review Round'});
+    }
+
+    /** A round's (or the "Review Round" list's) review rows. */
+    reviewItems(scope = this.reviewRoundList) {
+        return scope.locator('.peer-reviews-item');
+    }
+
+    /** The rows' "{reviewer} on {date}" lines, in page order. */
+    reviewBylines(scope = this.reviewRoundList) {
+        return this.reviewItems(scope).locator('.peer-review-trigger-subtitle');
+    }
+
+    /** The row whose "{reviewer} on {date}" line holds the text. */
+    reviewItem(text, scope = this.reviewRoundList) {
+        return this.reviewItems(scope).filter({has: this.page.locator('.peer-review-trigger-subtitle', {hasText: text})});
+    }
+
+    /**
+     * A row's shown toggle word, "View Review" or "Hide Review": the trigger
+     * carries both and shows one, so only the visible one is read.
+     */
+    reviewToggle(item) {
+        return item.locator('.peer-review-trigger-toggle-text:visible');
+    }
+
+    /**
+     * Press a row's "View Review" and return the opened review
+     * (`.peer-review-content`). Like "Cite", a press before the page's
+     * script has mounted the row is lost: press again until it opens.
+     */
+    async openReview(item) {
+        const trigger = item.locator('.peer-review-trigger');
+        const content = item.locator('.peer-review-content');
+        await expect(async () => {
+            if ((await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+            await expect(content).toBeVisible({timeout: 3_000});
+        }).toPass({timeout: T});
+        return content;
+    }
+
+    /** The parts of an opened review (`openReview()`'s answer). */
+    reviewParts(content) {
+        return {
+            date: content.locator('time.peer-review-content-date'),
+            name: content.locator('.peer-review-content-author-name'),
+            affiliation: content.locator('.peer-review-content-author-affiliation'),
+            comments: content.locator('.peer-review-content-comment'),
+            competingInterests: content.getByRole('region', {name: 'Competing Interests', exact: true}),
+            competingInterestsStatement: content.locator('.peer-review-content-competing-interests-statement'),
+        };
+    }
+
     /** The "Version" block's "Version history" list, opened; returns its links. */
     async openVersionHistory() {
         await this.metadataBlock('version', this.sidebar).getByRole('button', {name: 'Version history'}).click();
@@ -599,4 +728,54 @@ class EidosSite extends BasePage {
     }
 }
 
-module.exports = {EidosThemeForm, ThemeSettings, SitePlugins, EidosSite};
+// ---------------------------------------------------------------------------
+// Settings › Workflow › "Review" › "Setup" (the minimum of confirmed reviews)
+// ---------------------------------------------------------------------------
+
+/**
+ * The Journal Manager's Settings › Workflow › "Review" › "Setup" form, as
+ * far as U76 scenario 13 uses it: "Minimum Confirmed Reviews Required"
+ * (`numReviewsPerSubmission`) typed and saved. The form saves through the
+ * context API (`api/v1/contexts/{id}`); "Save" waits for that answer.
+ */
+class ReviewSetupSettings extends BasePage {
+    /**
+     * @param {import('@playwright/test').Page} page
+     * @param {string} contextPath
+     */
+    constructor(page, contextPath) {
+        super(page);
+        this.contextPath = contextPath;
+        this.minimumBox = page.locator('input[name="numReviewsPerSubmission"]');
+        this.form = page.locator('form').filter({has: this.minimumBox});
+    }
+
+    /** Open Settings › Workflow and its "Review" tab ("Setup" is its first). */
+    async goto() {
+        await this.page.goto(`/index.php/${this.contextPath}/management/settings/workflow`);
+        const reviewTab = this.page.locator('#review-button');
+        await expect(async () => {
+            if (!(await this.minimumBox.isVisible())) await reviewTab.click();
+            await expect(this.minimumBox).toBeVisible({timeout: 3_000});
+        }).toPass({timeout: T});
+    }
+
+    /** The minimum's label as the form reads it. */
+    minimumLabel() {
+        return this.form.locator('label').filter({hasText: 'Minimum Confirmed Reviews Required'});
+    }
+
+    /** Type the minimum and press the form's "Save", bounded by the context API's answer. */
+    async saveMinimum(value) {
+        await this.minimumBox.fill(String(value));
+        const saved = this.page.waitForResponse(
+            (r) => r.request().method() !== 'GET' && /\/api\/v1\/contexts\/\d+$/.test(r.url().split('?')[0]),
+            {timeout: T}
+        );
+        await this.form.getByRole('button', {name: 'Save', exact: true}).click();
+        const answer = await saved;
+        expect(answer.status(), 'the Review Setup save').toBe(200);
+    }
+}
+
+module.exports = {EidosThemeForm, ThemeSettings, SitePlugins, EidosSite, ReviewSetupSettings};
