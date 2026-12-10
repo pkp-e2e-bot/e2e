@@ -357,12 +357,18 @@ test.describe('author response to reviews', () => {
             title: `Submission ${tag} A`,
             reviewers: [{username: 'reviewer.julia', status: 'accepted'}],
         });
+        // Submitted but not yet confirmed with "Mark as Complete" (Rule 3).
+        const unconfirmed = await seedReviewedRound(ojsApi, tag + 'c', {
+            title: `Submission ${tag} C`,
+            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+        });
         const ready = await seedReviewedRound(ojsApi, tag + 'b', {
             title: `Submission ${tag} B`,
             reviewers: [
                 {
                     username: 'reviewer.julia',
                     status: 'completed',
+                    confirmed: true,
                     recommendation: 'pendingRevisions',
                     comments: 'The method needs a control group.',
                 },
@@ -375,11 +381,22 @@ test.describe('author response to reviews', () => {
         const table = new AuthorResponseTable(page);
         const requestPage = new RequestAuthorResponsePage(page, JOURNAL);
 
-        // The not-ready submission: one row, the Author, "Awaiting reviews",
-        // "Request Response" greyed.
+        // The not-ready submission: one row, the Author, "Awaiting reviews or
+        // editor confirmation", "Request Response" greyed.
         await workflow.gotoEditorial(notReady.submissionId);
         await table.expectVisible();
         await expect(table.rows()).toHaveCount(1);
+        await table.expectStatus(ALEX, STATUS.awaiting);
+        await expect(table.requestResponseButton()).toBeDisabled();
+
+        // Every review in but none confirmed: still the waiting wording, the
+        // button greyed; the Reviewers panel shows the review submitted (the
+        // positive control that the round holds it).
+        await workflow.gotoEditorial(unconfirmed.submissionId);
+        await table.expectVisible();
+        await expect(
+            workflow.panel('Reviewers').getByRole('row').filter({hasText: 'Julia Reviewer'})
+        ).toContainText(/Review Submitted|Read Review/);
         await table.expectStatus(ALEX, STATUS.awaiting);
         await expect(table.requestResponseButton()).toBeDisabled();
 
@@ -472,7 +489,7 @@ test.describe('author response to reviews', () => {
         const tag = makeTag('s2', testInfo);
         const startDay = installDay();
         const {submissionId, title} = await seedReviewedRound(ojsApi, tag, {
-            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+            reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
         });
 
         // The editor sends the request.
@@ -582,7 +599,7 @@ test.describe('author response to reviews', () => {
         const tag = makeTag('s3', testInfo);
         const startDay = installDay();
         const {submissionId, reviewRoundId, title} = await seedReviewedRound(ojsApi, tag, {
-            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+            reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
         });
 
         // Reach scenario 2's state: request sent, one author response.
@@ -959,7 +976,7 @@ test.describe('author response to reviews', () => {
         test.setTimeout(300_000);
         const tag = makeTag('s6', testInfo);
         const {submissionId, reviewRoundId, title} = await seedReviewedRound(ojsApi, tag, {
-            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+            reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
             participants: [
                 {username: 'sectioneditor.ana', role: 'sectionEditor'},
                 {username: 'assistant.rita', role: 'funding'},
@@ -967,15 +984,15 @@ test.describe('author response to reviews', () => {
             ],
         });
         // A second and a third submission of the Author's, each with its one
-        // review in and never asked, for the typed address's ways out.
+        // review in and confirmed, never asked, for the typed address's ways out.
         const second = await seedReviewedRound(ojsApi, `${tag}d`, {
             title: `Second ${tag}`,
-            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+            reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
             participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}],
         });
         const third = await seedReviewedRound(ojsApi, `${tag}e`, {
             title: `Third ${tag}`,
-            reviewers: [{username: 'reviewer.julia', status: 'completed'}],
+            reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}],
             participants: [{username: 'sectioneditor.ana', role: 'sectionEditor'}],
         });
         const DENIED = 'The current role does not have access to this operation.';
@@ -1113,7 +1130,7 @@ test.describe('author response to reviews', () => {
         // builds round 2 (footnote s), so round 1 is past and round 2 current.
         const {submissionId, reviewRoundIds, title} = await seedReviewedRound(ojsApi, tag, {
             reviewRounds: [
-                {reviewers: [{username: 'reviewer.julia', status: 'completed'}]},
+                {reviewers: [{username: 'reviewer.julia', status: 'completed', confirmed: true}]},
                 {reviewers: [{username: 'reviewer.paul', status: 'accepted'}]},
             ],
         });

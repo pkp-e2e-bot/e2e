@@ -49,7 +49,7 @@ const anyDay = (days) => `(${[].concat(days).join('|')})`;
  * is title-cased by CSS (innerText "Ready To Invite Author", DOM "Ready to
  * invite author"), so every match is a case-insensitive regex. */
 const STATUS = {
-    awaiting: /Awaiting reviews/i,
+    awaiting: /Awaiting reviews or editor confirmation/i,
     ready: /Ready to invite author/i,
     /** The table's status once a request is sent (pkp-lib#13525). */
     requested: /Response Requested/i,
