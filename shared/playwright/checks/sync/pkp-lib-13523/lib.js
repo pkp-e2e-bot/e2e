@@ -1,4 +1,4 @@
-// Helpers of the kept walk for docs/issues/U30-A1-author-response-request-leaves-no-trace.md (spec U30, register A1).
+// Helpers of the kept checklist walk qa.js (PR review of pkp/pkp-lib#13523), first written for U30 A1's issue report (retired 2026-12-10, pkp-e2e#811).
 // Requiring this file runs nothing. Every helper drives the screens a person uses: the editor's workflow
 // (Review stage, the "Author Response" table, "Request Response"), the "Request Author Response" page and its
 // sent dialog, and the author's workflow ("Notifications" list, "Author Response" card and its window). The

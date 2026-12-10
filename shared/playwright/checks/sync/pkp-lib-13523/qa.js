@@ -6,7 +6,7 @@ const fs = require('fs');
 const P = require('../../../probe');
 const {forEachApp, launch, signIn, screen, shot, record, idle, tag, outFile, sql, note} = P;
 const apiAs = async (page, m, path, body) => { const r = await P.apiAs(page, m, path, body); let b = null; try { b = await r.json(); } catch (e) { b = flat(await r.text().catch(() => ''), 300); } return {status: r.status(), body: b}; };
-const K = require('../../issues/author-response-request-leaves-no-trace/lib.js');
+const K = require('./lib.js');
 const {waitForEditorReady, editorIdOf} = require('../../../support/richtext.js');
 
 const ALL = ['seed', 'states', 'ready', 'request', 'author', 'editor', 'assistant', 'complete', 'revert', 'delete', 'public', 'declined', 'frontend'];

@@ -7,7 +7,7 @@
 // author presses. Self-contained: the helpers once taken from other reports' folders are copied here
 // (the decision wizard of ../internal-revisions-request-gives-author-no-task, the upload wizard of
 // ../author-revisions-upload-offered-then-refused, ../author-update-file-details-offered-then-refused and
-// ../change-file-keeps-first-upload, the editor's table of ../author-response-request-leaves-no-trace);
+// ../change-file-keeps-first-upload, the editor's table of ../../sync/pkp-lib-13523/lib.js);
 // only the kit and the OJS page objects of the feature are required.
 const fs = require('fs');
 const os = require('os');
