@@ -17,8 +17,15 @@
  *                           [--line <branch>]   a stable version's suite, from lines/<branch>/;
  *                                               an app ref not given defaults to <branch>
  *                           [--php 8.2] [--database mysql|mariadb|pgsql]   another configuration
+ *                           [--repo pkp/e2e]    run on pkp/e2e even where the runner's login is
  *       e2e.yml's workflow_dispatch from --ref (default: the current branch,
  *       which must be pushed), then waits for it
+ *       On a machine with the runner's login (~/.config/gh-ci: the VM) the
+ *       run goes to the runner repo, pkp-e2e-bot/e2e, on that account's own
+ *       job quota: the branch's commit, as pkp/e2e has it, is pushed there
+ *       as ci/<sha> and dispatched from it (its jobs check the suite out of
+ *       pkp/e2e at that commit), and the branch is deleted when the run
+ *       ends. Elsewhere, or with --repo pkp/e2e, it runs on pkp/e2e.
  *   node bin/ci.js summary <run-id>
  *   node bin/ci.js matrix [<run-id> ...]
  *       the daily configurations run (e2e-matrix.yml; the latest finished
@@ -35,6 +42,7 @@
  */
 const {execFileSync} = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const {REPO_ROOT} = require('./apps.js');
 
@@ -42,9 +50,38 @@ const WORKFLOW = 'e2e.yml';
 const POLL_MS = 60 * 1000;
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-function gh(args, {json = false} = {}) {
-    const out = execFileSync('gh', args, {cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']});
+// pkp/e2e is the home of every branch and the push runs; the runner repo,
+// a fork under the bot's own account, only runs the dispatches of a machine
+// that has its login (harness.md "CI"). Nothing lives on the runner alone.
+const HOME_REPO = 'pkp/e2e';
+const RUNNER_REPO = 'pkp-e2e-bot/e2e';
+const RUNNER_GH = path.join(os.homedir(), '.config', 'gh-ci');
+const hasRunner = () => fs.existsSync(path.join(RUNNER_GH, 'hosts.yml'));
+// The runner's token is refused on pkp's repos, the default login does not
+// reach the runner: each repo is read with its own.
+const ghEnv = (repo) => ({...process.env, GH_REPO: repo, ...(repo === RUNNER_REPO ? {GH_CONFIG_DIR: RUNNER_GH} : {})});
+
+function gh(args, {json = false, repo = HOME_REPO} = {}) {
+    const out = execFileSync('gh', args, {cwd: REPO_ROOT, env: ghEnv(repo), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe']});
     return json ? JSON.parse(out) : out;
+}
+
+/** The repo a run id belongs to: the runner's when it has it, else pkp/e2e. */
+const runRepos = new Map();
+function repoOf(runId) {
+    if (!runRepos.has(runId)) {
+        let repo = HOME_REPO;
+        if (hasRunner()) {
+            try {
+                gh(['api', `repos/${RUNNER_REPO}/actions/runs/${runId}`, '--jq', '.id'], {repo: RUNNER_REPO});
+                repo = RUNNER_REPO;
+            } catch {
+                // not the runner's
+            }
+        }
+        runRepos.set(runId, repo);
+    }
+    return runRepos.get(runId);
 }
 
 function git(args) {
@@ -76,9 +113,63 @@ function findPushRun(sha) {
     }
 }
 
+/** The commit a branch of pkp/e2e is at, fetched here when this clone lacks it. */
+function homeCommit(ref) {
+    const url = `https://github.com/${HOME_REPO}.git`;
+    const line = git(['ls-remote', url, `refs/heads/${ref}`]);
+    const sha = line.split(/\s/)[0];
+    if (!sha) throw new Error(`branch ${ref} is not on ${HOME_REPO}: push it there first (the runner runs only what ${HOME_REPO} has)`);
+    try {
+        git(['cat-file', '-e', `${sha}^{commit}`]);
+    } catch {
+        git(['fetch', '-q', url, `refs/heads/${ref}`]);
+    }
+    return sha;
+}
+
+/** Push a commit to the runner as ci/<sha>, with the runner's login. */
+function pushToRunner(sha) {
+    execFileSync('git', [
+        '-c', 'credential.https://github.com.helper=',
+        '-c', 'credential.https://github.com.helper=!gh auth git-credential',
+        'push', '-q', '--force', `https://github.com/${RUNNER_REPO}.git`, `${sha}:refs/heads/ci/${sha}`,
+    ], {cwd: REPO_ROOT, env: ghEnv(RUNNER_REPO), stdio: ['ignore', 'inherit', 'inherit']});
+}
+
+/** Delete a ci/<sha> branch of the runner; one already gone is no error. */
+function deleteRunnerBranch(branch) {
+    try {
+        gh(['api', '-X', 'DELETE', `repos/${RUNNER_REPO}/git/refs/heads/${branch}`], {repo: RUNNER_REPO});
+    } catch {
+        // gone already
+    }
+}
+
+/**
+ * The runner's ci/* branches whose runs have all ended: left by a
+ * --no-wait dispatch or a wait that timed out. A branch with no run yet is
+ * another slot's, between its push and its dispatch.
+ */
+function sweepRunner() {
+    let refs = [];
+    try {
+        refs = gh(['api', `repos/${RUNNER_REPO}/git/matching-refs/heads/ci/`, '--jq', '.[].ref'], {repo: RUNNER_REPO}).split('\n').filter(Boolean);
+    } catch {
+        return;
+    }
+    for (const ref of refs) {
+        const branch = ref.replace('refs/heads/', '');
+        const runs = gh(['run', 'list', '--branch', branch, '--limit', '20', '--json', 'status'], {json: true, repo: RUNNER_REPO});
+        if (runs.length && runs.every((r) => r.status === 'completed')) deleteRunnerBranch(branch);
+    }
+}
+
 function dispatch(opts) {
     const ref = opts.ref || git(['rev-parse', '--abbrev-ref', 'HEAD']);
     if (ref === 'HEAD') throw new Error('detached HEAD: pass --ref <pushed branch>');
+    if (opts.repo && ![HOME_REPO, RUNNER_REPO].includes(opts.repo)) throw new Error(`--repo ${opts.repo}: ${HOME_REPO} or ${RUNNER_REPO}`);
+    const repo = opts.repo || (hasRunner() ? RUNNER_REPO : HOME_REPO);
+    if (repo === RUNNER_REPO && !hasRunner()) throw new Error(`--repo ${RUNNER_REPO} needs its login in ${RUNNER_GH}`);
     const fields = [];
     const add = (key, value) => value && fields.push('-f', `${key}=${value}`);
     // actions/checkout fetches a shortened sha as a branch of that name and every job fails at checkout.
@@ -104,16 +195,36 @@ function dispatch(opts) {
     // One configuration of the daily e2e-matrix run (MAINTENANCE "The configurations run").
     add('php_version', opts.php);
     add('database', opts.database);
-    const list = () => gh(['run', 'list', '--workflow', WORKFLOW, '--event', 'workflow_dispatch', '--branch', ref, '--limit', '20', '--json', 'databaseId,url,createdAt'], {json: true});
+    let runRef = ref;
+    if (repo === RUNNER_REPO) {
+        const sha = homeCommit(ref);
+        runRef = `ci/${sha}`;
+        console.log(`ci: ${ref} is ${sha.slice(0, 10)} on ${HOME_REPO}; running it on ${RUNNER_REPO} as ${runRef}`);
+        sweepRunner();
+        pushToRunner(sha);
+    }
+    const list = () => gh(['run', 'list', '--workflow', WORKFLOW, '--event', 'workflow_dispatch', '--branch', runRef, '--limit', '20', '--json', 'databaseId,url,createdAt'], {json: true, repo});
     const before = new Set(list().map((r) => r.databaseId));
-    const out = gh(['workflow', 'run', WORKFLOW, '--ref', ref, ...fields]);
+    let out;
+    try {
+        out = gh(['workflow', 'run', WORKFLOW, '--ref', runRef, ...fields], {repo});
+    } catch (e) {
+        if (repo !== RUNNER_REPO) throw e;
+        // Another slot's run of the same commit may have ended and deleted the branch in between.
+        pushToRunner(runRef.slice(3));
+        out = gh(['workflow', 'run', WORKFLOW, '--ref', runRef, ...fields], {repo});
+    }
+    const found = (run) => {
+        runRepos.set(run.databaseId, repo);
+        return {...run, repo, runBranch: repo === RUNNER_REPO ? runRef : null};
+    };
     const url = (out.match(/https:\/\/github\.com\/\S+\/actions\/runs\/(\d+)/) || [])[0];
-    if (url) return {databaseId: Number(url.split('/').pop()), url};
+    if (url) return found({databaseId: Number(url.split('/').pop()), url});
     const deadline = Date.now() + 2 * 60 * 1000;
     while (Date.now() < deadline) {
         sleep(5000);
         const fresh = list().filter((r) => !before.has(r.databaseId)).sort((a, b) => a.databaseId - b.databaseId);
-        if (fresh.length) return fresh[0];
+        if (fresh.length) return found(fresh[0]);
     }
     return null;
 }
@@ -122,7 +233,7 @@ function dispatch(opts) {
 // Waiting and reporting
 
 function jobState(runId) {
-    return gh(['run', 'view', String(runId), '--json', 'status,conclusion,url,jobs,displayTitle,headBranch,event'], {json: true});
+    return gh(['run', 'view', String(runId), '--json', 'status,conclusion,url,jobs,displayTitle,headBranch,event'], {json: true, repo: repoOf(runId)});
 }
 
 function wait(runId, timeoutMin) {
@@ -176,7 +287,7 @@ function failures(runId, jobs = []) {
     const fresh = () => ({failed: new Set(), flaky: new Set(), errors: new Set()});
     let log = null;
     try {
-        log = gh(['run', 'view', String(runId), '--log']);
+        log = gh(['run', 'view', String(runId), '--log'], {repo: repoOf(runId)});
     } catch {
         // fall through to the jobs' own logs
     }
@@ -198,10 +309,10 @@ function failures(runId, jobs = []) {
         const endpoint = `repos/{owner}/{repo}/actions/jobs/${job.databaseId}/logs`;
         let text;
         try {
-            text = gh(['api', '--allow-escape-sequences', endpoint]);
+            text = gh(['api', '--allow-escape-sequences', endpoint], {repo: repoOf(runId)});
         } catch {
             try {
-                text = gh(['api', endpoint]);
+                text = gh(['api', endpoint], {repo: repoOf(runId)});
             } catch {
                 continue;
             }
@@ -385,6 +496,7 @@ function main() {
             process.exit(2);
         }
         if (opts.noWait) {
+            // Its ci/<sha> branch on the runner goes with a later dispatch's sweep.
             console.log(`ci: run ${run.databaseId} ${run.url}`);
             return;
         }
@@ -394,11 +506,12 @@ function main() {
     } else if (cmd === 'matrix') {
         process.exit(matrix(opts._.map(Number)));
     } else {
-        console.error('usage: node bin/ci.js watch [<run-id>] [--sha <c>] | dispatch [--ref <b>] [--apps …] [--<app>-ref …] [--pkp-lib-ref …] [--no-wait] | summary <run-id> | matrix [<run-id> …]');
+        console.error('usage: node bin/ci.js watch [<run-id>] [--sha <c>] | dispatch [--ref <b>] [--apps …] [--<app>-ref …] [--pkp-lib-ref …] [--repo pkp/e2e] [--no-wait] | summary <run-id> | matrix [<run-id> …]');
         process.exit(1);
     }
     console.log(`ci: waiting for run ${run.databaseId}${run.url ? ` ${run.url}` : ''}`);
     const done = wait(run.databaseId, timeout);
+    if (done && run.runBranch) deleteRunnerBranch(run.runBranch);
     if (!done) {
         console.log(`ci: run ${run.databaseId} still running after ${timeout} min`);
         process.exit(2);

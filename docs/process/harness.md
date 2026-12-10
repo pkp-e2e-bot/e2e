@@ -898,7 +898,7 @@ Mailpit and API key. Only Postgres, the cores and `origin` are shared.
 ### The bot's GitHub logins
 
 On the VM `gh` and `git` act as the GitHub account `pkp-e2e-bot`, which
-has two tokens, each in its own `gh` folder:
+has three tokens, each in its own `gh` folder:
 
 - `~/.config/gh`, the default. It writes to `pkp/e2e` and `pkp/e2e-sec`
   (pushes, issues, pull requests) and reads pkp's public repos. Every
@@ -913,8 +913,14 @@ has two tokens, each in its own `gh` folder:
   private theme of the ORE site ("The ORE site"), which that line's
   `setup.js` clones with it and nothing else does.
 
+- `~/.config/gh-ci`, for the runner repo `pkp-e2e-bot/e2e` alone
+  (contents, workflows and actions there; "CI"). pkp's repos refuse it,
+  so only `bin/ci.js` uses it, for its calls to the runner, and reads
+  pkp/e2e with the default login.
+
 A machine without the second folder (the workstation) adds the link
-with the session's own login.
+with the session's own login; one without the third runs its
+dispatches on pkp/e2e.
 
 ## Runtime model
 
@@ -1269,6 +1275,22 @@ other slots run beside it).
   neither does a push touching only `docs/`, `*.md` files or
   `shared/playwright/checks/` (`e2e.yml` `paths-ignore`): `dispatch` runs
   such a branch when a suite run is wanted.
+- **The runner repo.** pkp/e2e's jobs share the pkp org's limit on
+  concurrent jobs with every other pkp repo, so the VM's dispatches run
+  on `pkp-e2e-bot/e2e`, a fork under the bot's account with its own
+  quota. It is only a runner: every branch, companions included, lives
+  on pkp/e2e and is pushed there first, and the fork holds nothing else.
+  `ci.js dispatch` does the rest when the runner's login is there
+  (`~/.config/gh-ci`, "The bot's GitHub logins"): it takes the
+  branch's commit as pkp/e2e has it, pushes it to the fork as
+  `ci/<sha>` (the slash keeps it from starting a push run), dispatches
+  `e2e.yml` from it there (the jobs check the suite out of pkp/e2e at
+  that commit) and deletes the branch when the run ends; a later
+  dispatch clears what a `--no-wait` one leaves. The run's link points
+  at the fork; `summary` and `watch <run-id>` find a run in either
+  repo. Push runs, the nightly, the configurations run and the app
+  repos' checks stay on pkp/e2e, and so does every dispatch from a
+  machine without that login (the workstation) or with `--repo pkp/e2e`.
 - `.github/workflows/e2e-matrix.yml` is the daily configurations run
   (00:37 UTC, and on dispatch): the three suites on the PHP and
   database combinations PKP tests on beside the usual one, 36 jobs.
