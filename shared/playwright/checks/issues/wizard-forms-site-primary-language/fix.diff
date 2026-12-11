@@ -1,0 +1,68 @@
+diff --git a/lib/pkp/classes/components/forms/context/PKPContextForm.php b/lib/pkp/classes/components/forms/context/PKPContextForm.php
+--- a/lib/pkp/classes/components/forms/context/PKPContextForm.php
++++ b/lib/pkp/classes/components/forms/context/PKPContextForm.php
+@@ -41,6 +41,7 @@
+         $this->action = $action;
+         $this->locales = $locales;
+         $this->method = $context ? 'PUT' : 'POST';
++        $this->primaryLocale = $context?->getPrimaryLocale();
+ 
+         $countries = [];
+         foreach (Locale::getCountries() as $country) {
+diff --git a/lib/pkp/classes/components/forms/context/PKPSearchIndexingForm.php b/lib/pkp/classes/components/forms/context/PKPSearchIndexingForm.php
+--- a/lib/pkp/classes/components/forms/context/PKPSearchIndexingForm.php
++++ b/lib/pkp/classes/components/forms/context/PKPSearchIndexingForm.php
+@@ -38,6 +38,7 @@
+     {
+         $this->action = $action;
+         $this->locales = $locales;
++        $this->primaryLocale = $context->getPrimaryLocale();
+ 
+         $this->addGroup([
+             'id' => 'search',
+diff --git a/lib/pkp/classes/components/forms/context/PKPThemeForm.php b/lib/pkp/classes/components/forms/context/PKPThemeForm.php
+--- a/lib/pkp/classes/components/forms/context/PKPThemeForm.php
++++ b/lib/pkp/classes/components/forms/context/PKPThemeForm.php
+@@ -48,6 +48,7 @@
+     {
+         $this->action = $action;
+         $this->locales = $locales;
++        $this->primaryLocale = $context?->getPrimaryLocale();
+ 
+         if (!empty($context)) {
+             $activeTheme = $context->getData('themePluginPath');
+diff --git a/lib/pkp/classes/components/forms/FormComponent.php b/lib/pkp/classes/components/forms/FormComponent.php
+--- a/lib/pkp/classes/components/forms/FormComponent.php
++++ b/lib/pkp/classes/components/forms/FormComponent.php
+@@ -63,6 +63,9 @@
+     /** @var boolean If form should display the form errors at the footer */
+     public $showErrorFooter = true;
+ 
++    /** @var ?string The primary locale of the data this form edits. Null for the request's primary locale (the context's, or the site's when there is no context). */
++    public ?string $primaryLocale = null;
++
+     /**
+      * Initialize the form with config parameters
+      *
+@@ -300,9 +303,10 @@
+ 
+         $fieldsConfig = array_map($this->getFieldConfig(...), $this->fields);
+ 
++        $primaryLocale = $this->primaryLocale ?? Locale::getPrimaryLocale();
+         $visibleLocales = [Locale::getLocale()];
+-        if (Locale::getLocale() !== Locale::getPrimaryLocale()) {
+-            array_unshift($visibleLocales, Locale::getPrimaryLocale());
++        if (Locale::getLocale() !== $primaryLocale) {
++            array_unshift($visibleLocales, $primaryLocale);
+         }
+ 
+         $config = [
+@@ -313,7 +317,7 @@
+             'groups' => $this->groups,
+             'hiddenFields' => (object) $this->hiddenFields,
+             'pages' => $this->pages,
+-            'primaryLocale' => Locale::getPrimaryLocale(),
++            'primaryLocale' => $primaryLocale,
+             'visibleLocales' => $visibleLocales,
+             'supportedFormLocales' => array_values($this->locales), // See #5690
+             'errors' => (object) [],
