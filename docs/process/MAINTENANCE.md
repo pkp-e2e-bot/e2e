@@ -1197,9 +1197,9 @@ its own checks are triaged:
    goes when the history does not show a start. It is filed at once
    (`npm run hk -- file <report> --post`) and posted in the session's
    thread as a message of its own, one per issue, with the issue's
-   link and two or three sentences on what a user sees, tagging @beaug
-   and the developer who made that change ("Who is tagged"); the
-   session's summary names the issues without tags. The fault gets a row in
+   link and two or three sentences on what a user sees, tagging
+   @jarda.kotesovec and the developer who made that change ("Who is
+   tagged"); the session's summary names the issues without tags. The fault gets a row in
    ci-triage "Open — red on a configuration only" (`C-<feature>-<n>`)
    linking the issue and the kept script. The test stays red on that
    configuration until the fix lands, as a known red on `main` does,
@@ -1214,8 +1214,8 @@ its own checks are triaged:
 6. **Say so every day the run is red.** The goal is the whole run
    green, and a test never goes quiet because its fault is filed. On
    every day a row stands in "Open — red on a configuration only", the
-   session posts one message of its own in its thread, tagging @beaug,
-   who can set the priority of these bugs: how many tests are red and
+   session posts one message of its own in its thread, tagging
+   @jarda.kotesovec: how many tests are red and
    on which databases, then one line per open issue with its title,
    its link, the tests it keeps red and the days since it was first
    seen (`node bin/ci.js matrix` prints those lines under "to post").
@@ -1276,9 +1276,10 @@ affected rows and in the next Mattermost summary.
   developer who made the change (Mattermost is
   private; the repo is public, so no trace of it there). **Never post**
   credentials or speculation presented as a finding.
-- **Who is tagged.** A regression issue's post tags @beaug, a security
-  finding @jarda.kotesovec, and both also tag the developer who made
-  the change that brought the problem in: the author of the commit or
+- **Who is tagged.** A regression issue's post tags @beaug; a security
+  finding's, and the post of an issue the configurations run files,
+  tag @jarda.kotesovec. Each also tags the developer who made the
+  change that brought the problem in: the author of the commit or
   PR the report's **Introduced** line names, every author when it
   names several. A regression issue is assigned to the same developer
   (sync loop step 5). When the author is not on the team (an outside

@@ -450,7 +450,7 @@ function matrix(ids) {
     const open = rows.filter((r) => known.some((t) => knownRow(t, rows) === r));
     if (open.length && !ids.length) {
         const days = (d) => (d ? Math.max(0, Math.floor((Date.now() - Date.parse(`${d}T00:00:00Z`)) / 86400000)) : null);
-        console.log(`  to post, tagging @beaug: the configurations run is still red, ${known.length} test${known.length > 1 ? 's' : ''} from ${open.length} open issue${open.length > 1 ? 's' : ''}`);
+        console.log(`  to post, tagging @jarda.kotesovec: the configurations run is still red, ${known.length} test${known.length > 1 ? 's' : ''} from ${open.length} open issue${open.length > 1 ? 's' : ''}`);
         open.forEach((r) => console.log(`    ${r.id}  ${r.issue}: ${r.tests.join(', ')} (${r.apps.toUpperCase()}) on ${r.configurations}`
             + (r.since ? `; red since ${r.since}, ${days(r.since)} day${days(r.since) === 1 ? '' : 's'}` : '')));
     }
