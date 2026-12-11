@@ -17,6 +17,8 @@ and no CI follows this branch. `main`'s baselines are in
 
 ## Read log
 
+- **2026-12-11 (daily session, VM s1) — ojs, omp, ops, pkp-lib and ui-library `stable-3_5_0` unchanged since the baselines (ui-library's tip still `94d8dc8199`); no bundled plugin submodule moved. Nothing to read; baselines stand.**
+  - Carried over: no `main` regression confirmed today; pkp/dev-team#366 (pkp-lib#14005) has no 3.5 twin. Open stable-line rows: no code their reproductions rest on moved; none re-run.
 - **2026-12-10 — PR review round 1 of pkp/pkp-lib#13808 into 3.5 (VM s1; `main`'s entry in `upstream-sync.md`): ui-library#1088 `6f0d6baee9` (carries `94d8dc81`, #1029's merge, beyond the apps' pointer `da8eeb507c`). Walked on the 3.5 dataset fleets (walk.js, three modes; `checks/sync/pkp-lib-13808/issue-form-3_5.js` for the journal's issue form): as on `main`, item 1 in 3.5's form ("Save" 401, "An unexpected error has occurred…"). CI [48618543892](https://github.com/pkp-e2e-bot/e2e/actions/runs/48618543892) 9/9 green (the 3.5 suite holds no test of these controls). Not merged; baselines not advanced.**
 - **2026-12-10 (daily session, VM s0) — ojs, omp, ops, pkp-lib and ui-library `stable-3_5_0` unchanged since the baselines (ui-library's tip still `94d8dc8199`, #1029's merge commit with `da8eeb507c`'s tree); no bundled plugin submodule moved. Nothing to read; baselines stand.**
   - Carried over: no `main` regression confirmed today. Open stable-line rows: no code their reproductions rest on moved; none re-run.
