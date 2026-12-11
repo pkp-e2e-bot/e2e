@@ -107,7 +107,7 @@ function faults(row) {
     const reported = ['filed', 'linked', 'to triage'].includes(row.outcome);
     if (d === 'close-candidate' && reported) out.push('every version that counts is resolved: a close candidate');
     if (d === 'report' && row.outcome === 'close-candidate') out.push('a version is open: not a close candidate');
-    if (d === 'report' && row.outcome === 'cannot verify') out.push('no version reads "?": due a report, unless the Conclusion says the fault could not be confirmed');
+    if (d === 'report' && row.outcome === 'cannot verify' && !/could not be confirmed/i.test(row.conclusion || '')) out.push('no version reads "?": due a report, unless the Conclusion says the fault could not be confirmed');
     if (d === 'cannot verify' && row.outcome !== 'cannot verify') out.push('a version reads "?"');
     if (['filed', 'linked'].includes(row.outcome) && !row.e2e.length) out.push(`"${row.outcome}" without a pkp-e2e issue`);
     return out;
