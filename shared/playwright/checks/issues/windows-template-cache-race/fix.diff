@@ -1,0 +1,46 @@
+--- a/lib/pkp/lib/vendor/smarty/smarty/libs/sysplugins/smarty_internal_runtime_writefile.php
++++ b/lib/pkp/lib/vendor/smarty/smarty/libs/sysplugins/smarty_internal_runtime_writefile.php
+@@ -54,30 +54,27 @@
+             throw new SmartyException("unable to write file {$_tmp_file}");
+         }
+         /*
+-         * Windows' rename() fails if the destination exists,
+-         * Linux' rename() properly handles the overwrite.
+-         * Simply unlink()ing a file might cause other processes
+-         * currently reading that file to fail, but linux' rename()
+-         * seems to be smart enough to handle that for us.
++         * PHP's rename() replaces an existing target on Windows too (it calls
++         * MoveFileExW with MOVEFILE_REPLACE_EXISTING), so the compiled file is
++         * never deleted before it is replaced, and no other request finds it
++         * missing. Windows can refuse the replacement for a moment while
++         * another request has the file open: retry briefly, as the mkdir loop
++         * above does, and never fall back to deleting the file there.
+          */
++        $success = @rename($_tmp_file, $_filepath);
+         if (Smarty::$_IS_WINDOWS) {
++            for ($i = 0; !$success && $i < 3; $i++) {
++                usleep(100000);
++                clearstatcache();
++                $success = @rename($_tmp_file, $_filepath);
++            }
++        } elseif (!$success) {
+             // remove original file
+             if (is_file($_filepath)) {
+                 @unlink($_filepath);
+             }
+             // rename tmp file
+             $success = @rename($_tmp_file, $_filepath);
+-        } else {
+-            // rename tmp file
+-            $success = @rename($_tmp_file, $_filepath);
+-            if (!$success) {
+-                // remove original file
+-                if (is_file($_filepath)) {
+-                    @unlink($_filepath);
+-                }
+-                // rename tmp file
+-                $success = @rename($_tmp_file, $_filepath);
+-            }
+         }
+         if (!$success) {
+             error_reporting($_error_reporting);

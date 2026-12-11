@@ -1,0 +1,20 @@
+--- a/lib/pkp/classes/statistics/PKPTemporaryTotalsDAO.php
++++ b/lib/pkp/classes/statistics/PKPTemporaryTotalsDAO.php
+@@ -101,7 +101,7 @@
+                         ustt.context_id = ust.context_id AND
+                         ustt.ip = ust.ip AND ustt.user_agent = ust.user_agent AND ustt.canonical_url = ust.canonical_url AND
+                         EXTRACT(EPOCH FROM (ustt.date - ust.date)) < ? AND
+-                        EXTRACT(EPOCH FROM (ustt.date - ust.date)) > 0 AND
++                        EXTRACT(EPOCH FROM (ustt.date - ust.date)) >= 0 AND
+                         ust.line_number < ustt.line_number) AS tmp
+                 )
+                 ",
+@@ -120,7 +120,7 @@
+                 )
+                 WHERE ust.load_id = ? AND
+                     TIMESTAMPDIFF(SECOND, ust.date, ustt.date) < ? AND
+-                    TIMESTAMPDIFF(SECOND, ust.date, ustt.date) > 0 AND
++                    TIMESTAMPDIFF(SECOND, ust.date, ustt.date) >= 0 AND
+                     ust.line_number < ustt.line_number
+                 ",
+                 [$loadId, $counterDoubleClickTimeFilter]

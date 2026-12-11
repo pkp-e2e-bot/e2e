@@ -1,0 +1,688 @@
+diff --git a/lib/pkp/classes/services/PKPStatsGeoService.php b/lib/pkp/classes/services/PKPStatsGeoService.php
+--- a/lib/pkp/classes/services/PKPStatsGeoService.php
++++ b/lib/pkp/classes/services/PKPStatsGeoService.php
+@@ -143,6 +143,8 @@
+      * Delete daily usage metrics for a month
+      *
+      * @param string $month Month in the form YYYYMM
++     *
++     * @deprecated 3.5 Use deleteCompiledDailyMetrics(), which keeps the daily usage metrics if the monthly ones were not compiled from them.
+      */
+     public function deleteDailyMetrics(string $month): void
+     {
+@@ -171,4 +173,43 @@
+         $statsQB = new StatsGeoQueryBuilder();
+         $statsQB->addMonthlyMetrics($month);
+     }
++
++    /**
++     * Compile the monthly usage metrics of a month from its daily usage metrics.
++     * Without daily metrics, e.g. when they were already deleted, the existing monthly metrics are kept.
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    public function compileMonthlyMetrics(string $month): void
++    {
++        $statsQB = new StatsGeoQueryBuilder();
++        $statsQB->compileMonthlyMetrics($month);
++    }
++
++    /**
++     * Delete the daily usage metrics of a month, but only if the monthly usage metrics were compiled from them.
++     * Otherwise they are needed to compile the monthly usage metrics again.
++     *
++     * @param string $month Month in the form YYYYMM
++     *
++     * @return bool False if the daily usage metrics are kept because they differ from the monthly ones
++     */
++    public function deleteCompiledDailyMetrics(string $month): bool
++    {
++        $statsQB = new StatsGeoQueryBuilder();
++        return $statsQB->deleteCompiledDailyMetrics($month);
++    }
++
++    /**
++     * Get the months that have daily usage metrics before the given date
++     *
++     * @param string $date Date in the form YYYY-MM-DD
++     *
++     * @return string[] Months in the form YYYYMM
++     */
++    public function getDailyMetricsMonthsBefore(string $date): array
++    {
++        $statsQB = new StatsGeoQueryBuilder();
++        return $statsQB->getDailyMetricsMonthsBefore($date);
++    }
+ }
+diff --git a/lib/pkp/classes/services/PKPStatsSushiService.php b/lib/pkp/classes/services/PKPStatsSushiService.php
+--- a/lib/pkp/classes/services/PKPStatsSushiService.php
++++ b/lib/pkp/classes/services/PKPStatsSushiService.php
+@@ -77,6 +77,8 @@
+      * Delete daily usage metrics for a month
+      *
+      * @param string $month Month in the form YYYYMM
++     *
++     * @deprecated 3.5 Use deleteCompiledDailyMetrics(), which keeps the daily usage metrics if the monthly ones were not compiled from them.
+      */
+     public function deleteDailyMetrics(string $month): void
+     {
+@@ -105,4 +107,47 @@
+         $statsQB = new PKPStatsSushiQueryBuilder();
+         $statsQB->addMonthlyMetrics($month);
+     }
++
++    /**
++     * Compile the monthly usage metrics of a month from its daily usage metrics.
++     * Without daily metrics, e.g. when they were already deleted, the existing monthly metrics are kept.
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    public function compileMonthlyMetrics(string $month): void
++    {
++        $statsQB = new PKPStatsSushiQueryBuilder();
++        $statsQB->compileMonthlyMetrics($month);
++    }
++
++    /**
++     * Delete the daily usage metrics of a month, but only if the monthly usage metrics were compiled from them.
++     * Otherwise they are needed to compile the monthly usage metrics again.
++     *
++     * Each table is checked and deleted on its own, so a table that is done stays done.
++     *
++     * @param string $month Month in the form YYYYMM
++     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
++     *
++     * @return bool False if the daily usage metrics of a table are kept because they differ from the monthly ones
++     */
++    public function deleteCompiledDailyMetrics(string $month, ?string $dailyTable = null): bool
++    {
++        $statsQB = new PKPStatsSushiQueryBuilder();
++        return $statsQB->deleteCompiledDailyMetrics($month, $dailyTable);
++    }
++
++    /**
++     * Get the months that have daily usage metrics before the given date
++     *
++     * @param string $date Date in the form YYYY-MM-DD
++     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
++     *
++     * @return string[] Months in the form YYYYMM
++     */
++    public function getDailyMetricsMonthsBefore(string $date, ?string $dailyTable = null): array
++    {
++        $statsQB = new PKPStatsSushiQueryBuilder();
++        return $statsQB->getDailyMetricsMonthsBefore($date, $dailyTable);
++    }
+ }
+diff --git a/lib/pkp/classes/services/queryBuilders/PKPStatsGeoQueryBuilder.php b/lib/pkp/classes/services/queryBuilders/PKPStatsGeoQueryBuilder.php
+--- a/lib/pkp/classes/services/queryBuilders/PKPStatsGeoQueryBuilder.php
++++ b/lib/pkp/classes/services/queryBuilders/PKPStatsGeoQueryBuilder.php
+@@ -233,15 +233,55 @@
+      * Delete daily usage metrics for a month
+      *
+      * @param string $month Month in the form YYYYMM
++     *
++     * @deprecated 3.5 Use deleteCompiledDailyMetrics(), which keeps the daily usage metrics if the monthly ones were not compiled from them.
+      */
+     public function deleteDailyMetrics(string $month): void
+     {
+-        // Construct the SQL part depending on the DB
+-        $monthFormatSql = "DATE_FORMAT(date, '%Y%m')";
+-        if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
+-            $monthFormatSql = "to_char(date, 'YYYYMM')";
++        $this->whereDateInMonth(DB::table('metrics_submission_geo_daily'), $month)->delete();
++    }
++
++    /**
++     * Compile the monthly usage metrics of a month from its daily usage metrics.
++     * Without daily metrics in a month whose daily metrics can already be deleted, the existing monthly metrics are kept.
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    public function compileMonthlyMetrics(string $month): void
++    {
++        if (!$this->dailyRowsExist('metrics_submission_geo_daily', $month) && $this->dailyRowsMayBeDeleted($month)) {
++            return;
+         }
+-        DB::table('metrics_submission_geo_daily')->where(DB::raw($monthFormatSql), '=', $month)->delete();
++        // If the job stops in between, the old monthly metrics remain
++        DB::transaction(function () use ($month) {
++            $this->deleteMonthlyMetrics($month);
++            $this->addMonthlyMetrics($month);
++        });
++    }
++
++    /**
++     * Delete the daily usage metrics of a month, but only if the monthly usage metrics were compiled from them.
++     * Otherwise they are needed to compile the monthly usage metrics again.
++     *
++     * @param string $month Month in the form YYYYMM
++     *
++     * @return bool False if the daily usage metrics are kept because they differ from the monthly ones
++     */
++    public function deleteCompiledDailyMetrics(string $month): bool
++    {
++        return $this->deleteCompiledDailyRows('metrics_submission_geo_daily', 'metrics_submission_geo_monthly', ['metric', 'metric_unique'], $month);
++    }
++
++    /**
++     * Get the months that have daily usage metrics before the given date
++     *
++     * @param string $date Date in the form YYYY-MM-DD
++     *
++     * @return string[] Months in the form YYYYMM
++     */
++    public function getDailyMetricsMonthsBefore(string $date): array
++    {
++        return $this->getDailyRowsMonthsBefore('metrics_submission_geo_daily', $date);
+     }
+ 
+     /**
+@@ -266,9 +306,8 @@
+         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
+             $monthFormatSql = "to_char(gd.date, 'YYYYMM')::integer";
+         }
+-        $selectSubmissionGeoDaily = DB::table('metrics_submission_geo_daily as gd')
++        $selectSubmissionGeoDaily = $this->whereDateInMonth(DB::table('metrics_submission_geo_daily as gd'), $month, 'gd.date')
+             ->select(DB::raw("gd.context_id, gd.submission_id, COALESCE(gd.country, ''), COALESCE(gd.region, ''), COALESCE(gd.city, ''), {$monthFormatSql} as gdmonth, SUM(gd.metric), SUM(gd.metric_unique)"))
+-            ->whereRaw("{$monthFormatSql} = ?", [$month])
+             ->groupBy(DB::raw('gd.context_id, gd.submission_id, gd.country, gd.region, gd.city, gdmonth'));
+         DB::table('metrics_submission_geo_monthly')->insertUsing(['context_id', 'submission_id', 'country', 'region', 'city', 'month', 'metric', 'metric_unique'], $selectSubmissionGeoDaily);
+     }
+diff --git a/lib/pkp/classes/services/queryBuilders/PKPStatsQueryBuilder.php b/lib/pkp/classes/services/queryBuilders/PKPStatsQueryBuilder.php
+--- a/lib/pkp/classes/services/queryBuilders/PKPStatsQueryBuilder.php
++++ b/lib/pkp/classes/services/queryBuilders/PKPStatsQueryBuilder.php
+@@ -161,4 +161,101 @@
+         }
+         return $selectColumns;
+     }
++
++    /**
++     * Limit the query to the dates of the month.
++     * A range on the date column, instead of a function on it, so that the date index can be used.
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    protected function whereDateInMonth(Builder $q, string $month, string $column = 'date'): Builder
++    {
++        $firstDay = date('Y-m-d', strtotime($month . '01'));
++        return $q->where($column, '>=', $firstDay)
++            ->where($column, '<', date('Y-m-d', strtotime($firstDay . ' +1 month')));
++    }
++
++    /**
++     * Can the daily rows of the month be deleted already: then a month without daily rows can still have monthly ones.
++     * Only months before the last one: the current and last month always keep their daily rows.
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    protected function dailyRowsMayBeDeleted(string $month): bool
++    {
++        return $month < date('Ym', strtotime('first day of last month'));
++    }
++
++    /**
++     * Delete the daily rows of a month, but only if the monthly rows were compiled from them
++     *
++     * @param string[] $columns The metric columns to compare
++     * @param string $month Month in the form YYYYMM
++     *
++     * @return bool False if the daily rows are kept because they differ from the monthly ones
++     */
++    protected function deleteCompiledDailyRows(string $dailyTable, string $monthlyTable, array $columns, string $month): bool
++    {
++        if (!$this->dailyRowsExist($dailyTable, $month)) {
++            return true;
++        }
++        if (!$this->dailyRowsMatchMonthly($dailyTable, $monthlyTable, $columns, $month)) {
++            return false;
++        }
++        $this->whereDateInMonth(DB::table($dailyTable), $month)->delete();
++        return true;
++    }
++
++    /**
++     * Do daily metrics exist in the table for the given month
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    protected function dailyRowsExist(string $dailyTable, string $month): bool
++    {
++        return $this->whereDateInMonth(DB::table($dailyTable), $month)->exists();
++    }
++
++    /**
++     * Get the months of the daily metrics in the table before the given date
++     *
++     * @param string $date Date in the form YYYY-MM-DD
++     *
++     * @return string[] Months in the form YYYYMM
++     */
++    protected function getDailyRowsMonthsBefore(string $dailyTable, string $date): array
++    {
++        return DB::table($dailyTable)
++            ->where('date', '<', $date)
++            ->distinct()
++            ->pluck('date')
++            ->map(fn (string $day) => date('Ym', strtotime($day)))
++            ->unique()
++            ->sort()
++            ->values()
++            ->all();
++    }
++
++    /**
++     * Are the sums of the metrics columns of the month the same in the daily and in the monthly table,
++     * i.e. were the monthly metrics compiled from exactly these daily metrics
++     *
++     * @param string[] $columns The metrics columns
++     * @param string $month Month in the form YYYYMM
++     */
++    protected function dailyRowsMatchMonthly(string $dailyTable, string $monthlyTable, array $columns, string $month): bool
++    {
++        $sums = implode(', ', array_map(fn (string $column) => "COALESCE(SUM({$column}), 0) AS {$column}", $columns));
++        $daily = $this->whereDateInMonth(DB::table($dailyTable)->selectRaw($sums), $month)->first();
++        $monthly = DB::table($monthlyTable)
++            ->selectRaw($sums)
++            ->where('month', $month)
++            ->first();
++        foreach ($columns as $column) {
++            if ((int) $daily->{$column} !== (int) $monthly->{$column}) {
++                return false;
++            }
++        }
++        return true;
++    }
+ }
+diff --git a/lib/pkp/classes/services/queryBuilders/PKPStatsSushiQueryBuilder.php b/lib/pkp/classes/services/queryBuilders/PKPStatsSushiQueryBuilder.php
+--- a/lib/pkp/classes/services/queryBuilders/PKPStatsSushiQueryBuilder.php
++++ b/lib/pkp/classes/services/queryBuilders/PKPStatsSushiQueryBuilder.php
+@@ -27,6 +27,12 @@
+ 
+ class PKPStatsSushiQueryBuilder extends PKPStatsQueryBuilder
+ {
++    /** The COUNTER daily tables with their monthly tables */
++    protected const MONTHLY_TABLES = [
++        'metrics_counter_submission_daily' => 'metrics_counter_submission_monthly',
++        'metrics_counter_submission_institution_daily' => 'metrics_counter_submission_institution_monthly',
++    ];
++
+     /** Include records for the submissions that have these years of publications (YOP) */
+     protected array $yearsOfPublication = [];
+ 
+@@ -188,16 +194,73 @@
+      * Delete daily usage stats for a month
+      *
+      * @param string $month Month in the form YYYYMM
++     *
++     * @deprecated 3.5 Use deleteCompiledDailyMetrics(), which keeps the daily usage metrics if the monthly ones were not compiled from them.
+      */
+     public function deleteDailyMetrics(string $month): void
+     {
+-        // Construct the SQL part depending on the DB
+-        $monthFormatSql = "DATE_FORMAT(date, '%Y%m')";
+-        if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
+-            $monthFormatSql = "to_char(date, 'YYYYMM')";
++        $this->whereDateInMonth(DB::table('metrics_counter_submission_daily'), $month)->delete();
++        $this->whereDateInMonth(DB::table('metrics_counter_submission_institution_daily'), $month)->delete();
++    }
++
++    /**
++     * Compile the monthly usage metrics of a month from its daily usage metrics.
++     * Each table on its own: without daily metrics in a month whose daily metrics can already be deleted,
++     * its existing monthly metrics are kept.
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    public function compileMonthlyMetrics(string $month): void
++    {
++        foreach (self::MONTHLY_TABLES as $dailyTable => $monthlyTable) {
++            if (!$this->dailyRowsExist($dailyTable, $month) && $this->dailyRowsMayBeDeleted($month)) {
++                continue;
++            }
++            // If the job stops in between, the old monthly metrics remain
++            DB::transaction(function () use ($dailyTable, $monthlyTable, $month) {
++                DB::table($monthlyTable)->where('month', $month)->delete();
++                $this->addMonthlyMetricsOfTable($dailyTable, $month);
++            });
++        }
++    }
++
++    /**
++     * Delete the daily usage metrics of a month, but only if the monthly usage metrics were compiled from them.
++     * Otherwise they are needed to compile the monthly usage metrics again.
++     * Each table is checked and deleted on its own, so a table that is done stays done.
++     *
++     * @param string $month Month in the form YYYYMM
++     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
++     *
++     * @return bool False if the daily usage metrics of a table are kept because they differ from the monthly ones
++     */
++    public function deleteCompiledDailyMetrics(string $month, ?string $dailyTable = null): bool
++    {
++        $monthlyTables = self::MONTHLY_TABLES;
++        if ($dailyTable !== null) {
++            $monthlyTables = [$dailyTable => $monthlyTables[$dailyTable]];
+         }
+-        DB::table('metrics_counter_submission_daily')->where(DB::raw($monthFormatSql), '=', $month)->delete();
+-        DB::table('metrics_counter_submission_institution_daily')->where(DB::raw($monthFormatSql), '=', $month)->delete();
++        $deleted = true;
++        foreach ($monthlyTables as $daily => $monthly) {
++            $deleted = $this->deleteCompiledDailyRows($daily, $monthly, StatisticsHelper::getCounterMetricsColumns(), $month) && $deleted;
++        }
++        return $deleted;
++    }
++
++    /**
++     * Get the months that have daily usage metrics before the given date
++     *
++     * @param string $date Date in the form YYYY-MM-DD
++     * @param ?string $dailyTable One of the COUNTER daily tables, or null for both
++     *
++     * @return string[] Months in the form YYYYMM
++     */
++    public function getDailyMetricsMonthsBefore(string $date, ?string $dailyTable = null): array
++    {
++        $dailyTables = $dailyTable === null ? array_keys(self::MONTHLY_TABLES) : [$dailyTable];
++        $months = array_unique(array_merge(...array_map(fn (string $table) => $this->getDailyRowsMonthsBefore($table, $date), $dailyTables)));
++        sort($months);
++        return $months;
+     }
+ 
+     /**
+@@ -218,6 +281,18 @@
+      */
+     public function addMonthlyMetrics(string $month): void
+     {
++        foreach (array_keys(self::MONTHLY_TABLES) as $dailyTable) {
++            $this->addMonthlyMetricsOfTable($dailyTable, $month);
++        }
++    }
++
++    /**
++     * Aggregate the daily usage metrics of one COUNTER daily table by a month
++     *
++     * @param string $month Month in the form YYYYMM
++     */
++    protected function addMonthlyMetricsOfTable(string $dailyTable, string $month): void
++    {
+         // Construct the SQL part depending on the DB
+         $monthFormatSql = "CAST(DATE_FORMAT(csd.date, '%Y%m') AS UNSIGNED)";
+         if (substr(Config::getVar('database', 'driver'), 0, strlen('postgres')) === 'postgres') {
+@@ -228,16 +303,14 @@
+         // SQL part for the select sub-statement creates the SUM for each metrics column, and then connects them with ','
+         $selectSql = implode(', ', array_map(fn ($value): string => 'SUM(csd.' . $value . ')', $counterMetricsColumns));
+ 
+-        $selectSubmissionDaily = DB::table('metrics_counter_submission_daily as csd')
+-            ->select(DB::raw("csd.context_id, csd.submission_id, {$monthFormatSql} as csdmonth, {$selectSql}"))
+-            ->whereRaw("{$monthFormatSql} = ?", [$month])
+-            ->groupBy(DB::raw('csd.context_id, csd.submission_id, csdmonth'));
+-        DB::table('metrics_counter_submission_monthly')->insertUsing(array_merge(['context_id', 'submission_id', 'month'], $counterMetricsColumns), $selectSubmissionDaily);
+-
+-        $selectSubmissionInstitutionDaily = DB::table('metrics_counter_submission_institution_daily as csd')
+-            ->select(DB::raw("csd.context_id, csd.submission_id, csd.institution_id, {$monthFormatSql} as csdmonth, {$selectSql}"))
+-            ->whereRaw("{$monthFormatSql} = ?", [$month])
+-            ->groupBy(DB::raw('csd.context_id, csd.submission_id, csd.institution_id, csdmonth'));
+-        DB::table('metrics_counter_submission_institution_monthly')->insertUsing(array_merge(['context_id', 'submission_id', 'institution_id', 'month'], $counterMetricsColumns), $selectSubmissionInstitutionDaily);
++        $groupColumns = $dailyTable === 'metrics_counter_submission_institution_daily'
++            ? ['context_id', 'submission_id', 'institution_id']
++            : ['context_id', 'submission_id'];
++        $groupSql = implode(', ', array_map(fn (string $column) => "csd.{$column}", $groupColumns));
++
++        $selectDaily = $this->whereDateInMonth(DB::table("{$dailyTable} as csd"), $month, 'csd.date')
++            ->select(DB::raw("{$groupSql}, {$monthFormatSql} as csdmonth, {$selectSql}"))
++            ->groupBy(DB::raw("{$groupSql}, csdmonth"));
++        DB::table(self::MONTHLY_TABLES[$dailyTable])->insertUsing(array_merge($groupColumns, ['month'], $counterMetricsColumns), $selectDaily);
+     }
+ }
+diff --git a/lib/pkp/classes/task/PKPUsageStatsLoader.php b/lib/pkp/classes/task/PKPUsageStatsLoader.php
+--- a/lib/pkp/classes/task/PKPUsageStatsLoader.php
++++ b/lib/pkp/classes/task/PKPUsageStatsLoader.php
+@@ -21,6 +21,7 @@
+ use Illuminate\Support\Facades\Bus;
+ use PKP\file\FileManager;
+ use PKP\jobs\statistics\CompileMonthlyMetrics;
++use PKP\jobs\statistics\DeleteCompiledDailyMetrics;
+ use PKP\scheduledTask\ScheduledTaskHelper;
+ use PKP\site\Site;
+ use Throwable;
+@@ -113,10 +114,17 @@
+             $jobsPerFile = $this->getFileJobs($filePath, $site);
+             $jobs = array_merge($jobs, $jobsPerFile);
+         }
++        $lastMonth = date('Ym', strtotime('first day of last month'));
++        $deleteJobs = [];
+         foreach ($this->months as $month) {
+-            $compileMonthlyMetricsJob = new CompileMonthlyMetrics($month, $site);
+-            $jobs = array_merge($jobs, [$compileMonthlyMetricsJob]);
++            $jobs[] = new CompileMonthlyMetrics($month);
++            // Only for a reprocessed older month: the current and last month still get daily usage stats
++            if ($month < $lastMonth) {
++                $deleteJobs = array_merge($deleteJobs, DeleteCompiledDailyMetrics::forMonth($month));
++            }
+         }
++        // Last, so that a failed deletion does not stop the compilation of another month
++        $jobs = array_merge($jobs, $deleteJobs);
+         // Bus::chain() cannot accept an empty array
+         if (!empty($jobs)) {
+             Bus::chain($jobs)
+diff --git a/lib/pkp/jobs/statistics/CompileMonthlyMetrics.php b/lib/pkp/jobs/statistics/CompileMonthlyMetrics.php
+--- a/lib/pkp/jobs/statistics/CompileMonthlyMetrics.php
++++ b/lib/pkp/jobs/statistics/CompileMonthlyMetrics.php
+@@ -26,14 +26,15 @@
+      */
+     protected string $month;
+ 
+-    protected Site $site;
++    /** @deprecated 3.5 Not used any more, kept for the jobs queued before the update */
++    protected ?Site $site = null;
+ 
+     /**
+      * Create a new job instance.
+      *
+      * @param string $month In format YYYYMM
+      */
+-    public function __construct(string $month, Site $site)
++    public function __construct(string $month, ?Site $site = null)
+     {
+         parent::__construct();
+         $this->month = $month;
+@@ -45,21 +46,8 @@
+      */
+     public function handle(): void
+     {
+-        $currentMonth = date('Ym');
+-        $lastMonth = date('Ym', strtotime('last month'));
+-
+-        $geoService = app()->get('geoStats');
+-        $geoService->deleteMonthlyMetrics($this->month);
+-        $geoService->addMonthlyMetrics($this->month);
+-        if (!$this->site->getData('keepDailyUsageStats') && $this->month != $currentMonth && $this->month != $lastMonth) {
+-            $geoService->deleteDailyMetrics($this->month);
+-        }
+-
+-        $counterService = app()->get('sushiStats');
+-        $counterService->deleteMonthlyMetrics($this->month);
+-        $counterService->addMonthlyMetrics($this->month);
+-        if (!$this->site->getData('keepDailyUsageStats') && $this->month != $currentMonth && $this->month != $lastMonth) {
+-            $counterService->deleteDailyMetrics($this->month);
+-        }
++        // The daily metrics are deleted by DeleteCompiledDailyMetrics, only once they are compiled here
++        app()->get('geoStats')->compileMonthlyMetrics($this->month);
++        app()->get('sushiStats')->compileMonthlyMetrics($this->month);
+     }
+ }
+diff --git a/lib/pkp/jobs/statistics/DeleteCompiledDailyMetrics.php b/lib/pkp/jobs/statistics/DeleteCompiledDailyMetrics.php
+new file mode 100644
+--- /dev/null
++++ b/lib/pkp/jobs/statistics/DeleteCompiledDailyMetrics.php
+@@ -0,0 +1,82 @@
++<?php
++
++/**
++ * @file jobs/statistics/DeleteCompiledDailyMetrics.php
++ *
++ * Copyright (c) 2026 Simon Fraser University
++ * Copyright (c) 2026 John Willinsky
++ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
++ *
++ * @class DeleteCompiledDailyMetrics
++ *
++ * @ingroup jobs
++ *
++ * @brief Delete the daily geo and COUNTER usage stats of a month, if they should not be kept,
++ *  but only if the monthly usage stats were compiled from exactly these daily usage stats.
++ *  Otherwise they are needed to compile the monthly usage stats again, e.g. after a failed CompileMonthlyMetrics.
++ */
++
++namespace PKP\jobs\statistics;
++
++use PKP\jobs\BaseJob;
++
++use PKP\db\DAORegistry;
++use PKP\site\SiteDAO;
++
++class DeleteCompiledDailyMetrics extends BaseJob
++{
++    /** The daily tables, with the type of usage stats for the error message */
++    public const DAILY_TABLES = [
++        'metrics_submission_geo_daily' => 'geo',
++        'metrics_counter_submission_daily' => 'COUNTER',
++        'metrics_counter_submission_institution_daily' => 'COUNTER institution',
++    ];
++
++    /**
++     * One job per daily table, so that each gets the whole timeout.
++     * Dispatched on their own by the monthly task, so that a failed one does not stop the others;
++     * at the end of the loader's job chain, so that a failed one only stops the other deletions.
++     *
++     * @param string $month In format YYYYMM
++     *
++     * @return DeleteCompiledDailyMetrics[]
++     */
++    public static function forMonth(string $month): array
++    {
++        return array_map(fn (string $dailyTable) => new static($month, $dailyTable), array_keys(self::DAILY_TABLES));
++    }
++
++    /**
++     * @param string $month In format YYYYMM
++     */
++    public function __construct(protected string $month, protected string $dailyTable)
++    {
++        parent::__construct();
++    }
++
++    public function handle(): void
++    {
++        // From the database: the setting can change after the job was queued, and a queue worker keeps the site of the request
++        $siteDao = DAORegistry::getDAO('SiteDAO'); /** @var SiteDAO $siteDao */
++        if ($siteDao->getSite()->getData('keepDailyUsageStats')) {
++            return;
++        }
++        if (!static::deleteFromTable($this->dailyTable, $this->month)) {
++            error_log(__('admin.job.deleteCompiledDailyMetrics.notCompiled', ['type' => self::DAILY_TABLES[$this->dailyTable], 'month' => $this->month]));
++        }
++    }
++
++    /**
++     * Delete the compiled daily usage stats of the month from one of the DAILY_TABLES
++     *
++     * @param string $month In format YYYYMM
++     *
++     * @return bool False if they are kept because the monthly usage stats were not compiled from them
++     */
++    public static function deleteFromTable(string $dailyTable, string $month): bool
++    {
++        return $dailyTable === 'metrics_submission_geo_daily'
++            ? app()->get('geoStats')->deleteCompiledDailyMetrics($month)
++            : app()->get('sushiStats')->deleteCompiledDailyMetrics($month, $dailyTable);
++    }
++}
+diff --git a/lib/pkp/locale/en/admin.po b/lib/pkp/locale/en/admin.po
+--- a/lib/pkp/locale/en/admin.po
++++ b/lib/pkp/locale/en/admin.po
+@@ -265,11 +265,22 @@
+ msgid "admin.job.processLogFile.openFileFailed"
+ msgstr "The file {$file} could not be opened and was rejected."
+ 
++msgid "admin.scheduledTask.usageStatsLoader.invalidLogFileName"
++msgstr ""
++"The file {$file} is not named as a usage statistics log file "
++"(usage_events_YYYYMMDD.log) and will thus be moved back to the stage "
++"directory."
++
+ msgid "admin.scheduledTask.usageStatsLoader.veryOldLogFile"
+ msgstr ""
+ "The file {$file} is in old log file format that cannot be processed and will "
+ "thus be moved back to the stage directory."
+ 
++msgid "admin.scheduledTask.usageStatsLoader.jobsInQueue"
++msgstr ""
++"Usage statistics jobs of a previous run are still in the queue. The new log "
++"files will be processed in a later run, after these jobs are done."
++
+ msgid "admin.scheduledTask.usageStatsLoader.monthExists"
+ msgstr ""
+ "Skipped log file {$file} because statistics from that month have already "
+@@ -277,6 +288,17 @@
+ "restore all of that month's log files and use the CLI tool to reprocess "
+ "statistics."
+ 
++msgid "admin.job.processLogFile.invalidBotRegexp"
++msgstr ""
++"The regular expression {$regexp} in the bot list {$file} is not valid and is "
++"ignored."
++
++msgid "admin.job.processLogFile.userAgentsFileNotReadable"
++msgstr ""
++"The file {$file} with the user agents of bots, configured as user_agents_file "
++"in config.inc.php, cannot be read. Until it can be read, only the COUNTER list "
++"of bots is used."
++
+ msgid "admin.job.processLogFile.wrongLoglineFormat"
+ msgstr ""
+ "The line {$lineNumber} in the log file {$file} is in the wrong format and "
+@@ -326,6 +348,12 @@
+ "The background jobs that will process the log files and store the "
+ "statistics data have been dispatched."
+ 
++msgid "admin.scheduledTask.usageStatsLoader.jobChainFailed"
++msgstr ""
++"The usage statistics jobs for the log files {$files} failed. Retry the "
++"failed jobs (Administration > Jobs > Failed Jobs) or reprocess the log files. "
++"Error: {$error}"
++
+ msgid "admin.server.apacheVersion"
+ msgstr "Apache version"
+ 
+@@ -864,10 +892,19 @@
+ "Job that loads the usage stats data from the file {$file} failed, and the "
+ "file could not be moved from {$archivedFilePath} to {$stagingPath}."
+ 
++msgid "admin.job.archiveLogFile.alreadyArchived"
++msgstr "The usage statistics log file {$file} was already archived."
++
+ msgid "admin.job.archiveLogFile.error"
+ msgstr ""
+ "The file {$file} could not be moved from {$dispatchFilePath} to {$archivedFilePath}."
+ 
++msgid "admin.job.deleteCompiledDailyMetrics.notCompiled"
++msgstr ""
++"The daily {$type} usage statistics of {$month} were not deleted, because the "
++"monthly usage statistics were not compiled from them. Use the CLI tool to "
++"reprocess the month."
++
+ msgid "admin.job.processLogFile.fileNotFound"
+ msgstr ""
+ "The file {$file} does not exist."
+@@ -1020,6 +1057,9 @@
+ msgid "admin.scheduledTask.removeExpiredInvitations"
+ msgstr "Dispatch a job to automatically remove expired Invitations"
+ 
++msgid "admin.scheduledTask.deleteCompiledDailyUsageStats"
++msgstr "Delete the daily usage statistics that are no longer needed"
++
+ msgid "admin.settings.statistics.sushiPlatform.isSiteSushiPlatform"
+ msgstr "Use the site as the platform for all journals."
+ 
