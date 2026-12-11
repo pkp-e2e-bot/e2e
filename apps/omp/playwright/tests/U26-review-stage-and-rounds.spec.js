@@ -70,6 +70,8 @@ const {
 } = require('../pages/ReviewStagePages.js');
 const {LoginPage} = require('../../../../shared/playwright/pages/LoginPage.js');
 const {getPassword} = require('../../../../shared/playwright/data/users.js');
+const {MySubmissionsPage} = require('../../../../shared/playwright/pages/MySubmissionsPage.js');
+const {EditorialDashboardPage} = require('../../../../shared/playwright/pages/EditorialDashboardPage.js');
 
 const PK = 'publicknowledge';
 
@@ -103,14 +105,22 @@ async function seedMonograph(ompApi, tag, {decisions = [], rounds = null, submit
 /**
  * A real sign-in through the login form in a fresh, state-less context (the
  * `asUser` fixture reuses a cached session, which is not a login). Closes
- * the context again: the login itself is the point.
+ * the context again (the login itself is the point) unless `keepOpen`,
+ * which resolves the signed-in page. A scratch user's first real sign-in
+ * rehashes the seed's password hash, which ends the user's other sessions
+ * (the `asUser` one included), so the user goes on in the page it returns.
  */
-async function signInFresh(browser, baseURL, username) {
+async function signInFresh(browser, baseURL, username, {keepOpen = false} = {}) {
     const context = await browser.newContext({baseURL, storageState: {cookies: [], origins: []}});
-    const login = new LoginPage(await context.newPage());
+    const page = await context.newPage();
+    const login = new LoginPage(page);
     await login.goto();
     await login.signIn(username, getPassword(username));
+    if (keepOpen) {
+        return page;
+    }
     await context.close();
+    return null;
 }
 
 /**
@@ -119,6 +129,65 @@ async function signInFresh(browser, baseURL, username) {
  */
 function revisionsUploadedTable(modal) {
     return primaryRegion(modal).getByRole('table', {name: 'Revisions Uploaded', exact: true});
+}
+
+/** The data rows (not the header) of a file table. */
+function revisionDataRows(table) {
+    return table.getByRole('row').filter({has: table.page().getByRole('cell')});
+}
+
+/** The data row of a file table whose file name is `fileName`. */
+function revisionRow(table, fileName) {
+    return revisionDataRows(table).filter({has: table.page().getByRole('rowheader', {name: fileName, exact: true})});
+}
+
+/**
+ * In the open "Upload revisions" window, pick `revisedName` in the list "If
+ * you are uploading a revision of an existing file, please indicate which
+ * file." (an unlabelled select, screen-notes tomp) and attach a file named
+ * `fileName` in the first step; resolves the window once the attach's
+ * upload has answered and the window offers "Change File".
+ */
+async function attachRevisionOf(page, revisedName, fileName) {
+    const wizard = topModal(page);
+    await expect(wizard.getByText('If you are uploading a revision of an existing file, please indicate which file.')).toBeVisible({timeout: 20_000});
+    const revise = wizard.locator('select[id^="revisedFileId"]');
+    await expect(revise.locator('option').filter({hasText: revisedName})).toHaveCount(1, {timeout: 20_000});
+    await revise.selectOption({label: revisedName});
+    const uploaded = page.waitForResponse(
+        (r) => r.url().includes('upload-file') && r.request().method() === 'POST',
+        {timeout: 60_000}
+    );
+    await wizard.locator('input[type="file"]').last().setInputFiles({
+        name: fileName,
+        mimeType: 'text/plain',
+        buffer: Buffer.from(`New version ${fileName}`),
+    });
+    expect((await uploaded).ok()).toBeTruthy();
+    await expect(wizard.getByRole('button', {name: /Change File/})).toBeVisible({timeout: 20_000});
+    return wizard;
+}
+
+/**
+ * The upload window's own "Cancel" link (not the header's "Close"): it posts
+ * the cancel, raises no browser dialog and closes the window.
+ */
+async function cancelUploadWizard(page, wizard) {
+    const cancelled = page.waitForResponse((r) => r.url().includes('cancel-file-upload'), {timeout: 30_000});
+    await wizard.getByRole('link', {name: 'Cancel', exact: true}).click();
+    expect((await cancelled).ok()).toBeTruthy();
+    await expect(wizard.locator('select[id^="revisedFileId"]')).toBeHidden({timeout: 20_000});
+}
+
+/** A new version of the listed `revisedName`, completed through the three steps. */
+async function completeRevisionOf(page, revisedName, fileName) {
+    const wizard = await attachRevisionOf(page, revisedName, fileName);
+    await wizard.getByRole('button', {name: 'Continue'}).click();
+    await expect(wizard.getByText('Name the file')).toBeVisible({timeout: 10_000});
+    await wizard.getByRole('button', {name: 'Continue'}).click();
+    await expect(wizard.getByText('File Added')).toBeVisible({timeout: 10_000});
+    await wizard.getByRole('button', {name: 'Complete'}).click();
+    await expect(page.getByText('File Added')).toBeHidden({timeout: 10_000});
 }
 
 /** Seed straight into External Review round 1 (skip-internal entry). */
@@ -440,7 +509,8 @@ test.describe('Review stage & rounds (U26)', () => {
         // After the Editor signs in: a third upload sends a fresh notice
         // (the sign-in re-arms the same-day throttle; a cached session is
         // not a sign-in).
-        await signInFresh(browser, baseURL, editor);
+        // The Editor goes on in this signed-in session (signInFresh).
+        const edPage2 = await signInFresh(browser, baseURL, editor, {keepOpen: true});
         const authorModal3 = await openAuthorView(authorPage, tag, seeded.submissionId);
         await authorModal3.getByRole('button', {name: 'Upload revisions'}).click();
         await completeUploadWizard(authorPage, file3);
@@ -451,6 +521,107 @@ test.describe('Review stage & rounds (U26)', () => {
             .poll(() => pkpMail.count({to: editorEmail, subject: NOTICE}), {timeout: 20_000})
             .toBe(2);
 
+        // The first file's row in "Revisions Uploaded" and its number, which
+        // the new version below keeps (U36 "revising a file").
+        const listed = revisionsUploadedTable(authorModal3);
+        await expect(revisionDataRows(listed)).toHaveCount(3, {timeout: 15_000});
+        const file1No = (await revisionRow(listed, file1).getByRole('cell').first().innerText()).trim();
+        expect(file1No).toMatch(/^\d+$/);
+
+        // A second request, its new version cancelled. Editor (the session
+        // signed in before the third upload): "Request Revisions" again, keeping
+        // "Revisions will not be subject to a new round of peer reviews."
+        // (the helper asserts that choice preselected and keeps it).
+        const edModal3 = await openEditorial(edPage2, tag, seeded.submissionId);
+        await requestRevisions(edPage2, edModal3, {newRound: false});
+        const edModal4 = await openEditorial(edPage2, tag, seeded.submissionId);
+        await expectRoundStatus(edModal4, 1, STATUS.revisionsRequested);
+
+        // Author: "Upload revisions", pick the first file in the revision
+        // list, attach a file named unlike it, then the window's own
+        // "Cancel" link: the picked file's row shows its own name again.
+        const file4 = `cancelled-${tag}.txt`;
+        const authorModal4 = await openAuthorView(authorPage, tag, seeded.submissionId);
+        await authorModal4.getByRole('button', {name: 'Upload revisions'}).click();
+        const revWizard = await attachRevisionOf(authorPage, file1, file4);
+        await cancelUploadWizard(authorPage, revWizard);
+        const listed4 = revisionsUploadedTable(authorModal4);
+        await expect(revisionRow(listed4, file1)).toHaveCount(1, {timeout: 15_000});
+        await expect(revisionRow(listed4, file1).getByRole('cell').first()).toHaveText(file1No);
+        await expect(revisionDataRows(listed4)).toHaveCount(3);
+        await expect(revisionRow(listed4, file4)).toHaveCount(0);
+
+        // The revisions task is back in the header's Tasks panel, in the
+        // press's wording (OMP3).
+        const mySub = new MySubmissionsPage(authorPage, tag);
+        await mySub.goto();
+        const tasksBack = await openTasksPanel(authorPage);
+        await expect(tasksRow(tasksBack, `Submission ${tag}`).filter({hasText: REVISIONS_TASK})).toHaveCount(1);
+        await closeTopModal(authorPage);
+
+        // My Submissions: under "Revisions requested", not under "Revisions
+        // submitted" (the scratch author's only submission; the requested
+        // view's row is the control for the empty one).
+        await mySub.expectViewCount('Revisions requested', 1);
+        await mySub.expectViewCount('Revisions submitted', 0);
+        await mySub.openView('Revisions requested');
+        await expect(mySub.row(`Submission ${tag}`)).toBeVisible({timeout: 30_000});
+        await mySub.openView('Revisions submitted');
+        await mySub.expectViewHeading('Revisions submitted', 0);
+        await expect(mySub.row(`Submission ${tag}`)).toHaveCount(0);
+
+        // Editor: sign in again (the next upload's notice passes the daily
+        // limit), then the box and the Dashboard. The email the attach may
+        // have sent is outside this scenario's pass or fail (A11).
+        await signInFresh(browser, baseURL, editor);
+        const sinceEditorSignIn = new Date();
+        const edModal5 = await openEditorial(edPage2, tag, seeded.submissionId);
+        await expectRoundStatus(edModal5, 1, STATUS.revisionsRequested);
+        const edDash = new EditorialDashboardPage(edPage2, tag);
+        await edDash.goto();
+        await edDash.expectViewCount('Assigned to me', 1);
+        await edDash.expectViewCount('Author revisions submitted', 0);
+        await edDash.openView('Author revisions submitted');
+        await edDash.expectViewHeading('Author revisions submitted', 0);
+        await expect(edDash.row(`Submission ${tag}`)).toHaveCount(0);
+
+        // A new version of a listed file: pick the same file, attach a file
+        // named unlike it and complete the upload: still three files, the
+        // picked row keeping its number and showing the attached name.
+        const file5 = `version-${tag}.txt`;
+        const authorModal5 = await openAuthorView(authorPage, tag, seeded.submissionId);
+        await authorModal5.getByRole('button', {name: 'Upload revisions'}).click();
+        await completeRevisionOf(authorPage, file1, file5);
+        const listed5 = revisionsUploadedTable(authorModal5);
+        await expect(revisionRow(listed5, file5)).toHaveCount(1, {timeout: 15_000});
+        await expect(revisionRow(listed5, file5).getByRole('cell').first()).toHaveText(file1No);
+        await expect(revisionDataRows(listed5)).toHaveCount(3);
+        await expect(revisionRow(listed5, file1)).toHaveCount(0);
+
+        // The revisions task is gone (the panel's own grid bounds the read;
+        // the same read above held it).
+        await mySub.goto();
+        const tasksGone = await openTasksPanel(authorPage);
+        await expect(tasksRow(tasksGone, `Submission ${tag}`)).toHaveCount(0);
+        await closeTopModal(authorPage);
+
+        // My Submissions: under "Revisions submitted" now.
+        await mySub.expectViewCount('Revisions submitted', 1);
+        await mySub.expectViewCount('Revisions requested', 0);
+        await mySub.openView('Revisions submitted');
+        await expect(mySub.row(`Submission ${tag}`)).toBeVisible({timeout: 30_000});
+
+        // Editor: reload the workflow, the Dashboard's view, and a further
+        // "Revised Version Uploaded" from the author.
+        const edModal6 = await openEditorial(edPage2, tag, seeded.submissionId);
+        await expectRoundStatus(edModal6, 1, STATUS.revisionsSubmitted);
+        await edDash.goto();
+        await edDash.expectViewCount('Author revisions submitted', 1);
+        await edDash.openView('Author revisions submitted');
+        await expect(edDash.row(`Submission ${tag}`)).toBeVisible({timeout: 30_000});
+        const versionNotice = await pkpMail.find({to: editorEmail, subject: NOTICE, since: sinceEditorSignIn});
+        expect(versionNotice.From.Address).toBe(authorEmail);
+
         // Control: the Press editor not assigned to the stage has no notice
         // (bounded by the assigned editor's, read the same way).
         await pkpMail.expectNone({
@@ -458,6 +629,7 @@ test.describe('Review stage & rounds (U26)', () => {
             subject: NOTICE,
             afterControl: {to: editorEmail, subject: NOTICE},
         });
+        await edPage2.context().close();
     });
 
     test('S5: request revisions toward a new round', async ({ompApi, asUser}, testInfo) => {

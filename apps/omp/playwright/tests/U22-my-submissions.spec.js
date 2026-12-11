@@ -584,8 +584,10 @@ test.describe('My submissions (U22)', () => {
         // revision-request monograph (External Review round 1, revisions
         // requested, one accepted reviewer), the internal-round one
         // (Internal Review round 1, revisions requested, the internal
-        // reviewer accepted) and the under-review one (two reviewers, one
-        // accepted, one completed).
+        // reviewer accepted), the under-review one (two reviewers, one
+        // accepted, one completed) and the "Resubmit for Review" one
+        // (External Review round 1, a new round asked for, its one reviewer
+        // completed; a press has no internal-stage resubmit, fn-s4).
         const author = `${tag}au`;
         const revA = `${tag}ra`;
         const revB = `${tag}rb`;
@@ -616,6 +618,11 @@ test.describe('My submissions (U22)', () => {
                 stage: 'external',
                 reviewers: [{username: revA, status: 'accepted'}, {username: revB, status: 'completed'}],
             }],
+        });
+        await ompApi.createSubmission({
+            tag, context: tag, submitter: author, title: `resub${tag}`,
+            decisions: ['skipInternalReview', 'resubmit'],
+            reviewRounds: [{stage: 'external', reviewers: [{username: revB, status: 'completed'}]}],
         });
         // The second scratch press, default review type Open, with one
         // monograph whose single reviewer has completed.
@@ -650,13 +657,13 @@ test.describe('My submissions (U22)', () => {
         await mySub.goto();
 
         // "Revisions requested": the monograph is listed (beside the
-        // internal-round one); its stage bubble names the external round and
+        // internal-round and the "Resubmit for Review" ones); its stage bubble names the external round and
         // its cell reads "Revision requested" with "Submit revisions"
         // (Rules 2, 4, 7a).
-        await mySub.expectViewCount('Revisions requested', 2);
+        await mySub.expectViewCount('Revisions requested', 3);
         await mySub.expectViewCount('Revisions submitted', 0);
         await mySub.openView('Revisions requested');
-        await mySub.expectViewHeading('Revisions requested', 2);
+        await mySub.expectViewHeading('Revisions requested', 3);
         const row = mySub.row(`rev${tag}`);
         await expect(row).toBeVisible();
         await expect(stageCell(row)).toHaveText('External Review (Round 1)');
@@ -683,7 +690,7 @@ test.describe('My submissions (U22)', () => {
         // cell shows the review progress counter, not a "revisions
         // submitted" message (Rules 7a, 7b, 10; A1 asserted as the scenario
         // states it).
-        await mySub.expectViewCount('Revisions requested', 1);
+        await mySub.expectViewCount('Revisions requested', 2);
         await mySub.expectViewCount('Revisions submitted', 1);
         await mySub.openView('Revisions submitted');
         await mySub.expectViewHeading('Revisions submitted', 1);
@@ -700,7 +707,7 @@ test.describe('My submissions (U22)', () => {
         // uploading the same way moves it under "Revisions submitted" with
         // the counter (Rule 7a; fn-g).
         await mySub.openView('Revisions requested');
-        await mySub.expectViewHeading('Revisions requested', 1);
+        await mySub.expectViewHeading('Revisions requested', 2);
         const intlRow = mySub.row(`intl${tag}`);
         await expect(intlRow).toBeVisible();
         await expect(stageCell(intlRow)).toHaveText('Internal Review (Round 1)');
@@ -711,7 +718,7 @@ test.describe('My submissions (U22)', () => {
             timeout: 20_000,
         });
         await completeStandaloneUploadWizard(page, `int-${tag}.txt`);
-        await mySub.expectViewCount('Revisions requested', 0);
+        await mySub.expectViewCount('Revisions requested', 1);
         await mySub.expectViewCount('Revisions submitted', 2);
         await mySub.openView('Revisions submitted');
         await mySub.expectViewHeading('Revisions submitted', 2);
@@ -719,6 +726,39 @@ test.describe('My submissions (U22)', () => {
         await expect(intlAfter).toBeVisible();
         await expect(activityCell(intlAfter)).toContainText('Review update 0/1');
         await expect(mySub.submitRevisionsButton(intlAfter)).toHaveCount(0);
+
+        // A request toward a new round: the "Resubmit for Review" monograph
+        // is listed under "Revisions requested" with the same cell and
+        // button; uploading the same way moves it from "Revisions
+        // requested" to "Revisions submitted", its cell reading "Review
+        // update 1/1" (Rules 7a, 7b; fn-s4, pkp/pkp-lib#14005).
+        await mySub.openView('Revisions requested');
+        await mySub.expectViewHeading('Revisions requested', 1);
+        const resubRow = mySub.row(`resub${tag}`);
+        await expect(resubRow).toBeVisible();
+        await expect(stageCell(resubRow)).toHaveText('External Review (Round 1)');
+        await expect(activityCell(resubRow)).toContainText('Revision requested');
+        await expect(mySub.submitRevisionsButton(resubRow)).toBeVisible();
+        await mySub.submitRevisionsButton(resubRow).click();
+        await expect(uploadDialog(page).getByRole('tab', {name: '1. Upload File'})).toBeVisible({
+            timeout: 20_000,
+        });
+        await completeStandaloneUploadWizard(page, `resub-${tag}.txt`);
+        await mySub.expectViewCount('Revisions requested', 0);
+        await mySub.expectViewCount('Revisions submitted', 3);
+        // Gone from "Revisions requested": the view's own heading count and
+        // its empty-list cell settle the read (positive control: the same
+        // view listed the row above).
+        await mySub.expectViewHeading('Revisions requested', 0);
+        await expect(page.getByRole('cell', {name: 'No Items', exact: true})).toBeVisible({timeout: 30_000});
+        await expect(mySub.row(`resub${tag}`)).toHaveCount(0);
+        await mySub.openView('Revisions submitted');
+        await mySub.expectViewHeading('Revisions submitted', 3);
+        const resubAfter = mySub.row(`resub${tag}`);
+        await expect(resubAfter).toBeVisible();
+        await expect(activityCell(resubAfter)).toHaveText('Review update 1/1');
+        await expect(mySub.submitRevisionsButton(resubAfter)).toHaveCount(0);
+        await expect(actionsCell(resubAfter)).toHaveText('View');
 
         // Under review, nothing asked: the second monograph's cell reads
         // "Review update 1/2" and shows no "Reviewers assigned:" row — a

@@ -440,15 +440,27 @@ exports.AuthorResponseWindow = class AuthorResponseWindow extends BasePage {
     }
 
     /**
-     * The question a changed "Modify Author Response" form asks on its
-     * "Cancel": dialog "Warning", "The data on this form has changed. Do
-     * you wish to continue without saving?", "Yes" / "No" (U30 finding
-     * T-ojs-1, 2026-12-10).
+     * The question a changed form asks on its "Cancel": dialog "Warning",
+     * "The data on this form has changed. Do you wish to continue without
+     * saving?", "Yes" / "No". The editors' "Modify Author Response" (U30
+     * finding T-ojs-1, 2026-12-10) and, since pkp/ui-library#1023, the
+     * author's "Submit Your Response to Reviewer Feedback" (Rule 8a).
      */
     discardWarning() {
         return this.page
             .getByRole('dialog', {name: 'Warning'})
             .filter({hasText: 'The data on this form has changed.'});
+    }
+
+    /**
+     * "Cancel" on a changed form, leaving its "Warning" open: returns the
+     * dialog, for the caller to read and answer.
+     */
+    async cancelExpectingWarning() {
+        await this.cancelButton().click();
+        const warning = this.discardWarning();
+        await expect(warning).toBeVisible({timeout: 30_000});
+        return warning;
     }
 
     /** "Cancel" on a changed form, then "Yes" in "Warning": the form closes unsaved. */

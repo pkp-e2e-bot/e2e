@@ -87,6 +87,7 @@ const EDITOR_VIEW_NOTE =
 const AUTHOR_VIEW_NOTE =
     'A review response has been submitted and is displayed below. This response cannot be edited by authors. If you would like any changes, please contact the assigned editor.';
 const REQUESTED_FROM_YOU = 'The editor has requested your response to the reviewer feedback.';
+const DRAFT_TEXT = 'Draft text the author abandons.';
 const READ_THEN_COMPLETE = 'Once you have read this response, press "Mark as Complete".';
 const ROUND_1_STATUS = 'Round 1 Status';
 /** The round's own sentence once its one review is in and confirmed: the status box's and dashboard cell's positive control. */
@@ -588,6 +589,35 @@ test.describe('author response to reviews', () => {
             await card.expectVisible();
             await card.expectStatus(/Respond to Reviews/i);
             await authorWorkflow.expectStatus(REQUESTED_FROM_YOU, 'Round 1 Status');
+
+            // "Cancel" with text typed (Rule 8a): "Warning" asks first; "No"
+            // keeps the window and its text, "Yes" closes it and keeps
+            // nothing, so the card's window opens again empty, and "Cancel"
+            // on it untouched closes at once.
+            const draftWindow = await openCardWindow(page, card, 'submit');
+            await draftWindow.typeBody(DRAFT_TEXT);
+            const warning = await draftWindow.cancelExpectingWarning();
+            await expect(warning).toContainText(
+                'The data on this form has changed. Do you wish to continue without saving?'
+            );
+            await expect(warning.getByRole('button')).toHaveText(['Yes', 'No']);
+            await warning.getByRole('button', {name: 'No', exact: true}).click();
+            await expect(draftWindow.discardWarning()).toHaveCount(0, {timeout: 30_000});
+            await expect(draftWindow.modal()).toBeVisible();
+            await expect(draftWindow.body()).toHaveText(DRAFT_TEXT);
+            const again = await draftWindow.cancelExpectingWarning();
+            await again.getByRole('button', {name: 'Yes', exact: true}).click();
+            await draftWindow.expectClosed();
+            await expect(draftWindow.discardWarning()).toHaveCount(0);
+            const emptyWindow = await openCardWindow(page, card, 'submit');
+            await emptyWindow.bodyReady();
+            await expect(emptyWindow.body()).toHaveText('');
+            // The Warning seen twice above through the same locator is the
+            // control for its absence here, bounded by the window's closing.
+            await emptyWindow.cancelButton().click();
+            await emptyWindow.expectClosed();
+            await expect(emptyWindow.discardWarning()).toHaveCount(0);
+            await card.expectStatus(/Respond to Reviews/i);
 
             // Submit a response: greyed until both a body and an author box.
             const submitWindow = await openCardWindow(page, card, 'submit');

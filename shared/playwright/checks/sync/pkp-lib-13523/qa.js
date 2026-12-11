@@ -190,7 +190,9 @@ forEachApp(async (app) => {
     // ---------------------------------------------------------------- seed
     if (on('seed') && !st.A) {
         const mkUsers = (t, keys) => keys.map(([k, role]) => ({username: `${t}${k}`, roles: [role], givenName: NAMES[k][0], familyName: NAMES[k][1]}));
-        const rvDone = (u, n) => ({username: u, status: 'completed', recommendation: 'pendingRevisions', comments: `Reviewer ${n} comments: please add a control group.`});
+        // CONFIRMED=1 (the authorcancel lead, 2026-12-11): since pkp/pkp-lib#13831 "Request Response" needs a
+        // confirmed review, so the seeded completed reviews are confirmed too.
+        const rvDone = (u, n) => ({username: u, status: 'completed', recommendation: 'pendingRevisions', comments: `Reviewer ${n} comments: please add a control group.`, ...(process.env.CONFIRMED ? {confirmed: true} : {})});
         // A: bilingual forms, unassigned Journal Manager, assigned section editor, assigned funding coordinator
         const A = tag('qa1207a');
         st.users = {};
@@ -334,6 +336,68 @@ forEachApp(async (app) => {
                 await openWf(page, A.path, A.S1.id);
                 const r = {table: await tableFacts(page), status: await roundStatus(page)};
                 await shot(page, 'request-after-sed');
+                return r;
+            });
+        });
+    }
+
+    // ---------------------------------------------------------- authorcancel
+    // Not in ALL (run it by name, after seed and request): the upstream lead of
+    // 2026-12-10, U30 Rule 8. The author types into "Submit Your Response to
+    // Reviewer Feedback" and presses "Cancel": does a "Warning" ask first (as
+    // "Modify Author Response" does, Rule 10c), and what does each answer do?
+    if (on('authorcancel')) {
+        await as('A.au', async (page) => {
+            const dlg = () => page.getByRole('dialog', {name: 'Submit Your Response to Reviewer Feedback'});
+            const warning = () => page.getByRole('dialog', {name: 'Warning'});
+            const open = async () => {
+                await openWf(page, A.path, A.S1.id, {author: true});
+                await wf(page).getByRole('button', {name: 'Submit Response', exact: true}).click();
+                await dlg().waitFor({timeout: T});
+                await idle(page);
+            };
+            const pressCancel = async () => {
+                await dlg().getByRole('button', {name: 'Cancel', exact: true}).click();
+                await sleep(1500);
+                return {
+                    warning: await warning().isVisible().catch(() => false),
+                    warningText: (await warning().count()) ? flat(await warning().innerText().catch(() => '')) : null,
+                    windowOpen: await dlg().isVisible().catch(() => false),
+                };
+            };
+            await step('authorcancel-untouched', async () => {
+                await open();
+                const r = await pressCancel();
+                if (r.warning) await warning().getByRole('button', {name: 'Yes'}).click().catch(() => {});
+                await sleep(800);
+                return r;
+            });
+            await step('authorcancel-typed-no', async () => {
+                await open();
+                await fillRich(page, dlg().locator('iframe').first(), 'Draft text the author abandons.');
+                await sleep(500);
+                const r = await pressCancel();
+                await shot(page, 'authorcancel-typed');
+                if (r.warning) {
+                    const no = warning().getByRole('button', {name: 'No'});
+                    r.warningButtons = await warning().getByRole('button').allInnerTexts();
+                    if (await no.count()) await no.click();
+                    await sleep(800);
+                    r.afterNo = {windowOpen: await dlg().isVisible().catch(() => false), warning: await warning().isVisible().catch(() => false)};
+                }
+                return r;
+            });
+            await step('authorcancel-typed-yes', async () => {
+                if (!(await dlg().isVisible().catch(() => false))) await open();
+                const r = await pressCancel();
+                if (r.warning) {
+                    await warning().getByRole('button', {name: 'Yes'}).click();
+                    await sleep(1000);
+                    r.afterYes = {windowOpen: await dlg().isVisible().catch(() => false)};
+                }
+                await open();
+                r.reopenedText = flat(await dlg().locator('iframe').first().contentFrame().locator('body').innerText().catch(() => null));
+                r.card = await card(page);
                 return r;
             });
         });
