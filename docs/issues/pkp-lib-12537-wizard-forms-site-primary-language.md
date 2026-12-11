@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** `pkp/pkp-lib#3931` for `pkp/pkp-lib#3594` · [5f3be929e6](https://github.com/pkp/pkp-lib/commit/5f3be929e69f428774dfd0237f666c356859e2b3) · committed 2018-10-23, merged 2019-01-09 · Nate Wright (NateWr)
-- **Upstream** pkp/pkp-lib#12537 (open), this report's origin; no pull request names it. pkp/pkp-lib#10908 (open), covering the wizard's refused save on a journal created in another language, together with "Create Journal" not asking for the new journal's own language
+- **Upstream** pkp/pkp-lib#12537 (open), this report's origin; no pull request names it. pkp/pkp-lib#10908 (open), covering "Create Journal" accepting a new journal without values in its own language, which then shows in the wizard
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `pkp/pkp-lib#12537`
 - **Checked** 2026-12-11, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
@@ -18,38 +18,39 @@
 
 A Site Administrator opens Administration › "Hosted Journals" and a
 journal's "Settings wizard" or "Edit". When the journal's primary
-language differs from the site's, these forms treat the site's language
-as the journal's. The language bar shows the site's language as the
-fixed one, and "Save" checks the required boxes in that language only,
-so it saves a journal that lacks its initials in its own language.
+language differs from the site's (a French journal on an English site),
+these forms treat the site's language as the journal's. The language
+bar shows the site's language as the fixed one, and "Save" checks the
+required boxes in that language only, so it does not ask for initials
+the journal lacks in its own language.
 
-When the journal does not use the site's language for forms at all, the
-"Journal" tab and the "Edit" window lose "Journal Title", "Journal
-Initials", "Journal Abbreviation" and "Journal description", and the
-"Search Indexing" tab loses all its fields. Nothing says why.
+When the journal's manager has also taken the site's language off the
+journal's form languages (Settings › Website › "Languages", "Forms"),
+as a French-only journal on an English site would, the "Journal" tab
+and the "Edit" window lose "Journal Title", "Journal Initials",
+"Journal Abbreviation" and "Journal description". The "Search Indexing"
+tab loses all its fields. Nothing says why.
 
-The journal's own Settings pages show the right language and every box,
-so a manager can make the same changes there. It needs a site whose
-journals do not all share the site's primary language.
+No save from these forms blanks or overwrites a stored value, and the
+journal's own Settings pages show its language and every box.
 
 ## Impact
 
-- **Lost**: the administrator cannot see or edit the journal's name,
-  initials, abbreviation, description or search description from these
-  screens, and a save can leave a required box empty in the journal's
-  own language. Nobody is told.
+- **Lost**: no stored value. A save neither blanks nor overwrites what
+  the journal holds in any language; a required box already empty in
+  the journal's own language stays empty, unasked for. What is lost is
+  the administrator's access to those boxes from these screens.
 - **Who**: Site Administrators of multilingual sites hosting a journal
-  whose primary language is not the site's (a French journal on an
-  English site), each time they use the wizard or "Edit" for it. The
-  wizard also opens by itself after "Create Journal".
-- **Way round**: the journal's Settings › Journal and Settings › Website
-  pages, as the journal's manager (the administrator can enter the
-  journal as one).
+  whose primary language is not the site's, each time they use the
+  wizard or "Edit" for it, including the wizard that opens by itself
+  after "Create Journal" makes such a journal.
+- **Way round**: the journal's own Settings › Journal, Settings ›
+  Website and Settings › Distribution › "Search Indexing", which show
+  the journal's language and every box (the administrator can open
+  them as the journal's manager).
 
-Medium: the administrator's forms mislead or come up empty, with a way
-round on the journal's own Settings pages, and only on sites whose
-journals differ from the site's language. A save that stored wrong data
-the journal's pages then show would raise it.
+Medium: the forms mislead or come up empty, with a way round. A save
+that blanked or overwrote stored values would raise it.
 
 ## Steps to reproduce
 
@@ -58,8 +59,10 @@ Preconditions:
 - PKP's default test dataset for `main`, OJS (OMP and OPS the same, with
   "press" or "server" for "journal"), journal `publicknowledge`. The site
   has English (its primary language) and French; the journal has both as
-  "UI" and "Forms" languages, English its primary. The journal's
-  "Journal Initials" are stored in English only ("JPKJPK").
+  "UI" and "Forms" languages, English its primary. "Journal Title" is
+  stored in both languages; "Journal Initials" ("JPKJPK") and "Journal
+  Abbreviation" in English only. OMP's press form has no "Press
+  Abbreviation".
 
 The journal takes French as its primary language:
 
@@ -93,9 +96,10 @@ The site's language not among the journal's form languages:
 as at step 4. At step 7 the form asks for the journal's French
 initials: "Please correct one error. Go to Journal Initials: This field
 is required." At steps 9 and 10 the forms show "Journal Title",
-"Journal Initials", "Journal Abbreviation" and "Journal description" in
-French, and "Search Indexing" its "Description" and "Custom Tags", as
-step 11 does.
+"Journal Initials", "Journal Abbreviation" and "Journal description"
+in French, as step 11 shows them (where the description is "Journal
+Summary"). "Search Indexing" shows "Description" and "Custom Tags", as
+the journal's Settings › Distribution › "Search Indexing" does.
 
 **Observed**: at step 6 the bar shows a button "French" and "English"
 as the fixed language, and only the English boxes. At step 7 the form
@@ -104,10 +108,14 @@ shows "Saved", with French "Journal Initials" still empty. At step 9 the
 Name", "Principal Contact Email address", "Country", "Path" and
 "Enable". "Search Indexing" shows its heading, its help text and
 "Save", and no field. At step 10 the "Edit" window shows the same five
-fields as step 9. No error is shown, and the browser logs none.
+fields as step 9. No error is shown. The browser logs no script error;
+its only error line is a 500 from the "Plugin Gallery" list, which the
+test installs answer on Settings › Website and in the wizard (they
+have no network access).
 
-Control: step 11's Settings › Journal shows "Journal Title", "Journal
-Initials" and "Journal Abbreviation" with their French values.
+Control: step 11's Settings › Journal shows "Journal Title" with its
+French value, and "Journal Initials" and "Journal Abbreviation" with
+empty French boxes.
 
 ## Cause
 
@@ -125,9 +133,19 @@ so the request has no context. They build `ContextForm`, and the wizard
 also `PKPThemeForm` and `PKPSearchIndexingForm`, for one journal, and
 pass that journal's form languages
 (`$context->getSupportedFormLocaleNames()`). The forms therefore get the
-journal's languages but the site's primary language. The API that saves
-them validates against the journal's primary
-(`PKPContextController::edit()`, `$context->getPrimaryLocale()`).
+journal's languages but the site's primary language.
+
+Step 7 saves because the only check that asks for the French initials
+is the form's own: `Form.vue` `validateRequired()` requires
+`field.value[this.primaryLocale]`, here English. The server does not
+ask for them: `acronym` is not in `schemas/context.json`'s `required`,
+and on an edit `ValidatorFactory::required()` flags a required field
+only when its primary-locale value is sent empty.
+
+The save stores nothing wrong. `Form.vue` `submitValues()` sends each
+field's loaded values for the journal's form languages, and
+`SchemaDAO::updateObject()` writes only the locales sent, so the
+journal's values in every language stay as they were.
 
 In ui-library, `Form.vue` requires and first shows the boxes of
 `primaryLocale`, and shows only the boxes of `visibleLocales`. When the
@@ -156,8 +174,13 @@ Reach:
   it needs a third language installed on the site).
 - "Restrict Bulk Emails" has no multilingual field: not affected.
 - The journal's own Settings pages run in the journal's context and are
-  right (walked: step 4 and step 11). "Create Journal" has no journal
-  yet, and the site's primary is right there.
+  right (walked: step 4 and step 11). The "Create Journal" window has no
+  journal yet, and the site's primary is right there; the wizard it
+  opens after saving a journal in another language has this fault.
+- `pkp/pkp-lib#10908` is the creation window accepting a new journal
+  without values in its own language. Its later refused wizard save, on
+  French boxes the wizard hides, is this fault; this fix shows and marks
+  those boxes (code), and leaves the creation window to `#10908`.
 
 ## Proposed fix
 
@@ -227,7 +250,9 @@ the fixed language, and the journal's Settings › Journal keeps French.
 - A forms language changed in the wizard's own "Languages" tab still
   reaches the open forms without a new primary language until a reload,
   as on the journal's Settings pages; left out.
-- Backport: applies to 3.5 as written (fuzz only). 3.4 needs the same
+- Backport: applies to 3.5 with reduced context (`patch`, or
+  `git apply -C1`; plain `git apply` fails on the `FormComponent.php`
+  property hunk, whose context 3.5 lacks). 3.4 needs the same
   lines at its own offsets. 3.3 supports PHP 7.3, so it needs
   `$context ? $context->getPrimaryLocale() : null` and an untyped
   property.
@@ -236,7 +261,7 @@ the fixed language, and the journal's Settings › Journal keeps French.
   one; and an e2e step in Hosted Journals' spec opening the wizard for
   a journal whose primary language is not the site's.
 
-Small: six lines in four pkp-lib form classes, no API or data change,
+Small: nine added lines in four pkp-lib form classes, no API or data change,
 and a unit test.
 
 ## Evidence
@@ -246,20 +271,20 @@ and a unit test.
   (helpers in `lib.js` beside it), the Steps through the screens; its
   `neighbour` mode makes French the journal's primary (steps 1–4), then
   reads "Create Journal", Administration › "Site Settings" and the
-  journal's Settings › Journal. Run, after resetting a dataset install:
-  `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/wizard-forms-site-primary-language/walk.js [neighbour]`
-  (`PKP_E2E_LINE=stable-3_5_0` in front for 3.5).
+  journal's Settings › Journal. Run:
+  `node bin/probe.js all <walk.js> [neighbour]`.
 - **Runs** (2026-12-11), on installs loaded from PKP's default dataset
   (pkp/datasets `3369007d`, 2026-12-10), PostgreSQL, PHP 8.3: the Steps
-  on OJS, OMP and OPS at `main` and `stable-3_5_0`, the same result on
-  all six. `fix.diff` applied to the three `main` installs: the Steps
-  with the fix in, then `neighbour` with the fix in and after the
-  revert. The `neighbour` read of Site Settings landed on its "Security"
-  tab, a form without multilingual fields, so it shows nothing either
-  way; the "Create Journal" and Settings › Journal reads are the check.
-- The 500 the browser logs on Settings › Website and the wizard is the
-  "Plugin Gallery" list fetching the gallery with no network access on
-  the test installs (`PluginGalleryDAO.php` line 129), unrelated.
+  on OJS, OMP and OPS at `main` and `stable-3_5_0`. `fix.diff` applied
+  to the three `main` installs: the Steps with the fix in, then
+  `neighbour` with the fix in and after the revert (its Site Settings
+  read reached no multilingual form; "Create Journal" and Settings ›
+  Journal are the check).
+- The 500 in the browser's log is the "Plugin Gallery" list
+  (`PluginGalleryDAO.php` line 129, no network access), unrelated.
+- What a save sends and stores: read in `Form.vue` `submitValues()`,
+  `FormComponent::getFieldConfig()` and `SchemaDAO::updateObject()` on
+  `main`; the walk saw the edit request answer 200.
 - **Tips**: OJS `main` `8e9a4c06ac`, OMP `6a5931fa9`, OPS `6971e67294`,
   with lib/pkp `6d030f98dd` and ui-library `964319d1`; OJS
   `stable-3_5_0` `de74352074`, OMP `f9910f58e`, OPS `d32fe2c0b1`, with
@@ -281,16 +306,7 @@ and a unit test.
   and `ContextGridHandler::editContext()` pass the journal's form
   locales; the wizard template has the same tabs; the journal's
   Languages list has "Primary locale" and "Forms".
-- **Introduced**: `git blame` on `main` gives `d4c4f718a4` (2021, the
-  rename to `Locale::`) and `e3f570bc37` (PSR-12 formatting);
-  `git log -S` finds the line added in `5f3be929e6`, which the GitHub API maps to
-  PR `pkp/pkp-lib#3931`.
-- **Upstream**: searched pkp/pkp-lib, pkp/ojs, pkp/omp, pkp/ops and
-  pkp/ui-library (2026-12-11) for the settings wizard with locale and
-  primary locale, hosted journals wizard language, a journal primary
-  locale different from the site's, `FormComponent` `getPrimaryLocale`,
-  `FormLocales` `primaryLocale`, and the script error's text.
-  `pkp/pkp-lib#10908` is the only other match.
-- **Unverified**: the script failure with two or more journal form
-  languages, none of them the site's (read in the code only); MySQL not
-  checked (nothing here depends on the database).
+- **Upstream** searched 2026-12-11: pkp/pkp-lib, the three apps and
+  pkp/ui-library, by the symptom's words and by `FormComponent`
+  `getPrimaryLocale` and `FormLocales` `primaryLocale`.
+- MySQL not checked (nothing here depends on the database).
