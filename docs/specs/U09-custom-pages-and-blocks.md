@@ -1260,6 +1260,7 @@ Escape when the cursor is outside the box, so a stray click or key loses
 its text too. The lost text cannot be brought back; the only way round
 is to press "Save for Later", "Save" or send before leaving.
 Basis: probe, 2026-10-12. <sup>f-a19</sup>
+Report: refresh owed — the pkp-lib session's two reads of pkp/pkp-lib#7208 (2026-12-11) found the same cause in 3.5's "Add discussion" window, still a legacy form there (its message box a TinyMCE editor under `FormHandler`; main's discussions are Vue since pkp-lib `1b200a5549`): the report's Reach says the discussions are Vue forms and not affected, which holds for main only; widen its 3.5 reach and Upstream after a walk of the discussion window on 3.5 (2026-12-11)
 
 <a id="a21"></a>
 **A21 — A press beside the block window, or Escape, right after typing its name closes it without asking, and the name is lost** · 🐞 · low.
