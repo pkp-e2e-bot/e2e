@@ -1522,7 +1522,7 @@ acknowledgements are off, and an empty group is not something the screen
 shows otherwise: a new journal starts at "Send an email to all
 authors.", and on a journal that was not upgraded "Do not send an
 email.", once saved, reopens selected.
-Basis: probe, 2026-10-01; narrowed at the PR head of pkp/pkp-lib#14016, 2026-12-10. <sup>[fn-a12](#fn-a12)</sup>
+Basis: probe, 2026-10-01; narrowed at the PR head of pkp/pkp-lib#14016, 2026-12-10; walked on `main` after its merge, 2026-12-11. <sup>[fn-a12](#fn-a12)</sup>
 
 <a id="a13"></a>
 **A13 — Changing the language mid-wizard asks for the new language's values, the copied affiliation included** · ✅ · intended.
@@ -2979,9 +2979,11 @@ pkp/pkp-lib#14016 (driven at the PR head `3e7bb74b5c`, before its merge,
 on all three apps' dataset fleets: `FieldOptions` radios, `FieldRadioInput`
 and `FieldSelect` send `null` while nothing is chosen, so "Do not send an
 email." saved, reloaded, shows selected;
-`checks/issues/emails-confirmation-off-shows-unselected/walk.js`). An
+`checks/issues/emails-confirmation-off-shows-unselected/walk.js`; merged
+as `8b5643375d`, walked again on all three apps' `main` 2026-12-11). An
 upgraded install's stored `''` row (the 3.4 upgrade step) still matches
-no option: the entry keeps that half.
+no option (`upgraded.js`, `main` and `stable-3_5_0`, 2026-12-11): the
+entry keeps that half, and the issue report was narrowed to it.
 Issue report: [pkp-e2e#318](https://github.com/pkp/e2e/issues/318) ([docs/issues/U21-A12-emails-confirmation-off-shows-unselected.md](../issues/U21-A12-emails-confirmation-off-shows-unselected.md)).
 
 <a id="fn-a13"></a>

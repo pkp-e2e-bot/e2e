@@ -1,7 +1,9 @@
 // Walk of U21 A12 (issue report docs/issues/U21-A12-emails-confirmation-off-shows-unselected.md):
 // as rvaca, Settings › Workflow › "Emails", "Submission Confirmation" set to "Do not send an email.",
 // "Save", reload: which option is selected? Control: the same with "Send an email to the submitting
-// author only.". On PKP's default test dataset, fleet reset first.
+// author only.". On PKP's default test dataset, fleet reset first. Since pkp/pkp-lib#14016
+// (8b5643375d) the off choice reopens selected on `main` too: the report's control for an install
+// that was not upgraded.
 //   PROBE_FEATURE=issues-ir32 PROBE_AGENT=ir32 node bin/probe.js all shared/playwright/checks/issues/emails-confirmation-off-shows-unselected/walk.js
 const {forEachApp, launch, signIn, signOut, screen, record} = require('../../../probe');
 const H = require('./lib.js');
