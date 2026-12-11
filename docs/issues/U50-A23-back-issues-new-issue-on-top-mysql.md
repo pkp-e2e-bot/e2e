@@ -9,7 +9,7 @@
   - 3.4: OJS (code)
   - 3.3: OJS (code; every issue, published or not, is renumbered at each save)
 - **Introduced** no PR (the commit that added issue ordering) · [ce506bccbe](https://github.com/pkp/ojs/commit/ce506bccbe6e1a2161131d82b205ae433922d5f1) · 2006-12-22 · Alec Smecher (asmecher); with no PR · [1ec7e15456](https://github.com/pkp/ojs/commit/1ec7e154563dcad0f95524f6514b464dbae8b524) · 2016-11-02 · committed as "PKP" (the OJS 3 "Order" grid, `pkp/pkp-lib#1951`)
-- **Upstream** none found (2026-11-17)
+- **Upstream** pkp/pkp-lib#5149 (open), the same fault: a new issue out of place in a hand-ordered "Back Issues", with a request for a "Reset to defaults" button beside it
 - **Tracked in** U50 [A23](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a23) · ci-triage row C-U50-1
 - **Checked** 2026-11-17, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
