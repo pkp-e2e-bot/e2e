@@ -1,0 +1,139 @@
+--- a/lib/pkp/classes/controllers/grid/feature/OrderItemsFeature.php
++++ b/lib/pkp/classes/controllers/grid/feature/OrderItemsFeature.php
+@@ -113,6 +113,8 @@
+         $this->addOptions([
+             'saveItemsSequenceUrl' => $router->url($request, null, null, 'saveSequence', null, $grid->getRequestArgs()),
+             'csrfToken' => $request->getSession()->token(),
++            'orderUpLabel' => __('common.orderUp', ['itemTitle' => '{$itemTitle}']),
++            'orderDownLabel' => __('common.orderDown', ['itemTitle' => '{$itemTitle}']),
+         ]);
+     }
+ 
+--- a/lib/pkp/js/classes/features/OrderItemsFeature.js
++++ b/lib/pkp/js/classes/features/OrderItemsFeature.js
+@@ -475,6 +475,97 @@
+ 			}
+ 			$moveItemRowAction.hide();
+ 		}
++		this.toggleOrderButtons_(enable);
++	};
++
++
++	/**
++	 * Add (or remove) the buttons that move each orderable item one place
++	 * up or down, so that the items can be ordered with the keyboard as well
++	 * as by dragging. As in the ui-library's Orderer, the drag handle is
++	 * left to the pointer and hidden from assistive technology, and taken
++	 * out of the Tab order.
++	 * @private
++	 * @param {boolean} enable New enable state.
++	 */
++	$.pkp.classes.features.OrderItemsFeature.prototype.toggleOrderButtons_ =
++			function(enable) {
++		var $grid = this.getGridHtmlElement(),
++				$moveItemRowAction = $(this.getMoveItemRowActionSelector(), $grid),
++				self = this;
++
++		$grid.find('.pkp_order_buttons').remove();
++		if (!enable) {
++			return;
++		}
++		$moveItemRowAction.attr({'aria-hidden': 'true', 'tabindex': '-1'});
++		$moveItemRowAction.each(function() {
++			var $handle = $(this),
++					$cell = $handle.closest('td').clone(),
++					title, $buttons;
++
++			$cell.find('.row_actions, .show_extras, .category_items_number, ' +
++					'.order_message').remove();
++			title = $.trim($cell.text().replace(/\s+/g, ' '));
++			$buttons = $('<span class="pkp_order_buttons"></span>')
++					.append(self.makeOrderButton_('up', title))
++					.append(self.makeOrderButton_('down', title));
++			$handle.after($buttons);
++		});
++	};
++
++
++	/**
++	 * Make one of the buttons that move an item up or down.
++	 * @private
++	 * @param {string} direction 'up' or 'down'.
++	 * @param {string} title The item's title, for the button's name.
++	 * @return {jQueryObject} The button.
++	 */
++	$.pkp.classes.features.OrderItemsFeature.prototype.makeOrderButton_ =
++			function(direction, title) {
++		var options = /** @type {{orderUpLabel: string,
++				orderDownLabel: string}} */ (this.getOptions()),
++				label = direction === 'up' ? options.orderUpLabel :
++						options.orderDownLabel,
++				$button = $('<button type="button"></button>')
++						.addClass('pkp_order_button pkp_order_button_' + direction);
++
++		$button.append($('<span class="fa" aria-hidden="true"></span>')
++				.addClass(direction === 'up' ? 'fa-chevron-up' : 'fa-chevron-down'));
++		$button.append($('<span class="pkp_screen_reader"></span>')
++				.text(label.replace('{$itemTitle}', title)));
++		$button.click(this.gridHandler.callbackWrapper(
++				this.moveItemHandler_, this));
++		return $button;
++	};
++
++
++	/**
++	 * Move an item one place up or down among the orderable items beside it.
++	 * The order is saved, or put back, by "Done" or "Cancel" as after a drag.
++	 * @private
++	 * @param {HTMLElement} button The button pressed.
++	 * @return {boolean} Always returns false.
++	 */
++	$.pkp.classes.features.OrderItemsFeature.prototype.moveItemHandler_ =
++			function(button) {
++		var $button = $(button),
++				$item = $button.closest('.orderable'),
++				isUp = $button.hasClass('pkp_order_button_up'),
++				$sibling = isUp ? $item.prevAll('.orderable').first() :
++						$item.nextAll('.orderable').first();
++
++		if ($sibling.length) {
++			if (isUp) {
++				$item.insertBefore($sibling);
++			} else {
++				$item.insertAfter($sibling);
++			}
++			this.gridHandler.updateControlRowsPosition();
++			$button.focus();
++		}
++		return false;
+ 	};
+ 
+ 
+--- a/lib/pkp/styles/controllers/grid/grid.less
++++ b/lib/pkp/styles/controllers/grid/grid.less
+@@ -239,6 +239,25 @@
+ 			right: auto;
+ 			left: 0;
+ 		}
++
++		// Room for the drag handle and the up and down buttons
++		> td:first-child {
++			padding-left: 5rem;
++		}
++
++		.pkp_order_button {
++			width: 24px;
++			height: 24px;
++			padding: 0;
++			border: none;
++			background: transparent;
++			color: @primary;
++			cursor: pointer;
++		}
++	}
++
++	td.ordering {
++		padding-left: 5rem;
+ 	}
+ 
+ 	.order_finish_controls {
