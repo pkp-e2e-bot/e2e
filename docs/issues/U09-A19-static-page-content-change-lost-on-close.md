@@ -9,7 +9,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: OJS, OMP, OPS (code)
 - **Introduced** not traced; present since at least [3f5f8361f0](https://github.com/pkp/pkp-lib/commit/3f5f8361f0f23efdc8137696d98fb2fef8e2a92e) (2014-12-10)
-- **Upstream** pkp/pkp-lib#7208 (open), covering 3.5's "Add discussion" window, a legacy form there with the same cause
+- **Upstream** pkp/pkp-lib#7208 (open), covering 3.5's "Add discussion" window, a legacy form there with the same cause; pkp/pkp-lib#6653 (open), covering 3.5's discussion reply window ("Add Message", one of the cases that issue collects)
 - **Tracked in** spec U09 [A19](https://github.com/pkp/e2e/blob/main/docs/specs/U09-custom-pages-and-blocks.md#a19),
   spec U50 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U50-issues.md#a16),
   spec U28 [A15](https://github.com/pkp/e2e/blob/main/docs/specs/U28-reviewers-review.md#a15),

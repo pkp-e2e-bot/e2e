@@ -10,7 +10,7 @@
   - 3.4: OJS, OMP, OPS (code)
   - 3.3: none (code)
 - **Introduced** `pkp/pkp-lib#7064` for `pkp/pkp-lib#5328` · [1f48f6e414](https://github.com/pkp/pkp-lib/commit/1f48f6e4148b410d9e5b731e17e54a751f5ca3b4) · 2021-06-03 · Nate Wright (NateWr); for "Export Issues", `pkp/ojs#3162` for `pkp/pkp-lib#7129` · [88aaa6b49f](https://github.com/pkp/ojs/commit/88aaa6b49f818e53145bc0cfa5068542a7b2e1e7) · 2021-07-14 · Erik Hanson (ewhanson)
-- **Upstream** none found (2026-10-01)
+- **Upstream** pkp/pkp-lib#6479 (open), covering the issue export (found 2026-12-11)
 - **Tracked in** spec U63 [A12](https://github.com/pkp/e2e/blob/main/docs/specs/U63-import-export.md#a12) · spec U74 [A16](https://github.com/pkp/e2e/blob/main/docs/specs/U74-onix-metadata-export.md#a16)
 - **Checked** 2026-10-01, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
