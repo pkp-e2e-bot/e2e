@@ -64,12 +64,7 @@ remain per-journal. <sup>b</sup>
 Contributor's ORCID iD field (add/edit contributor, Contributors list).
 It shows only while "Contributor Type" is "Person": an "Organization or
 group" or "Anonymous" contributor's form has no ORCID iD field
-(Rules 8b–8d). Several rules below differ on an install with
-pkp-lib#11972 (merged 2026-11-23), which OJS `main` has and OMP and OPS
-`main` lacked on 2026-11-24; on this same form, an "Organization or
-group" contributor's "Email" without "* Required" tells one (see
-[Contributors & affiliations](U41-contributors-and-affiliations.md),
-Fields "Email"). <sup>e</sup>
+(Rules 8b–8d). <sup>e</sup>
 
 | State | What the field shows |
 |-------|----------------------|
@@ -175,36 +170,31 @@ Fields "Email"). <sup>e</sup>
    8a. "Delete" beside a contributor's iD (verified or not) removes it after
    confirmation and asks ORCID to cancel its token, a request no screen
    shows; ⚠ [A20](#a20) for an unauthenticated iD too, which holds none. <sup>e</sup>
-   8b. **Who can be asked.** On an install with pkp-lib#11972 (Fields,
-   contributor's ORCID iD field), only a person with an email. The
-   request is refused for an Organization or Anonymous contributor:
+   8b. **Who can be asked.** Only a person with an email. The request
+   is refused for an Organization or Anonymous contributor:
    ⚠ [A26](#a26) a contributor being added who was asked as a Person and
    then given another type cannot be saved from that form. It is refused
    for a person stored without an email as well, who is still offered
-   "Request verification" ⚠ [A25](#a25). Without the change both are
-   accepted: an Organization or Anonymous contributor asked while being
-   added is saved and emailed like a person, and a person without an
-   email is sent nothing [A25](#a25). <sup>e</sup>
-   8c. **Changing the type of a contributor who holds an iD.** On an
-   install with pkp-lib#11972, while ORCID is on, a contributor holding
-   an iD, verified or not, cannot be changed from "Person": "Save" is
-   refused with "This contributor has an ORCID iD. Remove the ORCID iD
-   before changing the contributor type." under "Contributor Type", and
-   the page notice "The form was not saved because 1 error(s) were
-   encountered. Please correct these errors and try again." The way out
+   "Request verification" ⚠ [A25](#a25). <sup>e</sup>
+   8c. **Changing the type of a contributor who holds an iD.** While
+   ORCID is on, a contributor holding an iD, verified or not, cannot be
+   changed from "Person": "Save" is refused with "This contributor has
+   an ORCID iD. Remove the ORCID iD before changing the contributor
+   type." under "Contributor Type", and the page notice "The form was
+   not saved because 1 error(s) were encountered. Please correct these
+   errors and try again." Closing the form with "Close" instead asks
+   no question; reopened, the contributor is still a Person with the
+   iD and "Delete". The way out
    is on the same form: choose "Person" again (the iD and "Delete" are
    back), press "Delete" and "Yes" (Rule 8a), choose the other type,
-   "Save". Without the change it saves with the iD kept (Rule 8d
-   shows where). ⚠ [A27](#a27) a Person whose verification was
-   requested but who holds no iD yet can be changed on any install, and
-   keeps the request. <sup>e</sup>
-   8d. **The same change with ORCID off.** On an install with
-   pkp-lib#11972, the form has no ORCID iD field (Rule 4), and changing
-   a Person who holds an iD to "Organization or group" or "Anonymous"
-   saves; the iD and its permission are removed with it. With ORCID
-   on again, the contributor's form with "Person" chosen, unsaved, shows
-   "Request verification". Without the change the iD stays: the same
-   form shows it with "Delete". <sup>e</sup>
+   "Save". ⚠ [A27](#a27) a Person whose verification was requested but
+   who holds no iD yet can be changed, and keeps the request. <sup>e</sup>
+   8d. **The same change with ORCID off.** The form has no ORCID iD
+   field (Rule 4), and changing a Person who holds an iD to
+   "Organization or group" or "Anonymous" saves; the iD and its
+   permission are removed with it. With ORCID on again, the
+   contributor's form with "Person" chosen, unsaved, shows "Request
+   verification". <sup>e</sup>
 9. **The emailed link and the verification landing.** The emailed
    authorization link leads to ORCID's sign-in. ORCID then returns the
    browser to the journal's "ORCID Authorization" page, which answers one
@@ -270,10 +260,10 @@ Fields "Email"). <sup>e</sup>
     never resumes. Works deposited once are updated in place on later
     publishes. An edit of a published item's metadata ("Title &
     Abstract", "Save") sends nothing, so the work keeps what was
-    published ⚠ [A23](#a23). On an install with pkp-lib#11972 (Fields,
-    contributor's ORCID iD field) all of this is for persons only: an
-    Organization or Anonymous contributor that still holds a verified iD
-    from before the change gets no work and no re-authorization email.
+    published ⚠ [A23](#a23). All of this is for persons only: an
+    Organization or Anonymous contributor that still holds a verified iD,
+    from before the app refused that type change (Rule 8c), gets no
+    work and no re-authorization email.
     [OMP1](#omp1) presses request and verify iDs identically but deposit
     nothing. <sup>j</sup>
 12. **Review deposits {OJS}.** On a journal with the member API, a completed
@@ -293,16 +283,14 @@ Fields "Email"). <sup>e</sup>
     offered before the review is complete, though nothing is deposited for an
     incomplete review. <sup>g</sup>
 13. **Automatic author emails {OJS OMP}.** With the settings tab's email
-    toggle on, recording the editorial decision Accept (or Skip Review) emails
-    the verification request of Rule 8 to every person contributor with an
-    email who does not yet hold a verified iD with a live permission
-    (Rule 11) ⚠ [A6](#a6). An Organization or Anonymous contributor, or a
-    person without an email, gets nothing. That holds on an install with
-    pkp-lib#11972 (Fields, contributor's ORCID iD field); without it, an
-    Organization or Anonymous contributor with an email is emailed too,
-    and a person without one still gets nothing [A25](#a25).
-    ⚠ [OPS1](#ops1) a preprint
-    server shows the toggle but has no accepting decision to trigger it. <sup>k</sup>
+    toggle on, recording the decision Accept (or Skip Review) emails Rule
+    8's verification request to every person contributor with an email
+    who does not hold a verified iD with an unexpired sign-in
+    authorization, under either API: Rule 11's deposit permission is not
+    needed ⚠ [A6](#a6). An Organization or Anonymous contributor, even
+    with an email, or a person without one, gets nothing
+    [A25](#a25). ⚠ [OPS1](#ops1) a preprint
+    server shows the toggle but has no accepting decision. <sup>k</sup>
 14. **Which email goes out.** Under a public API the request email's subject
     line reads "Submission ORCID", which asks the contributor to connect
     their iD. Under a member API it reads "Requesting ORCID record access",
@@ -347,8 +335,8 @@ Fields "Email"). <sup>e</sup>
 
 - **On "Request verification" / the Rule 13 decision**: one email to the
   contributor (Rule 14 chooses which), carrying their single-use
-  authorization link; on an install with pkp-lib#11972, to a person
-  with an email only (Rules 8b, 13). <sup>l</sup>
+  authorization link; to a person with an email only (Rules 8b, 13).
+  <sup>l</sup>
 - **On completing an emailed authorization** on a member-API journal: an
   article already published is queued for deposit to the contributor's
   ORCID record in the background (a press queues nothing, [OMP1](#omp1)),
@@ -570,16 +558,20 @@ the footnote. <sup>s</sup>
 
    - **The contributor's ORCID iD field**: edit the contributor. The field
      shows the hollow-icon iD link, the not-verified warning, and "Delete".
-   - **Another type while the iD is held** {OJS}: choose "Anonymous" under
+   - **Another type while the iD is held**: choose "Anonymous" under
      "Contributor Type" and press "Save": the save is refused with "This
      contributor has an ORCID iD. Remove the ORCID iD before changing the
      contributor type." under "Contributor Type" and the page notice "The
      form was not saved because 1 error(s) were encountered. Please
      correct these errors and try again." Choose "Person" again: the iD
      and "Delete" are back (Rule 8c).
+   - **"Close" after the refusal**: choose "Anonymous" again and press
+     "Save": the same refusal. Press "Close": no question is asked. Edit
+     the contributor again: it is still a Person, with the iD and
+     "Delete" (Rule 8c).
    - **"Delete"**: press Delete and confirm: the iD is gone.
-   - **Control**: the field offers "Request verification" again; {OJS}
-     with the iD gone, choosing "Anonymous" and pressing "Save" now saves,
+   - **Control**: the field offers "Request verification" again; with
+     the iD gone, choosing "Anonymous" and pressing "Save" now saves,
      with no message under "Contributor Type" (Rule 8c).
 
 6. **The public ORCID pages by URL**
@@ -622,7 +614,7 @@ the footnote. <sup>s</sup>
    - **A contributor form**: the Journal Manager edits the contributor
      holding the iD, on the submission's Contributors list: the form has
      no ORCID iD field (Rule 4).
-   - **Another type with ORCID off** {OJS}: on the same form, choose
+   - **Another type with ORCID off**: on the same form, choose
      "Anonymous" under "Contributor Type" and press "Save": the change
      saves, with no message under "Contributor Type" (Rule 8d).
    - **The profile's Identity tab**: the Author's tab shows no ORCID field.
@@ -636,7 +628,7 @@ the footnote. <sup>s</sup>
      account validation*) and press "Register" without pressing "Create or
      Connect your ORCID iD": the registration completes as any registration
      does (Rule 7).
-   - **ORCID on again** {OJS}: on the first journal, the Journal Manager
+   - **ORCID on again**: on the first journal, the Journal Manager
      opens Settings → Users & Roles, tab "ORCID", ticks "Enable ORCID
      functionality", picks "Public Sandbox" under "ORCID API", types
      APP-TEST in "Client ID" and test-secret in "Client Secret"
@@ -656,7 +648,7 @@ App-specific:
    Given: a Journal Manager, signed in, on a scratch journal with the ORCID
    email toggle on and two submissions in review, the first also listing
    an "Organization or group" and an "Anonymous" contributor, each with
-   an email {OJS}, the second submitted by a contributor whose iD is
+   an email, the second submitted by a contributor whose iD is
    verified (seeded); a second scratch journal with the toggle off and a
    submission in review. <sup>s</sup>
 
@@ -664,7 +656,7 @@ App-specific:
      review. Each person contributor without a verified iD receives the
      Rule 14 request email, subject line "Submission ORCID" on this
      public-API journal (observe the mailbox).
-   - **An Organization and an Anonymous contributor** {OJS}: the first
+   - **An Organization and an Anonymous contributor**: the first
      submission's "Organization or group" and "Anonymous" contributors
      receive no request email, though each has an email (Rule 13); the
      person contributors' emails are the positive control.
@@ -797,12 +789,6 @@ Left out of the scenarios above, by reason:
   - the guard for A22 (issue report `docs/issues/U04-A22-orcid-landing-silent-on-deposit.md`): once fixed, a contributor of a published article on a member-API journal or preprint server completes the emailed authorization and the "ORCID Authorization" page adds "The submission has been added to your ORCID record." (Side effects). [report 2026-10-19]
   - the guard for A18 (issue report `docs/issues/U04-A18-orcid-popup-blank-when-orcid-unreachable.md`): once fixed, a sign-in popup coming back while the journal's server cannot reach ORCID closes with a message opening "ORCID authorization failed:", on the profile's Identity tab as Rule 6d's notice and on the registration page as an alert in the popup, the form keeping what was typed; on the registration page a refusal of the journal's credentials ends the same way (Rules 5, 6d, 7). [incidental 2026-10-19]
   - the guard for A1's early offer, once fixed: the row menu of a reviewer with a verified iD offers no "Send Review To ORCID" before the review is complete (Rule 12; scenario 9's first bullet, which the OJS suite does not assert while A1 stands). [sweep 2026-10-16]
-  - on a press and a preprint server, scenario 5's "Another type while
-    the iD is held" and the type change in its Control (Rule 8c) and
-    scenario 7's "Another type with ORCID off" and "ORCID on again"
-    (Rule 8d); on a press, scenario 8's "An Organization and an
-    Anonymous contributor" (Rule 13): waits for OMP and OPS `main` to
-    take pkp-lib#11972 [upstream 2026-11-24]
 - **Nothing new to test**:
   - a Site Administrator on the journal's ORCID tab (Actors row 1; scenario 1's Journal Manager sees the same tab)
   - a Site Administrator or an assigned Section Editor requesting verification (Actors row 5; scenario 4's button)
@@ -1232,23 +1218,19 @@ Basis: test run, 2026-10-26. <sup>[f-a24](#fn-a24)</sup>
 <a id="a25"></a>
 **A25 — "Request verification" for a contributor without an email sends nothing, and nobody is told** · 🐞 · medium.
 A person contributor stored without an email (the form refuses to
-save a person without one, but before pkp-lib#11972 a program could
-empty a person's email, see
+save a person without one, but an earlier version let a program empty
+a person's email, see
 [Contributors & affiliations](U41-contributors-and-affiliations.md)) is
-still offered "Request verification" on their ORCID iD field. On an
-install with pkp-lib#11972 (Fields, contributor's ORCID iD field),
-pressing it and answering "Yes" is refused, but no window or notice
-says so: the field reads "ORCID Verification has been requested!" with
-"Resend Verification Email" until the form is opened again, when it
-shows "Request verification" ([A5](#a5)). Without the change the
-request is accepted and the field reads the same, but the app fails
-sending the email in the background and nothing is delivered;
-accepting the submission with the email toggle on (Rule 13) sends that
-contributor nothing either (seen on a press). Either way nobody is
-emailed, and the editor is not told that the contributor needs an
-email.
+still offered "Request verification" on their ORCID iD field. Pressing
+it and answering "Yes" is refused, but no window or notice says so:
+the field reads "ORCID Verification has been requested!" with "Resend
+Verification Email" until the form is opened again, when it shows
+"Request verification" ([A5](#a5)). Accepting the submission with the
+email toggle on (Rule 13) sends that contributor nothing either.
+Nobody is emailed, and the editor is not told that the contributor
+needs an email.
 (Rules 8b, 13)
-Basis: probe, 2026-11-27. <sup>[f-a25](#fn-a25)</sup>
+Basis: probe, 2026-12-11. <sup>[f-a25](#fn-a25)</sup>
 
 <a id="a26"></a>
 **A26 — Adding a contributor fails when ORCID verification was requested and the type then changed from Person** · 🐞 · low.
@@ -1273,13 +1255,13 @@ Basis: probe, 2026-11-27. <sup>[f-a26](#fn-a26)</sup>
 <a id="a27"></a>
 **A27 — A Person asked to verify can be made an Organization or Anonymous, and keeps the verification link** · ❓ · latent.
 A Person whose verification was requested, and who holds no iD yet,
-can be changed to "Organization or group" on the contributor form, on
-every install: the change saves, keeping the request and its emailed
-link, and the form, reopened with "Person" chosen (unsaved), reads
-"ORCID Verification has been requested!". Rule 8c's refusal covers only a
-contributor who holds an iD. Not seen: whether completing the emailed
-link afterwards stores a verified iD on the Organization, which only
-persons may hold on an install with pkp-lib#11972. (Rules 8c, 9)
+can be changed to "Organization or group" on the contributor form: the
+change saves, keeping the request and its emailed link, and the form,
+reopened with "Person" chosen (unsaved), reads "ORCID Verification has
+been requested!". Rule 8c's refusal covers only a contributor who holds
+an iD. Not seen: whether completing the emailed link afterwards stores
+a verified iD on the Organization, which only persons may hold.
+(Rules 8c, 9)
 Question: should a type change away from Person drop a pending
 request, or the "ORCID Authorization" page refuse a contributor who is
 no longer a person?
@@ -1709,6 +1691,39 @@ turned on again (the tab answering "Saved"), the contributor reopened
 as a Person showed "Request verification". On OMP and OPS the switch
 saved and the iD and token stayed: ORCID on again, the contributor reopened as a Person showed the
 iD with "Delete".
+Re-probed 2026-12-11, after OMP and OPS `main` took the change (Fields
+preamble; Rules 8b–8d, 11, 13; Side effects; scenarios 5, 7 and 8):
+OJS `8e9a4c06ac`, OMP `6a5931fa9`, OPS `6971e67294`, all on lib/pkp
+`6d030f98dd` (carrying `d03b7729f6` and `73bb87216e`) and ui-library
+`964319d1`; four runs per app, scratch journals, a throwaway Journal
+Manager per context; kept script
+`shared/playwright/checks/U04/S11972/s11972.js` (parts `field`, `off`,
+`deposit`, `rule13`; the type switch driven three ways). The reads of
+2026-11-24's OJS column now hold on OMP and OPS, and no `main` app
+behaves as OMP and OPS did then. "Add Contributor": the ORCID iD field
+for "Person" alone; the "Organization or group" form's email field,
+labeled "Email address", without "* Required" on all three. Rule 8b:
+an Organization or Anonymous contributor asked while being added, the
+form's own "Save" answered 400 `{"orcid":["ORCID verification can only
+be sent to a person."]}`; a person stored without an email, "Request
+verification" › "Yes" answered 400 (finding A25); nothing queued.
+Rule 8c: unauthenticated iD › "Organization or group", unauthenticated
+› "Anonymous", verified › "Organization or group", each answered 400
+`{"contributorType":[…]}` with the message under "Contributor Type *
+Required" and the page notice; the way out ("Person", "Delete" ›
+"Delete ORCID" / "Are you sure you want to remove this ORCID?" › "Yes",
+`orcid/deleteForAuthor` 200, the other type, "Save" 200) stored
+`orcidIsVerified=0` alone; each "Delete" queued a `RevokeOrcidToken`
+that failed at the dead `[proxy]` (finding A20). The verified switch's
+refused form closed with "Close" instead (r2, r3): no question, no
+browser dialog, the list and the stored row unchanged after a reload,
+the reopened form "Person" with the iD and "Delete". Rule 8d (r1–r4):
+ORCID off, the switches to "Organization or group" and "Anonymous"
+saved (200), the iD, tokens and scope gone, one `RevokeOrcidToken`
+each, drained with no failure; ORCID on again with the tab's own
+"Save" (Public Sandbox, APP-TEST, test-secret; the status line
+"Saving" then "Saved"), both contributors reopened with "Person"
+chosen showed "Request verification".
 
 <a id="fn-f"></a>
 **f** — Pages: `PKP\pages\orcid\OrcidHandler` (ROUTE-021), ops
@@ -1992,7 +2007,13 @@ Organization received no mail. OPS: the Person's, the Organization's
 access" to the public-scope Organization. OMP: nothing (OMP1). The
 rest of Rule 11 (the put-code update, the expired token, the
 unauthenticated iD, the public scope's email and its 500 return, A14,
-and A23's metadata edit) held on OJS and OPS, both runs.
+and A23's metadata edit) held on OJS and OPS, both runs. Re-probed
+2026-12-11 with OPS on the change (the installs and script of note e's
+2026-12-11 read, part `deposit`, two runs per app, the same seeds): OJS
+as before, for the publish and for "Schedule For Publication" (status
+5); OPS one `DepositOrcidSubmission`, only the Person's work tried, and
+no "Requesting updated ORCID record access" to the public-scope
+Organization; OMP nothing queued (OMP1).
 
 <a id="fn-k"></a>
 **k** — Listener `PKP\observers\listeners\SendAuthorOrcidEmail` on
@@ -2019,7 +2040,12 @@ an Organization and an Anonymous contributor, the last two with an
 email and added on the form; "Accept Submission" recorded on screen
 (200). OJS: "Submission ORCID" to the submitter and Cora only; OMP: to
 the submitter, Cora, the Organization and the Anonymous contributor,
-none to Nemo (finding A25). The earlier Rule 13 reads held on OJS and
+none to Nemo (finding A25). Re-probed 2026-12-11 with OMP on the
+change (the installs and script of note e's 2026-12-11 read, part
+`rule13`, two runs per app, the same contributors): on OJS and OMP
+"Submission ORCID" to the submitter and Cora only, nothing to the
+Organization, the Anonymous contributor or Nemo, three `SendAuthorMail`
+queued and none failed. The earlier Rule 13 reads held on OJS and
 OMP, both runs (`checks/U04/SW1/sw1.js` `rule13`): Accept and Accept and
 Skip Review mailed the contributors without an iD, the verified
 submitter nothing, the toggle off only the decision mail; OPS offered
@@ -2222,18 +2248,21 @@ From is read against them; its added contributor's address is
 Name, Email and the form's required Country), after the same form is read
 with "Contributor Type" on "Organization or group", "Anonymous" and
 "Person" in turn (all three apps: the field is a Person's alone with or
-without pkp-lib#11972, note e). Scenario 5's {OJS} steps switch the
+without pkp-lib#11972, note e). Scenario 5's type-change steps switch the
 seeded person to "Anonymous", which needs no name of its own, and press
 the form's own "Save": refused while the iD is held, saved after
-"Delete" › "Yes"; the refusal and the save are read on the form. Scenario
-8's toggle-on journal on OJS adds to its first submission, before Accept,
+"Delete" › "Yes"; the refusal and the save are read on the form. After
+the second refusal the form's own "Close" is pressed and the contributor
+opened again from the Contributors list, as note e's 2026-12-11 probe
+closed its refused form. Scenario
+8's toggle-on journal adds to its first submission, before Accept,
 an "Organization or group" contributor (`org-<tag>@mail.test`) and an
 "Anonymous" one (`anon-<tag>@mail.test`) on the Contributors list's add
 form, as note k's probe did (`contributors[]` seeds persons only); their
 silence waits on the person contributors' "Submission ORCID" from the
 same drain. Scenario 7's first journal's
 submission is seeded with `author: {orcid, orcidIsVerified: true}`, the
-Person the Journal Manager edits; on OJS the switch to "Anonymous" is the
+Person the Journal Manager edits; the switch to "Anonymous" is the
 form's own "Save", and ORCID is turned on again with the "ORCID" tab's
 own "Save", the box ticked and the placeholder pair typed, before the
 contributor is reopened and "Person" chosen unsaved. Scenario 7's second
@@ -2669,6 +2698,15 @@ and OMP; on OMP the second run's drain recorded Nemo's
 kept to its scratch journal, recorded no failed job); on OJS the job
 was queued and ended quietly (`SendAuthorMail::handle()` returns for a
 non-person or an empty email), no failed job in either run.
+Re-probed 2026-12-11 with OMP and OPS on the change (the installs and
+script of note e's 2026-12-11 read, part `field`, step `noEmail`, and
+part `rule13`, three and two runs per app): on all three "Request
+verification" › "Yes" answered the same 400, no window and no notice,
+the field read "ORCID Verification has been requested!" with "Resend
+Verification Email" and, reopened, "Request verification"; nothing was
+queued or failed. Accept delivered nothing to Nemo on OJS and OMP. The
+accepted request and the failing send job of 2026-11-24's OMP and OPS
+are the 3.5 behavior; no `main` app shows them now.
 Issue report (its `main` half): [pkp-e2e#749](https://github.com/pkp/e2e/issues/749) ([docs/issues/U04-A5-orcid-field-refusal-shown-as-done.md](../issues/U04-A5-orcid-field-refusal-shown-as-done.md)). Its 3.5 half (the request accepted, the send job then failing on an empty address) is a fault `main` lost and is not written up yet (2026-11-27).
 
 <a id="fn-a26"></a>
@@ -2686,7 +2724,13 @@ the type chosen again and "Save" answered the same 400; the stored rows
 were unchanged and nothing was queued or delivered. On OMP and OPS the
 same save answered 200, stored the Organization or Anonymous row with
 `orcidEmailToken` and `orcidVerificationRequested=1`, and "Submission
-ORCID" was delivered to it.
+ORCID" was delivered to it. Re-probed 2026-12-11 with OMP and OPS on
+the change (the installs and script of note e's 2026-12-11 read, steps
+`deferOrg` and `deferAnon`, three runs per app): OMP and OPS now answer
+as OJS, the same 400, notice, foot and disabled "Save", "Jump to next
+error" leaving the focus on itself, back on "Person" "Request
+verification" and the type chosen again refused the same way; nothing
+stored, queued or mailed. The 200 of 2026-11-24 is history.
 Issue report: [pkp-e2e#1115](https://github.com/pkp/e2e/issues/1115) ([docs/issues/U04-A26-orcid-request-blocks-organization-save.md](../issues/U04-A26-orcid-request-blocks-organization-save.md)).
 
 <a id="fn-a27"></a>
@@ -2703,6 +2747,12 @@ fires only when the contributor holds an `orcid`. The landing
 (`OrcidHandler::verify()`, `getAuthorToVerify()`, note f) matches the
 contributor by the emailed token and checks no type (code); completing
 the link needs ORCID's token answer, not stood in on this run.
+Re-probed 2026-12-11 (the installs and script of note e's 2026-12-11
+read, step `pendingSwitch`, three runs per app, OMP and OPS now on the
+change): the same on all three, the switch saved (200) with
+`orcidEmailToken` and `orcidVerificationRequested=1` kept, and the
+reopened form with "Person" chosen read "ORCID Verification has been
+requested!" with "Resend Verification Email".
 
 <a id="fn-a28"></a>
 **f-a28** — Live-probed 2026-11-30 (OJS, OMP, OPS on `main`, two runs

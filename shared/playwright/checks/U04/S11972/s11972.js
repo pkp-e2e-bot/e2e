@@ -1,25 +1,21 @@
 // U04 claim check S11972 (upstream sync of pkp/pkp-lib#11972 "Make author email optional for organizations and
 // anonymous contributors"; pkp-lib d03b7729f6 + 73bb87216e, ui-library 72ec3278). Spec:
-// docs/specs/U04-orcid-integration.md: the Fields rows of the contributor's ORCID iD field, Rule 8 (verification
-// requests), Rule 11 (deposits), Rule 13 (automatic author emails), the Side effects lines on request emails and
-// deposits, scenarios 4 and 5. What the change adds: ORCID requests, request emails and deposits for persons only;
-// the contributor-type switch away from Person refused while the contributor has an iD and ORCID is on; with ORCID
-// off the switch saves and removes the iD and its tokens. Records; asserts nothing: the reader judges. OJS carries
-// the change; OMP and OPS are the controls until their lib/pkp and ui-library pointers move past the merges.
+// docs/specs/U04-orcid-integration.md: the Fields preamble of the contributor's ORCID iD field, Rules 8b-8d, Rule 11's
+// and Rule 13's persons-only clauses, the Side effects line on request emails, scenarios 5, 7 and 8 (the bullets once
+// marked {OJS}), findings A25-A27. What the change adds: ORCID requests, request emails and deposits for persons
+// only; the contributor-type switch away from Person refused while the contributor has an iD and ORCID is on; with
+// ORCID off the switch saves and removes the iD and its tokens. Records; asserts nothing: the reader judges.
+// OJS took the change first (2026-11-24); OMP and OPS `main` carry it since lib/pkp 6d030f98dd (2026-12-11).
 //
-// Run (scenario fleet, all three apps in one process; two runs, each seeding its own scratch contexts, tag prefix
-// u04s; publicknowledge and the roster are never touched; the parts drain the fleet's job queue):
-//   PROBE_FEATURE=sync PROBE_AGENT=ccS04 PROBE_NOTES_FEATURE=U04 PROBE_RUN=r1 \
-//       node bin/probe.js all shared/playwright/checks/U04/S11972/s11972.js
+// Run (one process per app under the slot's lock; two runs, each seeding its own scratch contexts, tag prefix
+// TAG_PREFIX, default u04k11; publicknowledge and the roster are never touched; the parts drain the fleet's queue):
+//   PROBE_FEATURE=U04 PROBE_AGENT=ccS11972 PROBE_NOTES_FEATURE=U04 PROBE_RUN=r1 \
+//       bin/app-lock.sh shared <app> -- node bin/probe.js <app> shared/playwright/checks/U04/S11972/s11972.js
 //   PROBE_RUN=r2 …   PART=field,off,rule13,deposit narrows (default: all four).
-// No file is read from another script. The rest of the chunk's lines (the request, resend and delete of scenarios 4
-// and 5, the request log, the publish window and its deposits, the Rule 11 token states, Rule 13's decisions and
-// Rule 14's subjects, A23) are re-driven by the earlier kept scripts, run beside this one with the same env:
-//   PHASES=contrib,publish  … shared/playwright/checks/U04/SW3/sw3.js
-//   PHASES=rule13,deposit   … shared/playwright/checks/U04/SW1/sw1.js
-//   PART=edit               … shared/playwright/checks/sync/pkp-lib-8920/metadata-changed.js   (ojs, ops)
-// and the PR review's kept walks shared/playwright/checks/sync/pkp-lib-13624/walk.js and same-type.js (the type
-// switch through the API, ORCID on and off).
+// (2026-11-24 and the 2026-12-11 r1 rerun: PROBE_FEATURE=sync PROBE_AGENT=ccS04 TAG_PREFIX=u04s, node bin/probe.js all.)
+// No file is read from another script and no other script is needed. Earlier kept scripts that drive the rest of
+// Rules 8, 11 and 13 (not this chunk): checks/U04/SW3/sw3.js (PHASES=contrib,publish), checks/U04/SW1/sw1.js
+// (PHASES=rule13,deposit), checks/sync/pkp-lib-13624/walk.js and same-type.js (the type switch through the API).
 // Outputs: .reports/<feature>/<agent>/<part>-<step>-<run>-<app>.{json,png} (screen snapshots),
 // s04-<part>-<run>-<app>.json (one key per step), run-<run>-<app>-*.json (the kit's run record).
 //
@@ -27,16 +23,18 @@
 //            "Request verification" pressed for a Person being added, then the type switched to Organization or
 //            Anonymous and saved; a person without an email (data from before the change) asked; a person with an
 //            unauthenticated iD switched to Organization (refused), then the way out on the same form (back to
-//            Person, "Delete", Organization, Save); a person with a pending request switched to Organization (the
-//            stored request); "Resend Verification Email" pressed before the first email left (A24).
+//            Person, "Delete", Organization, Save); the same with "Anonymous" (scenario 5); a person with a verified
+//            iD switched to Organization (refused), the form then closed unsaved and reopened, then the way out;
+//            a person with a pending request switched to Organization (the stored request); "Resend Verification
+//            Email" pressed before the first email left (A24).
 //   off      a second context: ORCID turned off on Settings › Users & Roles › ORCID, a person with a verified iD
 //            switched to Organization and another to Anonymous on the form (same page, reload, stored rows, jobs);
-//            the queued token cancellations drained while ORCID is off; ORCID turned on again and the switched
+//            the queued token cancellations drained while ORCID is off; ORCID turned on again the way scenario 7
+//            says ("Public Sandbox", APP-TEST, test-secret, Save, the status read at once) and the switched
 //            contributor reopened.
 //   rule13   {OJS OMP} the author-email toggle on, a submission in review with a Person, an Organization and an
 //            Anonymous contributor (each with an email, added on the form) and a person without an email; "Accept
-//            Submission" recorded; the jobs queued and each mailbox after the drain. OPS: skipped (no Accept, OPS1;
-//            SW1's rule13 phase reads its toggle and decisions).
+//            Submission" recorded; the jobs queued and each mailbox after the drain. OPS: skipped (no Accept, OPS1).
 //   deposit  Member Sandbox: a submission whose Person, Organization and Anonymous contributors each hold a
 //            verified iD with a live member token (the latter two as data from before the change), and an
 //            Organization holding a public-scope token; published on screen; the DepositOrcidSubmission jobs (the
@@ -46,6 +44,7 @@ const {forEachApp, launch, signIn, screen, shot, record, idle, tag, sql, note, d
 const ALL = ['field', 'off', 'rule13', 'deposit'];
 const PARTS = (process.env.PART || ALL.join(',')).split(',');
 const RUN = process.env.PROBE_RUN || 'r0';
+const TP = process.env.TAG_PREFIX || 'u04k11';
 const T = 30_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const flat = (s, n = 800) => (s == null ? s : String(s).replace(/\s+/g, ' ').trim().slice(0, n));
@@ -86,7 +85,7 @@ forEachApp(async (app) => {
         return s;
     };
     const mkContext = async (suffix, extra = {}) => {
-        const t = tag(`u04s${suffix}`);
+        const t = tag(`${TP}${suffix}`);
         await app.api.createContext({tag: t, context: {contactName: `ORCID Contact ${t}`, contactEmail: `contact-${t}@mail.test`}, ...extra, users: [
             {username: `${t}mg`, roles: ['manager'], givenName: 'Mona', familyName: 'Manager', email: `${t}mg@mail.test`},
             {username: `${t}au`, roles: ['author'], givenName: 'Cleo', familyName: 'Writer', email: `${t}au@mail.test`},
@@ -226,12 +225,31 @@ forEachApp(async (app) => {
         await idle(page); await sleep(300);
         if (on) await box.check(); else await box.uncheck();
         await sleep(300);
+        let typed = null;
+        if (on) {
+            // scenario 7's "ORCID on again": "Public Sandbox", APP-TEST, test-secret (scenario 1's placeholders)
+            await p.locator('select[name="orcidApiType"]').selectOption({label: 'Public Sandbox'});
+            await p.locator('input[name="orcidClientId"]').fill('APP-TEST');
+            await p.locator('input[name="orcidClientSecret"]').fill('test-secret');
+            typed = {api: await p.locator('select[name="orcidApiType"]').inputValue().catch(() => null)};
+        }
         const ans = page.waitForResponse((r) => r.url().includes('/api/v1/contexts/') && r.request().method() !== 'GET', {timeout: T}).catch(() => null);
         await p.getByRole('button', {name: 'Save', exact: true}).click();
         const r = await ans;
+        // the form's own status line ("Saved") is short-lived: read it as soon as the answer is in
+        // (it reads "Saving" first; every reading is kept until it settles on another text or 6 s pass)
+        const statusSeen = [];
+        for (let i = 0; i < 60; i++) {
+            const now = flat((await p.locator('[role="status"]').allInnerTexts().catch(() => [])).join(' | '), 120);
+            if (now && statusSeen[statusSeen.length - 1] !== now) statusSeen.push(now);
+            if (now && !/^Saving/.test(now)) break;
+            await sleep(100);
+        }
+        const statusAtOnce = statusSeen.join(' > ');
         await idle(page); await sleep(500);
         const s = await snap(name);
-        return {status: r && r.status(), notices: s.notices, stored: q(`select coalesce(setting_value,'') from ${ctxT.settings} where setting_name='orcidEnabled' and ${ctxT.id}=${ctxId(ctx)}`)};
+        return {status: r && r.status(), typed, statusAtOnce, notices: s.notices, stored: q(`select coalesce(setting_value,'') from ${ctxT.settings} where setting_name='orcidEnabled' and ${ctxT.id}=${ctxId(ctx)}`),
+            creds: q(`select string_agg(setting_name || '=' || case when setting_name='orcidClientSecret' then '(set)' else coalesce(setting_value,'') end, ',' order by setting_name) from ${ctxT.settings} where setting_name in ('orcidApiType','orcidClientId','orcidClientSecret') and ${ctxT.id}=${ctxId(ctx)}`)};
     };
     const addOnForm = async (ctx, sub, kind, label, email, name) => {
         await openWorkflow(ctx, sub);
@@ -264,9 +282,11 @@ forEachApp(async (app) => {
             const sU = await mkSub(t, 'u', {author: {orcid: IDS.unauth, orcidIsVerified: false}});
             const sP = await mkSub(t, 'p');
             const sR = await mkSub(t, 'r');
+            const sA = await mkSub(t, 'a', {author: {orcid: IDS.unauth, orcidIsVerified: false}});
+            const sV = await mkSub(t, 'v', {author: {orcid: IDS.person, orcidIsVerified: true}});
             q(`update authors set email = null where publication_id = ${sN.pub}`);
             const since = new Date(Date.now() - 5000);
-            fact('seed', {ctx: t, subs: {sF: sF.id, sN: sN.id, sU: sU.id, sP: sP.id, sR: sR.id}, rowsN: rows(sN.pub), rowsU: rows(sU.pub)});
+            fact('seed', {ctx: t, subs: {sF: sF.id, sN: sN.id, sU: sU.id, sP: sP.id, sR: sR.id, sA: sA.id, sV: sV.id}, rowsN: rows(sN.pub), rowsU: rows(sU.pub), rowsA: rows(sA.pub), rowsV: rows(sV.pub)});
             await signIn(page, `${t}mg`, {contextPath: t});
 
             // Fields rows: the ORCID iD field per type on "Add Contributor"
@@ -354,34 +374,66 @@ forEachApp(async (app) => {
                 const drain = (await drainJobs(app)).counts;
                 return {before: before.orcidField, emailBox: before.fieldErrors, yes, reopened: reopened.orcidField, queued, drain, failed: failedSince(f0, t), stored: rows(sN.pub)};
             });
-            // an unauthenticated iD and the switch to Organization (ORCID on), then the way out on the same form
-            await step('unauthSwitch', async () => {
-                await openWorkflow(t, sU);
-                const d = await openEdit('Cleo');
+            // A contributor holding an iD switched away from Person (ORCID on): refused (Rule 8c); with leaveUnsaved the
+            // refused form is closed as it stands and reopened (what the way out of an unsaved change asks and keeps);
+            // then the way out on the same form: back to Person, "Delete" › "Yes", the type again, "Save".
+            const typeSwitch = async (sub, label, name, {leaveUnsaved = false} = {}) => {
+                const fill = async (d) => { if (label !== 'Anonymous') await fillOrg(d, `Switch Org ${RUN}`); else await d.locator('select[name="country"]').selectOption({label: 'Canada'}).catch(() => {}); };
+                const j0 = maxJob();
+                await openWorkflow(t, sub);
+                let d = await openEdit('Cleo');
                 const before = await formRead(d);
-                await setType(d, 'Organization or group');
-                await fillOrg(d, `Unauth Org ${RUN}`);
-                const refused = await saveForm(d, 'unauth-switch');
-                // Before pkp-lib#11972 (OMP and OPS until their pointers move) the switch saves and the form closes.
+                await snap(`${name}-form`);
+                await setType(d, label);
+                await fill(d);
+                const refused = await saveForm(d, `${name}-switch`);
+                let left = null;
+                if (refused.formOpen && leaveUnsaved) {
+                    const asked = [];
+                    const onD = async (dl) => { asked.push({type: dl.type(), message: flat(dl.message(), 200)}); await dl.accept().catch(() => {}); };
+                    page.on('dialog', onD);
+                    await d.getByRole('button', {name: 'Close', exact: true}).first().click();
+                    await sleep(1200);
+                    const s1 = await snap(`${name}-left`);
+                    // a question of its own, never the workflow window behind it (whose own "Close" would end the read)
+                    const vueAsk = page.getByRole('dialog').filter({hasText: /unsaved|discard|\bleave\b|\blose\b/i}).filter({hasNotText: /Activity Log/}).last();
+                    const question = (await vueAsk.count()) ? {text: flat(await vueAsk.innerText(), 300), buttons: (await vueAsk.getByRole('button').allInnerTexts()).map((x) => flat(x, 40)).filter(Boolean)} : null;
+                    page.off('dialog', onD);
+                    left = {browserDialogs: asked, question, formStillOpen: await d.count(), notices: s1.notices, list: await listItems()};
+                    if (question) await vueAsk.getByRole('button').filter({hasText: /^(Yes|OK|Discard|Leave|Close)/}).first().click().catch(() => {});
+                    await sleep(600);
+                    await page.reload(); await idle(page);
+                    await panel().locator('li.listPanel__item').first().waitFor({timeout: T});
+                    left.listAfterReload = await listItems();
+                    d = await openEdit('Cleo');
+                    left.reopened = await formRead(d);
+                    await snap(`${name}-reopened`);
+                    left.stored = rows(sub.pub);
+                }
                 let asPerson = null, del = null, resaved = null;
                 if (refused.formOpen) {
                     await setType(d, 'Person');
                     asPerson = await formRead(d);
-                    await snap('unauth-back-to-person');
+                    await snap(`${name}-back-to-person`);
                 }
                 if (asPerson && asPerson.orcidField && asPerson.orcidField.buttons.some((b) => b.t === 'Delete')) {
-                    del = await pressField(d, 'Delete', 'Yes', 'unauth-delete');
-                    await setType(d, 'Organization or group');
-                    await fillOrg(d, `Unauth Org ${RUN}`);
-                    resaved = await saveForm(d, 'unauth-resave');
+                    del = await pressField(d, 'Delete', 'Yes', `${name}-delete`);
+                    await setType(d, label);
+                    await fill(d);
+                    resaved = await saveForm(d, `${name}-resave`);
                 }
                 await closeForm(d);
                 await page.reload(); await idle(page);
                 await panel().locator('li.listPanel__item').first().waitFor({timeout: T});
                 const list = await listItems();
-                await snap('unauth-reload');
-                return {before: before.orcidField, refused, asPerson, del: del && {answers: del.answers, field: del.form.orcidField}, resaved, list, stored: rows(sU.pub)};
-            });
+                await snap(`${name}-reload`);
+                return {before: before.orcidField, refused, left, asPerson, del: del && {question: del.question, answers: del.answers, notices: del.notices, field: del.form.orcidField}, resaved, list, stored: rows(sub.pub), queued: jobsSince(j0, t)};
+            };
+            // Before pkp-lib#11972 the switch saved and the form closed (OMP and OPS until lib/pkp 6d030f98dd).
+            await step('unauthSwitch', () => typeSwitch(sU, 'Organization or group', 'unauth'));
+            await step('unauthAnon', () => typeSwitch(sA, 'Anonymous', 'unauthAnon'));
+            await step('verifiedSwitch', () => typeSwitch(sV, 'Organization or group', 'verified', {leaveUnsaved: true}));
+            await step('drainSwitch', async () => { const f0 = maxFailed(); const d = await drainJobs(app); return {drain: d.counts, failed: failedSince(f0, t)}; });
             // a person with a pending request switched to Organization (no iD, so allowed?)
             await step('pendingSwitch', async () => {
                 await openWorkflow(t, sP);
@@ -464,7 +516,15 @@ forEachApp(async (app) => {
                 const asPerson = await formRead(d);
                 await snap('reopen-as-person');
                 await closeForm(d);
-                return {asOrg, asPerson};
+                // scenario 7's contributor: the one switched to "Anonymous"
+                await openWorkflow(t, sW);
+                const a = await openEdit('Anonymous');
+                const anonAsAnon = await formRead(a);
+                await setType(a, 'Person');
+                const anonAsPerson = await formRead(a);
+                await snap('reopen-anon-as-person');
+                await closeForm(a);
+                return {asOrg, asPerson, anonAsAnon, anonAsPerson};
             });
             await step('drain', async () => { const f0 = maxFailed(); const d = await drainJobs(app); return {drain: d.counts, failed: failedSince(f0, t)}; });
         }

@@ -61,6 +61,9 @@ exports.OrcidSettingsTab = class OrcidSettingsTab extends BasePage {
         this.clientSecretInput = this.panel.locator('input[name="orcidClientSecret"]');
         this.cityInput = this.panel.locator('input[name="orcidCity"]');
         this.saveButton = this.panel.getByRole('button', {name: 'Save', exact: true});
+        // The panel's save status: "Saving", then "Saved" for a moment after
+        // the context API answers, then empty (screen-notes ccS11972).
+        this.savedStatus = this.panel.getByRole('status');
         // A refused save (Vue form validation, nothing sent): the line under
         // each empty required box and the form's own count.
         this.requiredErrors = this.panel.getByText('This field is required.', {exact: true});

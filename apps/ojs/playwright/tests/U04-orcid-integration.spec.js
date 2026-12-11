@@ -300,6 +300,11 @@ test.describe('ORCID integration', () => {
         const workflow = new WorkflowPage(managerPage, tag);
         await workflow.gotoEditorial(submissionId);
         await openContributors(managerPage);
+        // The dialogs open before the contributor form (the workflow
+        // window): the count "Close" must return to with no question asked.
+        const contributors = new ContributorsPanel(managerPage);
+        await expect(contributors.row(author)).toHaveCount(1);
+        const dialogsBeforeForm = await managerPage.getByRole('dialog').count();
         const modal = await openContributorEditor(managerPage, author);
 
         // Unauthenticated state: the suffixed iD link, the not-verified
@@ -319,7 +324,6 @@ test.describe('ORCID integration', () => {
         // the message under "Contributor Type" and the page notice; the
         // form stays open (Rule 8c). The "Anonymous" form has no given-name
         // box, so the side panel is read by its own name ("Edit") from here.
-        const contributors = new ContributorsPanel(managerPage);
         const editDialog = contributors.editDialog();
         const editField = orcidField(editDialog);
         await contributors.chooseType(editDialog, 'Anonymous');
@@ -343,6 +347,52 @@ test.describe('ORCID integration', () => {
         // "Person" chosen again: the iD and "Delete" are back (Rule 8c), and
         // the message under "Contributor Type" goes with the change.
         await contributors.chooseType(editDialog, 'Person');
+        await expect(editField.getByRole('link', {name: new RegExp(TEST_ORCID.split('/').pop())})).toBeVisible();
+        await expect(editField.getByRole('button', {name: 'Delete', exact: true})).toBeVisible();
+        await expect(editField).toContainText('(unauthenticated)');
+        await expect(contributors.fieldError(typeField)).toHaveCount(0);
+
+        // "Close" after the refusal: "Anonymous" again and "Save" is the same
+        // refusal (a fresh message under "Contributor Type", the API's 400).
+        // "Close" asks no question: no browser dialog, no dialog beyond the
+        // ones open before the form, the form gone (the positive control)
+        // and no save sent; the reopened form is still a Person with the iD
+        // and "Delete" (Rule 8c).
+        await contributors.chooseType(editDialog, 'Anonymous');
+        const refusedAgain = managerPage.waitForResponse(
+            (response) =>
+                response.url().includes('/contributors/') && response.request().method() === 'POST'
+        );
+        await contributors.saveRefused(
+            editDialog,
+            contributors.fieldError(typeField).filter({hasText: TYPE_REFUSAL})
+        );
+        expect((await refusedAgain).status()).toBe(400);
+        await expect(contributors.fieldError(typeField)).toHaveText([TYPE_REFUSAL], {useInnerText: true});
+        await expect(contributors.notices().filter({hasText: FORM_NOT_SAVED}).last()).toBeVisible();
+        await expect(contributors.typeRadio(editDialog, 'Anonymous')).toBeChecked();
+
+        const browserDialogs = [];
+        const onBrowserDialog = (dialog) => browserDialogs.push(`${dialog.type()}: ${dialog.message()}`);
+        const savesAfterClose = [];
+        const onRequest = (request) => {
+            if (request.url().includes('/contributors') && request.method() !== 'GET') {
+                savesAfterClose.push(`${request.method()} ${request.url()}`);
+            }
+        };
+        managerPage.on('dialog', onBrowserDialog);
+        managerPage.on('request', onRequest);
+        await contributors.closePanel(editDialog);
+        await expect(managerPage.getByRole('dialog')).toHaveCount(dialogsBeforeForm);
+        await expect(contributors.row(author)).toHaveCount(1);
+        await expect(contributors.row('Anonymous')).toHaveCount(0);
+
+        await openContributorEditor(managerPage, author);
+        managerPage.off('dialog', onBrowserDialog);
+        managerPage.off('request', onRequest);
+        expect(browserDialogs).toEqual([]);
+        expect(savesAfterClose).toEqual([]);
+        await expect(contributors.typeRadio(editDialog, 'Person')).toBeChecked();
         await expect(editField.getByRole('link', {name: new RegExp(TEST_ORCID.split('/').pop())})).toBeVisible();
         await expect(editField.getByRole('button', {name: 'Delete', exact: true})).toBeVisible();
         await expect(editField).toContainText('(unauthenticated)');

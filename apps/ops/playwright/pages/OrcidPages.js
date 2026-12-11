@@ -43,6 +43,12 @@
  * confirm the field's two actions and return the dialog's text and the
  * server's answer without reading the field afterwards (A5: the field
  * changes even when the server refuses), and `UNVERIFIED_NOTE`.
+ *
+ * Added on the 2026-12-11 revision (Rules 8c and 8d, now on OPS `main`
+ * with pkp-lib#11972): the settings tab's `savedStatus`; the contributor
+ * form's "Contributor Type" field (`contributorTypeField`), its refused
+ * save (`saveContributorRefused`, `TYPE_REFUSAL`) and the page notice
+ * (`pageNotice`, `FORM_NOT_SAVED`).
  */
 const {expect} = require('@playwright/test');
 const {BasePage} = require('../../../../shared/playwright/pages/BasePage.js');
@@ -76,6 +82,9 @@ exports.OrcidSettingsTab = class OrcidSettingsTab extends BasePage {
             .filter({has: page.locator('input[name="orcidClientSecret"]')})
             .locator('.pkpFieldError');
         this.errorSummary = this.panel.getByText(/Please correct \d+ errors?\./);
+        // The form's status line beside "Save": "Saving", then "Saved" a
+        // moment later (ccS11972 screen note, 2026-12-11).
+        this.savedStatus = this.panel.getByRole('status');
     }
 
     /** The Users & Roles tab of that name ("Users", "Roles", "ORCID", …). */
@@ -297,6 +306,67 @@ exports.openContributorEditor = async function openContributorEditor(page, name)
  */
 exports.orcidField = function orcidField(modal) {
     return modal.locator('.pkpFormField').filter({hasText: 'ORCID iD'});
+};
+
+/** Rule 8c's refusal under "Contributor Type". */
+exports.TYPE_REFUSAL =
+    'This contributor has an ORCID iD. Remove the ORCID iD before changing the contributor type.';
+
+/** The page notice of a contributor save the server refused. */
+exports.FORM_NOT_SAVED =
+    'The form was not saved because 1 error(s) were encountered. Please correct these errors and try again.';
+
+/**
+ * The "Contributor Type" field (`.pkpFormField`) of an open contributor
+ * form, found by its "Person" radio (the wrappers carry no ids). While
+ * Rule 8c's refusal stands under it, its text holds "ORCID iD", so
+ * `orcidField()` matches it too: read the iD field after "Person" is
+ * chosen again.
+ *
+ * @param {import('@playwright/test').Page} page
+ * @param {import('@playwright/test').Locator} panel the open form
+ */
+exports.contributorTypeField = function contributorTypeField(page, panel) {
+    return panel
+        .locator('.pkpFormField')
+        .filter({has: page.getByRole('radio', {name: 'Person', exact: true})});
+};
+
+/**
+ * Press "Save" on a contributor form the server refuses (Rule 8c), bounded
+ * by the contributors API's answer and the line under "Contributor Type";
+ * the form stays open. Returns the answer's status.
+ *
+ * @param {import('@playwright/test').Page} page
+ * @param {import('@playwright/test').Locator} panel the open form
+ * @returns {Promise<number>}
+ */
+exports.saveContributorRefused = async function saveContributorRefused(page, panel) {
+    const answered = page.waitForResponse(
+        (response) =>
+            response.url().includes('/contributors/') && response.request().method() === 'POST',
+        {timeout: 30_000}
+    );
+    await panel.getByRole('button', {name: 'Save', exact: true}).click();
+    const response = await answered;
+    await expect(
+        exports.contributorTypeField(page, panel).locator('.pkpFieldError').filter({
+            hasText: exports.TYPE_REFUSAL,
+        })
+    ).toBeVisible({timeout: 30_000});
+    await expect(panel).toBeVisible();
+    return response.status();
+};
+
+/**
+ * A page notice at the top right (`.app__notifications .pkpNotification`)
+ * carrying `text`.
+ *
+ * @param {import('@playwright/test').Page} page
+ * @param {string} text
+ */
+exports.pageNotice = function pageNotice(page, text) {
+    return page.locator('.app__notifications .pkpNotification').filter({hasText: text});
 };
 
 /** The Rule 8 question every "Request verification" press asks. */

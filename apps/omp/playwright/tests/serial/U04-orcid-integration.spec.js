@@ -365,6 +365,36 @@ test.describe('ORCID integration (queued email)', () => {
             author: {orcid: TEST_ORCID, orcidIsVerified: true},
         });
 
+        // The first submission also lists an "Organization or group" and an
+        // "Anonymous" contributor, each with an email. No seed key sets a
+        // contributor's type, so the Press Manager adds them on the
+        // submission's Contributors list (the form's own fields are U41's;
+        // "Author" is its required role box, Canada its country).
+        const orgRecipient = `org-${tagOn}@mail.test`;
+        const anonRecipient = `anon-${tagOn}@mail.test`;
+        {
+            const managerPage = await (await asUser(`mgr${tagOn}`)).newPage();
+            await openEditorial(managerPage, tagOn, subOn);
+            await openContributors(managerPage);
+            const contributors = new ContributorsScreen(managerPage);
+            const orgDialog = await contributors.openAdd();
+            await contributors.typeRadio(orgDialog, 'Organization or group').check();
+            await expect(contributors.field(orgDialog, /^Organization Name/)).toBeVisible();
+            await orgDialog.locator('input[name^="organizationName"]').first().fill(`Org ${tagOn}`);
+            await contributors.fillPersonFields(orgDialog, {email: orgRecipient, country: 'Canada'});
+            await contributors.setRole(orgDialog, 'Author', true);
+            await contributors.savePanel(orgDialog);
+            await expect(contributors.row(`Org ${tagOn}`)).toHaveCount(1);
+            const anonDialog = await contributors.openAdd();
+            await contributors.typeRadio(anonDialog, 'Anonymous').check();
+            await expect(contributors.field(anonDialog, /^Given Name/)).toHaveCount(0);
+            await contributors.fillPersonFields(anonDialog, {email: anonRecipient, country: 'Canada'});
+            await contributors.setRole(anonDialog, 'Author', true);
+            await contributors.savePanel(anonDialog);
+            await expect(contributors.row('Anonymous')).toHaveCount(1);
+            await expect(contributors.rows()).toHaveCount(3);
+        }
+
         // Record Accept on the three monographs in review (Rule 13's trigger).
         const accept = async (tag, submissionId) => {
             const managerPage = await (await asUser(`mgr${tag}`)).newPage();
@@ -389,6 +419,21 @@ test.describe('ORCID integration (queued email)', () => {
         const summary = await pkpMail.find({to: onRecipient, subject: SUBJECT_PUBLIC});
         const full = await pkpMail.fullMessage(summary.ID);
         expect(orcidEmailLinks(full.HTML).authorization).toContain('sandbox.orcid.org');
+
+        // An Organization and an Anonymous contributor: neither receives a
+        // request email, though each has an email (Rule 13); the person
+        // contributor's request email from the SAME drain is the positive
+        // control, and the decision's own notify-authors mail, which reaches
+        // every contributor's address, the same-recipient one.
+        for (const silent of [orgRecipient, anonRecipient]) {
+            await pkpMail.find({to: silent, contains: 'accepted'});
+            await pkpMail.expectNone({
+                to: silent,
+                subject: SUBJECT_PUBLIC,
+                afterControl: {to: onRecipient, subject: SUBJECT_PUBLIC},
+            });
+            expect(await pkpMail.count({to: silent, contains: 'ORCID'})).toBe(0);
+        }
 
         // A contributor already verified: nothing arrives for the verified
         // submitter's address (Rule 13) — the first submission's email from

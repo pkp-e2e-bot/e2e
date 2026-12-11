@@ -63,6 +63,12 @@ const DEPOSIT_SENTENCE = 'publication metadata will automatically be pushed to y
 const UNVERIFIED_NOTE =
     'This ORCID has not been verified. Please remove this unverified ORCID and request verification from the user/author directly.';
 
+/** Rule 8c's refusal under "Contributor Type", and the page notice beside it. */
+const TYPE_REFUSAL =
+    'This contributor has an ORCID iD. Remove the ORCID iD before changing the contributor type.';
+const FORM_NOT_SAVED =
+    'The form was not saved because 1 error(s) were encountered. Please correct these errors and try again.';
+
 /** Unique per-run tag: single alphanumeric token, carries app + scenario + worker. */
 function makeTag(scenario, testInfo) {
     return `u4${scenario}ompw${testInfo.parallelIndex}${Math.random().toString(36).slice(2, 8)}`;
@@ -296,7 +302,89 @@ test.describe('ORCID integration', () => {
         await expect(solidOrcidIcon(field)).toHaveCount(0);
         await expect(field).toContainText(UNVERIFIED_NOTE);
 
-        await field.getByRole('button', {name: 'Delete', exact: true}).click();
+        // Another type while the iD is held: "Anonymous" chosen and "Save"
+        // pressed is refused (the contributors API answers 400) with the
+        // message under "Contributor Type", alone, and the page notice; the
+        // form stays open on "Anonymous" (Rule 8c). The "Anonymous" form has
+        // no given-name box, so the side panel is read by its own name
+        // ("Edit") from here, and the ORCID iD field only once "Person" is
+        // chosen again (the refusal's own words name the iD).
+        const contributors = new ContributorsScreen(managerPage);
+        const editDialog = contributors.editDialog();
+        const typeErrors = contributors.field(editDialog, /^Contributor Type/).locator('.pkpFieldError');
+        const notSaved = managerPage
+            .locator('.app__notifications .pkpNotification')
+            .filter({hasText: FORM_NOT_SAVED});
+        const idLinkIn = (scope) =>
+            scope.getByRole('link', {name: new RegExp(TEST_ORCID.split('/').pop())});
+        const saveRefusedAsAnonymous = async () => {
+            await contributors.typeRadio(editDialog, 'Anonymous').check();
+            await expect(contributors.field(editDialog, /^Given Name/)).toHaveCount(0);
+            const answer = managerPage.waitForResponse(
+                (response) =>
+                    response.url().includes('/contributors/') && response.request().method() === 'POST'
+            );
+            await contributors.saveButton(editDialog).click();
+            expect((await answer).status()).toBe(400);
+            await expect(typeErrors).toHaveText([TYPE_REFUSAL], {useInnerText: true});
+            await expect(editDialog).toBeVisible();
+            await expect(contributors.typeRadio(editDialog, 'Anonymous')).toBeChecked();
+        };
+        await expect(notSaved).toHaveCount(0);
+        await saveRefusedAsAnonymous();
+        await expect(notSaved).toHaveCount(1);
+
+        // "Person" chosen again: the iD and "Delete" are back (Rule 8c), and
+        // the message under "Contributor Type" goes with the change.
+        await contributors.typeRadio(editDialog, 'Person').check();
+        await expect(idLinkIn(orcidField(editDialog))).toBeVisible();
+        await expect(orcidField(editDialog).getByRole('button', {name: 'Delete', exact: true})).toBeVisible();
+        await expect(orcidField(editDialog)).toContainText('(unauthenticated)');
+        await expect(typeErrors).toHaveCount(0);
+
+        // "Close" after the refusal: "Anonymous" and "Save" again, the same
+        // refusal; "Close" shuts the form with no question (no window of the
+        // page's own over the list, whose rows read by role again, and no
+        // browser dialog) and no write; the contributor edited again is still
+        // a Person, with the iD and "Delete" (Rule 8c).
+        await saveRefusedAsAnonymous();
+        const browserDialogs = [];
+        const onBrowserDialog = (browserDialog) => {
+            browserDialogs.push(browserDialog.message());
+            browserDialog.dismiss().catch(() => {});
+        };
+        const writes = [];
+        const onWrite = (request) => {
+            if (request.url().includes('/contributors') && request.method() !== 'GET') {
+                writes.push(`${request.method()} ${request.url()}`);
+            }
+        };
+        managerPage.on('dialog', onBrowserDialog);
+        managerPage.on('request', onWrite);
+        await contributors.closePanel(editDialog);
+        await expect(contributors.row(author)).toBeVisible();
+        // The one window left is the workflow's own, holding the
+        // Contributors list (aria-hidden while the form was open over it):
+        // a question would be a second.
+        await expect(managerPage.getByRole('dialog')).toHaveCount(1);
+        await expect(
+            managerPage.getByRole('dialog').getByRole('heading', {name: 'Contributors', exact: true})
+        ).toBeVisible();
+        const reopened = await contributors.openRowEdit(author);
+        managerPage.off('dialog', onBrowserDialog);
+        managerPage.off('request', onWrite);
+        expect(browserDialogs, 'browser dialogs raised by "Close"').toEqual([]);
+        expect(writes, 'contributor writes sent by "Close"').toEqual([]);
+        await expect(contributors.typeRadio(reopened, 'Person')).toBeChecked();
+        await expect(contributors.field(reopened, /^Given Name/)).toBeVisible();
+        const reopenedField = orcidField(reopened);
+        await expect(idLinkIn(reopenedField)).toBeVisible();
+        await expect(reopenedField).toContainText('(unauthenticated)');
+        await expect(reopenedField.getByRole('button', {name: 'Delete', exact: true})).toBeVisible();
+        await expect(typeErrors).toHaveCount(0);
+
+        // "Delete" and its "Yes" (Rule 8a).
+        await reopenedField.getByRole('button', {name: 'Delete', exact: true}).click();
         const dialog = managerPage
             .getByRole('dialog')
             .filter({hasText: 'Are you sure you want to remove this ORCID?'});
@@ -307,11 +395,22 @@ test.describe('ORCID integration', () => {
         await dialog.getByRole('button', {name: 'Yes', exact: true}).click();
         await deleted;
 
-        // The field reverts to the no-iD state offering a fresh request.
-        await expect(field.getByRole('button', {name: 'Request verification'})).toBeVisible();
-        await expect(idLink).toHaveCount(0);
-        await expect(field).not.toContainText('(unauthenticated)');
-        await expect(hollowOrcidIcon(field)).toHaveCount(0);
+        // Control: the field reverts to the no-iD state offering a fresh
+        // request.
+        await expect(reopenedField.getByRole('button', {name: 'Request verification'})).toBeVisible();
+        await expect(idLinkIn(reopenedField)).toHaveCount(0);
+        await expect(reopenedField).not.toContainText('(unauthenticated)');
+        await expect(hollowOrcidIcon(reopenedField)).toHaveCount(0);
+
+        // With the iD gone, "Anonymous" chosen and "Save" pressed now saves:
+        // the contributors API answers OK, the form closes with no message
+        // under "Contributor Type", and the list's row reads "Anonymous"
+        // (Rule 8c).
+        await contributors.typeRadio(reopened, 'Anonymous').check();
+        await expect(orcidField(reopened)).toHaveCount(0);
+        await contributors.savePanel(reopened);
+        await expect(contributors.row('Anonymous')).toHaveCount(1);
+        await expect(contributors.row(author)).toHaveCount(0);
     });
 
     test('S6: the public ORCID pages render by URL', async ({page, asUser, ompApi}, testInfo) => {
@@ -395,8 +494,11 @@ test.describe('ORCID integration', () => {
             });
         await seedFor(tagOff, false);
         await seedFor(tagOn, true);
+        // The off press's contributor is a Person holding a verified iD
+        // (seeded).
         const {submissionId: subOff} = await ompApi.createSubmission({
             tag: tagOff, context: tagOff, submitter: `aut${tagOff}`,
+            author: {orcid: TEST_ORCID, orcidIsVerified: true},
         });
         const {submissionId: subOn} = await ompApi.createSubmission({
             tag: tagOn, context: tagOn, submitter: `aut${tagOn}`,
@@ -475,11 +577,58 @@ test.describe('ORCID integration', () => {
         await expect(offModal.locator('#contributor-email-control')).toBeVisible();
         await expect(offModal.getByText('ORCID iD')).toHaveCount(0);
 
+        // Another type with ORCID off: on the same form, "Anonymous" chosen
+        // and "Save" pressed saves: the contributors API answers OK, the
+        // form closes with no message under "Contributor Type", and the
+        // list's row reads "Anonymous" (Rule 8d). The "Anonymous" form has
+        // no given-name box, so the side panel is read by its own name.
+        const offContributors = new ContributorsScreen(offManagerPage);
+        const offDialog = offContributors.editDialog();
+        await offContributors.typeRadio(offDialog, 'Anonymous').check();
+        await expect(offContributors.typeRadio(offDialog, 'Anonymous')).toBeChecked();
+        await expect(offContributors.field(offDialog, /^Given Name/)).toHaveCount(0);
+        await offContributors.savePanel(offDialog);
+        await expect(offContributors.row('Anonymous')).toHaveCount(1);
+        await expect(offContributors.row(`aut${tagOff}`)).toHaveCount(0);
+
         const onManagerPage = await (await asUser(`mgr${tagOn}`)).newPage();
         await openEditorial(onManagerPage, tagOn, subOn);
         await openContributors(onManagerPage);
         const onModal = await openContributorEditor(onManagerPage, `aut${tagOn}`);
         await expect(orcidField(onModal).getByRole('button', {name: 'Request verification'})).toBeVisible();
+
+        // ORCID on again: on the off press, the Press Manager ticks "Enable
+        // ORCID functionality" on Settings → Users & Roles, tab "ORCID",
+        // picks "Public Sandbox", types scenario 1's placeholders and saves:
+        // the tab shows "Saved".
+        const offSettings = new OrcidSettingsTab(offManagerPage, tagOff);
+        await offSettings.goto();
+        await expect(offSettings.enableCheckbox).not.toBeChecked();
+        await offSettings.enableCheckbox.check();
+        await offSettings.apiSelect.selectOption({label: 'Public Sandbox'});
+        await offSettings.clientIdInput.fill('APP-TEST');
+        await offSettings.clientSecretInput.fill('test-secret');
+        await offSettings.save();
+        await expect(offSettings.savedStatus).toContainText('Saved');
+
+        // The same contributor, "Person" chosen without saving: the ORCID iD
+        // field offers "Request verification", the iD gone with the type
+        // change (Rule 8d); the form is closed unsaved.
+        await openEditorial(offManagerPage, tagOff, subOff);
+        await openContributors(offManagerPage);
+        const reopened = await offContributors.openRowEdit('Anonymous');
+        await expect(offContributors.typeRadio(reopened, 'Anonymous')).toBeChecked();
+        await expect(offContributors.field(reopened, /^Email/)).toBeVisible();
+        await expect(orcidField(reopened)).toHaveCount(0);
+        await offContributors.typeRadio(reopened, 'Person').check();
+        await expect(offContributors.field(reopened, /^Given Name/)).toBeVisible();
+        const reopenedField = orcidField(reopened);
+        await expect(reopenedField.getByRole('button', {name: 'Request verification'})).toBeVisible();
+        await expect(
+            reopenedField.getByRole('link', {name: new RegExp(TEST_ORCID.split('/').pop())})
+        ).toHaveCount(0);
+        await expect(reopenedField).not.toContainText(TEST_ORCID.split('/').pop());
+        await offContributors.closePanel(reopened);
     });
 
     test('S10: the Author\'s contributor list is read-only; the wizard offers the request', async ({asUser, ompApi}, testInfo) => {
