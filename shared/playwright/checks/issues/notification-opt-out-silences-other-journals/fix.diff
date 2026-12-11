@@ -1,0 +1,10 @@
+--- a/lib/pkp/classes/notification/NotificationSubscriptionSettingsDAO.php
++++ b/lib/pkp/classes/notification/NotificationSubscriptionSettingsDAO.php
+@@ -101,6 +101,7 @@
+                     ->from('notification_subscription_settings as nss')
+                     ->whereIn('setting_name', $blockedNotificationKey)
+                     ->whereIn('setting_value', $blockedNotificationType)
++                    ->whereIn(DB::raw('COALESCE(nss.context_id, 0)'), array_map(intval(...), $contextIds))
+             )->whereExists(
+                 fn (Builder $q) => $q->from('user_user_groups', 'uug')
+                     ->join('user_groups AS ug', 'uug.user_group_id', '=', 'ug.user_group_id')
