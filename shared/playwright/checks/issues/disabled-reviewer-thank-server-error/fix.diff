@@ -1,0 +1,32 @@
+--- a/lib/pkp/controllers/grid/users/reviewer/form/ThankReviewerForm.php
++++ b/lib/pkp/controllers/grid/users/reviewer/form/ThankReviewerForm.php
+@@ -74,7 +74,8 @@
+         $user = $request->getUser();
+         $reviewAssignment = $this->getReviewAssignment();
+         $reviewerId = $reviewAssignment->getReviewerId();
+-        $reviewer = Repo::user()->get($reviewerId);
++        // A disabled account still owns its review assignments
++        $reviewer = Repo::user()->get($reviewerId, true);
+         $submission = Repo::submission()->get($reviewAssignment->getSubmissionId());
+         $contextDao = Application::getContextDAO();
+         $context = $contextDao->getById($submission->getData('contextId'));
+@@ -111,7 +112,8 @@
+         $request = Application::get()->getRequest();
+         $reviewAssignment = $this->getReviewAssignment();
+         $reviewerId = $reviewAssignment->getReviewerId();
+-        $reviewer = Repo::user()->get($reviewerId);
++        // A disabled account still owns its review assignments
++        $reviewer = Repo::user()->get($reviewerId, true);
+         $submission = Repo::submission()->get($reviewAssignment->getSubmissionId());
+         $contextDao = Application::getContextDAO();
+         $context = $contextDao->getById($submission->getData('contextId'));
+@@ -125,7 +127,8 @@
+ 
+         Hook::call('ThankReviewerForm::thankReviewer', [$submission, $reviewAssignment, $mailable]);
+ 
+-        if (!$this->getData('skipEmail')) {
++        // Disabled accounts receive no email (pkp/pkp-lib#12217)
++        if (!$this->getData('skipEmail') && !$reviewer->getDisabled()) {
+             $mailable->setLocale(Locale::getLocale());
+             try {
+                 Mail::send($mailable);
