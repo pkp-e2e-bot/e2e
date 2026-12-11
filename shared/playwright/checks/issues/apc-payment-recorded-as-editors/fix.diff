@@ -1,0 +1,42 @@
+--- a/classes/decision/types/traits/RequestPayment.php
++++ b/classes/decision/types/traits/RequestPayment.php
+@@ -25,6 +25,8 @@
+ use PKP\context\Context;
+ use PKP\decision\steps\Form;
+ use PKP\notification\Notification;
++use PKP\security\Role;
++use PKP\stageAssignment\StageAssignment;
+ use PKP\user\User;
+ 
+ trait RequestPayment
+@@ -62,11 +64,21 @@
+      */
+     protected function requestPayment(Submission $submission, User $editor, Context $context)
+     {
++        // The authors are asked to pay, so the payment belongs to one of them: the one assigned
++        // earliest (the submitter, unless that assignment was removed). The editor only when no
++        // author is assigned, as before.
++        $authorIds = $this->getAssignedAuthorIds($submission);
++        $payerId = StageAssignment::withSubmissionIds([$submission->getId()])
++            ->withRoleIds([Role::ROLE_ID_AUTHOR])
++            ->whereIn('user_id', $authorIds)
++            ->orderBy('stage_assignment_id')
++            ->value('user_id') ?? $editor->getId();
++
+         $paymentManager = Application::get()->getPaymentManager($context);
+         $queuedPayment = $paymentManager->createQueuedPayment(
+             Application::get()->getRequest(),
+             OJSPaymentManager::PAYMENT_TYPE_PUBLICATION,
+-            $editor->getId(),
++            $payerId,
+             $submission->getId(),
+             $context->getData('publicationFee'),
+             $context->getData('currency')
+@@ -75,7 +87,6 @@
+ 
+         // Notify authors that this needs payment.
+         $notificationMgr = new NotificationManager();
+-        $authorIds = $this->getAssignedAuthorIds($submission);
+         foreach ($authorIds as $authorId) {
+             $notificationMgr->createNotification(
+                 $authorId,
