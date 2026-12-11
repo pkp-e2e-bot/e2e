@@ -9,7 +9,7 @@
   - 3.4: none (code; paragraphs kept)
   - 3.3: none (code; paragraphs kept)
 - **Introduced** [3a725b2](https://github.com/pkp/jatsTemplate/commit/3a725b2062095c714282fa49b4f47d9e9912ca1c) (pkp/jatsTemplate, no PR) · 2026-02-18 · Alec Smecher (asmecher); on 3.5 as [41818f1](https://github.com/pkp/jatsTemplate/commit/41818f13e393925069aed8352bf17acf00236ce3), first in OJS 3.5.0-4
-- **Upstream** none found (2026-10-02)
+- **Upstream** pkp/pkp-lib#14019 (open)
 - **Tracked in** spec U48 [A7](https://github.com/pkp/e2e/blob/main/docs/specs/U48-jats-and-body-text.md#a7)
 - **Checked** 2026-10-02, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
