@@ -1,0 +1,70 @@
+--- a/lib/pkp/classes/submission/Collector.php
++++ b/lib/pkp/classes/submission/Collector.php
+@@ -34,6 +34,7 @@
+ use PKP\publication\PublicationCategory;
+ use PKP\security\Role;
+ use PKP\submission\reviewAssignment\DAO as ReviewAssignmentsDAO;
++use PKP\submission\reviewAssignment\ReviewAssignment;
+ use PKP\submission\reviewRound\ReviewRound;
+ 
+ /**
+@@ -671,20 +672,9 @@
+         // Search phrase
+         if ($keywords->count()) {
+             $likePattern = DB::raw("CONCAT('%', LOWER(?), '%')");
+-            if (!empty($this->assignedTo)) {
+-                // Holds a single random row to check whether we have any assignment
+-                $q->leftJoinSub(
+-                    fn (Builder $q) => $q
+-                        ->from('review_assignments', 'ra')
+-                        ->whereIn('ra.reviewer_id', $this->isUnassigned ? [] : (array) $this->assignedTo)
+-                        ->select(DB::raw('1 AS value'))
+-                        ->limit(1),
+-                    'any_assignment',
+-                    'any_assignment.value',
+-                    '=',
+-                    DB::raw('1')
+-                );
+-            }
++            $assignedToIds = !empty($this->assignedTo) && !$this->isUnassigned
++                ? (array) $this->assignedTo
++                : [];
+             // Builds the filters
+             $keywords->map(
+                 fn ($keyword) => $q->where(
+@@ -728,17 +718,31 @@
+                                     Identity::IDENTITY_SETTING_FAMILYNAME,
+                                     'orcid'
+                                 ])
+-                            // Don't permit reviewers to search on author names
++                            // Don't permit double-blind reviewers to search on author names
+                                 ->when(
+-                                    !empty($this->assignedTo),
++                                    !empty($assignedToIds),
+                                     fn (Builder $q) => $q
+                                         ->where(
+                                             fn (Builder $q) => $q
+-                                                ->whereNull('any_assignment.value')
+-                                                ->orWhereNotIn('aus.setting_name', [
++                                                ->whereNotIn('aus.setting_name', [
+                                                     Identity::IDENTITY_SETTING_GIVENNAME,
+                                                     Identity::IDENTITY_SETTING_FAMILYNAME
+                                                 ])
++                                                // Allow if user has a stage assignment on this submission
++                                                ->orWhereExists(
++                                                    fn (Builder $q) => $q
++                                                        ->from('stage_assignments', 'sa_search2')
++                                                        ->whereColumn('sa_search2.submission_id', '=', 'p.submission_id')
++                                                        ->whereIn('sa_search2.user_id', $assignedToIds)
++                                                )
++                                                // Allow if user has no double-blind review on this submission
++                                                ->orWhereNotExists(
++                                                    fn (Builder $q) => $q
++                                                        ->from('review_assignments', 'ra_search2')
++                                                        ->whereColumn('ra_search2.submission_id', '=', 'p.submission_id')
++                                                        ->whereIn('ra_search2.reviewer_id', $assignedToIds)
++                                                        ->where('ra_search2.review_method', '=', ReviewAssignment::SUBMISSION_REVIEW_METHOD_DOUBLEANONYMOUS)
++                                                )
+                                         )
+                                 )
+                                 ->where(DB::raw('LOWER(aus.setting_value)'), 'LIKE', $likePattern)
