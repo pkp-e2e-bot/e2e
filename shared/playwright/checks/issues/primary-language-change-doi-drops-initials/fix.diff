@@ -1,0 +1,49 @@
+--- a/lib/pkp/classes/services/PKPContextService.php
++++ b/lib/pkp/classes/services/PKPContextService.php
+@@ -688,6 +688,21 @@
+             $params['styleSheet'] = $this->_saveFileParam($context, $params['styleSheet'], 'styleSheet', $user, extension: '.css');
+         }
+ 
++        // A new primary language must hold the context's identity texts (title, initials),
++        // which forms, DOI and URN patterns and exports read in the primary language only:
++        // copy them from the old primary language where the new one has none
++        $oldPrimaryLocale = $context->getPrimaryLocale();
++        $newPrimaryLocale = $params['primaryLocale'] ?? $oldPrimaryLocale;
++        if ($newPrimaryLocale !== $oldPrimaryLocale) {
++            foreach (['name', 'acronym'] as $prop) {
++                $values = (array) ($params[$prop] ?? $context->getData($prop));
++                if ((string) ($values[$newPrimaryLocale] ?? '') === '' && (string) ($values[$oldPrimaryLocale] ?? '') !== '') {
++                    $values[$newPrimaryLocale] = $values[$oldPrimaryLocale];
++                    $params[$prop] = $values;
++                }
++            }
++        }
++
+         $newContext = $contextDao->newDataObject();
+         $newContext->_data = array_merge($context->_data, $params);
+ 
+--- a/lib/pkp/controllers/grid/languages/LanguageGridHandler.php
++++ b/lib/pkp/controllers/grid/languages/LanguageGridHandler.php
+@@ -186,16 +186,15 @@
+             // Make sure at least the primary locale is chosen as available
+             $context = $contextService->edit(
+                 $context,
+-                collect(['supportedLocales', 'supportedFormLocales'])
+-                    ->mapWithKeys(fn ($name) => [$name => collect($context->getData($name))->push($locale)->unique()->sort()->values()])
+-                    ->toArray(),
++                [
++                    ...collect(['supportedLocales', 'supportedFormLocales'])
++                        ->mapWithKeys(fn ($name) => [$name => collect($context->getData($name))->push($locale)->unique()->sort()->values()])
++                        ->toArray(),
++                    'primaryLocale' => $locale,
++                ],
+                 $request
+             );
+ 
+-            $context->setPrimaryLocale($locale);
+-            $contextDao = Application::getContextDAO();
+-            $contextDao->updateObject($context);
+-
+             Repo::reviewerRecommendation()->setLocalizedDataOnNewLocaleAdd(
+                 $context,
+                 $locale,
