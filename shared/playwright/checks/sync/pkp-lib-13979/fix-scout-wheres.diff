@@ -1,0 +1,23 @@
+--- a/lib/pkp/classes/search/engines/DatabaseEngine.php
++++ b/lib/pkp/classes/search/engines/DatabaseEngine.php
+@@ -58,7 +58,8 @@
+     {
+         // Handle "where" conditions
+         $contextId = $publishedFrom = $publishedTo = null;
+-        foreach ($builder->wheres as $field => $value) {
++        // Scout 11 keeps each where() as ['field' => …, 'operator' => …, 'value' => …]
++        foreach (array_column($builder->wheres, 'value', 'field') as $field => $value) {
+             $$field = match($field) {
+                 'contextId' => (int) $value,
+                 'publishedFrom', 'publishedTo' => $value ? new \Carbon\Carbon($value) : null,
+--- a/lib/pkp/classes/search/engines/OpenSearchEngine.php
++++ b/lib/pkp/classes/search/engines/OpenSearchEngine.php
+@@ -238,6 +238,8 @@
+         // Ensure we don't disturb reuse of the builder, which is consumed here
+         $originalBuilder = $builder;
+         $builder = clone $builder;
++        // Scout 11 keeps each where() as ['field' => …, 'operator' => …, 'value' => …]: key them by field, as Scout 10 did
++        $builder->wheres = array_column($builder->wheres, 'value', 'field');
+ 
+         $filter = [];
+         $sort = [];

@@ -1,0 +1,21 @@
+--- a/lib/pkp/classes/core/PKPSessionGuard.php
++++ b/lib/pkp/classes/core/PKPSessionGuard.php
+@@ -140,14 +140,16 @@
+      *
+      * Also sends the "remember me" cookie the parent queues with the new password hash,
+      * so this browser keeps its remembered sign-in.
++     *
++     * Laravel 13's parent returns nothing: return the user its rehash updated, as Laravel 12 did.
+      */
+     public function logoutOtherDevices($password)
+     {
+-        $user = parent::logoutOtherDevices($password);
++        parent::logoutOtherDevices($password);
+ 
+         $this->updateSessionCookieToResponse();
+ 
+-        return $user;
++        return $this->user();
+     }
+ 
+     /**
