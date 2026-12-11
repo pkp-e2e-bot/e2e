@@ -15,14 +15,6 @@ team as issue reports; `npm run backlog` is its queue. Upstream baselines:
 branches: `docs/tracking/ci-triage.md`, checked first on any reported
 failure.
 
-**Temporary, until Friday 2026-12-11** (the Fable/Mythos usage limit is
-spent until it resets): the agents that pin Mythos 5.2, `sec-report` and
-`lib-judge`, run on Opus 5.5, and `npm run check-models` expects that;
-the "(Fable fallback)" rung is unavailable too. Where the docs say Mythos
-for that work, read Opus until then. On Friday the maintainer reverts
-every spot `git grep TEMP-OPUS` lists in this repo and in
-`../pkp-e2e-sec`, and this paragraph with them.
-
 ## Features
 
 Rows in FEATURE-MAP order. Scenarios is the spec's canonical scenario
