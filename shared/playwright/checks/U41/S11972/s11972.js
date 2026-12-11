@@ -1,19 +1,20 @@
 // U41 claim check S11972 (upstream sync of pkp/pkp-lib#11972 "Make author email optional for organizations and
-// anonymous contributors"; pkp-lib d03b7729f6 + 73bb87216e, ui-library 72ec3278). Spec:
-// docs/specs/U41-contributors-and-affiliations.md: the Fields preamble and rows Contributor Type, Email, Country,
-// ORCID iD; Rule 4a ("Fields left out", "The contributor type left out", "The contributor type sent empty");
-// scenario 1's empty save, bad Email, person, type switch and Anonymous bullets; scenario 12; A18; A31.
-// Records; asserts nothing: the reader judges. OJS carries the change; OMP and OPS are the controls until their
-// lib/pkp and ui-library pointers move past the merges.
+// anonymous contributors"; pkp-lib 19ca682321 + b18c557ff2, merged as d03b7729f6 + 73bb87216e; ui-library 72ec3278).
+// Spec: docs/specs/U41-contributors-and-affiliations.md: the Fields preamble and rows Contributor Type, Email,
+// Country, ORCID iD; Rule 4a and every sub-bullet; scenario 1's empty save, bad Email, person, type switch,
+// organization without Email and Anonymous bullets; scenario 12; scenario 13's Anonymous (fn s13); retired A18, A31;
+// Rule 4a's A29, A32, A33. Records; asserts nothing: the reader judges. OJS took the change on 2026-11-24; OMP and
+// OPS with lib/pkp 6d030f98dd (2026-12-11 re-run, which added parts rule4a, levels, s13 and S12's "Lee" and email
+// steps).
 //
-// Run (scenario fleet, all three apps in one process; PROBE_RUN r1 and r2, two processes may run at once; every
-// part seeds its own scratch context, tag prefix u41s, so a later build re-runs it as is; publicknowledge and the
-// roster are never touched):
-//   PROBE_FEATURE=sync PROBE_AGENT=ccS41 PROBE_NOTES_FEATURE=U41 PROBE_RUN=r1 \
-//       node bin/probe.js all shared/playwright/checks/U41/S11972/s11972.js
-//   PART=form,orcid,api narrows (default: all three).
-// No other script or file is read. The kept walks of the PR review this sync folds are
-// shared/playwright/checks/sync/pkp-lib-13624/walk.js and same-type.js (run them beside this one, PROBE_RUN t1, t2).
+// Run (the U41 fleet; one app per process under the slot's app lock; PROBE_RUN r1 and r2, which may run at once;
+// every part seeds its own scratch context, tag prefixes u41s / u41sl / u41sf13, so a later build re-runs it as is;
+// publicknowledge and the roster are never touched):
+//   PROBE_FEATURE=U41 PROBE_AGENT=ccS11972 PROBE_NOTES_FEATURE=U41 PROBE_RUN=r1 \
+//       bin/app-lock.sh shared omp -- node bin/probe.js omp shared/playwright/checks/U41/S11972/s11972.js
+//   (the same for ojs and ops, and with PROBE_RUN=r2). PART=form,orcid,api,rule4a,levels,s13 narrows (default:
+//   all six). No other script or file is read. The kept walks of the PR review this sync folded are
+//   shared/playwright/checks/sync/pkp-lib-13624/walk.js and same-type.js (PROBE_RUN t1, t2).
 // Outputs: .reports/<feature>/<agent>/<part>-<step>-<run>-<app>.{json,png} (screen snapshots),
 // facts-<part>-<run>-<app>.json (one key per step), run-<run>-<app>-*.json (the kit's run record).
 //
@@ -24,13 +25,22 @@
 //          (the submitter's own row saved as is); A18 (Anonymous saved with a role only); the panel left with an
 //          unsaved type change; every save read right after and after a reload.
 //   orcid  the same form with ORCID on: the ORCID iD field per type, on "Add Contributor" and on a person's "Edit".
-//   api    S12 walked (the edits through the contributor API in the manager's session); Rule 4a's three bullets;
-//          A31 for a person, an organization and an anonymous contributor (an edit without the type), each read in
-//          the answer, a GET, the stored rows and the "Contributors" page and "Edit" after a reload; a person's and
-//          an organization's email sent empty with the type named.
+//   api    S12 walked (the edits through the contributor API in the manager's session, "Lee" with no type and the
+//          email sent empty included); Rule 4a's bullets; A31 for a person, an organization and an anonymous
+//          contributor (an edit without the type), each read in the answer, a GET, the stored rows and the
+//          "Contributors" page and "Edit" after a reload; a person's and an organization's email sent empty with the
+//          type named.
+//   rule4a Rule 4a "Fields left out" (affiliations sent as []), A32 (the record as read; roles as ids; nulls out),
+//          A33 (`person`, with and without the affiliations), A29 (a lower-case degree; the control), read the same way.
+//   levels an assigned Section Editor (Moderator on OPS) and the submitting author (OPS1; read-only control on OJS
+//          and OMP): the list, the Email/Country markers per type, an Organization saved without Email, and the API's
+//          person email sent empty with its control.
+//   s13    fn s13: a journal with French under "UI" and "Forms" only; an Anonymous contributor with Email and Country
+//          empty and an Organization without Email saved through "Add Contributor"; the list after a reload.
 const {forEachApp, launch, signIn, screen, shot, record, idle, tag, sql, apiAs, serverLog, note} = require('../../../probe');
 
-const ALL = ['form', 'orcid', 'api'];
+const ALL = ['form', 'orcid', 'api', 'rule4a', 'levels', 's13'];
+const CREDIT = (s) => `https://credit.niso.org/contributor-roles/${s}/`;
 const PARTS = (process.env.PART || ALL.join(',')).split(',');
 const RUN = process.env.PROBE_RUN || 'r0';
 const T = 30_000;
@@ -497,13 +507,11 @@ forEachApp(async (app) => {
         });
     };
 
-    // ---------------------------------------------------------------- api
-    parts.api = async () => {
-        const C = await mkContext('a');
-        const S = await mkSub(C, 's', {contributors: [ROBIN]});
-        fact('seed', {C, S});
-        await signIn(page, C.mg, {contextPath: C.path});
-        await openWorkflow(C.path, S);
+    // ---------------------------------------------------------------- the contributor API, in the signed-in role's session
+    /** The requests of Rule 4a for one submission, sent from the page the role has open (apiAs: its CSRF token). */
+    /** A server error's kind only (its exception class or SQL state and the first words), never the answer's internals. */
+    const kindOf = (json, text) => `server error: ${flat(String((json && (json.error || json.errorMessage)) || text || '').split(/[(\n]/)[0], 60)}`;
+    const apiKit = async (S) => {
         const base = `submissions/${S.id}/publications/${S.pub}/contributors`;
         const slog = serverLog(app);
         const call = async (method, path, body) => {
@@ -517,15 +525,15 @@ forEachApp(async (app) => {
                 // not JSON
             }
             await sleep(300);
-            return {status: res.status(), json, kind: res.status() >= 500 ? flat(text, 160) : undefined, serverLog: slog.since(from).map((l) => flat(l.replace(/^\[[^\]]*\]\s*/, ''), 220)).slice(0, 6)};
+            return {status: res.status(), json, kind: res.status() >= 500 ? kindOf(json, text) : undefined, serverLog: slog.since(from).map((l) => flat(l.replace(/^\[[^\]]*\]\s*/, ''), 220)).slice(0, 6)};
         };
-        const summary = (j) => (j && j.id ? {type: j.contributorType, givenName: j.givenName, familyName: j.familyName, organizationName: j.organizationName, preferredPublicName: j.preferredPublicName, email: j.email, country: j.country, url: j.url, biography: j.biography, affiliations: (j.affiliations || []).map((a) => a.name)} : j);
+        const summary = (j) => (j && j.id ? {type: j.contributorType, givenName: j.givenName, familyName: j.familyName, organizationName: j.organizationName, preferredPublicName: j.preferredPublicName, email: j.email, country: j.country, url: j.url, biography: j.biography, affiliations: (j.affiliations || []).map((a) => a.name), creditRoles: (j.creditRoles || []).map((c) => `${(c.role || '').replace(/^.*roles\//, '').replace(/\/$/, '')}:${c.degree}`)} : j);
         const get = async (id) => summary((await call('GET', `${base}/${id}`)).json);
         const roles = ((await call('GET', base)).json.items || [])[0].contributorRoles.map((r) => r.id);
         /** One edit, read in the answer, a GET, the stored rows, and the list and "Edit" after a reload. */
         const edit = async (key, id, body, rowFinder) => {
             const answer = await call('PUT', `${base}/${id}`, body);
-            const out = {sent: body, status: answer.status, answer: answer.status === 200 ? summary(answer.json) : answer.json || answer.kind, serverLog: answer.serverLog.length ? answer.serverLog : undefined, get: await get(id), stored: stored(S.pub).filter((l) => l.startsWith(`${id}|`))};
+            const out = {sent: body, status: answer.status, answer: answer.status === 200 ? summary(answer.json) : answer.status >= 500 ? answer.kind : answer.json, serverLog: answer.serverLog.length ? answer.serverLog : undefined, get: await get(id), stored: stored(S.pub).filter((l) => l.startsWith(`${id}|`))};
             await reloadList();
             const shown = await snap(`${key}-list`);
             const listed = await readList();
@@ -546,6 +554,25 @@ forEachApp(async (app) => {
             fact(key, out);
             return out;
         };
+        /** A row by its place in the list (the API's order by seq), since an edit can empty the name it shows. */
+        const rowOf = (id) => async () => {
+            const items = (await call('GET', base)).json.items.slice().sort((a, b) => a.seq - b.seq || a.id - b.id);
+            return panel().locator('.listPanel__item').nth(Math.max(0, items.findIndex((c) => c.id === id)));
+        };
+        const fillPerson = async (id, label, extra = {}) => call('PUT', `${base}/${id}`, {contributorType: 'PERSON', givenName: {en: `${label}Given`}, familyName: {en: `${label}Family`}, preferredPublicName: {en: `${label} Public`}, email: `${label.toLowerCase()}@example.test`, country: 'CA', url: `https://example.org/${label.toLowerCase()}`, biography: {en: `${label} biography`}, affiliations: [{authorId: id, name: {en: `${label} Institute`}}], contributorRoles: roles, ...extra});
+        const add = async (body) => (await call('POST', base, {contributorRoles: roles, ...body})).json;
+        const asRead = async (id) => (await call('GET', `${base}/${id}`)).json;
+        return {base, call, summary, get, roles, edit, rowOf, fillPerson, add, asRead};
+    };
+
+    // ---------------------------------------------------------------- api
+    parts.api = async () => {
+        const C = await mkContext('a');
+        const S = await mkSub(C, 's', {contributors: [ROBIN]});
+        fact('seed', {C, S});
+        await signIn(page, C.mg, {contextPath: C.path});
+        await openWorkflow(C.path, S);
+        const {base, call, summary, get, edit, rowOf, fillPerson, add} = await apiKit(S);
         const robinId = S.contributors.length ? S.contributors[S.contributors.length - 1].id : null;
         const ids = (await call('GET', base)).json.items.map((c) => ({id: c.id, seq: c.seq, email: c.email}));
         const robin = robinId || ids.find((c) => c.email === ROBIN.email).id;
@@ -555,23 +582,19 @@ forEachApp(async (app) => {
             await addTyped(d, 'Probe Institute');
             fact('s12-given', {saved: await save(d), get: await get(robin)});
         });
-        /** A row by its place in the list (the API's order by seq), since an edit can empty the name it shows. */
-        const rowOf = (id) => async () => {
-            const items = (await call('GET', base)).json.items.slice().sort((a, b) => a.seq - b.seq || a.id - b.id);
-            return panel().locator('.listPanel__item').nth(Math.max(0, items.findIndex((c) => c.id === id)));
-        };
         const robinRow = rowOf(robin);
         await step('s12-resend', async () => {
             const read = (await call('GET', `${base}/${robin}`)).json;
             await edit('s12-resend', robin, {contributorType: 'PERSON', givenName: {en: 'Dana'}, affiliations: read.affiliations}, robinRow);
         });
         await step('s12-given-alone', async () => edit('s12-given-alone', robin, {contributorType: 'PERSON', givenName: {en: 'Kim'}}, robinRow));
+        // S12 "The type left out" and "The email sent empty" (since pkp-lib#11972 on every app).
+        await step('s12-type-left-out', async () => edit('s12-type-left-out', robin, {givenName: {en: 'Lee'}}, robinRow));
+        await step('s12-email-empty', async () => edit('s12-email-empty', robin, {contributorType: 'PERSON', email: ''}, robinRow));
         await step('s12-type-empty', async () => edit('s12-type-empty', robin, {contributorType: null, email: 'kim@example.test'}, robinRow));
         await step('s12-control', async () => edit('s12-control', robin, {contributorType: 'PERSON', email: 'kim@example.test'}, robinRow));
 
         // A31 and Rule 4a "The contributor type left out", per type, each from a contributor with every field filled.
-        const fillPerson = async (id, label) => call('PUT', `${base}/${id}`, {contributorType: 'PERSON', givenName: {en: `${label}Given`}, familyName: {en: `${label}Family`}, preferredPublicName: {en: `${label} Public`}, email: `${label.toLowerCase()}@example.test`, country: 'CA', url: `https://example.org/${label.toLowerCase()}`, biography: {en: `${label} biography`}, affiliations: [{authorId: id, name: {en: `${label} Institute`}}], contributorRoles: roles});
-        const add = async (body) => (await call('POST', base, {contributorRoles: roles, ...body})).json;
         await step('a31-person', async () => {
             const p = await add({contributorType: 'PERSON', givenName: {en: 'Wipe'}, familyName: {en: 'Person'}, email: 'wipe@example.test', country: 'CA'});
             const r = rowOf(p.id);
@@ -618,6 +641,146 @@ forEachApp(async (app) => {
         fact('stored-end', stored(S.pub));
     };
 
+    // ---------------------------------------------------------------- rule4a
+    // Rule 4a's other bullets on the same build: "Fields left out" (the list sent empty), "The record sent back as
+    // read" (A32), "A contributor type no type has" (A33), "A CRediT degree" (A29). A manager's session.
+    parts.rule4a = async () => {
+        const C = await mkContext('r');
+        const S = await mkSub(C, 's', {contributors: [ROBIN]});
+        fact('seed', {C, S});
+        await signIn(page, C.mg, {contextPath: C.path});
+        await openWorkflow(C.path, S);
+        const K = await apiKit(S);
+        const p = await K.add({contributorType: 'PERSON', givenName: {en: 'Rule'}, familyName: {en: 'Four'}, email: 'rule4a@example.test', country: 'CA'});
+        const r = K.rowOf(p.id);
+        await step('affs-empty', async () => {
+            await K.fillPerson(p.id, 'Rulep', {affiliations: [{authorId: p.id, name: {en: 'Rulep Institute'}}, {authorId: p.id, name: {en: 'Rulep College'}}]});
+            fact('affs-before', await K.get(p.id));
+            await K.edit('affs-empty', p.id, {contributorType: 'PERSON', affiliations: []}, r);
+        });
+        await step('as-read', async () => {
+            await K.fillPerson(p.id, 'Rulep');
+            const rec = await K.asRead(p.id);
+            fact('as-read-record', {keys: Object.keys(rec), nullKeys: Object.keys(rec).filter((k) => rec[k] === null), contributorRoles: rec.contributorRoles, affiliations: rec.affiliations});
+            await K.edit('as-read-unchanged', p.id, rec, r);
+            const withIds = {...rec, contributorRoles: (rec.contributorRoles || []).map((x) => (x && typeof x === 'object' ? x.id : x))};
+            await K.edit('as-read-roles-ids', p.id, withIds, r);
+            const clean = Object.fromEntries(Object.entries(withIds).filter(([, v]) => v !== null));
+            await K.edit('as-read-adjusted', p.id, {...clean, givenName: {...(clean.givenName || {}), en: 'Adjusted'}}, r);
+        });
+        await step('a33', async () => {
+            await K.fillPerson(p.id, 'Rulep');
+            await K.edit('a33-person', p.id, {contributorType: 'person', email: 'a33@example.test'}, r);
+            await K.fillPerson(p.id, 'Rulep');
+            await K.edit('a33-person-affs', p.id, {contributorType: 'person', email: 'a33b@example.test', affiliations: (await K.asRead(p.id)).affiliations}, r);
+        });
+        await step('a29', async () => {
+            await K.fillPerson(p.id, 'Rulep', {creditRoles: [{role: CREDIT('conceptualization'), degree: 'SUPPORTING'}, {role: CREDIT('data-curation'), degree: 'SUPPORTING'}, {role: CREDIT('software'), degree: 'SUPPORTING'}]});
+            fact('a29-before', await K.get(p.id));
+            await K.edit('a29-lowercase', p.id, {contributorType: 'PERSON', givenName: {en: 'Credit'}, affiliations: (await K.asRead(p.id)).affiliations, creditRoles: [{role: CREDIT('conceptualization'), degree: 'LEAD'}, {role: CREDIT('data-curation'), degree: 'lead'}, {role: CREDIT('formal-analysis'), degree: 'LEAD'}]}, r);
+            await K.edit('a29-control', p.id, {contributorType: 'PERSON', creditRoles: [{role: CREDIT('conceptualization'), degree: 'EQUAL'}, {role: CREDIT('data-curation'), degree: null}]}, r);
+        });
+        fact('stored-end', stored(S.pub));
+    };
+
+    // ---------------------------------------------------------------- levels
+    // The other permission levels that may edit the list (Actors): an assigned Section Editor (a Moderator on OPS),
+    // and on OPS the submitting author on their own unposted preprint (OPS1; on OMP the author's list is read-only,
+    // recorded as the control). Each: the list, the "Add Contributor" form's Email marker per type, an Organization
+    // saved without an email, and the API's person email sent empty (with the control).
+    parts.levels = async () => {
+        const t = tag('u41sl');
+        const users = [
+            {username: `${t}mg`, roles: ['manager'], givenName: 'Mona', familyName: 'Manager', email: `${t}mg@mail.test`},
+            {username: `${t}se`, roles: ['sectionEditor'], givenName: 'Sid', familyName: 'Subeditor', email: `${t}se@mail.test`},
+            {username: `${t}au`, roles: ['author'], givenName: 'Ada', familyName: 'Author', email: `${t}au@mail.test`},
+        ];
+        const ctx = await app.api.createContext({tag: t, users, context: {name: `U41 S11972 levels ${t}`, contactName: 'Paula Principal', contactEmail: `principal${t}@mail.test`}});
+        const path = ctx.path || t;
+        const s = await app.api.createSubmission({tag: `${t}s`, context: path, submitter: `${t}au`, title: `S11972 levels ${t}`, contributors: [ROBIN], participants: [{username: `${t}se`, role: 'sectionEditor'}]});
+        const S = {id: s.submissionId, pub: s.publicationId, contributors: s.contributors || []};
+        fact('seed', {path, S});
+        for (const who of ['se', 'au']) {
+            await step(`${who}`, async () => {
+                await signIn(page, `${t}${who}`, {contextPath: path});
+                const dash = who === 'au' ? 'mySubmissions' : 'editorial';
+                await page.goto(cu(path, `/dashboard/${dash}?workflowSubmissionId=${S.id}&workflowMenuKey=publication_${S.pub}_contributors`));
+                await idle(page);
+                await panel().waitFor({timeout: T}).catch(() => {});
+                await idle(page);
+                await snap(`${who}-list`);
+                const list = await readList();
+                fact(`${who}-list`, list);
+                if (!list.header || !list.header.includes('Add Contributor')) return;
+                const d = await openAdd();
+                const markers = {};
+                for (const ty of ['Person', 'Organization or group', 'Anonymous']) {
+                    await type(d, ty);
+                    markers[ty] = pick(await readForm(d), /Email|Country/);
+                }
+                await snap(`${who}-add-anonymous`);
+                await type(d, 'Organization or group');
+                await fill(d, 'organizationName-en', `Mailless ${who} Org`);
+                await country(d);
+                await tick(d, 'Author');
+                const res = await save(d);
+                await snap(`${who}-org-no-email`);
+                fact(`${who}-form`, {markers, orgNoEmail: res, form: res === 'open' ? formSummary(await readForm(d)) : null, list: await readList()});
+                if (res === 'open') await closeForm(d);
+                const K = await apiKit(S);
+                const robin = (S.contributors.find((c) => c.email === ROBIN.email) || {}).id || ((await K.call('GET', K.base)).json.items.find((c) => c.email === ROBIN.email) || {}).id;
+                await K.edit(`${who}-email-empty`, robin, {contributorType: 'PERSON', email: ''}, K.rowOf(robin));
+                await K.edit(`${who}-email-control`, robin, {contributorType: 'PERSON', email: `${who}robin@example.test`}, K.rowOf(robin));
+            });
+        }
+        fact('stored-end', stored(S.pub));
+    };
+
+    // ---------------------------------------------------------------- s13
+    // fn s13's note: an Anonymous contributor with Email and Country empty (and an Organization without Email) on a
+    // context with French under "UI" and "Forms" but not "Metadata", the manager's "Add Contributor".
+    parts.s13 = async () => {
+        const t = tag('u41sf13');
+        const users = [
+            {username: `${t}mg`, roles: ['manager'], givenName: 'Mona', familyName: 'Manager', email: `${t}mg@mail.test`},
+            {username: `${t}au`, roles: ['author'], givenName: 'Ada', familyName: 'Author', email: `${t}au@mail.test`},
+        ];
+        const ctx = await app.api.createContext({tag: t, users, context: {name: `U41 S11972 s13 ${t}`, contactName: 'Paula Principal', contactEmail: `principal${t}@mail.test`, primaryLocale: 'en', supportedLocales: ['en', 'fr_CA'], supportedFormLocales: ['en', 'fr_CA']}});
+        const path = ctx.path || t;
+        const s = await app.api.createSubmission({tag: `${t}s`, context: path, submitter: `${t}au`, title: `S11972 s13 ${t}`});
+        const S = {id: s.submissionId, pub: s.publicationId};
+        fact('seed', {path, S});
+        await signIn(page, `${t}mg`, {contextPath: path});
+        await openWorkflow(path, S);
+        await step('anon', async () => {
+            const d = await openAdd();
+            await type(d, 'Anonymous');
+            await snap('anon-open');
+            const form = formSummary(await readForm(d));
+            await tick(d, 'Author');
+            const res = await save(d);
+            await snap('anon-saved');
+            fact('anon', {form, res, after: res === 'open' ? formSummary(await readForm(d)) : null, list: await readList()});
+            if (res === 'open') await closeForm(d);
+        });
+        await step('org', async () => {
+            const d = await openAdd();
+            await type(d, 'Organization or group');
+            await fill(d, 'organizationName-en', 'Forms Org');
+            await country(d);
+            await tick(d, 'Author');
+            const res = await save(d);
+            await snap('org-saved');
+            fact('org', {res, after: res === 'open' ? formSummary(await readForm(d)) : null});
+            if (res === 'open') await closeForm(d);
+        });
+        await step('after-reload', async () => {
+            await reloadList();
+            await snap('list-after-reload');
+            fact('after-reload', {list: await readList(), stored: stored(S.pub)});
+        });
+    };
+
     // ------------------------------------------------------------------ run
     try {
         for (const p of PARTS) {
@@ -636,5 +799,4 @@ forEachApp(async (app) => {
         record('facts-all', facts);
         await close();
     }
-    if (RUN === 'r1' && A === 'ojs') note('S11972: the contributor API edits read back on the list need the row by position (seq), since an edit without the type can empty the name; the ROR lookup is routed to an empty answer so a typed institution is offered as itself.');
 });

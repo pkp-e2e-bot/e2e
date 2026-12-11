@@ -73,6 +73,10 @@
  * Error" the searched text stays picked under "Selected" and the box is
  * disabled until its "Remove {text}" is pressed); the header's "Post" and
  * its "Post the preprint" window (`postButton`, `postWindow`).
+ *
+ * Added 2026-12-11 (OPS `main` takes pkp-lib#11972, S1/S13): a field's
+ * wrapper and its "* Required" mark (`formField`, `rolesField`,
+ * `requiredMark`).
  */
 const {expect} = require('@playwright/test');
 const {waitForEditorReady} = require('../../../../shared/playwright/support/richtext.js');
@@ -302,6 +306,27 @@ exports.ContributorsScreen = class ContributorsScreen {
             .locator('.pkpFieldError');
     }
 
+    /** A field's wrapper (`.pkpFormField`) around its control, by control
+     * id. */
+    formField(panel, name, locale = null) {
+        return panel
+            .locator('.pkpFormField')
+            .filter({has: this.page.locator(`#${this.controlId(name, locale)}`)});
+    }
+
+    /** The "Contributor Roles" field (the wrapper of the "Author" box). */
+    rolesField(panel) {
+        return panel
+            .locator('.pkpFormField')
+            .filter({has: this.page.getByRole('checkbox', {name: 'Author', exact: true})});
+    }
+
+    /** A field's "* Required" mark (`.pkpFormFieldLabel__required` in its
+     * label; `.reports/U41/screen-notes.md` tojs41, ccS11972). */
+    requiredMark(field) {
+        return field.locator('.pkpFormFieldLabel__required');
+    }
+
     /** The form foot's summary ("Please correct one error." / "… {n}
      * errors."). */
     errorSummary(panel) {
@@ -510,7 +535,7 @@ exports.ContributorsScreen = class ContributorsScreen {
 
     /**
      * Add an "Anonymous" contributor through the panel: Email and Country
-     * when given (a preprint server's form asks them), and one role.
+     * when given (both optional, pkp-lib#11972), and one role.
      *
      * @param {{email?: string, country?: string, role?: string}} fields
      */
@@ -520,9 +545,13 @@ exports.ContributorsScreen = class ContributorsScreen {
         await expect(this.input('givenName', 'en')).toHaveCount(0);
         if (email) {
             await this.input('email').fill(email);
+        } else {
+            await expect(this.input('email')).toHaveValue('');
         }
         if (country) {
             await this.input('country').selectOption({label: country});
+        } else {
+            await expect(this.input('country')).toHaveValue('');
         }
         await this.roleCheckbox(panel, role).check();
         await this.saveForm(panel);

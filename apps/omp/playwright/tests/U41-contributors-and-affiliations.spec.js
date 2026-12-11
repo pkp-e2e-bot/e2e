@@ -626,6 +626,26 @@ test.describe('Contributors & affiliations (U41)', () => {
         await screen.savePanel(dialog);
         await expect(screen.row(orgName)).toBeVisible();
 
+        // An organization without Email: on "Organization or group" Email
+        // shows without "* Required" (Organization Name and Country beside
+        // it carry the mark: the positive control); saved with Email
+        // empty, "Canada" and "Author", the panel closes and the row shows
+        // "Mailless Org" with an "Author" badge (Fields "Email").
+        dialog = await screen.openAdd();
+        await screen.typeRadio(dialog, 'Organization or group').check();
+        await expect(screen.field(dialog, /^Organization Name/)).toBeVisible();
+        await expect(screen.requiredMark(dialog, /^Organization Name/)).toHaveCount(1);
+        await expect(screen.requiredMark(dialog, /^Country/)).toHaveCount(1);
+        await expect(screen.field(dialog, /^Email/)).toHaveCount(1);
+        await expect(screen.requiredMark(dialog, /^Email/)).toHaveCount(0);
+        await dialog.locator('input[name^="organizationName"]').first().fill('Mailless Org');
+        await expect(dialog.locator('input[name="email"]')).toHaveValue('');
+        await screen.fillPersonFields(dialog, {country: 'Canada'});
+        await screen.setRole(dialog, 'Author', true);
+        await screen.savePanel(dialog);
+        await expect(screen.row('Mailless Org')).toBeVisible();
+        await expect(screen.roleBadge('Mailless Org', 'Author')).toBeVisible();
+
         // Edit: a Family Name on the person — the row updates in place.
         dialog = await screen.openRowEdit('Alan');
         await expect(dialog.locator('input[name^="givenName"]').first()).toHaveValue('Alan');
@@ -735,8 +755,11 @@ test.describe('Contributors & affiliations (U41)', () => {
         // An Anonymous contributor: no name fields, ROR ID, Homepage URL,
         // Bio Statement or Affiliations (each absence bounded by the Email
         // field on screen), only Email, Country, Contributor Roles, CRediT
-        // roles and Publication Lists; the row is titled "Anonymous" and
-        // Preview's "Full" row ends "; Anonymous (Author)" (Rules 3, 7).
+        // roles and Publication Lists; only Contributor Roles shows "*
+        // Required" (the positive control), Email and Country without it,
+        // and both stay empty; the row is titled "Anonymous" and Preview's
+        // "Full" row ends "; Anonymous (Author)" (Fields "Contributor
+        // Type"; Rules 3, 7).
         dialog = await screen.openAdd();
         await screen.typeRadio(dialog, 'Anonymous').check();
         await expect(screen.field(dialog, /^Email/)).toBeVisible();
@@ -751,7 +774,13 @@ test.describe('Contributors & affiliations (U41)', () => {
         await expect(screen.field(dialog, /^Contributor Roles/)).toBeVisible();
         await expect(screen.creditRolesTable(dialog)).toBeVisible();
         await expect(screen.publicationListsBox(dialog)).toBeVisible();
-        await screen.fillPersonFields(dialog, {email: `${tag}anon@mail.test`, country: 'Canada'});
+        await expect(screen.requiredMark(dialog, /^Contributor Roles/)).toHaveCount(1);
+        for (const label of [/^Email/, /^Country/]) {
+            await expect(screen.field(dialog, label)).toHaveCount(1);
+            await expect(screen.requiredMark(dialog, label)).toHaveCount(0);
+        }
+        await expect(dialog.locator('input[name="email"]')).toHaveValue('');
+        await expect(screen.field(dialog, /^Country/).locator('select')).toHaveValue('');
         await screen.setRole(dialog, 'Author', true);
         await screen.savePanel(dialog);
         await expect(screen.row('Anonymous')).toBeVisible();
@@ -777,8 +806,9 @@ test.describe('Contributors & affiliations (U41)', () => {
             'Are you sure you want to remove Anonymous as a contributor?'
         );
         await screen.confirmDelete(confirm, 'Anonymous');
-        await expect(screen.rows()).toHaveCount(2);
+        await expect(screen.rows()).toHaveCount(3);
         await expect(screen.row('Alan Mwandenga')).toBeVisible();
+        await expect(screen.row('Mailless Org')).toBeVisible();
 
         // Nothing else happens: the Activity Log has no new line after
         // the adds, edits and deletes (the count read before them), and
@@ -2259,8 +2289,18 @@ test.describe('Contributors & affiliations (U41)', () => {
         await readEdit('Lee Okafor', {email: 'robin@example.test', institution: true, type: 'Person'});
         await expect(screen.row('Kim Okafor')).toHaveCount(0);
 
-        // The email sent empty is {OJS}: OMP `main` lacks pkp-lib#11972
-        // (footnote s12), so the press sends no such edit.
+        // The email sent empty: the type `PERSON` with an empty email: the
+        // answer refuses it with "This field is required." for the email;
+        // after a reload the row still reads "Lee Okafor" and its "Edit"
+        // still shows "robin@example.test" and "Canada" (Rule 4a "An email
+        // sent empty"; pkp-lib#11972).
+        answer = await apiInSession(page, 'PUT', contributor, {
+            contributorType: 'PERSON',
+            email: '',
+        });
+        expect(answer.status()).toBe(400);
+        expect(await answer.json()).toEqual({email: ['This field is required.']});
+        await readEdit('Lee Okafor', {email: 'robin@example.test'});
 
         // The type sent empty, with "kim@example.test" as the email: the
         // answer refuses it with "This field is required." for the type;
@@ -2345,8 +2385,8 @@ test.describe('Contributors & affiliations (U41)', () => {
         // has French under "UI" and "Forms", English alone under
         // "Metadata"): as the Press Manager, the second monograph's
         // workflow, Publication, "Contributors"; a Person "Claire", an
-        // "Organization or group" "Forms Org" and an "Anonymous" (on a
-        // press with "anon@example.test" and "Canada") each save, the
+        // "Organization or group" "Forms Org" and an "Anonymous" (Email
+        // and Country left empty) each save, the
         // panel closing and the row showing with its "Author" badge;
         // after a reload the list reads the submitting author, then the
         // three, each with its "Author" badge (Settings "A 'Forms'
@@ -2379,7 +2419,8 @@ test.describe('Contributors & affiliations (U41)', () => {
 
         dialog = await screen.openAdd();
         await screen.typeRadio(dialog, 'Anonymous').check();
-        await screen.fillPersonFields(dialog, {email: 'anon@example.test', country: 'Canada'});
+        await expect(dialog.locator('input[name="email"]')).toHaveValue('');
+        await expect(screen.field(dialog, /^Country/).locator('select')).toHaveValue('');
         await screen.setRole(dialog, 'Author', true);
         await screen.savePanel(dialog);
         await expect(screen.row('Anonymous')).toBeVisible({timeout: 30_000});

@@ -31,7 +31,8 @@
  * the page's own reload, the affiliation row's menu read, the registry
  * pick. Revised 2026-11-20: the foot's screen-reader error list, a
  * message under a field, the ordering arrows, the registry's error
- * window and the picked text under "Selected".
+ * window and the picked text under "Selected". Revised 2026-12-11: a
+ * field's "* Required" mark (requiredMark), for pkp-lib#11972's markers.
  *
  * Note on request bounding: the panel writes ride POST with
  * X-Http-Method-Override (jQuery in the panel, useFetch elsewhere), so
@@ -336,6 +337,15 @@ exports.ContributorsScreen = class ContributorsScreen {
     /** The "This field is required." line under a field (Fields & validation). */
     requiredError(dialog, labelRe) {
         return this.field(dialog, labelRe).getByText('This field is required.', {exact: true});
+    }
+
+    /**
+     * A field's "* Required" mark inside its label (Fields & validation:
+     * a Person's Email carries one, an Organization's or an Anonymous
+     * contributor's none; pkp-lib#11972).
+     */
+    requiredMark(dialog, labelRe) {
+        return this.field(dialog, labelRe).locator('.pkpFormFieldLabel__required');
     }
 
     /** The form foot's "Please correct {n} errors." summary line. */

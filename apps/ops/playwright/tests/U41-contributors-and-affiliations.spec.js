@@ -179,7 +179,6 @@ test.describe('Contributors & affiliations (U41)', () => {
         // carries the tag (A8).
         const alanMail = mailOf(`${tag}alan`);
         const orgMail = mailOf(`${tag}org`);
-        const anonMail = mailOf(`${tag}anon`);
 
         const page = await (await asUser('manager.maya')).newPage();
         await stubRegistrySearch(page);
@@ -306,6 +305,28 @@ test.describe('Contributors & affiliations (U41)', () => {
         await screen.saveForm(panel);
         await expect(screen.row('Probe Org')).toBeVisible({timeout: 30_000});
 
+        // "An organization without Email": on "Organization or group" Email
+        // shows without "* Required" (Organization Name and Country beside
+        // it carry the mark: the positive control); saved with Email empty,
+        // "Canada" and "Author", the panel closes and the row shows
+        // "Mailless Org" with an "Author" badge (Fields "Email";
+        // pkp-lib#11972). The panel closing is `saveForm`'s own read.
+        panel = await screen.openAddPanel();
+        await screen.typeRadio(panel, 'Organization or group').check();
+        await expect(screen.input('organizationName', 'en')).toBeVisible();
+        await expect(screen.requiredMark(screen.formField(panel, 'organizationName', 'en'))).toHaveCount(1);
+        await expect(screen.requiredMark(screen.formField(panel, 'country'))).toHaveCount(1);
+        await expect(screen.input('email')).toBeVisible();
+        await expect(screen.formField(panel, 'email')).toHaveCount(1);
+        await expect(screen.requiredMark(screen.formField(panel, 'email'))).toHaveCount(0);
+        await screen.input('organizationName', 'en').fill('Mailless Org');
+        await expect(screen.input('email')).toHaveValue('');
+        await screen.input('country').selectOption({label: 'Canada'});
+        await screen.roleCheckbox(panel, 'Author').check();
+        await screen.saveForm(panel);
+        await expect(screen.row('Mailless Org')).toBeVisible({timeout: 30_000});
+        await expect(screen.roleBadge('Mailless Org', 'Author')).toBeVisible();
+
         // "Edit": the person's "Edit" prefilled; a Family Name saved: the
         // row reads "Alan Mwandenga" (Rule 4).
         panel = await screen.openEditPanel('Alan');
@@ -423,9 +444,11 @@ test.describe('Contributors & affiliations (U41)', () => {
         // fields, Homepage URL, Bio Statement and Affiliations, the
         // organization form the ROR ID box (the positive controls); under
         // "Anonymous" none of them, only Email, Country, Contributor Roles,
-        // CRediT roles and Publication Lists; saved, the row is titled
-        // "Anonymous" with an "Author" badge and "Preview"'s "Full" row ends
-        // "; Anonymous (Author)" (Fields; Rules 3, 7).
+        // CRediT roles and Publication Lists; only Contributor Roles shows
+        // "* Required" (the positive control), Email and Country without
+        // it, and both stay empty; saved, the row is titled "Anonymous"
+        // with an "Author" badge and "Preview"'s "Full" row ends ";
+        // Anonymous (Author)" (Fields "Contributor Type"; Rules 3, 7).
         panel = await screen.openAddPanel();
         await expect(screen.input('givenName', 'en')).toBeVisible();
         await expect(screen.input('familyName', 'en')).toBeVisible();
@@ -451,8 +474,13 @@ test.describe('Contributors & affiliations (U41)', () => {
             page.locator(`iframe#${screen.controlId('biography', 'en')}_ifr`)
         ).toHaveCount(0);
         await expect(screen.affiliationsField(panel)).toHaveCount(0);
-        await screen.input('email').fill(anonMail);
-        await screen.input('country').selectOption({label: 'Canada'});
+        await expect(screen.requiredMark(screen.rolesField(panel))).toHaveCount(1);
+        for (const name of ['email', 'country']) {
+            await expect(screen.formField(panel, name)).toHaveCount(1);
+            await expect(screen.requiredMark(screen.formField(panel, name))).toHaveCount(0);
+        }
+        await expect(screen.input('email')).toHaveValue('');
+        await expect(screen.input('country')).toHaveValue('');
         await screen.roleCheckbox(panel, 'Author').check();
         await screen.saveForm(panel);
         await expect(screen.row('Anonymous')).toBeVisible({timeout: 30_000});
@@ -485,7 +513,8 @@ test.describe('Contributors & affiliations (U41)', () => {
         );
         await screen.confirmDelete('Anonymous');
         await expect(screen.row('Alan Mwandenga')).toBeVisible();
-        await expect(screen.rows()).toHaveCount(2);
+        await expect(screen.row('Mailless Org')).toBeVisible();
+        await expect(screen.rows()).toHaveCount(3);
 
         // "Nothing else happens": the Activity Log & Notes → History has no
         // new entry after the adds, edits and deletes (Side effects); the
@@ -508,7 +537,7 @@ test.describe('Contributors & affiliations (U41)', () => {
         // typed addresses from these saves (Side effects), bounded by a
         // mail this test causes the same way (A8).
         const afterControl = await sendMailControl({asUser, api: opsApi, tag});
-        for (const to of [mailOf(author), alanMail, orgMail, anonMail]) {
+        for (const to of [mailOf(author), alanMail, orgMail]) {
             await pkpMail.expectNone({to, afterControl});
         }
     });
@@ -1860,8 +1889,18 @@ test.describe('Contributors & affiliations (U41)', () => {
         await expectEditShows('Lee Okafor', {email: 'robin@example.test', institutionShown: true, type: 'Person'});
         await expect(screen.row('Kim Okafor')).toHaveCount(0);
 
-        // "The email sent empty" is {OJS}: OPS `main` lacks
-        // pkp/pkp-lib#11972 (footnote s12).
+        // "The email sent empty": the type PERSON with an empty email: the
+        // answer refuses it with "This field is required." for the email;
+        // after a reload the row still reads "Lee Okafor" and its "Edit"
+        // still shows "robin@example.test" and "Canada" (Rule 4a "An email
+        // sent empty"; pkp-lib#11972).
+        answer = await screen.editContributorThroughApi(address, {
+            contributorType: 'PERSON',
+            email: '',
+        });
+        expect(answer.status()).toBe(400);
+        expect(await answer.json()).toEqual({email: [REQUIRED]});
+        await expectEditShows('Lee Okafor', {email: 'robin@example.test', institutionShown: false});
 
         // "The type sent empty": the contributor type empty and
         // "kim@example.test" as the email: the answer refuses the edit with
@@ -1948,8 +1987,8 @@ test.describe('Contributors & affiliations (U41)', () => {
         // Journal Manager, on the second preprint's "Contributors", a
         // Person ("Claire", "claire@example.test", "Canada", "Author"), an
         // "Organization or group" ("Forms Org", "org@example.test",
-        // "Canada", "Author") and an "Anonymous" contributor (on a preprint
-        // server "anon@example.test" and "Canada", "Author") are each saved,
+        // "Canada", "Author") and an "Anonymous" contributor (Email and
+        // Country left empty, "Author"; pkp-lib#11972) are each saved,
         // the panel closing and the row showing its "Author" badge; after a
         // reload the list reads the submitting author first, then the three,
         // each with its "Author" badge (Settings "A 'Forms' language not
@@ -1965,7 +2004,7 @@ test.describe('Contributors & affiliations (U41)', () => {
         await contributors.addOrganizationContributor({name: 'Forms Org', email: 'org@example.test'});
         await expect(contributors.row('Forms Org')).toBeVisible({timeout: 30_000});
         await expect(contributors.roleBadge('Forms Org', 'Author')).toBeVisible();
-        await contributors.addAnonymousContributor({email: 'anon@example.test', country: 'Canada'});
+        await contributors.addAnonymousContributor();
         await expect(contributors.row('Anonymous')).toBeVisible({timeout: 30_000});
         await expect(contributors.roleBadge('Anonymous', 'Author')).toBeVisible();
         await contributors.reload();

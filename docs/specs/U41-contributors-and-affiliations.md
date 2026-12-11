@@ -76,13 +76,13 @@ encountered. Please correct these errors and try again." <sup>c</sup> <sup>n</su
 
 | Field (UI label) | Required? | Rules |
 |------------------|-----------|-------|
-| **Contributor Type** | Yes | Radio choice: **"Person"** (preselected), **"Organization or group"** or **"Anonymous"**. An Anonymous contributor has no name of its own and is shown everywhere as "Anonymous" (Rule 3). For it, only Email, Country, Contributor Roles, CRediT roles and Publication Lists remain; there are no name fields, ROR ID, Homepage URL, Bio Statement or Affiliations. Of those, only Contributor Roles is required, and on an install with pkp-lib#11972 (Fields "Email") only it is marked "* Required". Without it, Email and Country keep their "* Required" markers for an Anonymous contributor, yet a save with both empty goes through. Switching types leaves what you typed on screen. On save, the other type's entries are discarded, as the guidance warns. The exception is a typed ROR ID, which silently stays in the saved record ⚠ [A4](#a4). After a refused save, choosing another type keeps "This field is required." under each flagged field the new type still shows, even one it does not require ("Anonymous": Email and Country; "Organization or group": Email), and Save stays disabled until each such field is typed into ⚠ [A34](#a34). <sup>c</sup> |
+| **Contributor Type** | Yes | Radio choice: **"Person"** (preselected), **"Organization or group"** or **"Anonymous"**. An Anonymous contributor has no name of its own and is shown everywhere as "Anonymous" (Rule 3). For it, only Email, Country, Contributor Roles, CRediT roles and Publication Lists remain; there are no name fields, ROR ID, Homepage URL, Bio Statement or Affiliations. Of those, only Contributor Roles is required, and only it is marked "* Required". Switching types leaves what you typed on screen. On save, the other type's entries are discarded, as the guidance warns. The exception is a typed ROR ID, which silently stays in the saved record ⚠ [A4](#a4). After a refused save, choosing another type keeps "This field is required." under each flagged field the new type still shows, even one it does not require ("Anonymous": Email and Country; "Organization or group": Email), and Save stays disabled until each such field is typed into ⚠ [A34](#a34). <sup>c</sup> |
 | **Given Name** | Yes (Person) | Text, multilingual. Person only. |
 | **Family Name** | No | Text, multilingual. Person only. |
 | **Preferred Public Name** | No | Text, multilingual. Person only. Guidance: "Please provide the full name as the author should be identified on the published work. Example: Dr. Alan P. Mwandenga" |
 | **Organization Name** | Yes (Organization) | Text, multilingual. Organization only. |
-| **Email** | Yes (Person; also Organization without pkp-lib#11972) | Text; must be an email address when filled. Required, and marked "* Required", for a Person only: an Organization or an Anonymous contributor saves with it empty. That holds on an install with pkp-lib#11972 (merged 2026-11-23), which OJS `main` has and OMP and OPS `main` lacked on 2026-11-24; an "Organization or group" Email without "* Required" tells one. Without it, an Organization's save with Email empty is refused as a missing required field too, and an Anonymous contributor's Email is marked "* Required" but not enforced. The label reads "Email" on some installs and "Email address" on others ⚠ [A19](#a19). <sup>c</sup> |
-| **Country** | Yes (Person, Organization) | Drop-down of countries. The submitting author's auto-created contributor can arrive with no country. Every later edit of that contributor is then refused until one is chosen ⚠ [A16](#a16). Not required for an Anonymous contributor, and on an install with pkp-lib#11972 (Fields "Email") not marked for one either; without it, marked "* Required" but not enforced. <sup>c</sup> |
+| **Email** | Yes (Person) | Text; must be an email address when filled. Required, and marked "* Required", for a Person only: an Organization or an Anonymous contributor saves with it empty. The label reads "Email" on some installs and "Email address" on others ⚠ [A19](#a19). <sup>c</sup> |
+| **Country** | Yes (Person, Organization) | Drop-down of countries. The submitting author's auto-created contributor can arrive with no country. Every later edit of that contributor is then refused until one is chosen ⚠ [A16](#a16). Not required for an Anonymous contributor, and not marked for one either. <sup>c</sup> |
 | **ROR ID** | No | Organization only. A plain text box ("Enter organization's ROR ID."), separate from the Affiliations field below. Anything typed is accepted without a shape check ⚠ [A4](#a4). |
 | **Homepage URL** | No | Must be a web address. |
 | **ORCID iD** | No | Person only. Present only while the journal has ORCID enabled. The field's states, its "Request verification" flow and iD removal are owned by *[ORCID integration](U04-orcid-integration.md)*. |
@@ -150,10 +150,8 @@ screen, Rule 12): <sup>e</sup>
      name, email, country and every affiliation. Affiliations sent as an
      empty list are all removed; resent as read, each is kept.
    - **An email sent empty.** An organization's edit naming the type
-     with the email empty removes the email, with or without
-     pkp-lib#11972 (Fields "Email"). A person's is refused with "This
-     field is required." for the email, and nothing changes, on an
-     install with it; without it, the person's email is removed.
+     with the email empty removes the email. A person's is refused with
+     "This field is required." for the email, and nothing changes.
    - **The contributor type left out.** An edit not naming the type
      keeps the contributor's type, whether "Person", "Organization or
      group" or "Anonymous", and is otherwise an edit like any other
@@ -525,7 +523,7 @@ catcher's address.
      "Person": Given Name is empty, the other type's entry discarded on
      save as the guidance warns; choose "Organization or group" again
      and press Save (Fields; Rule 4).
-   - **An organization without Email** {OJS}: press "Add Contributor"
+   - **An organization without Email**: press "Add Contributor"
      and choose "Organization or group": Email shows without
      "* Required"; type "Mailless Org" as Organization Name, leave Email
      empty, pick "Canada", tick "Author" and press Save: the panel closes
@@ -557,12 +555,10 @@ catcher's address.
    - **An Anonymous contributor**: press "Add Contributor" and choose
      "Anonymous": there are no name fields, ROR ID, Homepage URL, Bio
      Statement or Affiliations, only Email, Country, Contributor Roles,
-     CRediT roles and Publication Lists. On a journal {OJS}, only
-     Contributor Roles shows "* Required", Email and Country without it;
-     leave both empty there. On a press or a preprint server, type
-     "anon@example.test" as Email and pick "Canada". Tick "Author" and
-     press Save: the row is titled "Anonymous" with an "Author" badge,
-     and "Preview"'s "Full" row ends "; Anonymous (Author)" (Fields
+     CRediT roles and Publication Lists; only Contributor Roles shows
+     "* Required", Email and Country without it. Leave both empty, tick
+     "Author" and press Save: the row is titled "Anonymous" with an
+     "Author" badge, and "Preview"'s "Full" row ends "; Anonymous (Author)" (Fields
      "Contributor Type"; Rules 3, 7).
    - **Delete**: press "Delete" on "Probe Org": the dialog "Delete
      Contributor" asks "Are you sure you want to remove Probe Org as a
@@ -961,7 +957,7 @@ Common to every application:
       "Edit" still has "Person" chosen under "Contributor Type" and
       shows "robin@example.test", "Canada" and "Probe Institute" (Rule 4a
       "The contributor type left out").
-    - **The email sent empty** {OJS}: the program sends an edit that
+    - **The email sent empty**: the program sends an edit that
       names the type `PERSON` and carries an empty email: its answer
       refuses it with "This field is required." for the email; after a
       reload the row still reads "Lee Okafor" and its "Edit" still shows
@@ -990,7 +986,8 @@ Common to every application:
       and open the item's landing page: the contributor is credited with
       the role name "Author"; the item's listing (an issue's table of
       contents, a press's catalog, a preprint server's archive) reads the
-      contributor's name followed by "(Author)" (Rule 15a; ⚠ [A21](#a21)).
+      contributor's name followed by "(Author)"; in English the two pages
+      read the same (Rule 15a; ⚠ [A21](#a21)).
     - **"Add Contributor" with French under "Forms" alone**: as the
       Journal Manager, open the second submission's workflow, then the
       Publication area, then "Contributors", and press "Add
@@ -1002,10 +999,8 @@ Common to every application:
       Name and "org@example.test" as Email, pick "Canada", tick "Author"
       and press Save: the panel closes and the row shows "Forms Org"
       with an "Author" badge; press "Add Contributor" once more and
-      choose "Anonymous": on a journal {OJS} leave Email and Country
-      empty, on a press or a preprint server type "anon@example.test" as
-      Email and pick "Canada"; tick "Author" and press Save: the panel
-      closes and the row is titled "Anonymous" with an "Author" badge;
+      choose "Anonymous", leave Email and Country empty, tick "Author"
+      and press Save: the panel closes and the row is titled "Anonymous" with an "Author" badge;
       reload the page: the list reads the submitting author first, then
       "Claire", "Forms Org" and "Anonymous", each of the three with its
       "Author" badge (Settings "A 'Forms' language not ticked under
@@ -1027,9 +1022,8 @@ Common to every application:
     - **The French pages after**: browsing in French, reload the landing
       page: the contributor is credited with "Auteur-e", and the listing
       reads the contributor's name followed by "(Auteur-e)" (Rule 15a).
-    - **Control**: the same landing page and listing in English read
-      "Author" and the name followed by "(Author)", before the save and
-      after it (Rule 15a). <sup>s13</sup>
+    - **Control**: in English, reload the two pages: they still read
+      "Author" and "{name} (Author)" (Rule 15a). <sup>s13</sup>
 
 ## Coverage
 
@@ -1081,11 +1075,6 @@ Left out of the scenarios above, by reason:
   - a contributor whose hand-entered institution is named in a language
     then unticked under "Metadata" saved with nothing changed, the save
     going through ([A28](#a28)): the guard the issue report proposes [report 2026-10-13]
-  - on a press and a preprint server, the organization added with Email
-    empty, the Anonymous contributor's Email and Country without "*
-    Required" and the person's email sent empty by a program (Fields
-    "Email", "Contributor Type"; Rule 4a): waits for OMP and OPS
-    `main` to take pkp-lib#11972 [upstream 2026-11-24]
 - **Nothing new to test**:
   - a fresh hand-entered institution's status on a journal with English
     alone under "Metadata", "All translations available" (Fields
@@ -2039,6 +2028,23 @@ Organization → Person; a saved organization's "Edit" switched to
 Person showed Given Name empty; "u41s-not-a-ror-id" typed as an
 organization and saved as a Person was stored and back under "ROR ID"
 on switching to Organization (A4).
+Re-probed 2026-12-11 (Fields preamble; rows Contributor Type, Email,
+Country, ORCID iD; scenarios 1 and 13): OJS `8e9a4c06ac`, OMP
+`6a5931fa9`, OPS `6971e67294`, all on lib/pkp `6d030f98dd` and
+ui-library `964319d1`; OMP and OPS took the change with
+`93d42deac`/`54d7e23f42` (lib/pkp, 2026-11-26) and
+`2b48ef97b`/`6358403396` (ui-library, 2026-11-28). Two runs per app,
+scratch contexts, a throwaway Journal Manager, an assigned Section
+Editor (Moderator on OPS) and, on OPS, the submitting author. OMP and
+OPS now read as OJS on every key: "Email address * Required" with
+`required` for a Person alone; "Organization or group" and "Anonymous"
+showing "Email address" and, for "Anonymous", "Country" with neither;
+"Mailless Org" saved (`POST` 200, sent `email: ""`, stored email null),
+also as the Section Editor and the OPS author; the Anonymous
+contributor saved with neither (stored `ANONYMOUS|(null)||0`), also in
+scenario 13's journal with French under "Forms" alone. The rest of the
+2026-11-24 reads held on all three. Kept script
+`shared/playwright/checks/U41/S11972/s11972.js` (all six parts).
 A type switch after a refused save, live-probed 2026-12-08 (row
 Contributor Type, its last sentence; OJS, OMP and OPS `main`, the
 wizard's step and the workflow): the messages kept and Save held
@@ -2598,6 +2604,30 @@ with the email and country removed. The fix sits in the shared
 `PKPSubmissionController::editContributor()`, so OMP and OPS take it
 as it is; CI ran the three apps at the head. Kept script
 `shared/playwright/checks/sync/pkp-lib-13879/edit-without-type.js`.
+Re-probed 2026-12-11 (Rule 4a and every entry under it; scenario 12):
+OJS `8e9a4c06ac`, OMP `6a5931fa9`, OPS `6971e67294`, all on lib/pkp
+`6d030f98dd` (OMP and OPS took pkp/pkp-lib#11972 with
+`93d42deac`/`54d7e23f42`, 2026-11-26), two runs per app, scratch
+contexts, the requests sent from the signed-in page with its CSRF
+token by a Journal Manager, an assigned Section Editor (Moderator on
+OPS) and, on OPS, the submitting author; every outcome read in the
+answer, a GET and the contributor's "Edit" after a reload. OMP and OPS
+now read as OJS on every key: `{contributorType: "PERSON", email: ""}`
+and `email: null` answered 400 `{"email":["This field is required."]}`
+and changed nothing; `{contributorType: "ORGANIZATION", email: ""}`
+removed the email; every edit without the type kept the contributor's
+type and the rest (a person, an organization, an anonymous contributor),
+with no server-log line; a given name alone kept the family name,
+email, country and affiliation;
+`{contributorType: "PERSON", affiliations: []}` removed both
+institutions and kept the rest;
+`contributorType: null` answered 400 on the type. Scenario 12's steps
+held on all three apps on a scratch journal. The form's "Save" sent
+`contributorType`, every name, email, country, `rorId`, `url`,
+biography, `affiliations`, `contributorRoles`, `creditRoles` and
+`includeInBrowse`. Kept script
+`shared/playwright/checks/U41/S11972/s11972.js` (parts `api`, `rule4a`,
+`levels`).
 
 <a id="fn-p"></a>
 **p — registry names in a language with no two-letter code (Rule 16).**
@@ -2652,13 +2682,7 @@ after "Close" and Escape is the page's own. The screen-reader list is
 the foot's "Go to …" buttons in the accessibility tree, none drawn on
 screen (fn c, 2026-11-20; the email field's own label is A19's). The
 two-row save leaves both rows on "Conceptualization" and reads the
-reopened "Edit" (fn c, 2026-11-20). All three apps, except the
-organization without Email and the Anonymous contributor's empty Email
-and Country, which run on OJS alone: OJS `main` carries
-pkp/pkp-lib#11972 and OMP and OPS `main` do not yet (fn c,
-2026-11-24), so on a press and a preprint server the organization
-bullet is skipped and the Anonymous contributor is saved with
-"anon@example.test" and "Canada".
+reopened "Edit" (fn c, 2026-11-20). All three apps.
 
 <a id="fn-s2"></a>
 **s2 — scenario 2 seeding.** A scratch submission of its own (the
@@ -2840,11 +2864,9 @@ a body without the `contributorType` key, `{givenName: {en: "Lee"}}`
 kept script
 `shared/playwright/checks/sync/pkp-lib-13879/edit-without-type.js`).
 Every read is the
-"Contributors" page and the contributor's "Edit" after a reload. All
-three apps, except the email sent empty,
-`{contributorType: "PERSON", email: ""}`, which runs on OJS alone: OMP
-and OPS `main` do not carry pkp/pkp-lib#11972 yet and remove the email
-there (fn o, 2026-11-24).
+"Contributors" page and the contributor's "Edit" after a reload. The
+email sent empty is `{contributorType: "PERSON", email: ""}`. All
+three apps.
 
 <a id="fn-s13"></a>
 **s13 — scenario 13 seeding.** A scratch context from `POST
@@ -2861,8 +2883,7 @@ a "Forms" language outside "Metadata", the state A20 (retired) broke
 (fn c). The three contributors of the "Add Contributor" bullet are
 added through the panel, in the Journal Manager's English session,
 before the "Edit Role" window is opened; the Anonymous contributor's
-Email and Country are left empty on OJS alone, as in s1 (OMP and OPS
-`main` lacked pkp/pkp-lib#11972 on 2026-11-24, fn c). The French
+Email and Country are left empty. The French
 pages are the landing page and the listing at `/fr_CA/` (an issue's
 table of contents, the catalog, the archive), read signed out; the
 English pages at `/en/`. The "Edit Role" window is fn e's; the reload
@@ -3428,13 +3449,25 @@ not sent, then one `updateOrCreate` per role in the order sent), then
 the contributor's own row, with no transaction, so the database's
 refusal of a value outside the `credit_degree` column's
 `CreditRoleDegree::getDegrees()` (LEAD, EQUAL, SUPPORTING) stops it
-midway. OMP and OPS by the code (the shared
+midway. OMP and OPS by the code too (the shared
 `PKPSubmissionController::editContributor()` and `author\DAO`, no app
-override); not driven there. A fix validates the degree against those
+override), and driven there on 2026-12-11 (below). A fix validates the degree against those
 three or none (a refusal naming the field) and saves the contributor in
 one transaction. `stable-3_5_0` has no CRediT roles: no
 `credit_contributor_roles` table and no `creditRoles` in its author
 schema.
+Driven 2026-12-11 on OJS `8e9a4c06ac`, OMP `6a5931fa9` and OPS
+`6971e67294` (`main`, lib/pkp `6d030f98dd`), two runs each, a scratch
+journal, the Journal Manager's signed-in session with its CSRF token:
+from Conceptualization, Data curation and Software at `SUPPORTING`, an
+edit sending Conceptualization `LEAD`, Data curation `"lead"` and
+Formal analysis `LEAD` with a new given name answered 500 (one server
+error per run on each app); Conceptualization then read `LEAD`, Data
+curation kept `SUPPORTING`, Formal analysis was not saved, Software
+was removed and the given name was unchanged. The control,
+Conceptualization `EQUAL` and Data curation with no degree (`null`),
+answered 200 and saved both. Kept script
+`shared/playwright/checks/U41/S11972/s11972.js` (part `rule4a`).
 
 <a id="fn-f-a32"></a>
 **f-a32 — A32 evidence.** Live-probed 2026-10-19 (fn o), two runs per
@@ -3465,8 +3498,13 @@ answered 500, two server errors per run on each app and no page or
 console error. Read in the answer, a GET and the stored rows: the new
 email not saved; the given, family and preferred public names, email,
 country, biography, URL, contributor role and `contributor_type`
-(`PERSON`) kept; no affiliation left. The "Edit" form was not read
-after these edits. Server log: one error line per request, a database
+(`PERSON`) kept; no affiliation left. Re-driven 2026-12-11 on OJS
+`8e9a4c06ac`, OMP `6a5931fa9` and OPS `6971e67294` (lib/pkp
+`6d030f98dd`, two runs each, scratch journal, Journal Manager's
+session; kept script `shared/playwright/checks/U41/S11972/s11972.js`,
+part `rule4a`): the same two 500s per run, and the contributor's
+"Edit" after a reload showed no institution and the rest unchanged.
+Server log: one error line per request, a database
 check violation on the `authors` row's contributor type. Observed on
 PostgreSQL; MySQL not driven. Mechanism (lib/pkp `df42984b46`):
 `schemas/author.json` types `contributorType` only as a nullable
