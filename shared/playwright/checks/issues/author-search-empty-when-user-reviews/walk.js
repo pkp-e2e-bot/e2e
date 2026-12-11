@@ -8,15 +8,16 @@
 //                   opens Submissions, searches a title word, then the author's family name of the
 //                   submission they work on; then the same submission's other assistant (OJS svogt,
 //                   OMP mfritz, no review request) searches the same name.
-//   nb              the neighbour: the assistant with a review request searches the author of the
-//                   submission they review (double-anonymous, not theirs to work on): no result.
+//   nb              the assistant with a review request searches the author of the
+//                   submission they review (double-anonymous): no result. Shows only that a fix adds no
+//                   submission to their lists; the dashboard never lists one they only review.
 // Each mode records what it sees and never throws on the state a fix brings.
 //
 // Read only, but reset before each run as the Steps start from a freshly loaded dataset:
-//   npm run fleet-prep -- --feature issues-lt11a --dataset 1 --reset
+//   npm run fleet-prep -- --feature issues-lt11a --dataset <n> --reset
 //   bin/app-lock.sh shared ojs,omp -- env PROBE_FEATURE=issues-lt11a PROBE_AGENT=lt11a node bin/probe.js all \
 //       shared/playwright/checks/issues/author-search-empty-when-user-reviews/walk.js
-//   3.5: PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-lt11a-3_5 --dataset 1 --reset
+//   3.5: PKP_E2E_LINE=stable-3_5_0 npm run fleet-prep -- --feature issues-lt11a-3_5 --dataset <n> --reset
 //        PKP_E2E_LINE=stable-3_5_0 PROBE_RUN=r35 PROBE_FEATURE=issues-lt11a-3_5 PROBE_AGENT=lt11a node bin/probe.js all …/walk.js
 // Facts: .reports/<feature>/lt11a/search-<mode>[-<run>]-<app>.json.
 const {forEachApp, launch, signIn, signOut, record} = require('../../../probe');

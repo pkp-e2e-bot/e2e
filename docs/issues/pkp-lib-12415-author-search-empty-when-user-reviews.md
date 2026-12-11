@@ -1,4 +1,4 @@
-# Editors and assistants with any review request find none of their submissions by author name
+# Section editors and assistants who ever had a review request find no submission by author name
 
 - **Severity** medium
 - **Effort** small
@@ -7,9 +7,9 @@
   - main: OJS, OMP
   - 3.5: OJS, OMP
   - 3.4: OJS, OMP (code)
-  - 3.3: none (code; the guard applied to the reviewed submission only)
-- **Introduced** `pkp/pkp-lib#8912` for `pkp/pkp-lib#8710` · [1d49d30e97](https://github.com/pkp/pkp-lib/commit/1d49d30e97194d4f1d4041aaf4a6e96458c582d0) · 2023-04-12 · Jonas Raoni Soares da Silva (jonasraoni)
-- **Upstream** pkp/pkp-lib#12415 (open), this report's origin; fix in PR pkp/pkp-lib#12416 (open, against `stable-3_4_0`), not yet in main; pkp/pkp-lib#9989 (closed as a duplicate), the same fault reported on 3.4; pkp/pkp-lib#2824 (open), covering the wider wish that reviewers under single-anonymous or open review may search by author name
+  - 3.3: none (code; its search never withheld author names)
+- **Introduced** `pkp/pkp-lib#7560` (no PR; committed to `main`) · [0be8e2eacc](https://github.com/pkp/pkp-lib/commit/0be8e2eacc6b4944fd724340d9fbde5bb4be483f) · 2021-12-29 · Alec Smecher (asmecher); narrowed to today's form by `pkp/pkp-lib#8912` for `pkp/pkp-lib#8710` · [1d49d30e97](https://github.com/pkp/pkp-lib/commit/1d49d30e97194d4f1d4041aaf4a6e96458c582d0) · 2023-04-12 · Jonas Raoni Soares da Silva (jonasraoni)
+- **Upstream** pkp/pkp-lib#12415 (open), this report's origin; fix in PR pkp/pkp-lib#12416 (open, against `stable-3_4_0`), not yet in main; pkp/pkp-lib#9989 (closed as a duplicate), the same fault reported on 3.4; pkp/pkp-lib#2824 (open), the wider wish that reviewers under single-anonymous or open review may search by author name, which the PR's change also grants
 - **Tracked in** [`docs/tracking/pkp-lib-triage.md`](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), the row for pkp/pkp-lib#12415
 - **Checked** 2026-12-11, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
@@ -19,33 +19,30 @@
 A section editor or an assistant (copyeditor, layout editor,
 proofreader) who has ever had a review request finds nothing when they
 search their submissions by an author's name. The search answers
-"Search Results (0)" and "No Items", although the submission is in
-their "Assigned to me" list with that name on its row, and a colleague
-on the same submission finds it by the same name.
+"Search Results (0)" and "No Items" with no error, although the
+submission is in their "Assigned to me" list with that name on its
+row, and a colleague on the same submission finds it by that name.
 
-No error shows: the answer reads as if no submission of theirs had
-that author. A word of the title or the submission's ID still finds it.
+Every review request the user ever had counts: in any journal or press
+of the site, and declined, cancelled and completed ones too. So author
+search stays broken for that user from their first review request on.
 
-Any review request counts: in any journal or press of the site,
-declined, cancelled and completed ones included, so once a user has
-been asked to review, author search stays broken for them from then
-on. Managers and administrators searching the whole journal are not
-affected.
+Managers and administrators are hit only when they search inside
+"Assigned to me" with the box above the list after having had a review
+request; their side-menu search of the whole journal is not affected.
 
 ## Impact
 
 - **Lost**: time. A search that should find a submission says there is
-  none, with no hint why.
-- **Who**: section editors and assistants who have ever had a review
-  request; in the default test data three of the journal's assistants
-  and three of the press's are such users.
-- **Way round**: search by a title word or the ID, or read through
-  "Assigned to me".
+  none.
+- **Who**: section editors and assistants who are also asked to review
+  for their journal or press, and reviewers later given an editorial
+  role (the case reported from a live journal in pkp/pkp-lib#9989).
+- **Way round**: search by a title word or the submission's ID, or read
+  through "Assigned to me".
 
-Medium: an everyday lookup gives an empty answer silently to every
-editor or assistant who has ever reviewed, but a title or ID search
-finds the same submission. It would be high if no other search found
-it.
+Medium: it misleads with no way to tell why, but there is a way round
+on screen. It would be high if no other search found the submission.
 
 ## Steps to reproduce
 
@@ -92,64 +89,90 @@ answers, with the heading "Assigned to me (0)" at step 4.
 
 `PKP\submission\Collector::getQueryBuilder()`
 (`lib/pkp/classes/submission/Collector.php`, the "Search phrase"
-block) decides whether to withhold author-name matches from the user
-once for the whole query, not per submission. When `assignedTo` is
-set, it left-joins a one-row subquery, `any_assignment`, that asks only
-whether the user has any row at all in `review_assignments`: no
-submission, context, review method, or declined, cancelled or
-completed filter.
+block) decides once for the whole query, not per submission, whether
+to withhold author-name matches. When `assignedTo` is set, it
+left-joins a one-row subquery, `any_assignment`, that asks only
+whether the user has any row at all in `review_assignments`. It
+filters by no submission, context or review method, and keeps
+declined, cancelled and completed requests.
 
-The author branch then drops given-name and family-name matches on
-every submission whenever that row exists:
+The subquery that matches author names then drops given-name and
+family-name matches on every submission whenever that row exists:
 `->whereNull('any_assignment.value')->orWhereNotIn('aus.setting_name', [GIVENNAME, FAMILYNAME])`.
-The guard's own comment states its purpose, "Don't permit reviewers to
+The comment above it states the purpose, "Don't permit reviewers to
 search on author names": a reviewer must not learn who wrote a
-submission under anonymous review. That is a fact about one submission
-the user reviews, not about the user. 3.3's `PKPSubmissionQueryBuilder`
-joined `review_assignments` per submission (declined and cancelled
-ones left out) and withheld matches only on those. The code that
-withholds author data from the API today decides per submission and
-per review method too (`AnonymizeData::submissionsToAnonymizeByAuthor()`,
+submission under anonymous review. That is a fact about a submission
+the user reviews, not about the user. The code that withholds author
+data from the API today decides per submission and per review method
+(`AnonymizeData::submissionsToAnonymizeByAuthor()`,
 `EditorialTask::anonymizeAuthors()`).
 
-`1d49d30e97` (`pkp/pkp-lib#8710`, which reworked the search for speed
-and OR matching) brought the global `any_assignment` flag in, replacing
-a per-submission join that matched nothing at all.
+3.3 never withheld author names here. In its
+`PKPSubmissionQueryBuilder::getQuery()` the `whereNull('ra.reviewer_id')`
+follows the chain title OR given name OR family name OR ORCID inside
+one closure, so it binds to the ORCID clause only. Author names
+matched for everyone.
 
-`assignedTo([user])` is set by
-`PKPBackendSubmissionsController::assigned()`, the `_submissions/assigned`
-request behind "Assigned to me" for everyone and behind every view and
-the side-menu search of section editors and assistants
-(`Repository::getSearchView()`), and by `PKPSubmissionController::getMany()`
-for any user who is not a manager or administrator. The reach:
+The 3.4 rewrite brought the fault in two steps:
 
-- Assistants (layout editor, copyeditor) on the side-menu search of
-  `main` and the list's search box of 3.5: on screen, OJS and OMP.
-- Section editors, the same requests: in the code (the issue's own
-  report is a section editor).
+- `0be8e2eacc` (`pkp/pkp-lib#7560`, "Fix isAssigned handling") moved
+  the check into the author subquery as
+  `leftJoin('review_assignments AS ra', …)->whereIn('ra.reviewer_id', $this->assignedTo)->whereNull('ra.reviewer_id')`.
+  That condition can never hold, so no user with `assignedTo` set
+  matched any author name or ORCID. 3.4.0-0 to 3.4.0-2 shipped this.
+- `1d49d30e97` (`pkp/pkp-lib#8710`, a rework of the search for speed
+  and OR matching) replaced it with today's global `any_assignment`
+  flag. Users with no review request at all could search author names
+  again; those with one still cannot. 3.4.0-3 onward ship this.
+
+These requests set `assignedTo` to the current user:
+
+- `PKPBackendSubmissionsController::assigned()` (`_submissions/assigned`):
+  "Assigned to me" for every user; for section editors and assistants
+  also "Active submissions", the stage views and the side-menu search
+  (`Repository::getSearchView()`).
+- `PKPBackendSubmissionsController::reviews()` (`_submissions/reviews`):
+  for section editors and assistants, the review views ("Needs
+  reviews", "Awaiting reviews", "Reviews submitted", "Reviews overdue",
+  "Revisions requested", "Revisions submitted").
+- `PKPSubmissionController::getMany()` (`GET /submissions`): for every
+  user who is not a manager or administrator.
+
+The reach, each marked as seen:
+
+- Assistants (layout editor, copyeditor), side-menu search on `main`
+  and the list's box on 3.5, OJS and OMP: on screen.
+- Section editors, on the same requests: in the code.
 - Managers and administrators searching inside "Assigned to me" with
-  the list's box: in the code; their side-menu search does not set
+  the list's box: in the code. Their side-menu search does not set
   `assignedTo`.
-- Authors on "My Submissions as Author" and REST API clients calling
-  `GET /submissions?searchPhrase=` without a manager role: in the code.
-- Title, abstract, keyword, ORCID and ID matches are not withheld: on
-  screen for the title.
-- 3.5 and 3.4 carry a second copy of the guard on the search index
+- Authors on "My Submissions as Author", and REST API clients without
+  a manager role: in the code.
+- Title, abstract, keyword, ORCID and ID matches are not withheld: the
+  title on screen, the rest in the code.
+- 3.5 and 3.4 have a second copy of the check on the search index
   (`submission_search_objects` rows of type author), gated by the same
   flag: in the code. `main` no longer searches the index here.
-- OPS: no review assignments, so the flag never holds: in the code.
+- OPS has no review requests, so the flag never holds there: in the
+  code.
 
 ## Proposed fix
 
-Take pkp/pkp-lib#12416's change: drop the `any_assignment` join and
-withhold a given-name or family-name match only on a submission where
-the user has a double-anonymous review and no stage assignment. Its
-diff is written against `stable-3_4_0`; cut to the author-name branch
+Take pkp/pkp-lib#12416's change. It drops the `any_assignment` join
+and withholds a given-name or family-name match only on a submission
+where the user has a double-anonymous review and no stage assignment.
+The PR is written against `stable-3_4_0`. Cut to the author subquery
 and moved onto `main`'s code it is
 [`fix.diff`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-search-empty-when-user-reviews/fix.diff),
-one file:
+one file. The import and the user IDs replace the join:
 
 ```php
+use PKP\submission\reviewAssignment\ReviewAssignment;
+// …in getQueryBuilder(), "Search phrase", in place of the any_assignment join:
+$assignedToIds = !empty($this->assignedTo) && !$this->isUnassigned
+    ? (array) $this->assignedTo
+    : [];
+// …in the author subquery, in place of the any_assignment condition:
 // Don't permit double-blind reviewers to search on author names
 ->when(!empty($assignedToIds), fn (Builder $q) => $q->where(fn (Builder $q) => $q
     ->whereNotIn('aus.setting_name', [Identity::IDENTITY_SETTING_GIVENNAME, Identity::IDENTITY_SETTING_FAMILYNAME])
@@ -162,45 +185,55 @@ one file:
         ->where('ra_search2.review_method', '=', ReviewAssignment::SUBMISSION_REVIEW_METHOD_DOUBLEANONYMOUS))))
 ```
 
-Tried on `main`, OJS and OMP: with it the Steps show Expected (`shellier`
-finds submission 9 by "Paglieri", `gcox` book 4 by "Beaty"), and the
-same users' search for "Zedd", the author of the submission each
-reviews under double-anonymous review, still finds nothing, with the
-fix in and out.
+Tried on `main`, OJS and OMP. With the change in, `shellier` finds
+submission 9 by "Paglieri" and `gcox` finds book 4 by "Beaty". What it
+must leave alone stays the same with the change in and out: `svogt`
+and `mfritz`, who have no review request, find the same submission by
+the author's name, and the title searches give the same one result.
 
-It keeps the guard's intent and puts it where the rule lives, in the
-one query every caller shares, decided per submission as
-`EditorialTask::anonymizeAuthors()` does. Its two allowances are the
-ones proposed on the issue: a user assigned to the submission's
-workflow sees its authors anyway, and a reviewer under
-single-anonymous or open review sees them too.
+The change fixes the one query every caller shares, and it decides per
+submission. Its two allowances are the ones proposed on the issue: a
+user assigned to the submission's workflow sees its authors anyway,
+and so does a reviewer under single-anonymous or open review.
 
 **Alternatives**
 
-- 3.3's rule, withholding author matches on any submission the user
-  reviews whatever the method: also fixes the Steps, but keeps
-  withholding names that single-anonymous and open reviewers are shown.
-- Exempting editorial roles from the guard: the flag would still read
-  every review request the user ever had, so a reviewer-only search
-  (the REST API) stays wrong.
+- Withhold author matches on every submission the user reviews,
+  whatever the method: it also fixes the Steps, but keeps withholding
+  names that single-anonymous and open reviewers are shown.
+- Exempt editorial roles from the check: the flag would still count
+  every review request the user ever had, so a reviewer's own search
+  through the REST API stays wrong.
 
 **What goes with it**
 
-- The stage-assignment allowance is wider than
-  `AnonymizeData::submissionsToAnonymizeByAuthor()`, which hides
-  author data from a double-anonymous reviewer of a submission even
-  when they are also assigned to its workflow; it differs only for a
-  user who is both on one submission. The team decides which rule both
-  should follow.
-- Backport: 3.5 and 3.4 need the same change on the search-index guard
-  too, as the pull request does on 3.4.
-- The guard: a unit test of `Collector::searchPhrase()` with a user who
-  edits submission A and reviews submission B (double-anonymous), A
-  found by its author's name and B not; and an e2e scenario on the
-  dashboard's search (spec U23, Rules 6 and 7).
+- Declined and cancelled requests: the change still withholds names
+  for a double-anonymous request the user declined or that was
+  cancelled, as `AnonymizeData` and `EditorialTask::anonymizeAuthors()`
+  do. That is the cautious choice, because the review request email
+  ("The submission's title and abstract are below") has already shown
+  the submission to that user.
+- The stage-assignment allowance is wider than both
+  `AnonymizeData::submissionsToAnonymizeByAuthor()` and
+  `EditorialTask::anonymizeAuthors()`. They hide author data from a
+  double-anonymous reviewer of a submission even when that user is also
+  assigned to its workflow. The difference shows only for a user who
+  holds both on the same submission. The team decides which rule all
+  three follow.
+- Backport: on 3.5 and 3.4, the search-index check
+  (`orWhereExists` on `submission_search_objects` as `sso`) needs the
+  same two clauses, matched on `sso.submission_id` instead of
+  `p.submission_id`, in place of `whereNull('any_assignment.value')`
+  beside `sso.type != SUBMISSION_SEARCH_AUTHOR`. The PR does exactly
+  this on 3.4.
+- Tests: `lib/pkp/tests` has no test of the Collector's search query.
+  Add a database-backed test of `getQueryBuilder()` / `getMany()` with
+  a search phrase and `assignedTo`. The user edits submission A and
+  has a double-anonymous review on submission B. A must be found by
+  its author's name and B must not. Add an e2e scenario on the
+  dashboard's search too (spec U23, Rules 6 and 7).
 
-Small: one query in one shared class, following the per-submission
-check the code base already uses, with its unit test; no stored data
+Small: one query in one shared class, with a new test; no stored data
 changes.
 
 ## Evidence
@@ -208,45 +241,52 @@ changes.
 - Kept script:
   [`shared/playwright/checks/issues/author-search-empty-when-user-reviews/walk.js`](https://github.com/pkp/e2e/blob/main/shared/playwright/checks/issues/author-search-empty-when-user-reviews/walk.js)
   (helpers in `lib.js` beside it). It takes the Steps on OJS and OMP
-  on a fresh load of the default dataset: `npm run fleet-prep -- --feature issues-lt11a --dataset 1 --reset`,
-  then `PROBE_FEATURE=issues-lt11a PROBE_AGENT=lt11a node bin/probe.js all shared/playwright/checks/issues/author-search-empty-when-user-reviews/walk.js`;
-  with `PKP_E2E_LINE=stable-3_5_0` (feature `issues-lt11a-3_5`) on 3.5.
-  `LT11A_MODE=nb` runs the neighbour check alone.
-- Fix trial: `node bin/try-fix.js apply …/fix.diff ojs omp`, the walk,
-  then the neighbour with the fix in and, after `revert`, out.
+  on a fresh load of the default dataset:
+  `PROBE_FEATURE=issues-lt11a PROBE_AGENT=lt11a node bin/probe.js all shared/playwright/checks/issues/author-search-empty-when-user-reviews/walk.js`,
+  with `PKP_E2E_LINE=stable-3_5_0` in front on 3.5. The change was
+  tried with `node bin/try-fix.js apply …/fix.diff ojs omp`, the same
+  walk, and `revert`.
+- Also checked with the change in and out: `shellier` and `gcox`
+  searching "Zedd", the author of the submission each reviews, find
+  nothing either way (`LT11A_MODE=nb`). This shows only that the change
+  adds no submission to their lists. The dashboard never lists a
+  submission the user only reviews, so the search does not reach the
+  case the change still refuses.
 - Tips: `main` OJS b1ec034783, OMP 49428969e, pkp-lib 8b5643375d,
   ui-library 964319d1; `stable-3_5_0` OJS de74352074, OMP f9910f58e,
   pkp-lib ce61febf00, ui-library da8eeb50; `stable-3_4_0` OJS
   792fe5d38b, OMP a8de4e90f, pkp-lib c0bff44f51; `stable-3_3_0` OJS
   8c435cf489, pkp-lib 1b0700cb7f. Datasets: pkp/datasets 3369007d
-  (2026-12-10), PostgreSQL. The fault is in query logic, not in a
+  (2026-12-10), PostgreSQL. The fault is in query logic, not a
   database-specific construct; MySQL not checked.
 - Code reads: `main` and 3.5 `classes/submission/Collector.php`
   (`getQueryBuilder()`, the search block), `Repository::getDashboardViews()`
-  and `getSearchView()`, `PKPBackendSubmissionsController::assigned()`,
-  `PKPSubmissionController::getMany()`, `AnonymizeData`; 3.4
-  `classes/submission/Collector.php` on `origin/stable-3_4_0` (the
-  same flag, both guards; brought in by f8d67f86a2, the 3.4 copy of
-  1d49d30e97 through `pkp/pkp-lib#9258`); 3.3
+  and `getSearchView()`, `PKPBackendSubmissionsController::assigned()`
+  and `reviews()`, `PKPSubmissionController::getMany()`, `AnonymizeData`,
+  `EditorialTask::anonymizeAuthors()`. 3.4: `classes/submission/Collector.php`
+  on `origin/stable-3_4_0` (the same flag, both checks; f8d67f86a2,
+  the 3.4 copy of 1d49d30e97 through `pkp/pkp-lib#9258`, first in tag
+  `3_4_0-3`). 3.3:
   `classes/services/queryBuilders/PKPSubmissionQueryBuilder.inc.php`
-  on `origin/stable-3_3_0` (the per-submission join).
+  on `origin/stable-3_3_0`, the search-phrase block.
 - Introduced, trace: blame of the `whereNull('any_assignment.value')`
-  line gives 4155f5be39 (`pkp/pkp-lib#13080`, a reformat when keyword
-  search became AND), then 1d49d30e97; its PR from the GitHub API's
-  `commits/<sha>/pulls`. Before it, 0be8e2eacc (`pkp/pkp-lib#7560`,
-  2021-12-29) had moved 3.3's per-submission guard into the author
-  subquery in a form that matched no author name for any user with
-  `assignedTo` set; 3.4.0-0 and 3.4.0-1 shipped that form.
-- Not walked: OPS (no review assignments), section editors and
-  managers (the dataset has none with a review request; the same
-  request and query as the assistants walked), the REST API and the
+  line gives 4155f5be39 (`pkp/pkp-lib#13080`, a reformat), then
+  1d49d30e97 (PR 8912). Blame at its parent gives 6ae9f94a20
+  (`pkp/pkp-lib#8710`, 2023-04-11), which let ORCID matches through on
+  submissions the user reviews, and before it 0be8e2eacc. Before
+  0be8e2eacc, the 3.4 development code applied `whereNull('ra.reviewer_id')`
+  to the outer query, where `ra` exists only in a subquery, so it
+  failed whenever an assigned user searched; that code was never
+  released. 0be8e2eacc has no PR (GitHub lists none; it is on `main`'s
+  first-parent line). Tags `3_4_0-0` to `3_4_0-2` contain 0be8e2eacc
+  and not f8d67f86a2.
+- Not walked: OPS (no review requests), section editors and managers
+  (the dataset has none with a review request; the requests and query
+  are the same as for the assistants walked), the REST API and the
   author's list, 3.4 and 3.3 (by the team's choice).
-- Unverified: the fix's remaining refusal (a double-anonymous reviewer
-  of the very submission, with no stage assignment on it) is read in
-  the code only: the editorial dashboard lists only submissions the
-  user is assigned to in an editorial role, so no screen sends a search
-  that reaches it; the neighbour shows the fix lists nothing new.
-- Unverified: the dataset's review requests in question are all
-  double-anonymous and not responded; a declined, cancelled or
+- Unverified: the case the change still refuses (a double-anonymous
+  reviewer of that very submission with no stage assignment on it) is
+  read in the code only. The dataset's review requests in question are
+  all double-anonymous and not responded. A declined, cancelled or
   completed request, or one in another context, is read in the code
-  only (the subquery filters none of them).
+  only: the subquery filters none of them.
