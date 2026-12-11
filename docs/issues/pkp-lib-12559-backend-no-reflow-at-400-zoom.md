@@ -9,18 +9,17 @@
   - 3.4: OJS, OMP, OPS (code; another cause)
   - 3.3: OJS, OMP, OPS (code; another cause)
 - **Introduced** not traced; present since at least [d0ffc05a](https://github.com/pkp/ui-library/commit/d0ffc05ab4ae7f06e8d2ab82f30ffb8a5ea9a7a3) (2020-05-13)
-- **Upstream** pkp/pkp-lib#12559 (open), this report's origin; no pull request names it. pkp/pkp-lib#7497 (open) asks for the same collapsing menu on tablets and phones; fix in PR pkp/pkp-lib#13399 (open, against `stable-3_5_0`, not yet in main), covering windows under 640 pixels, its closed menu still reached by Tab
+- **Upstream** pkp/pkp-lib#12559 (open), this report's origin; no pull request names it. pkp/pkp-lib#7497 (open) asks for a collapsing menu on tablets and phones. PR pkp/pkp-lib#13399 (open, against `stable-3_5_0`, not in main) fixes this layout at 400%, with one gap: Tab still reaches the hidden menu
 - **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#12559`
 - **Checked** 2026-12-11, each branch's tip (the commits in Evidence)
+- **Model** claude-opus-5-5
 
 ## Summary
 
-Someone who zooms the browser to 400% sees only the side menu on every
-back-office page. This applies to an editor, a manager, an author or
-anyone else with a role in the journal, press or server. At 400% a
-1280-pixel window lays the page out 320 pixels wide. The menu keeps its
-full 336 pixels beside the content, so the content starts past the
-window's right edge.
+At 400% zoom a 1280-pixel window lays the page out about 320 pixels
+wide. The back office's side menu keeps its full 336 pixels there, so
+every back-office page shows the menu and nothing else; the content
+starts past the window's right edge.
 
 On the dashboard, the heading, the search box and the list of
 submissions can be reached only by scrolling sideways. On a settings
@@ -28,41 +27,50 @@ page such as Settings › Journal, the content column is 0 pixels wide:
 labels and help texts stand one word to a line, off-screen, and the
 form's boxes cannot be used.
 
-The way round is a lower zoom, and a reader who needs 400% cannot use
-one. A phone held upright meets the same layout.
+The only way round is a lower zoom. The settings column is 272 pixels
+wide at 200%, but only 59 at 300%.
+
+An open pull request already fixes the layout at 400%, with one gap:
+Tab still moves into the menu while it is hidden. What remains is to
+port it with that gap closed, move focus into and out of the menu, and
+make ui-library's "skip to navigation" link open it. That spans two
+repositories, so the effort is medium.
 
 ## Impact
 
-- **Lost**: no data, but no work can be done in the back office at 400%
-  zoom. Lists can be read only by scrolling in two directions, and forms
-  cannot be filled in at all. Nothing on screen says why.
-- **Who**: low-vision users who need the browser's zoom, in every role
-  that has the side menu, on every back-office page. This is WCAG 2.1
-  success criterion 1.4.10 "Reflow" (AA): content must fit 320 CSS
-  pixels and need scrolling in one direction only. Users on narrow
-  phones are also affected.
-- **Way round**: a lower zoom (at 200% the content gets about half the
-  window), or a screen magnifier instead of the browser's zoom. Neither
-  helps someone who needs 400%.
+- **Lost**: no data, but no back-office work can be done at 400% zoom.
+  Nothing on screen says why.
+- **Who**: users who need a high browser zoom, in every role that has
+  the side menu (anyone with a role in the journal, press or server).
+  WCAG 2.1 success criterion 1.4.10 "Reflow" (AA) asks for content
+  that fits 320 CSS pixels and scrolls in one direction only.
+- **Way round**: a zoom of 200% or less, which someone who needs 400%
+  cannot use.
 
-Medium: users who need 400% zoom cannot work in the back office at all,
-but they are a minority, and others get round it with a lower zoom. It
-would rise if PKP holds the back office to WCAG AA, which makes this a
-conformance failure on every page.
+Medium: users who need 400% cannot work in the back office at all, but
+they are few, and users who can work at 200% get by. PKP's own
+accessibility conformance report for the Editorial View (OJS
+`docs/vpat.yaml`, WCAG 2.1, last changed 2026-07-03) already rates 1.4.10
+"partially supports" and lists `pkp/pkp-lib#12559` as its open issue.
+The gap is therefore known and published, not a new conformance failure.
 
 ## Steps to reproduce
 
 Preconditions:
 
 - PKP's default test dataset, OJS, OMP or OPS `main` (or `stable-3_5_0`).
-- A desktop browser window 1280 pixels wide (1280 x 1024).
+- A desktop browser window 1280 pixels wide (1280 x 1024). The pixel
+  figures below come from a viewport of exactly 320 x 256 CSS pixels
+  (the browser's device toolbar at that size). A real 1280-pixel window
+  at 400% gives a little under 320, because of the window frame and the
+  scrollbar, so its figures differ by a few pixels.
 
 Steps:
 
 1. Sign in as `dbarnes` on `/index.php/publicknowledge/en/login`. The
    dashboard opens on "Assigned to me".
 2. Zoom the browser to 400% (Ctrl or Cmd and "+" until the zoom reads
-   400%).
+   400%), or set the device toolbar to 320 x 256.
 3. Look for the dashboard's heading "Assigned to me", its search box
    and its list of submissions.
 4. Scroll sideways to the right, as far as the page goes.
@@ -92,8 +100,6 @@ right edge:
   every label and every help text stand one word to a line in a strip
   starting at 352 pixels, and the editors' boxes have no width.
 
-No request failed and no page script failed.
-
 [3.5: the same on all three apps, to the pixel on the dashboard; the
 settings page is 795 pixels wide there, with the same 0-pixel column.]
 
@@ -116,26 +122,25 @@ The menu never gives way. `src/components/SideNav/SideNav.vue` renders
 so it does not shrink. It holds a `SideMenu` whose width is fixed in
 `src/components/SideMenu/SideMenu.vue`'s `menuWidth`
 (`{default: 'w-[21rem]', compact: 'w-[16rem]'}`), 336 pixels. No media
-query, class or toggle anywhere changes this on a narrow window. That
-breaks WCAG 1.4.10: whenever the window is narrower than the menu plus
-the content's minimum, the content is squeezed or pushed out.
+query, class or toggle anywhere changes this on a narrow window.
 
 How it shows depends on the page:
 
 - On most pages `.app__main` shrinks to its 1-pixel minimum plus
   padding. That is the 32-pixel strip on the settings pages.
-- The dashboard adds `.pkp_page_dashboard { @apply min-w-fit; }`
-  (`src/pages/dashboard/DashboardPage.vue`). The body therefore grows to
-  the width of the list's table (888 pixels on OJS), and the whole
-  dashboard sits beyond the menu, outside the window.
+- Two pages set `min-w-fit` on the body, which then grows to the page's
+  content, so the whole page sits beyond the menu and outside the window.
+  These are the dashboard (`.pkp_page_dashboard` in
+  `src/pages/dashboard/DashboardPage.vue`, 1256 pixels wide on OJS) and
+  "Invite user to take a role" (`.pkp_page_invitation` in
+  `src/pages/userInvitation/UserInvitationPage.vue`). The invitation
+  page was checked on screen on OJS `main` at 400%: 906 pixels wide, its
+  heading starting at 352.
 
 Reach:
 
-- Every page drawn by `backend.tpl` with the side menu, for every user
-  with a role in the context. Checked on screen: the dashboard and the
-  context settings page on all three apps, `main` and 3.5. Read in the
-  code for the rest. A user with no role in the context gets no menu
-  (`backend.tpl`'s `menu` block).
+- Every page drawn by `backend.tpl` with the side menu. A user with no
+  role in the context gets no menu (`backend.tpl`'s `menu` block).
 - The submission's workflow window is a separate fault, not covered
   here. At 400% it opens over the whole page, 298 pixels wide, so the
   menu does not hide it. Its own layout, though, runs past its right
@@ -153,23 +158,20 @@ Reach:
   `<nav class="app__nav">`, and `Page.vue` gives it
   `.app__nav { flex: 0 0 15rem; }` in the same flex row, with no media
   query. At 320 pixels it leaves the main area 80 pixels, 48 pixels
-  after its padding. The fix below does not carry over: that nav has no
-  `id="app-nav"`.
+  after its padding.
 - At phone width the same menu leaves "Make a Submission" a 39-pixel
   column. That report,
   [U21 A22](https://github.com/pkp/e2e/blob/main/docs/issues/U21-A22-phone-start-screen-title-box-no-width.md),
   has its own cause (form groups with no minimum width) and its own fix.
-  The fix below gives those forms the window's whole width below 640
-  pixels.
 
 ## Proposed fix
 
 Below 640 pixels, take the side menu out of the page's flow and put it
 behind a "Site Navigation" button in the header. The button opens the
 menu over the content, and Escape or a click outside it closes the
-menu. While closed,
-the menu is hidden from keyboard and screen-reader users too. The
-dashboard's `min-width` is also dropped at that width.
+menu. While closed, the menu is hidden from keyboard and screen-reader
+users too. At that width, the dashboard's and the invitation page's
+`min-width` is dropped (`min-width: 0`).
 
 That is PR `pkp/pkp-lib#13399`'s change to `backend.tpl`, which applies
 to `main` as it stands, with one addition
@@ -193,24 +195,43 @@ visibility transition so the slide still shows:
  			}
 ```
 
-Tried on `main` on all three apps. At 400% the dashboard's heading and
-"Filters" start at the window's left edge, and its search box starts
-inside the window. Only the list's table, and the search box's last
-92 pixels, run past the right edge. Settings › Journal has a 288-pixel column,
-its heading on one line. The button opens the menu, its "Active
-submissions" opens that view, and Escape closes it. Tab from the top now
-goes from the user menu to "Filters", skipping the closed menu.
+Tried on `main` on all three apps:
 
-At 100% and 150% the dashboard and the settings page lay out exactly as
-without the fix, the menu beside the content at 336 pixels. 200% is
-unchanged too, because the change starts below 640 pixels.
+- At 400% the dashboard's heading and "Filters" start at the window's
+  left edge, and its search box starts inside the window. Only the
+  list's table, and the search box's last 92 pixels, run past the right
+  edge.
+- Settings › Journal has a 288-pixel column, its heading on one line.
+- The open drawer is 256 pixels wide (`min(16rem, 85vw)`). The menu
+  inside keeps `w-[21rem]`, but it is a flex item of the `flex` nav,
+  so it shrinks to the drawer: its links measured 254 pixels wide, with
+  nothing cut off. "Active submissions" opens that view, and Escape
+  closes the drawer.
+- Tab from the top goes from the user menu to "Filters", skipping the
+  closed menu.
+- At 100% and 150% the dashboard and the settings page lay out exactly
+  as without the fix. 200% is unchanged too, because the change starts
+  below 640 pixels.
+- The invitation page was not walked with the fix. Its `min-width: 0`
+  rule is the dashboard's, read in the diff.
 
-The PR is a starting point, and the team decides where it lives. The
-header's other controls are Vue components (`top-nav-actions`,
-`dropdown`), and `SideNav.vue` already owns the menu. The same CSS and
-the open state could move there as a component, without the inline
-jQuery in the layout. The behavior tried here is what such a component
-should keep.
+Still to do in the port:
+
+- **Focus.** Expected: when the button opens the menu, focus moves to
+  the menu's first link. Escape, or a click outside the menu, closes it
+  and returns focus to the button when focus was inside the menu. Escape
+  acts only while the menu is open. The PR's script moves no focus, and
+  its Escape handler runs at every width; neither was checked in the
+  trial.
+- **The skip link.** "Skip to main navigation menu" comes from ui-library
+  `src/components/SkipLink/SkipLink.vue` (`{id: 'app-nav', …}`), which
+  calls `focus()` on `#app-nav`. With the menu hidden, that call does
+  nothing. Below 640 pixels the link should open the menu, then focus
+  it.
+- **Where it lives.** The header's other controls are Vue components
+  (`top-nav-actions`, `dropdown`), and `SideNav.vue` already owns the
+  menu. The CSS and the open state could move there instead of the
+  layout's inline jQuery. The team decides.
 
 **Alternatives**:
 
@@ -223,21 +244,16 @@ should keep.
 
 **What goes with it**:
 
-- The "Skip to main navigation menu" link targets the menu. While the
-  menu is closed, that link should open it first or be left out.
-- The workflow window's layout and the two narrower faults (the
-  dashboard's table, the settings page's fixed-width boxes) are separate
-  fixes. The team's comment on the PR names the workflow window as
-  planned work.
-- 3.4 and 3.3 would need the same change on `.app__nav` in their own
-  `Page.vue` and template.
+- Backport to 3.4 and 3.3: the same change, written against their
+  `.app__nav` in their own `Page.vue` and `backend.tpl`, since that nav
+  has no `id="app-nav"`.
 - A guard: an e2e check that opens the dashboard and a settings page in
   a 320-pixel window. It should find the main heading inside the window,
   the menu behind its button, and focus never on a hidden control.
 
-Medium: the change is one pkp-lib template and has been tried, but it
-adds a header control, a breakpoint and a keyboard behavior that the
-team will want to settle with the planned workflow-window work.
+Medium: the layout change is tried and is one pkp-lib template, but the
+port also needs the focus handling and a change to ui-library's
+`SkipLink.vue`. That is two repositories.
 
 ## Evidence
 
@@ -252,25 +268,35 @@ team will want to settle with the planned workflow-window work.
   dashboard and the settings page; then at 400%, Tab eight times from
   the top, the "Site Navigation" button, "Active submissions" and
   Escape. `MODE=reach` reads submission 1's workflow window at 400%.
-  Command:
-  `PROBE_FEATURE=<feature> PROBE_AGENT=<id> node bin/probe.js all shared/playwright/checks/issues/backend-no-reflow-at-400-zoom/walk.js`
-  (`MODE=nb` or `MODE=reach` in front; `PKP_E2E_LINE=stable-3_5_0` for
-  3.5).
+  Run as
+  `node bin/probe.js all shared/playwright/checks/issues/backend-no-reflow-at-400-zoom/walk.js`
+  (`PKP_E2E_LINE=stable-3_5_0` for 3.5).
 - Walked in headless Chromium on PostgreSQL, PKP's default test dataset
   (pkp/datasets 3369007d, 2026-12-10), freshly loaded before each walk.
   main: OJS 8e9a4c06ac, OMP 6a5931fa9, OPS 6971e67294; pkp-lib
   6d030f98dd; ui-library 964319d1. 3.5: OJS de74352074, OMP f9910f58e,
   OPS d32fe2c0b1; pkp-lib ce61febf00; ui-library da8eeb50. No server
   error, script error or dialog in any walk or trial run.
-- Fix trial on `main`:
-  `node bin/try-fix.js apply shared/playwright/checks/issues/backend-no-reflow-at-400-zoom/fix.diff ojs omp ops`,
-  a fresh dataset, the walk, a fresh dataset, `MODE=nb`, then `revert`,
-  a fresh dataset and `MODE=nb` again. PR `pkp/pkp-lib#13399`'s diff as
-  it stands (its one file, applied at an offset of one line) was tried
-  the same way first. It gave the same layout, but Tab reached
+- Fix trial on `main`, all three apps: `bin/try-fix.js apply`, the walk
+  and `MODE=nb`, then `revert` and `MODE=nb` again. Every walk started
+  from a freshly loaded dataset. PR `pkp/pkp-lib#13399`'s diff as it
+  stands (its one file, applied at an offset of one line) was tried the
+  same way first. It gave the same layout, but Tab reached
   "Editor Dashboard" in the closed menu on all three apps.
+- Further reads on OJS `main` without the fix, at 200%, 250% and 300%
+  (640, 512 and 427 pixels). The settings column was 272, 144 and 59
+  pixels. The dashboard page stayed 1256 pixels wide, its heading at
+  356. The invitation page
+  (`/index.php/publicknowledge/en/invitation/create/userRoleAssignment`)
+  was read at 400%. OMP and OPS were not read at these zooms.
 - The stacked alternative was previewed on OJS only, by injecting its
   CSS into the page: the menu was 970 pixels tall at 320.
+- PKP's conformance report: OJS `docs/vpat.yaml` (c3404d5e76, the
+  Editorial View, version 3.5, WCAG 2.1 edition) rates 1.4.10
+  "partially-supports". Its note says the interface is "completely
+  unusable at 200% and 400% magnification", and it lists 12559 as the
+  open issue. The walk found a 272-pixel settings column at 200%, and
+  the dashboard partly in view.
 - 3.4 (code): ui-library `origin/stable-3_4_0` ab1cff85, pkp-lib
   c0bff44f51 (`templates/layouts/backend.tpl`'s `app__body` and
   `app__nav`); OJS 792fe5d38b, OMP a8de4e90f, OPS 145015da42 on
@@ -281,22 +307,13 @@ team will want to settle with the planned workflow-window work.
 - Introduced: the flex row in `Page.vue` is unchanged since d0ffc05a
   ("pkp/pkp-lib#5865 Major refactor to backend UI", Nate Wright), which
   is on `stable-3_3_0`. Today's `SideNav.vue` classes come from 83820abe
-  (`pkp/pkp-lib#9890`, "Add useSideMenu composable", 2024-08-19), and
-  the `SideMenu` widths from 7465ee63 (2025-03-20). The dashboard's
-  `min-w-fit` was last touched by 18d91e4f (`pkp/pkp-lib#10598`). Each
-  of these kept a fixed side column, so the fault is older than all of
-  them.
-- Upstream search 2026-12-11, pkp/pkp-lib, pkp/ojs and pkp/ui-library:
-  reflow, zoom, 400%, 1.4.10, side menu, sidebar, mobile, small screen,
-  `SideNav`, `SideModalLayoutMenu2Columns`. `pkp/pkp-lib#13399` (open,
-  opened 2026-09-26) carries the change tried here. On 2026-10-13 a
-  PKP developer commented on it that the team plans wider
-  small-screen work, the workflow window's menu included, for a future
-  release. `pkp/pkp-lib#12697` and `pkp/pkp-lib#12698` are other
-  Editorial View accessibility issues with other causes.
-- Not driven: a real browser zoom (emulated by the viewport), a real
-  phone, zooms between 200% and 400% apart from 150%, pages other than
-  the dashboard and the context settings page, roles other than
-  `dbarnes`, and a right-to-left language (the PR's RTL rules are read
-  only). The skip-link behavior with the menu closed was read in the
-  template, not driven.
+  (`pkp/pkp-lib#9890`, 2024-08-19), and the `SideMenu` widths from
+  7465ee63 (2025-03-20).
+- Upstream: `pkp/pkp-lib#13399` was opened 2026-09-26. On 2026-10-13 a
+  PKP developer commented on it that the team plans wider small-screen
+  work, including the workflow window's menu, for a future release.
+- Not driven: a real browser zoom (emulated by the viewport), a phone,
+  pages other than the dashboard, the context settings page and the
+  invitation page, roles other than `dbarnes`, and a right-to-left
+  language (the PR's RTL rules are read only). The skip link with the
+  menu closed was read in `SkipLink.vue`, not driven.
