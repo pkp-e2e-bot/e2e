@@ -1,0 +1,36 @@
+--- a/lib/pkp/classes/core/traits/LocalizedData.php
++++ b/lib/pkp/classes/core/traits/LocalizedData.php
+@@ -31,7 +31,7 @@
+     protected function getBestLocalizedData(array $data, ?string $preferredLocale = null, ?string &$selectedLocale = null): mixed
+     {
+         foreach ($this->getLocalePrecedence($preferredLocale) as $locale) {
+-            if (!empty($data[$locale])) {
++            if (!self::isEmptyLocalizedValue($data[$locale] ?? null)) {
+                 $selectedLocale = $locale;
+                 return $data[$locale];
+             }
+@@ -39,7 +39,7 @@
+ 
+         // Fallback: Get the first available piece of data.
+         foreach ($data as $locale => $dataValue) {
+-            if (!empty($dataValue)) {
++            if (!self::isEmptyLocalizedValue($dataValue)) {
+                 $selectedLocale = $locale;
+                 return $dataValue;
+             }
+@@ -49,6 +49,15 @@
+     }
+ 
+     /**
++     * Whether a localized value counts as missing, so the next locale is tried.
++     * Unlike empty(), the string "0" is a value (a section abbreviated "0").
++     */
++    protected static function isEmptyLocalizedValue(mixed $value): bool
++    {
++        return $value === null || $value === '' || $value === [];
++    }
++
++    /**
+      * Get the locale precedence order for object data in the following order
+      *
+      * 1. Preferred Locale if provided
