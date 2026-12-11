@@ -1,0 +1,10 @@
+--- a/dbscripts/xml/upgrade.xml
++++ b/dbscripts/xml/upgrade.xml
+@@ -245,6 +245,7 @@
+ 		<migration class="APP\migration\upgrade\v3_5_0\I13617_FixSeriesSort"/>
+ 		<migration class="APP\migration\upgrade\v3_5_0\I13646_ReviewCompleteEmailTemplate"/>
+ 		<migration class="PKP\migration\upgrade\v3_6_0\I13593_AddDateConfirmedAndDateRevertedToReviewRoundAuthorResponses"/>
++		<migration class="APP\migration\upgrade\v3_4_0\I7434_WorkType" /><!-- Never run by the 3.4 upgrade (pkp/pkp-lib#12387); idempotent -->
+ 		<code function="rebuildSearchIndex" />
+ 		<note file="docs/release-notes/README-3.6.0" />
+ 	</upgrade>
