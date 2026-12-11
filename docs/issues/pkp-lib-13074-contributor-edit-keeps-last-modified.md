@@ -10,9 +10,15 @@
   - 3.3: none (code; a published version's contributors cannot be edited)
 - **Introduced** `pkp/pkp-lib#11225` (3.5, [315d04e935](https://github.com/pkp/pkp-lib/commit/315d04e93508960079f7057b4f90fdc183f3cc85), 2025-04-30) and `pkp/pkp-lib#11431` (`main`, [9b866bac4d](https://github.com/pkp/pkp-lib/commit/9b866bac4d9b0607a3a80ba240977e7990cf6f7a), 2025-11-09) for `pkp/pkp-lib#10263` · Hafsa-Naeem
 - **Upstream** pkp/pkp-lib#13074 (open), this report's origin; pull requests pkp/pkp-lib#13104 (open, draft; it updates the submission's date but not the publication's, a partial fix) and pkp/omp#2420 (open, OMP chapters); pkp/pkp-lib#12958 (open), covering the OAI-PMH datestamp of this and other edits
-- **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), row `#13074`
+- **Tracked in** [docs/tracking/pkp-lib-triage.md](https://github.com/pkp/e2e/blob/main/docs/tracking/pkp-lib-triage.md), rows `#13074` and `#12958` (its contributor case; its DOI case is [pkp-lib-12958-doi-edit-keeps-oai-datestamp](https://github.com/pkp/e2e/blob/main/docs/issues/pkp-lib-12958-doi-edit-keeps-oai-datestamp.md))
 - **Checked** 2026-12-09, each branch's tip (the commits in Evidence)
 - **Model** claude-opus-5-5
+
+Update 2026-12-11: the contributor case of `pkp/pkp-lib#12958` joins this
+report. The Steps, walked again on OJS `main` (8e9a4c06ac, pkp-lib
+6d030f98dd), show the same: the save at 13:45:44 UTC left
+`"lastModified"` at "2026-12-10 23:06:26" and the datestamp at
+2026-12-10T23:06:36Z, and the control moved both to 13:45:53.
 
 ## Summary
 

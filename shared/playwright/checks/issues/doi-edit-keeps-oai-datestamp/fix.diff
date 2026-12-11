@@ -1,0 +1,91 @@
+--- a/lib/pkp/classes/doi/Repository.php
++++ b/lib/pkp/classes/doi/Repository.php
+@@ -20,7 +20,9 @@
+ use APP\submission\Submission;
+ use Illuminate\Support\Enumerable;
+ use Illuminate\Support\Facades\App;
++use Illuminate\Support\Facades\DB;
+ use PKP\context\Context;
++use PKP\core\Core;
+ use PKP\doi\exceptions\DoiException;
+ use PKP\jobs\doi\DepositSubmission;
+ use PKP\plugins\Hook;
+@@ -211,12 +213,19 @@
+         Hook::call('Doi::edit', [$newDoi, $doi, $params]);
+ 
+         $this->dao->update($newDoi);
++
++        // The identifier is part of the published record of every object carrying it
++        if ($newDoi->getData('doi') !== $doi->getData('doi')) {
++            $this->stampAssignedObjects($doi->getId());
++        }
+     }
+ 
+     /** @copydoc DAO::delete() */
+     public function delete(Doi $doi)
+     {
+         Hook::call('Doi::delete::before', [$doi]);
++        // Before the delete, which clears the objects' reference to the DOI
++        $this->stampAssignedObjects($doi->getId());
+         $this->dao->delete($doi);
+         Hook::call('Doi::delete', [$doi]);
+     }
+@@ -233,6 +242,19 @@
+     }
+ 
+     /**
++     * Update the last modified date of the objects that carry a DOI whose
++     * identifier is changed or removed, so that what reads those dates (the
++     * OAI-PMH datestamp, DC.Date.modified, the REST API's lastModified) sees
++     * the change. Apps add their own object types.
++     */
++    protected function stampAssignedObjects(int $doiId): void
++    {
++        DB::table('publications')
++            ->where('doi_id', $doiId)
++            ->update(['last_modified' => Core::getCurrentDate()]);
++    }
++
++    /**
+      * Set DOIs status to Doi::STATUS_STALE, indicating the metadata has change and needs
+      * to be updated with the registration agency.
+      */
+--- a/classes/doi/Repository.php
++++ b/classes/doi/Repository.php
+@@ -26,8 +26,10 @@
+ use APP\submission\Submission;
+ use Illuminate\Support\Collection;
+ use Illuminate\Support\Facades\App;
++use Illuminate\Support\Facades\DB;
+ use Illuminate\Support\LazyCollection;
+ use PKP\context\Context;
++use PKP\core\Core;
+ use PKP\core\DataObject;
+ use PKP\db\DAORegistry;
+ use PKP\doi\Collector;
+@@ -143,6 +145,25 @@
+     }
+ 
+     /**
++     * @copydoc \PKP\doi\Repository::stampAssignedObjects()
++     *
++     * A galley's DOI is part of its publication's record, and an issue's DOI
++     * part of the record of each article in the issue.
++     */
++    protected function stampAssignedObjects(int $doiId): void
++    {
++        parent::stampAssignedObjects($doiId);
++
++        $now = Core::getCurrentDate();
++        DB::table('publications')
++            ->whereIn('publication_id', DB::table('publication_galleys')->where('doi_id', $doiId)->select('publication_id'))
++            ->update(['last_modified' => $now]);
++        DB::table('issues')
++            ->where('doi_id', $doiId)
++            ->update(['last_modified' => $now]);
++    }
++
++    /**
+      * Handles updating issue DOI status when metadata changes
+      *
+      */
