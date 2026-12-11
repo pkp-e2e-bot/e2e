@@ -1,0 +1,18 @@
+--- a/lib/pkp/plugins/importexport/native/filter/NativeXmlSubmissionFilter.php
++++ b/lib/pkp/plugins/importexport/native/filter/NativeXmlSubmissionFilter.php
+@@ -105,6 +105,15 @@
+ 
+         $submission = Repo::submission()->get($submission->getId());
+ 
++        // The file names its current publication only through the optional
++        // current_publication_id attribute and <id type="internal"> element.
++        // Without a match, choose it from the imported publications as the
++        // workflow does.
++        if (!$submission->getCurrentPublication() && $submission->getData('publications')->count()) {
++            Repo::submission()->updateCurrentPublication($submission);
++            $submission = Repo::submission()->get($submission->getId());
++        }
++
+         $deployment->addImportedRootEntity(Application::ASSOC_TYPE_SUBMISSION, $submission);
+ 
+         if ($stageName === "externalReview" or $stageName === "internalReview") {
